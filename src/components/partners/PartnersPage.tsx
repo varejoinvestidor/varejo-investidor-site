@@ -10,7 +10,7 @@ import { commercialCopyFor } from "../../partners/commercial";
 import { journeyCopyFor } from "../../partners/journey";
 import { PartnerForm } from "./PartnerForm";
 import { EarningsSimulator } from "./EarningsSimulator";
-import { PartnershipEcosystem } from "./PartnershipEcosystem";
+import { GlobalAmbitionFigure } from "./GlobalAmbitionFigure";
 
 function Section({
   id,
@@ -79,7 +79,10 @@ export default function PartnersPage() {
         </section>
 
         <Section id="visao" eyebrow={copy.visionEyebrow} title={copy.visionTitle} text={copy.visionText}>
-          <p className="mt-6 max-w-3xl text-sm leading-7 text-paper/45">{copy.visionNote}</p>
+          <div className="mt-10 grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr]">
+            <p className="max-w-3xl text-sm leading-7 text-paper/45">{copy.visionNote}</p>
+            <GlobalAmbitionFigure label={copy.visionTitle} />
+          </div>
         </Section>
 
         <Section id="ecossistema" eyebrow={journey.eyebrow} title={journey.title} text={journey.text}>

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import {
   ELITE_LASTLINK_URL,
@@ -702,6 +703,7 @@ type EliteHubData = {
 };
 
 export default function EliteReportHub({ initialLocale, hubData }: { initialLocale: Locale; hubData?: EliteHubData }) {
+  const router = useRouter();
   const reduceMotion = useReducedMotion();
   const revealTransition = reduceMotion ? { duration: 0 } : { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const };
   const [locale, setLocale] = useState<Locale>(initialLocale);
@@ -713,6 +715,11 @@ export default function EliteReportHub({ initialLocale, hubData }: { initialLoca
   const [closedOpsPage, setClosedOpsPage] = useState(1);
   const [monthlyReportsVisible, setMonthlyReportsVisible] = useState(ELITE_MONTHLY_INITIAL_VISIBLE);
   const operationsPageSize = useOperationsPageSize();
+
+  useEffect(() => {
+    const timer = window.setInterval(() => router.refresh(), 60_000);
+    return () => window.clearInterval(timer);
+  }, [router]);
 
   const baseReportsData: MonthlyReport[] = hubData?.monthly?.length ? (hubData.monthly as MonthlyReport[]) : reports;
   const activeOperationsData: Operation[] = hubData?.activeOperations?.length
@@ -980,7 +987,7 @@ export default function EliteReportHub({ initialLocale, hubData }: { initialLoca
               {hubData.traderPerformance.map((period) => (
                 <article
                   key={period.key}
-                  className="rounded-sm border border-white/[0.08] bg-black/40 p-5 backdrop-blur-sm transition hover:border-gold/25"
+                  className="desk-stat-card rounded-sm border border-white/[0.08] bg-black/40 p-5 backdrop-blur-sm transition hover:border-gold/25"
                 >
                   <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gold">{period.label}</p>
                   <dl className="mt-5 space-y-3 text-sm">

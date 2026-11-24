@@ -1,4 +1,6 @@
 import type { CommercialCopy } from "./commercial";
+import { applyFlat } from "./applyFlat";
+import { localePack } from "./packs";
 
 export type JourneyCopy = {
   motto: string;
@@ -373,5 +375,7 @@ const es: JourneyCopy = {
 export function journeyCopyFor(locale: string): JourneyCopy {
   if (locale === "pt") return pt;
   if (locale === "es") return es;
-  return en;
+  const pack = localePack(locale);
+  if (!pack) return en;
+  return applyFlat(en, pack, "journey");
 }

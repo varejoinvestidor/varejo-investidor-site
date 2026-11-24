@@ -1,3 +1,6 @@
+import { applyFlat } from "./applyFlat";
+import { localePack } from "./packs";
+
 export type PartnerCategory = "affiliate" | "leader" | "economic" | "office" | "analyst";
 
 export type PartnersCopy = {
@@ -398,7 +401,7 @@ export const partnersCopy: Record<"pt" | "en" | "es", PartnersCopy> = {
     visionFigure: "US$ 1 billón",
     visionTitle: "Una ambición global para 2040.",
     visionText:
-      "Nuestra ambición es contribuir a que US$ 1 billón de patrimonio de clientes esté bajo gestión, asesoramiento o seguimiento del ecosistema Varejo Investidor hasta 2040.",
+      "Nuestra ambición es contribuir a que US$ 1 billón de patrimonio de clientes esté bajo gestión, asesoramiento o seguimiento del ecosistema Varejo Investidor hasta 2040. Estamos construyendo una estructura internacional que conecta personas, tecnología, conocimiento y mercados financieros.",
     visionNote: "Meta aspiracional de largo plazo. No es patrimonio administrado hoy ni un resultado garantizado.",
     pathsEyebrow: "Participación",
     pathsTitle: "Un ecosistema. Distintas formas de participar.",
@@ -483,5 +486,7 @@ export const partnersCopy: Record<"pt" | "en" | "es", PartnersCopy> = {
 
 export function partnersCopyFor(locale: string): PartnersCopy {
   if (locale === "pt" || locale === "en" || locale === "es") return partnersCopy[locale];
-  return partnersCopy.en;
+  const pack = localePack(locale);
+  if (!pack) return partnersCopy.en;
+  return applyFlat(partnersCopy.en, pack);
 }

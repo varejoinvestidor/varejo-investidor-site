@@ -109,7 +109,7 @@ export function ChannelSplitBannerA({
       <div className={`channel-split-copy flex flex-col justify-center gap-4 bg-gradient-to-br ${panelGradient} px-6 py-8 md:gap-5 md:px-10 md:py-10`}>
         <p className={`text-[10px] font-black uppercase tracking-[0.3em] ${eyebrowColor}`}>{eyebrow}</p>
         <h3 className="font-serif text-3xl tracking-[-0.04em] md:text-[2.35rem]">{title}</h3>
-        <p className="max-w-xl text-sm leading-7 text-paper/70 md:text-base">{subtitle}</p>
+        <p className="channel-split-subtitle max-w-xl text-sm leading-7 text-paper md:text-base">{subtitle}</p>
         <a
           href={href}
           {...(/^https?:\/\//i.test(href)

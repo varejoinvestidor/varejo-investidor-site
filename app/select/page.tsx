@@ -715,7 +715,7 @@ export default function SelectPage() {
               { title: copy.comparison.eliteTitle, subtitle: copy.comparison.eliteSubtitle, message: copy.comparison.eliteMessage, steps: copy.comparison.eliteSteps, select: false },
               { title: copy.comparison.selectTitle, subtitle: copy.comparison.selectSubtitle, message: copy.comparison.selectMessage, steps: copy.comparison.selectSteps, select: true },
             ].map((card) => (
-              <motion.article key={card.title} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className={`relative overflow-hidden border p-5 shadow-fine transition hover:-translate-y-1 md:p-6 ${card.select ? "border-gold/[0.48] bg-gradient-to-br from-gold/[0.16] via-paper/[0.055] to-ink text-paper shadow-[0_0_45px_rgba(201,155,62,0.14)]" : "border-sky-300/[0.22] bg-gradient-to-br from-sky-950/[0.78] via-[#07131f] to-ink text-paper shadow-[0_0_36px_rgba(28,92,140,0.12)]"}`}>
+              <motion.article key={card.title} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className={`select-compare-card relative overflow-hidden border p-5 shadow-fine transition hover:-translate-y-1 md:p-6 ${card.select ? "is-select border-gold/[0.48] bg-gradient-to-br from-gold/[0.16] via-paper/[0.055] to-ink text-paper shadow-[0_0_45px_rgba(201,155,62,0.14)]" : "is-elite border-sky-300/[0.22] bg-gradient-to-br from-sky-950/[0.78] via-[#07131f] to-ink text-paper shadow-[0_0_36px_rgba(28,92,140,0.12)]"}`}>
                 <div className="absolute inset-0 terminal-grid opacity-5" />
                 <div className="relative">
                   <p className={`text-xs font-black uppercase tracking-[0.22em] ${card.select ? "text-gold" : "text-sky-300"}`}>{card.subtitle}</p>
@@ -825,13 +825,13 @@ export default function SelectPage() {
           <SectionHeader title={copy.architecture.title} text={copy.architecture.subtitle} />
           <div className="mx-auto mt-10 grid max-w-5xl gap-4">
             {copy.architecture.layers.map((item, index) => (
-              <motion.article key={item.layer} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} variants={fadeUp} className={`mx-auto w-full overflow-hidden border bg-gradient-to-br p-6 transition hover:-translate-y-1 ${item.tone} ${item.border} ${item.glow} ${index === 0 ? "max-w-[58rem]" : index === 1 ? "max-w-[50rem]" : index === 2 ? "max-w-[42rem]" : "max-w-[34rem]"}`}>
+              <motion.article key={item.layer} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} variants={fadeUp} className={`select-layer-card relative mx-auto w-full overflow-hidden border bg-gradient-to-br p-6 transition hover:-translate-y-1 ${item.tone} ${item.border} ${item.glow} ${index === 0 ? "max-w-[58rem]" : index === 1 ? "max-w-[50rem]" : index === 2 ? "max-w-[42rem]" : "max-w-[34rem]"}`}>
                 <div className="absolute inset-0 terminal-grid opacity-5" />
                 <div className="relative text-center">
                   <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">{item.layer}</p>
                   <h3 className="mt-3 font-serif text-4xl tracking-[-0.05em] text-paper">{item.title}</h3>
                   <div className="mt-5 flex flex-wrap justify-center gap-2">
-                    {item.items.map((detail) => <span key={detail} className="border border-paper/[0.12] bg-ink/[0.28] px-3 py-2 text-xs font-bold uppercase tracking-[0.12em] text-paper/[0.72]">{detail}</span>)}
+                    {item.items.map((detail) => <span key={detail} className="select-layer-chip border border-paper/[0.12] bg-ink/[0.28] px-3 py-2 text-xs font-bold uppercase tracking-[0.12em] text-paper/[0.72]">{detail}</span>)}
                   </div>
                 </div>
               </motion.article>
@@ -904,12 +904,12 @@ export default function SelectPage() {
         <div className="relative mx-auto max-w-7xl">
           <SectionHeader title={copy.simulator.title} />
           <div className="mt-10 grid gap-8 xl:grid-cols-[0.42fr_0.58fr]">
-            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="relative overflow-hidden border border-gold/[0.26] bg-gradient-to-br from-paper/[0.08] via-paper/[0.035] to-gold/[0.06] p-6 shadow-premium">
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="select-sim-panel relative overflow-hidden border border-gold/[0.26] bg-gradient-to-br from-paper/[0.08] via-paper/[0.035] to-gold/[0.06] p-6 shadow-premium">
               <div className="absolute inset-0 luxury-grid opacity-6" />
               <div className="relative">
                 <div className="mb-7 grid gap-3 sm:grid-cols-3 xl:grid-cols-1">
                   {fixedParameters.map(([label, value, note]) => (
-                    <div key={label} className="border border-gold/[0.18] bg-ink/[0.38] p-4">
+                    <div key={label} className="select-sim-stat border border-gold/[0.18] bg-ink/[0.38] p-4">
                       <p className="text-[10px] font-black uppercase tracking-[0.16em] text-gold">{label}</p>
                       <p className="mt-3 font-serif text-3xl tracking-[-0.04em] text-paper">{value}</p>
                       <p className="mt-2 text-xs font-semibold leading-5 text-paper/[0.52]">{note}</p>
@@ -985,27 +985,27 @@ export default function SelectPage() {
                 </p>
               ) : null}
             </motion.div>
-            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="relative overflow-hidden border border-gold/[0.2] bg-gradient-to-br from-paper/[0.06] via-paper/[0.025] to-sky-950/[0.22] p-6 shadow-premium">
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="select-sim-readout relative overflow-hidden border border-gold/[0.2] bg-gradient-to-br from-paper/[0.06] via-paper/[0.025] to-sky-950/[0.22] p-6 shadow-premium">
               <div className="absolute inset-0 terminal-grid opacity-5" />
               <div className="relative">
                 <div className="grid gap-4 md:grid-cols-2">
                   <div className="min-w-0 overflow-hidden border border-gold/[0.32] bg-gold/[0.08] p-6 shadow-[0_0_34px_rgba(201,155,62,0.10)] md:p-7">
                     <p className="text-[10px] font-black uppercase tracking-[0.16em] text-gold">{copy.simulator.netResult}</p>
-                    <motion.p key={`net-${simulation.netResult}`} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-4 break-words font-serif text-[clamp(2rem,3.8vw,3.55rem)] leading-[0.98] tracking-[-0.045em] text-paper">
+                    <motion.p key={`net-${simulation.netResult}`} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="select-result-figure mt-4 whitespace-nowrap font-serif text-[clamp(1.35rem,2.4vw,2.35rem)] leading-none tracking-[-0.04em] text-paper">
                       {formatMoney(simulation.netResult, currency)}
                     </motion.p>
                     <p className="mt-3 text-sm font-bold text-paper/[0.56]">{copy.simulator.netReturn}: {formatPercent(simulation.netReturn)}</p>
                   </div>
                   <div className="min-w-0 overflow-hidden border border-gold bg-gradient-to-br from-gold/[0.18] to-paper/[0.055] p-6 shadow-[0_0_42px_rgba(201,155,62,0.14)] md:p-7">
                     <p className="text-[10px] font-black uppercase tracking-[0.16em] text-gold">{copy.simulator.final}</p>
-                    <motion.p key={`final-${simulation.final}`} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-4 break-words font-serif text-[clamp(2rem,3.8vw,3.55rem)] leading-[0.98] tracking-[-0.045em] text-paper">
+                    <motion.p key={`final-${simulation.final}`} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="select-result-figure mt-4 whitespace-nowrap font-serif text-[clamp(1.35rem,2.4vw,2.35rem)] leading-none tracking-[-0.04em] text-paper">
                       {formatMoney(simulation.final, currency)}
                     </motion.p>
                     <p className="mt-3 text-sm font-bold text-paper/[0.56]">{years} {years === 1 ? "ano" : "anos"} de horizonte</p>
                   </div>
                 </div>
 
-                <div className="mt-6 border border-gold/[0.16] bg-ink/[0.36] p-5">
+                <div className="select-sim-stat mt-6 border border-gold/[0.16] bg-ink/[0.36] p-5">
                   <h3 className="text-xs font-black uppercase tracking-[0.22em] text-gold">{simulatorNotes.waterfallTitle}</h3>
                   <div className="mt-5 grid gap-3">
                     {waterfallRows.map(([label, value, icon], index) => (

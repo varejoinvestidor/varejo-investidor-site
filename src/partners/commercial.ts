@@ -1,3 +1,6 @@
+import { applyFlat } from "./applyFlat";
+import { localePack } from "./packs";
+
 export type CommercialCopy = {
   earnEyebrow: string;
   earnTitle: string;
@@ -428,5 +431,7 @@ const es: CommercialCopy = {
 export function commercialCopyFor(locale: string): CommercialCopy {
   if (locale === "pt") return pt;
   if (locale === "es") return es;
-  return en;
+  const pack = localePack(locale);
+  if (!pack) return en;
+  return applyFlat(en, pack, "commercial");
 }

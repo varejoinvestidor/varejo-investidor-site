@@ -44,7 +44,7 @@ export function MarketExploreRibbon({ locale, currentSlug }: { locale: Locale; c
                   transition={{ delay: index * 0.03 }}
                   whileHover={{ y: -4, rotateX: 4 }}
                   style={{ transformStyle: "preserve-3d" }}
-                  className="group border border-gold/[0.22] bg-paper/[0.04] px-4 py-5 transition hover:border-gold/50 hover:bg-gold/[0.08]"
+                  className="market-explore-card group border border-gold/[0.22] bg-paper/[0.04] px-4 py-5 transition hover:border-gold/50 hover:bg-gold/[0.08]"
                 >
                   <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gold/80">{ui.chip}</p>
                   <p className="mt-2 font-serif text-xl tracking-[-0.03em] text-paper group-hover:text-gold">

@@ -55,7 +55,7 @@ function BuyAction({
   }
 
   return (
-    <span className="inline-flex w-full cursor-not-allowed items-center justify-center border border-gold/[0.35] bg-gold/[0.12] px-5 py-4 text-xs font-black uppercase tracking-[0.16em] text-gold/80">
+    <span className="formation-pending inline-flex w-full cursor-not-allowed items-center justify-center border border-gold/[0.35] bg-gold/[0.12] px-5 py-4 text-xs font-black uppercase tracking-[0.16em] text-gold/80">
       {pendingLabel}
     </span>
   );
@@ -71,7 +71,7 @@ function LevelCard({
   pendingLabel: string;
 }) {
   return (
-    <div className="border border-gold/[0.12] bg-ink/[0.42] p-4 transition duration-300 hover:border-gold/[0.32]">
+    <div className="formation-level-card border border-gold/[0.12] bg-ink/[0.42] p-4 transition duration-300 hover:border-gold/[0.32]">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <p className="text-sm font-black uppercase tracking-[0.14em] text-paper">{product.label}</p>
@@ -128,7 +128,7 @@ export function FormationPricingSection({
                   viewport={{ once: true }}
                   className="flex min-h-full flex-col border border-gold/[0.18] bg-paper/[0.035] p-5 shadow-fine"
                 >
-                  <div className="mb-4 overflow-hidden border border-gold/[0.14] bg-ink/[0.35]">
+                  <div className="formation-character mb-4 overflow-hidden border border-gold/[0.14] bg-ink/[0.35]">
                     <Image
                       src={ui.image}
                       alt={`Personagem ${ui.title}, Formação Varejo Investidor`}
@@ -204,7 +204,7 @@ export function FormationPricingSection({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: reduceMotion ? 0 : 0.55 }}
-          className="relative mt-12 overflow-hidden border-2 border-gold bg-gradient-to-br from-gold/[0.22] via-paper/[0.06] to-ink p-6 shadow-[0_0_48px_rgba(201,155,62,0.18)] md:p-8"
+          className="formation-complete relative mt-12 overflow-hidden border-2 border-gold bg-gradient-to-br from-gold/[0.22] via-paper/[0.06] to-ink p-6 shadow-[0_0_48px_rgba(201,155,62,0.18)] md:p-8"
         >
           <div className="absolute -right-24 -top-24 h-72 w-72 bg-gold/[0.14] blur-3xl" />
           <p className="text-center text-[10px] font-black uppercase tracking-[0.34em] text-gold">{copy.area3}</p>
@@ -224,7 +224,7 @@ export function FormationPricingSection({
                 dos 15 níveis separados ({formatFormationBRL(complete.referencePriceCents)}).
               </p>
             </div>
-            <div className="border border-gold/[0.28] bg-ink/[0.62] p-5 md:p-6">
+            <div className="formation-complete-price border border-gold/[0.28] bg-ink/[0.62] p-5 md:p-6">
               <p className="text-xs uppercase tracking-[0.18em] text-paper/[0.52]">
                 Preço de referência: <span className="line-through">{formatFormationBRL(complete.referencePriceCents)}</span>
               </p>
