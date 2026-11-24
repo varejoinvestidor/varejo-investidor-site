@@ -6,7 +6,7 @@ export type FormationLevelProduct = {
   level: number;
   label: string;
   priceCents: number;
-  /** Preservar URLs Lastlink existentes — null enquanto checkout não estiver vinculado no painel. */
+  /** Preservar URLs Lastlink existentes, null enquanto checkout não estiver vinculado no painel. */
   checkoutUrl: string | null;
 };
 

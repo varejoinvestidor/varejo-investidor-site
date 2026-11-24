@@ -8,6 +8,7 @@ import {
   localeToHtmlLang,
   type SupportedLocale,
 } from "../i18n/locales";
+import { pageSeoCopy } from "../seo/pageSeo";
 import { localizedPath } from "../i18n/routing";
 
 export const SITE_LANGUAGE_ALTERNATES: Record<string, string> = {
@@ -60,17 +61,21 @@ export function buildPageMetadata(pathname: string, locale: Locale, overrides?: 
   const canonicalPath = localizedPath(pathname === "/home" ? "/" : pathname, safeLocale);
   const ogLocale = safeLocale === "pt" ? "pt_BR" : safeLocale === "he" ? "he_IL" : safeLocale;
 
+  const copy = pageSeoCopy(pathname, safeLocale);
+  const title = copy?.title ?? `${SITE_NAME} | Research, Formação e Mercado Global`;
+  const description = copy?.description ?? SITE_DESCRIPTION;
+
   return {
     metadataBase: new URL(SITE_URL),
-    title: `${SITE_NAME} | Research, Formação e Mercado Global`,
-    description: SITE_DESCRIPTION,
+    title,
+    description,
     alternates: {
       canonical: canonicalPath,
       languages: buildHreflangMap(pathname),
     },
     openGraph: {
-      title: SITE_NAME,
-      description: SITE_DESCRIPTION,
+      title,
+      description,
       type: "website",
       locale: ogLocale,
       siteName: SITE_NAME,
@@ -78,8 +83,8 @@ export function buildPageMetadata(pathname: string, locale: Locale, overrides?: 
     },
     twitter: {
       card: "summary_large_image",
-      title: SITE_NAME,
-      description: SITE_DESCRIPTION,
+      title,
+      description,
     },
     ...overrides,
   };

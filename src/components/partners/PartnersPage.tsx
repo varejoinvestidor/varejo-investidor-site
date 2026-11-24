@@ -7,6 +7,7 @@ import { LANGUAGE_CATALOG } from "../../i18n/languageCatalog";
 import { localizedPath } from "../../i18n/routing";
 import { partnersCopyFor } from "../../partners/copy";
 import { commercialCopyFor } from "../../partners/commercial";
+import { journeyCopyFor } from "../../partners/journey";
 import { PartnerForm } from "./PartnerForm";
 import { EarningsSimulator } from "./EarningsSimulator";
 import { PartnershipEcosystem } from "./PartnershipEcosystem";
@@ -47,6 +48,7 @@ export default function PartnersPage() {
   const { locale, changeLocale, t } = useSiteLocale();
   const copy = partnersCopyFor(locale);
   const commercial = commercialCopyFor(locale);
+  const journey = journeyCopyFor(locale);
 
   return (
     <div className="min-h-screen bg-ink text-paper">
@@ -60,8 +62,8 @@ export default function PartnersPage() {
               <p className="mt-6 max-w-2xl text-lg leading-8 text-paper/75">{copy.heroSubtitle}</p>
               <p className="mt-4 max-w-2xl text-base leading-8 text-paper/60">{copy.heroText}</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a href="#afiliados" className="inline-flex min-h-12 items-center justify-center bg-gold px-6 text-xs font-black uppercase tracking-[0.16em] text-ink">
-                  {copy.ctaPartner}
+                <a href="#form-afiliado" className="inline-flex min-h-12 items-center justify-center bg-gold px-6 text-xs font-black uppercase tracking-[0.16em] text-ink">
+                  {journey.cta}
                 </a>
                 <a href="#ecossistema" className="inline-flex min-h-12 items-center justify-center border border-white/20 px-6 text-xs font-black uppercase tracking-[0.16em]">
                   {copy.ctaEcosystem}
@@ -80,47 +82,34 @@ export default function PartnersPage() {
           <p className="mt-6 max-w-3xl text-sm leading-7 text-paper/45">{copy.visionNote}</p>
         </Section>
 
-        <Section id="ecossistema" eyebrow={copy.pathsEyebrow} title={copy.pathsTitle}>
+        <Section id="ecossistema" eyebrow={journey.eyebrow} title={journey.title} text={journey.text}>
+          <p className="mt-6 max-w-3xl font-serif text-2xl leading-snug text-paper">{journey.motto}</p>
           <div className="mt-12 grid gap-12 lg:grid-cols-3">
-            <article id="afiliados">
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-gold">01</p>
-              <h3 className="mt-3 font-serif text-3xl tracking-[-0.03em]">{copy.affiliateTitle}</h3>
-              <p className="mt-4 text-sm leading-7 text-paper/70">{copy.affiliateText}</p>
-              <p className="mt-4 text-sm leading-7 text-paper/55">{copy.affiliateProducts}</p>
-              <ul className="mt-5 space-y-2 text-sm text-paper/75">
-                {copy.affiliateBenefits.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <p className="mt-4 text-xs leading-6 text-paper/45">{copy.affiliateNote}</p>
-              <a href="#form-afiliado" className="mt-6 inline-flex text-xs font-black uppercase tracking-[0.16em] text-gold">
-                {copy.affiliateCta}
-              </a>
-            </article>
-            <article id="lideres">
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-gold">02</p>
-              <h3 className="mt-3 font-serif text-3xl tracking-[-0.03em]">{copy.leaderTitle}</h3>
-              <p className="mt-4 text-sm leading-7 text-paper/70">{copy.leaderText}</p>
-              <ul className="mt-5 space-y-2 text-sm text-paper/75">
-                {copy.leaderItems.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <p className="mt-4 text-xs leading-6 text-paper/45">{copy.leaderNote}</p>
-              <a href="#form-lider" className="mt-6 inline-flex text-xs font-black uppercase tracking-[0.16em] text-gold">
-                {copy.leaderCta}
-              </a>
-            </article>
-            <article id="participacao">
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-gold">03</p>
-              <h3 className="mt-3 font-serif text-3xl tracking-[-0.03em]">{copy.economicTitle}</h3>
-              <p className="mt-4 text-sm leading-7 text-paper/70">{copy.economicText}</p>
-              <p className="mt-4 text-xs leading-6 text-paper/45">{copy.economicNote}</p>
-              <a href="#form-economico" className="mt-6 inline-flex text-xs font-black uppercase tracking-[0.16em] text-gold">
-                {copy.economicCta}
-              </a>
-            </article>
+            {journey.stages.map((stage, index) => (
+              <article key={stage.title} id={index === 0 ? "afiliados" : undefined}>
+                <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-gold">{String(index + 1).padStart(2, "0")}</p>
+                <h3 className="mt-3 font-serif text-3xl tracking-[-0.03em]">{stage.title}</h3>
+                <p className="mt-4 text-sm leading-7 text-paper/70">{stage.lead}</p>
+                <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.16em] text-paper/50">{stage.dutiesTitle}</p>
+                <ul className="mt-3 space-y-2 text-sm text-paper/75">
+                  {stage.duties.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.16em] text-paper/50">{stage.benefitsTitle}</p>
+                <ul className="mt-3 space-y-2 text-sm text-paper/75">
+                  {stage.benefits.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-xs leading-6 text-paper/45">{stage.note}</p>
+              </article>
+            ))}
           </div>
+          <a href="#form-afiliado" className="mt-10 inline-flex min-h-12 items-center justify-center bg-gold px-6 text-xs font-black uppercase tracking-[0.16em] text-ink">
+            {journey.cta}
+          </a>
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-paper/60">{journey.sub}</p>
         </Section>
 
         <Section id="remuneracao" eyebrow={commercial.earnEyebrow} title={commercial.earnTitle} text={commercial.earnText}>
@@ -152,9 +141,7 @@ export default function PartnersPage() {
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-              <a href="#form-economico" className="mt-6 inline-flex text-xs font-black uppercase tracking-[0.16em] text-gold">
-                {commercial.economicCta}
-              </a>
+              <p className="mt-4 text-xs leading-6 text-paper/45">{journey.evolutionNote}</p>
             </article>
           </div>
         </Section>
@@ -169,16 +156,32 @@ export default function PartnersPage() {
           </div>
         </Section>
 
-        <Section id="jornada" eyebrow={commercial.growthEyebrow} title={commercial.growthTitle} text={commercial.growthText}>
-          <ol className="mt-10 grid gap-4 md:grid-cols-2">
-            {commercial.growthSteps.map((step, index) => (
+        <Section id="jornada" eyebrow={journey.visualEyebrow} title={journey.visualTitle} text={journey.visualText}>
+          <div className="mt-10">
+            <PartnershipEcosystem copy={commercial} layers={journey.layers} />
+          </div>
+          <h3 className="mt-12 font-serif text-3xl">{journey.evolutionTitle}</h3>
+          <ol className="mt-6 grid gap-4 md:grid-cols-2">
+            {journey.evolution.map((step, index) => (
               <li key={step} className="border border-white/10 px-4 py-4 text-sm leading-7 text-paper/80">
                 <span className="mr-3 text-gold">{String(index + 1).padStart(2, "0")}</span>
                 {step}
               </li>
             ))}
           </ol>
-          <p className="mt-6 text-xs leading-6 text-paper/45">{commercial.growthNote}</p>
+          <p className="mt-6 text-sm leading-7 text-paper/60">{journey.evolutionNote}</p>
+          <h3 className="mt-12 font-serif text-3xl">{journey.meritTitle}</h3>
+          <ul className="mt-6 grid gap-3 md:grid-cols-2">
+            {journey.pillars.map((pillar) => (
+              <li key={pillar} className="border border-white/10 px-4 py-4 text-sm text-paper/80">
+                {pillar}
+              </li>
+            ))}
+          </ul>
+          <a href="#form-afiliado" className="mt-10 inline-flex min-h-12 items-center justify-center bg-gold px-6 text-xs font-black uppercase tracking-[0.16em] text-ink">
+            {journey.cta}
+          </a>
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-paper/60">{journey.sub}</p>
         </Section>
 
         <Section id="fluxo" eyebrow={commercial.flowEyebrow} title={commercial.flowTitle} text={commercial.flowText}>
@@ -255,6 +258,7 @@ export default function PartnersPage() {
               <article key={product.title}>
                 <h3 className="font-serif text-3xl">{product.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-paper/70">{product.text}</p>
+                <p className="mt-3 text-sm font-semibold leading-7 text-paper">{product.price}</p>
                 <a href={localizedPath(product.href, locale)} className="mt-5 inline-flex text-xs font-black uppercase tracking-[0.16em] text-gold">
                   {product.cta}
                 </a>
@@ -280,21 +284,10 @@ export default function PartnersPage() {
           </ul>
         </Section>
 
-        <Section id="formularios" eyebrow={copy.pathsEyebrow} title={copy.pathsTitle}>
-          <div className="mt-6 grid gap-12">
-            <div>
-              <h3 className="font-serif text-2xl">{copy.affiliateCta}</h3>
-              <PartnerForm id="form-afiliado" category="affiliate" copy={copy} locale={locale} />
-            </div>
-            <div>
-              <h3 className="font-serif text-2xl">{copy.leaderCta}</h3>
-              <PartnerForm id="form-lider" category="leader" copy={copy} locale={locale} extra={["experience"]} />
-            </div>
-            <div>
-              <h3 className="font-serif text-2xl">{copy.economicCta}</h3>
-              <p className="mt-2 max-w-3xl text-xs leading-6 text-paper/45">{copy.economicNote}</p>
-              <PartnerForm id="form-economico" category="economic" copy={copy} locale={locale} extra={["presentation"]} />
-            </div>
+        <Section id="formularios" eyebrow={journey.eyebrow} title={journey.cta}>
+          <p className="mt-4 max-w-3xl text-sm leading-7 text-paper/65">{journey.sub}</p>
+          <div className="mt-6">
+            <PartnerForm id="form-afiliado" category="affiliate" copy={copy} locale={locale} />
           </div>
         </Section>
 

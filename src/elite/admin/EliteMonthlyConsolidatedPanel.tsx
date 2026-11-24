@@ -59,7 +59,7 @@ export function EliteMonthlyConsolidatedPanel({
     return (
       <section className="space-y-3 rounded-xl border border-line/12 p-4 sm:p-6">
         <h3 className="text-sm font-bold uppercase tracking-wider text-gold">{title}</h3>
-        <p className="text-sm text-paper/45">Sem meses consolidados — salve operações para recalcular automaticamente.</p>
+        <p className="text-sm text-paper/45">Sem meses consolidados, salve operações para recalcular automaticamente.</p>
       </section>
     );
   }

@@ -1,4 +1,4 @@
-/** 日本語 — Eliteレポートハブ */
+/** 日本語, Eliteレポートハブ */
 export const eliteReportCopyJa = {
   label: "Elite履歴",
   heroTitle: "8年間のWhatsAppライブシグナル",

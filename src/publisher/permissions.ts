@@ -15,7 +15,7 @@ export function canManageUsers(role: PublisherRole) {
   return role === "admin";
 }
 
-/** VI Administrador — telemetria e relatórios de tráfego. */
+/** VI Administrador, telemetria e relatórios de tráfego. */
 export function canViewSiteAnalytics(role: PublisherRole) {
   return role === "admin";
 }

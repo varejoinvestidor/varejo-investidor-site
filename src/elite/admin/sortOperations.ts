@@ -56,7 +56,7 @@ export function sortAdminOperations(rows: EliteOperationRow[]): EliteOperationRo
   });
 }
 
-/** Últimos fechados públicos — prioriza sinais #4416+ (nº global) em vez de datas corrompidas. */
+/** Últimos fechados públicos, prioriza sinais #4416+ (nº global) em vez de datas corrompidas. */
 export function selectRecentClosedPublic(ops: EliteOperationRow[], limit = 12): EliteOperationRow[] {
   const closed = ops.filter((o) => o.status === "closed" && o.show_public);
   const recentNumbered = closed.filter((o) => (o.signal_number ?? 0) > 4415);

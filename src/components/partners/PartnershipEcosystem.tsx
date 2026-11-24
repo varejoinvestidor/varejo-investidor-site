@@ -4,12 +4,19 @@ import { useRef, useState } from "react";
 import type { CommercialCopy } from "../../partners/commercial";
 import styles from "./ecosystem.module.css";
 
-export function PartnershipEcosystem({ copy }: { copy: CommercialCopy }) {
-  const [active, setActive] = useState(3);
+export function PartnershipEcosystem({
+  copy,
+  layers,
+}: {
+  copy: CommercialCopy;
+  layers?: CommercialCopy["layers"];
+}) {
+  const items = layers ?? copy.layers;
+  const [active, setActive] = useState(items.length - 1);
   const [rotation, setRotation] = useState({ x: 58, y: -28 });
   const [zoom, setZoom] = useState(1);
   const drag = useRef<{ x: number; y: number; rx: number; ry: number } | null>(null);
-  const layer = copy.layers[active];
+  const layer = items[active] ?? items[0];
 
   function onPointerDown(event: React.PointerEvent<HTMLDivElement>) {
     if (window.matchMedia("(max-width: 767px), (prefers-reduced-motion: reduce)").matches) return;
@@ -28,7 +35,7 @@ export function PartnershipEcosystem({ copy }: { copy: CommercialCopy }) {
   }
 
   return (
-    <div className={styles.stage}>
+    <div className={`${styles.stage} partners-eco-stage`}>
       <div>
         <div
           className={styles.viewport}
@@ -43,7 +50,7 @@ export function PartnershipEcosystem({ copy }: { copy: CommercialCopy }) {
             style={{ transform: `rotateX(${rotation.x}deg) rotateZ(${rotation.y}deg) scale(${zoom})` }}
           >
             <div className={styles.spine} />
-            {copy.layers.map((item, index) => (
+            {items.map((item, index) => (
               <button
                 key={item.title}
                 type="button"
@@ -71,7 +78,7 @@ export function PartnershipEcosystem({ copy }: { copy: CommercialCopy }) {
       </div>
       <aside className={styles.panel} aria-live="polite">
         <div className={styles.tabs} role="tablist" aria-label={copy.layerLabel}>
-          {copy.layers.map((item, index) => (
+          {items.map((item, index) => (
             <button key={item.kicker} type="button" aria-pressed={active === index} onClick={() => setActive(index)}>
               {item.kicker}
             </button>

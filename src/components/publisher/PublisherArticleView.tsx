@@ -13,7 +13,8 @@ import { publisherArticleUrl } from "../../publisher/public/queries";
 import { getSiteSocialLinksForLanguage, socialFollowLabel } from "../../config/siteSocialLinks";
 import { ArticleBannerBlock, PublisherArticleBanners } from "./PublisherArticleBanners";
 import { ArticleHeroVideo } from "./ArticleHeroVideo";
-import { hasArticleVideo } from "../../publisher/types/video";
+import { hasArticleVideo, youtubePosterUrl } from "../../publisher/types/video";
+import { localizedPath } from "../../i18n/routing";
 
 export function PublisherArticleView({
   article,
@@ -182,6 +183,33 @@ export function PublisherArticleView({
               <div className="mx-auto max-w-3xl">{articleMain}</div>
             </section>
           ) : null}
+
+          <section className="border-t border-gold/[0.14] px-5 py-10 md:px-8">
+            <div className="mx-auto flex max-w-5xl flex-wrap gap-3">
+              {(pageLang === "en"
+                ? [
+                    ["Training", localizedPath("/educacao", lang)],
+                    ["Elite Research", localizedPath("/sinais", lang)],
+                    ["Gold market", localizedPath("/ouro", lang)],
+                  ]
+                : pageLang === "es"
+                  ? [
+                      ["Formación", localizedPath("/educacao", lang)],
+                      ["Research Elite", localizedPath("/sinais", lang)],
+                      ["Mercado del oro", localizedPath("/ouro", lang)],
+                    ]
+                  : [
+                      ["Formação", localizedPath("/educacao", lang)],
+                      ["Research Elite", localizedPath("/sinais", lang)],
+                      ["Mercado do ouro", localizedPath("/ouro", lang)],
+                    ]
+              ).map(([label, href]) => (
+                <Link key={href} href={href} className="border border-gold/30 px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-gold">
+                  {label}
+                </Link>
+              ))}
+            </div>
+          </section>
 
           {related.length ? (
             <section className="border-t border-gold/[0.14] px-5 py-14 md:px-8">

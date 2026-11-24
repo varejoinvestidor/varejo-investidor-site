@@ -1,4 +1,4 @@
-/** Tom curto estilo notificação (Web Audio — sem arquivo externo). */
+/** Tom curto estilo notificação (Web Audio, sem arquivo externo). */
 export function playWhatsAppNotification() {
   if (typeof window === "undefined") return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

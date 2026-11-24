@@ -14,10 +14,10 @@ export function resolveSiteTheme(pref: SiteThemePreference): SiteThemeResolved {
 }
 
 export function readSiteThemePreference(): SiteThemePreference {
-  if (typeof window === "undefined") return "system";
+  if (typeof window === "undefined") return "light";
   const stored = window.localStorage.getItem(SITE_THEME_STORAGE_KEY);
   if (stored === "light" || stored === "dark" || stored === "system") return stored;
-  return "system";
+  return "light";
 }
 
 export function applySiteThemeToDocument(pref: SiteThemePreference) {
@@ -31,4 +31,4 @@ export function applySiteThemeToDocument(pref: SiteThemePreference) {
   if (meta) meta.setAttribute("content", resolved === "light" ? "#faf8f5" : "#030303");
 }
 
-export const SITE_THEME_BOOT_SCRIPT = `(function(){try{if(/^\\/admin(\\/|$)/.test(location.pathname))return;var k="varejo_site_theme";var p=localStorage.getItem(k)||"system";var r=p;if(p==="system")r=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-site-theme",r);document.documentElement.setAttribute("data-site-theme-pref",p);document.documentElement.style.colorScheme=r;}catch(e){}})();`;
+export const SITE_THEME_BOOT_SCRIPT = `(function(){try{if(/^\\/admin(\\/|$)/.test(location.pathname))return;var k="varejo_site_theme";var p=localStorage.getItem(k)||"light";var r=p;if(p==="system")r=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-site-theme",r);document.documentElement.setAttribute("data-site-theme-pref",p);document.documentElement.style.colorScheme=r;}catch(e){}})();`;

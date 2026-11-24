@@ -1,4 +1,4 @@
-/** Setembro/2022 — planilha operacional Elite (entrada, SL, TP, pips). */
+/** Setembro/2022, planilha operacional Elite (entrada, SL, TP, pips). */
 import { computeSignalPips } from "../elite/pips";
 import type { HubMonthlyReport, HubOperation } from "../elite/mapToHub";
 

@@ -34,6 +34,9 @@ export function FormigaChannelBanner({ language = "pt", href: hrefProp, classNam
       language={language}
       trackEvent="canal_formiga_banner_click"
       accent="rise"
+      imageStyle="scene"
+      imageObjectPosition="center 42%"
+      imageScale={1}
       className={className}
       {...display}
     />

@@ -24,13 +24,13 @@ const formigaPt: LevelJourneyCopy = {
   eyebrow: "Bioma Formiga",
   title: "Resiliência coletiva, rotina e acúmulo silencioso",
   intro:
-    "No formigueiro, sobrevivência é cooperativa: cada indivíduo cumpre papel mínimo, mas o sistema inteiro move montanhas grão a grão. O Nível Formiga espelha essa lógica no mercado — construir base antes de buscar altitude.",
+    "No formigueiro, sobrevivência é cooperativa: cada indivíduo cumpre papel mínimo, mas o sistema inteiro move montanhas grão a grão. O Nível Formiga espelha essa lógica no mercado, construir base antes de buscar altitude.",
   lifeTitle: "Vida no ecossistema",
   lifeText:
     "Formigas constroem túneis, estoques e rotas previsíveis. Não disputam o topo do predador: garantem água, alimento e defesa. No investidor, isso se traduz em organização patrimonial, reserva de emergência e primeiros contatos educados com mercado, sem alavancagem.",
   behaviorTitle: "Comportamento no mercado",
   behaviorText:
-    "Paciência operacional: registrar gastos, definir tamanho de posição micro, evitar “atalhos” que prometem retorno sem processo. Comportamento formiga é repetir o certo em dias chatos — não reagir a cada manchete.",
+    "Paciência operacional: registrar gastos, definir tamanho de posição micro, evitar “atalhos” que prometem retorno sem processo. Comportamento formiga é repetir o certo em dias chatos, não reagir a cada manchete.",
   environmentTitle: "Ambiente ideal",
   environmentText:
     "Ambientes húmidos e protegidos, longe de predadores diretos. Para o investidor: horários de estudo fixos, fontes confiáveis, conta demo ou microcapital, e um mapa claro de metas de 12 a 24 meses.",
@@ -50,7 +50,7 @@ const formigaPt: LevelJourneyCopy = {
   ],
   nextTitle: "Próximo bioma: Nível Lobo",
   nextTeaser:
-    "Quando a base está organizada, o investidor precisa de coordenação de manada — leitura de contexto, sessões de mercado e gestão de risco em regime. O Lobo trabalha em grupo, mas com hierarquia clara.",
+    "Quando a base está organizada, o investidor precisa de coordenação de manada, leitura de contexto, sessões de mercado e gestão de risco em regime. O Lobo trabalha em grupo, mas com hierarquia clara.",
   nextCta: "Conhecer Nível Lobo",
 };
 
@@ -58,13 +58,13 @@ const loboPt: LevelJourneyCopy = {
   eyebrow: "Bioma Lobo",
   title: "Coordenação, caça tática e leitura de território",
   intro:
-    "Lobos caçam em matilha: comunicação, posicionamento e paciência até a janela certa. O Nível Lobo forma o operador que entende sessão, liquidez e correlação — sempre com stop e tamanho definidos.",
+    "Lobos caçam em matilha: comunicação, posicionamento e paciência até a janela certa. O Nível Lobo forma o operador que entende sessão, liquidez e correlação, sempre com stop e tamanho definidos.",
   lifeTitle: "Vida no ecossistema",
   lifeText:
     "Território amplo, fronteiras disputadas, presas esquivas. A matilha não vence por força bruta isolada, mas por sincronia. No mercado: operar janelas de liquidez, respeitar calendário macro e não forçar trade fora do plano.",
   behaviorTitle: "Comportamento no mercado",
   behaviorText:
-    "Executar setups com critério, aceitar dias sem operação e proteger capital antes de buscar multiplicador. Comportamento lobo é assertivo sem euforia — cortar perda rápido, deixar ganho respirar dentro de regra.",
+    "Executar setups com critério, aceitar dias sem operação e proteger capital antes de buscar multiplicador. Comportamento lobo é assertivo sem euforia, cortar perda rápido, deixar ganho respirar dentro de regra.",
   environmentTitle: "Ambiente ideal",
   environmentText:
     "Florestas abertas, trilhas conhecidas, vento a favor para farejar risco. Ambiente do trader: plataforma estável, feed de notícias filtrado, horários de Londres/Nova York compreendidos e playbook escrito.",
@@ -84,7 +84,7 @@ const loboPt: LevelJourneyCopy = {
   ],
   nextTitle: "Próximo bioma: Nível Harpia",
   nextTeaser:
-    "Do chão da mata ao dossel: a Harpia enxerga o mapa inteiro. O último estágio integra macro, geopolítica, alocação e visão patrimonial — menos micro-ruído, mais arquitetura de longo prazo.",
+    "Do chão da mata ao dossel: a Harpia enxerga o mapa inteiro. O último estágio integra macro, geopolítica, alocação e visão patrimonial, menos micro-ruído, mais arquitetura de longo prazo.",
   nextCta: "Conhecer Nível Harpia",
 };
 
@@ -153,7 +153,7 @@ const formigaEn: LevelJourneyCopy = {
   ],
   nextTitle: "Next biome: Lobo Level",
   nextTeaser:
-    "When the base is organized, the investor needs pack coordination — context, sessions and risk regime. Lobo works in a group with clear hierarchy.",
+    "When the base is organized, the investor needs pack coordination, context, sessions and risk regime. Lobo works in a group with clear hierarchy.",
   nextCta: "Explore Lobo Level",
 };
 
@@ -183,7 +183,7 @@ const loboEn: LevelJourneyCopy = {
     "Mixing institutional analysis with social memes.",
   ],
   nextTitle: "Next biome: Harpia Level",
-  nextTeaser: "From forest floor to canopy: Harpia sees the whole map — macro, geopolitics and allocation.",
+  nextTeaser: "From forest floor to canopy: Harpia sees the whole map, macro, geopolitics and allocation.",
   nextCta: "Explore Harpia Level",
 };
 

@@ -178,13 +178,13 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
             </button>
           ) : null}
 
-          <div className="mt-10 hidden gap-4 md:flex">
+          <div className="language-gate-mascot-frame mt-10 hidden md:block">
             <Image
               src="/characters/varejo-investidor-personagens.png"
               alt="Formiga, Lobo e Harpia, personagens oficiais Varejo Investidor"
               width={640}
               height={360}
-              className="h-auto w-full max-w-md opacity-90"
+              className="language-gate-mascot h-auto w-full max-w-md"
               priority
             />
           </div>
@@ -205,7 +205,7 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
                 width={640}
                 height={360}
                 sizes="(max-width: 640px) 280px, 312px"
-                className="language-gate-mobile-mascots-image relative mx-auto h-auto w-full object-contain opacity-[0.94]"
+                className="language-gate-mascot language-gate-mobile-mascots-image relative mx-auto h-auto w-full object-contain"
                 priority
               />
             </div>
@@ -246,7 +246,7 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
                   >
                     <LocaleFlagIcon locale={item.locale} className="h-4 w-6 shrink-0 overflow-hidden rounded-[3px] shadow-[0_0_0_1px_rgba(255,255,255,0.12)]" />
                     <span className="min-w-0 flex-1">
-                      <span className="flex items-center gap-2">
+                      <span className="language-gate-name-row flex flex-wrap items-center gap-2">
                         <span className="language-gate-native-name block truncate font-serif text-lg tracking-[-0.02em]">
                           {item.nativeName}
                         </span>

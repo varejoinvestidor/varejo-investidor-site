@@ -98,11 +98,11 @@ const HINTS: Record<MarketSlug, Partial<Record<SceneKey, { pt: string; en: strin
   forex: {
     panorama: {
       pt: "Moedas giram em torno do dólar e do euro: é o maior mercado do mundo, 24 horas por dia.",
-      en: "Currencies orbit around major hubs — the FX market trades 24 hours a day.",
+      en: "Currencies orbit around major hubs, the FX market trades 24 hours a day.",
     },
     sessions: {
       pt: "Sydney abre, depois Londres e Nova York: a liquidez “acende” conforme o sol passa pelo planeta.",
-      en: "Sydney, then London, then New York — liquidity lights up as the sun moves.",
+      en: "Sydney, then London, then New York, liquidity lights up as the sun moves.",
     },
     participants: {
       pt: "Bancos, empresas e fundos trocam moedas; corretoras conectam o varejo a esse fluxo.",
@@ -113,8 +113,8 @@ const HINTS: Record<MarketSlug, Partial<Record<SceneKey, { pt: string; en: strin
       en: "Each pair (EUR/USD, GBP/JPY…) prices one economy against another.",
     },
     drivers: {
-      pt: "Juros, inflação e notícias empurram o câmbio — como vento mudando a direção de barcos.",
-      en: "Rates, inflation and news push FX — like wind shifting boats.",
+      pt: "Juros, inflação e notícias empurram o câmbio, como vento mudando a direção de barcos.",
+      en: "Rates, inflation and news push FX, like wind shifting boats.",
     },
     indicators: {
       pt: "Relatórios de emprego, CPI e discursos de bancos centrais movem sessões inteiras.",
@@ -127,8 +127,8 @@ const HINTS: Record<MarketSlug, Partial<Record<SceneKey, { pt: string; en: strin
   },
   acoes: {
     panorama: {
-      pt: "Empresas captam capital; investidores compram pedaços do negócio — isso é o mercado de ações.",
-      en: "Companies raise capital; investors buy slices of the business — that is the stock market.",
+      pt: "Empresas captam capital; investidores compram pedaços do negócio, isso é o mercado de ações.",
+      en: "Companies raise capital; investors buy slices of the business, that is the stock market.",
     },
     how: {
       pt: "Ordens de compra e venda se encontram no livro; o preço nasce do equilíbrio entre as duas.",
@@ -139,8 +139,8 @@ const HINTS: Record<MarketSlug, Partial<Record<SceneKey, { pt: string; en: strin
       en: "Exchanges, asset managers and retail share the tape under distinct rules.",
     },
     instruments: {
-      pt: "ON dá voto; PN pode priorizar dividendo — o tipo de ação muda seus direitos.",
-      en: "Common shares vote; preferred may prioritize dividends — type defines rights.",
+      pt: "ON dá voto; PN pode priorizar dividendo, o tipo de ação muda seus direitos.",
+      en: "Common shares vote; preferred may prioritize dividends, type defines rights.",
     },
     drivers: {
       pt: "Lucros esperados + juros globais redesenham o valuation a cada trimestre.",
@@ -151,16 +151,16 @@ const HINTS: Record<MarketSlug, Partial<Record<SceneKey, { pt: string; en: strin
       en: "EPS, margins and PMIs show whether company and economy are heating up.",
     },
     opportunity: {
-      pt: "Estratégias misturam valor, crescimento e dividendos — com tamanho de posição disciplinado.",
-      en: "Strategies blend value, growth and dividends — with disciplined sizing.",
+      pt: "Estratégias misturam valor, crescimento e dividendos, com tamanho de posição disciplinado.",
+      en: "Strategies blend value, growth and dividends, with disciplined sizing.",
     },
     risk: {
       pt: "Drawdowns coletivos derrubam até bons negócios; diversificar reduz choque idiossincrático.",
       en: "Broad drawdowns hit good names too; diversification dampens idiosyncratic shock.",
     },
     sectors: {
-      pt: "Setores sobem e descem em ondas — tecnologia, energia, bancos não movem juntos para sempre.",
-      en: "Sectors rise in waves — tech, energy and banks do not move in lockstep forever.",
+      pt: "Setores sobem e descem em ondas, tecnologia, energia, bancos não movem juntos para sempre.",
+      en: "Sectors rise in waves, tech, energy and banks do not move in lockstep forever.",
     },
   },
   etfs: {
@@ -191,8 +191,8 @@ const HINTS: Record<MarketSlug, Partial<Record<SceneKey, { pt: string; en: strin
       en: "Gold is metal plus historical reserve: it shines when real rates fall or geopolitics spike.",
     },
     how: {
-      pt: "Spot, futuros e ETFs são vias diferentes do mesmo lastro — cada uma com custo e custódia.",
-      en: "Spot, futures and ETFs are different rails to the same exposure — each with cost and custody.",
+      pt: "Spot, futuros e ETFs são vias diferentes do mesmo lastro, cada uma com custo e custódia.",
+      en: "Spot, futures and ETFs are different rails to the same exposure, each with cost and custody.",
     },
     drivers: {
       pt: "Dólar forte pressiona o metal; juros reais altos aumentam o custo de oportunidade.",
@@ -203,8 +203,8 @@ const HINTS: Record<MarketSlug, Partial<Record<SceneKey, { pt: string; en: strin
       en: "Physical bar, backed ETF, miner equity: three distinct risk profiles.",
     },
     risk: {
-      pt: "Ouro também lateraliza por anos — não é garantia automática de proteção.",
-      en: "Gold can drift for years — not an automatic hedge.",
+      pt: "Ouro também lateraliza por anos, não é garantia automática de proteção.",
+      en: "Gold can drift for years, not an automatic hedge.",
     },
   },
   petroleo: {
@@ -231,8 +231,8 @@ const HINTS: Record<MarketSlug, Partial<Record<SceneKey, { pt: string; en: strin
   },
   commodities: {
     panorama: {
-      pt: "Soja, cobre, gás e milho alimentam a economia real — antes do lucro da empresa existe a matéria-prima.",
-      en: "Soy, copper, gas and corn feed the real economy — raw materials come before corporate profits.",
+      pt: "Soja, cobre, gás e milho alimentam a economia real, antes do lucro da empresa existe a matéria-prima.",
+      en: "Soy, copper, gas and corn feed the real economy, raw materials come before corporate profits.",
     },
     how: {
       pt: "Preço = oferta (clima, mina, refinaria) encontrando demanda (China, EUA, Europa).",
@@ -247,8 +247,8 @@ const HINTS: Record<MarketSlug, Partial<Record<SceneKey, { pt: string; en: strin
       en: "Energy links oil, gas and power in the global mix.",
     },
     metals: {
-      pt: "Cobre e minério de ferro antecipam construção e industrial — são termômetro da China.",
-      en: "Copper and iron ore anticipate construction — a China activity gauge.",
+      pt: "Cobre e minério de ferro antecipam construção e industrial, são termômetro da China.",
+      en: "Copper and iron ore anticipate construction, a China activity gauge.",
     },
     logistics: {
       pt: "Porto, frete marítimo e dólar decidem se a commodity chega cara ou barata no importador.",

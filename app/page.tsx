@@ -1792,7 +1792,7 @@ export default function Home() {
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           variants={fadeUp}
-          className="relative mx-auto max-w-[1280px] overflow-hidden border border-gold/[0.18] bg-white/[0.025] p-6 shadow-fine md:p-9"
+          className="home-flow-panel relative mx-auto max-w-[1280px] overflow-hidden border border-gold/[0.18] bg-white/[0.025] p-6 shadow-fine md:p-9"
         >
           <div className="absolute inset-0 terminal-grid opacity-20" />
           <div className="absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-gold/[0.07] blur-3xl" />
@@ -2125,7 +2125,7 @@ export default function Home() {
         </motion.div>
       </section>
 
-      <section className="px-5 py-12 md:px-8 md:py-14 lg:px-12 xl:px-16">
+      <section className="home-channel-section px-5 py-12 md:px-8 md:py-14 lg:px-12 xl:px-16">
         <div className="mx-auto max-w-[1280px]">
           <FormigaChannelBanner language={locale} href={formigaHref} />
         </div>

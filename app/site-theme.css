@@ -388,6 +388,89 @@ html[data-site-theme="light"] .site-search-result-desc {
   color: #5c554c !important;
 }
 
+select option {
+  background-color: #ffffff;
+  color: #1a1612;
+}
+
+html[data-site-theme="light"] .partners-eco-stage,
+html[data-site-theme="light"] .partners-eco-stage h2,
+html[data-site-theme="light"] .partners-eco-stage h3,
+html[data-site-theme="light"] .partners-eco-stage p,
+html[data-site-theme="light"] .partners-eco-stage li,
+html[data-site-theme="light"] .partners-eco-stage span,
+html[data-site-theme="light"] .partners-eco-stage strong,
+html[data-site-theme="light"] .partners-eco-stage button {
+  color: #f4f0e8 !important;
+}
+
+html[data-site-theme="light"] .partners-eco-stage strong,
+html[data-site-theme="light"] .partners-eco-stage button[aria-pressed="true"] {
+  color: #e6c98a !important;
+}
+
+.partner-form {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.partner-label,
+.partner-consent {
+  color: rgba(244, 239, 230, 0.86);
+}
+
+.partner-field {
+  background: rgba(0, 0, 0, 0.45);
+  color: #f7f3eb;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.partner-field:focus {
+  border-color: #b8892d;
+}
+
+html[data-site-theme="light"] .partner-form {
+  background: #ffffff !important;
+  border-color: #cfc6b8 !important;
+  box-shadow: 0 10px 28px rgba(22, 19, 15, 0.06);
+}
+
+html[data-site-theme="light"] .partner-label,
+html[data-site-theme="light"] .partner-consent,
+html[data-site-theme="light"] form label {
+  color: #1c1915 !important;
+}
+
+html[data-site-theme="light"] input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+html[data-site-theme="light"] textarea,
+html[data-site-theme="light"] select,
+html[data-site-theme="light"] .partner-field {
+  background: #ffffff !important;
+  color: #1a1612 !important;
+  border-color: #8d8272 !important;
+  caret-color: #1a1612;
+}
+
+html[data-site-theme="light"] input[type="checkbox"] {
+  accent-color: #7a5518;
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (max-width: 767px) {
+  .partner-form {
+    padding: 1rem;
+  }
+
+  .site-theme-toggle-inner {
+    flex-wrap: wrap;
+  }
+
+  .institutional-footer .footer-language-grid .site-theme-toggle-btn {
+    min-height: 44px;
+  }
+}
+
 @media (max-width: 768px) {
   html[data-site-theme="light"],
   html[data-site-theme="light"] body {
@@ -447,4 +530,162 @@ html[data-site-theme="light"] .site-search-result-desc {
     background: #faf8f5 !important;
     color: #16130f !important;
   }
+}
+
+/* A página de idiomas permanece escura para a arte dos personagens, que tem fundo preto. */
+html[data-site-theme="light"] .language-gate,
+html[data-site-theme="light"] .language-gate section {
+  background: #030303 !important;
+  background-image: none !important;
+  color: #f4f0e8 !important;
+}
+
+html[data-site-theme="light"] .language-gate h1,
+html[data-site-theme="light"] .language-gate h2,
+html[data-site-theme="light"] .language-gate p,
+html[data-site-theme="light"] .language-gate .font-serif {
+  color: #f4f0e8 !important;
+}
+
+html[data-site-theme="light"] .language-gate .text-gold,
+html[data-site-theme="light"] .language-gate [class*="text-gold"] {
+  color: #e6c98a !important;
+}
+
+html[data-site-theme="light"] .language-gate .bg-ink {
+  background-color: #0c0c0c !important;
+  color: #e6c98a !important;
+}
+
+html[data-site-theme="light"] .language-gate-panel {
+  background: rgba(5, 5, 5, 0.92) !important;
+  color: #f4f0e8 !important;
+}
+
+html[data-site-theme="light"] .language-gate-option {
+  background-color: rgba(244, 240, 232, 0.03) !important;
+  color: #f4f0e8 !important;
+}
+
+html[data-site-theme="light"] .language-gate-mascot {
+  background: transparent !important;
+  mix-blend-mode: normal !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+/* Mobile claro: o bloco escuro de globals.css pinta caixas de preto e títulos de preto. */
+@media (max-width: 768px) {
+  html[data-site-theme="light"] .hero-stat-card,
+  html[data-site-theme="light"] .home-flow-panel,
+  html[data-site-theme="light"] div[class*="border"][class*="bg-white"],
+  html[data-site-theme="light"] div[class*="border"][class*="bg-paper"] {
+    background: #ffffff !important;
+    background-image: none !important;
+    border-color: #d8d0c4 !important;
+    box-shadow: 0 8px 22px rgba(22, 19, 15, 0.06) !important;
+    color: #16130f !important;
+  }
+
+  html[data-site-theme="light"] .hero-stat-card p,
+  html[data-site-theme="light"] .home-flow-panel h2,
+  html[data-site-theme="light"] .home-flow-panel h3,
+  html[data-site-theme="light"] .home-flow-panel p {
+    color: #1a1612 !important;
+  }
+
+  html[data-site-theme="light"] .hero-stat-card .text-gold,
+  html[data-site-theme="light"] .home-flow-panel .text-gold {
+    color: #7a5518 !important;
+  }
+
+  html[data-site-theme="light"] .text-gold,
+  html[data-site-theme="light"] [class*="text-gold"] {
+    color: #7a5518 !important;
+  }
+
+  html[data-site-theme="light"] .mobile-drawer-brand,
+  html[data-site-theme="light"] .mobile-drawer-brand strong,
+  html[data-site-theme="light"] .mobile-drawer-brand > span {
+    color: #16130f !important;
+  }
+
+  html[data-site-theme="light"] .mobile-drawer-close span {
+    background: #16130f !important;
+  }
+
+  html[data-site-theme="light"] .mobile-drawer-language {
+    background: #faf8f5 !important;
+    border-top-color: #e5ddd2 !important;
+  }
+
+  html[data-site-theme="light"] .mobile-drawer-language > button,
+  html[data-site-theme="light"] .mobile-drawer-language > button span {
+    color: #16130f !important;
+  }
+
+  html[data-site-theme="light"] .mobile-drawer-language > button > span:last-child span {
+    color: #7a5518 !important;
+  }
+
+  html[data-site-theme="light"] .mobile-drawer-language .language-switcher {
+    background: #ffffff !important;
+    border-top-color: #e5ddd2 !important;
+  }
+
+  html[data-site-theme="light"] .mobile-drawer-language .language-option:not([aria-pressed="true"]) {
+    background: #ffffff !important;
+    color: #16130f !important;
+    border-color: #e5ddd2 !important;
+  }
+
+  html[data-site-theme="light"] .mobile-drawer-actions {
+    background: #faf8f5 !important;
+    border-top-color: #e5ddd2 !important;
+  }
+
+  html[data-site-theme="light"] .mobile-drawer-actions a {
+    background: #ffffff !important;
+    color: #16130f !important;
+    border-color: #c9a24a !important;
+  }
+
+  html[data-site-theme="light"] .mobile-drawer-actions a.is-primary {
+    background: #c9a24a !important;
+    color: #1a1206 !important;
+  }
+}
+
+/* O banner de canal permanece uma peça escura: a arte tem fundo preto. */
+html[data-site-theme="light"] .channel-split-banner,
+html[data-site-theme="light"] .channel-split-banner.bg-ink {
+  background: #070707 !important;
+  background-color: #070707 !important;
+  color: #f4f0e8 !important;
+}
+
+html[data-site-theme="light"] .channel-split-media {
+  background: #070707 !important;
+}
+
+html[data-site-theme="light"] .channel-split-copy {
+  background: linear-gradient(180deg, rgba(8, 12, 11, 0.15) 0%, #070707 38%) !important;
+  color: #f4f0e8 !important;
+}
+
+html[data-site-theme="light"] .channel-split-banner h3,
+html[data-site-theme="light"] .channel-split-banner .font-serif,
+html[data-site-theme="light"] .channel-split-copy p {
+  color: #f4f0e8 !important;
+}
+
+html[data-site-theme="light"] .channel-split-banner .text-gold,
+html[data-site-theme="light"] .channel-split-banner [class*="text-gold"] {
+  color: #e6c98a !important;
+}
+
+html[data-site-theme="light"] .channel-split-cta {
+  background: #c9a24a !important;
+  color: #1a1206 !important;
+  border-color: #c9a24a !important;
 }

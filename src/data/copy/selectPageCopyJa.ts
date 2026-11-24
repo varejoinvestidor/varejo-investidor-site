@@ -1,4 +1,4 @@
-/** 日本語 — Varejo Investidor Select ページ */
+/** 日本語, Varejo Investidor Select ページ */
 export const selectPageCopyJa = {
   hero: {
     tag: "グローバル資産戦略",

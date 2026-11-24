@@ -213,19 +213,48 @@
     grid-template-columns: 1fr 1fr !important;
   }
 
+  main > section.home-hero.premium-stage {
+    padding-bottom: 0.75rem !important;
+  }
+
+  main > section.home-flow-section:not(.premium-stage) {
+    padding-top: 0.85rem !important;
+    padding-bottom: 2.5rem !important;
+  }
+
+  main > section.home-channel-section:not(.premium-stage) {
+    padding-top: 0.85rem !important;
+    padding-bottom: 1.25rem !important;
+  }
+
+  .home-hero .hero-image-wrapper {
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+
+  .home-hero .hero-mascot-image,
+  .home-hero .hero-main-image {
+    max-height: min(18rem, 78vw) !important;
+  }
+
+  .home-flow-section {
+    padding-top: 0.75rem !important;
+    padding-bottom: 2.25rem !important;
+  }
+
   .home-hero .hero-stat-card {
-    min-height: auto;
-    border: none !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-    padding: 0.25rem 0 !important;
+    min-height: 5.25rem !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0.85rem 0.75rem !important;
   }
 
   .home-hero .hero-stat-card p:first-child {
     font-size: clamp(1.35rem, 5.4vw, 1.65rem) !important;
-    line-height: 1.12 !important;
+    line-height: 1.15 !important;
     letter-spacing: -0.035em;
+    overflow: visible !important;
   }
 
   .home-hero .hero-stat-card p:last-child {

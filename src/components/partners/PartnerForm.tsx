@@ -54,84 +54,84 @@ export function PartnerForm({ id, category, copy, locale, extra = [] }: Props) {
     }
   }
 
-  const field = "mt-1 w-full border border-white/15 bg-black/40 px-3 py-3 text-sm text-paper outline-none focus:border-gold/50";
+  const field = "partner-field mt-1 w-full border px-3 py-3 text-sm outline-none";
 
   return (
-    <form id={id} onSubmit={onSubmit} className="mt-8 grid gap-4 border border-white/10 bg-black/20 p-5 md:p-6">
+    <form id={id} onSubmit={onSubmit} className="partner-form mt-8 grid gap-4 border p-5 md:p-6">
       <input type="text" name="company_site" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <div className="grid gap-4 md:grid-cols-2">
-        <label className="text-xs uppercase tracking-[0.16em] text-paper/55">
+        <label className="partner-label text-[11px] font-bold uppercase tracking-[0.14em]">
           {f.name}
           <input name="name" required className={field} />
         </label>
-        <label className="text-xs uppercase tracking-[0.16em] text-paper/55">
+        <label className="partner-label text-[11px] font-bold uppercase tracking-[0.14em]">
           {f.email}
           <input name="email" type="email" required className={field} />
         </label>
-        <label className="text-xs uppercase tracking-[0.16em] text-paper/55">
+        <label className="partner-label text-[11px] font-bold uppercase tracking-[0.14em]">
           {f.country}
           <input name="country" required className={field} />
         </label>
-        <label className="text-xs uppercase tracking-[0.16em] text-paper/55">
+        <label className="partner-label text-[11px] font-bold uppercase tracking-[0.14em]">
           {f.language}
           <input name="language" required defaultValue={locale} className={field} />
         </label>
         {extra.includes("city") ? (
-          <label className="text-xs uppercase tracking-[0.16em] text-paper/55">
+          <label className="partner-label text-[11px] font-bold uppercase tracking-[0.14em]">
             {f.city}
             <input name="city" required className={field} />
           </label>
         ) : null}
         {extra.includes("specialty") ? (
-          <label className="text-xs uppercase tracking-[0.16em] text-paper/55 md:col-span-2">
+          <label className="partner-label text-[11px] font-bold uppercase tracking-[0.14em] md:col-span-2">
             {f.specialty}
             <input name="specialty" required className={field} />
           </label>
         ) : null}
       </div>
       {extra.includes("experience") ? (
-        <label className="text-xs uppercase tracking-[0.16em] text-paper/55">
+        <label className="partner-label text-[11px] font-bold uppercase tracking-[0.14em]">
           {f.experience}
           <textarea name="experience" required rows={3} className={field} />
         </label>
       ) : null}
       {extra.includes("history") ? (
-        <label className="text-xs uppercase tracking-[0.16em] text-paper/55">
+        <label className="partner-label text-[11px] font-bold uppercase tracking-[0.14em]">
           {f.history}
           <textarea name="history" required rows={3} className={field} />
         </label>
       ) : null}
       {extra.includes("structure") ? (
-        <label className="text-xs uppercase tracking-[0.16em] text-paper/55">
+        <label className="partner-label text-[11px] font-bold uppercase tracking-[0.14em]">
           {f.structure}
           <textarea name="structure" required rows={3} className={field} />
         </label>
       ) : null}
       {extra.includes("investment") ? (
-        <label className="text-xs uppercase tracking-[0.16em] text-paper/55">
+        <label className="partner-label text-[11px] font-bold uppercase tracking-[0.14em]">
           {f.investment}
           <input name="investment" className={field} />
         </label>
       ) : null}
       {extra.includes("proposal") ? (
-        <label className="text-xs uppercase tracking-[0.16em] text-paper/55">
+        <label className="partner-label text-[11px] font-bold uppercase tracking-[0.14em]">
           {f.proposal}
           <textarea name="proposal" required rows={4} className={field} />
         </label>
       ) : null}
       {extra.includes("links") ? (
-        <label className="text-xs uppercase tracking-[0.16em] text-paper/55">
+        <label className="partner-label text-[11px] font-bold uppercase tracking-[0.14em]">
           {f.links}
           <textarea name="links" rows={2} className={field} />
         </label>
       ) : null}
       {extra.includes("presentation") ? (
-        <label className="text-xs uppercase tracking-[0.16em] text-paper/55">
+        <label className="partner-label text-[11px] font-bold uppercase tracking-[0.14em]">
           {f.presentation}
           <textarea name="presentation" required rows={4} className={field} />
         </label>
       ) : null}
-      <label className="flex items-start gap-3 text-sm leading-6 text-paper/70">
+      <label className="partner-consent flex items-start gap-3 text-sm leading-6">
         <input name="consent" type="checkbox" required className="mt-1" />
         <span>{f.consent}</span>
       </label>

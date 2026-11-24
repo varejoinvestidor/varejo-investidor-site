@@ -371,11 +371,11 @@ function LayersScene() {
 
 const HINTS_PT: Record<ScenarioId, string> = {
   panorama: "Imagine uma rede mundial: cada ponto é uma pessoa, um validador ou uma carteira. O centro pulsa porque a rede está sempre ativa, 24 horas.",
-  blockchain: "Cada caixa é um bloco de transações. A seta mostra a ordem: mudar um bloco antigo quebraria toda a corrente — por isso é difícil fraudar.",
+  blockchain: "Cada caixa é um bloco de transações. A seta mostra a ordem: mudar um bloco antigo quebraria toda a corrente, por isso é difícil fraudar.",
   participants: "À esquerda, exchange tradicional (com banco). À direita, protocolo na blockchain (com sua carteira). Em baixo, quem guarda as chaves.",
   drivers: "A linha verde é o preço oscilando. Oferta, demanda, fluxo institucional e notícias regulatórias puxam a curva para cima ou para baixo.",
   onchain: "Barras = atividade real na blockchain (uso, mineração, DeFi). Não preveem preço, mas mostram se o ecossistema está “vivo”.",
-  defi: "Fluxo típico DeFi: você deposita, troca, busca rendimento — e pode ser liquidado se o colateral cair. Leia na ordem das setas.",
+  defi: "Fluxo típico DeFi: você deposita, troca, busca rendimento, e pode ser liquidado se o colateral cair. Leia na ordem das setas.",
   education: "Trilha segura: entender, simular, só então operar pequeno. Pula etapas = risco desnecessário.",
   risk: "O cofre é sua chave privada. Ao redor, os perigos reais: volatilidade, hacks, alavancagem e baixa liquidez.",
   layers: "De baixo para cima: energia e internet → blockchain base → escala (L2) → protocolos → aplicativos que você usa no celular.",
@@ -383,11 +383,11 @@ const HINTS_PT: Record<ScenarioId, string> = {
 
 const HINTS_EN: Record<ScenarioId, string> = {
   panorama: "A global network: each node is a person, validator or wallet. The center pulses because the network never sleeps.",
-  blockchain: "Each box is a block. Arrows show order: tampering with an old block breaks the chain — that is why fraud is hard.",
+  blockchain: "Each box is a block. Arrows show order: tampering with an old block breaks the chain, that is why fraud is hard.",
   participants: "Left: traditional exchange with banking. Right: on-chain protocol with your wallet. Bottom: who holds the keys.",
   drivers: "The green line is price swinging. Supply, demand, institutional flows and regulation pull it up or down.",
-  onchain: "Bars show real blockchain activity — not price prediction, but whether the ecosystem is active.",
-  defi: "Typical DeFi path: lend, swap, earn yield — with liquidation risk if collateral falls. Read left to right.",
+  onchain: "Bars show real blockchain activity, not price prediction, but whether the ecosystem is active.",
+  defi: "Typical DeFi path: lend, swap, earn yield, with liquidation risk if collateral falls. Read left to right.",
   education: "Safe path: learn, paper-trade, then size small. Skipping steps adds risk.",
   risk: "The vault is your private key. Around it: volatility, hacks, leverage and thin liquidity.",
   layers: "Bottom to top: power and internet → base chain → L2 scale → protocols → apps on your phone.",

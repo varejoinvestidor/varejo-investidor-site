@@ -89,7 +89,7 @@ export async function fetchStaffEliteData() {
   const raw = opError?.message ?? monthError?.message ?? null;
   const error =
     raw && (opError?.code === "PGRST205" || /could not find the table/i.test(raw))
-      ? `${raw} — execute o SQL do Relatório Elite no Supabase (botão Copiar SQL) e recarregue.`
+      ? `${raw}, execute o SQL do Relatório Elite no Supabase (botão Copiar SQL) e recarregue.`
       : raw;
 
   return {

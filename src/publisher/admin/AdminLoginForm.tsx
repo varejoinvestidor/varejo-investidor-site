@@ -20,7 +20,7 @@ function SubmitButton() {
 }
 
 const PROFILE_ERROR =
-  "Sua conta entrou, mas o perfil editorial não foi encontrado. Tente entrar de novo — corrigimos isso automaticamente.";
+  "Sua conta entrou, mas o perfil editorial não foi encontrado. Tente entrar de novo, corrigimos isso automaticamente.";
 
 export function AdminLoginForm({
   returnTo = "/admin",

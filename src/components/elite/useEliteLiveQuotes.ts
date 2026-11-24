@@ -29,7 +29,7 @@ export function useEliteLiveQuotes(assets: string[], enabled: boolean) {
         setPrices(data.prices ?? {});
         setUpdatedAt(data.updatedAt ?? new Date().toISOString());
       } catch {
-        /* cotação indisponível — mantém último valor */
+        /* cotação indisponível, mantém último valor */
       } finally {
         if (!cancelled) setLoading(false);
       }

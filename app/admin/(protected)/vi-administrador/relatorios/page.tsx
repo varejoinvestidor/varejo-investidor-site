@@ -77,7 +77,7 @@ export default async function ViAdministradorRelatoriosPage({ searchParams }: Pr
         </section>
       ) : null}
 
-      <ReportBlock title="Acesso diário" subtitle={`Granularidade dia — ${range.label}`} data={daily} grain="day" />
+      <ReportBlock title="Acesso diário" subtitle={`Granularidade dia, ${range.label}`} data={daily} grain="day" />
       <ReportBlock title="Acesso semanal" subtitle="Soma por semana (início na segunda, fuso São Paulo)" data={weekly} grain="week" />
       <ReportBlock title="Acesso mensal" subtitle="Soma por mês civil" data={monthly} grain="month" />
 

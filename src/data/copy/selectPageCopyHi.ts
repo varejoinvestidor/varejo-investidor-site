@@ -1,4 +1,4 @@
-/** हिन्दी — Varejo Investidor Select पेज */
+/** हिन्दी, Varejo Investidor Select पेज */
 export const selectPageCopyHi = {
   hero: {
     tag: "वैश्विक संपत्ति रणनीति",
@@ -171,7 +171,7 @@ export const selectSimulatorNotesHi = {
   waterfallTitle: "सिम्युलेशन को समझना",
   remunerationTitle: "प्रतिपूर्ति कैसे काम करती है",
   remunerationText:
-    "Varejo Investidor Select में दो शुल्क हैं। पहला वार्षिक 0.70% निश्चित प्रबंधन शुल्क — परिचालन निगरानी और सहयोग के लिए। दूसरा अधिशेष लाभ पर 30%, केवल 14% वार्षिक संदर्भ से ऊपर के परिणाम पर।",
+    "Varejo Investidor Select में दो शुल्क हैं। पहला वार्षिक 0.70% निश्चित प्रबंधन शुल्क, परिचालन निगरानी और सहयोग के लिए। दूसरा अधिशेष लाभ पर 30%, केवल 14% वार्षिक संदर्भ से ऊपर के परिणाम पर।",
   exampleOneTitle: "यदि संपत्ति वार्षिक 10% बढ़े",
   exampleOneText: "कोई प्रदर्शन शुल्क नहीं। केवल प्रबंधन शुल्क।",
   exampleTwoTitle: "यदि संपत्ति वार्षिक 20% बढ़े",
@@ -183,9 +183,9 @@ export const selectSimulatorNotesHi = {
 export const selectBrokerCopyHi = {
   eyebrow: "संरचना में उपयोग किए जाने वाले ब्रोकर",
   title: "खाता आपके नाम पर ही रहता है।",
-  text: "पार्टनर ब्रोकर पर खाता खोलकर Select परिचालन संरचना से जोड़ सकते हैं — पहुँच, स्वामित्व और दृश्यता आपके पास रहती है।",
+  text: "पार्टनर ब्रोकर पर खाता खोलकर Select परिचालन संरचना से जोड़ सकते हैं, पहुँच, स्वामित्व और दृश्यता आपके पास रहती है।",
   forexTitle: "FXPro",
-  forexText: "Forex, सोना, तेल, सूचकांक और वैश्विक मुद्राएँ — अंतर्राष्ट्रीय पहुँच।",
+  forexText: "Forex, सोना, तेल, सूचकांक और वैश्विक मुद्राएँ, अंतर्राष्ट्रीय पहुँच।",
   cryptoTitle: "Binance",
   cryptoText: "निगरानी और डिजिटल विविधीकरण के लिए वैश्विक क्रिप्टो पहुँच।",
   fxproButton: "FXPro खाता खोलें",

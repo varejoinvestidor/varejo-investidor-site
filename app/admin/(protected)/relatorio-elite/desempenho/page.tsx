@@ -10,7 +10,7 @@ export default async function AdminEliteDesempenhoPage() {
 
   return (
     <div className="space-y-6">
-      <h2 className="font-serif text-3xl text-paper">Relatório Elite — Desempenho</h2>
+      <h2 className="font-serif text-3xl text-paper">Relatório Elite, Desempenho</h2>
       <EliteAdminSubnav />
       <ElitePerformanceAdmin
         operations={data.operations}

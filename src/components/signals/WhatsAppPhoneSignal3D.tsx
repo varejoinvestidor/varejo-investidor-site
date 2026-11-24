@@ -12,7 +12,7 @@ type Props = {
   stopLoss: string;
   time?: string;
   className?: string;
-  /** Índice (US500) ou par Forex — afeta o cartão de trade no topo da bolha. */
+  /** Índice (US500) ou par Forex, afeta o cartão de trade no topo da bolha. */
   variant?: "forex" | "index";
   /** 0 idle · 1 notificação · 2 mensagem · 3 análise (controlado pelo demo). */
   phase?: number;

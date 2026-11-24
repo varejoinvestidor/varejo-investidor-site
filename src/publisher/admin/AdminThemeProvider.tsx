@@ -12,7 +12,7 @@ type AdminThemeContextValue = {
 const AdminThemeContext = createContext<AdminThemeContextValue | null>(null);
 
 export function AdminThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<AdminTheme>("dark");
+  const [theme, setThemeState] = useState<AdminTheme>("light");
 
   useEffect(() => {
     const stored = localStorage.getItem(ADMIN_THEME_STORAGE_KEY);

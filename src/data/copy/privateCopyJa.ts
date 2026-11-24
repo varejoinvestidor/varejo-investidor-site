@@ -1,4 +1,4 @@
-/** 日本語 — Varejo Investidor Private */
+/** 日本語, Varejo Investidor Private */
 export const jaPrivateCopy = {
   hero: {
     eyebrow: "グローバル資産レイヤー",

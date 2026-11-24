@@ -33,8 +33,8 @@ export function SiteThemeBoot() {
 }
 
 export function useSiteThemeState() {
-  const [pref, setPrefState] = useState<SiteThemePreference>("system");
-  const [resolved, setResolved] = useState<SiteThemeResolved>("dark");
+  const [pref, setPrefState] = useState<SiteThemePreference>("light");
+  const [resolved, setResolved] = useState<SiteThemeResolved>("light");
 
   useEffect(() => {
     const current = readSiteThemePreference();

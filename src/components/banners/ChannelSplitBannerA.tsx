@@ -18,7 +18,7 @@ type Props = {
   trackEvent: string;
   accent?: Accent;
   imagePanelClass?: string;
-  /** Cena cheia com vinheta — evita “recorte” com fundo transparente. */
+  /** Cena cheia com vinheta, evita “recorte” com fundo transparente. */
   imageStyle?: "contain" | "scene";
   imageObjectPosition?: string;
   imageScale?: number;
@@ -59,9 +59,9 @@ export function ChannelSplitBannerA({
 
   return (
     <article
-      className={`grid overflow-hidden border ${borderAccent} bg-ink text-paper shadow-fine ${panelMinClass} md:grid-cols-[minmax(240px,44%)_1fr] ${className}`}
+      className={`channel-split-banner grid overflow-hidden border ${borderAccent} bg-ink text-paper shadow-fine ${panelMinClass} md:grid-cols-[minmax(240px,44%)_1fr] ${className}`}
     >
-      <div className={`relative min-h-[220px] overflow-hidden md:min-h-full ${imagePanelClass}`}>
+      <div className={`channel-split-media relative min-h-[240px] overflow-hidden md:min-h-full ${imagePanelClass}`}>
         <div className="absolute inset-0 bg-gradient-to-br from-black via-[#060a12] to-black" aria-hidden="true" />
         {imageStyle === "scene" ? (
           <>
@@ -106,7 +106,7 @@ export function ChannelSplitBannerA({
           </>
         ) : null}
       </div>
-      <div className={`flex flex-col justify-center gap-4 bg-gradient-to-br ${panelGradient} px-6 py-8 md:gap-5 md:px-10 md:py-10`}>
+      <div className={`channel-split-copy flex flex-col justify-center gap-4 bg-gradient-to-br ${panelGradient} px-6 py-8 md:gap-5 md:px-10 md:py-10`}>
         <p className={`text-[10px] font-black uppercase tracking-[0.3em] ${eyebrowColor}`}>{eyebrow}</p>
         <h3 className="font-serif text-3xl tracking-[-0.04em] md:text-[2.35rem]">{title}</h3>
         <p className="max-w-xl text-sm leading-7 text-paper/70 md:text-base">{subtitle}</p>
@@ -117,7 +117,7 @@ export function ChannelSplitBannerA({
             : { rel: "noopener" })}
           data-vi-track={trackEvent}
           onClick={() => trackVarejoClick(trackEvent, { locale: language })}
-          className={`inline-flex min-h-[48px] w-fit items-center justify-center border px-6 py-3.5 text-center text-[11px] font-black uppercase tracking-[0.18em] transition hover:-translate-y-0.5 md:px-8 md:text-xs ${btnClass} ${
+          className={`channel-split-cta inline-flex min-h-[48px] w-full items-center justify-center border px-6 py-3.5 text-center text-[11px] font-black uppercase tracking-[0.18em] transition hover:-translate-y-0.5 md:w-fit md:px-8 md:text-xs ${btnClass} ${
             accent === "gold" ? "text-ink hover:text-paper" : "text-paper"
           }`}
         >

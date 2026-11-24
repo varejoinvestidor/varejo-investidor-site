@@ -22,7 +22,7 @@ import { STATIC_MARKET_TICKER } from "../market/globalMarketTape";
 import { SiteSearchTrigger } from "./SiteSearch";
 import { SiteThemeToggle } from "./SiteThemeToggle";
 
-/** @deprecated use API /api/market-tape — mantido para compat. */
+/** @deprecated use API /api/market-tape, mantido para compat. */
 export const ticker = STATIC_MARKET_TICKER.map((item) => [item.label, item.changeLabel, item.tone] as const);
 
 export const fadeUp = {
@@ -549,7 +549,6 @@ export function SiteChrome({
             </button>
             {mobileLanguageOpen ? <LanguageSwitcher locale={locale} onChange={handleMobileLocaleChange} variant="mobile" /> : null}
           </div>
-          <SiteThemeToggle locale={locale} variant="mobile" />
 
           <div className="mobile-drawer-actions">
             <a href={safeT.freeChannel.link} target="_blank" rel="noopener noreferrer" className="is-primary">{safeT.freeChannel.button}</a>
@@ -666,7 +665,7 @@ export function WhatsAppIcon({ dark = false }: { dark?: boolean }) {
   );
 }
 
-/** @deprecated Use FormigaChannelBanner directly — mantém compatibilidade em páginas antigas. */
+/** @deprecated Use FormigaChannelBanner directly, mantém compatibilidade em páginas antigas. */
 export function FreeChannelCTA({
   t,
   locale,

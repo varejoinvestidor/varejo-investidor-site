@@ -1,7 +1,7 @@
 import { ELITE_STAFF_FUNCTION_SQL, ELITE_TABLE_GRANTS_SQL } from "./eliteStaffSql";
 
 /** SQL completo para colar no Supabase → SQL Editor (usa `profiles`; não exige `is_publisher_staff`). */
-export const ELITE_SCHEMA_SQL = `-- Relatório Elite (VI Research) — execute uma vez no SQL Editor
+export const ELITE_SCHEMA_SQL = `-- Relatório Elite (VI Research), execute uma vez no SQL Editor
 
 create table if not exists public.elite_monthly_reports (
   id uuid primary key default gen_random_uuid (),

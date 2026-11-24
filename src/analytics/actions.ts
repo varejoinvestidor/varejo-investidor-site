@@ -17,7 +17,7 @@ export async function installViAnalyticsSchemaFromAdmin(): Promise<{ ok: true } 
   return { ok: true };
 }
 
-/** Chamado no layout do VI Administrador — auto-instala schema para admin quando possível. */
+/** Chamado no layout do VI Administrador, auto-instala schema para admin quando possível. */
 export async function autoEnsureViAnalyticsForSession(): Promise<{ attempted: boolean; state: string }> {
   const { profile } = await getPublisherSession();
   if (!profile || !canViewSiteAnalytics(profile.role)) {

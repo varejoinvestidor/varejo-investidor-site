@@ -15,20 +15,20 @@ export const ADMIN_PUBLISHER_NAV: AdminNavItem[] = [
   { href: "/admin/eventos", label: "Eventos", description: "Lista prioritária /eventos" },
 ];
 
-/** Taxonomia e perfis — agrupados em /admin/configuracoes. */
+/** Taxonomia e perfis, agrupados em /admin/configuracoes. */
 export const ADMIN_CONFIG_TAXONOMY_NAV: AdminNavItem[] = [
   { href: "/admin/configuracoes#categorias", label: "Categorias" },
   { href: "/admin/configuracoes#tags", label: "Tags" },
   { href: "/admin/configuracoes#autores", label: "Autores" },
 ];
 
-/** VI Research — desk Elite e relatórios de performance. */
+/** VI Research, desk Elite e relatórios de performance. */
 export const ADMIN_RESEARCH_NAV: AdminNavItem[] = [
   { href: "/admin/relatorio-elite", label: "Relatório Elite", description: "Sinais e colar WhatsApp" },
   { href: "/admin/relatorio-elite/desempenho", label: "Desempenho & lotes", description: "KPIs e consolidado" },
 ];
 
-/** Partnership — expansão comercial. Visível para admin e editor. */
+/** Partnership, expansão comercial. Visível para admin e editor. */
 export const ADMIN_PARTNERSHIP_NAV: AdminNavItem[] = [
   { href: "/admin/partnership", label: "Overview" },
   { href: "/admin/partnership/parceiros", label: "Partners" },
@@ -41,7 +41,7 @@ export const ADMIN_PARTNERSHIP_NAV: AdminNavItem[] = [
   { href: "/admin/partnership/governanca", label: "Equity & Governance" },
 ];
 
-/** VI Administrador — analytics do site público (somente role admin). */
+/** VI Administrador, analytics do site público (somente role admin). */
 export const ADMIN_ANALYTICS_NAV: AdminNavItem[] = [
   { href: "/admin/vi-administrador", label: "Visão geral", description: "KPIs e tendências" },
   { href: "/admin/vi-administrador/paginas", label: "Páginas", description: "URLs mais vistas" },

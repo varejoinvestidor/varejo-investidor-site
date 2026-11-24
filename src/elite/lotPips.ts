@@ -12,7 +12,7 @@ export type FxRates = {
 
 /**
  * Valor aproximado em USD de 1 pip com 1 lote padrão no par.
- * Referência educacional — varia com taxa e corretora.
+ * Referência educacional, varia com taxa e corretora.
  */
 export function usdPerPipOneLot(asset: string, rates?: FxRates): number {
   const a = asset.toUpperCase().replace(/\s/g, "");

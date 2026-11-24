@@ -1,12 +1,17 @@
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../config/site";
+import { getSiteSocialLinksForLanguage } from "../config/siteSocialLinks";
 
 export function SiteJsonLd() {
+  const sameAs = getSiteSocialLinksForLanguage("pt")
+    .filter((link) => link.id !== "whatsapp")
+    .map((link) => link.href);
   const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: SITE_NAME,
     url: SITE_URL,
     description: SITE_DESCRIPTION,
+    sameAs,
   };
 
   const website = {
