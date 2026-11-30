@@ -1246,3 +1246,22 @@ html[data-site-theme="light"] .select-cta-slab::after {
 html[data-site-theme="light"] .select-cta-slab :is(h2, p) {
   color: #17202a !important;
 }
+ .research-ichimoku-visual {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  isolation: isolate;
+}
+html[data-site-theme="light"] .research-ichimoku-visual {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.research-ichimoku-visual img {
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  filter: none !important;
+  opacity: 1 !important;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 52%, rgba(0, 0, 0, 0.95) 65%, transparent 96%);
+  mask-image: radial-gradient(ellipse at center, #000 52%, rgba(0, 0, 0, 0.95) 65%, transparent 96%);
+}

@@ -1,8 +1,11 @@
-"use client";
-
-import { useRef, useState } from "react";
 import type { CommercialCopy } from "../../partners/commercial";
-import styles from "./ecosystem.module.css";
+
+const layerStyles = [
+  "max-w-[58rem] from-emerald-950/80 via-emerald-900/28 to-paper/[0.035] border-emerald-500/35",
+  "max-w-[50rem] from-cyan-950/75 via-sky-950/28 to-paper/[0.035] border-cyan-500/30",
+  "max-w-[42rem] from-gold/18 via-gold/[0.075] to-paper/[0.035] border-gold/45",
+  "max-w-[34rem] from-orange-950/85 via-orange-900/25 to-paper/[0.035] border-orange-500/35",
+];
 
 export function PartnershipEcosystem({
   copy,
@@ -12,87 +15,26 @@ export function PartnershipEcosystem({
   layers?: CommercialCopy["layers"];
 }) {
   const items = layers ?? copy.layers;
-  const [active, setActive] = useState(items.length - 1);
-  const [rotation, setRotation] = useState({ x: 58, y: -28 });
-  const [zoom, setZoom] = useState(1);
-  const drag = useRef<{ x: number; y: number; rx: number; ry: number } | null>(null);
-  const layer = items[active] ?? items[0];
-
-  function onPointerDown(event: React.PointerEvent<HTMLDivElement>) {
-    if (window.matchMedia("(max-width: 767px), (prefers-reduced-motion: reduce)").matches) return;
-    event.currentTarget.setPointerCapture(event.pointerId);
-    drag.current = { x: event.clientX, y: event.clientY, rx: rotation.x, ry: rotation.y };
-  }
-
-  function onPointerMove(event: React.PointerEvent<HTMLDivElement>) {
-    if (!drag.current) return;
-    const dx = event.clientX - drag.current.x;
-    const dy = event.clientY - drag.current.y;
-    setRotation({
-      x: Math.min(72, Math.max(42, drag.current.rx - dy * 0.15)),
-      y: drag.current.ry + dx * 0.25,
-    });
-  }
 
   return (
-    <div className={`${styles.stage} partners-eco-stage`}>
-      <div>
-        <div
-          className={styles.viewport}
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={() => {
-            drag.current = null;
-          }}
+    <div className="mx-auto grid max-w-5xl gap-4">
+      {items.map((item, index) => (
+        <article
+          key={item.kicker}
+          className={`select-layer-card relative mx-auto w-full min-w-0 overflow-hidden border bg-gradient-to-br p-5 text-center shadow-sm md:p-6 ${layerStyles[index % layerStyles.length]}`}
         >
-          <div
-            className={styles.world}
-            style={{ transform: `rotateX(${rotation.x}deg) rotateZ(${rotation.y}deg) scale(${zoom})` }}
-          >
-            <div className={styles.spine} />
-            {items.map((item, index) => (
-              <button
-                key={item.title}
-                type="button"
-                className={styles.slab}
-                data-active={active === index}
-                style={{ bottom: `${8 + index * 18}%` }}
-                onClick={() => setActive(index)}
-                aria-pressed={active === index}
-              >
-                <strong>{item.kicker}</strong>
-                <span>{item.title}</span>
-              </button>
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">{item.kicker}</p>
+          <h3 className="mt-3 break-words font-serif text-3xl leading-tight text-paper md:text-4xl">{item.title}</h3>
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-paper/75">{item.text}</p>
+          <ul className="mt-5 flex flex-wrap justify-center gap-2">
+            {item.points.map((point) => (
+              <li key={point} className="select-layer-chip max-w-full break-words border border-paper/[0.12] bg-ink/[0.28] px-3 py-2 text-xs font-bold uppercase tracking-[0.12em] text-paper/[0.72]">
+                {point}
+              </li>
             ))}
-          </div>
-        </div>
-        <div className={styles.controls}>
-          <button type="button" onClick={() => setZoom((value) => Math.min(1.25, value + 0.08))}>
-            {copy.zoomIn}
-          </button>
-          <button type="button" onClick={() => setZoom((value) => Math.max(0.82, value - 0.08))}>
-            {copy.zoomOut}
-          </button>
-        </div>
-        <p className={styles.hint}>{copy.rotate}</p>
-      </div>
-      <aside className={styles.panel} aria-live="polite">
-        <div className={styles.tabs} role="tablist" aria-label={copy.layerLabel}>
-          {items.map((item, index) => (
-            <button key={item.kicker} type="button" aria-pressed={active === index} onClick={() => setActive(index)}>
-              {item.kicker}
-            </button>
-          ))}
-        </div>
-        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#d7b56a]">{layer.kicker}</p>
-        <h3>{layer.title}</h3>
-        <p>{layer.text}</p>
-        <ul>
-          {layer.points.map((point) => (
-            <li key={point}>{point}</li>
-          ))}
-        </ul>
-      </aside>
+          </ul>
+        </article>
+      ))}
     </div>
   );
 }

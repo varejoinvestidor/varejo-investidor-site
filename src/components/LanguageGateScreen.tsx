@@ -180,10 +180,11 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
 
           <div className="language-gate-mascot-frame mt-10 hidden md:block">
             <Image
-              src="/characters/varejo-investidor-personagens.png"
+              src="/characters/trio-corporativo-home.webp"
               alt="Formiga, Lobo e Harpia, personagens oficiais Varejo Investidor"
-              width={640}
-              height={360}
+              width={1536}
+              height={1024}
+              sizes="448px"
               className="language-gate-mascot h-auto w-full max-w-md"
               priority
             />
@@ -200,10 +201,10 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
             <div className="relative w-full max-w-[17.5rem] sm:max-w-[19.5rem]">
               <div className="pointer-events-none absolute inset-x-4 bottom-0 h-10 bg-gold/[0.08] blur-2xl" aria-hidden="true" />
               <Image
-                src="/characters/varejo-investidor-personagens.png"
+                src="/characters/trio-corporativo-home.webp"
                 alt="Formiga, Lobo e Harpia, personagens oficiais Varejo Investidor"
-                width={640}
-                height={360}
+                width={1536}
+                height={1024}
                 sizes="(max-width: 640px) 280px, 312px"
                 className="language-gate-mascot language-gate-mobile-mascots-image relative mx-auto h-auto w-full object-contain"
                 priority

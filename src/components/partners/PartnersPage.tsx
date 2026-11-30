@@ -79,12 +79,17 @@ export default function PartnersPage() {
           </motion.div>
         </section>
 
-        <Section id="visao" eyebrow={copy.visionEyebrow} title={copy.visionTitle} text={copy.visionText}>
-          <div className="mt-10 grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr]">
-            <p className="max-w-3xl text-sm leading-7 text-paper/45">{copy.visionNote}</p>
+        <section id="visao" className="border-t border-white/10 px-5 py-16 md:px-8 md:py-24">
+          <motion.div {...fadeBlock} className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="min-w-0">
+              <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-gold">{copy.visionEyebrow}</p>
+              <h2 className="mt-4 font-serif text-4xl leading-[1.05] text-paper md:text-5xl">{copy.visionTitle}</h2>
+              <p className="mt-5 text-base leading-8 text-paper/70 md:text-lg">{copy.visionText}</p>
+              <p className="mt-6 text-sm leading-7 text-paper/45">{copy.visionNote}</p>
+            </div>
             <GlobalAmbitionFigure label={copy.visionTitle} />
-          </div>
-        </Section>
+          </motion.div>
+        </section>
 
         <Section id="ecossistema" eyebrow={journey.eyebrow} title={journey.title} text={journey.text}>
           <p className="mt-6 max-w-3xl font-serif text-2xl leading-snug text-paper">{journey.motto}</p>

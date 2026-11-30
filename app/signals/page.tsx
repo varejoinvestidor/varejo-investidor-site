@@ -1682,14 +1682,13 @@ export default function SignalsPage() {
                 </div>
               ))}
             </div>
-            <div className="terminal-module ichimoku-board relative overflow-hidden border border-rise/[0.22] bg-ink p-3 shadow-premium md:p-4">
-              <div className="absolute inset-0 terminal-grid opacity-30" />
-              <div className="relative overflow-hidden rounded-[6px] border border-rise/[0.16] bg-paper/[0.035]">
+            <div className="research-ichimoku-visual relative overflow-hidden">
+              <div className="relative">
                 <Image
-                  src="/signals/ichimoku-operacional.jpeg"
-                  alt="Print operacional do indicador Ichimoku"
-                  width={1599}
-                  height={748}
+                  src="/signals/ichimoku-team-v2.webp"
+                  alt={signalPageCopy?.methodTitle ?? "Análise do Ichimoku em equipe"}
+                  width={1536}
+                  height={1024}
                   sizes="(max-width: 768px) 100vw, 72vw"
                   className="block h-auto w-full object-contain"
                 />

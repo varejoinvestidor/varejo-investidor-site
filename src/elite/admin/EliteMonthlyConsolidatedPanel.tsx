@@ -156,6 +156,7 @@ function MonthlyCompactCard({ row: m }: { row: EliteMonthlyReportRow }) {
 
   return (
     <li className={`list-none rounded-lg border px-3 py-2.5 text-xs ${borderTone}`}>
+      <a className="block rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold hover:opacity-80" href={`/admin/relatorio-elite/meses/${m.year}-${String(m.month_index + 1).padStart(2, "0")}`}>
       <div className="flex items-start justify-between gap-2">
         <span className="font-semibold text-paper">
           {m.month_label}/{m.year}
@@ -179,6 +180,7 @@ function MonthlyCompactCard({ row: m }: { row: EliteMonthlyReportRow }) {
       <p className="mt-2 truncate text-[10px] text-paper/45" title={m.assets?.join(", ")}>
         {assetPreview(m.assets)}
       </p>
+      </a>
     </li>
   );
 }
