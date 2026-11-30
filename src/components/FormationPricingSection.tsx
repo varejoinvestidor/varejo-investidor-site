@@ -8,13 +8,14 @@ import {
   FORMATION_TRACK_UI,
   type FormationLevelProduct,
   type FormationTrackId,
-  formatFormationBRL,
+  FORMATION_LEVEL_PRODUCTS,
   formatFormationPrice,
   formationDiscountPercent,
   formationSavingsCents,
   productsByTrack,
 } from "../data/formationPricing";
 import type { Locale } from "../i18n";
+import { getEducationTrack } from "../data/educationTracks";
 import { getFormationPricingUi } from "../data/formationPricingUi";
 import { fadeUp } from "./SiteSections";
 
@@ -196,11 +197,11 @@ export function FormationPricingSection({
                   <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">{copy.levelsCount}</p>
                   <h3 className="mt-3 font-serif text-3xl tracking-[-0.035em] text-paper">{pack.name}</h3>
                   <p className="mt-4 text-xs uppercase tracking-[0.16em] text-paper/[0.5]">
-                    {copy.individual}: <span className="line-through">{formatFormationBRL(pack.individualTotalCents)}</span>
+                    {copy.individual}: <span className="line-through">{formatPrice(pack.individualTotalCents)}</span>
                   </p>
-                  <p className="mt-2 font-serif text-4xl tracking-[-0.05em] text-gold">{formatFormationBRL(pack.priceCents)}</p>
+                  <p className="mt-2 font-serif text-4xl tracking-[-0.05em] text-gold">{formatPrice(pack.priceCents)}</p>
                   <p className="mt-3 text-sm text-paper/[0.62]">
-                    {copy.savings} <span className="font-semibold text-gold">{formatFormationBRL(savings)}</span> (
+                    {copy.savings} <span className="font-semibold text-gold">{formatPrice(savings)}</span> (
                     {discount.toFixed(1).replace(".", ",")}%)
                   </p>
                   <div className="mt-auto pt-6">
@@ -231,31 +232,30 @@ export function FormationPricingSection({
               <h3 className="font-serif text-4xl leading-[0.95] tracking-[-0.055em] text-paper md:text-6xl">{complete.name}</h3>
               <p className="mt-4 text-lg font-semibold text-paper/[0.78]">{complete.detail}</p>
               <ul className="mt-6 grid gap-2 text-sm text-paper/[0.68]">
-                <li>✦ 5 níveis Formiga</li>
+                {international ? copy.completeBullets.map(item => <li key={item}>{item}</li>) : <><li>✦ 5 níveis Formiga</li>
                 <li>✦ 5 níveis Lobo</li>
                 <li>✦ 5 níveis Harpia</li>
-                <li>✦ 15 níveis de formação contínua</li>
+                <li>✦ 15 níveis de formação contínua</li></>}
               </ul>
               <p className="mt-6 text-sm text-paper/[0.55]">
-                Economia de{" "}
-                <span className="font-semibold text-gold">{formatFormationBRL(completeSavings)}</span> em relação à compra
-                dos 15 níveis separados ({formatFormationBRL(complete.referencePriceCents)}).
+                {international ? copy.savings : "Economia de"}{" "}
+                <span className="font-semibold text-gold">{formatPrice(completeSavings)}</span> {international ? copy.individual : "em relação à compra dos 15 níveis separados"} ({formatPrice(complete.referencePriceCents)}).
               </p>
             </div>
             <div className="formation-complete-price border border-gold/[0.28] bg-ink/[0.62] p-5 md:p-6">
               <p className="text-xs uppercase tracking-[0.18em] text-paper/[0.52]">
-                Preço de referência: <span className="line-through">{formatFormationBRL(complete.referencePriceCents)}</span>
+                {international ? copy.referenceLabel : "Preço de referência"}: <span className="line-through">{formatPrice(complete.referencePriceCents)}</span>
               </p>
               <p className="mt-3 text-xs font-black uppercase tracking-[0.22em] text-gold">{copy.promoLabel}</p>
               <p className="mt-2 font-serif text-5xl tracking-[-0.06em] text-paper md:text-6xl">
-                {formatFormationBRL(complete.promoPriceCents)}
+                {formatPrice(complete.promoPriceCents)}
               </p>
               <div className="mt-4 grid gap-1 text-sm text-paper/[0.65]">
                 <p>
-                  Economia: <span className="font-semibold text-gold">{formatFormationBRL(completeSavings)}</span>
+                  {international ? copy.savings : "Economia"}: <span className="font-semibold text-gold">{formatPrice(completeSavings)}</span>
                 </p>
                 <p>
-                  Desconto aproximado:{" "}
+                  {international ? copy.discount : "Desconto aproximado"}:{" "}
                   <span className="font-semibold text-gold">{completeDiscount.toFixed(1).replace(".", ",")}%</span>
                 </p>
               </div>
