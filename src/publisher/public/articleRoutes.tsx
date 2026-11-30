@@ -16,7 +16,6 @@ import {
 import { getPublisherHubPath } from "./paths";
 import { publisherArticleJsonLd, publisherArticleMetadata, publisherBreadcrumbJsonLd, publisherHubJsonLd, publisherHubMetadataForLocale } from "./metadata";
 
-export const PUBLISHER_ARTICLE_REVALIDATE = 60;
 
 export function createPublisherHubMetadata(language: string, pageLocale: Locale): Metadata {
   return publisherHubMetadataForLocale(language, pageLocale, getPublisherHubPath(language));

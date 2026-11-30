@@ -9,6 +9,7 @@ import {
   type FormationLevelProduct,
   type FormationTrackId,
   formatFormationBRL,
+  formatFormationPrice,
   formationDiscountPercent,
   formationSavingsCents,
   productsByTrack,
@@ -65,8 +66,10 @@ function LevelCard({
   product,
   buyLabel,
   pendingLabel,
+  locale,
 }: {
   product: FormationLevelProduct;
+  locale: Locale;
   buyLabel: string;
   pendingLabel: string;
 }) {
@@ -75,7 +78,7 @@ function LevelCard({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <p className="text-sm font-black uppercase tracking-[0.14em] text-paper">{product.label}</p>
-          <p className="mt-2 font-serif text-3xl tracking-[-0.04em] text-gold">{formatFormationBRL(product.priceCents)}</p>
+          <p className="mt-2 font-serif text-3xl tracking-[-0.04em] text-gold">{formatFormationPrice(product.priceCents, locale)}</p>
         </div>
         <div className="w-full sm:w-[148px]">
           <BuyAction checkoutUrl={product.checkoutUrl} label={buyLabel} pendingLabel={pendingLabel} />
@@ -93,11 +96,25 @@ export function FormationPricingSection({
 }: FormationPricingSectionProps = {}) {
   const reduceMotion = useReducedMotion();
   const copy = getFormationPricingUi(locale);
-  const complete = FORMATION_COMPLETE_OFFER;
+  const international = locale !== "pt";
+  const formatPrice = (cents: number) => formatFormationPrice(cents, locale);
+  const complete = international ? {
+    ...FORMATION_COMPLETE_OFFER,
+    name: copy.eyebrow,
+    detail: copy.completeDetail,
+    referencePriceCents: FORMATION_LEVEL_PRODUCTS.reduce((sum, product) => sum + product.priceUsdCents, 0),
+    promoPriceCents: FORMATION_COMPLETE_OFFER.promoPriceUsdCents,
+  } : FORMATION_COMPLETE_OFFER;
+  const packages = FORMATION_CHARACTER_PACKAGES.map(pack => international ? {
+    ...pack,
+    name: getEducationTrack(locale, pack.id).name.split(" - ")[0],
+    priceCents: pack.priceUsdCents,
+    individualTotalCents: productsByTrack(pack.id).reduce((sum, product) => sum + product.priceUsdCents, 0),
+  } : pack);
   const visibleTracks = trackFilter ? [trackFilter] : showAllTracks ? trackOrder : trackOrder;
   const visiblePackages = trackFilter
-    ? FORMATION_CHARACTER_PACKAGES.filter((pack) => pack.id === trackFilter)
-    : FORMATION_CHARACTER_PACKAGES;
+    ? packages.filter((pack) => pack.id === trackFilter)
+    : packages;
   const completeSavings = formationSavingsCents(complete.referencePriceCents, complete.promoPriceCents);
   const completeDiscount = formationDiscountPercent(complete.referencePriceCents, complete.promoPriceCents);
 
@@ -116,8 +133,8 @@ export function FormationPricingSection({
           <p className="mx-auto mt-3 max-w-2xl text-center text-sm leading-7 text-paper/[0.6]">{copy.area1Text}</p>
           <div className={`mt-8 grid gap-6 ${visibleTracks.length > 1 ? "xl:grid-cols-3" : "max-w-xl mx-auto"}`}>
             {visibleTracks.map((trackId) => {
-              const ui = FORMATION_TRACK_UI[trackId];
-              const products = productsByTrack(trackId);
+              const ui = { ...FORMATION_TRACK_UI[trackId], ...(international ? { title: getEducationTrack(locale, trackId).name.split(" - ")[0] } : {}) };
+              const products = productsByTrack(trackId).map(product => international ? { ...product, label: ui.title + " " + product.level, priceCents: product.priceUsdCents } : product);
 
               return (
                 <motion.article
@@ -147,6 +164,7 @@ export function FormationPricingSection({
                       <LevelCard
                         key={product.id}
                         product={product}
+                        locale={locale}
                         buyLabel={copy.buyLevel}
                         pendingLabel={copy.checkoutSoon}
                       />

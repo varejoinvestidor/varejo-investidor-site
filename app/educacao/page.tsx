@@ -918,7 +918,7 @@ export default function EducationPage() {
           </div>
         </div>
 
-        {locale === "pt" ? <FormationPricingSection /> : null}
+        <FormationPricingSection locale={locale} />
 
         {false && locale === "pt" ? (
           <div className="mx-auto mt-6 max-w-7xl">

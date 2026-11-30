@@ -105,7 +105,7 @@ export function ArticleEditorWorkspace({ initial, categories, tags, profile }: P
     [article],
   );
 
-  const sourcesText = article.sources.map((s) => `${s.label} | ${s.url}`).join("\n");
+  const [sourcesText, setSourcesText] = useState(() => initial.sources.map((s) => `${s.label} | ${s.url}`).join("\n"));
 
   useEffect(() => {
     if (seoAutofillDone.current) return;
@@ -131,6 +131,7 @@ export function ArticleEditorWorkspace({ initial, categories, tags, profile }: P
   }, [article.title, article.subtitle, article.excerpt, article.content, article.seo_title, article.seo_description]);
 
   function onSourcesChange(raw: string) {
+    setSourcesText(raw);
     const sources = raw
       .split("\n")
       .map((line) => line.trim())

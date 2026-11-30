@@ -12,6 +12,7 @@ export type PublicArticleSummary = {
   published_at: string;
   updated_at: string;
   featured: boolean;
+  readingMinutes: number;
   category_id: string | null;
   category_slug: string | null;
   category_name: string | null;

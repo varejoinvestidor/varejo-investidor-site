@@ -2,14 +2,13 @@ import { notFound } from "next/navigation";
 import {
   createPublisherSlugMetadata,
   PublisherArticleSlugPage,
-  PUBLISHER_ARTICLE_REVALIDATE,
   staticParamsForPublisherAndLegacy,
 } from "../../../../src/publisher/public/articleRoutes";
 import { SUPPORTED_LOCALES, type SupportedLocale } from "../../../../src/i18n/locales";
 import { localeToUrlSegment, normalizeUrlLocaleSegment } from "../../../../src/i18n/routing";
 import "../../../insights-research.css";
 
-export const revalidate = PUBLISHER_ARTICLE_REVALIDATE;
+export const revalidate = 3600;
 
 type Props = { params: { locale: string; slug: string } };
 

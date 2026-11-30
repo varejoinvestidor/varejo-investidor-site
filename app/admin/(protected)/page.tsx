@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { getDashboardCounts, getPublisherSession } from "../../../src/publisher/supabase/server";
 import { ROLE_LABELS } from "../../../src/publisher/permissions";
-import { ADMIN_AREAS, ADMIN_FUNCTION_LABEL, ADMIN_FUNCTIONS, canOpenArea } from "../../../src/publisher/admin/access";
 import { fetchRecentArticles } from "../../../src/publisher/admin/dashboardQueries";
 import { STATUS_BADGE, STATUS_LABELS } from "../../../src/publisher/articles/labels";
 import { isSupabaseConfigured } from "../../../src/publisher/env";
@@ -75,41 +74,6 @@ export default async function AdminOverviewPage() {
         </p>
       )}
 
-      {profile && (profile.role === "admin" || profile.role === "editor") ? (
-        <section className="admin-panel p-6">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-paper/75">O que cada função vê</h3>
-          <p className="mt-2 max-w-3xl text-sm leading-7 text-paper/60">
-            Equipe abre a operação. Sócio vê research e governança. Líder acompanha parceiros, rewards e escritórios. Afiliado fica na visão geral, no overview e no WhatsApp. O restante aparece como bloqueado. Lastlink, corretoras e o VI Administrador continuam só com a direção.
-          </p>
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full min-w-[36rem] text-left text-xs">
-              <thead>
-                <tr className="text-paper/45">
-                  <th className="py-2 pr-3 font-medium">Área</th>
-                  {ADMIN_FUNCTIONS.map((item) => (
-                    <th key={item} className="px-2 py-2 font-medium">{ADMIN_FUNCTION_LABEL[item]}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {ADMIN_AREAS.filter((area) => area.href !== "/admin/artigos/novo").map((area) => (
-                  <tr key={area.href} className="border-t border-line/10">
-                    <td className="py-2 pr-3 text-paper/80">{area.group} · {area.label}</td>
-                    {ADMIN_FUNCTIONS.map((item) => {
-                      const open = canOpenArea(area, item, profile.role);
-                      return (
-                        <td key={item} className={`px-2 py-2 ${open ? "text-rise" : "text-paper/35"}`}>
-                          {open ? "Aberto" : "Bloqueado"}
-                        </td>
-                      );
-                    })}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      ) : null}
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <QuickLink href="/admin/artigos/novo" title="Novo artigo" description="Abre um rascunho no editor Tiptap." primary />
@@ -155,7 +119,7 @@ export default async function AdminOverviewPage() {
                   </span>
                   {row.status === "published" ? (
                     <a
-                      href={getPublisherArticlePath(row.language === "en" ? "en" : "pt", row.slug)}
+                      href={getPublisherArticlePath(row.language, row.slug)}
                       target="_blank"
                       rel="noreferrer"
                       className="text-xs text-paper/50 hover:text-gold"
