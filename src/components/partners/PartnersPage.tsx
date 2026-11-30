@@ -11,6 +11,7 @@ import { journeyCopyFor } from "../../partners/journey";
 import { PartnerForm } from "./PartnerForm";
 import { EarningsSimulator } from "./EarningsSimulator";
 import { GlobalAmbitionFigure } from "./GlobalAmbitionFigure";
+import { PartnershipEcosystem } from "./PartnershipEcosystem";
 
 function Section({
   id,
