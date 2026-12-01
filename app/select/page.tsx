@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { useMemo, useState } from "react";
 import {
@@ -658,7 +659,8 @@ export default function SelectPage() {
         <div className="absolute inset-0 terminal-grid opacity-[0.07]" />
         <div className="absolute right-0 top-16 h-[min(520px,70vw)] w-[min(520px,70vw)] bg-gold/[0.09] blur-3xl" />
         <div className="relative mx-auto max-w-7xl">
-          <motion.div initial="hidden" animate="visible" transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }} variants={fadeUp} className="select-hero-editorial max-w-6xl pb-10 md:pb-12">
+          <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.9fr)] lg:gap-10">
+          <motion.div initial="hidden" animate="visible" transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }} variants={fadeUp} className="select-hero-editorial min-w-0 pb-6 lg:pb-0">
             <p className="inline-flex border border-gold/[0.42] bg-gold/[0.1] px-4 py-2 text-[11px] font-black uppercase tracking-[0.28em] text-gold shadow-[0_0_24px_rgba(201,155,62,0.12)]">
               {copy.hero.tag}
             </p>
@@ -680,6 +682,18 @@ export default function SelectPage() {
               </a>
             </div>
           </motion.div>
+          <div className="mx-auto w-full min-w-0 max-w-[480px]">
+            <Image
+              src="/characters/select-lobo-executivo.webp"
+              alt="Varejo Investidor Select"
+              width={1199}
+              height={1312}
+              priority
+              sizes="(min-width: 1024px) 480px, (min-width: 640px) 440px, 90vw"
+              className="block h-auto max-h-[640px] w-full object-contain"
+            />
+          </div>
+          </div>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

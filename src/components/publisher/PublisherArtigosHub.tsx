@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useMemo, useState, useCallback } from "react";
 import { motion } from "framer-motion";
 import { SiteChrome, SupportFooter, fadeUp, useSiteLocale } from "../SiteSections";
@@ -62,19 +63,29 @@ export function PublisherArtigosHub({
     <>
       <SiteChrome t={t} locale={locale} onLocaleChange={changeLocale} />
       <main lang={pageLocale} className="insights-portal insights-portal--editorial min-h-screen bg-ink text-paper">
-        <section className="border-b border-gold/[0.14] px-5 pb-10 pt-28 md:px-8 md:pb-12 md:pt-36">
+        <section className="editorial-hub-intro border-b border-gold/[0.14] px-5 pb-10 pt-28 md:px-8 md:pb-12 md:pt-36">
           <motion.div variants={fadeUp} initial="hidden" animate="visible" className="editorial-hub-header mx-auto max-w-7xl">
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="grid items-center gap-8 lg:grid-cols-2">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.28em] text-gold">Varejo Investidor</p>
                 <h1 className="mt-4 font-serif text-5xl tracking-[-0.05em] md:text-6xl">{copy.title}</h1>
                 <p className="mt-5 max-w-2xl text-lg leading-relaxed text-paper/[0.68]">{copy.subtitle}</p>
               </div>
-              <nav aria-label="Categorias" className="editorial-category-rail flex gap-2 overflow-x-auto pb-1">
+              <Image
+                src="/characters/artigos-mercado.webp"
+                alt={copy.title}
+                width={1536}
+                height={1024}
+                priority
+                sizes="(min-width: 1024px) 600px, 90vw"
+                className="mx-auto block h-auto w-full max-w-[600px] object-contain"
+              />
+            </div>
+              <nav aria-label="Categorias" className="editorial-category-rail mt-6 flex min-w-0 gap-2 overflow-x-auto pb-1">
                 <button
                   type="button"
                   onClick={() => setCategory(null)}
-                  className={`shrink-0 border px-4 py-2 text-[10px] font-bold uppercase tracking-wider transition ${
+                  className={`editorial-category-all shrink-0 border px-4 py-2 text-[10px] font-bold uppercase tracking-wider transition ${
                     category === null ? "border-gold bg-gold/15 text-gold" : "border-gold/20 text-paper/55 hover:border-gold/40"
                   }`}
                 >
@@ -84,7 +95,11 @@ export function PublisherArtigosHub({
                   <button
                     key={cat}
                     type="button"
-                    onClick={() => setCategory(cat)}
+                    aria-pressed={category === cat}
+                    onClick={() => {
+                      setCategory((current) => current === cat ? null : cat);
+                      setVisible(PAGE_SIZE);
+                    }}
                     className={`shrink-0 border px-4 py-2 text-[10px] font-bold uppercase tracking-wider transition ${
                       category === cat ? "border-gold bg-gold/15 text-gold" : "border-gold/20 text-paper/55 hover:border-gold/40"
                     }`}
@@ -93,7 +108,6 @@ export function PublisherArtigosHub({
                   </button>
                 ))}
               </nav>
-            </div>
           </motion.div>
         </section>
 
@@ -194,7 +208,7 @@ export function PublisherArtigosHub({
                       </div>
                     ) : post.cover_image ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={post.cover_image} alt="" className="aspect-[16/10] w-full object-cover" />
+                      <img src={post.cover_image} alt="" loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover" />
                     ) : null}
                     <div className="flex flex-1 flex-col p-5 md:p-6">
                       <p className="text-[10px] font-bold uppercase tracking-widest text-gold/80">

@@ -23,7 +23,7 @@ export const insightLocales: Locale[] = ["pt", "en", "es", "fr", "it", "de", "fa
 
 export const insightsHero: Record<Locale, { title: string; subtitle: string; metaDescription: string }> = {
   pt: {
-    title: "Artigos Globais",
+    title: "Artigos",
     subtitle: "An\u00E1lises editoriais sobre Forex, a\u00E7\u00F5es, cripto, commodities, ETFs, ciclos econ\u00F4micos e estrutura financeira global.",
     metaDescription: "Artigos Globais do Varejo Investidor: an\u00E1lises sobre Forex, a\u00E7\u00F5es, cripto, commodities, ETFs, ciclos econ\u00F4micos e estrutura financeira global para investidores de varejo.",
   },

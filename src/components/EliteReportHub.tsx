@@ -702,7 +702,7 @@ type EliteHubData = {
   operations?: EliteOperationRow[];
 };
 
-export default function EliteReportHub({ initialLocale, hubData }: { initialLocale: Locale; hubData?: EliteHubData }) {
+export default function EliteReportHub({ initialLocale, hubData, historyOnly = false }: { initialLocale: Locale; hubData?: EliteHubData; historyOnly?: boolean }) {
   const router = useRouter();
   const reduceMotion = useReducedMotion();
   const revealTransition = reduceMotion ? { duration: 0 } : { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const };
@@ -717,9 +717,10 @@ export default function EliteReportHub({ initialLocale, hubData }: { initialLoca
   const operationsPageSize = useOperationsPageSize();
 
   useEffect(() => {
+    if (historyOnly) return;
     const timer = window.setInterval(() => router.refresh(), 60_000);
     return () => window.clearInterval(timer);
-  }, [router]);
+  }, [router, historyOnly]);
 
   const baseReportsData: MonthlyReport[] = hubData?.monthly?.length ? (hubData.monthly as MonthlyReport[]) : reports;
   const activeOperationsData: Operation[] = hubData?.activeOperations?.length
@@ -924,6 +925,86 @@ export default function EliteReportHub({ initialLocale, hubData }: { initialLoca
 
   const setFilter = (key: keyof typeof filters, value: string) => setFilters((current) => ({ ...current, [key]: value }));
 
+  const historyPanel = (
+      <section id="historico-resultados" className="px-5 py-14 md:px-8 md:py-18">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeader eyebrow="Dashboard" title={copy.dashboardTitle} text={copy.dashboardText} />
+          <div className="mt-8 grid gap-4 xl:grid-cols-2">
+            <PremiumAnnualBarChart
+              data={annualData}
+              locale={locale}
+              onSelect={setSelectedYear}
+              title={copy.chartSignals}
+              footer={`${copy.chartSignals}: ${copy.totalSignals} + ${copy.mainAssets.toLowerCase()} no tooltip.`}
+            />
+            <PremiumCumulativeAreaChart data={performanceData} locale={locale} title={copy.chartPerformance} />
+            <PremiumDonutChart data={assetDistribution} title={copy.chartAssets} locale={locale} />
+            <InstitutionalChartFrame
+              title={copy.chartHeatmap}
+              footer={
+                locale === "en"
+                  ? "Cell value = signals in that month. Green = positive pips; red = negative."
+                  : locale === "es"
+                    ? "Valor = señales del mes. Verde = pips positivos; rojo = negativos."
+                    : "Números = sinais do mês. Verde = pips positivos; vermelho = negativos."
+              }
+            >
+              <EliteMonthlyHeatmap
+                years={annualData.map(({ year }) => year)}
+                getCell={(year, monthIndex) => {
+                  const report = reportsData.find((entry) => entry.year === year && entry.monthIndex === monthIndex);
+                  if (!report) return null;
+                  return {
+                    year: report.year,
+                    monthIndex: report.monthIndex,
+                    signals: report.signals,
+                    pips:
+                      report.pips !== 0
+                        ? report.pips
+                        : report.result.trim().startsWith("+")
+                          ? 1
+                          : report.result.trim().startsWith("-")
+                            ? -1
+                            : 0,
+                    monthLabel: report.month,
+                  };
+                }}
+                onSelect={(cell) => {
+                  setSelectedYear(cell.year);
+                  setSelectedMonthKey(`${cell.year}-${cell.monthIndex}`);
+                }}
+              />
+            </InstitutionalChartFrame>
+          </div>
+
+          <div className="mt-4 grid gap-4 lg:grid-cols-2">
+            <article className="rounded-xl border border-gold/18 bg-black/30 p-4 md:p-5">
+              <p className="text-xs font-black uppercase tracking-[0.24em] text-gold">{copy.selectedYear}</p>
+              <h3 className="mt-3 font-mono text-4xl font-black text-paper">{selectedYear}</h3>
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                <Info label={copy.totalSignals} value={formatNumber(selectedYearSummary.signals, locale)} />
+                <Info label={copy.consolidatedResult} value={selectedYearSummary.result || copy.available} />
+                <Info label={copy.availableMonths} value={String(selectedYearSummary.reports.length)} />
+                <Info label={copy.mainAssets} value={selectedYearSummary.assets.join(", ") || "XAU/USD, EUR/USD"} />
+              </div>
+            </article>
+            <article className="border border-gold/16 bg-white/[0.03] p-6">
+              <p className="text-xs font-black uppercase tracking-[0.24em] text-gold">{copy.selectedMonth}</p>
+              <h3 className="mt-3 font-serif text-4xl tracking-[-0.04em] text-paper">{selectedMonth.month}/{selectedMonth.year}</h3>
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                <Info label={copy.totalSignals} value={formatNumber(selectedMonth.signals, locale)} />
+                <Info label={copy.consolidatedResult} value={selectedMonth.result} />
+                <Info label={copy.mainAssets} value={selectedMonth.assets.join(", ")} />
+                <Info label={copy.status} value={selectedMonth.status} />
+              </div>
+              <a href={monthlyCardHref(selectedMonth)} className="mt-6 inline-flex w-full items-center justify-center border border-gold/30 px-5 py-3 text-xs font-black uppercase tracking-[0.16em] text-paper transition hover:border-gold hover:bg-gold hover:text-ink sm:w-auto">{copy.viewReport}</a>
+            </article>
+          </div>
+        </div>
+      </section>
+  );
+  if (historyOnly) return historyPanel;
+
   return (
     <main
       lang={localeToHtmlLang(locale)}
@@ -1015,82 +1096,7 @@ export default function EliteReportHub({ initialLocale, hubData }: { initialLoca
         </section>
       ) : null}
 
-      <section id="historico-resultados" className="px-5 py-14 md:px-8 md:py-18">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeader eyebrow="Dashboard" title={copy.dashboardTitle} text={copy.dashboardText} />
-          <div className="mt-8 grid gap-4 xl:grid-cols-2">
-            <PremiumAnnualBarChart
-              data={annualData}
-              locale={locale}
-              onSelect={setSelectedYear}
-              title={copy.chartSignals}
-              footer={`${copy.chartSignals}: ${copy.totalSignals} + ${copy.mainAssets.toLowerCase()} no tooltip.`}
-            />
-            <PremiumCumulativeAreaChart data={performanceData} locale={locale} title={copy.chartPerformance} />
-            <PremiumDonutChart data={assetDistribution} title={copy.chartAssets} locale={locale} />
-            <InstitutionalChartFrame
-              title={copy.chartHeatmap}
-              footer={
-                locale === "en"
-                  ? "Cell value = signals in that month. Green = positive pips; red = negative."
-                  : locale === "es"
-                    ? "Valor = señales del mes. Verde = pips positivos; rojo = negativos."
-                    : "Números = sinais do mês. Verde = pips positivos; vermelho = negativos."
-              }
-            >
-              <EliteMonthlyHeatmap
-                years={annualData.map(({ year }) => year)}
-                getCell={(year, monthIndex) => {
-                  const report = reportsData.find((entry) => entry.year === year && entry.monthIndex === monthIndex);
-                  if (!report) return null;
-                  return {
-                    year: report.year,
-                    monthIndex: report.monthIndex,
-                    signals: report.signals,
-                    pips:
-                      report.pips !== 0
-                        ? report.pips
-                        : report.result.trim().startsWith("+")
-                          ? 1
-                          : report.result.trim().startsWith("-")
-                            ? -1
-                            : 0,
-                    monthLabel: report.month,
-                  };
-                }}
-                onSelect={(cell) => {
-                  setSelectedYear(cell.year);
-                  setSelectedMonthKey(`${cell.year}-${cell.monthIndex}`);
-                }}
-              />
-            </InstitutionalChartFrame>
-          </div>
-
-          <div className="mt-4 grid gap-4 lg:grid-cols-2">
-            <article className="rounded-xl border border-gold/18 bg-black/30 p-4 md:p-5">
-              <p className="text-xs font-black uppercase tracking-[0.24em] text-gold">{copy.selectedYear}</p>
-              <h3 className="mt-3 font-mono text-4xl font-black text-paper">{selectedYear}</h3>
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                <Info label={copy.totalSignals} value={formatNumber(selectedYearSummary.signals, locale)} />
-                <Info label={copy.consolidatedResult} value={selectedYearSummary.result || copy.available} />
-                <Info label={copy.availableMonths} value={String(selectedYearSummary.reports.length)} />
-                <Info label={copy.mainAssets} value={selectedYearSummary.assets.join(", ") || "XAU/USD, EUR/USD"} />
-              </div>
-            </article>
-            <article className="border border-gold/16 bg-white/[0.03] p-6">
-              <p className="text-xs font-black uppercase tracking-[0.24em] text-gold">{copy.selectedMonth}</p>
-              <h3 className="mt-3 font-serif text-4xl tracking-[-0.04em] text-paper">{selectedMonth.month}/{selectedMonth.year}</h3>
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                <Info label={copy.totalSignals} value={formatNumber(selectedMonth.signals, locale)} />
-                <Info label={copy.consolidatedResult} value={selectedMonth.result} />
-                <Info label={copy.mainAssets} value={selectedMonth.assets.join(", ")} />
-                <Info label={copy.status} value={selectedMonth.status} />
-              </div>
-              <a href={monthlyCardHref(selectedMonth)} className="mt-6 inline-flex w-full items-center justify-center border border-gold/30 px-5 py-3 text-xs font-black uppercase tracking-[0.16em] text-paper transition hover:border-gold hover:bg-gold hover:text-ink sm:w-auto">{copy.viewReport}</a>
-            </article>
-          </div>
-        </div>
-      </section>
+      {historyPanel}
 
       <section className="px-5 py-14 md:px-8 md:py-18">
         <div className="mx-auto max-w-7xl">

@@ -520,7 +520,7 @@ export default function EducationPage() {
           <div className="education-levels-glow" />
           <div className="education-levels-floor" />
           <Image
-            src="/characters/education-formation-premium.png"
+            src="/characters/educacao-estudo-estrategico.webp"
             alt="Varejo Investidor education characters"
             width={1536}
             height={1024}
@@ -594,7 +594,7 @@ export default function EducationPage() {
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           variants={fadeUp}
-          className="mx-auto mt-14 max-w-7xl border-t border-gold/[0.2] pt-10 md:mt-20 md:pt-14"
+          className="mx-auto mt-14 max-w-7xl border-t border-gold/[0.2] px-5 py-10 md:mt-20 md:px-8 md:py-14"
           aria-labelledby="education-next-steps-title"
         >
           <div className="max-w-3xl">

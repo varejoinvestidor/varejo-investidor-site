@@ -1,3 +1,66 @@
+@media (max-width: 767px) {
+  .insights-portal .editorial-category-all {
+    display: none !important;
+  }
+
+  .insights-portal .editorial-category-rail {
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 8px;
+  }
+
+  .insights-portal .editorial-category-rail button:not(.editorial-category-all) {
+    width: auto;
+    min-height: 44px;
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .insights-portal .editorial-hub-intro {
+    padding-top: 48px;
+    padding-bottom: 24px;
+  }
+
+  .insights-portal .editorial-hub-header h1 {
+    font-size: 36px;
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+  }
+
+  .insights-portal .editorial-featured {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .insights-portal .editorial-featured > div:last-child {
+    padding: 24px 20px;
+  }
+
+  .insights-portal .editorial-featured img {
+    aspect-ratio: 16 / 10;
+    height: auto;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .insights-portal .editorial-magazine-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .insights-portal .insight-editorial-card {
+    min-width: 0;
+    grid-column: auto;
+  }
+
+  .insights-portal .editorial-featured h2,
+  .insights-portal .insight-editorial-card h3 {
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+}
+
 .insights-portal .insight-hero-kicker {
   letter-spacing: 0.34em;
 }

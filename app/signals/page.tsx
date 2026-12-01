@@ -17,6 +17,7 @@ import {
 } from "../../src/components/SiteSections";
 import { ForexBrokerBannerWide } from "../../src/components/ForexBrokerBannerWide";
 import { eliteReportPaths } from "../../src/data/eliteReportPaths";
+import { EliteHistoryPanel } from "../../src/components/EliteHistoryPanel";
 import { isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
 import { ElitePaymentCards } from "../../src/components/ElitePaymentCards";
 import { getLoboChannelUrlWithFallback } from "../../src/data/whatsappChannels";
@@ -1724,6 +1725,8 @@ export default function SignalsPage() {
           </div>
         </div>
       </section>
+
+      <EliteHistoryPanel locale={locale} />
 
       <section className="border-y border-ink/[0.08] bg-white px-5 py-16 md:px-8 md:py-20">
         <div className="mx-auto max-w-7xl">
