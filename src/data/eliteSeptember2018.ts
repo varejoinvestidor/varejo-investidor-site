@@ -1,4 +1,4 @@
-/** Setembro/2018 — planilha operacional Elite (#128–#227). */
+/** Setembro/2018, planilha operacional Elite (#128–#227). */
 import tradesJson from "./eliteSeptember2018Trades.json";
 import { computeSignalPips } from "../elite/pips";
 import type { HubMonthlyReport, HubOperation } from "../elite/mapToHub";

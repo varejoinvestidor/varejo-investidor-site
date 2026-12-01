@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-type Result = { ok: true } | { ok: false; error: string };
+type Result = { ok: true; message?: string } | { ok: false; error: string };
 
 export function ActionForm({
   action,
@@ -14,20 +14,20 @@ export function ActionForm({
   submit?: string;
 }) {
   const [error, setError] = useState<string | null>(null);
-  const [saved, setSaved] = useState(false);
+  const [saved, setSaved] = useState<string | null>(null);
   return (
     <form
       className="grid gap-3"
       action={async (form) => {
-        setSaved(false);
+        setSaved(null);
         const result = await action(form);
         setError(result.ok ? null : result.error);
-        setSaved(result.ok);
+        setSaved(result.ok ? result.message || "Registro salvo." : null);
       }}
     >
       {children}
       {error ? <p className="text-sm text-fall">{error}</p> : null}
-      {saved ? <p className="text-sm text-rise">Registro salvo.</p> : null}
+      {saved ? <p className="text-sm text-rise">{saved}</p> : null}
       <button type="submit" className="w-fit rounded border border-gold/40 bg-gold/15 px-4 py-2 text-xs font-bold uppercase tracking-wider text-paper">
         {submit}
       </button>
@@ -35,11 +35,11 @@ export function ActionForm({
   );
 }
 
-export function Field({ name, label, type = "text" }: { name: string; label: string; type?: string }) {
+export function Field({ name, label, type = "text", defaultValue }: { name: string; label: string; type?: string; defaultValue?: string }) {
   return (
     <label className="grid gap-1 text-xs text-paper/70">
       {label}
-      <input name={name} type={type} className="rounded border border-line/20 bg-transparent px-3 py-2 text-sm text-paper" />
+      <input name={name} type={type} defaultValue={defaultValue} className="rounded border border-line/20 bg-transparent px-3 py-2 text-sm text-paper" />
     </label>
   );
 }

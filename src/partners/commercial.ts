@@ -1,3 +1,6 @@
+import { applyFlat } from "./applyFlat";
+import { localePack } from "./packs";
+
 export type CommercialCopy = {
   earnEyebrow: string;
   earnTitle: string;
@@ -62,7 +65,7 @@ const pt: CommercialCopy = {
   earnEyebrow: "Remuneração",
   earnTitle: "Construa sua operação. Participe dos resultados.",
   earnText:
-    "O Partnership Varejo Investidor conecta pessoas, equipes e líderes a uma estrutura internacional de produtos, tecnologia, conteúdo e distribuição comercial. Cada participante pode desenvolver sua própria operação de acordo com sua categoria, responsabilidades, desempenho e condições contratuais.",
+    "O Partnership Varejo Investidor conecta pessoas a uma estrutura internacional de produtos, tecnologia, conteúdo e distribuição. Todos começam como afiliados. A remuneração de cada etapa segue contrato, desempenho e aprovação.",
   earnPending:
     "O percentual oficial de comissão ainda não está publicado. Ele depende de aprovação administrativa e da validação da base de cálculo na Lastlink. Nada nesta página é a regra comercial vigente.",
   affiliateTitle: "Afiliados",
@@ -428,5 +431,7 @@ const es: CommercialCopy = {
 export function commercialCopyFor(locale: string): CommercialCopy {
   if (locale === "pt") return pt;
   if (locale === "es") return es;
-  return en;
+  const pack = localePack(locale);
+  if (!pack) return en;
+  return applyFlat(en, pack, "commercial");
 }

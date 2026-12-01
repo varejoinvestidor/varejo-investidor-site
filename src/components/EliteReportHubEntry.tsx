@@ -18,7 +18,7 @@ const Hub = dynamic(() => import("./EliteReportHub"), {
 
 type Props = ComponentProps<typeof EliteReportHub>;
 
-/** Code-split do hub (~280kB) — use nas rotas /relatorio-elite. */
+/** Code-split do hub (~280kB), use nas rotas /relatorio-elite. */
 export default function EliteReportHubEntry(props: Props) {
   return <Hub {...props} />;
 }

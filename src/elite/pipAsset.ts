@@ -40,7 +40,7 @@ export function isOilAsset(asset: string): boolean {
   );
 }
 
-/** Ações e ETFs listados (AAPL, SPY, QQQ…) — símbolo sem barra, fora índice/cripto/petróleo. */
+/** Ações e ETFs listados (AAPL, SPY, QQQ…), símbolo sem barra, fora índice/cripto/petróleo. */
 export function isStockOrEtfAsset(asset: string): boolean {
   const a = canonicalEliteAsset(asset);
   if (a.includes("/")) return false;

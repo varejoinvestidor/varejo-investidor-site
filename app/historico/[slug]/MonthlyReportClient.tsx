@@ -166,7 +166,7 @@ function formatLevel(value: number | null | undefined, locale: string) {
 function Info({ label, value, highlight }: { label: string; value: string; highlight?: boolean }) {
   return (
     <div
-      className={`border p-4 ${highlight ? "border-gold/35 bg-gold/[0.08] shadow-[0_0_24px_rgba(201,155,62,0.08)]" : "border-white/10 bg-black/30"}`}
+      className={`month-stat border p-4 ${highlight ? "border-gold/35 bg-gold/[0.08] shadow-[0_0_24px_rgba(201,155,62,0.08)]" : "border-white/10 bg-black/30"}`}
     >
       <p className="text-[10px] font-black uppercase tracking-[0.18em] text-paper/46">{label}</p>
       <p className={`mt-2 font-mono text-sm font-black ${highlight ? "text-gold" : "text-paper"}`}>{value}</p>
@@ -277,7 +277,7 @@ export default function MonthlyReportClient({ payload }: { payload: MonthReportP
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeader eyebrow={c.tableEyebrow} title={c.tableTitle} text={c.tableText} />
-            <div className="grid gap-3 sm:grid-cols-2 lg:min-w-[720px] lg:grid-cols-4">
+            <div className="month-ops-filters grid gap-3 sm:grid-cols-2 lg:min-w-[720px] lg:grid-cols-4">
               <input
                 value={search}
                 onChange={(e) => {
@@ -329,7 +329,7 @@ export default function MonthlyReportClient({ payload }: { payload: MonthReportP
             </div>
           </div>
 
-          <div className="mt-8 overflow-x-auto rounded-lg border border-gold/22 bg-black/35 shadow-[0_12px_40px_rgba(0,0,0,0.35)]">
+          <div className="month-ops-box mt-8 overflow-x-auto rounded-lg border border-gold/22 bg-black/35 shadow-[0_12px_40px_rgba(0,0,0,0.35)]">
             <table className="w-full min-w-[960px] border-collapse text-left text-sm">
               <thead className="sticky top-0 z-[1] border-b border-gold/20 bg-[#0a0a0a] text-[10px] uppercase tracking-[0.18em] text-gold">
                 <tr>
@@ -384,7 +384,7 @@ export default function MonthlyReportClient({ payload }: { payload: MonthReportP
         <section className="border-b border-white/8 px-5 py-14 md:px-8 md:py-18">
           <div className="mx-auto max-w-7xl">
             <SectionHeader eyebrow="Pips" title={c.assetTable.title} text={c.tableText} />
-            <div className="mt-6 overflow-x-auto rounded-lg border border-gold/18 bg-black/30">
+            <div className="month-ops-box mt-6 overflow-x-auto rounded-lg border border-gold/18 bg-black/30">
               <table className="w-full min-w-[640px] border-collapse text-left text-sm">
                 <thead className="border-b border-gold/15 bg-[#0a0a0a] text-[10px] uppercase tracking-[0.18em] text-gold">
                   <tr>

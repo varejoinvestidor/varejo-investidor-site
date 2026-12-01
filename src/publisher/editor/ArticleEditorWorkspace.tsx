@@ -23,6 +23,7 @@ import {
   applyAutoTranslateToArticle,
   createTranslationDraft,
   listLinkedTranslations,
+  translateFromSourceToLanguage,
 } from "../translation/actions";
 import { ChannelBannerByPreset } from "../../components/banners/ChannelBannerByPreset";
 import { ARTICLE_BANNER_PRESETS, bannerFromPreset, resolveArticleBanner } from "../data/articleBannerPresets";
@@ -77,6 +78,7 @@ export function ArticleEditorWorkspace({ initial, categories, tags, profile }: P
     initial.language === "pt" ? "en" : "pt",
   );
   const [translating, setTranslating] = useState(false);
+  const [translateProgress, setTranslateProgress] = useState<string | null>(null);
   const [linkedVersions, setLinkedVersions] = useState<{ id: string; language: string; slug: string }[]>([]);
   const [selectedBannerId, setSelectedBannerId] = useState<string | null>(null);
   const seoAutofillDone = useRef(false);
@@ -103,7 +105,7 @@ export function ArticleEditorWorkspace({ initial, categories, tags, profile }: P
     [article],
   );
 
-  const sourcesText = article.sources.map((s) => `${s.label} | ${s.url}`).join("\n");
+  const [sourcesText, setSourcesText] = useState(() => initial.sources.map((s) => `${s.label} | ${s.url}`).join("\n"));
 
   useEffect(() => {
     if (seoAutofillDone.current) return;
@@ -129,6 +131,7 @@ export function ArticleEditorWorkspace({ initial, categories, tags, profile }: P
   }, [article.title, article.subtitle, article.excerpt, article.content, article.seo_title, article.seo_description]);
 
   function onSourcesChange(raw: string) {
+    setSourcesText(raw);
     const sources = raw
       .split("\n")
       .map((line) => line.trim())
@@ -401,6 +404,30 @@ export function ArticleEditorWorkspace({ initial, categories, tags, profile }: P
     setTranslating(false);
     if (!result.ok) {
       setSaveError(result.error);
+      return;
+    }
+    window.location.reload();
+  }
+
+  async function onTranslateAll() {
+    if (article.language === translateSource && isDirty) {
+      const saved = await persist(payload, true, true);
+      if (!saved) return;
+    }
+    const targets = PUBLISHER_LANGUAGE_OPTIONS.map((opt) => opt.code).filter((code) => code !== translateSource);
+    setTranslating(true);
+    setSaveError(null);
+    const failures: string[] = [];
+    for (let index = 0; index < targets.length; index += 1) {
+      const target = targets[index];
+      setTranslateProgress(`${index + 1}/${targets.length} · ${target.toUpperCase()}`);
+      const result = await translateFromSourceToLanguage(article.id, translateSource, target);
+      if (!result.ok) failures.push(`${target.toUpperCase()}: ${result.error}`);
+    }
+    setTranslating(false);
+    setTranslateProgress(null);
+    if (failures.length) {
+      setSaveError(`Alguns idiomas não foram traduzidos. ${failures.join(" ")}`);
       return;
     }
     window.location.reload();
@@ -685,6 +712,17 @@ export function ArticleEditorWorkspace({ initial, categories, tags, profile }: P
                 ? "Traduzindo…"
                 : `Traduzir ${translateSource.toUpperCase()} → ${article.language.toUpperCase()}`}
             </button>
+            <button
+              type="button"
+              disabled={preview || translating}
+              onClick={() => void onTranslateAll()}
+              className="mt-2 w-full rounded bg-gold px-3 py-2 text-xs font-bold uppercase tracking-wider text-ink disabled:opacity-50"
+            >
+              {translateProgress ? `Traduzindo ${translateProgress}` : "Traduzir para todos os idiomas"}
+            </button>
+            <p className="mt-2 text-[10px] leading-5 text-paper/40">
+              Cria ou atualiza as outras versões a partir do idioma de origem salvo. Vídeos do YouTube permanecem como estão.
+            </p>
             <div className="mt-4">
               <p className="text-[10px] font-bold uppercase tracking-wider text-paper/45">Versões vinculadas (21 idiomas)</p>
               <div className="mt-2 flex max-h-40 flex-wrap gap-1.5 overflow-y-auto">

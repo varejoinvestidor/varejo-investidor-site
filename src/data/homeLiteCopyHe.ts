@@ -1,4 +1,4 @@
-/** Hebrew home page copy — applied to homeLiteCopy in app/page.tsx */
+/** Hebrew home page copy, applied to homeLiteCopy in app/page.tsx */
 export const homeLiteCopyHe = {
   hero: {
     eyebrow: "Varejo Investidor",

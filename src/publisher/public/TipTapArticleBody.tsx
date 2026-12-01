@@ -11,8 +11,8 @@ type TipTapNode = {
   content?: TipTapNode[];
 };
 
-const PARAGRAPH_CLASS = "text-lg leading-[1.85] text-paper/[0.76]";
-const PROSE_STACK_CLASS = "insight-prose flex flex-col gap-7 md:gap-8";
+const PARAGRAPH_CLASS = "text-lg leading-[1.65] text-paper/[0.76]";
+const PROSE_STACK_CLASS = "insight-prose flex flex-col gap-3 md:gap-4";
 
 /** Artigos colados como texto único ou com \\n\\n ficam com parágrafos separados na leitura. */
 function normalizeDocForDisplay(root: TipTapNode): TipTapNode {
@@ -21,6 +21,10 @@ function normalizeDocForDisplay(root: TipTapNode): TipTapNode {
   const expanded: TipTapNode[] = [];
 
   for (const node of root.content) {
+    if (node.type === "paragraph") {
+      const text = (node.content ?? []).map((child) => child.text ?? "").join("").trim();
+      if (!text) continue;
+    }
     if (node.type !== "paragraph" || !node.content?.length) {
       expanded.push(node);
       continue;
@@ -91,7 +95,7 @@ function renderNode(node: TipTapNode, index: number): ReactNode {
   switch (node.type) {
     case "doc":
       return (
-        <div key={key} className="space-y-8">
+        <div key={key} className="space-y-4">
           {children}
         </div>
       );

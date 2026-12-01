@@ -43,22 +43,34 @@ function MultiMetricLineChart({ data, compact }: { data: PeriodTrendPoint[]; com
 
   return (
     <figure>
-      <svg viewBox={`0 0 ${width} ${height}`} className={compact ? "h-32 w-full" : "h-40 w-full"} role="img" aria-label="Tendência diária">
+      <svg viewBox={`0 0 ${width} ${height}`} className={compact ? "h-36 w-full" : "h-52 w-full"} role="img" aria-label="Tendência diária">
+        {[0.25, 0.5, 0.75].map((step) => (
+          <line
+            key={step}
+            x1={0}
+            x2={width}
+            y1={height * step}
+            y2={height * step}
+            stroke="currentColor"
+            strokeOpacity={0.18}
+            strokeWidth={0.35}
+          />
+        ))}
         {signalPoints.map((p) => (
           <rect
             key={`bar-${p.d.label}`}
-            x={p.x - 0.9}
+            x={p.x - 1.15}
             y={p.y}
-            width={1.8}
+            width={2.3}
             height={height - p.y - 2}
-            fill="rgba(198,153,74,0.32)"
-            rx={0.25}
+            className="elite-trend-bar"
+            rx={0.3}
           >
             <title>{`${p.d.label}: ${p.d.signals} sinal(is)`}</title>
           </rect>
         ))}
-        <polyline points={poly(pipsPoints)} fill="none" stroke="#0f8f56" strokeWidth={0.9} strokeLinecap="round" />
-        <polyline points={poly(winPoints)} fill="none" stroke="#a78bfa" strokeWidth={0.75} strokeDasharray="1.8 1.2" strokeLinecap="round" />
+        <polyline points={poly(pipsPoints)} fill="none" className="elite-trend-pips" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" />
+        <polyline points={poly(winPoints)} fill="none" className="elite-trend-win" strokeWidth={1.35} strokeDasharray="2.2 1.3" strokeLinecap="round" />
         {pipsPoints.map((p) => (
           <circle key={`pip-${p.d.label}`} cx={p.x} cy={p.y} r="0.9" fill="#0f8f56">
             <title>{`${p.d.label}: ${formatPipsDisplay(p.d.cumulativePips)} acumulado`}</title>
@@ -67,13 +79,13 @@ function MultiMetricLineChart({ data, compact }: { data: PeriodTrendPoint[]; com
       </svg>
       <figcaption className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-paper/50">
         <span>
-          <span className="inline-block h-2 w-3 bg-gold/40 align-middle" /> Sinais / dia
+          <span className="elite-trend-swatch-bar inline-block h-2 w-3 align-middle" /> Sinais / dia
         </span>
         <span>
-          <span className="inline-block h-0.5 w-4 bg-rise align-middle" /> Pips acumulados
+          <span className="elite-trend-swatch-pips inline-block h-0.5 w-4 align-middle" /> Pips acumulados
         </span>
         <span>
-          <span className="inline-block h-0.5 w-4 border-t border-dashed border-violet-400 align-middle" /> Taxa de acerto %
+          <span className="elite-trend-swatch-win inline-block h-0.5 w-4 align-middle" /> Taxa de acerto %
         </span>
       </figcaption>
       <div className="mt-2 flex flex-wrap justify-between gap-1 font-mono text-[9px] text-paper/40">
@@ -108,7 +120,7 @@ export function ElitePeriodTrendChart({
 
   return (
     <section
-      className={`rounded-xl border border-gold/18 bg-black/30 p-4 md:p-5 ${variant === "public" ? "mt-8" : ""}`}
+      className={`elite-trend-chart rounded-xl border border-gold/18 bg-black/30 p-4 md:p-5 ${variant === "public" ? "mt-8" : ""}`}
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
@@ -143,7 +155,7 @@ export function ElitePeriodTrendChart({
         </span>
       </div>
 
-      <div className="mt-4 rounded-lg border border-white/8 bg-black/15 p-2.5 md:p-3">
+      <div className="elite-trend-plot mt-4 rounded-lg border border-white/8 bg-black/15 p-3 md:p-4">
         <MultiMetricLineChart data={trend} />
       </div>
     </section>

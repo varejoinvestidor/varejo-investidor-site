@@ -25,7 +25,7 @@ export default async function ViAdministradorLayout({ children }: { children: Re
         <h2 className="font-serif text-3xl tracking-tight text-paper">Dados do site</h2>
         <p className="max-w-2xl text-sm leading-relaxed text-paper/60">
           Páginas mais vistas, CTAs mais clicados, regiões e países, e relatórios de acesso (diário, semanal e mensal).
-          Telemetria respeita rotas públicas — o painel admin não é contabilizado.
+          Telemetria respeita rotas públicas, o painel admin não é contabilizado.
         </p>
       </header>
 

@@ -207,7 +207,7 @@ export const forexLibraryContent: Record<Locale, ForexLibraryContent> = {
     ...en,
     eyebrow: "बाजार पुस्तकालय",
     title: "Forex: दुनिया का सबसे बड़ा वित्तीय बाजार",
-    subtitle: "मुद्रा ट्रेडिंग, जोड़े, पिप, लॉट और लीवरेज कैसे काम करते हैं और प्रतिदिन खरबों डॉलर का कारोबार क्यों होता है — समझें।",
+    subtitle: "मुद्रा ट्रेडिंग, जोड़े, पिप, लॉट और लीवरेज कैसे काम करते हैं और प्रतिदिन खरबों डॉलर का कारोबार क्यों होता है, समझें।",
     metaTitle: "Forex: दुनिया का सबसे बड़ा वित्तीय बाजार | Varejo Investidor",
     metaDescription: "शुरुआती से उन्नत निवेशकों के लिए Forex गाइड: मुद्रा जोड़े, पिप, लॉट, लीवरेज और जोखिम प्रबंधन।",
     sections: {
@@ -239,7 +239,7 @@ export const forexLibraryContent: Record<Locale, ForexLibraryContent> = {
         { value: "1.00", label: "स्टैंडर्ड लॉट" },
       ],
       examplesTitle: "लॉट आकार खाते पर कैसे असर डालता है",
-      examplesText: "लॉट जितना बड़ा, संभावित लाभ उतना बड़ा — और जोखिम भी।",
+      examplesText: "लॉट जितना बड़ा, संभावित लाभ उतना बड़ा, और जोखिम भी।",
       examples: [
         { capital: "US$ 1,000", lot: "0.01", move: "100 पिप", result: "US$ 10" },
         { capital: "US$ 1,000", lot: "0.10", move: "100 पिप", result: "US$ 100" },
@@ -247,7 +247,7 @@ export const forexLibraryContent: Record<Locale, ForexLibraryContent> = {
       ],
       leverageTitle: "Forex में लीवरेज",
       leverageText: "लीवरेज आपको खाते की उपलब्ध पूंजी से बड़ी पोज़िशन नियंत्रित करने देता है। US$ 1,000 और 1:100 लीवरेज पर परिचालन क्षमता US$ 100,000 तक हो सकती है।",
-      leverageWarning: "अधिक लीवरेज का मतलब गारंटीशुदा लाभ नहीं — जोखिम भी काफी बढ़ जाता है।",
+      leverageWarning: "अधिक लीवरेज का मतलब गारंटीशुदा लाभ नहीं, जोखिम भी काफी बढ़ जाता है।",
       pairsMainTitle: "प्रमुख मुद्रा जोड़े",
       mainPairs: [
         { pair: "EUR/USD", text: "दुनिया में सबसे अधिक तरलता" },

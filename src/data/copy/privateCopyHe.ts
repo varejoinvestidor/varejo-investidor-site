@@ -1,4 +1,4 @@
-/** עברית — Varejo Investidor Private */
+/** עברית, Varejo Investidor Private */
 export const hePrivateCopy = {
   hero: {
     eyebrow: "שכבת הון גלובלית",

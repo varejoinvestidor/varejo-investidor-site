@@ -13,7 +13,8 @@ import { publisherArticleUrl } from "../../publisher/public/queries";
 import { getSiteSocialLinksForLanguage, socialFollowLabel } from "../../config/siteSocialLinks";
 import { ArticleBannerBlock, PublisherArticleBanners } from "./PublisherArticleBanners";
 import { ArticleHeroVideo } from "./ArticleHeroVideo";
-import { hasArticleVideo } from "../../publisher/types/video";
+import { hasArticleVideo, youtubePosterUrl } from "../../publisher/types/video";
+import { localizedPath } from "../../i18n/routing";
 
 export function PublisherArticleView({
   article,
@@ -183,22 +184,40 @@ export function PublisherArticleView({
             </section>
           ) : null}
 
+          <section className="border-t border-gold/[0.14] px-5 py-10 md:px-8">
+            <div className="mx-auto flex max-w-5xl flex-wrap gap-3">
+              {(pageLang === "en"
+                ? [
+                    ["Training", localizedPath("/educacao", lang)],
+                    ["Elite Research", localizedPath("/sinais", lang)],
+                    ["Gold market", localizedPath("/ouro", lang)],
+                  ]
+                : pageLang === "es"
+                  ? [
+                      ["Formación", localizedPath("/educacao", lang)],
+                      ["Research Elite", localizedPath("/sinais", lang)],
+                      ["Mercado del oro", localizedPath("/ouro", lang)],
+                    ]
+                  : [
+                      ["Formação", localizedPath("/educacao", lang)],
+                      ["Research Elite", localizedPath("/sinais", lang)],
+                      ["Mercado do ouro", localizedPath("/ouro", lang)],
+                    ]
+              ).map(([label, href]) => (
+                <Link key={href} href={href} className="border border-gold/30 px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-gold">
+                  {label}
+                </Link>
+              ))}
+            </div>
+          </section>
+
           {related.length ? (
             <section className="border-t border-gold/[0.14] px-5 py-14 md:px-8">
               <div className="mx-auto max-w-5xl">
                 <h2 className="font-serif text-3xl tracking-tight">
                   {pageLang === "en" ? "Related articles" : pageLang === "es" ? "Artículos relacionados" : "Artigos relacionados"}
                 </h2>
-                <ul className="mt-8 grid gap-4 md:grid-cols-3">
-                  {related.map((item) => (
-                    <li key={item.id}>
-                      <Link href={articlePath(item.slug)} className="block border border-gold/[0.14] p-5 hover:border-gold/40">
-                        <p className="font-serif text-xl text-paper hover:text-gold">{item.title}</p>
-                        <p className="mt-2 text-sm text-paper/55">{item.excerpt.slice(0, 120)}…</p>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                <RelatedArticleList items={related} hrefFor={articlePath} watchLabel={videoLabels.watch} />
               </div>
             </section>
           ) : null}
@@ -208,5 +227,65 @@ export function PublisherArticleView({
         <SupportFooter t={t} locale={locale} onLocaleChange={changeLocale} />
       </main>
     </>
+  );
+}
+
+function relatedMedia(item: PublicArticleSummary) {
+  const videoId = item.videos?.vertical || item.videos?.horizontal;
+  const poster = videoId ? youtubePosterUrl(videoId) : "";
+  if (poster) return { src: poster, video: true };
+  if (item.cover_image) return { src: item.cover_image, video: false };
+  return null;
+}
+
+function RelatedArticleList({
+  items,
+  hrefFor,
+  watchLabel,
+}: {
+  items: PublicArticleSummary[];
+  hrefFor: (slug: string) => string;
+  watchLabel: string;
+}) {
+  const featuredIndex = Math.max(
+    0,
+    items.findIndex((item) => relatedMedia(item)),
+  );
+  const featured = items[featuredIndex] ?? items[0];
+  const rest = items.filter((item) => item.id !== featured.id);
+  const media = relatedMedia(featured);
+
+  return (
+    <div className="mt-8 grid gap-4">
+      <Link href={hrefFor(featured.slug)} className="grid overflow-hidden border border-gold/[0.22] hover:border-gold/50 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+        {media ? (
+          <span className="relative block min-h-[14rem] bg-black">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={media.src} alt="" className="h-full min-h-[14rem] w-full object-cover" />
+            {media.video ? (
+              <span className="absolute bottom-3 left-3 bg-black/70 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-paper">
+                {watchLabel}
+              </span>
+            ) : null}
+          </span>
+        ) : null}
+        <span className="block p-5 md:p-7">
+          <p className="font-serif text-2xl leading-tight text-paper md:text-3xl">{featured.title}</p>
+          {featured.excerpt ? <p className="mt-3 text-sm leading-6 text-paper/60">{featured.excerpt.slice(0, 180)}</p> : null}
+        </span>
+      </Link>
+      {rest.length ? (
+        <ul className="grid gap-4 md:grid-cols-2">
+          {rest.map((item) => (
+            <li key={item.id}>
+              <Link href={hrefFor(item.slug)} className="block border border-gold/[0.14] p-5 hover:border-gold/40">
+                <p className="font-serif text-xl text-paper">{item.title}</p>
+                {item.excerpt ? <p className="mt-2 text-sm leading-6 text-paper/55">{item.excerpt.slice(0, 120)}</p> : null}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
   );
 }

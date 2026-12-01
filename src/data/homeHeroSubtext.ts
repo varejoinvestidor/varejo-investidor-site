@@ -1,7 +1,7 @@
 import type { Locale } from "../i18n";
 import type { SupportedLocale } from "../i18n/locales";
 
-/** Hero subtext (below H1) on the home page — all supported locales */
+/** Hero subtext (below H1) on the home page, all supported locales */
 export const homeHeroSubtext = {
   pt: "Conectamos conhecimento, oportunidades e mercados globais para ampliar sua visão financeira e construir caminhos para a evolução do seu patrimônio.",
   en: "We connect knowledge, opportunities, and global markets to broaden your financial perspective and build pathways for the evolution of your wealth.",

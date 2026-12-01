@@ -129,10 +129,10 @@ export async function upsertEliteOperation(input: EliteOperationInput) {
 
 function eliteSaveErrorMessage(message: string): string {
   if (/elite_operations|elite_monthly|schema cache|PGRST205|could not find the table/i.test(message)) {
-    return `${message} — instale as tabelas Elite (Copiar SQL no alerta ou Instalar tabelas).`;
+    return `${message}, instale as tabelas Elite (Copiar SQL no alerta ou Instalar tabelas).`;
   }
   if (/permission denied|row-level security|42501/i.test(message)) {
-    return `${message} — confira se seu usuário tem role admin/editor em profiles e se o SQL Elite foi executado.`;
+    return `${message}, confira se seu usuário tem role admin/editor em profiles e se o SQL Elite foi executado.`;
   }
   return message;
 }

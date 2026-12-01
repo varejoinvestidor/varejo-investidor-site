@@ -124,7 +124,7 @@ export function VideoQuickPublishForm() {
 
       {success ? (
         <div className="rounded border border-rise/30 bg-rise/10 px-4 py-3 text-sm text-paper/85">
-          {success.published ? "Publicado" : "Rascunho salvo"} — slug{" "}
+          {success.published ? "Publicado" : "Rascunho salvo"}, slug{" "}
           <code className="text-gold">{success.slug}</code>
           <div className="mt-2 flex flex-wrap gap-3 text-xs">
             <Link href={`/admin/artigos/${success.id}`} className="font-bold uppercase tracking-wider text-gold hover:underline">

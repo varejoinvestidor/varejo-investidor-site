@@ -260,13 +260,18 @@ async function logActivity(
   });
 }
 
+import { fetchStaffEliteData } from "../../elite/queries";
+import { requirePublisherManagerPage } from "../admin/requireAdminPage";
 export async function createDraftArticle(language = "pt"): Promise<ActionResult<{ id: string }>> {
+  return insertDraft(language, "Sem título", emptyTipTapDocument());
+}
+
+async function insertDraft(language: string, title: string, content: Record<string, unknown>): Promise<ActionResult<{ id: string }>> {
   const ctx = await requireStaff();
   if ("error" in ctx) return { ok: false, error: ctx.error ?? "Sessão inválida." };
 
   const { supabase, user, profile } = ctx;
-  const title = "Sem título";
-  const slug = `rascunho-${Date.now()}`;
+  const slug = `rascunho-${randomUUID()}`;
 
   const translationGroupId = randomUUID();
 
@@ -279,7 +284,7 @@ export async function createDraftArticle(language = "pt"): Promise<ActionResult<
       language,
       status: "draft",
       author_id: user.id,
-      content: emptyTipTapDocument(),
+      content,
       excerpt: "",
       subtitle: "",
     })
@@ -298,6 +303,37 @@ export async function createDraftArticle(language = "pt"): Promise<ActionResult<
   revalidateArticlePaths();
 
   return { ok: true, data: { id: data.id } };
+}
+
+export async function generateSignalArticle(period: string, date: string): Promise<ActionResult<{ id: string }>> {
+  await requirePublisherManagerPage();
+  const periods: Record<string, number> = { semanal: 0, mensal: 1, trimestral: 3, semestral: 6, anual: 12 };
+  const months = periods[period];
+  const start = new Date(date + "T00:00:00Z");
+  if (typeof months !== "number" || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(start.getTime()) || start.toISOString().slice(0, 10) !== date)
+    return { ok: false, error: "Selecione um período e uma data válidos." };
+  if (months) start.setUTCMonth(Math.floor(start.getUTCMonth() / months) * months, 1);
+  else start.setUTCDate(start.getUTCDate() - (start.getUTCDay() + 6) % 7);
+  const end = new Date(start);
+  if (months) end.setUTCMonth(end.getUTCMonth() + months);
+  else end.setUTCDate(end.getUTCDate() + 7);
+  const data = await fetchStaffEliteData();
+  if (data.error) return { ok: false, error: data.error };
+  const from = start.toISOString().slice(0, 10);
+  const until = end.toISOString().slice(0, 10);
+  const rows = data.operations.filter(row => row.traded_on && row.traded_on >= from && row.traded_on < until);
+  if (!rows.length) return { ok: false, error: "Nenhuma operação registrada neste período." };
+  const closed = rows.filter(row => row.status === "closed");
+  const total = closed.reduce((sum, row) => sum + Number(row.result_pips), 0);
+  end.setUTCDate(end.getUTCDate() - 1);
+  const format = (d: Date) => d.toLocaleDateString("pt-BR", { timeZone: "UTC" });
+  const title = `Relatório ${period} dos sinais de ${format(start)} a ${format(end)}`;
+  const paragraphs = [
+    `Dos ${rows.length} sinais registrados no período, ${closed.length} estão encerrados e ${rows.length - closed.length} seguem em andamento.`,
+    ...(closed.length ? [`As operações encerradas somam ${total.toLocaleString("pt-BR")} pips. Dessas, ${closed.filter(row => row.result_pips > 0).length} tiveram resultado positivo, ${closed.filter(row => row.result_pips < 0).length} negativo e ${closed.filter(row => Number(row.result_pips) === 0).length} ficaram no zero.`] : []),
+    `Ativos acompanhados: ${[...new Set(rows.map(row => row.asset))].join(", ")}.`,
+  ];
+  return insertDraft("pt", title, { type: "doc", content: paragraphs.map(text => ({ type: "paragraph", content: [{ type: "text", text }] })) });
 }
 
 export type QuickVideoArticleInput = {

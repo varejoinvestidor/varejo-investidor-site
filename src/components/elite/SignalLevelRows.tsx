@@ -75,7 +75,7 @@ export function SignalLevelRows({
 
   return (
     <div
-      className={`mt-1 rounded-md pt-4 ${
+      className={`elite-level-box mt-1 rounded-md pt-4 ${
         isElite ? "border border-gold/14 bg-gradient-to-b from-gold/[0.05] to-black/30" : "border border-white/[0.06] bg-black/20"
       }`}
     >

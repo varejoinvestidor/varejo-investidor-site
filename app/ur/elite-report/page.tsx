@@ -1,5 +1,7 @@
-import EliteReportHubEntry from "../../../src/components/EliteReportHubEntry";
+import { EliteLocaleReport } from "../../../src/elite/EliteLocaleReport";
 
-export default function UrduEliteReportPage() {
-  return <EliteReportHubEntry initialLocale="ur" />;
+export const revalidate = 60;
+
+export default function Page() {
+  return <EliteLocaleReport locale="ur" />;
 }

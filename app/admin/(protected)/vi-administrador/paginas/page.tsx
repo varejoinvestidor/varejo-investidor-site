@@ -30,7 +30,7 @@ export default async function ViAdministradorPaginasPage({ searchParams }: Props
         title="Páginas mais vistas"
         text={
           usingPublisher
-            ? `Sem telemetria no período — exibindo ranking automático de artigos (Publisher). ${range.label}.`
+            ? `Sem telemetria no período, exibindo ranking automático de artigos (Publisher). ${range.label}.`
             : `Ranking por URL no período ${range.label}.`
         }
       />

@@ -17,6 +17,7 @@ import {
 } from "../../src/components/SiteSections";
 import { ForexBrokerBannerWide } from "../../src/components/ForexBrokerBannerWide";
 import { eliteReportPaths } from "../../src/data/eliteReportPaths";
+import { EliteHistoryPanel } from "../../src/components/EliteHistoryPanel";
 import { isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
 import { ElitePaymentCards } from "../../src/components/ElitePaymentCards";
 import { getLoboChannelUrlWithFallback } from "../../src/data/whatsappChannels";
@@ -1682,14 +1683,13 @@ export default function SignalsPage() {
                 </div>
               ))}
             </div>
-            <div className="terminal-module ichimoku-board relative overflow-hidden border border-rise/[0.22] bg-ink p-3 shadow-premium md:p-4">
-              <div className="absolute inset-0 terminal-grid opacity-30" />
-              <div className="relative overflow-hidden rounded-[6px] border border-rise/[0.16] bg-paper/[0.035]">
+            <div className="research-ichimoku-visual relative overflow-hidden">
+              <div className="relative">
                 <Image
-                  src="/signals/ichimoku-operacional.jpeg"
-                  alt="Print operacional do indicador Ichimoku"
-                  width={1599}
-                  height={748}
+                  src="/signals/ichimoku-team-v2.webp"
+                  alt={signalPageCopy?.methodTitle ?? "Análise do Ichimoku em equipe"}
+                  width={1536}
+                  height={1024}
                   sizes="(max-width: 768px) 100vw, 72vw"
                   className="block h-auto w-full object-contain"
                 />
@@ -1725,6 +1725,8 @@ export default function SignalsPage() {
           </div>
         </div>
       </section>
+
+      <EliteHistoryPanel locale={locale} />
 
       <section className="border-y border-ink/[0.08] bg-white px-5 py-16 md:px-8 md:py-20">
         <div className="mx-auto max-w-7xl">

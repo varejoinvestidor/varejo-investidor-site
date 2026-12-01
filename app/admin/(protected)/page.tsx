@@ -52,7 +52,7 @@ export default async function AdminOverviewPage() {
           <p className="mt-2 text-sm text-paper/65">
             {profile ? (
               <>
-                Olá, {profile.full_name ?? profile.email} — {ROLE_LABELS[profile.role]}
+                Olá, {profile.full_name ?? profile.email}, {ROLE_LABELS[profile.role]}
               </>
             ) : null}
           </p>
@@ -73,6 +73,7 @@ export default async function AdminOverviewPage() {
           Não foi possível carregar métricas. Verifique Supabase e sessão.
         </p>
       )}
+
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <QuickLink href="/admin/artigos/novo" title="Novo artigo" description="Abre um rascunho no editor Tiptap." primary />
@@ -118,7 +119,7 @@ export default async function AdminOverviewPage() {
                   </span>
                   {row.status === "published" ? (
                     <a
-                      href={getPublisherArticlePath(row.language === "en" ? "en" : "pt", row.slug)}
+                      href={getPublisherArticlePath(row.language, row.slug)}
                       target="_blank"
                       rel="noreferrer"
                       className="text-xs text-paper/50 hover:text-gold"

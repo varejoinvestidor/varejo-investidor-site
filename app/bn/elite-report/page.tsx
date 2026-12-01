@@ -1,5 +1,7 @@
-import EliteReportHubEntry from "../../../src/components/EliteReportHubEntry";
+import { EliteLocaleReport } from "../../../src/elite/EliteLocaleReport";
 
-export default function BengaliEliteReportPage() {
-  return <EliteReportHubEntry initialLocale="bn" />;
+export const revalidate = 60;
+
+export default function Page() {
+  return <EliteLocaleReport locale="bn" />;
 }

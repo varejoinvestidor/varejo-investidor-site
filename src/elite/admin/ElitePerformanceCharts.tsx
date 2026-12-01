@@ -294,7 +294,7 @@ export function ElitePerformanceCharts({
       <div className={`mt-5 grid gap-5 ${expanded ? "gap-8 lg:grid-cols-2" : "lg:grid-cols-2"}`}>
         {showLine ? (
           <article className="space-y-2 rounded-lg border border-line/12 p-3 md:p-4">
-            <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-gold">Linha — pips acumulados</h4>
+            <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-gold">Linha, pips acumulados</h4>
             {line.length ? (
               <PerformanceLineChart data={line} compact={compact} />
             ) : (
@@ -304,7 +304,7 @@ export function ElitePerformanceCharts({
         ) : null}
         {showBars ? (
           <article className="space-y-2 rounded-lg border border-line/12 p-3 md:p-4">
-            <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-gold">Barras — pips por mês</h4>
+            <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-gold">Barras, pips por mês</h4>
             {bars.length ? (
               <PerformanceBarChart data={bars} compact={compact} />
             ) : (
@@ -314,7 +314,7 @@ export function ElitePerformanceCharts({
         ) : null}
         {showPie ? (
           <article className={`space-y-2 rounded-lg border border-line/12 p-3 md:p-4 ${chartView === "all" ? "lg:col-span-2" : ""}`}>
-            <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-gold">Pizza — resultado das operações</h4>
+            <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-gold">Pizza, resultado das operações</h4>
             {pie.length ? <PerformancePieChart slices={pie} compact={compact} /> : <EmptyChart compact={compact}>Cadastre operações públicas.</EmptyChart>}
           </article>
         ) : null}

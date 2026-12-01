@@ -1,4 +1,4 @@
-/** Hubs de exposição — coordenadas geográficas reais [lon, lat]. */
+/** Hubs de exposição, coordenadas geográficas reais [lon, lat]. */
 
 export type SelectMapHubId = "us" | "uk" | "eu" | "jp" | "sg" | "latam";
 
@@ -10,7 +10,7 @@ export type SelectMapFlowEdge = {
   delay: number;
 };
 
-/** Natural Earth 110m — proporções reais na projeção ortográfica. */
+/** Natural Earth 110m, proporções reais na projeção ortográfica. */
 export const SELECT_GLOBE_VIEW = { width: 1000, height: 540, scale: 255, centerY: 268 };
 
 export const SELECT_MAP_HUB_LONLAT: Record<SelectMapHubId, [number, number]> = {

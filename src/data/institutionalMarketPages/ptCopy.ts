@@ -684,7 +684,7 @@ export const institutionalMarketCopyPt: Record<InstitutionalMarketSlug, MarketCo
       {
         title: "O que move os preços",
         paragraphs: [
-          "Crescimento global, estímulos na China, dólar, clima e inventários explicam boa parte dos ciclos. Surpresas de oferta — greves, sanções, desastres — produzem gaps em gráficos intradiários.",
+          "Crescimento global, estímulos na China, dólar, clima e inventários explicam boa parte dos ciclos. Surpresas de oferta, greves, sanções, desastres, produzem gaps em gráficos intradiários.",
         ],
       },
       {

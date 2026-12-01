@@ -11,7 +11,7 @@ export function EliteAdminMonthlyHeatmap({ monthly }: { monthly: EliteMonthlyRep
 
   if (!years.length) {
     return (
-      <p className="text-sm text-paper/45">Nenhum mês em elite_monthly_reports — importe o histórico ou salve sinais.</p>
+      <p className="text-sm text-paper/45">Nenhum mês em elite_monthly_reports, importe o histórico ou salve sinais.</p>
     );
   }
 

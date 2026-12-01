@@ -1,4 +1,4 @@
-/** Agosto/2018 — planilha operacional Elite (#16–#127). */
+/** Agosto/2018, planilha operacional Elite (#16–#127). */
 import tradesJson from "./eliteAugust2018Trades.json";
 import { computeSignalPips } from "../elite/pips";
 import type { HubMonthlyReport, HubOperation } from "../elite/mapToHub";

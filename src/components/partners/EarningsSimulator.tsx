@@ -19,9 +19,11 @@ export function splitSale(gross: number, affiliateRate: number, leaderRate: numb
   return { affiliate, leader, house: Math.max(0, rawHouse), overflow: rawHouse < 0 };
 }
 
+const CATALOG_PRICES = [149.9, 7997, 18000];
+
 export function EarningsSimulator({ copy }: { copy: CommercialCopy }) {
   const [product, setProduct] = useState(0);
-  const [price, setPrice] = useState(1000);
+  const [price, setPrice] = useState(CATALOG_PRICES[0]);
   const [quantity, setQuantity] = useState(1);
   const [affiliateRate, setAffiliateRate] = useState(40);
   const [leaderRate, setLeaderRate] = useState(40);
@@ -38,7 +40,15 @@ export function EarningsSimulator({ copy }: { copy: CommercialCopy }) {
       <form className="grid gap-4 border border-white/10 p-5" onSubmit={(event) => event.preventDefault()}>
         <label className="grid gap-1 text-xs uppercase tracking-[0.14em] text-paper/55">
           {copy.product}
-          <select value={product} onChange={(event) => setProduct(Number(event.target.value))} className="border border-white/15 bg-transparent px-3 py-3 text-sm normal-case tracking-normal text-paper">
+          <select
+            value={product}
+            onChange={(event) => {
+              const next = Number(event.target.value);
+              setProduct(next);
+              setPrice(CATALOG_PRICES[next] ?? price);
+            }}
+            className="border border-white/15 bg-transparent px-3 py-3 text-sm normal-case tracking-normal text-paper"
+          >
             {copy.products.map((item, index) => (
               <option key={item} value={index}>
                 {item}

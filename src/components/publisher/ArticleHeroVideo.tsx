@@ -142,7 +142,7 @@ export function ArticleVideoThumb({
   title: string;
   className?: string;
   variant?: "card" | "featured";
-  /** Pai (ex.: card em destaque) pediu reprodução — ex. hover na área do link. */
+  /** Pai (ex.: card em destaque) pediu reprodução, ex. hover na área do link. */
   boostPlay?: boolean;
 }) {
   const id =

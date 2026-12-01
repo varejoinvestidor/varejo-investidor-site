@@ -56,7 +56,7 @@ export async function installEliteSchemaFromAdmin() {
   if (!ready.ok) {
     return {
       ok: false as const,
-      error: `${ready.error} — ${postgresConnectionHint()}`,
+      error: `${ready.error}, ${postgresConnectionHint()}`,
     };
   }
 
@@ -93,7 +93,7 @@ export async function installFullSupabaseSchemaFromAdmin() {
   if (!ready.ok) {
     return {
       ok: false as const,
-      error: `${ready.error} — ${postgresConnectionHint()}`,
+      error: `${ready.error}, ${postgresConnectionHint()}`,
     };
   }
 

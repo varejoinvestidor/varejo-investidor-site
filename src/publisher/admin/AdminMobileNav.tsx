@@ -10,6 +10,12 @@ import {
   ADMIN_RESEARCH_NAV,
   type AdminNavItem,
 } from "./nav";
+import { AdminThemeToggle } from "./AdminThemeToggle";
+import { AdminAreaNav } from "./AdminAreaNav";
+import { AdminFunctionSwitch } from "./AdminFunctionSwitch";
+import type { AdminFunction } from "./access";
+import type { AdminTheme } from "./useAdminTheme";
+import type { PublisherRole } from "../types";
 
 function navLinkClass(active: boolean) {
   return `admin-nav-link px-3 py-3 ${active ? "admin-nav-link-active" : ""}`;
@@ -20,11 +26,19 @@ export function AdminMobileNav({
   canConfig,
   canPartnership,
   partnershipNav,
+  theme,
+  onThemeChange,
+  view,
+  role,
 }: {
   isAdmin: boolean;
   canConfig: boolean;
   canPartnership: boolean;
   partnershipNav: AdminNavItem[];
+  theme: AdminTheme;
+  onThemeChange: (theme: AdminTheme) => void;
+  view: AdminFunction | null;
+  role: PublisherRole;
 }) {
   const pathname = usePathname() ?? "";
   const [open, setOpen] = useState(false);
@@ -78,6 +92,11 @@ export function AdminMobileNav({
               </button>
             </div>
             <nav className="flex-1 overflow-y-auto px-3 py-4">
+              {view ? <AdminFunctionSwitch value={view} /> : null}
+              {view ? (
+                <AdminAreaNav view={view} role={role} pathname={pathname} onNavigate={() => setOpen(false)} compact />
+              ) : (
+              <>
               <ul className="space-y-0.5">
                 {ADMIN_PUBLISHER_NAV.map((item) => {
                   const active = pathname === item.href || (item.href !== "/admin" && pathname.startsWith(item.href));
@@ -164,6 +183,14 @@ export function AdminMobileNav({
                   );
                 })}
               </ul>
+              </>
+              )}
+              <div className="mt-4 border-t border-line/12 px-3 pt-4">
+                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-paper/45">Tema</p>
+                <div className="mt-2">
+                  <AdminThemeToggle theme={theme} onChange={onThemeChange} />
+                </div>
+              </div>
             </nav>
           </div>
         </div>

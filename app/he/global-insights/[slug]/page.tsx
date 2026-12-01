@@ -1,12 +1,11 @@
 import {
   createPublisherSlugMetadata,
   PublisherArticleSlugPage,
-  PUBLISHER_ARTICLE_REVALIDATE,
   staticParamsForPublisherAndLegacy,
 } from "../../../../src/publisher/public/articleRoutes";
 import "../../../insights-research.css";
 
-export const revalidate = PUBLISHER_ARTICLE_REVALIDATE;
+export const revalidate = 3600;
 
 type Props = { params: { slug: string } };
 

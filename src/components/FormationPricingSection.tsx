@@ -8,12 +8,14 @@ import {
   FORMATION_TRACK_UI,
   type FormationLevelProduct,
   type FormationTrackId,
-  formatFormationBRL,
+  FORMATION_LEVEL_PRODUCTS,
+  formatFormationPrice,
   formationDiscountPercent,
   formationSavingsCents,
   productsByTrack,
 } from "../data/formationPricing";
 import type { Locale } from "../i18n";
+import { getEducationTrack } from "../data/educationTracks";
 import { getFormationPricingUi } from "../data/formationPricingUi";
 import { fadeUp } from "./SiteSections";
 
@@ -55,7 +57,7 @@ function BuyAction({
   }
 
   return (
-    <span className="inline-flex w-full cursor-not-allowed items-center justify-center border border-gold/[0.35] bg-gold/[0.12] px-5 py-4 text-xs font-black uppercase tracking-[0.16em] text-gold/80">
+    <span className="formation-pending inline-flex w-full cursor-not-allowed items-center justify-center border border-gold/[0.35] bg-gold/[0.12] px-5 py-4 text-xs font-black uppercase tracking-[0.16em] text-gold/80">
       {pendingLabel}
     </span>
   );
@@ -65,17 +67,19 @@ function LevelCard({
   product,
   buyLabel,
   pendingLabel,
+  locale,
 }: {
   product: FormationLevelProduct;
+  locale: Locale;
   buyLabel: string;
   pendingLabel: string;
 }) {
   return (
-    <div className="border border-gold/[0.12] bg-ink/[0.42] p-4 transition duration-300 hover:border-gold/[0.32]">
+    <div className="formation-level-card border border-gold/[0.12] bg-ink/[0.42] p-4 transition duration-300 hover:border-gold/[0.32]">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <p className="text-sm font-black uppercase tracking-[0.14em] text-paper">{product.label}</p>
-          <p className="mt-2 font-serif text-3xl tracking-[-0.04em] text-gold">{formatFormationBRL(product.priceCents)}</p>
+          <p className="mt-2 font-serif text-3xl tracking-[-0.04em] text-gold">{formatFormationPrice(product.priceCents, locale)}</p>
         </div>
         <div className="w-full sm:w-[148px]">
           <BuyAction checkoutUrl={product.checkoutUrl} label={buyLabel} pendingLabel={pendingLabel} />
@@ -93,11 +97,25 @@ export function FormationPricingSection({
 }: FormationPricingSectionProps = {}) {
   const reduceMotion = useReducedMotion();
   const copy = getFormationPricingUi(locale);
-  const complete = FORMATION_COMPLETE_OFFER;
+  const international = locale !== "pt";
+  const formatPrice = (cents: number) => formatFormationPrice(cents, locale);
+  const complete = international ? {
+    ...FORMATION_COMPLETE_OFFER,
+    name: copy.eyebrow,
+    detail: copy.completeDetail,
+    referencePriceCents: FORMATION_LEVEL_PRODUCTS.reduce((sum, product) => sum + product.priceUsdCents, 0),
+    promoPriceCents: FORMATION_COMPLETE_OFFER.promoPriceUsdCents,
+  } : FORMATION_COMPLETE_OFFER;
+  const packages = FORMATION_CHARACTER_PACKAGES.map(pack => international ? {
+    ...pack,
+    name: getEducationTrack(locale, pack.id).name.split(" - ")[0],
+    priceCents: pack.priceUsdCents,
+    individualTotalCents: productsByTrack(pack.id).reduce((sum, product) => sum + product.priceUsdCents, 0),
+  } : pack);
   const visibleTracks = trackFilter ? [trackFilter] : showAllTracks ? trackOrder : trackOrder;
   const visiblePackages = trackFilter
-    ? FORMATION_CHARACTER_PACKAGES.filter((pack) => pack.id === trackFilter)
-    : FORMATION_CHARACTER_PACKAGES;
+    ? packages.filter((pack) => pack.id === trackFilter)
+    : packages;
   const completeSavings = formationSavingsCents(complete.referencePriceCents, complete.promoPriceCents);
   const completeDiscount = formationDiscountPercent(complete.referencePriceCents, complete.promoPriceCents);
 
@@ -116,8 +134,8 @@ export function FormationPricingSection({
           <p className="mx-auto mt-3 max-w-2xl text-center text-sm leading-7 text-paper/[0.6]">{copy.area1Text}</p>
           <div className={`mt-8 grid gap-6 ${visibleTracks.length > 1 ? "xl:grid-cols-3" : "max-w-xl mx-auto"}`}>
             {visibleTracks.map((trackId) => {
-              const ui = FORMATION_TRACK_UI[trackId];
-              const products = productsByTrack(trackId);
+              const ui = { ...FORMATION_TRACK_UI[trackId], ...(international ? { title: getEducationTrack(locale, trackId).name.split(" - ")[0] } : {}) };
+              const products = productsByTrack(trackId).map(product => international ? { ...product, label: ui.title + " " + product.level, priceCents: product.priceUsdCents } : product);
 
               return (
                 <motion.article
@@ -128,7 +146,7 @@ export function FormationPricingSection({
                   viewport={{ once: true }}
                   className="flex min-h-full flex-col border border-gold/[0.18] bg-paper/[0.035] p-5 shadow-fine"
                 >
-                  <div className="mb-4 overflow-hidden border border-gold/[0.14] bg-ink/[0.35]">
+                  <div className="formation-character mb-4 overflow-hidden border border-gold/[0.14] bg-ink/[0.35]">
                     <Image
                       src={ui.image}
                       alt={`Personagem ${ui.title}, Formação Varejo Investidor`}
@@ -147,6 +165,7 @@ export function FormationPricingSection({
                       <LevelCard
                         key={product.id}
                         product={product}
+                        locale={locale}
                         buyLabel={copy.buyLevel}
                         pendingLabel={copy.checkoutSoon}
                       />
@@ -178,11 +197,11 @@ export function FormationPricingSection({
                   <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">{copy.levelsCount}</p>
                   <h3 className="mt-3 font-serif text-3xl tracking-[-0.035em] text-paper">{pack.name}</h3>
                   <p className="mt-4 text-xs uppercase tracking-[0.16em] text-paper/[0.5]">
-                    {copy.individual}: <span className="line-through">{formatFormationBRL(pack.individualTotalCents)}</span>
+                    {copy.individual}: <span className="line-through">{formatPrice(pack.individualTotalCents)}</span>
                   </p>
-                  <p className="mt-2 font-serif text-4xl tracking-[-0.05em] text-gold">{formatFormationBRL(pack.priceCents)}</p>
+                  <p className="mt-2 font-serif text-4xl tracking-[-0.05em] text-gold">{formatPrice(pack.priceCents)}</p>
                   <p className="mt-3 text-sm text-paper/[0.62]">
-                    {copy.savings} <span className="font-semibold text-gold">{formatFormationBRL(savings)}</span> (
+                    {copy.savings} <span className="font-semibold text-gold">{formatPrice(savings)}</span> (
                     {discount.toFixed(1).replace(".", ",")}%)
                   </p>
                   <div className="mt-auto pt-6">
@@ -204,7 +223,7 @@ export function FormationPricingSection({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: reduceMotion ? 0 : 0.55 }}
-          className="relative mt-12 overflow-hidden border-2 border-gold bg-gradient-to-br from-gold/[0.22] via-paper/[0.06] to-ink p-6 shadow-[0_0_48px_rgba(201,155,62,0.18)] md:p-8"
+          className="formation-complete relative mt-12 overflow-hidden border-2 border-gold bg-gradient-to-br from-gold/[0.22] via-paper/[0.06] to-ink p-6 shadow-[0_0_48px_rgba(201,155,62,0.18)] md:p-8"
         >
           <div className="absolute -right-24 -top-24 h-72 w-72 bg-gold/[0.14] blur-3xl" />
           <p className="text-center text-[10px] font-black uppercase tracking-[0.34em] text-gold">{copy.area3}</p>
@@ -213,31 +232,30 @@ export function FormationPricingSection({
               <h3 className="font-serif text-4xl leading-[0.95] tracking-[-0.055em] text-paper md:text-6xl">{complete.name}</h3>
               <p className="mt-4 text-lg font-semibold text-paper/[0.78]">{complete.detail}</p>
               <ul className="mt-6 grid gap-2 text-sm text-paper/[0.68]">
-                <li>✦ 5 níveis Formiga</li>
+                {international ? copy.completeBullets.map(item => <li key={item}>{item}</li>) : <><li>✦ 5 níveis Formiga</li>
                 <li>✦ 5 níveis Lobo</li>
                 <li>✦ 5 níveis Harpia</li>
-                <li>✦ 15 níveis de formação contínua</li>
+                <li>✦ 15 níveis de formação contínua</li></>}
               </ul>
               <p className="mt-6 text-sm text-paper/[0.55]">
-                Economia de{" "}
-                <span className="font-semibold text-gold">{formatFormationBRL(completeSavings)}</span> em relação à compra
-                dos 15 níveis separados ({formatFormationBRL(complete.referencePriceCents)}).
+                {international ? copy.savings : "Economia de"}{" "}
+                <span className="font-semibold text-gold">{formatPrice(completeSavings)}</span> {international ? copy.individual : "em relação à compra dos 15 níveis separados"} ({formatPrice(complete.referencePriceCents)}).
               </p>
             </div>
-            <div className="border border-gold/[0.28] bg-ink/[0.62] p-5 md:p-6">
+            <div className="formation-complete-price border border-gold/[0.28] bg-ink/[0.62] p-5 md:p-6">
               <p className="text-xs uppercase tracking-[0.18em] text-paper/[0.52]">
-                Preço de referência: <span className="line-through">{formatFormationBRL(complete.referencePriceCents)}</span>
+                {international ? copy.referenceLabel : "Preço de referência"}: <span className="line-through">{formatPrice(complete.referencePriceCents)}</span>
               </p>
               <p className="mt-3 text-xs font-black uppercase tracking-[0.22em] text-gold">{copy.promoLabel}</p>
               <p className="mt-2 font-serif text-5xl tracking-[-0.06em] text-paper md:text-6xl">
-                {formatFormationBRL(complete.promoPriceCents)}
+                {formatPrice(complete.promoPriceCents)}
               </p>
               <div className="mt-4 grid gap-1 text-sm text-paper/[0.65]">
                 <p>
-                  Economia: <span className="font-semibold text-gold">{formatFormationBRL(completeSavings)}</span>
+                  {international ? copy.savings : "Economia"}: <span className="font-semibold text-gold">{formatPrice(completeSavings)}</span>
                 </p>
                 <p>
-                  Desconto aproximado:{" "}
+                  {international ? copy.discount : "Desconto aproximado"}:{" "}
                   <span className="font-semibold text-gold">{completeDiscount.toFixed(1).replace(".", ",")}%</span>
                 </p>
               </div>

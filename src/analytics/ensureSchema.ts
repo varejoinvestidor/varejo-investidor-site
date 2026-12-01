@@ -50,7 +50,7 @@ async function probeState(): Promise<AnalyticsSchemaState> {
 export async function ensureViAnalyticsSchema(): Promise<EnsureViAnalyticsResult> {
   const before = await probeState();
   if (before === "ok") return { ok: true, state: "ok", installed: false };
-  // partial: colunas/RPCs incompletos — reaplica migrations incrementais
+  // partial: colunas/RPCs incompletos, reaplica migrations incrementais
   if (before === "unconfigured") {
     return { ok: false, error: "Supabase service role indisponível.", state: "unconfigured" };
   }
@@ -58,7 +58,7 @@ export async function ensureViAnalyticsSchema(): Promise<EnsureViAnalyticsResult
   if (!resolvePostgresConnectionString()) {
     return {
       ok: false,
-      error: "POSTGRES_URL não configurado — use o botão no admin ou rode o SQL manualmente.",
+      error: "POSTGRES_URL não configurado, use o botão no admin ou rode o SQL manualmente.",
       state: before,
     };
   }

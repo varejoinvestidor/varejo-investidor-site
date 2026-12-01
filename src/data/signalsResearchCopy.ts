@@ -156,7 +156,7 @@ export const signalSelectCopyByLocale: Record<SupportedLocale, SignalSelectBlock
   },
   ru: {
     title: "Капитал уже выше R$ 250 000?",
-    text: "Узнайте о Select — автоматическое исполнение без ежедневного копирования сигналов.",
+    text: "Узнайте о Select, автоматическое исполнение без ежедневного копирования сигналов.",
     cta: "Узнать Select",
     compare: [
       { title: "Канал Elite", steps: ["Получает сигнал", "Исполняет сделку", "Отслеживает результат"] },
@@ -252,7 +252,7 @@ export const signalSelectCopyByLocale: Record<SupportedLocale, SignalSelectBlock
   },
   pl: {
     title: "Majątek powyżej R$ 250 000?",
-    text: "Poznaj Varejo Investidor Select — automatyczna realizacja bez codziennego kopiowania sygnałów.",
+    text: "Poznaj Varejo Investidor Select, automatyczna realizacja bez codziennego kopiowania sygnałów.",
     cta: "Poznaj Select",
     compare: [
       { title: "Kanał Elite", steps: ["Odbiera sygnał", "Wykonuje transakcję", "Śledzi wynik"] },

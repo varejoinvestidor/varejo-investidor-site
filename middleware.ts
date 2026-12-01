@@ -9,6 +9,47 @@ import { localeFromAcceptLanguage, suggestLocale } from "./src/i18n/suggestLocal
 import { countryCodeFromRequestHeaders } from "./src/analytics/regions";
 import { refreshPublisherSession } from "./src/publisher/supabase/middleware";
 
+function canonicalPublicRedirect(pathname: string) {
+  if (
+    pathname.startsWith("/admin") ||
+    pathname.startsWith("/api") ||
+    pathname.startsWith("/auth") ||
+    pathname.startsWith("/banners-preview") ||
+    pathname.startsWith("/idioma")
+  ) {
+    return null;
+  }
+  const aliases: Record<string, string> = {
+    signals: "sinais",
+    education: "educacao",
+    services: "servicos",
+    about: "sobre",
+    home: "",
+    articles: "artigos",
+    insights: "artigos",
+    "global-articles": "artigos",
+    "global-insights": "artigos",
+    "artigos-globais": "artigos",
+    "articulos-globales": "artigos",
+    "insights-globais": "artigos",
+    "insights-globales": "artigos",
+    formiga: "nivel-formiga",
+    lobo: "nivel-lobo",
+    harpia: "nivel-harpia",
+  };
+  const parts = pathname.split("/").filter(Boolean);
+  if (!parts.length) return null;
+  const locale = normalizeUrlLocaleSegment(parts[0]);
+  const pageIndex = locale ? 1 : 0;
+  const alias = aliases[parts[pageIndex]?.toLowerCase() ?? ""];
+  if (alias === undefined) return null;
+  const next = [...parts];
+  if (alias) next[pageIndex] = alias;
+  else next.splice(pageIndex, 1);
+  const target = `/${next.join("/")}`.replace(/\/$/, "") || "/";
+  return target === pathname ? null : target;
+}
+
 function isPublisherPath(pathname: string) {
   return pathname === "/admin" || pathname.startsWith("/admin/") || pathname.startsWith("/auth/");
 }
@@ -58,6 +99,13 @@ function getLocaleFromRequest(request: NextRequest) {
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  const canonicalRedirect = canonicalPublicRedirect(pathname);
+  if (canonicalRedirect) {
+    const url = request.nextUrl.clone();
+    url.pathname = canonicalRedirect;
+    return NextResponse.redirect(url, 301);
+  }
 
   if (pathname.startsWith("/api/") && !pathname.startsWith("/api/publisher/") && !pathname.startsWith("/api/cron/")) {
     return NextResponse.next();

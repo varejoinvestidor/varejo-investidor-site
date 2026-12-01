@@ -14,9 +14,8 @@ import {
   incrementArticleViews,
 } from "./queries";
 import { getPublisherHubPath } from "./paths";
-import { publisherArticleJsonLd, publisherArticleMetadata, publisherHubJsonLd, publisherHubMetadataForLocale } from "./metadata";
+import { publisherArticleJsonLd, publisherArticleMetadata, publisherBreadcrumbJsonLd, publisherHubJsonLd, publisherHubMetadataForLocale } from "./metadata";
 
-export const PUBLISHER_ARTICLE_REVALIDATE = 60;
 
 export function createPublisherHubMetadata(language: string, pageLocale: Locale): Metadata {
   return publisherHubMetadataForLocale(language, pageLocale, getPublisherHubPath(language));
@@ -71,6 +70,7 @@ export async function PublisherArticleSlugPage({
     return (
       <>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(publisherBreadcrumbJsonLd(article)) }} />
         <PublisherArticleView article={article} related={related} />
       </>
     );

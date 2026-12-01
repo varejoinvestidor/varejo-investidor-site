@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { getPublisherArticlePath } from "../public/paths";
 import { deleteArticle, type ArticleListItem } from "../articles/actions";
 import { STATUS_BADGE, STATUS_LABELS } from "../articles/labels";
 import type { ArticleStatus } from "../types";
@@ -12,6 +13,36 @@ type Props = {
   items: ArticleListItem[];
   isAdmin: boolean;
 };
+
+function CopyArticleLink({ item }: { item: ArticleListItem }) {
+  const [state, setState] = useState<"idle" | "copied" | "error">("idle");
+  const timer = useRef<ReturnType<typeof setTimeout>>();
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const published = item.status === "published";
+  const label = !published ? "Disponível após publicação" : state === "copied" ? "Link copiado" : state === "error" ? "Não foi possível copiar. Tente novamente." : "Copiar link do artigo";
+
+  async function copyLink() {
+    try {
+      const url = new URL(getPublisherArticlePath(item.language, item.slug), window.location.origin);
+      await navigator.clipboard.writeText(url.href);
+      setState("copied");
+    } catch {
+      setState("error");
+    }
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setState("idle"), 2500);
+  }
+
+  return (
+    <>
+      <button type="button" disabled={!published} onClick={copyLink} title={label} aria-label={label}
+        className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded text-lg transition hover:bg-gold/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-30">
+        <span aria-hidden="true">{state === "copied" ? "✅" : state === "error" ? "⚠️" : "🔗"}</span>
+      </button>
+      <span className="sr-only" role="status">{state !== "idle" ? label : ""}</span>
+    </>
+  );
+}
 
 export function ArticleListTable({ items, isAdmin }: Props) {
   const router = useRouter();
@@ -55,9 +86,12 @@ export function ArticleListTable({ items, isAdmin }: Props) {
           {items.map((item) => (
             <tr key={item.id} className="border-b border-line/5 hover:bg-paper/[0.02]">
               <td className="px-4 py-3">
+                <div className="flex items-center gap-2">
                 <Link href={`/admin/artigos/${item.id}`} className="font-medium text-paper hover:text-gold">
                   {item.title}
                 </Link>
+                <CopyArticleLink item={item} />
+                </div>
                 <p className="text-xs text-paper/40">{item.slug}</p>
               </td>
               <td className="px-4 py-3">

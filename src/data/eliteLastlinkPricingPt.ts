@@ -7,7 +7,7 @@ export type EliteLastlinkPlanPt = {
   featured?: boolean;
 };
 
-/** Tabela Lastlink (Canal Elite) — somente exibição PT-BR em /servicos e /sinais. */
+/** Tabela Lastlink (Canal Elite), somente exibição PT-BR em /servicos e /sinais. */
 export const ELITE_LASTLINK_PLANS_PT: EliteLastlinkPlanPt[] = [
   {
     period: "Mensal",

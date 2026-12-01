@@ -1,3 +1,6 @@
+import { applyFlat } from "./applyFlat";
+import { localePack } from "./packs";
+
 export type PartnerCategory = "affiliate" | "leader" | "economic" | "office" | "analyst";
 
 export type PartnersCopy = {
@@ -53,7 +56,7 @@ export type PartnersCopy = {
   deskNote: string;
   productsEyebrow: string;
   productsTitle: string;
-  products: { title: string; text: string; cta: string; href: string }[];
+  products: { title: string; text: string; price: string; cta: string; href: string }[];
   globalEyebrow: string;
   globalTitle: string;
   globalText: string;
@@ -231,18 +234,21 @@ export const partnersCopy: Record<"pt" | "en" | "es", PartnersCopy> = {
       {
         title: "Elite",
         text: "Inteligência de mercado, análises, conteúdos e acompanhamento dos mercados financeiros.",
+        price: "Mensal R$ 149,90 (US$ 30). Trimestral R$ 397,90 (US$ 80). Semestral R$ 697,90 (US$ 145). Anual R$ 1.197,90 (US$ 240).",
         cta: "Conhecer o Elite",
         href: "/sinais",
       },
       {
         title: "Formação",
-        text: "Educação em três níveis — Formiga, Lobo e Harpia — com desenvolvimento progressivo do conhecimento financeiro.",
+        text: "Educação em três níveis: Formiga, Lobo e Harpia, com desenvolvimento progressivo do conhecimento financeiro.",
+        price: "Formação completa R$ 7.997. Formiga completo R$ 2.197. Lobo completo R$ 2.997. Harpia completo R$ 3.997.",
         cta: "Conhecer a formação",
         href: "/educacao",
       },
       {
         title: "Consultoria",
         text: "Serviços especializados, com escopo e atendimento definidos conforme a estrutura e as autorizações aplicáveis.",
+        price: "Mentoria 4 horas R$ 4.000. Mentoria 10 horas R$ 7.000. Consultoria Gold R$ 18.000. Consultoria Platinum R$ 29.000.",
         cta: "Conhecer os serviços",
         href: "/servicos",
       },
@@ -352,16 +358,18 @@ export const partnersCopy: Record<"pt" | "en" | "es", PartnersCopy> = {
     productsEyebrow: "Lastlink",
     productsTitle: "Our product structure",
     products: [
-      { title: "Elite", text: "Market intelligence, analysis, content and market monitoring.", cta: "See Elite", href: "/sinais" },
+      { title: "Elite", text: "Market intelligence, analysis, content and market monitoring.", price: "Monthly R$ 149.90 (US$ 30). Quarterly R$ 397.90 (US$ 80). Semiannual R$ 697.90 (US$ 145). Annual R$ 1,197.90 (US$ 240).", cta: "See Elite", href: "/sinais" },
       {
         title: "Education",
-        text: "Three levels — Formiga, Lobo and Harpia — for progressive financial knowledge.",
+        text: "Three levels: Formiga, Lobo and Harpia, for progressive financial knowledge.",
+        price: "Complete track R$ 7,997. Formiga R$ 2,197. Lobo R$ 2,997. Harpia R$ 3,997.",
         cta: "See education",
         href: "/educacao",
       },
       {
         title: "Consulting",
         text: "Specialized services, with scope defined by the applicable structure and authorizations.",
+        price: "4-hour mentoring R$ 4,000. 10-hour mentoring R$ 7,000. Gold R$ 18,000. Platinum R$ 29,000.",
         cta: "See services",
         href: "/servicos",
       },
@@ -393,7 +401,7 @@ export const partnersCopy: Record<"pt" | "en" | "es", PartnersCopy> = {
     visionFigure: "US$ 1 billón",
     visionTitle: "Una ambición global para 2040.",
     visionText:
-      "Nuestra ambición es contribuir a que US$ 1 billón de patrimonio de clientes esté bajo gestión, asesoramiento o seguimiento del ecosistema Varejo Investidor hasta 2040.",
+      "Nuestra ambición es contribuir a que US$ 1 billón de patrimonio de clientes esté bajo gestión, asesoramiento o seguimiento del ecosistema Varejo Investidor hasta 2040. Estamos construyendo una estructura internacional que conecta personas, tecnología, conocimiento y mercados financieros.",
     visionNote: "Meta aspiracional de largo plazo. No es patrimonio administrado hoy ni un resultado garantizado.",
     pathsEyebrow: "Participación",
     pathsTitle: "Un ecosistema. Distintas formas de participar.",
@@ -439,9 +447,9 @@ export const partnersCopy: Record<"pt" | "en" | "es", PartnersCopy> = {
     productsEyebrow: "Lastlink",
     productsTitle: "Nuestra estructura de productos",
     products: [
-      { title: "Elite", text: "Inteligencia de mercado, análisis y seguimiento.", cta: "Ver Elite", href: "/sinais" },
-      { title: "Formación", text: "Tres niveles: Formiga, Lobo y Harpia.", cta: "Ver formación", href: "/educacao" },
-      { title: "Consultoría", text: "Servicios con alcance según autorizaciones aplicables.", cta: "Ver servicios", href: "/servicos" },
+      { title: "Elite", text: "Inteligencia de mercado, análisis y seguimiento.", price: "Mensual R$ 149,90 (US$ 30). Trimestral R$ 397,90 (US$ 80). Semestral R$ 697,90 (US$ 145). Anual R$ 1.197,90 (US$ 240).", cta: "Ver Elite", href: "/sinais" },
+      { title: "Formación", text: "Tres niveles: Formiga, Lobo y Harpia.", price: "Formación completa R$ 7.997. Formiga R$ 2.197. Lobo R$ 2.997. Harpia R$ 3.997.", cta: "Ver formación", href: "/educacao" },
+      { title: "Consultoría", text: "Servicios con alcance según autorizaciones aplicables.", price: "Mentoría 4 horas R$ 4.000. Mentoría 10 horas R$ 7.000. Gold R$ 18.000. Platinum R$ 29.000.", cta: "Ver servicios", href: "/servicos" },
     ],
     globalEyebrow: "Expansión",
     globalTitle: "Una marca. Distintos mercados. Una visión global.",
@@ -478,5 +486,7 @@ export const partnersCopy: Record<"pt" | "en" | "es", PartnersCopy> = {
 
 export function partnersCopyFor(locale: string): PartnersCopy {
   if (locale === "pt" || locale === "en" || locale === "es") return partnersCopy[locale];
-  return partnersCopy.en;
+  const pack = localePack(locale);
+  if (!pack) return partnersCopy.en;
+  return applyFlat(partnersCopy.en, pack);
 }

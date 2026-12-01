@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import {
   SiteChrome,
   SupportFooter,
@@ -540,7 +541,19 @@ export default function PrivatePage() {
             </motion.div>
           </motion.div>
 
-          <motion.div initial="hidden" animate="visible" variants={fadeUp} className="grid gap-4">
+          <div className="mx-auto w-full min-w-0 max-w-[500px]">
+            <Image
+              src="/characters/private-familia.webp"
+              alt="Varejo Investidor Private"
+              width={1218}
+              height={1292}
+              priority
+              sizes="(min-width: 1024px) 500px, (min-width: 640px) 480px, 90vw"
+              className="block h-auto max-h-[620px] w-full object-contain"
+            />
+          </div>
+
+          <motion.div initial="hidden" animate="visible" variants={fadeUp} className="grid min-w-0 gap-4 md:grid-cols-3 lg:col-span-2">
             {copy.hero.cards.map(([label, value]) => (
               <article key={label} className="relative overflow-hidden border border-gold/[0.24] bg-paper/[0.045] p-6 shadow-fine">
                 <p className="text-[10px] font-black uppercase tracking-[0.24em] text-paper/[0.52]">{label}</p>
@@ -628,15 +641,27 @@ export default function PrivatePage() {
       <section className="bg-ink px-5 py-16 md:px-8 md:py-20 lg:px-12 xl:px-16">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={fadeUp} className="mx-auto max-w-[1280px]">
           <h2 className="font-serif text-4xl leading-[1.04] tracking-[-0.045em] md:text-6xl">{copy.flow.title}</h2>
-          <div className="mt-10 grid gap-4 md:grid-cols-3 xl:grid-cols-6">
+          <div className="mt-10 grid items-center gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-10">
+          <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
             {copy.flow.steps.map(([title, text], index) => (
-              <article key={title} className="relative overflow-hidden border border-gold/[0.2] bg-paper/[0.04] p-5 shadow-fine">
+              <article key={title} className="relative min-w-0 border border-gold/[0.2] bg-paper/[0.04] p-6 shadow-fine">
                 <div className="absolute inset-x-0 top-0 h-1 bg-gold/[0.7]" />
                 <p className="text-[10px] font-black uppercase tracking-[0.22em] text-gold">{labels.step} {index + 1}</p>
-                <h3 className="mt-5 font-serif text-2xl leading-[1.05] tracking-[-0.035em]">{title}</h3>
+                <h3 className="mt-5 break-words font-serif text-2xl leading-tight [overflow-wrap:anywhere]">{title}</h3>
                 <p className="mt-4 text-sm leading-7 text-paper/[0.64]">{text}</p>
               </article>
             ))}
+          </div>
+          <div className="mx-auto w-full min-w-0 max-w-[480px]">
+            <Image
+              src="/characters/private-ecossistema.webp"
+              alt={copy.flow.title}
+              width={1218}
+              height={1292}
+              sizes="(min-width: 1024px) 480px, (min-width: 640px) 440px, 90vw"
+              className="block h-auto max-h-[600px] w-full object-contain"
+            />
+          </div>
           </div>
         </motion.div>
       </section>

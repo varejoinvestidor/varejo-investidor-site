@@ -14,6 +14,7 @@ import {
 import { ForexBrokerBannerWide } from "../../src/components/ForexBrokerBannerWide";
 import { FormationPricingSection } from "../../src/components/FormationPricingSection";
 import { isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
+import { formationCourseJsonLd } from "../../src/seo/pageSeo";
 import { tracksHe } from "../../src/data/educationTracks";
 
 type Track = {
@@ -496,6 +497,7 @@ export default function EducationPage() {
 
   return (
     <main lang={localeToHtmlLang(locale)} dir={isRtlLocale(locale) ? "rtl" : "ltr"} className="min-h-screen overflow-hidden bg-paper text-ink">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(formationCourseJsonLd(locale)) }} />
       <SiteChrome locale={locale} t={t} onLocaleChange={changeLocale} />
 
       <section id="topo" className="education-hero premium-stage px-5 pb-8 pt-32 md:px-8 md:pb-10 md:pt-40">
@@ -518,7 +520,7 @@ export default function EducationPage() {
           <div className="education-levels-glow" />
           <div className="education-levels-floor" />
           <Image
-            src="/characters/education-formation-premium.png"
+            src="/characters/educacao-estudo-estrategico.webp"
             alt="Varejo Investidor education characters"
             width={1536}
             height={1024}
@@ -592,7 +594,7 @@ export default function EducationPage() {
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           variants={fadeUp}
-          className="mx-auto mt-14 max-w-7xl border-t border-gold/[0.2] pt-10 md:mt-20 md:pt-14"
+          className="mx-auto mt-14 max-w-7xl border-t border-gold/[0.2] px-5 py-10 md:mt-20 md:px-8 md:py-14"
           aria-labelledby="education-next-steps-title"
         >
           <div className="max-w-3xl">
@@ -916,7 +918,7 @@ export default function EducationPage() {
           </div>
         </div>
 
-        {locale === "pt" ? <FormationPricingSection /> : null}
+        <FormationPricingSection locale={locale} />
 
         {false && locale === "pt" ? (
           <div className="mx-auto mt-6 max-w-7xl">

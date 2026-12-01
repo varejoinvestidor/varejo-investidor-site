@@ -1,5 +1,7 @@
-import EliteReportHubEntry from "../../../src/components/EliteReportHubEntry";
+import { EliteLocaleReport } from "../../../src/elite/EliteLocaleReport";
 
-export default function RussianEliteReportPage() {
-  return <EliteReportHubEntry initialLocale="ru" />;
+export const revalidate = 60;
+
+export default function Page() {
+  return <EliteLocaleReport locale="ru" />;
 }

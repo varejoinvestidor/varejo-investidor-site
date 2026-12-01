@@ -178,13 +178,14 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
             </button>
           ) : null}
 
-          <div className="mt-10 hidden gap-4 md:flex">
+          <div className="language-gate-mascot-frame mt-10 hidden md:block">
             <Image
-              src="/characters/varejo-investidor-personagens.png"
+              src="/characters/trio-corporativo-home.webp"
               alt="Formiga, Lobo e Harpia, personagens oficiais Varejo Investidor"
-              width={640}
-              height={360}
-              className="h-auto w-full max-w-md opacity-90"
+              width={1536}
+              height={1024}
+              sizes="448px"
+              className="language-gate-mascot h-auto w-full max-w-md"
               priority
             />
           </div>
@@ -200,12 +201,12 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
             <div className="relative w-full max-w-[17.5rem] sm:max-w-[19.5rem]">
               <div className="pointer-events-none absolute inset-x-4 bottom-0 h-10 bg-gold/[0.08] blur-2xl" aria-hidden="true" />
               <Image
-                src="/characters/varejo-investidor-personagens.png"
+                src="/characters/trio-corporativo-home.webp"
                 alt="Formiga, Lobo e Harpia, personagens oficiais Varejo Investidor"
-                width={640}
-                height={360}
+                width={1536}
+                height={1024}
                 sizes="(max-width: 640px) 280px, 312px"
-                className="language-gate-mobile-mascots-image relative mx-auto h-auto w-full object-contain opacity-[0.94]"
+                className="language-gate-mascot language-gate-mobile-mascots-image relative mx-auto h-auto w-full object-contain"
                 priority
               />
             </div>
@@ -246,7 +247,7 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
                   >
                     <LocaleFlagIcon locale={item.locale} className="h-4 w-6 shrink-0 overflow-hidden rounded-[3px] shadow-[0_0_0_1px_rgba(255,255,255,0.12)]" />
                     <span className="min-w-0 flex-1">
-                      <span className="flex items-center gap-2">
+                      <span className="language-gate-name-row flex flex-wrap items-center gap-2">
                         <span className="language-gate-native-name block truncate font-serif text-lg tracking-[-0.02em]">
                           {item.nativeName}
                         </span>

@@ -24,7 +24,7 @@ export function InstitutionalChartFrame({ title, children, footer }: { title: st
   );
 }
 
-/** Barras anuais — traços finos (espelho admin). */
+/** Barras anuais, traços finos (espelho admin). */
 export function PremiumAnnualBarChart({
   data,
   locale,

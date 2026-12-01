@@ -59,6 +59,12 @@ export function publisherArticleMetadata(article: PublicArticleDetail): Metadata
 
 export function publisherArticleJsonLd(article: PublicArticleDetail) {
   const url = publisherArticleUrl(article.slug, article.language);
+  const authorName = article.author_name?.trim();
+  const author =
+    authorName && authorName !== SITE_NAME
+      ? { "@type": "Person", name: authorName }
+      : { "@type": "Organization", name: SITE_NAME };
+
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -67,11 +73,24 @@ export function publisherArticleJsonLd(article: PublicArticleDetail) {
     inLanguage: article.language,
     datePublished: article.published_at,
     dateModified: article.updated_at,
-    author: { "@type": "Organization", name: article.author_name ?? SITE_NAME },
+    author,
     publisher: { "@type": "Organization", name: SITE_NAME, url: absoluteSiteUrl("/") },
     image: article.cover_image ? [article.cover_image] : undefined,
     mainEntityOfPage: url,
     url,
+  };
+}
+
+export function publisherBreadcrumbJsonLd(article: PublicArticleDetail) {
+  const hub = absoluteSiteUrl(getPublisherHubPath(article.language));
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: SITE_NAME, item: absoluteSiteUrl("/") },
+      { "@type": "ListItem", position: 2, name: getPublisherHubCopy(article.language).title, item: hub },
+      { "@type": "ListItem", position: 3, name: article.title, item: publisherArticleUrl(article.slug, article.language) },
+    ],
   };
 }
 

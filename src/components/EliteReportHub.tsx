@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import {
   ELITE_LASTLINK_URL,
@@ -701,7 +702,8 @@ type EliteHubData = {
   operations?: EliteOperationRow[];
 };
 
-export default function EliteReportHub({ initialLocale, hubData }: { initialLocale: Locale; hubData?: EliteHubData }) {
+export default function EliteReportHub({ initialLocale, hubData, historyOnly = false }: { initialLocale: Locale; hubData?: EliteHubData; historyOnly?: boolean }) {
+  const router = useRouter();
   const reduceMotion = useReducedMotion();
   const revealTransition = reduceMotion ? { duration: 0 } : { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const };
   const [locale, setLocale] = useState<Locale>(initialLocale);
@@ -713,6 +715,12 @@ export default function EliteReportHub({ initialLocale, hubData }: { initialLoca
   const [closedOpsPage, setClosedOpsPage] = useState(1);
   const [monthlyReportsVisible, setMonthlyReportsVisible] = useState(ELITE_MONTHLY_INITIAL_VISIBLE);
   const operationsPageSize = useOperationsPageSize();
+
+  useEffect(() => {
+    if (historyOnly) return;
+    const timer = window.setInterval(() => router.refresh(), 60_000);
+    return () => window.clearInterval(timer);
+  }, [router, historyOnly]);
 
   const baseReportsData: MonthlyReport[] = hubData?.monthly?.length ? (hubData.monthly as MonthlyReport[]) : reports;
   const activeOperationsData: Operation[] = hubData?.activeOperations?.length
@@ -917,97 +925,7 @@ export default function EliteReportHub({ initialLocale, hubData }: { initialLoca
 
   const setFilter = (key: keyof typeof filters, value: string) => setFilters((current) => ({ ...current, [key]: value }));
 
-  return (
-    <main
-      lang={localeToHtmlLang(locale)}
-      dir={isRtlLocale(locale) ? "rtl" : "ltr"}
-      className="elite-report-page page-content min-h-screen overflow-x-clip bg-ink text-paper"
-    >
-      <SiteChrome locale={locale} t={t} onLocaleChange={changeLocale} />
-
-      <section className="page-hero premium-stage relative border-b border-gold/[0.14] px-5 pb-16 pt-36 md:px-8 md:pb-24 md:pt-48">
-        <div className="finance-particles" />
-        <div className="absolute right-0 top-24 h-96 w-96 rounded-full bg-rise/[0.12] blur-3xl" />
-        <div className="absolute left-0 top-40 h-80 w-80 rounded-full bg-gold/[0.1] blur-3xl" />
-        <div className="relative mx-auto max-w-7xl">
-          <div className="grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-end">
-            <motion.div initial={reduceMotion ? false : "hidden"} animate="visible" variants={fadeUp} transition={revealTransition}>
-              <p className="text-xs font-black uppercase tracking-[0.32em] text-gold">{copy.label}</p>
-              <h1 className="mt-5 max-w-4xl font-serif text-5xl leading-[0.94] tracking-[-0.06em] text-paper md:text-7xl">{copy.heroTitle}</h1>
-              <p className="mt-6 max-w-3xl text-lg leading-8 text-paper/72 md:text-xl">{copy.heroSubtitle}</p>
-              <p className="mt-6 max-w-3xl text-base leading-8 text-paper/62">{copy.centralMessage}</p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a href="#historico-resultados" className="premium-button-gold inline-flex items-center justify-center bg-gold px-6 py-4 text-sm font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5">{copy.primaryButton}</a>
-                <a href={ctaHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center border border-gold/30 px-6 py-4 text-sm font-black uppercase tracking-[0.16em] text-paper transition hover:border-gold hover:text-gold">{copy.secondaryButton}</a>
-              </div>
-            </motion.div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {heroStats.map((stat) => (
-                <article key={stat} className="terminal-module border border-gold/[0.22] bg-paper/[0.04] p-5 backdrop-blur-sm shadow-[0_0_40px_rgba(198,153,74,0.08)]">
-                  <p className="text-sm font-semibold leading-relaxed tracking-[0.04em] text-paper/80">{stat}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="px-5 py-14 md:px-8 md:py-18">
-        <div className="mx-auto max-w-7xl border border-gold/16 bg-white/[0.03] p-6 md:p-8">
-          <SectionHeader eyebrow={copy.label} title={copy.authorityTitle} text={copy.authorityText} />
-        </div>
-      </section>
-
-      {hubData?.traderPerformance?.length ? (
-        <section className="border-y border-white/[0.06] px-5 py-16 md:px-8 md:py-20">
-          <div className="mx-auto max-w-7xl">
-            <div className="max-w-3xl">
-              <p className="text-[10px] font-black uppercase tracking-[0.3em] text-gold/75">
-                {locale === "en" ? "Performance" : locale === "es" ? "Rendimiento" : "Desempenho"}
-              </p>
-              <h2 className="mt-3 font-serif text-4xl tracking-[-0.03em] text-paper md:text-5xl">
-                {locale === "en" ? "Performance" : locale === "es" ? "Rendimiento" : "Desempenho"}
-              </h2>
-              <p className="mt-4 max-w-2xl text-base leading-7 text-paper/55">
-                {locale === "en"
-                  ? "Public desk snapshot: signals, win rate and pips by day, week and month."
-                  : locale === "es"
-                    ? "Resumen público del desk: señales, acierto y pips por día, semana y mes."
-                    : "Resumo público do desk: sinais, taxa de acerto e resultado em pips por dia, semana e mês."}
-              </p>
-            </div>
-            <div className="mt-10 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-              {hubData.traderPerformance.map((period) => (
-                <article
-                  key={period.key}
-                  className="rounded-sm border border-white/[0.08] bg-black/40 p-5 backdrop-blur-sm transition hover:border-gold/25"
-                >
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gold">{period.label}</p>
-                  <dl className="mt-5 space-y-3 text-sm">
-                    <MetricRow
-                      label={locale === "en" ? "Operations" : "Operações"}
-                      value={String(period.operations)}
-                      emphasize
-                    />
-                    <MetricRow label={locale === "en" ? "Closed" : "Finalizadas"} value={String(period.closed)} />
-                    <MetricRow label={locale === "en" ? "Win rate" : "Taxa de acerto"} value={period.winRate} accent="rise" />
-                    <MetricRow
-                      label={locale === "en" ? "Pips" : "Pips"}
-                      value={`${period.pips >= 0 ? "+" : ""}${formatNumber(period.pips, locale)}`}
-                      accent={period.pips >= 0 ? "rise" : "fall"}
-                      emphasize
-                    />
-                  </dl>
-                </article>
-              ))}
-            </div>
-            {hubData.operations?.length ? (
-              <ElitePeriodTrendChart operations={hubData.operations} variant="public" />
-            ) : null}
-          </div>
-        </section>
-      ) : null}
-
+  const historyPanel = (
       <section id="historico-resultados" className="px-5 py-14 md:px-8 md:py-18">
         <div className="mx-auto max-w-7xl">
           <SectionHeader eyebrow="Dashboard" title={copy.dashboardTitle} text={copy.dashboardText} />
@@ -1084,6 +1002,101 @@ export default function EliteReportHub({ initialLocale, hubData }: { initialLoca
           </div>
         </div>
       </section>
+  );
+  if (historyOnly) return historyPanel;
+
+  return (
+    <main
+      lang={localeToHtmlLang(locale)}
+      dir={isRtlLocale(locale) ? "rtl" : "ltr"}
+      className="elite-report-page page-content min-h-screen overflow-x-clip bg-ink text-paper"
+    >
+      <SiteChrome locale={locale} t={t} onLocaleChange={changeLocale} />
+
+      <section className="page-hero premium-stage relative border-b border-gold/[0.14] px-5 pb-16 pt-36 md:px-8 md:pb-24 md:pt-48">
+        <div className="finance-particles" />
+        <div className="absolute right-0 top-24 h-96 w-96 rounded-full bg-rise/[0.12] blur-3xl" />
+        <div className="absolute left-0 top-40 h-80 w-80 rounded-full bg-gold/[0.1] blur-3xl" />
+        <div className="relative mx-auto max-w-7xl">
+          <div className="grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-end">
+            <motion.div initial={reduceMotion ? false : "hidden"} animate="visible" variants={fadeUp} transition={revealTransition}>
+              <p className="text-xs font-black uppercase tracking-[0.32em] text-gold">{copy.label}</p>
+              <h1 className="mt-5 max-w-4xl font-serif text-5xl leading-[0.94] tracking-[-0.06em] text-paper md:text-7xl">{copy.heroTitle}</h1>
+              <p className="mt-6 max-w-3xl text-lg leading-8 text-paper/72 md:text-xl">{copy.heroSubtitle}</p>
+              <p className="mt-6 max-w-3xl text-base leading-8 text-paper/62">{copy.centralMessage}</p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a href="#historico-resultados" className="premium-button-gold inline-flex items-center justify-center bg-gold px-6 py-4 text-sm font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5">{copy.primaryButton}</a>
+                <a href={ctaHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center border border-gold/30 px-6 py-4 text-sm font-black uppercase tracking-[0.16em] text-paper transition hover:border-gold hover:text-gold">{copy.secondaryButton}</a>
+              </div>
+            </motion.div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {heroStats.map((stat) => (
+                <article key={stat} className="terminal-module border border-gold/[0.22] bg-paper/[0.04] p-5 backdrop-blur-sm shadow-[0_0_40px_rgba(198,153,74,0.08)]">
+                  <p className="text-sm font-semibold leading-relaxed tracking-[0.04em] text-paper/80">{stat}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-5 py-14 md:px-8 md:py-18">
+        <div className="mx-auto max-w-7xl border border-gold/16 bg-white/[0.03] p-6 md:p-8">
+          <SectionHeader eyebrow={copy.label} title={copy.authorityTitle} text={copy.authorityText} />
+        </div>
+      </section>
+
+      {hubData?.traderPerformance?.length ? (
+        <section className="border-y border-white/[0.06] px-5 py-16 md:px-8 md:py-20">
+          <div className="mx-auto max-w-7xl">
+            <div className="max-w-3xl">
+              <p className="text-[10px] font-black uppercase tracking-[0.3em] text-gold/75">
+                {locale === "en" ? "Performance" : locale === "es" ? "Rendimiento" : "Desempenho"}
+              </p>
+              <h2 className="mt-3 font-serif text-4xl tracking-[-0.03em] text-paper md:text-5xl">
+                {locale === "en" ? "Performance" : locale === "es" ? "Rendimiento" : "Desempenho"}
+              </h2>
+              <p className="mt-4 max-w-2xl text-base leading-7 text-paper/55">
+                {locale === "en"
+                  ? "Public desk snapshot: signals, win rate and pips by day, week and month."
+                  : locale === "es"
+                    ? "Resumen público del desk: señales, acierto y pips por día, semana y mes."
+                    : "Resumo público do desk: sinais, taxa de acerto e resultado em pips por dia, semana e mês."}
+              </p>
+            </div>
+            <div className="mt-10 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              {hubData.traderPerformance.map((period) => (
+                <article
+                  key={period.key}
+                  className="desk-stat-card rounded-sm border border-white/[0.08] bg-black/40 p-5 backdrop-blur-sm transition hover:border-gold/25"
+                >
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gold">{period.label}</p>
+                  <dl className="mt-5 space-y-3 text-sm">
+                    <MetricRow
+                      label={locale === "en" ? "Operations" : "Operações"}
+                      value={String(period.operations)}
+                      emphasize
+                    />
+                    <MetricRow label={locale === "en" ? "Closed" : "Finalizadas"} value={String(period.closed)} />
+                    <MetricRow label={locale === "en" ? "Win rate" : "Taxa de acerto"} value={period.winRate} accent="rise" />
+                    <MetricRow
+                      label={locale === "en" ? "Pips" : "Pips"}
+                      value={`${period.pips >= 0 ? "+" : ""}${formatNumber(period.pips, locale)}`}
+                      accent={period.pips >= 0 ? "rise" : "fall"}
+                      emphasize
+                    />
+                  </dl>
+                </article>
+              ))}
+            </div>
+            {hubData.operations?.length ? (
+              <ElitePeriodTrendChart operations={hubData.operations} variant="public" />
+            ) : null}
+          </div>
+        </section>
+      ) : null}
+
+      {historyPanel}
 
       <section className="px-5 py-14 md:px-8 md:py-18">
         <div className="mx-auto max-w-7xl">

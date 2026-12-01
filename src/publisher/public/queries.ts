@@ -66,7 +66,10 @@ function mapSummary(
     id: row.id,
     language: row.language ?? "pt",
     slug: row.slug,
-    title: row.title,
+    title: row.title === row.title.toLocaleUpperCase(row.language)
+      ? row.title.toLocaleLowerCase(row.language).replace(/\p{L}/u, (first) => first.toLocaleUpperCase(row.language))
+      : row.title,
+    readingMinutes: estimateReadingTimeMinutes(row.content ?? {}),
     subtitle: row.subtitle ?? "",
     excerpt: row.excerpt ?? "",
     cover_image: row.cover_image,
@@ -241,3 +244,4 @@ export async function incrementArticleViews(id: string) {
   if (!supabase) return;
   await supabase.rpc("increment_article_views", { article_id: id });
 }
+import { estimateReadingTimeMinutes } from "./tiptapPlainText";

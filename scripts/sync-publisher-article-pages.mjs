@@ -59,11 +59,10 @@ function hubPage({ dir, language, pageLocale }) {
   return `import {
   createPublisherHubMetadata,
   PublisherArticlesHubPage,
-  PUBLISHER_ARTICLE_REVALIDATE,
 } from "${routes}";
 import "${css}";
 
-export const revalidate = PUBLISHER_ARTICLE_REVALIDATE;
+export const revalidate = 3600;
 
 export const metadata = createPublisherHubMetadata("${language}", "${pageLocale}");
 
@@ -80,12 +79,11 @@ function slugPage({ dir, language, pageLocale }) {
   return `import {
   createPublisherSlugMetadata,
   PublisherArticleSlugPage,
-  PUBLISHER_ARTICLE_REVALIDATE,
   staticParamsForPublisherAndLegacy,
 } from "${routes}";
 import "${css}";
 
-export const revalidate = PUBLISHER_ARTICLE_REVALIDATE;
+export const revalidate = 3600;
 
 type Props = { params: { slug: string } };
 
