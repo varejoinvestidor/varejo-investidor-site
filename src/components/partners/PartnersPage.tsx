@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { SiteChrome, SupportFooter, fadeUp, useSiteLocale } from "../SiteSections";
 import { LANGUAGE_CATALOG } from "../../i18n/languageCatalog";
@@ -71,10 +72,21 @@ export default function PartnersPage() {
                 </a>
               </div>
             </div>
+            <div className="min-w-0 space-y-6">
+              <Image
+                src="/characters/partners-trio-formal.webp"
+                alt="Varejo Investidor Partners"
+                width={1536}
+                height={1024}
+                priority
+                sizes="(min-width: 1024px) 440px, (min-width: 640px) 520px, 90vw"
+                className="mx-auto block h-auto w-full max-w-[520px] object-contain"
+              />
             <div className="border border-white/10 px-6 py-10 md:px-8">
               <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-gold">{copy.visionEyebrow}</p>
               <p className="mt-6 font-serif text-5xl tracking-[-0.04em] text-paper md:text-6xl">{copy.visionFigure}</p>
               <p className="mt-4 text-sm leading-7 text-paper/55">{copy.visionNote}</p>
+            </div>
             </div>
           </motion.div>
         </section>
