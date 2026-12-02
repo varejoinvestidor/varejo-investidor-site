@@ -1003,6 +1003,7 @@ export default function ServicesPage() {
           <div className="absolute inset-0 terminal-grid opacity-20" />
           <div className="absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-gold/[0.08] blur-3xl" />
           <div className="relative mx-auto max-w-7xl">
+            <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
             <div className="max-w-4xl">
               <p className="text-xs font-black uppercase tracking-[0.24em] text-gold">
                 Capacidade operacional
@@ -1021,6 +1022,10 @@ export default function ServicesPage() {
                   As vagas são preenchidas conforme disponibilidade operacional.
                 </p>
               </div>
+            </div>
+            <div className="character-plate min-w-0">
+              <Image src="/characters/servicos-capacidade-original.png" alt="Capacidade operacional" width={1312} height={1199} unoptimized className="mx-auto h-auto w-auto max-w-full object-contain" />
+            </div>
             </div>
 
             <div className="mt-10 grid gap-5 md:grid-cols-2">

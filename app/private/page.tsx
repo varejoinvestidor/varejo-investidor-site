@@ -13,6 +13,8 @@ import { hePrivateCopy } from "../../src/data/copy/privateCopyHe";
 import { jaPrivateCopy } from "../../src/data/copy/privateCopyJa";
 import { hiPrivateCopy } from "../../src/data/copy/privateCopyHi";
 import { InstitutionLogoCard } from "../../src/components/private/InstitutionLogoCard";
+import { PrivateFaq } from "../../src/components/private/PrivateFaq";
+import { privateFaqChrome } from "../../src/private/faq/chrome";
 import { brazilInstitutionBrands, globalInstitutionBrands } from "../../src/data/institutionBrands";
 import { isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
 
@@ -635,6 +637,7 @@ export default function PrivatePage() {
               </div>
             </div>
           </div>
+          <p className="mt-8 max-w-4xl text-xs leading-6 text-paper/[0.48]">{privateFaqChrome(locale).institutionNote}</p>
         </motion.div>
       </section>
 
@@ -668,8 +671,15 @@ export default function PrivatePage() {
 
       <section className="border-y border-gold/[0.12] bg-ink px-5 py-16 md:px-8 md:py-20 lg:px-12 xl:px-16">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={fadeUp} className="mx-auto max-w-[1280px]">
+          <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+            <div>
           <h2 className="max-w-4xl font-serif text-4xl leading-[1.04] tracking-[-0.045em] md:text-6xl">{copy.pillars.title}</h2>
           <p className="mt-5 max-w-3xl text-base leading-8 text-paper/[0.68] md:text-lg">{copy.pillars.subtitle}</p>
+            </div>
+            <div className="character-plate min-w-0">
+              <Image src="/characters/private-relatorios-original.png" alt={copy.pillars.title} width={1312} height={1199} unoptimized className="mx-auto h-auto w-auto max-w-full object-contain" />
+            </div>
+          </div>
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {copy.pillars.cards.map(([title, text]) => (
               <AccentCard key={title} title={title} text={text} />
@@ -703,6 +713,8 @@ export default function PrivatePage() {
           </div>
         </motion.div>
       </section>
+
+      <PrivateFaq locale={locale} contactUrl={PRIVATE_CONTACT_URL} />
 
       <section className="relative overflow-hidden bg-ink px-5 py-16 text-center md:px-8 md:py-24 lg:px-12 xl:px-16">
         <div className="absolute left-1/2 top-0 h-80 w-80 -translate-x-1/2 rounded-full bg-gold/[0.1] blur-3xl" />

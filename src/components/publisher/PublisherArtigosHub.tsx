@@ -13,6 +13,11 @@ import type { PublicArticleSummary } from "../../publisher/public/types";
 import { getPublisherArticlePath } from "../../publisher/public/paths";
 import { ArticleVideoThumb } from "./ArticleHeroVideo";
 import { hasArticleVideo } from "../../publisher/types/video";
+import { FeaturedVideos } from "../../publisher/portal/FeaturedVideos";
+import { LoboPortalBanner } from "../../publisher/portal/LoboPortalBanner";
+import { DEFAULT_PORTAL_BLOCKS, type PortalBlock } from "../../publisher/portal/copy";
+import type { PortalVideo } from "../../publisher/portal/playback";
+import type { PortalBanner } from "../../publisher/portal/queries";
 
 const PAGE_SIZE = 9;
 
@@ -21,11 +26,19 @@ export function PublisherArtigosHub({
   language,
   pageLocale,
   copy,
+  portal,
 }: {
   articles: PublicArticleSummary[];
   language: string;
   pageLocale: Locale;
   copy: PublisherHubCopy;
+  portal?: {
+    videos: PortalVideo[];
+    banner: PortalBanner | null;
+    bannerOff?: boolean;
+    blocks: PortalBlock[];
+    loboHref: string | null;
+  };
 }) {
   const { locale, t, changeLocale } = useSiteLocale();
   const [query, setQuery] = useState("");
@@ -58,12 +71,15 @@ export function PublisherArtigosHub({
 
   const visiblePosts = filtered.slice(0, visible);
   const dateLocale = dateLocaleForArticles(language);
+  const blocks = portal?.blocks?.length ? portal.blocks : [...DEFAULT_PORTAL_BLOCKS];
+  const show = (key: PortalBlock) => blocks.includes(key);
 
   return (
     <>
       <SiteChrome t={t} locale={locale} onLocaleChange={changeLocale} />
-      <main lang={pageLocale} className="insights-portal insights-portal--editorial min-h-screen bg-ink text-paper">
-        <section className="editorial-hub-intro border-b border-gold/[0.14] px-5 pb-10 pt-28 md:px-8 md:pb-12 md:pt-36">
+      <main lang={pageLocale} dir={pageLocale === "ar" || pageLocale === "fa" || pageLocale === "ur" || pageLocale === "he" ? "rtl" : "ltr"} className="insights-portal insights-portal--editorial flex min-h-screen flex-col bg-ink text-paper">
+        {show("header") ? (
+        <section style={{ order: blocks.indexOf("header") }} className="editorial-hub-intro border-b border-gold/[0.14] px-5 pb-10 pt-28 md:px-8 md:pb-12 md:pt-36">
           <motion.div variants={fadeUp} initial="hidden" animate="visible" className="editorial-hub-header mx-auto max-w-7xl">
             <div className="grid items-center gap-8 lg:grid-cols-2">
               <div>
@@ -81,7 +97,21 @@ export function PublisherArtigosHub({
                 className="mx-auto block h-auto w-full max-w-[600px] object-contain"
               />
             </div>
-              <nav aria-label="Categorias" className="editorial-category-rail mt-6 flex min-w-0 gap-2 overflow-x-auto pb-1">
+          </motion.div>
+        </section>
+        ) : null}
+
+        {show("videos") ? <div style={{ order: blocks.indexOf("videos") }}><FeaturedVideos language={language} videos={portal?.videos ?? []} /></div> : null}
+        {show("banner") && !portal?.bannerOff ? (
+          <div style={{ order: blocks.indexOf("banner") }}>
+            <LoboPortalBanner language={language} banner={portal?.banner ?? null} href={portal?.banner ? null : portal?.loboHref ?? null} />
+          </div>
+        ) : null}
+
+        {show("categories") ? (
+        <section style={{ order: blocks.indexOf("categories") }} className="border-b border-gold/[0.14] px-5 py-6 md:px-8">
+          <div className="mx-auto max-w-7xl">
+              <nav aria-label="Categorias" className="editorial-category-rail flex min-w-0 gap-2 overflow-x-auto pb-1">
                 <button
                   type="button"
                   onClick={() => setCategory(null)}
@@ -108,11 +138,25 @@ export function PublisherArtigosHub({
                   </button>
                 ))}
               </nav>
-          </motion.div>
+          </div>
         </section>
+        ) : null}
 
-        {featured ? (
-          <section className="px-5 py-10 md:px-8 md:py-12">
+        {show("search") ? (
+          <section style={{ order: blocks.indexOf("search") }} className="px-5 pt-8 md:px-8">
+            <div className="mx-auto max-w-7xl">
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={copy.searchPlaceholder}
+                className="insight-search-input w-full max-w-md rounded border border-gold/[0.2] px-4 py-3 text-sm outline-none focus:border-gold/50"
+              />
+            </div>
+          </section>
+        ) : null}
+
+        {show("featured") && featured ? (
+          <section style={{ order: blocks.indexOf("featured") }} className="px-5 py-10 md:px-8 md:py-12">
             <div className="mx-auto max-w-7xl">
               <Link
                 href={getPublisherArticlePath(language, featured.slug)}
@@ -142,7 +186,7 @@ export function PublisherArtigosHub({
                     <img
                       src={featured.cover_image}
                       alt=""
-                      className="aspect-[21/9] w-full object-cover transition duration-500 group-hover:scale-[1.02] lg:aspect-auto lg:h-full lg:min-h-[320px]"
+                      className="mx-auto max-h-[460px] w-full object-contain object-center"
                     />
                   ) : (
                     <div className="aspect-[21/9] w-full bg-paper/[0.04] lg:min-h-[320px]" />
@@ -164,17 +208,10 @@ export function PublisherArtigosHub({
           </section>
         ) : null}
 
-        <section className="border-t border-gold/[0.1] px-5 pb-24 pt-10 md:px-8">
+        {show("list") ? (
+        <section style={{ order: blocks.indexOf("list") }} className="border-t border-gold/[0.1] px-5 pb-24 pt-10 md:px-8">
           <div className="mx-auto max-w-7xl space-y-8">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <h2 className="font-serif text-2xl tracking-tight text-paper md:text-3xl">Mais artigos</h2>
-              <input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={copy.searchPlaceholder}
-                className="insight-search-input w-full max-w-md rounded border border-gold/[0.2] px-4 py-3 text-sm outline-none focus:border-gold/50 sm:w-80"
-              />
-            </div>
+            <h2 className="font-serif text-2xl tracking-tight text-paper md:text-3xl">Mais artigos</h2>
 
             {!articles.length ? <p className="text-paper/55">{copy.empty}</p> : null}
 
@@ -233,11 +270,12 @@ export function PublisherArtigosHub({
             ) : null}
           </div>
         </section>
+        ) : null}
 
-        <section className="mx-auto max-w-7xl border-t border-gold/[0.14] px-5 py-12 md:px-8 md:py-14">
+        <section style={{ order: 40 }} className="mx-auto w-full max-w-7xl border-t border-gold/[0.14] px-5 py-12 md:px-8 md:py-14">
           <FormigaChannelBanner language={locale.split("-")[0] || "pt"} className="w-full" />
         </section>
-        <SupportFooter t={t} locale={locale} onLocaleChange={changeLocale} />
+        <div style={{ order: 50 }}><SupportFooter t={t} locale={locale} onLocaleChange={changeLocale} /></div>
       </main>
     </>
   );

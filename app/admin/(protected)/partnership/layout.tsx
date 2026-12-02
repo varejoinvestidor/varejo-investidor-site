@@ -5,7 +5,7 @@ import { requirePartnershipPage } from "../../../../src/publisher/admin/requireA
 
 export default async function PartnershipLayout({ children }: { children: React.ReactNode }) {
   const profile = await requirePartnershipPage();
-  const restricted = new Set(["/admin/partnership/governanca", "/admin/partnership/lastlink", "/admin/partnership/corretoras"]);
+  const restricted = new Set(["/admin/partnership/governanca", "/admin/partnership/lastlink", "/admin/partnership/corretoras", "/admin/partnership/societaria"]);
   const links = ADMIN_PARTNERSHIP_NAV.filter(
     (item) => canAccessPartnershipRestricted(profile.role) || !restricted.has(item.href),
   );

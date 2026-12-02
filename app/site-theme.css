@@ -1266,3 +1266,104 @@ html[data-site-theme="light"] .research-ichimoku-visual {
   -webkit-mask-image: radial-gradient(ellipse at center, #000 52%, rgba(0, 0, 0, 0.95) 65%, transparent 96%);
   mask-image: radial-gradient(ellipse at center, #000 52%, rgba(0, 0, 0, 0.95) 65%, transparent 96%);
 }
+html[data-site-theme="light"] .careers-page,
+html[data-site-theme="light"] .careers-page section,
+html[data-site-theme="light"] .careers-page article {
+  background: #050505 !important;
+  color: #f4f0e8 !important;
+}
+html[data-site-theme="light"] .careers-page :is(h1, h2, h3, p, label, li) {
+  color: #f4f0e8 !important;
+}
+html[data-site-theme="light"] .careers-page input,
+html[data-site-theme="light"] .careers-page select,
+html[data-site-theme="light"] .careers-page textarea {
+  background: #050505 !important;
+  color: #f4f0e8 !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+html[data-site-theme="light"] .lobo-portal-banner {
+  background: transparent !important;
+}
+html[data-site-theme="light"] .lobo-portal-banner a {
+  background: #050505 !important;
+  color: #ffffff !important;
+}
+html[data-site-theme="light"] .private-faq {
+  background: #f6f3ee !important;
+  color: #16130f !important;
+  border-color: #e4ddd2 !important;
+}
+html[data-site-theme="light"] .private-faq :is(h2, h3, p, button, label, li, input) {
+  color: #16130f !important;
+  border-color: #d9d1c6 !important;
+}
+html[data-site-theme="light"] .private-faq .private-faq-accent,
+html[data-site-theme="light"] .private-faq svg {
+  color: #0f8f56 !important;
+  stroke: #0f8f56 !important;
+}
+html[data-site-theme="light"] .private-faq a[class*="bg-"] {
+  background: #0f8f56 !important;
+  color: #ffffff !important;
+}
+.character-plate,
+.partners-visual-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  max-width: 100%;
+  overflow: visible;
+}
+.character-plate img,
+.partners-visual-card img {
+  display: block;
+  width: auto !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+}
+html[data-site-theme="light"] .character-plate,
+html[data-site-theme="light"] .partners-visual-card,
+html[data-site-theme="light"] .character-plate img,
+html[data-site-theme="light"] .partners-visual-card img {
+  background: transparent !important;
+  mix-blend-mode: normal !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+html[data-site-theme="light"] .lobo-portal-banner img {
+  background: transparent !important;
+  mix-blend-mode: normal !important;
+  filter: none !important;
+  object-fit: contain !important;
+}
+html[data-site-theme="light"] .partners-page .partners-visual-card p {
+  color: #0f8f56 !important;
+}
+html[data-site-theme="light"] .insights-portal .editorial-featured .bg-black,
+html[data-site-theme="light"] .insights-portal .vi-thumb-vertical--featured {
+  background: #111111 !important;
+  min-height: 0 !important;
+  max-height: 520px !important;
+}
+html[data-site-theme="light"] .insights-portal .editorial-featured img {
+  object-fit: contain !important;
+  object-position: center center !important;
+  max-height: 480px !important;
+  background: transparent !important;
+}
+html[data-site-theme="light"] .lobo-portal-banner :is(h2, p, span) {
+  color: #ffffff !important;
+}
+html[data-site-theme="light"] .lobo-portal-banner .lobo-portal-kicker {
+  color: #3dce8a !important;
+}
+html[data-site-theme="light"] .lobo-portal-banner .lobo-portal-cta {
+  background: #0f8f56 !important;
+  color: #ffffff !important;
+}

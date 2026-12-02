@@ -16,6 +16,7 @@ const localizedPages = [
   "/select",
   "/private",
   "/partners",
+  "/careers",
   "/nivel-formiga",
   "/nivel-lobo",
   "/nivel-harpia",
@@ -71,6 +72,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: entry.url.endsWith("/artigos") ? 0.82 : 0.74,
     });
+  }
+
+  try {
+    const { listPublicJobs } = await import("../src/careers/queries");
+    const bundle = await listPublicJobs();
+    for (const job of bundle.jobs) {
+      for (const locale of sitemapLocales) add(localizedPath(`/careers/${job.slug}`, locale), 0.64);
+    }
+  } catch {
+    // O catálogo de vagas depende do Supabase. O sitemap institucional continua sem ele.
   }
 
   return [...urls.values()];

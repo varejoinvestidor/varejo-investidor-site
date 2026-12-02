@@ -9,6 +9,11 @@ export const ADMIN_PUBLISHER_NAV: AdminNavItem[] = [
   { href: "/admin", label: "Visão geral" },
   { href: "/admin/artigos", label: "Artigos" },
   { href: "/admin/artigos/novo", label: "Novo artigo" },
+  { href: "/admin/artigos/destaques", label: "Artigos em destaque" },
+  { href: "/admin/artigos/videos", label: "Vídeos em destaque" },
+  { href: "/admin/artigos/banners", label: "Banners dos artigos" },
+  { href: "/admin/artigos/configuracoes", label: "Página de artigos" },
+  { href: "/admin/artigos/relatorios", label: "Relatórios dos artigos" },
   { href: "/admin/videos", label: "Vídeo", description: "YouTube vertical ou horizontal" },
   { href: "/admin/midia", label: "Biblioteca de mídia" },
   { href: "/admin/agendamentos", label: "Agendamentos" },
@@ -30,15 +35,22 @@ export const ADMIN_RESEARCH_NAV: AdminNavItem[] = [
 
 /** Partnership, expansão comercial. Visível para admin e editor. */
 export const ADMIN_PARTNERSHIP_NAV: AdminNavItem[] = [
-  { href: "/admin/partnership", label: "Overview" },
-  { href: "/admin/partnership/parceiros", label: "Partners" },
+  { href: "/admin/partnership", label: "Visão geral" },
+  { href: "/admin/partnership/parceiros", label: "Afiliados e líderes" },
+  { href: "/admin/partnership/solicitacoes", label: "Solicitações" },
+  { href: "/admin/partnership/mercados", label: "Mercados e países" },
+  { href: "/admin/partnership/comissoes", label: "Produtos e comissões" },
+  { href: "/admin/partnership/escritorios", label: "Global Offices" },
+  { href: "/admin/partnership/rewards", label: "Rewards" },
+  { href: "/admin/partnership/conteudo", label: "Conteúdo da página" },
+  { href: "/admin/partnership/faq", label: "Perguntas frequentes" },
+  { href: "/admin/partnership/relatorios", label: "Relatórios" },
+  { href: "/admin/partnership/societaria", label: "Estrutura societária" },
   { href: "/admin/partnership/whatsapp", label: "WhatsApp Operations" },
   { href: "/admin/partnership/lastlink", label: "Lastlink" },
-  { href: "/admin/partnership/rewards", label: "Rewards" },
   { href: "/admin/partnership/research", label: "Elite Research Desk" },
-  { href: "/admin/partnership/escritorios", label: "Global Offices" },
   { href: "/admin/partnership/corretoras", label: "Brokerage Network" },
-  { href: "/admin/partnership/governanca", label: "Equity & Governance" },
+  { href: "/admin/partnership/governanca", label: "Governança" },
 ];
 
 /** VI Administrador, analytics do site público (somente role admin). */
@@ -49,7 +61,16 @@ export const ADMIN_ANALYTICS_NAV: AdminNavItem[] = [
   { href: "/admin/vi-administrador/relatorios", label: "Relatórios", description: "Diário, semanal, mensal" },
 ];
 
-/** @deprecated use ADMIN_PUBLISHER_NAV + ADMIN_RESEARCH_NAV */
+/** Recrutamento. Admin sempre. Editor até existir uma lista de responsáveis. */
+export const ADMIN_CAREERS_NAV: AdminNavItem[] = [
+  { href: "/admin/recrutamento", label: "Visão geral" },
+  { href: "/admin/recrutamento/vagas", label: "Vagas" },
+  { href: "/admin/recrutamento/candidaturas", label: "Candidaturas" },
+  { href: "/admin/recrutamento/talentos", label: "Banco de talentos" },
+  { href: "/admin/recrutamento/departamentos", label: "Departamentos" },
+  { href: "/admin/recrutamento/paises", label: "Países" },
+  { href: "/admin/recrutamento/configuracoes", label: "Configurações" },
+];
 export const ADMIN_NAV: AdminNavItem[] = [...ADMIN_PUBLISHER_NAV, ...ADMIN_RESEARCH_NAV];
 
 /** Rodapé da sidebar (perfil + gestão). */

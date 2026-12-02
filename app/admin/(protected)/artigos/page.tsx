@@ -6,6 +6,7 @@ import type { ArticleStatus } from "../../../../src/publisher/types";
 import { getPublisherSession } from "../../../../src/publisher/supabase/server";
 import { listCategories } from "../../../../src/publisher/taxonomy/actions";
 import { ArticleBannersBackfillButton } from "../../../../src/publisher/admin/ArticleBannersBackfillButton";
+import { ArticlesPortalNav } from "../../../../src/publisher/admin/ArticlesPortalNav";
 
 type Props = {
   searchParams?: {
@@ -45,6 +46,7 @@ export default async function AdminArtigosPage({ searchParams }: Props) {
 
   return (
     <div className="mx-auto max-w-6xl space-y-8">
+      <ArticlesPortalNav />
       <div>
         <h2 className="font-serif text-3xl tracking-tight text-paper">Artigos</h2>
         <p className="mt-2 text-sm text-paper/55">

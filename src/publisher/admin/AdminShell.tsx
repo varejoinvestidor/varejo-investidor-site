@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ADMIN_ANALYTICS_NAV, ADMIN_FOOTER_NAV, ADMIN_PARTNERSHIP_NAV, ADMIN_PUBLISHER_NAV, ADMIN_RESEARCH_NAV } from "./nav";
+import { ADMIN_ANALYTICS_NAV, ADMIN_CAREERS_NAV, ADMIN_FOOTER_NAV, ADMIN_PARTNERSHIP_NAV, ADMIN_PUBLISHER_NAV, ADMIN_RESEARCH_NAV } from "./nav";
 import { ROLE_LABELS, canAccessPartnership, canAccessPartnershipRestricted, canManageTaxonomy } from "../permissions";
 import { canOpenArea } from "./access";
 import { AdminAreaNav } from "./AdminAreaNav";
@@ -62,6 +62,8 @@ function AdminShellInner({ profile, view, children }: Props) {
   const isAdmin = profile.role === "admin";
   const canConfig = canManageTaxonomy(profile.role);
   const canPartnership = canAccessPartnership(profile.role);
+  const canCareers = profile.role === "admin" || profile.role === "editor";
+  const careersNav = ADMIN_CAREERS_NAV.filter((item) => isAdmin || item.href !== "/admin/recrutamento/configuracoes");
   const restrictedHrefs = new Set([
     "/admin/partnership/governanca",
     "/admin/partnership/lastlink",
@@ -160,6 +162,24 @@ function AdminShellInner({ profile, view, children }: Props) {
               </div>
             ) : null}
 
+            {canCareers ? (
+              <div className="my-5 border-t border-line/12 pt-4">
+                <p className="admin-section-label px-3">Recrutamento</p>
+                <ul className="mt-2 space-y-0.5">
+                  {careersNav.map((item) => {
+                    const active = item.href === "/admin/recrutamento" ? pathname === item.href : pathname === item.href || pathname.startsWith(`${item.href}/`);
+                    return (
+                      <li key={item.href}>
+                        <Link href={item.href} className={navLinkClass(active)}>
+                          {item.label}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ) : null}
+
             {isAdmin ? (
               <div className="my-5 border-t border-line/12 pt-4">
                 <p className="admin-section-label px-3">VI Administrador</p>
@@ -226,6 +246,8 @@ function AdminShellInner({ profile, view, children }: Props) {
               isAdmin={isAdmin}
               canConfig={canConfig}
               canPartnership={canPartnership}
+              canCareers={canCareers}
+              careersNav={careersNav}
               partnershipNav={partnershipNav}
               theme={theme}
               onThemeChange={setTheme}

@@ -10,6 +10,7 @@ import { getMarketLabel, publicMarketSlugs, type MarketSlug } from "../data/mark
 import { getInsightsPath, insightLabels, localeFromInsightsPath } from "../data/insightsContent";
 import { getPublisherHubPath, publisherHubActivePaths } from "../publisher/public/paths";
 import { getPlatformPath, platformSlugs } from "../data/platformContent";
+import { careersCopy } from "../careers/copy";
 import { languageMeta, persistLanguageChoice } from "../i18n/languageCatalog";
 import { detectLocaleFromNavigator } from "../i18n/suggestLocale";
 import { getYoutubeChannelUrl } from "../config/youtubeChannels";
@@ -1108,6 +1109,7 @@ export function SupportFooter({
     { href: marketFooterLinks[0]?.href ?? "/forex", label: footerLabels.content },
     { href: "/eventos", label: locale === "pt" ? "Eventos" : locale === "es" ? "Eventos" : "Events" },
     { href: localizedFooterPage("/partners"), label: "Partners" },
+    { href: localizedPath("/careers", locale), label: careersCopy(locale).footer },
     { href: t.support.link, label: locale === "pt" ? "Contato" : locale === "es" ? "Contacto" : "Contact" },
   ];
   const platformsAndToolsFooterLinks = [

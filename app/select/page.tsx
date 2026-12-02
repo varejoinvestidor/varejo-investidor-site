@@ -11,6 +11,7 @@ import {
   useSiteLocale,
 } from "../../src/components/SiteSections";
 import { SelectGlobalMap } from "../../src/components/select/SelectGlobalMap";
+import { SelectFaq } from "../../src/components/select/SelectFaq";
 import type { SelectMapHubId } from "../../src/components/select/selectMapData";
 import { fxproButtonLabels, fxproLinks } from "../../src/data/fxproLinks";
 import {
@@ -752,10 +753,15 @@ export default function SelectPage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-ink px-5 py-16 md:px-8 md:py-24">
+      <section id="estrutura-select" className="relative bg-ink px-5 py-16 md:px-8 md:py-24">
         <div className="absolute inset-0 terminal-grid opacity-5" />
         <div className="relative mx-auto max-w-7xl">
-          <SectionHeader title={copy.operations.title} text={copy.operations.subtitle} />
+          <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+            <SectionHeader title={copy.operations.title} text={copy.operations.subtitle} />
+            <div className="character-plate min-w-0">
+              <Image src="/characters/select-estrutura-original.png" alt={copy.operations.title} width={1536} height={1024} unoptimized className="mx-auto h-auto w-auto max-w-full object-contain" />
+            </div>
+          </div>
           <div className="relative mt-12 grid gap-4 md:grid-cols-3 xl:grid-cols-6">
             <div className="absolute left-[8%] right-[8%] top-12 hidden h-px bg-gradient-to-r from-transparent via-gold/[0.45] to-transparent xl:block" />
             {copy.operations.steps.map(([step, title, text], index) => (
@@ -886,7 +892,12 @@ export default function SelectPage() {
         <div className="absolute inset-0 terminal-grid opacity-5" />
         <div className="absolute left-[10%] top-10 h-80 w-80 bg-gold/[0.08] blur-3xl" />
         <div className="relative mx-auto max-w-7xl">
-          <SectionHeader title={copy.profile.title} text={copy.profile.subtitle} />
+          <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)]">
+            <div className="character-plate min-w-0">
+              <Image src="/characters/select-para-quem-original.png" alt={copy.profile.title} width={1312} height={1199} unoptimized className="mx-auto h-auto w-auto max-w-full object-contain" />
+            </div>
+            <SectionHeader title={copy.profile.title} text={copy.profile.subtitle} />
+          </div>
           <div className="select-profile-grid mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {copy.profile.cards.map((item, index) => (
               <motion.article
@@ -1139,6 +1150,8 @@ export default function SelectPage() {
           </div>
         </div>
       </section>
+
+      <SelectFaq locale={locale} contactUrl={SELECT_CONTACT_URL} />
 
       <section className="bg-ink px-5 py-16 md:px-8 md:py-24">
         <div className="select-cta-slab relative mx-auto max-w-5xl p-7 text-center md:p-12">
