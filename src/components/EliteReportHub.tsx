@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -1018,7 +1019,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
         <div className="absolute right-0 top-24 h-96 w-96 rounded-full bg-rise/[0.12] blur-3xl" />
         <div className="absolute left-0 top-40 h-80 w-80 rounded-full bg-gold/[0.1] blur-3xl" />
         <div className="relative mx-auto max-w-7xl">
-          <div className="grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-end">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-end">
             <motion.div initial={reduceMotion ? false : "hidden"} animate="visible" variants={fadeUp} transition={revealTransition}>
               <p className="text-xs font-black uppercase tracking-[0.32em] text-gold">{copy.label}</p>
               <h1 className="mt-5 max-w-4xl font-serif text-5xl leading-[0.94] tracking-[-0.06em] text-paper md:text-7xl">{copy.heroTitle}</h1>
@@ -1029,12 +1030,17 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
                 <a href={ctaHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center border border-gold/30 px-6 py-4 text-sm font-black uppercase tracking-[0.16em] text-paper transition hover:border-gold hover:text-gold">{copy.secondaryButton}</a>
               </div>
             </motion.div>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <div className="character-plate min-w-0">
+                <Image src="/characters/elite-historico-whatsapp-original.png" alt={copy.label} width={1536} height={1024} priority unoptimized className="mx-auto h-auto w-auto max-w-full object-contain" />
+              </div>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {heroStats.map((stat) => (
                 <article key={stat} className="terminal-module border border-gold/[0.22] bg-paper/[0.04] p-5 backdrop-blur-sm shadow-[0_0_40px_rgba(198,153,74,0.08)]">
                   <p className="text-sm font-semibold leading-relaxed tracking-[0.04em] text-paper/80">{stat}</p>
                 </article>
               ))}
+            </div>
             </div>
           </div>
         </div>

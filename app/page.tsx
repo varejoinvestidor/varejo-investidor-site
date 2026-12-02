@@ -1876,7 +1876,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-[1280px] gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
           <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.55 }} className="section-team-stage relative mx-auto flex w-full max-w-[34rem] justify-center lg:max-w-none">
             <div className="section-team-depth absolute inset-0" />
-            <Image src="/characters/home-structure-horizontal-cutout.png" alt="Personagens Formiga, Lobo e Harpia ao lado dos servi\u00e7os do Varejo Investidor" width={1536} height={1024} sizes="(min-width: 1024px) 46vw, 92vw" className="home-structure-image relative z-10 h-auto w-full object-contain" />
+            <Image src="/characters/home-metodologia-trio.webp" alt="Personagens Formiga, Lobo e Harpia do Varejo Investidor" width={1199} height={1312} sizes="(min-width: 1024px) 46vw, 92vw" className="relative z-10 block h-auto max-h-[620px] w-full object-contain" />
           </motion.div>
 
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ duration: 0.55 }} variants={fadeUp} className="level-card system-module relative overflow-hidden p-8 shadow-fine md:p-10">
@@ -1920,6 +1920,15 @@ export default function Home() {
               {eliteHome.cta}
             </a>
           </div>
+          <div className="min-w-0 space-y-6">
+            <Image
+              src="/characters/home-elite-smartphones.webp"
+              alt={eliteHome.title}
+              width={1536}
+              height={1024}
+              sizes="(min-width: 1024px) 680px, 92vw"
+              className="mx-auto block h-auto w-full max-w-[680px] object-contain"
+            />
           <div className="grid gap-4 sm:grid-cols-2">
             {eliteHome.cards.map((item) => (
               <article key={item} className="relative overflow-hidden border border-gold/[0.18] bg-white/[0.035] p-5 shadow-fine transition duration-300 hover:-translate-y-1 hover:border-gold/[0.5] hover:shadow-premium md:p-6">
@@ -1930,6 +1939,7 @@ export default function Home() {
                 </div>
               </article>
             ))}
+          </div>
           </div>
         </motion.div>
       </section>
@@ -1960,6 +1970,15 @@ export default function Home() {
               {selectHome.cta}
             </a>
           </div>
+          <div className="min-w-0 space-y-6">
+            <Image
+              src="/characters/home-select-cubos.webp"
+              alt={selectHome.title}
+              width={1353}
+              height={1162}
+              sizes="(min-width: 1024px) 560px, 92vw"
+              className="mx-auto block h-auto max-h-[480px] w-full max-w-[560px] object-contain"
+            />
           <div className="home-tier-cards grid gap-4 sm:grid-cols-2">
             {selectHome.cards.map((item) =>
               item.value ? (
@@ -1982,6 +2001,7 @@ export default function Home() {
                 </div>
               ),
             )}
+          </div>
           </div>
         </motion.div>
       </section>
@@ -2014,6 +2034,15 @@ export default function Home() {
               {privateHome.cta}
             </a>
           </div>
+          <div className="min-w-0 space-y-6">
+            <Image
+              src="/characters/home-private-xadrez.webp"
+              alt={privateHome.title}
+              width={1536}
+              height={1024}
+              sizes="(min-width: 1024px) 680px, 92vw"
+              className="mx-auto block h-auto w-full max-w-[680px] object-contain"
+            />
           <div className="home-tier-cards grid gap-4 sm:grid-cols-2">
             {privateHome.cards.map((item) =>
               item.value ? (
@@ -2035,6 +2064,7 @@ export default function Home() {
                 </div>
               ),
             )}
+          </div>
           </div>
         </motion.div>
       </section>

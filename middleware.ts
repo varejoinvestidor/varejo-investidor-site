@@ -77,6 +77,7 @@ function getSavedLocaleFromCookies(request: NextRequest): SupportedLocale | null
 }
 
 function isLanguageGateExempt(pathname: string) {
+  if (pathname === "/api" || pathname.startsWith("/api/")) return true;
   if (pathname === LANGUAGE_GATE_PATH || pathname.startsWith(`${LANGUAGE_GATE_PATH}/`)) return true;
   if (isPublisherPath(pathname)) return true;
   if (pathname === "/auth/callback" || pathname.startsWith("/auth/")) return true;
@@ -167,6 +168,7 @@ export async function middleware(request: NextRequest) {
       "select",
       "private",
       "partners",
+      "careers",
       "ferramentas",
       "calculadora-de-risco",
       "eventos",

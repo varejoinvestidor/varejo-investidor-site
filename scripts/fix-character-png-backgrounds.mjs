@@ -63,7 +63,8 @@ async function processFile(filePath) {
 
 const files = fs
   .readdirSync(CHAR_DIR)
-  .filter((f) => f.toLowerCase().endsWith(".png"))
+  // Original cutouts already carry a valid alpha channel; never color-key them.
+  .filter((f) => f.toLowerCase().endsWith(".png") && !f.toLowerCase().endsWith("-original.png"))
   .map((f) => path.join(CHAR_DIR, f));
 
 const results = [];

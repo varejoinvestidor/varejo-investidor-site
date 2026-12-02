@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ADMIN_AREAS, ADMIN_FUNCTION_LABEL, canOpenArea, type AdminFunction } from "./access";
 import type { PublisherRole } from "../types";
 
-const GROUPS = ["Publisher", "VI Research", "Partnership", "VI Administrador", "Conta"] as const;
+const GROUPS = ["Publisher", "VI Research", "Partnership", "Select", "Private", "VI Administrador", "Recrutamento", "Conta"] as const;
 
 export function AdminAreaNav({
   view,

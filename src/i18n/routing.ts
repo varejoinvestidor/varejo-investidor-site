@@ -136,7 +136,7 @@ export function localeFromPublicPath(pathname: string | null | undefined): Suppo
   const urlLocale = normalizeUrlLocaleSegment(parts[0]);
   if (urlLocale) return urlLocale;
   const first = parts[0].toLowerCase();
-  if (MAIN_PAGE_ALIASES[first] || MARKET_ALIASES[first] || first === "ferramentas" || first === "calculadora-de-risco") return "pt";
+  if (MAIN_PAGE_ALIASES[first] || MARKET_ALIASES[first] || first === "ferramentas" || first === "calculadora-de-risco" || first === "careers") return "pt";
   return null;
 }
 

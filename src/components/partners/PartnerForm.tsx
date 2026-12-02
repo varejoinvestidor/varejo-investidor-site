@@ -8,7 +8,7 @@ type Props = {
   category: PartnerCategory;
   copy: PartnersCopy;
   locale: string;
-  extra?: Array<"city" | "experience" | "structure" | "investment" | "proposal" | "specialty" | "history" | "links" | "presentation">;
+  extra?: Array<"city" | "experience" | "structure" | "investment" | "proposal" | "specialty" | "history" | "links" | "presentation" | "whatsapp" | "audience" | "team" | "linkedin" | "area" | "goals" | "market">;
 };
 
 export function PartnerForm({ id, category, copy, locale, extra = [] }: Props) {
@@ -59,6 +59,7 @@ export function PartnerForm({ id, category, copy, locale, extra = [] }: Props) {
   return (
     <form id={id} onSubmit={onSubmit} className="partner-form mt-8 grid gap-4 border p-5 md:p-6">
       <input type="text" name="company_site" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+      {category === "economic" ? <input type="hidden" name="intent" value="corporate" /> : null}
       <div className="grid gap-4 md:grid-cols-2">
         <label className="partner-label text-[11px] font-bold uppercase tracking-[0.14em]">
           {f.name}
@@ -68,6 +69,12 @@ export function PartnerForm({ id, category, copy, locale, extra = [] }: Props) {
           {f.email}
           <input name="email" type="email" required className={field} />
         </label>
+        {extra.includes("whatsapp") ? (
+          <label className="partner-label text-[11px] font-bold uppercase tracking-[0.14em]">
+            WhatsApp
+            <input name="whatsapp" required inputMode="tel" placeholder="+55" className={field} />
+          </label>
+        ) : null}
         <label className="partner-label text-[11px] font-bold uppercase tracking-[0.14em]">
           {f.country}
           <input name="country" required className={field} />
@@ -123,6 +130,42 @@ export function PartnerForm({ id, category, copy, locale, extra = [] }: Props) {
         <label className="partner-label text-[11px] font-bold uppercase tracking-[0.14em]">
           {f.links}
           <textarea name="links" rows={2} className={field} />
+        </label>
+      ) : null}
+      {extra.includes("audience") ? (
+        <label className="partner-label text-[11px] font-bold uppercase tracking-[0.14em]">
+          Audiência
+          <input name="audience" className={field} />
+        </label>
+      ) : null}
+      {extra.includes("area") ? (
+        <label className="partner-label text-[11px] font-bold uppercase tracking-[0.14em]">
+          Área de interesse
+          <input name="area" className={field} />
+        </label>
+      ) : null}
+      {extra.includes("team") ? (
+        <label className="partner-label text-[11px] font-bold uppercase tracking-[0.14em]">
+          Pessoas na equipe
+          <input name="team_size" className={field} />
+        </label>
+      ) : null}
+      {extra.includes("market") ? (
+        <label className="partner-label text-[11px] font-bold uppercase tracking-[0.14em]">
+          Mercado
+          <input name="market" className={field} />
+        </label>
+      ) : null}
+      {extra.includes("goals") ? (
+        <label className="partner-label text-[11px] font-bold uppercase tracking-[0.14em]">
+          Objetivos de longo prazo
+          <textarea name="goals" rows={3} className={field} />
+        </label>
+      ) : null}
+      {extra.includes("linkedin") ? (
+        <label className="partner-label text-[11px] font-bold uppercase tracking-[0.14em]">
+          LinkedIn
+          <input name="linkedin" className={field} />
         </label>
       ) : null}
       {extra.includes("presentation") ? (

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import PartnersPage from "../../src/components/partners/PartnersPage";
+import { loadPartnersPublicSettings } from "../../src/partners/publicSettings";
 import { absoluteSiteUrl } from "../../src/config/site";
 import { buildPageMetadata } from "../../src/data/localeMetadata";
 import { isSupportedLocale, type Locale } from "../../src/i18n";
@@ -28,7 +29,10 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default function Page() {
+export default async function Page() {
+  const requested = headers().get("x-varejo-locale");
+  const locale: Locale = isSupportedLocale(requested) ? requested : "pt";
+  const settings = await loadPartnersPublicSettings(locale);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -41,7 +45,7 @@ export default function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <PartnersPage />
+      <PartnersPage settings={settings} />
     </>
   );
 }

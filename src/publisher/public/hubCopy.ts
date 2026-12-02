@@ -1,5 +1,6 @@
 import type { Locale } from "../../i18n";
 import { insightsHero } from "../../data/insightsContent";
+import { portalCopy } from "../portal/copy";
 
 export type PublisherHubCopy = {
   title: string;
@@ -39,7 +40,7 @@ export function getPublisherHubCopy(language: string): PublisherHubCopy {
   const ui = UI[language] ?? DEFAULT_UI;
   return {
     title: hero.title,
-    subtitle: hero.subtitle,
+    subtitle: portalCopy(language).subtitle,
     ...ui,
   };
 }

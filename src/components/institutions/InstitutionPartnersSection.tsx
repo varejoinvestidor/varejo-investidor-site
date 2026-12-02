@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { InstitutionLogoCard } from "../private/InstitutionLogoCard";
 import { brazilInstitutionBrands, globalInstitutionBrands } from "../../data/institutionBrands";
 import { fadeUp } from "../SiteSections";
@@ -24,12 +25,20 @@ export function InstitutionPartnersSection({ eyebrow, title, text, brazilLabel, 
         variants={fadeUp}
         className="mx-auto max-w-[1280px]"
       >
-        <div className="grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-end">
-          <div>
+        <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
+          <div className="min-w-0">
             <p className="text-xs font-black uppercase tracking-[0.34em] text-gold">{eyebrow}</p>
             <h2 className="mt-5 font-serif text-4xl leading-[1.04] tracking-[-0.045em] md:text-6xl">{title}</h2>
+            <p className="mt-6 text-base leading-8 text-paper/[0.68] md:text-lg">{text}</p>
           </div>
-          <p className="text-base leading-8 text-paper/[0.68] md:text-lg">{text}</p>
+          <Image
+            src="/characters/home-instituicoes.webp"
+            alt={title}
+            width={1536}
+            height={1024}
+            sizes="(min-width: 1024px) 624px, 92vw"
+            className="mx-auto block h-auto w-full max-w-[680px] object-contain"
+          />
         </div>
 
         <div className="mt-12 grid gap-8">

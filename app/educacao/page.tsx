@@ -520,7 +520,7 @@ export default function EducationPage() {
           <div className="education-levels-glow" />
           <div className="education-levels-floor" />
           <Image
-            src="/characters/educacao-estudo-estrategico.webp"
+            src="/characters/educacao-equipe-aprendizado.webp"
             alt="Varejo Investidor education characters"
             width={1536}
             height={1024}

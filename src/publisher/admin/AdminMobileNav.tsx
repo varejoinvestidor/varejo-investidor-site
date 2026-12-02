@@ -25,6 +25,8 @@ export function AdminMobileNav({
   isAdmin,
   canConfig,
   canPartnership,
+  canCareers,
+  careersNav,
   partnershipNav,
   theme,
   onThemeChange,
@@ -34,6 +36,8 @@ export function AdminMobileNav({
   isAdmin: boolean;
   canConfig: boolean;
   canPartnership: boolean;
+  canCareers: boolean;
+  careersNav: AdminNavItem[];
   partnershipNav: AdminNavItem[];
   theme: AdminTheme;
   onThemeChange: (theme: AdminTheme) => void;
@@ -136,6 +140,23 @@ export function AdminMobileNav({
                         item.href === "/admin/partnership"
                           ? pathname === "/admin/partnership"
                           : pathname === item.href || pathname.startsWith(`${item.href}/`);
+                      return (
+                        <li key={item.href}>
+                          <Link href={item.href} className={navLinkClass(active)} onClick={() => setOpen(false)}>
+                            {item.label}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ) : null}
+              {canCareers ? (
+                <div className="my-4 border-t border-line/12 pt-4">
+                  <p className="admin-section-label px-3">Recrutamento</p>
+                  <ul className="mt-2 space-y-0.5">
+                    {careersNav.map((item) => {
+                      const active = item.href === "/admin/recrutamento" ? pathname === item.href : pathname === item.href || pathname.startsWith(`${item.href}/`);
                       return (
                         <li key={item.href}>
                           <Link href={item.href} className={navLinkClass(active)} onClick={() => setOpen(false)}>

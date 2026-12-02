@@ -15,6 +15,8 @@ import {
 } from "./queries";
 import { getPublisherHubPath } from "./paths";
 import { publisherArticleJsonLd, publisherArticleMetadata, publisherBreadcrumbJsonLd, publisherHubJsonLd, publisherHubMetadataForLocale } from "./metadata";
+import { dedicatedLoboChannel, loadPortalSurface } from "../portal/queries";
+import { videoObjectJsonLd } from "../portal/playback";
 
 
 export function createPublisherHubMetadata(language: string, pageLocale: Locale): Metadata {
@@ -28,14 +30,31 @@ export async function PublisherArticlesHubPage({
   language: string;
   pageLocale: Locale;
 }) {
-  const articles = await getPublishedArticles(language);
+  const [articles, surface] = await Promise.all([getPublishedArticles(language), loadPortalSurface(language)]);
   const jsonLd = publisherHubJsonLd(articles, language);
   const copy = getPublisherHubCopy(language);
+  const hubUrl = getPublisherHubPath(language);
+  const videoLd = surface.videos.map((video) => videoObjectJsonLd(video, hubUrl)).filter(Boolean);
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <PublisherArtigosHub articles={articles} language={language} pageLocale={pageLocale} copy={copy} />
+      {videoLd.map((item, index) => (
+        <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(item) }} />
+      ))}
+      <PublisherArtigosHub
+        articles={articles}
+        language={language}
+        pageLocale={pageLocale}
+        copy={copy}
+        portal={{
+          videos: surface.videos,
+          banner: surface.banner,
+          bannerOff: surface.bannerOff,
+          blocks: surface.blocks,
+          loboHref: dedicatedLoboChannel(language),
+        }}
+      />
     </>
   );
 }
