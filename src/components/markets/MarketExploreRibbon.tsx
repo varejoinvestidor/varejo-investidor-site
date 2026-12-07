@@ -32,24 +32,19 @@ export function MarketExploreRibbon({ locale, currentSlug }: { locale: Locale; c
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {slugs
             .filter((s) => s !== currentSlug)
-            .map((slug, index) => {
+            .map((slug) => {
               const href = locale === "pt" ? `/${slug}` : localizedPath(`/${slug}`, locale);
               return (
-                <motion.a
+                <a
                   key={slug}
                   href={href}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.03 }}
-                  whileHover={{ y: -2 }}
                   className="market-explore-card group border border-gold/[0.22] bg-paper/[0.04] transition hover:border-gold/50 hover:bg-gold/[0.08]"
                 >
                   <span className="market-explore-eyebrow">{ui.chip}</span>
                   <span className="market-explore-title">
                     {getMarketLabel(slug, locale)}
                   </span>
-                </motion.a>
+                </a>
               );
             })}
         </div>
