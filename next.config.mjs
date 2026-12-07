@@ -4,6 +4,11 @@ import { buildLegacyArticleRedirects } from "./src/i18n/legacyArticleRedirects.m
 const securityHeaders = [
   { key: "X-DNS-Prefetch-Control", value: "on" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  {
+    key: "Content-Security-Policy",
+    // Preserve the same-origin Publisher preview and outbound video iframes.
+    value: "object-src 'none'; base-uri 'self'; frame-ancestors 'self'",
+  },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   {
