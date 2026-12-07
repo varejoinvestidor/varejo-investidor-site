@@ -6,6 +6,7 @@ import { FormigaChannelBanner } from "../src/components/banners/FormigaChannelBa
 import { InstitutionPartnersSection } from "../src/components/institutions/InstitutionPartnersSection";
 import { SiteChrome, SupportFooter, fadeUp, trackVarejoClick, useSiteLocale } from "../src/components/SiteSections";
 import { getInsightsPath } from "../src/data/insightsContent";
+import { getHomeLocalizedCards } from "../src/i18n/homeScreenshotCards";
 import {
   getFormigaChannelUrl,
   getLoboChannelButtonLabel,
@@ -1680,17 +1681,18 @@ export default function Home() {
   const heroStats = (homeHeroStats[locale] ?? homeHeroStats.en).map((stat, index) =>
     index === 2 ? getHomeHeroLanguageStat(locale) : stat,
   );
-  const journey = homeJourneyCopy[locale] ?? homeJourneyCopy.en;
-  const authorityBase = homeAuthorityCopy[locale] ?? homeAuthorityCopy.en;
   const languageAuthorityCard = getAuthorityLanguageCard(locale);
-  const authority = {
+  const localizedCards = getHomeLocalizedCards(locale, languageAuthorityCard);
+  const journey = localizedCards?.journey ?? homeJourneyCopy[locale] ?? homeJourneyCopy.en;
+  const authorityBase = homeAuthorityCopy[locale] ?? homeAuthorityCopy.en;
+  const authority = localizedCards?.authority ?? {
     ...authorityBase,
     cards: authorityBase.cards.map((card, index) => (index === 1 ? languageAuthorityCard : card)),
   };
   const introStats = copy.intro.stats.map((stat) =>
     /^\d+\s+idiomas$/i.test(stat) || /^\d+\s+languages$/i.test(stat) ? getIntroLanguageStat(locale) : stat,
   );
-  const educationBase = homeEducationBaseCopy[locale] ?? homeEducationBaseCopy.en;
+  const educationBase = localizedCards?.education ?? homeEducationBaseCopy[locale] ?? homeEducationBaseCopy.en;
   const institutions = homeInstitutionsCopy[locale] ?? homeInstitutionsCopy.en;
   const finalCtas = homeFinalCtas[locale] ?? homeFinalCtas.en;
   const account = homeAccountCopy[locale] ?? homeAccountCopy.en;
@@ -1809,7 +1811,7 @@ export default function Home() {
                 const href = step.href === "formiga" ? t.freeChannel.link : step.href === "elite" ? localizedPage("/sinais") : localizedPage(`/${step.href}`);
                 const external = step.href === "formiga";
                 return (
-                <a key={step.title} href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} onClick={() => trackVarejoClick(`home_journey_${step.href}_click`, { locale })} className="level-card group relative block overflow-hidden border border-gold/[0.16] bg-paper p-5 shadow-fine transition duration-300 hover:-translate-y-1 hover:border-gold/[0.48] hover:shadow-premium">
+                <a key={step.title} href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} onClick={() => trackVarejoClick(`home_journey_${step.href}_click`, { locale })} className="level-card group relative block overflow-hidden [overflow-wrap:anywhere] border border-gold/[0.16] bg-paper p-5 shadow-fine transition duration-300 hover:-translate-y-1 hover:border-gold/[0.48] hover:shadow-premium">
                   <div className="absolute inset-0 luxury-grid opacity-25" />
                   <div className="relative">
                     <h3 className="font-serif text-3xl leading-[1.04] tracking-[-0.035em]">{step.title}</h3>
@@ -1860,7 +1862,7 @@ export default function Home() {
           </div>
           <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
             {authority.cards.map((card) => (
-              <article key={card.title} className="relative overflow-hidden border border-gold/[0.16] bg-white/[0.035] p-5 shadow-fine transition duration-300 hover:-translate-y-1 hover:border-gold/[0.45]">
+              <article key={card.title} className="relative overflow-hidden [overflow-wrap:anywhere] border border-gold/[0.16] bg-white/[0.035] p-5 shadow-fine transition duration-300 hover:-translate-y-1 hover:border-gold/[0.45]">
                 <div className="absolute inset-0 luxury-grid opacity-20" />
                 <div className="relative">
                   <h3 className="font-serif text-2xl leading-[1.08] tracking-[-0.035em] text-ink">{card.title}</h3>
