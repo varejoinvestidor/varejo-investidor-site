@@ -4,7 +4,9 @@ import { whatsappChannels, whatsappLandingLocales } from "../src/data/whatsappCh
 const visibleLanguage = { pt: "pt-BR", tl: "fil", zh: "zh-CN" } as const;
 
 for (const { locale, label, rtl } of whatsappLandingLocales) {
-  test(`shows three local Formiga benefits: ${locale}`, async ({ page }) => {
+  test(`shows three local Formiga benefits: ${locale}`, async ({ page, context, baseURL }) => {
+    if (!baseURL) throw new Error("Missing Playwright baseURL");
+    await context.addCookies([{ name: "varejo_language_gate_completed", value: "1", url: baseURL }]);
     await page.route("**/api/**", (route) => route.abort());
     if (locale !== "pt") {
       await page.addInitScript((value) => localStorage.setItem("varejo_whatsapp_landing_language", value), locale);
