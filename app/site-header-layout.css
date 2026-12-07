@@ -16,6 +16,15 @@
     align-items: center;
   }
 
+  .site-header-nav > .site-brand {
+    flex: 0 1 14.5rem;
+    min-width: 0;
+  }
+
+  .site-header-menu > .nav-link {
+    padding-inline: 0.58rem !important;
+  }
+
   .desktop-language-area {
     min-width: 0;
   }

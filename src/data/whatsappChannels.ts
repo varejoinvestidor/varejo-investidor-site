@@ -94,7 +94,7 @@ export const whatsappChannels: Partial<Record<WhatsAppLandingLocale, Partial<Rec
   },
   fr: {
     formiga: "https://whatsapp.com/channel/0029VbDxJEI6BIEmo6T8tD34",
-    lobo: "https://whatsapp.com/channel/0029Vb8JDbELo4hcxcQaOG2Z",
+    lobo: "https://whatsapp.com/channel/0029VbEwDlHEVccQDkyeio0s",
   },
   "pt-pt": {
     formiga: "https://whatsapp.com/channel/0029Va9J7SAAO7R8cN76Ib13",

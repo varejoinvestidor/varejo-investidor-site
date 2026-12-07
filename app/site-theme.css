@@ -1430,3 +1430,107 @@ html[data-site-theme="light"] .lobo-portal-banner .lobo-portal-cta {
   background: #0f8f56 !important;
   color: #ffffff !important;
 }
+
+/* /canais-whatsapp has transparent character assets and supports both themes. */
+html[data-site-theme="light"] main.language-gate.whatsapp-channels-landing {
+  --wa-ink: #1a1612;
+  --wa-muted: #53483b;
+  --wa-accent: #745018;
+  --wa-line: #d8cdc0;
+  --wa-control-line: #938373;
+  --wa-focus: #685019;
+  background: #faf8f5 !important;
+  color: var(--wa-ink) !important;
+}
+
+html[data-site-theme="light"] .whatsapp-channels-landing section {
+  background: transparent !important;
+  color: var(--wa-ink) !important;
+}
+
+html[data-site-theme="light"] .whatsapp-channels-landing :is(h1, h2, p, .font-serif) {
+  color: var(--wa-ink) !important;
+}
+
+html[data-site-theme="light"] .whatsapp-channels-landing .whatsapp-landing-muted {
+  color: var(--wa-muted) !important;
+}
+
+html[data-site-theme="light"] .whatsapp-channels-landing .whatsapp-landing-accent {
+  color: var(--wa-accent) !important;
+}
+
+html[data-site-theme="light"] .whatsapp-channels-landing .whatsapp-landing-logo {
+  background: #c6994a !important;
+  color: #1a1612 !important;
+}
+
+html[data-site-theme="light"] .whatsapp-channels-landing :is(.language-gate-panel, .whatsapp-channel-card) {
+  background: #ffffff !important;
+  border-color: var(--wa-line) !important;
+  box-shadow: 0 12px 32px rgba(26, 22, 18, 0.08) !important;
+  color: var(--wa-ink) !important;
+}
+
+html[data-site-theme="light"] .whatsapp-channels-landing :is(.language-gate-option, .language-gate-compact-trigger, .whatsapp-landing-search) {
+  background: #ffffff !important;
+  border-color: var(--wa-control-line) !important;
+  color: var(--wa-ink) !important;
+}
+
+html[data-site-theme="light"] .whatsapp-channels-landing :is(.language-gate-option, .language-gate-compact-trigger) span {
+  color: var(--wa-ink) !important;
+}
+
+html[data-site-theme="light"] .whatsapp-channels-landing :is(.language-gate-option, .language-gate-compact-trigger) .whatsapp-landing-code {
+  color: var(--wa-muted) !important;
+}
+
+html[data-site-theme="light"] .whatsapp-channels-landing .whatsapp-landing-chevron {
+  background: #f4eee4 !important;
+  border-color: var(--wa-line) !important;
+}
+
+html[data-site-theme="light"] .whatsapp-channels-landing .whatsapp-landing-search::placeholder {
+  color: #695d50 !important;
+  opacity: 1;
+}
+
+html[data-site-theme="light"] .whatsapp-channels-landing :is(.language-gate-option:hover, .language-gate-compact-trigger:hover) {
+  background: #f8f4ed !important;
+  border-color: var(--wa-accent) !important;
+}
+
+html[data-site-theme="light"] .whatsapp-channels-landing .language-gate-option[aria-pressed="true"] {
+  background: #f3e7d0 !important;
+  border-color: var(--wa-accent) !important;
+}
+
+html[data-site-theme="light"] .whatsapp-channels-landing a.whatsapp-channel-card-cta[data-channel-level="formiga"] {
+  background: #0b6841 !important;
+  color: #ffffff !important;
+}
+
+html[data-site-theme="light"] .whatsapp-channels-landing a.whatsapp-channel-card-cta[data-channel-level="formiga"]:hover {
+  background: #085436 !important;
+}
+
+html[data-site-theme="light"] .whatsapp-channels-landing a.whatsapp-channel-card-cta[data-channel-level="lobo"] {
+  background: #c6994a !important;
+  color: #1a1612 !important;
+}
+
+html[data-site-theme="light"] .whatsapp-channels-landing a.whatsapp-channel-card-cta[data-channel-level="lobo"]:hover {
+  background: #b88b3e !important;
+}
+
+html[data-site-theme="light"] .whatsapp-channels-landing .whatsapp-channel-unavailable {
+  background: #f6f1e7 !important;
+  border-color: #dbc9a5 !important;
+  color: var(--wa-muted) !important;
+}
+
+html[data-site-theme="light"] .whatsapp-channels-landing :is(button, input, a):focus-visible {
+  outline: 2px solid var(--wa-focus);
+  outline-offset: 2px;
+}

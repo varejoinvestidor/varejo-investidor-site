@@ -15,6 +15,7 @@ import {
   type WhatsAppLandingLocale,
 } from "../../src/data/whatsappChannels";
 import type { Locale } from "../../src/i18n";
+import { localizedPath } from "../../src/i18n/routing";
 
 const WHATSAPP_CHARACTER_IMAGES: Record<WhatsAppChannelLevel, string> = {
   formiga: FORMATION_TRACK_UI.formiga.image,
@@ -95,15 +96,16 @@ function ChannelCard({
             priority={level === "formiga"}
           />
         </div>
-        <p className="mt-3 text-[10px] font-black uppercase tracking-[0.28em] text-[#c6994a]">Varejo Investidor</p>
+        <p className="whatsapp-landing-accent mt-3 text-[10px] font-black uppercase tracking-[0.28em] text-[#c6994a]">Varejo Investidor</p>
         <h2 className="mt-2 font-serif text-3xl leading-none tracking-[-0.045em] text-white sm:text-[2rem] lg:text-4xl">{levelCopy.title}</h2>
-        <p className="mt-3 max-w-md flex-1 text-sm leading-7 text-white/68 sm:text-base sm:leading-8">{levelCopy.description}</p>
+        <p className="whatsapp-landing-muted mt-3 max-w-md flex-1 text-sm leading-7 text-white/68 sm:text-base sm:leading-8">{levelCopy.description}</p>
         {available ? (
           <a
             href={href}
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleClick}
+            data-channel-level={level}
             className={`whatsapp-channel-card-cta mt-5 flex min-h-[3.25rem] max-w-sm items-center justify-center px-5 py-3.5 text-center text-xs font-black uppercase tracking-[0.16em] text-white transition ${
               isLobo ? "bg-[#c6994a] text-black hover:bg-[#d8ad52]" : "bg-[#0f8f56] hover:bg-[#16a767]"
             }`}
@@ -111,7 +113,7 @@ function ChannelCard({
             {levelCopy.button}
           </a>
         ) : (
-          <div className="whatsapp-channel-card-cta mt-5 max-w-sm border border-[#c6994a]/20 bg-[#c6994a]/8 px-5 py-4 text-sm font-semibold text-[#e6d5b5]">
+          <div className="whatsapp-channel-card-cta whatsapp-channel-unavailable mt-5 max-w-sm border border-[#c6994a]/20 bg-[#c6994a]/8 px-5 py-4 text-sm font-semibold text-[#e6d5b5]">
             {levelCopy.unavailable}
           </div>
         )}
@@ -149,7 +151,7 @@ function LanguageOptionButton({
     >
       <LocaleFlagIcon locale={flagLocale(locale)} className="h-4 w-5 shrink-0 overflow-hidden rounded-[2px] shadow-[0_0_0_1px_rgba(255,255,255,0.14)]" />
       <span className="min-w-0 flex-1 truncate text-sm font-semibold">{label}</span>
-      <span className="shrink-0 text-[10px] font-black uppercase tracking-[0.2em] text-white/40">{short}</span>
+      <span className="whatsapp-landing-code shrink-0 text-[10px] font-black uppercase tracking-[0.2em] text-white/40">{short}</span>
     </button>
   );
 }
@@ -194,7 +196,7 @@ function LanguageSearchGrid({
         onChange={(event) => onSearchChange(event.target.value)}
         placeholder={searchPlaceholder}
         autoComplete="off"
-        className="w-full border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/35 focus:border-gold/[0.45] focus:ring-1 focus:ring-gold/[0.35]"
+        className="whatsapp-landing-search w-full border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/35 focus:border-gold/[0.45] focus:ring-1 focus:ring-gold/[0.35]"
       />
       <div className={listClassName} role="list" aria-label={gateTitle}>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -211,10 +213,10 @@ function LanguageSearchGrid({
           ))}
         </div>
         {filteredLocales.length === 0 ? (
-          <p className="py-8 text-center text-sm text-white/50">{WHATSAPP_LANGUAGE_GATE.emptySearch}</p>
+          <p className="whatsapp-landing-muted py-8 text-center text-sm text-white/50">{WHATSAPP_LANGUAGE_GATE.emptySearch}</p>
         ) : null}
       </div>
-      <p className="mt-3 text-center text-[10px] font-semibold uppercase tracking-[0.18em] text-white/35">
+      <p className="whatsapp-landing-muted mt-3 text-center text-[10px] font-semibold uppercase tracking-[0.18em] text-white/35">
         {whatsappLandingLocales.length} {WHATSAPP_LANGUAGE_GATE.languagesCount}
       </p>
     </>
@@ -274,11 +276,11 @@ function CompactLanguageSelector({
               className="h-5 w-6 shrink-0 overflow-hidden rounded-[2px] shadow-[0_0_0_1px_rgba(255,255,255,0.14)]"
             />
             <span className="min-w-0 flex-1 truncate text-sm font-semibold text-white">{activeMeta.label}</span>
-            <span className="shrink-0 text-[10px] font-black uppercase tracking-[0.2em] text-gold/80">{activeMeta.short}</span>
+            <span className="whatsapp-landing-code shrink-0 text-[10px] font-black uppercase tracking-[0.2em] text-gold/80">{activeMeta.short}</span>
           </>
         ) : null}
         <span
-          className={`grid h-8 w-8 shrink-0 place-items-center border border-white/10 text-xs text-white/70 transition ${expanded ? "rotate-180 border-gold/30 bg-gold/10" : ""}`}
+          className={`whatsapp-landing-chevron grid h-8 w-8 shrink-0 place-items-center border border-white/10 text-xs text-white/70 transition ${expanded ? "rotate-180 border-gold/30 bg-gold/10" : ""}`}
           aria-hidden="true"
         >
           ▾
@@ -323,6 +325,7 @@ export default function WhatsAppChannelsLanding() {
   const activeCopy = activeLocale ? whatsappLandingCopy[activeLocale] : null;
   const pageDir = activeLocale && RTL_LOCALES.has(activeLocale) ? "rtl" : "ltr";
   const channelsRevealed = Boolean(activeLocale);
+  const homeHref = localizedPath("/", activeLocale ? flagLocale(activeLocale) : "pt");
 
   useEffect(() => {
     const saved = typeof window !== "undefined" ? window.localStorage.getItem(STORAGE_KEY) : null;
@@ -363,22 +366,22 @@ export default function WhatsAppChannelsLanding() {
   const channelsEyebrow = activeLocale ? whatsappGateUiCopy[activeLocale].channelsEyebrow : "Formiga / Lobo";
 
   return (
-    <main dir={pageDir} className="language-gate relative min-h-screen overflow-hidden bg-[#050505] text-white">
+    <main dir={pageDir} className="language-gate whatsapp-channels-landing relative min-h-screen overflow-hidden bg-[#050505] text-white">
       <div className="language-gate-grid pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
       <div className="language-gate-glow pointer-events-none absolute -left-32 top-16 h-96 w-96 rounded-full bg-gold/[0.08] blur-3xl" aria-hidden="true" />
       <div className="language-gate-glow pointer-events-none absolute -right-24 bottom-0 h-[26rem] w-[26rem] rounded-full bg-[#128c4a]/[0.07] blur-3xl" aria-hidden="true" />
 
       <div className="relative mx-auto flex min-h-screen w-full max-w-6xl flex-col px-5 py-5 sm:px-8 sm:py-6 lg:px-10">
         <header className="flex items-center justify-between gap-4">
-          <div className="flex min-w-0 items-center gap-3">
-            <span className="grid h-11 w-11 shrink-0 place-items-center border border-[#c6994a]/55 bg-[#c6994a] text-xs font-black text-black">
+          <a href={homeHref} className="flex min-w-0 items-center gap-3" aria-label="Varejo Investidor">
+            <span aria-hidden="true" className="whatsapp-landing-logo grid h-11 w-11 shrink-0 place-items-center border border-[#c6994a]/55 bg-[#c6994a] text-xs font-black text-black">
               VI
             </span>
             <div className="min-w-0">
               <p className="truncate font-serif text-xl leading-none tracking-[-0.04em] text-white sm:text-2xl">Varejo Investidor</p>
-              <p className="mt-1 hidden text-[10px] font-bold uppercase tracking-[0.24em] text-white/40 sm:block">WhatsApp Oficial</p>
+              <p className="whatsapp-landing-muted mt-1 hidden text-[10px] font-bold uppercase tracking-[0.24em] text-white/40 sm:block">WhatsApp Oficial</p>
             </div>
-          </div>
+          </a>
         </header>
 
         <section className={`flex flex-1 flex-col ${channelsRevealed ? "py-6 sm:py-8" : "py-10 sm:py-14"}`}>
@@ -394,11 +397,11 @@ export default function WhatsAppChannelsLanding() {
                   className="w-full"
                 >
                   <div className="text-center">
-                    <p className="text-xs font-black uppercase tracking-[0.34em] text-[#c6994a]">WhatsApp</p>
+                    <p className="whatsapp-landing-accent text-xs font-black uppercase tracking-[0.34em] text-[#c6994a]">WhatsApp</p>
                     <h1 className="mt-5 text-balance font-serif text-4xl leading-[1.02] tracking-[-0.055em] text-white sm:text-5xl lg:text-6xl">
                       {gateTitle}
                     </h1>
-                    <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-white/64 sm:text-lg sm:leading-9">{gateSubtitle}</p>
+                    <p className="whatsapp-landing-muted mx-auto mt-5 max-w-2xl text-base leading-8 text-white/64 sm:text-lg sm:leading-9">{gateSubtitle}</p>
                   </div>
 
                   <motion.div
@@ -447,9 +450,9 @@ export default function WhatsAppChannelsLanding() {
                     className="mx-auto mt-6 w-full max-w-5xl sm:mt-8"
                   >
                     <div className="mb-5 text-center sm:mb-6">
-                      <p className="text-xs font-black uppercase tracking-[0.28em] text-[#c6994a]">{channelsEyebrow}</p>
+                      <p className="whatsapp-landing-accent text-xs font-black uppercase tracking-[0.28em] text-[#c6994a]">{channelsEyebrow}</p>
                       <h2 className="mt-2 font-serif text-2xl tracking-[-0.04em] text-white sm:mt-3 sm:text-3xl lg:text-4xl">{activeCopy?.title}</h2>
-                      <p className="mx-auto mt-2 max-w-2xl text-sm leading-7 text-white/58 sm:mt-3 sm:text-base">{activeCopy?.subtitle}</p>
+                      <p className="whatsapp-landing-muted mx-auto mt-2 max-w-2xl text-sm leading-7 text-white/58 sm:mt-3 sm:text-base">{activeCopy?.subtitle}</p>
                     </div>
                     <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-2 lg:items-stretch lg:gap-6">
                       <ChannelCard level="formiga" locale={activeLocale!} reduceMotion={reduceMotion} />
@@ -462,7 +465,7 @@ export default function WhatsAppChannelsLanding() {
           </div>
         </section>
 
-        <footer className="border-t border-white/10 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-white/34 sm:py-5">
+        <footer className="whatsapp-landing-muted border-t border-white/10 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-white/34 sm:py-5">
           Varejo Investidor
         </footer>
       </div>
