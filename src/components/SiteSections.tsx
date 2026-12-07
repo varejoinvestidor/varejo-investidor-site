@@ -428,17 +428,17 @@ export function SiteChrome({
     () => [
       { label: safeT.nav.home, href: localizedHref("home"), activePaths: ["/", ...SUPPORTED_LOCALES.map((item) => `/${item}`)] },
       {
+        label: locale === "pt" ? "Canais WhatsApp" : locale === "fr" ? "Canaux WhatsApp" : locale === "es" ? "Canales de WhatsApp" : "WhatsApp",
+        href: "/canais-whatsapp",
+        activePaths: ["/canais-whatsapp"],
+      },
+      {
         label: insightNavLabel,
         href: getPublisherHubPath(locale),
         activePaths: publisherHubActivePaths(locale),
       },
       { label: safeT.nav.signals, href: localizedHref("signals"), activePaths: ["/sinais", "/signals", `/${locale}/signals`] },
       { label: safeT.nav.education, href: localizedHref("education"), activePaths: ["/educacao", `/${locale}/education`] },
-      {
-        label: locale === "pt" ? "Canais WhatsApp" : locale === "fr" ? "Canaux WhatsApp" : locale === "es" ? "Canales de WhatsApp" : "WhatsApp",
-        href: "/canais-whatsapp",
-        activePaths: ["/canais-whatsapp"],
-      },
       { label: "Select", href: localizedPage("/select"), activePaths: ["/select", ...(localePrefix ? [`/${localePrefix}/select`] : []), "/servicos/select"] },
       { label: "Private", href: localizedPage("/private"), activePaths: ["/private", ...(localePrefix ? [`/${localePrefix}/private`] : [])] },
       { label: safeT.nav.services, href: localizedHref("services"), activePaths: ["/servicos", "/services", `/${locale}/services`] },
