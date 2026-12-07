@@ -40,7 +40,7 @@ export function ResearchEliteFaq({ freeUrl, reportUrl }: { freeUrl: string; repo
   const term = searchable(search);
   const matching = items.filter((item) =>
     (category === "all" || item.category === category) &&
-    (!term || searchable(`${item.q} ${item.a} ${item.keywords ?? ""}`).includes(term)),
+    (!term || searchable(`${item.q} ${item.a}`).includes(term)),
   );
   const initial = !term && category === "all";
   const priority = initial ? matching.filter((item) => item.priority) : [];
