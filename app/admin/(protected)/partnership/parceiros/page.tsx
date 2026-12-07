@@ -2,7 +2,10 @@ import { listRows } from "../../../../../src/partnership/db";
 import { savePartner, setPartnerStatus } from "../../../../../src/partnership/actions";
 import { ActionForm, DataTable, ExportButton, Field, SelectField } from "../../../../../src/partnership/ui";
 
-export default async function PartnersPage({ searchParams }: { searchParams?: { q?: string; kind?: string; status?: string } }) {
+export default async function PartnersPage(
+  props: { searchParams?: Promise<{ q?: string; kind?: string; status?: string }> }
+) {
+  const searchParams = await props.searchParams;
   const listed = await listRows("partnership_partners");
   const events = await listRows("partnership_partner_events", 40);
   const q = (searchParams?.q ?? "").toLowerCase();

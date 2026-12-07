@@ -10,7 +10,7 @@ import { isSupportedLocale } from "../../src/i18n/locales";
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = currentLocale();
+  const locale = await currentLocale();
   const copy = careersCopy(locale);
   return {
     title: `${copy.heroTitle} | Varejo Investidor`,
@@ -19,14 +19,14 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-function currentLocale() {
-  const value = headers().get("x-varejo-locale");
+async function currentLocale() {
+  const value = (await headers()).get("x-varejo-locale");
   return isSupportedLocale(value) ? value : "pt";
 }
 
 export default async function CareersPage() {
-  const locale = currentLocale();
-  const suggested = cookies().get("varejo_geo_country")?.value?.toUpperCase() || null;
+  const locale = await currentLocale();
+  const suggested = (await cookies()).get("varejo_geo_country")?.value?.toUpperCase() || null;
   const [bundle, countries] = await Promise.all([listPublicJobs(), listCountries(true)]);
   const jobs = bundle.jobs
     .map((job) =>

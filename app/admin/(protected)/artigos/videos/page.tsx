@@ -4,7 +4,8 @@ import { SUPPORTED_LOCALES } from "../../../../../src/i18n/locales";
 import { saveFeaturedVideo } from "../../../../../src/publisher/portal/actions";
 import { createPublisherServiceClient } from "../../../../../src/publisher/supabase/service";
 
-export default async function AdminFeaturedVideosPage({ searchParams }: { searchParams?: { id?: string } }) {
+export default async function AdminFeaturedVideosPage(props: { searchParams?: Promise<{ id?: string }> }) {
+  const searchParams = await props.searchParams;
   await requirePublisherManagerPage();
   const db = createPublisherServiceClient();
   const videos = db ? (await db.from("article_featured_videos").select("*").order("updated_at", { ascending: false }).limit(80)).data ?? [] : [];

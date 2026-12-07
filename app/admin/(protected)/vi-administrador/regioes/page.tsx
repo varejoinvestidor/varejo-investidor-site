@@ -7,9 +7,10 @@ import { loadAnalyticsGeoReport, probeAnalyticsSchema } from "../../../../../src
 import { countryDisplayName, regionLabel } from "../../../../../src/analytics/regions";
 import type { AnalyticsPeriodKey } from "../../../../../src/analytics/types";
 
-type Props = { searchParams?: { period?: string } };
+type Props = { searchParams?: Promise<{ period?: string }> };
 
-export default async function ViAdministradorRegioesPage({ searchParams }: Props) {
+export default async function ViAdministradorRegioesPage(props: Props) {
+  const searchParams = await props.searchParams;
   const period = (searchParams?.period ?? "30d") as AnalyticsPeriodKey;
   const schema = await probeAnalyticsSchema();
   const report = analyticsSchemaHasRegions(schema) ? await loadAnalyticsGeoReport(period) : null;

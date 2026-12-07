@@ -1,7 +1,8 @@
 import { toggleCountryAction } from "../../../../../src/careers/actions";
 import { listCountries } from "../../../../../src/careers/queries";
 
-export default async function PaisesPage({ searchParams }: { searchParams?: { q?: string } }) {
+export default async function PaisesPage(props: { searchParams?: Promise<{ q?: string }> }) {
+  const searchParams = await props.searchParams;
   const countries = await listCountries(false);
   const q = (searchParams?.q ?? "").toLowerCase();
   const rows = countries.filter((country) => !q || `${country.iso_code} ${country.name}`.toLowerCase().includes(q));

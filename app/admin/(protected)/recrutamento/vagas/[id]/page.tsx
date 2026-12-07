@@ -3,7 +3,8 @@ import { JobForm } from "../../../../../../src/careers/JobForm";
 import { careersDb, listCountries, listDepartments } from "../../../../../../src/careers/queries";
 import type { CareerJob, CareerTranslation } from "../../../../../../src/careers/types";
 
-export default async function EditarVagaPage({ params }: { params: { id: string } }) {
+export default async function EditarVagaPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const db = careersDb();
   if (!db) notFound();
   const { data: job } = await db.from("careers_jobs").select("*").eq("id", params.id).maybeSingle();

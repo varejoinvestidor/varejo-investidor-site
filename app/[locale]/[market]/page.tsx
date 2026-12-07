@@ -236,7 +236,8 @@ export function generateStaticParams() {
   });
 }
 
-export function generateMetadata({ params }: { params: { locale: string; market: string } }) {
+export async function generateMetadata(props: { params: Promise<{ locale: string; market: string }> }) {
+  const params = await props.params;
   const locale = resolveLocale(params.locale);
   if (!locale) return {};
   const slug = getMarketSlug(locale, params.market);
@@ -244,7 +245,8 @@ export function generateMetadata({ params }: { params: { locale: string; market:
   return createMarketMetadata(slug);
 }
 
-export default function LocalizedMarketPage({ params }: { params: { locale: string; market: string } }) {
+export default async function LocalizedMarketPage(props: { params: Promise<{ locale: string; market: string }> }) {
+  const params = await props.params;
   const locale = resolveLocale(params.locale);
   if (!locale) notFound();
   const slug = getMarketSlug(locale, params.market);

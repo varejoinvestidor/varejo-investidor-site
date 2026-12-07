@@ -1,11 +1,12 @@
 import { seedCatalogAction } from "../../../../src/careers/actions";
 import { careersDb, careersSchemaReady } from "../../../../src/careers/queries";
 
-export default async function RecrutamentoOverview({
-  searchParams,
-}: {
-  searchParams?: { country?: string; department?: string; mode?: string; job?: string; from?: string; to?: string };
-}) {
+export default async function RecrutamentoOverview(
+  props: {
+    searchParams?: Promise<{ country?: string; department?: string; mode?: string; job?: string; from?: string; to?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const ready = await careersSchemaReady();
   const db = careersDb();
   const cards = [

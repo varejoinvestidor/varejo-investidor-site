@@ -6,7 +6,8 @@ import { dedicatedLoboChannel } from "../../../../../src/publisher/portal/querie
 import { savePortalBanner } from "../../../../../src/publisher/portal/actions";
 import { createPublisherServiceClient } from "../../../../../src/publisher/supabase/service";
 
-export default async function AdminArticleBannersPage({ searchParams }: { searchParams?: { language?: string } }) {
+export default async function AdminArticleBannersPage(props: { searchParams?: Promise<{ language?: string }> }) {
+  const searchParams = await props.searchParams;
   await requirePublisherManagerPage();
   const language = searchParams?.language || "pt";
   const copy = portalCopy(language);

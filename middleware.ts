@@ -7,7 +7,7 @@ import { DEFAULT_LOCALE, isSupportedLocale, type SupportedLocale } from "./src/i
 import { localeFromPublicPath, localizedPath, normalizeUrlLocaleSegment } from "./src/i18n/routing";
 import { localeFromAcceptLanguage, suggestLocale } from "./src/i18n/suggestLocale";
 import { countryCodeFromRequestHeaders } from "./src/analytics/regions";
-import { getEliteReportLocale } from "./src/data/eliteReportPaths";
+import { eliteReportPaths, getEliteReportLocale } from "./src/data/eliteReportPaths";
 import { refreshPublisherSession } from "./src/publisher/supabase/middleware";
 
 function canonicalPublicRedirect(pathname: string) {
@@ -160,12 +160,10 @@ export async function middleware(request: NextRequest) {
     const targetUrl = request.nextUrl.clone();
     let targetPath: string | null = null;
 
-    const localizedPageAliases: Record<string, string> = {
-      sinais: "signals",
-      educacao: "education",
-      servicos: "services",
-      sobre: "about",
-    };
+    const localizedPages = new Set(["sinais", "educacao", "servicos", "sobre"]);
+    const isPhysicalLocalizedRoute = rest.length === 1 && (
+      localizedPages.has(firstPageSegment ?? "") || eliteReportPaths[urlLocale] === pathname
+    );
 
     const rootHandledPages = new Set([
       "select",
@@ -196,8 +194,12 @@ export async function middleware(request: NextRequest) {
           : "tl"
         : urlLocale;
 
-    if (firstPageSegment && localizedPageAliases[firstPageSegment]) {
-      targetPath = `/${[routeLocaleFolder, localizedPageAliases[firstPageSegment], ...rest.slice(1)].join("/")}`;
+    // Canonical localized routes resolve directly; rewriting them back to their
+    // former aliases on Next 16 reapplies redirects or renders another locale.
+    if (isPhysicalLocalizedRoute) {
+      targetPath = null;
+    } else if (firstSegment === "fil" && firstPageSegment === "elite-report" && rest.length === 1) {
+      targetPath = eliteReportPaths.tl;
     } else if (firstPageSegment && articleAliasSegments.has(firstPageSegment)) {
       targetPath = `/${[routeLocaleFolder === "tl" && firstSegment === "fil" ? "fil" : routeLocaleFolder, "artigos", ...rest.slice(1)].join("/")}`;
     } else if (firstPageSegment && rootHandledPages.has(firstPageSegment)) {

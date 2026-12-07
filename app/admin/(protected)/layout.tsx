@@ -27,8 +27,8 @@ export default async function ProtectedAdminLayout({ children }: { children: Rea
     redirect("/admin/login?returnTo=/admin&error=access");
   }
 
-  const pathname = headers().get("x-varejo-pathname") ?? "/admin";
-  const preview = cookies().get(ADMIN_PREVIEW_COOKIE)?.value;
+  const pathname = (await headers()).get("x-varejo-pathname") ?? "/admin";
+  const preview = (await cookies()).get(ADMIN_PREVIEW_COOKIE)?.value;
   const view = effectiveAdminFunction(profile.role, preview);
   const decision = accessDecision(pathname, profile.role, preview);
 

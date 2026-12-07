@@ -13,7 +13,8 @@ export function generateStaticParams() {
   return locales.flatMap((locale) => platformSlugs.map((platform) => ({ locale, platform })));
 }
 
-export function generateMetadata({ params }: { params: { locale: string; platform: string } }) {
+export async function generateMetadata(props: { params: Promise<{ locale: string; platform: string }> }) {
+  const params = await props.params;
   if (!isLocale(params.locale)) return {};
   const content = getPlatformContent(params.locale, params.platform);
   if (!content) return {};
@@ -23,7 +24,8 @@ export function generateMetadata({ params }: { params: { locale: string; platfor
   };
 }
 
-export default function LocalizedPlatformPage({ params }: { params: { locale: string; platform: string } }) {
+export default async function LocalizedPlatformPage(props: { params: Promise<{ locale: string; platform: string }> }) {
+  const params = await props.params;
   if (!isLocale(params.locale)) notFound();
   if (!getPlatformContent(params.locale, params.platform)) notFound();
   return <PlatformPage pageLocale={params.locale} slug={params.platform} />;

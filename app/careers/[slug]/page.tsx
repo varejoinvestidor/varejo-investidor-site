@@ -16,13 +16,14 @@ import { localizedPath } from "../../../src/i18n/routing";
 
 export const revalidate = 60;
 
-function currentLocale() {
-  const value = headers().get("x-varejo-locale");
+async function currentLocale() {
+  const value = (await headers()).get("x-varejo-locale");
   return isSupportedLocale(value) ? value : "pt";
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const locale = currentLocale();
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
+  const locale = await currentLocale();
   const found = await getJobBySlug(params.slug);
   if (!found || !jobPostingEligible({ status: found.job.status, publishAt: found.job.publish_at, closeAt: found.job.close_at })) {
     return { title: "Careers | Varejo Investidor", robots: { index: false } };
@@ -42,8 +43,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default async function CareerJobPage({ params }: { params: { slug: string } }) {
-  const locale = currentLocale();
+export default async function CareerJobPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
+  const locale = await currentLocale();
   const copy = careersCopy(locale);
   const found = await getJobBySlug(params.slug);
   if (!found) notFound();

@@ -5,10 +5,11 @@ import { getPublisherSession } from "../../../../../src/publisher/supabase/serve
 import { listCategories, listTags } from "../../../../../src/publisher/taxonomy/actions";
 
 type Props = {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 };
 
-export default async function AdminEditArticlePage({ params }: Props) {
+export default async function AdminEditArticlePage(props: Props) {
+  const params = await props.params;
   const [articleResult, categoriesRes, tagsRes, session] = await Promise.all([
     getArticle(params.id),
     listCategories(),

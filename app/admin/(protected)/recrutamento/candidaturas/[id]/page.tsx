@@ -3,7 +3,8 @@ import { addNoteAction, anonymizeCandidateAction, moveApplicationAction } from "
 import { APPLICATION_STAGES } from "../../../../../../src/careers/catalog";
 import { careersDb } from "../../../../../../src/careers/queries";
 
-export default async function CandidaturaPage({ params }: { params: { id: string } }) {
+export default async function CandidaturaPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const db = careersDb();
   if (!db) notFound();
   const { data: application } = await db.from("careers_applications").select("*").eq("id", params.id).maybeSingle();

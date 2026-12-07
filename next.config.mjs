@@ -1,6 +1,6 @@
 import { buildLegacyArticleRedirects } from "./src/i18n/legacyArticleRedirects.mjs";
 
-/** @type {import('next').NextConfig} */
+/** @type {{ key: string, value: string }[]} */
 const securityHeaders = [
   { key: "X-DNS-Prefetch-Control", value: "on" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },

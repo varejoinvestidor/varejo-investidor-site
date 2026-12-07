@@ -9,7 +9,7 @@ import "../../insights-research.css";
 
 export const revalidate = 3600;
 
-type Props = { params: { locale: string } };
+type Props = { params: Promise<{ locale: string }> };
 
 export function generateStaticParams() {
   return SUPPORTED_LOCALES.filter((l) => l !== "pt").map((locale) => ({
@@ -23,13 +23,15 @@ function resolveLocale(segment: string): SupportedLocale | null {
   return locale;
 }
 
-export async function generateMetadata({ params }: Props) {
+export async function generateMetadata(props: Props) {
+  const params = await props.params;
   const locale = resolveLocale(params.locale);
   if (!locale) return { title: "Artigos" };
   return createPublisherHubMetadata(locale, locale);
 }
 
-export default async function LocalizedPublisherArticlesHub({ params }: Props) {
+export default async function LocalizedPublisherArticlesHub(props: Props) {
+  const params = await props.params;
   const locale = resolveLocale(params.locale);
   if (!locale) notFound();
   return PublisherArticlesHubPage({ language: locale, pageLocale: locale });

@@ -5,7 +5,7 @@ import { createPublisherServerClient } from "../../../../../src/publisher/supaba
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
-  const supabase = createPublisherServerClient();
+  const supabase = await createPublisherServerClient();
   if (!supabase) {
     return NextResponse.json({ error: "Supabase não configurado" }, { status: 503 });
   }

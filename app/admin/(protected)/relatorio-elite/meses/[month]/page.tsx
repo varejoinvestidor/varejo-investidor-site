@@ -7,7 +7,8 @@ import { requirePublisherManagerPage } from "../../../../../../src/publisher/adm
 
 export const dynamic = "force-dynamic";
 
-export default async function MonthlyAdminPage({ params }: { params: { month: string } }) {
+export default async function MonthlyAdminPage(props: { params: Promise<{ month: string }> }) {
+  const params = await props.params;
   await requirePublisherManagerPage();
   if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(params.month)) notFound();
   const [year, month] = params.month.split("-").map(Number);

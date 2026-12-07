@@ -1,11 +1,12 @@
 import { countRows, pending } from "../../../../src/partnership/db";
 import { createPublisherServiceClient } from "../../../../src/publisher/supabase/service";
 
-export default async function PartnershipOverviewPage({
-  searchParams,
-}: {
-  searchParams?: { status?: string; language?: string; country?: string };
-}) {
+export default async function PartnershipOverviewPage(
+  props: {
+    searchParams?: Promise<{ status?: string; language?: string; country?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const partners = await countRows("partnership_partners");
   const schemaMissing = partners.error?.includes("partnership_partners") || partners.error?.includes("schema cache");
   const db = createPublisherServiceClient();
