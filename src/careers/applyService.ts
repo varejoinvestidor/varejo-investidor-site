@@ -43,14 +43,26 @@ export async function createResumeSlot(filename: string) {
   return { path, token: data.token, signedUrl: data.signedUrl };
 }
 
-export async function readResume(path: string) {
-  const db = careersDb();
-  if (!db) return null;
-  if (!path.startsWith("incoming/") && !path.startsWith("resumes/")) return null;
+type Db = NonNullable<ReturnType<typeof careersDb>>;
+
+export function isPrivateIncomingResumePath(path: string) {
+  // Match only objects minted by createResumeSlot. Finalized resumes and talent files are never submission inputs.
+  return path.length <= 126
+    && /^incoming\/[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}-[a-z\d.-]{0,76}\.(pdf|doc|docx)$/.test(path);
+}
+
+async function readResume(db: Db, path: string) {
+  if (!isPrivateIncomingResumePath(path)) return null;
   const { data, error } = await db.storage.from(RESUME_BUCKET).download(path);
   if (error || !data) return null;
   const bytes = new Uint8Array(await data.arrayBuffer());
   return bytes;
+}
+
+function resumeMime(path: string) {
+  if (path.endsWith(".pdf")) return "application/pdf";
+  if (path.endsWith(".doc")) return "application/msword";
+  return "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 }
 
 type ApplyInput = {
@@ -76,9 +88,8 @@ type ApplyInput = {
   honeypot: string;
 };
 
-export async function submitApplication(input: ApplyInput) {
+export async function submitApplication(input: ApplyInput, db = careersDb()) {
   if (input.honeypot) return { ok: true as const, protocol: "VI-IGNORED" };
-  const db = careersDb();
   if (!db) return { error: "unavailable" as const };
   const { data: jobRow } = await db.from("careers_jobs").select("*").eq("slug", input.jobSlug).maybeSingle();
   const job = jobRow as CareerJob | null;
@@ -100,22 +111,33 @@ export async function submitApplication(input: ApplyInput) {
     if (!answer) return { error: "required" as const };
   }
 
+  const email = input.email.trim().toLowerCase();
+  const findCandidate = () => db.from("careers_candidates").select("id").eq("email", email).is("anonymized_at", null).maybeSingle();
+  const { data: existingCandidate, error: lookupError } = await findCandidate();
+  if (lookupError) return { error: "generic" as const };
+  let candidateId = existingCandidate?.id as string | undefined;
+  if (candidateId) {
+    const { data: duplicate, error: duplicateError } = await db.from("careers_applications").select("id")
+      .eq("job_id", job.id).eq("candidate_id", candidateId).maybeSingle();
+    if (duplicateError) return { error: "generic" as const };
+    if (duplicate) return { error: "duplicate" as const };
+  }
+
   let storedPath: string | null = null;
   if (required.has("resume") || input.resumePath) {
     if (!input.resumePath) return { error: "file" as const };
-    const bytes = await readResume(input.resumePath);
+    const bytes = await readResume(db, input.resumePath);
     if (!bytes) return { error: "file" as const };
-    const invalid = validateResume(bytes, input.resumeName || input.resumePath);
+    const invalid = validateResume(bytes, input.resumePath);
     if (invalid) return { error: invalid };
     storedPath = `resumes/${job.id}/${crypto.randomUUID()}-${input.resumeName.replace(/[^a-zA-Z0-9.]+/g, "-")}`;
-    const moved = await db.storage.from(RESUME_BUCKET).upload(storedPath, bytes, { contentType: "application/octet-stream", upsert: false });
+    const moved = await db.storage.from(RESUME_BUCKET).upload(storedPath, bytes, { contentType: resumeMime(input.resumePath), upsert: false });
     if (moved.error) return { error: "generic" as const };
-    await db.storage.from(RESUME_BUCKET).remove([input.resumePath]);
   }
 
-  const email = input.email.trim().toLowerCase();
-  const { data: existingCandidate } = await db.from("careers_candidates").select("id").eq("email", email).maybeSingle();
-  let candidateId = existingCandidate?.id as string | undefined;
+  const discardNewCopy = async () => {
+    if (storedPath) await db.storage.from(RESUME_BUCKET).remove([storedPath]);
+  };
   if (!candidateId) {
     const { data: created, error } = await db
       .from("careers_candidates")
@@ -136,39 +158,16 @@ export async function submitApplication(input: ApplyInput) {
       })
       .select("id")
       .single();
-    if (error || !created) return { error: "generic" as const };
-    candidateId = created.id as string;
-  } else {
-    await db
-      .from("careers_candidates")
-      .update({
-        full_name: input.fullName,
-        phone: input.phone || null,
-        residence_country: input.residenceCountry || null,
-        city: input.city || null,
-        linkedin: input.linkedin || null,
-        portfolio: input.portfolio || null,
-        languages: input.languages,
-        experience: input.experience || null,
-        salary_expectation: input.salary || null,
-        salary_currency: input.salaryCurrency || null,
-        availability: input.availability || null,
-        bio: input.presentation || null,
-        updated_at: new Date().toISOString(),
-      })
-      .eq("id", candidateId);
+    if (error?.code === "23505") candidateId = (await findCandidate()).data?.id;
+    else if (!error) candidateId = created?.id;
+    if (!candidateId) {
+      await discardNewCopy();
+      return { error: "generic" as const };
+    }
   }
 
-  const { data: duplicate } = await db
-    .from("careers_applications")
-    .select("id")
-    .eq("job_id", job.id)
-    .eq("candidate_id", candidateId)
-    .maybeSingle();
-  if (duplicate) {
-    if (storedPath) await db.storage.from(RESUME_BUCKET).remove([storedPath]);
-    return { error: "duplicate" as const };
-  }
+  // An unauthenticated submission cannot change the linked candidate's identity or profile.
+  // Keep per-application presentation, answers and the new resume in the application rows.
 
   const protocol = makeProtocol();
   const { data: application, error } = await db
@@ -185,7 +184,12 @@ export async function submitApplication(input: ApplyInput) {
     })
     .select("id")
     .single();
-  if (error || !application) return { error: "generic" as const };
+  if (error || !application) {
+    // Clear a copy only when Postgres explicitly refused the insert, not on an uncertain commit.
+    if (error && /^\d{5}$/.test(error.code)) await discardNewCopy();
+    return { error: error?.code === "23505" ? "duplicate" as const : "generic" as const };
+  }
+  if (storedPath) await db.storage.from(RESUME_BUCKET).remove([input.resumePath]);
 
   if (input.answers.length) {
     await db.from("careers_application_answers").insert(
@@ -229,23 +233,21 @@ export async function submitTalent(input: {
   locale: string;
   resumePath: string;
   resumeName: string;
-}) {
+}, db = careersDb()) {
   if (input.honeypot) return { ok: true as const };
   if (!input.talentConsent) return { error: "talentConsent" as const };
   if (!input.privacy) return { error: "privacy" as const };
   if (!input.fullName || !isEmail(input.email)) return { error: "required" as const };
-  const db = careersDb();
   if (!db) return { error: "unavailable" as const };
   let storedPath: string | null = null;
   if (input.resumePath) {
-    const bytes = await readResume(input.resumePath);
+    const bytes = await readResume(db, input.resumePath);
     if (!bytes) return { error: "file" as const };
-    const invalid = validateResume(bytes, input.resumeName || input.resumePath);
+    const invalid = validateResume(bytes, input.resumePath);
     if (invalid) return { error: invalid };
     storedPath = `talent/${crypto.randomUUID()}-${input.resumeName.replace(/[^a-zA-Z0-9.]+/g, "-")}`;
-    const moved = await db.storage.from(RESUME_BUCKET).upload(storedPath, bytes, { contentType: "application/octet-stream" });
+    const moved = await db.storage.from(RESUME_BUCKET).upload(storedPath, bytes, { contentType: resumeMime(input.resumePath), upsert: false });
     if (moved.error) return { error: "generic" as const };
-    await db.storage.from(RESUME_BUCKET).remove([input.resumePath]);
   }
   const { error } = await db.from("careers_talent_pool").insert({
     full_name: input.fullName,
@@ -266,6 +268,10 @@ export async function submitTalent(input: {
     privacy_accepted: true,
     locale: input.locale,
   });
-  if (error) return { error: "generic" as const };
+  if (error) {
+    if (storedPath && /^\d{5}$/.test(error.code)) await db.storage.from(RESUME_BUCKET).remove([storedPath]);
+    return { error: "generic" as const };
+  }
+  if (storedPath) await db.storage.from(RESUME_BUCKET).remove([input.resumePath]);
   return { ok: true as const };
 }
