@@ -6,6 +6,7 @@ import { FormigaChannelBanner } from "../src/components/banners/FormigaChannelBa
 import { InstitutionPartnersSection } from "../src/components/institutions/InstitutionPartnersSection";
 import { SiteChrome, SupportFooter, fadeUp, trackVarejoClick, useSiteLocale } from "../src/components/SiteSections";
 import { getInsightsPath } from "../src/data/insightsContent";
+import { getHomeLocalizedCards } from "../src/i18n/homeScreenshotCards";
 import {
   getFormigaChannelUrl,
   getLoboChannelButtonLabel,
@@ -1680,17 +1681,18 @@ export default function Home() {
   const heroStats = (homeHeroStats[locale] ?? homeHeroStats.en).map((stat, index) =>
     index === 2 ? getHomeHeroLanguageStat(locale) : stat,
   );
-  const journey = homeJourneyCopy[locale] ?? homeJourneyCopy.en;
-  const authorityBase = homeAuthorityCopy[locale] ?? homeAuthorityCopy.en;
   const languageAuthorityCard = getAuthorityLanguageCard(locale);
-  const authority = {
+  const localizedCards = getHomeLocalizedCards(locale, languageAuthorityCard);
+  const journey = localizedCards?.journey ?? homeJourneyCopy[locale] ?? homeJourneyCopy.en;
+  const authorityBase = homeAuthorityCopy[locale] ?? homeAuthorityCopy.en;
+  const authority = localizedCards?.authority ?? {
     ...authorityBase,
     cards: authorityBase.cards.map((card, index) => (index === 1 ? languageAuthorityCard : card)),
   };
   const introStats = copy.intro.stats.map((stat) =>
     /^\d+\s+idiomas$/i.test(stat) || /^\d+\s+languages$/i.test(stat) ? getIntroLanguageStat(locale) : stat,
   );
-  const educationBase = homeEducationBaseCopy[locale] ?? homeEducationBaseCopy.en;
+  const educationBase = localizedCards?.education ?? homeEducationBaseCopy[locale] ?? homeEducationBaseCopy.en;
   const institutions = homeInstitutionsCopy[locale] ?? homeInstitutionsCopy.en;
   const finalCtas = homeFinalCtas[locale] ?? homeFinalCtas.en;
   const account = homeAccountCopy[locale] ?? homeAccountCopy.en;
