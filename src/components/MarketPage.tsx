@@ -519,7 +519,7 @@ export function MarketPage({ slug }: { slug: MarketSlug }) {
         {institutionalPage ? (
           <>
             <MarketInstitutionalHero page={institutionalPage} locale={pageLocale} />
-            <MarketLearningPath sections={institutionalPage.sections} locale={pageLocale} />
+            <MarketLearningPath sections={institutionalPage.sections} locale={pageLocale} hasInteractiveScenes={slug === "etfs"} />
             {readingCase ? <CommodityReadingPanel content={readingCase} /> : null}
             <InstitutionalMarketSections page={institutionalPage} locale={pageLocale} currentSlug={slug} />
             <MarketLevelsUtilizationSection locale={pageLocale} levelsTitle={labels.levelsTitle} levelCards={levelCards} />

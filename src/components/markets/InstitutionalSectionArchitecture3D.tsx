@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import type { Locale } from "../../i18n";
 import type { MarketSlug } from "../../data/marketContent";
 import { MarketSectionScenario3D } from "./MarketSectionScenario3D";
+import { EtfEditorialScene } from "./EtfEditorialScene";
 
 type DiagramKind =
   | "layers"
@@ -89,7 +90,8 @@ export function InstitutionalSectionArchitecture3D({
   title: string;
   locale: Locale;
 }) {
-  const institutionalSlugs: MarketSlug[] = ["forex", "acoes", "etfs", "ouro", "petroleo", "cripto", "commodities"];
+  if (slug === "etfs") return <EtfEditorialScene index={sectionIndex} locale={locale} />;
+  const institutionalSlugs: MarketSlug[] = ["forex", "acoes", "ouro", "petroleo", "cripto", "commodities"];
   if (institutionalSlugs.includes(slug)) {
     return <MarketSectionScenario3D slug={slug} title={title} locale={locale} />;
   }
