@@ -41,8 +41,9 @@ function stepLabel(index: number, title: string, locale: Locale): string {
   return locale === "pt" ? "Aprofunde" : locale === "es" ? "Profundiza" : "Go deeper";
 }
 
-export function MarketLearningPath({ sections, locale }: { sections: Pick<InstitutionalSection, "id" | "title">[]; locale: Locale }) {
+export function MarketLearningPath({ sections, locale, hasInteractiveScenes = false }: { sections: Pick<InstitutionalSection, "id" | "title">[]; locale: Locale; hasInteractiveScenes?: boolean }) {
   const copy = pathCopy(locale);
+  const hint = hasInteractiveScenes ? (locale === "pt" ? "Entenda a ideia, compare as situações no cenário e confira a explicação." : "Grasp the idea, compare scenarios, and read the explanation.") : copy.hint;
   const steps = sections.slice(0, 6).map((s, i) => ({
     id: s.id,
     label: stepLabel(i, s.title, locale),
@@ -55,7 +56,7 @@ export function MarketLearningPath({ sections, locale }: { sections: Pick<Instit
         <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
           <p className="text-xs font-black uppercase tracking-[0.3em] text-gold">{copy.eyebrow}</p>
           <h2 className="mt-3 font-serif text-3xl tracking-[-0.04em] text-paper md:text-4xl">{copy.title}</h2>
-          <p className="mt-3 max-w-3xl text-sm leading-7 text-paper/60 md:text-base">{copy.hint}</p>
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-paper/60 md:text-base">{hint}</p>
         </motion.div>
         <ol className="market-learning-steps mt-8 flex gap-3 overflow-x-auto pb-2 md:grid md:grid-cols-6 md:overflow-visible">
           {steps.map((step, index) => (
