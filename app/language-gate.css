@@ -86,3 +86,153 @@
     display: none;
   }
 }
+
+/* WhatsApp conversion path: free levels, then Elite and its checkout. */
+.whatsapp-channels-landing {
+  --journey-surface: #11100e;
+  --journey-rule: #514739;
+  --journey-accent: #e6c98a;
+  --journey-text: #f4f0e8;
+  --journey-muted: #ddd3c5;
+  --journey-primary: #0b6841;
+}
+html[data-site-theme="light"] .whatsapp-channels-landing {
+  --journey-surface: #fff;
+  --journey-rule: #d8cdc0;
+  --journey-accent: #745018;
+  --journey-text: #1a1612;
+  --journey-muted: #53483b;
+}
+.whatsapp-channels-landing .whatsapp-journey-back,
+.whatsapp-channels-landing .whatsapp-journey-plans {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: .5rem .85rem;
+  border: 1px solid var(--journey-rule);
+  color: var(--journey-text) !important;
+  font-size: .875rem;
+  font-weight: 650;
+}
+.whatsapp-channels-landing .whatsapp-journey-nav {
+  margin-block: 1.25rem;
+  text-align: center;
+}
+.whatsapp-channels-landing .whatsapp-journey-nav ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .55rem;
+  margin: .6rem auto 0;
+  max-width: 44rem;
+  list-style: none;
+  padding: 0;
+}
+.whatsapp-channels-landing .whatsapp-journey-nav a {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .35rem .5rem;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: .45rem;
+  background: var(--journey-surface);
+  border: 1px solid var(--journey-rule);
+  color: var(--journey-text) !important;
+  font-size: .875rem;
+  font-weight: 650;
+}
+.whatsapp-channels-landing .whatsapp-journey-nav a span,
+.whatsapp-channels-landing .whatsapp-journey-badge,
+.whatsapp-channels-landing .whatsapp-journey-label {
+  color: var(--journey-accent) !important;
+  font-size: .75rem;
+  font-weight: 750;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.whatsapp-channels-landing .whatsapp-journey-badge {
+  display: inline-block;
+  border: 1px solid var(--journey-rule);
+  padding: .25rem .65rem;
+  margin-bottom: .625rem;
+}
+.whatsapp-channels-landing .whatsapp-journey-receives {
+  color: var(--journey-muted);
+  border-top: 1px solid var(--journey-rule);
+  padding-top: .75rem;
+  padding-bottom: 1rem;
+}
+.whatsapp-channels-landing .whatsapp-journey-receives ul {
+  display: grid;
+  gap: .4rem;
+  list-style: disc;
+  padding-inline-start: 1.25rem;
+  margin-top: .5rem;
+  font-size: .9rem;
+  line-height: 1.55;
+}
+.whatsapp-channels-landing .whatsapp-journey-receives li {
+  color: var(--journey-muted) !important;
+}
+.whatsapp-channels-landing .whatsapp-journey-receives li::marker {
+  color: var(--journey-accent);
+}
+.whatsapp-channels-landing .whatsapp-journey-elite,
+.whatsapp-channels-landing .whatsapp-journey-checkout {
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+  background: var(--journey-surface) !important;
+  color: var(--journey-text) !important;
+  border: 1px solid var(--journey-rule);
+  padding: clamp(1.15rem, 3vw, 2rem);
+}
+.whatsapp-channels-landing .whatsapp-journey-elite {
+  border-top: 3px solid var(--journey-accent);
+}
+.whatsapp-channels-landing .whatsapp-journey-elite-image {
+  display: block;
+  margin-inline: auto;
+  object-fit: contain;
+  width: 100%;
+  max-height: 15rem;
+}
+.whatsapp-channels-landing .whatsapp-journey-checkout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+}
+.whatsapp-channels-landing a.whatsapp-journey-pay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .65rem 1rem;
+  min-height: 2.75rem;
+  background: var(--journey-primary) !important;
+  color: #fff !important;
+  font-weight: 750;
+}
+.whatsapp-channels-landing a.whatsapp-journey-pay:hover {
+  background: #085436 !important;
+}
+.whatsapp-channels-landing :is(#formiga, #lobo, #elite-harpia) {
+  scroll-margin-top: 1rem;
+}
+.whatsapp-channels-landing :is(.whatsapp-journey-back, .whatsapp-journey-plans, .whatsapp-journey-nav a):hover {
+  border-color: var(--journey-accent);
+}
+@media (min-width: 768px) {
+  .whatsapp-channels-landing .whatsapp-journey-elite {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+@media (min-width: 1024px) {
+  .whatsapp-channels-landing .whatsapp-journey-checkout {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+html[data-site-theme="light"] .whatsapp-channels-landing .whatsapp-journey-checkout {
+  background: var(--journey-surface) !important;
+}
