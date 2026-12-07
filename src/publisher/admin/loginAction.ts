@@ -31,7 +31,7 @@ export async function publisherLoginAction(
 
   const user = signInData.user;
   if (user?.id && user.email) {
-    await ensurePublisherProfile(user.id, user.email);
+    await ensurePublisherProfile(user);
   }
 
   revalidatePath("/admin", "layout");

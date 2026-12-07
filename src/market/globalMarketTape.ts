@@ -20,18 +20,6 @@ export const GLOBAL_MARKET_TICKER_SOURCES: TapeSource[] = [
   { label: "S&P 500", yahoo: "^GSPC" },
 ];
 
-/** Fallback estático quando provedores estão indisponíveis. */
-export const STATIC_MARKET_TICKER: MarketTapeItem[] = [
-  { label: "XAU/USD", changePct: 0.74, tone: "up", changeLabel: "+0.74%" },
-  { label: "EUR/USD", changePct: -0.18, tone: "down", changeLabel: "-0.18%" },
-  { label: "BTC/USD", changePct: 1.42, tone: "up", changeLabel: "+1.42%" },
-  { label: "USOIL", changePct: -0.52, tone: "down", changeLabel: "-0.52%" },
-  { label: "NASDAQ", changePct: 0.91, tone: "up", changeLabel: "+0.91%" },
-  { label: "DXY", changePct: -0.21, tone: "down", changeLabel: "-0.21%" },
-  { label: "GBP/JPY", changePct: 0.36, tone: "up", changeLabel: "+0.36%" },
-  { label: "S&P 500", changePct: 0.82, tone: "up", changeLabel: "+0.82%" },
-];
-
 type YahooChartJson = {
   chart?: {
     result?: {
@@ -82,7 +70,8 @@ export async function fetchYahooTapeChange(symbol: string): Promise<number | nul
       encodeURIComponent(symbol)
     }?interval=1d&range=1d`;
     const res = await fetch(url, {
-      next: { revalidate: 0 },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2400),
       headers: { accept: "application/json", "user-agent": "VarejoInvestidor/1.0" },
     });
     if (!res.ok) return null;
@@ -97,7 +86,8 @@ export async function fetchYahooTapeChange(symbol: string): Promise<number | nul
 async function fetchBinance24hChange(symbol: string): Promise<number | null> {
   try {
     const res = await fetch(`https://api.binance.com/api/v3/ticker/24hr?symbol=${encodeURIComponent(symbol)}`, {
-      next: { revalidate: 0 },
+      cache: "no-store",
+      signal: AbortSignal.timeout(2400),
     });
     if (!res.ok) return null;
     const data = (await res.json()) as { priceChangePercent?: string };
@@ -133,8 +123,5 @@ export async function buildGlobalMarketTape(): Promise<MarketTapeItem[]> {
     }),
   );
 
-  const items = results.filter((r): r is MarketTapeItem => r != null);
-  if (items.length >= 4) return items;
-
-  return STATIC_MARKET_TICKER.map((item) => ({ ...item }));
+  return results.filter((r): r is MarketTapeItem => r != null);
 }

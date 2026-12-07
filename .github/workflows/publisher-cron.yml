@@ -17,10 +17,3 @@ jobs:
             "https://www.varejoinvestidor.com/api/cron/publish-scheduled"
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
-      - name: Maintain VI Analytics schema
-        run: |
-          curl -fsS -X GET \
-            -H "Authorization: Bearer ${CRON_SECRET}" \
-            "https://www.varejoinvestidor.com/api/cron/vi-analytics-maintain"
-        env:
-          CRON_SECRET: ${{ secrets.CRON_SECRET }}

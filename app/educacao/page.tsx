@@ -1,5 +1,6 @@
 "use client";
 
+import { serializeJsonLd } from "../../src/security/serializeJsonLd";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import Image from "next/image";
@@ -497,7 +498,7 @@ export default function EducationPage() {
 
   return (
     <main lang={localeToHtmlLang(locale)} dir={isRtlLocale(locale) ? "rtl" : "ltr"} className="min-h-screen overflow-hidden bg-paper text-ink">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(formationCourseJsonLd(locale)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(formationCourseJsonLd(locale)) }} />
       <SiteChrome locale={locale} t={t} onLocaleChange={changeLocale} />
 
       <section id="topo" className="education-hero premium-stage px-5 pb-8 pt-32 md:px-8 md:pb-10 md:pt-40">

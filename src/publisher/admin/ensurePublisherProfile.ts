@@ -1,13 +1,14 @@
 import { createPublisherServiceClient } from "../supabase/service";
 
-export function isPublisherOwnerEmail(email: string) {
-  const normalized = email.trim().toLowerCase();
-  const local = normalized.split("@")[0] ?? "";
-  return local === "viniiipinvest" || normalized === "viniiipinvest@gmail.com" || normalized.startsWith("viniiipinvest@");
+type PublisherIdentity = { email?: string; email_confirmed_at?: string };
+
+export function isVerifiedPublisherOwner(user: PublisherIdentity) {
+  return Boolean(user.email_confirmed_at) && user.email?.trim().toLowerCase() === "viniiipinvest@gmail.com";
 }
 
 /** Garante linha em `profiles` (ex.: usuário criado antes da migration). */
-export async function ensurePublisherProfile(userId: string, email: string) {
+export async function ensurePublisherProfile(user: PublisherIdentity & { id: string }) {
+  const { id: userId, email = "" } = user;
   const admin = createPublisherServiceClient();
   if (!admin) return false;
 
@@ -17,7 +18,7 @@ export async function ensurePublisherProfile(userId: string, email: string) {
     .eq("id", userId)
     .maybeSingle();
 
-  const ownerAdmin = isPublisherOwnerEmail(email);
+  const ownerAdmin = isVerifiedPublisherOwner(user);
 
   if (existing) {
     const patch: Record<string, string> = {};

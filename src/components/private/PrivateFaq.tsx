@@ -1,5 +1,6 @@
 "use client";
 
+import { serializeJsonLd } from "../../security/serializeJsonLd";
 import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { PRIVATE_FAQ_CATEGORIES, type PrivateFaqCategoryId, type PrivateFaqItem } from "../../private/faq/catalog";
 import { privateFaqChrome } from "../../private/faq/chrome";
@@ -199,7 +200,7 @@ export function PrivateFaq({ locale, contactUrl }: { locale: string; contactUrl:
           <p className="mt-2 text-xs leading-6 text-white/45">{chrome.disclaimerExtra}</p>
         </div>
       </div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd({
         "@context": "https://schema.org",
         "@type": "FAQPage",
         mainEntity: items.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })),

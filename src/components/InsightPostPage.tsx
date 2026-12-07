@@ -1,5 +1,6 @@
 "use client";
 
+import { serializeJsonLd } from "../security/serializeJsonLd";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import {
@@ -75,9 +76,9 @@ function SchemaScripts({ post, hubTitle }: { post: InsightPost; hubTitle: string
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      {faqSchema ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} /> : null}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumb) }} />
+      {faqSchema ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }} /> : null}
     </>
   );
 }

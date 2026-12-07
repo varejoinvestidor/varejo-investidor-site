@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "../../security/serializeJsonLd";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PublisherArtigosHub } from "../../components/publisher/PublisherArtigosHub";
@@ -38,9 +39,9 @@ export async function PublisherArticlesHubPage({
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
       {videoLd.map((item, index) => (
-        <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(item) }} />
+        <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(item) }} />
       ))}
       <PublisherArtigosHub
         articles={articles}
@@ -88,8 +89,8 @@ export async function PublisherArticleSlugPage({
     const jsonLd = publisherArticleJsonLd(article);
     return (
       <>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(publisherBreadcrumbJsonLd(article)) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(publisherBreadcrumbJsonLd(article)) }} />
         <PublisherArticleView article={article} related={related} />
       </>
     );

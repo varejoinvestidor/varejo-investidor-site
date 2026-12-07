@@ -19,13 +19,11 @@ import { FormigaChannelBanner } from "./banners/FormigaChannelBanner";
 import { WhatsAppPhoneSignal3D } from "./signals/WhatsAppPhoneSignal3D";
 import { WhatsAppSignalDemo } from "./signals/WhatsAppSignalDemo";
 import { GlobalMarketTicker } from "./GlobalMarketTicker";
-import { STATIC_MARKET_TICKER } from "../market/globalMarketTape";
 import { SiteSearchTrigger } from "./SiteSearch";
 import { SiteThemeToggle } from "./SiteThemeToggle";
 import { ELITE_LASTLINK_URL } from "../data/whatsappJourney";
 
 /** @deprecated use API /api/market-tape, mantido para compat. */
-export const ticker = STATIC_MARKET_TICKER.map((item) => [item.label, item.changeLabel, item.tone] as const);
 
 export const fadeUp = {
   hidden: { opacity: 0, y: 22 },

@@ -1,5 +1,6 @@
 "use client";
 
+import { serializeJsonLd } from "../../security/serializeJsonLd";
 import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { SELECT_FAQ_CATEGORIES, type SelectFaqCategoryId, type SelectFaqItem } from "../../select/faq/catalog";
 import { selectFaqChrome } from "../../select/faq/chrome";
@@ -146,7 +147,7 @@ export function SelectFaq({ locale, contactUrl }: { locale: string; contactUrl: 
         </div>
         <p className="mt-6 text-xs leading-6 text-white/45">{chrome.disclaimer}</p>
       </div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: items.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) }) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: items.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) }) }} />
     </section>
   );
 }
