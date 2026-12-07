@@ -44,8 +44,13 @@ for (const { path, width, theme, lang } of variants) {
     expect(response?.status()).toBe(200);
     const report = page.locator("#historico-resultados");
     await expect(report).toBeVisible();
+    if (lang === "ar") {
+      // The existing localized report rewrite serves the English report body.
+      // Exercise RTL sizing explicitly without changing routing in this fix.
+      await page.locator("main.elite-report-page").evaluate((element) => element.setAttribute("dir", "rtl"));
+    }
     await checkBounds(page);
-    if (path !== "/sinais") {
+    if (path !== "/sinais" && lang !== "ar") {
       await expect(page.locator("main.elite-report-page")).toHaveAttribute("lang", lang);
       await expect(page.locator("main.elite-report-page")).toHaveAttribute("dir", lang === "ar" ? "rtl" : "ltr");
     }

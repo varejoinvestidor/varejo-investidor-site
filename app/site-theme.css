@@ -1540,3 +1540,17 @@ html[data-site-theme="light"] .whatsapp-channels-landing :is(button, input, a):f
 html[data-site-theme="light"] .channel-split-media[data-banner-art="editorial"] {
   background: #f2f3f4 !important;
 }
+
+/* The support number is itself a link, separate from the large footer CTA. */
+.institutional-footer a.footer-support-contact {
+  color: #8fc7ff !important;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+html[data-site-theme="light"] .institutional-footer a.footer-support-contact {
+  color: #0657a7 !important;
+}
+.institutional-footer a.footer-support-contact:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
