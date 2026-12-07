@@ -1,0 +1,269 @@
+.page {
+  --formation-bg: #f7f3ec;
+  --surface: #fffdf8;
+  --ink: #1b1713;
+  --muted: #51483d;
+  --edge: #dcd2c5;
+  --accent: #37534b;
+  --portrait: #e1e9e4;
+  --on-accent: #fffdf8;
+  min-height: 100vh;
+  background: var(--formation-bg);
+  color: var(--ink);
+}
+
+.page[data-formation-track="harpia"] {
+  --accent: #594153;
+  --portrait: #eee3e9;
+}
+
+:global(html[data-site-theme="dark"]) .page {
+  --formation-bg: #15120e;
+  --surface: #201a14;
+  --ink: #fff8ef;
+  --muted: #d9caba;
+  --edge: #443b32;
+  --accent: #a8d4c4;
+  --portrait: #21342e;
+  --on-accent: #101a16;
+}
+
+:global(html[data-site-theme="dark"]) .page[data-formation-track="harpia"] {
+  --accent: #e0b8da;
+  --portrait: #3c2939;
+  --on-accent: #1d131c;
+}
+
+.wrap {
+  width: min(100% - clamp(2.5rem, 7vw, 6rem), 74rem);
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.hero {
+  padding-block: clamp(8rem, 15vw, 11rem) clamp(3.5rem, 8vw, 7rem);
+}
+
+.heroGrid, .twoCols {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(2rem, 5vw, 6rem);
+}
+
+.heroText h1,
+.section h2 {
+  color: var(--ink) !important;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+.heroText h1 {
+  margin-block: 1.2rem 1.4rem;
+  font-size: clamp(2.65rem, 5.25vw, 5.25rem);
+  text-wrap: balance;
+}
+.section h2 {
+  margin-block: .8rem 1rem;
+  font-size: clamp(2rem, 3.9vw, 3.8rem);
+  text-wrap: balance;
+}
+:is(.hero, .section, .close) .eyebrow {
+  font-size: .76rem;
+  line-height: 1.55;
+  font-weight: 800;
+  color: var(--accent) !important;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+}
+.eyebrow::before {
+  display: inline-block;
+  width: .85rem;
+  height: 1px;
+  margin-inline-end: .55rem;
+  vertical-align: middle;
+  background-color: currentColor;
+  content: "";
+}
+
+.hero .lead, .section .prose p, .sectionHeading p:not(.eyebrow), .stage p, .caseSteps p, .section .caseNote {
+  color: var(--muted) !important;
+  line-height: 1.63;
+}
+.hero .lead { max-width: 35ch; font-size: clamp(1rem, 1.8vw, 1.28rem); }
+.prose p + p { margin-top: .9rem; }
+
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.actions a, .package a, .stagePrice a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  max-width: 100%;
+  border: 1px solid var(--accent);
+  padding: .65rem 1rem;
+  font-size: .88rem;
+  font-weight: 750;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+:is(.hero,.close) .actions .primary {
+  color: var(--on-accent) !important;
+  background: var(--accent);
+}
+:is(.hero,.close) .actions .secondary, .section .package a, .section .stagePrice a {
+  color: var(--accent) !important;
+}
+.actions a:hover, .package a:hover, .stagePrice a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.actions a:focus-visible, .package a:focus-visible, .stagePrice a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.portrait {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 1.12;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  isolation: isolate;
+  background: var(--portrait);
+}
+.portraitTags {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  padding: .9rem;
+  z-index: 2;
+  font: 600 .74rem / 1.2 ui-monospace, monospace;
+  color: var(--accent);
+}
+.portraitTags span {
+  padding: .35rem .45rem;
+  background: var(--surface);
+}
+.portraitGrid {
+  position: absolute;
+  inset: 1rem;
+  border: 1px solid var(--accent);
+  opacity: .2;
+  background-image: linear-gradient(transparent 95%, var(--accent) 96%), linear-gradient(90deg, transparent 95%, var(--accent) 96%);
+  background-size: 2.3rem 2.3rem;
+}
+.watermark {
+  position: absolute;
+  inset: 5% 0 auto;
+  color: var(--accent);
+  text-align: center;
+  font: 600 clamp(10rem, 23vw, 23rem) /.95 Georgia, serif;
+  opacity: .14;
+}
+.portrait .mascot {
+  position: absolute;
+  inset: 8% 8% 0;
+  width: 84%;
+  height: 92%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.section, .close {
+  padding-block: clamp(2.75rem, 7vw, 5.5rem);
+  border-block-start: 1px solid var(--edge);
+}
+.twoCols { align-items: start; }
+.principle {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-inline-start: .23rem solid var(--accent);
+  padding: clamp(1.25rem, 3.5vw, 2.35rem);
+}
+.principle blockquote {
+  margin-top: 1rem;
+  font: 500 clamp(1.45rem, 2.65vw, 2.25rem) / 1.22 Georgia, serif;
+  color: var(--ink);
+}
+.curriculum, .close { background: var(--surface); }
+.sectionHeading { max-width: 41rem; }
+#trilha, .curriculum { scroll-margin-block-start: 7rem; }
+
+.stages { list-style: none; margin-block: 2rem 0; padding: 0; border-block-start: 1px solid var(--edge); }
+.stage {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: clamp(.7rem, 3vw, 1.55rem);
+  padding-block: 1.15rem;
+  border-block-end: 1px solid var(--edge);
+}
+.stepCode {
+  display: grid;
+  place-items: center;
+  min-height: 3rem;
+  color: var(--accent);
+  background: var(--portrait);
+  font: 700 .95rem / 1 ui-monospace, monospace;
+}
+.stage h3, .caseSteps h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink) !important;
+  font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+  line-height: 1.18;
+  margin-bottom: .46rem;
+  overflow-wrap: anywhere;
+}
+.section .outcome {
+  margin-top: .5rem;
+  color: var(--accent) !important;
+}
+.stagePrice {
+  display: grid;
+  gap: .45rem;
+  justify-items: end;
+  color: var(--ink);
+  font-weight: 750;
+}
+.package {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem 1.5rem;
+  margin-top: 1.75rem;
+  padding: 1.15rem;
+  border: 1px solid var(--edge);
+  background: var(--formation-bg);
+}
+.package div { margin-inline-end: auto; }
+.package .eyebrow::before { content: none; }
+.package strong { color: var(--ink); }
+
+.caseSteps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .85rem;
+  margin-block: 1.75rem 1rem;
+  padding: 0;
+  list-style: none;
+}
+.caseSteps li {
+  background: var(--surface);
+  border-block-start: 2px solid var(--accent);
+  padding: 1.05rem;
+}
+.caseSteps h3 { margin-top: .6rem; }
+.section .caseNote { font-size: .86rem; }
+.close .actions { margin-top: 1rem; }
+
+@media (max-width: 799px) {
+  .heroGrid, .twoCols, .caseSteps { grid-template-columns: minmax(0, 1fr); }
+  .portrait { max-width: 33rem; }
+}
+
+@media (max-width: 539px) {
+  .stage { grid-template-columns: 2.4rem minmax(0, 1fr); }
+  .stepCode { min-height: 2.4rem; }
+  .stagePrice { grid-column: 2; justify-items: start; }
+}

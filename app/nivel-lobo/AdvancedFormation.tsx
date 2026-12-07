@@ -1,0 +1,164 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { SiteChrome, SupportFooter, useSiteLocale } from "../../src/components/SiteSections";
+import { getEducationTrack } from "../../src/data/educationTracks";
+import { FORMATION_CHARACTER_PACKAGES, formatFormationPrice, productsByTrack } from "../../src/data/formationPricing";
+import { getFormationPricingUi } from "../../src/data/formationPricingUi";
+import { getLevelCharacterCopy, getLevelPageUi, getOtherLevelLinks } from "../../src/data/institutionalLevelPages";
+import { getLoboChannelButtonLabel, getLoboChannelUrlWithFallback } from "../../src/data/whatsappChannels";
+import { isRtlLocale, localeToHtmlLang, translations, type SupportedLocale } from "../../src/i18n";
+import { localizedPath } from "../../src/i18n/routing";
+import { getAdvancedEditorial, type AdvancedTrack } from "./editorialCopy";
+import styles from "./advancedFormation.module.css";
+
+const trackLocales = new Set<SupportedLocale>(["pt", "en", "es", "he"]);
+const characterLocales = new Set<SupportedLocale>(["pt", "en", "es", "he", "hi", "ja"]);
+
+const art = {
+  lobo: { code: "L", file: "/characters/partners-etapa-lobo.webp", width: 1193, height: 1319 },
+  harpia: { code: "H", file: "/characters/partners-etapa-harpia.webp", width: 1199, height: 1312 },
+} as const;
+
+export function AdvancedFormation({ level, locale }: { level: AdvancedTrack; locale: SupportedLocale }) {
+  const { changeLocale } = useSiteLocale();
+  const t = translations[locale];
+  const language = localeToHtmlLang(locale);
+  const direction = isRtlLocale(locale) ? "rtl" : "ltr";
+  const characterLanguage = characterLocales.has(locale) ? language : "en";
+  const roadmapLanguage = trackLocales.has(locale) ? language : "en";
+  const editorial = getAdvancedEditorial(level, locale);
+  const exercise = editorial ?? getAdvancedEditorial(level, "en")!;
+  const copy = getLevelCharacterCopy(level, locale);
+  const ui = getLevelPageUi(locale);
+  const pricing = getFormationPricingUi(locale);
+  const track = getEducationTrack(locale, level);
+  const products = productsByTrack(level);
+  const fullTrack = FORMATION_CHARACTER_PACKAGES.find(({ id }) => id === level);
+  const money = (brl: number, usd: number) => formatFormationPrice(locale === "pt" ? brl : usd, locale);
+  const isWolf = level === "lobo";
+  const levelLabel = isWolf ? ui.levelLobo : ui.levelHarpia;
+  const mascot = art[level];
+  const educationHref = localizedPath("/educacao", locale);
+  const commercialHref = localizedPath(isWolf ? "/sinais" : "/servicos", locale);
+  const primaryHref = isWolf ? getLoboChannelUrlWithFallback(locale) : commercialHref;
+  const primaryLabel = isWolf ? getLoboChannelButtonLabel(locale) : copy.primaryCta;
+
+  return (
+    <main className={styles.page} data-formation-track={level} lang={language} dir={direction}>
+      <SiteChrome locale={locale} t={t} onLocaleChange={changeLocale} />
+
+      <section className={styles.hero} aria-labelledby={level + "-title"}>
+        <div className={`${styles.wrap} ${styles.heroGrid}`}>
+          <div className={styles.heroText}>
+            <p className={styles.eyebrow}>{levelLabel}</p>
+            <h1 id={level + "-title"} lang={characterLanguage} dir="auto">{editorial?.headline ?? copy.heroTitle}</h1>
+            <p className={styles.lead} lang={characterLanguage} dir="auto">{editorial?.intro ?? copy.heroSubtitle}</p>
+            <div className={styles.actions}>
+              <a className={styles.primary} href={primaryHref} target={isWolf ? "_blank" : undefined} rel={isWolf ? "noopener noreferrer" : undefined}>
+                {primaryLabel}
+              </a>
+              <a className={styles.secondary} href="#trilha">{ui.formationTitle}</a>
+            </div>
+          </div>
+          <figure className={styles.portrait} aria-hidden="true">
+            <div className={styles.portraitTags}><span>VI / {mascot.code}</span><span>01–05</span></div>
+            <div className={styles.portraitGrid} />
+            <span className={styles.watermark}>{mascot.code}</span>
+            <Image src={mascot.file} alt="" width={mascot.width} height={mascot.height}
+              sizes="(min-width: 1160px) 480px, (min-width: 800px) 42vw, 90vw" priority className={styles.mascot} />
+          </figure>
+        </div>
+      </section>
+
+      <section className={styles.section} aria-labelledby={level + "-concept"}>
+        <div className={`${styles.wrap} ${styles.twoCols}`}>
+          <div>
+            <p className={styles.eyebrow}>{ui.philosophyTitle}</p>
+            <h2 id={level + "-concept"} lang={characterLanguage} dir="auto">{copy.conceptTitle}</h2>
+            <div className={styles.prose} lang={characterLanguage} dir="auto">
+              {copy.philosophyParagraphs.map((p) => <p key={p}>{p}</p>)}
+            </div>
+          </div>
+          <aside className={styles.principle}>
+            <p className={styles.eyebrow}>{ui.coreMessageLabel}</p>
+            <blockquote lang={characterLanguage} dir="auto">{copy.coreMessage}</blockquote>
+          </aside>
+        </div>
+      </section>
+
+      <section id="trilha" className={`${styles.section} ${styles.curriculum}`} aria-labelledby={level + "-roadmap"}>
+        <div className={styles.wrap}>
+          <div className={styles.sectionHeading}>
+            <p className={styles.eyebrow}>{ui.formationTitle}</p>
+            <h2 id={level + "-roadmap"}>{pricing.levelsCount}</h2>
+            <p lang={characterLanguage} dir="auto">{copy.evolutionText}</p>
+          </div>
+          <ol className={styles.stages}>
+            {track.levels.map(([code, phase, objective], index) => {
+              const product = products.find(({ level: number }) => number === index + 1);
+              return (
+                <li className={styles.stage} key={code}>
+                  <span className={styles.stepCode} aria-hidden="true">{mascot.code}{index + 1}</span>
+                  <div className={styles.stageCopy}>
+                    <h3 lang={roadmapLanguage} dir="auto">{phase}</h3>
+                    <p lang={roadmapLanguage} dir="auto">{objective}</p>
+                    {editorial && <p className={styles.outcome}>{editorial.outcomes[index]}</p>}
+                  </div>
+                  {product && (
+                    <div className={styles.stagePrice}>
+                      <span>{money(product.priceCents, product.priceUsdCents)}</span>
+                      {product.checkoutUrl && <a href={product.checkoutUrl} target="_blank" rel="noopener noreferrer">{pricing.buyLevel}</a>}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+          {fullTrack && (
+            <div className={styles.package}>
+              <div><p className={styles.eyebrow}>{pricing.area2}</p><p>{levelLabel} · {pricing.levelsCount}</p></div>
+              <strong>{money(fullTrack.priceCents, fullTrack.priceUsdCents)}</strong>
+              {fullTrack.checkoutUrl ? (
+                <a className={styles.secondary} href={fullTrack.checkoutUrl} target="_blank" rel="noopener noreferrer">{pricing.buyPackage}</a>
+              ) : <Link className={styles.secondary} href={educationHref}>{ui.viewEducation}</Link>}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className={styles.section} aria-labelledby={level + "-case"}>
+        <div className={`${styles.wrap} ${styles.exercise}`} lang={editorial ? language : "en"} dir="ltr">
+          <div className={styles.sectionHeading}>
+            <p className={styles.eyebrow}>{exercise.explore}</p>
+            <h2 id={level + "-case"}>{exercise.caseTitle}</h2>
+            <p>{exercise.caseIntro}</p>
+          </div>
+          <ol className={styles.caseSteps}>
+            {exercise.caseSteps.map(([title, description], index) => (
+              <li key={title}><span className={styles.eyebrow}>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{description}</p></li>
+            ))}
+          </ol>
+          <p className={styles.caseNote}>{exercise.caseNote}</p>
+        </div>
+      </section>
+
+      <section className={styles.close} aria-label={ui.otherLevels}>
+        <div className={styles.wrap}>
+          <p className={styles.eyebrow}>{ui.compareProgression}</p>
+          <div className={styles.actions}>
+            <a className={styles.primary} href={primaryHref} target={isWolf ? "_blank" : undefined} rel={isWolf ? "noopener noreferrer" : undefined}>{primaryLabel}</a>
+            {isWolf && <Link className={styles.secondary} href={commercialHref}>{copy.primaryCta}</Link>}
+            <Link className={styles.secondary} href={educationHref}>{ui.viewEducation}</Link>
+            {getOtherLevelLinks(locale, level).map((link) => (
+              <Link className={styles.secondary} key={link.id} href={localizedPath(link.href, locale)}>{link.label}</Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <SupportFooter locale={locale} t={t} onLocaleChange={changeLocale} />
+    </main>
+  );
+}
