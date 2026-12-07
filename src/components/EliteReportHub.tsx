@@ -778,7 +778,8 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
   const ctaHref = locale === "pt" ? ELITE_LASTLINK_URL : ELITE_STRIPE_LINKS[3];
   const selectedYearSummary = getYearSummary(selectedYear, reportsData, completedOperationsData);
   const selectedMonth =
-    reportsData.find((report) => `${report.year}-${report.monthIndex}` === selectedMonthKey) ?? reportsData[reportsData.length - 1];
+    reportsData.find((report) => report.year === selectedYear && `${report.year}-${report.monthIndex}` === selectedMonthKey) ??
+    selectedYearSummary.reports.at(-1);
   const publicSignalsHighlight = useMemo(() => {
     const fromDb = hubData?.stats?.totalSignals ?? 0;
     return Math.max(ELITE_HISTORIC_SIGNALS_SENT, fromDb);
@@ -931,28 +932,33 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
       <section id="historico-resultados" className="px-5 py-14 md:px-8 md:py-18">
         <div className="mx-auto max-w-7xl">
           <SectionHeader eyebrow="Dashboard" title={copy.dashboardTitle} text={copy.dashboardText} />
-          <div className="mt-8 grid gap-4 xl:grid-cols-2">
+          <div className="elite-report-dashboard-grid mt-8 grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-2">
             <PremiumAnnualBarChart
               data={annualData}
               locale={locale}
               onSelect={setSelectedYear}
+              selectedYear={selectedYear}
               title={copy.chartSignals}
-              footer={`${copy.chartSignals}: ${copy.totalSignals} + ${copy.mainAssets.toLowerCase()} no tooltip.`}
             />
             <PremiumCumulativeAreaChart data={performanceData} locale={locale} title={copy.chartPerformance} />
             <PremiumDonutChart data={assetDistribution} title={copy.chartAssets} locale={locale} />
             <InstitutionalChartFrame
               title={copy.chartHeatmap}
               footer={
-                locale === "en"
-                  ? "Cell value = signals in that month. Green = positive pips; red = negative."
+                locale === "pt"
+                  ? "Números = sinais do mês. Verde = pips positivos; vermelho = negativos."
                   : locale === "es"
                     ? "Valor = señales del mes. Verde = pips positivos; rojo = negativos."
-                    : "Números = sinais do mês. Verde = pips positivos; vermelho = negativos."
+                    : "Cell value = signals in that month. Green = positive pips; red = negative."
               }
             >
               <EliteMonthlyHeatmap
                 years={annualData.map(({ year }) => year)}
+                locale={locale}
+                selectedYear={selectedYear}
+                selectedMonthIndex={selectedMonth?.monthIndex}
+                yearLabel={copy.selectedYear}
+                onYearSelect={setSelectedYear}
                 getCell={(year, monthIndex) => {
                   const report = reportsData.find((entry) => entry.year === year && entry.monthIndex === monthIndex);
                   if (!report) return null;
@@ -968,7 +974,6 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
                           : report.result.trim().startsWith("-")
                             ? -1
                             : 0,
-                    monthLabel: report.month,
                   };
                 }}
                 onSelect={(cell) => {
@@ -979,8 +984,8 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
             </InstitutionalChartFrame>
           </div>
 
-          <div className="mt-4 grid gap-4 lg:grid-cols-2">
-            <article className="rounded-xl border border-gold/18 bg-black/30 p-4 md:p-5">
+          <div className="mt-4 grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2">
+            <article data-report-selected-year className="min-w-0 rounded-xl border border-gold/18 bg-black/30 p-4 md:p-5">
               <p className="text-xs font-black uppercase tracking-[0.24em] text-gold">{copy.selectedYear}</p>
               <h3 className="mt-3 font-mono text-4xl font-black text-paper">{selectedYear}</h3>
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -990,9 +995,10 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
                 <Info label={copy.mainAssets} value={selectedYearSummary.assets.join(", ") || "XAU/USD, EUR/USD"} />
               </div>
             </article>
-            <article className="border border-gold/16 bg-white/[0.03] p-6">
+            <article data-report-selected-month className="min-w-0 border border-gold/16 bg-white/[0.03] p-4 md:p-6">
               <p className="text-xs font-black uppercase tracking-[0.24em] text-gold">{copy.selectedMonth}</p>
-              <h3 className="mt-3 font-serif text-4xl tracking-[-0.04em] text-paper">{selectedMonth.month}/{selectedMonth.year}</h3>
+              {selectedMonth ? <>
+              <h3 className="mt-3 break-words font-serif text-3xl tracking-[-0.04em] text-paper md:text-4xl">{selectedMonth.month}/{selectedMonth.year}</h3>
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 <Info label={copy.totalSignals} value={formatNumber(selectedMonth.signals, locale)} />
                 <Info label={copy.consolidatedResult} value={selectedMonth.result} />
@@ -1000,6 +1006,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
                 <Info label={copy.status} value={selectedMonth.status} />
               </div>
               <a href={monthlyCardHref(selectedMonth)} className="mt-6 inline-flex w-full items-center justify-center border border-gold/30 px-5 py-3 text-xs font-black uppercase tracking-[0.16em] text-paper transition hover:border-gold hover:bg-gold hover:text-ink sm:w-auto">{copy.viewReport}</a>
+              </> : <p className="mt-3 text-sm text-paper/65">{locale === "pt" ? "Sem relatório para este ano." : locale === "es" ? "Sin informe para este año." : "No report for this year."}</p>}
             </article>
           </div>
         </div>
@@ -1420,7 +1427,7 @@ function Info({ label, value }: { label: string; value: string }) {
   return (
     <div className="border border-white/10 bg-black/30 p-4">
       <p className="text-[10px] font-black uppercase tracking-[0.18em] text-paper/46">{label}</p>
-      <p className="mt-2 font-mono text-sm font-black text-paper">{value}</p>
+      <p className="mt-2 break-words font-mono text-sm font-black text-paper">{value}</p>
     </div>
   );
 }
