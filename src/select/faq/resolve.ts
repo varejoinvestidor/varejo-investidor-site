@@ -1,5 +1,6 @@
 import type { SupportedLocale } from "../../i18n/locales";
-import { isSupportedLocale } from "../../i18n/locales";
+import { isSupportedLocale, SUPPORTED_LOCALES } from "../../i18n/locales";
+import { ADDITIONAL_FAQ_LOCALES, loadFaqLocale } from "../../faq-locales/loader";
 import { SELECT_FAQ_PT, type SelectFaqItem } from "./catalog";
 import { SELECT_FAQ_EN } from "./en";
 import { SELECT_FAQ_ES } from "./es";
@@ -10,7 +11,7 @@ const PACKS: Partial<Record<SupportedLocale, { q: string; a: string }[]>> = {
   es: SELECT_FAQ_ES,
 };
 
-export function selectFaqItems(locale: string): { items: SelectFaqItem[]; answerLocale: SupportedLocale } {
+export function selectFaqBaseItems(locale: string): { items: SelectFaqItem[]; answerLocale: SupportedLocale } {
   const requested = isSupportedLocale(locale) ? locale : "en";
   const pack = PACKS[requested];
   const answerLocale: SupportedLocale = pack ? requested : "en";
@@ -23,4 +24,16 @@ export function selectFaqItems(locale: string): { items: SelectFaqItem[]; answer
   return { items, answerLocale };
 }
 
-export const SELECT_FAQ_ANSWER_LOCALES: SupportedLocale[] = ["pt", "en", "es"];
+export async function selectFaqItems(locale: string): Promise<{ items: SelectFaqItem[]; answerLocale: SupportedLocale }> {
+  if (!isSupportedLocale(locale) || PACKS[locale]) return selectFaqBaseItems(locale);
+  const text = (await loadFaqLocale(locale))?.SELECT;
+  if (text?.length !== SELECT_FAQ_PT.length) return selectFaqBaseItems(locale);
+  return {
+    answerLocale: locale,
+    items: SELECT_FAQ_PT.map((item, index) => ({ ...item, ...text[index] })),
+  };
+}
+
+export const SELECT_FAQ_ANSWER_LOCALES: SupportedLocale[] = SUPPORTED_LOCALES.filter(
+  (locale) => Boolean(PACKS[locale]) || ADDITIONAL_FAQ_LOCALES.includes(locale),
+);

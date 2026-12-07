@@ -3,7 +3,7 @@
 import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { SELECT_FAQ_CATEGORIES, type SelectFaqCategoryId, type SelectFaqItem } from "../../select/faq/catalog";
 import { selectFaqChrome } from "../../select/faq/chrome";
-import { selectFaqItems } from "../../select/faq/resolve";
+import { selectFaqBaseItems, selectFaqItems } from "../../select/faq/resolve";
 import { trackVarejoClick } from "../SiteSections";
 
 const ICONS: Record<string, string> = {
@@ -28,7 +28,7 @@ function postEvent(body: Record<string, string>) {
 
 export function SelectFaq({ locale, contactUrl }: { locale: string; contactUrl: string }) {
   const chrome = selectFaqChrome(locale);
-  const base = useMemo(() => selectFaqItems(locale).items, [locale]);
+  const base = useMemo(() => selectFaqBaseItems(locale).items, [locale]);
   const [items, setItems] = useState(base);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<SelectFaqCategoryId | "all">("all");
@@ -43,8 +43,11 @@ export function SelectFaq({ locale, contactUrl }: { locale: string; contactUrl: 
     const controller = new AbortController();
     void fetch(`/api/select/faq?locale=${encodeURIComponent(locale)}`, { signal: controller.signal })
       .then((response) => (response.ok ? response.json() : null))
-      .then((data: { items?: SelectFaqItem[] } | null) => {
-        if (data?.items?.length) setItems(data.items);
+      .catch(() => null)
+      .then(async (data: { items?: SelectFaqItem[] } | null) => {
+        if (controller.signal.aborted) return;
+        const next = data?.items?.length ? data.items : (await selectFaqItems(locale)).items;
+        if (!controller.signal.aborted) setItems(next);
       })
       .catch(() => undefined);
     return () => controller.abort();

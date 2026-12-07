@@ -3,7 +3,7 @@
 import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { PRIVATE_FAQ_CATEGORIES, type PrivateFaqCategoryId, type PrivateFaqItem } from "../../private/faq/catalog";
 import { privateFaqChrome } from "../../private/faq/chrome";
-import { privateFaqItems } from "../../private/faq/resolve";
+import { privateFaqBaseItems, privateFaqItems } from "../../private/faq/resolve";
 import { trackVarejoClick } from "../SiteSections";
 
 const ICONS: Record<string, string> = {
@@ -36,7 +36,7 @@ function postEvent(body: Record<string, string>) {
 
 export function PrivateFaq({ locale, contactUrl }: { locale: string; contactUrl: string }) {
   const chrome = privateFaqChrome(locale);
-  const base = useMemo(() => privateFaqItems(locale).items, [locale]);
+  const base = useMemo(() => privateFaqBaseItems(locale).items, [locale]);
   const [items, setItems] = useState(base);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<PrivateFaqCategoryId | "all">("all");
@@ -52,8 +52,11 @@ export function PrivateFaq({ locale, contactUrl }: { locale: string; contactUrl:
     const controller = new AbortController();
     void fetch(`/api/private/faq?locale=${encodeURIComponent(locale)}`, { signal: controller.signal })
       .then((response) => (response.ok ? response.json() : null))
-      .then((data: { items?: PrivateFaqItem[] } | null) => {
-        if (data?.items?.length) setItems(data.items);
+      .catch(() => null)
+      .then(async (data: { items?: PrivateFaqItem[] } | null) => {
+        if (controller.signal.aborted) return;
+        const next = data?.items?.length ? data.items : (await privateFaqItems(locale)).items;
+        if (!controller.signal.aborted) setItems(next);
       })
       .catch(() => undefined);
     return () => controller.abort();
