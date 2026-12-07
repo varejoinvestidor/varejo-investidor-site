@@ -1432,9 +1432,11 @@ html[data-site-theme="light"] .lobo-portal-banner .lobo-portal-cta {
 }
 
 /* /canais-whatsapp has transparent character assets and supports both themes. */
-html[data-site-theme="light"] main.language-gate.whatsapp-channels-landing {
-  --wa-ink: #1a1612;
-  --wa-muted: #53483b;
+html[data-site-theme="light"] main.whatsapp-channels-landing {
+  --wa-ink: #111111;
+  --wa-muted: #212121;
+  --journey-text: #111111;
+  --journey-muted: #212121;
   --wa-accent: #745018;
   --wa-line: #d8cdc0;
   --wa-control-line: #938373;
@@ -1443,7 +1445,7 @@ html[data-site-theme="light"] main.language-gate.whatsapp-channels-landing {
   color: var(--wa-ink) !important;
 }
 
-html[data-site-theme="light"] .whatsapp-channels-landing section {
+html[data-site-theme="light"] .whatsapp-channels-landing > div > section {
   background: transparent !important;
   color: var(--wa-ink) !important;
 }
@@ -1457,7 +1459,7 @@ html[data-site-theme="light"] .whatsapp-channels-landing .whatsapp-landing-muted
 }
 
 html[data-site-theme="light"] .whatsapp-channels-landing .whatsapp-landing-accent {
-  color: var(--wa-accent) !important;
+  color: var(--wa-ink) !important;
 }
 
 html[data-site-theme="light"] .whatsapp-channels-landing .whatsapp-landing-logo {
