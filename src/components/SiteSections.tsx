@@ -434,6 +434,11 @@ export function SiteChrome({
       },
       { label: safeT.nav.signals, href: localizedHref("signals"), activePaths: ["/sinais", "/signals", `/${locale}/signals`] },
       { label: safeT.nav.education, href: localizedHref("education"), activePaths: ["/educacao", `/${locale}/education`] },
+      {
+        label: locale === "pt" ? "Canais WhatsApp" : locale === "fr" ? "Canaux WhatsApp" : locale === "es" ? "Canales de WhatsApp" : "WhatsApp",
+        href: "/canais-whatsapp",
+        activePaths: ["/canais-whatsapp"],
+      },
       { label: "Select", href: localizedPage("/select"), activePaths: ["/select", ...(localePrefix ? [`/${localePrefix}/select`] : []), "/servicos/select"] },
       { label: "Private", href: localizedPage("/private"), activePaths: ["/private", ...(localePrefix ? [`/${localePrefix}/private`] : [])] },
       { label: safeT.nav.services, href: localizedHref("services"), activePaths: ["/servicos", "/services", `/${locale}/services`] },
@@ -474,7 +479,7 @@ export function SiteChrome({
             <span className="grid h-9 w-9 shrink-0 place-items-center border border-ink bg-ink text-xs font-bold text-paper sm:h-10 sm:w-10">VI</span>
             <span className="min-w-0 leading-tight">
               <span className="block truncate font-serif text-lg sm:text-xl">Varejo Investidor</span>
-              <span className="hidden text-[10px] uppercase tracking-[0.18em] text-ink/[0.45] xl:block">{brandTagline}</span>
+              <span className="hidden truncate text-[10px] uppercase tracking-[0.18em] text-ink/[0.45] xl:block">{brandTagline}</span>
             </span>
           </a>
 

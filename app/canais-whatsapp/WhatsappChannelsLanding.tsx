@@ -15,6 +15,7 @@ import {
   type WhatsAppLandingLocale,
 } from "../../src/data/whatsappChannels";
 import type { Locale } from "../../src/i18n";
+import { localizedPath } from "../../src/i18n/routing";
 
 const WHATSAPP_CHARACTER_IMAGES: Record<WhatsAppChannelLevel, string> = {
   formiga: FORMATION_TRACK_UI.formiga.image,
@@ -324,6 +325,7 @@ export default function WhatsAppChannelsLanding() {
   const activeCopy = activeLocale ? whatsappLandingCopy[activeLocale] : null;
   const pageDir = activeLocale && RTL_LOCALES.has(activeLocale) ? "rtl" : "ltr";
   const channelsRevealed = Boolean(activeLocale);
+  const homeHref = localizedPath("/", activeLocale ? flagLocale(activeLocale) : "pt");
 
   useEffect(() => {
     const saved = typeof window !== "undefined" ? window.localStorage.getItem(STORAGE_KEY) : null;
@@ -371,15 +373,15 @@ export default function WhatsAppChannelsLanding() {
 
       <div className="relative mx-auto flex min-h-screen w-full max-w-6xl flex-col px-5 py-5 sm:px-8 sm:py-6 lg:px-10">
         <header className="flex items-center justify-between gap-4">
-          <div className="flex min-w-0 items-center gap-3">
-            <span className="whatsapp-landing-logo grid h-11 w-11 shrink-0 place-items-center border border-[#c6994a]/55 bg-[#c6994a] text-xs font-black text-black">
+          <a href={homeHref} className="flex min-w-0 items-center gap-3" aria-label="Varejo Investidor">
+            <span aria-hidden="true" className="whatsapp-landing-logo grid h-11 w-11 shrink-0 place-items-center border border-[#c6994a]/55 bg-[#c6994a] text-xs font-black text-black">
               VI
             </span>
             <div className="min-w-0">
               <p className="truncate font-serif text-xl leading-none tracking-[-0.04em] text-white sm:text-2xl">Varejo Investidor</p>
               <p className="whatsapp-landing-muted mt-1 hidden text-[10px] font-bold uppercase tracking-[0.24em] text-white/40 sm:block">WhatsApp Oficial</p>
             </div>
-          </div>
+          </a>
         </header>
 
         <section className={`flex flex-1 flex-col ${channelsRevealed ? "py-6 sm:py-8" : "py-10 sm:py-14"}`}>
