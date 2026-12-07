@@ -16,6 +16,7 @@ import {
 } from "../../src/data/whatsappChannels";
 import type { Locale } from "../../src/i18n";
 import { localizedPath } from "../../src/i18n/routing";
+import { ELITE_LASTLINK_URL, whatsappJourneyCopy } from "../../src/data/whatsappJourney";
 
 const WHATSAPP_CHARACTER_IMAGES: Record<WhatsAppChannelLevel, string> = {
   formiga: FORMATION_TRACK_UI.formiga.image,
@@ -36,7 +37,7 @@ function flagLocale(locale: WhatsAppLandingLocale): Locale {
 }
 
 function dispatchLandingEvent(
-  event: "language_detected" | "language_changed" | "formiga_click" | "lobo_click",
+  event: "language_detected" | "language_changed" | "formiga_click" | "lobo_click" | "elite_checkout_click",
   payload: Record<string, string>,
 ) {
   if (typeof window === "undefined") return;
@@ -69,9 +70,12 @@ function ChannelCard({
   }
 
   const characterSrc = WHATSAPP_CHARACTER_IMAGES[level];
+  const { copy: journey, lang } = whatsappJourneyCopy(locale);
 
   return (
     <motion.article
+      id={level}
+      aria-labelledby={level + "-title"}
       initial={reduceMotion ? false : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduceMotion ? 0 : 0.4, ease: EASE_OUT }}
@@ -85,6 +89,7 @@ function ChannelCard({
         className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent ${isLobo ? "via-[#c6994a]/55" : "via-[#26c76f]/45"} to-transparent`}
       />
       <div className="whatsapp-channel-card-body text-center">
+        <span lang={lang} className="whatsapp-journey-badge">{isLobo ? "02" : "01"} · {journey.free}</span>
         <div className="whatsapp-channel-figure relative mx-auto w-full max-w-[10.5rem] sm:max-w-[13rem] lg:max-w-[14rem]">
           <Image
             src={characterSrc}
@@ -97,8 +102,14 @@ function ChannelCard({
           />
         </div>
         <p className="whatsapp-landing-accent mt-3 text-[10px] font-black uppercase tracking-[0.28em] text-[#c6994a]">Varejo Investidor</p>
-        <h2 className="mt-2 font-serif text-3xl leading-none tracking-[-0.045em] text-white sm:text-[2rem] lg:text-4xl">{levelCopy.title}</h2>
-        <p className="whatsapp-landing-muted mt-3 max-w-md flex-1 text-sm leading-7 text-white/68 sm:text-base sm:leading-8">{levelCopy.description}</p>
+        <h2 id={level + "-title"} className="mt-2 font-serif text-3xl leading-none tracking-[-0.045em] text-white sm:text-[2rem] lg:text-4xl">{levelCopy.title}</h2>
+        <p className="whatsapp-landing-muted mt-3 max-w-md text-sm leading-7 text-white/68 sm:text-base sm:leading-8">{levelCopy.description}</p>
+        <div lang={lang} className="whatsapp-journey-receives mt-4 w-full flex-1 text-start">
+          <h3 className="whatsapp-journey-label">{journey.receives}</h3>
+          <ul>
+            {journey[level].map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </div>
         {available ? (
           <a
             href={href}
@@ -315,6 +326,72 @@ function CompactLanguageSelector({
   );
 }
 
+function JourneyNavigation({ locale }: { locale: WhatsAppLandingLocale }) {
+  const { copy, lang } = whatsappJourneyCopy(locale);
+  const levels = whatsappLandingCopy[locale];
+
+  return (
+    <nav className="whatsapp-journey-nav" lang={lang} aria-label={copy.journey}>
+      <p className="whatsapp-journey-label">{copy.journey}</p>
+      <ol>
+        <li><a href="#formiga"><span>01</span>{levels.formiga.title}</a></li>
+        <li><a href="#lobo"><span>02</span>{levels.lobo.title}</a></li>
+        <li><a href="#elite-harpia"><span>03</span>Elite Harpia</a></li>
+      </ol>
+    </nav>
+  );
+}
+
+function EliteJourneyCard({ locale }: { locale: WhatsAppLandingLocale }) {
+  const { copy, lang } = whatsappJourneyCopy(locale);
+  const plansHref = localizedPath("/sinais", flagLocale(locale));
+
+  return (
+    <div className="mt-5 sm:mt-6" lang={lang} dir="ltr">
+      <article id="elite-harpia" className="whatsapp-journey-elite" aria-labelledby="elite-harpia-title">
+        <div className="whatsapp-journey-elite-copy">
+          <span className="whatsapp-journey-badge">03 · {copy.paid}</span>
+          <p className="whatsapp-journey-label mt-4">Elite Harpia</p>
+          <h2 id="elite-harpia-title" className="mt-2 font-serif text-3xl leading-tight sm:text-4xl">{copy.eliteHeadline}</h2>
+          <p className="whatsapp-landing-muted mt-4 max-w-2xl text-base leading-7">{copy.eliteDescription}</p>
+          <div className="whatsapp-journey-receives mt-4">
+            <h3 className="whatsapp-journey-label">{copy.receives}</h3>
+            <ul>{copy.eliteBenefits.map((item) => <li key={item}>{item}</li>)}</ul>
+          </div>
+          <p className="whatsapp-landing-muted mt-4 text-sm leading-6">{copy.risk}</p>
+        </div>
+        <Image
+          src={FORMATION_TRACK_UI.harpia.image}
+          alt="Harpia"
+          width={640}
+          height={420}
+          sizes="(max-width: 768px) 72vw, 340px"
+          className="whatsapp-journey-elite-image"
+        />
+      </article>
+      <section className="whatsapp-journey-checkout mt-4" aria-labelledby="elite-checkout-title">
+        <div className="min-w-0">
+          <p className="whatsapp-journey-label">Lastlink · Brasil</p>
+          <h2 id="elite-checkout-title" className="mt-1 font-serif text-2xl">{copy.checkoutTitle}</h2>
+          <p className="whatsapp-landing-muted mt-2 text-sm leading-6">{copy.checkoutDescription}</p>
+        </div>
+        <div className="whatsapp-journey-checkout-actions">
+          <a
+            href={ELITE_LASTLINK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="whatsapp-journey-pay"
+            onClick={() => dispatchLandingEvent("elite_checkout_click", { language: locale, level: "elite-harpia" })}
+          >
+            {copy.checkoutButton}
+          </a>
+          <a className="whatsapp-journey-plans" href={plansHref}>{copy.plans}</a>
+        </div>
+      </section>
+    </div>
+  );
+}
+
 export default function WhatsAppChannelsLanding() {
   const reduceMotion = useReducedMotion();
   const [selectedLocale, setSelectedLocale] = useState<WhatsAppLandingLocale | null>(null);
@@ -326,6 +403,7 @@ export default function WhatsAppChannelsLanding() {
   const pageDir = activeLocale && RTL_LOCALES.has(activeLocale) ? "rtl" : "ltr";
   const channelsRevealed = Boolean(activeLocale);
   const homeHref = localizedPath("/", activeLocale ? flagLocale(activeLocale) : "pt");
+  const homeCopy = whatsappJourneyCopy(activeLocale);
 
   useEffect(() => {
     const saved = typeof window !== "undefined" ? window.localStorage.getItem(STORAGE_KEY) : null;
@@ -372,7 +450,7 @@ export default function WhatsAppChannelsLanding() {
       <div className="language-gate-glow pointer-events-none absolute -right-24 bottom-0 h-[26rem] w-[26rem] rounded-full bg-[#128c4a]/[0.07] blur-3xl" aria-hidden="true" />
 
       <div className="relative mx-auto flex min-h-screen w-full max-w-6xl flex-col px-5 py-5 sm:px-8 sm:py-6 lg:px-10">
-        <header className="flex items-center justify-between gap-4">
+        <header className="flex flex-wrap items-center justify-between gap-3">
           <a href={homeHref} className="flex min-w-0 items-center gap-3" aria-label="Varejo Investidor">
             <span aria-hidden="true" className="whatsapp-landing-logo grid h-11 w-11 shrink-0 place-items-center border border-[#c6994a]/55 bg-[#c6994a] text-xs font-black text-black">
               VI
@@ -382,10 +460,13 @@ export default function WhatsAppChannelsLanding() {
               <p className="whatsapp-landing-muted mt-1 hidden text-[10px] font-bold uppercase tracking-[0.24em] text-white/40 sm:block">WhatsApp Oficial</p>
             </div>
           </a>
+          <a href={homeHref} lang={homeCopy.lang} className="whatsapp-journey-back">
+            <span aria-hidden="true">←</span> {homeCopy.copy.back}
+          </a>
         </header>
 
         <section className={`flex flex-1 flex-col ${channelsRevealed ? "py-6 sm:py-8" : "py-10 sm:py-14"}`}>
-          <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col">
+          <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col">
             <AnimatePresence mode="wait">
               {!channelsRevealed ? (
                 <motion.div
@@ -447,17 +528,19 @@ export default function WhatsAppChannelsLanding() {
                     initial={reduceMotion ? false : { opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: reduceMotion ? 0 : 0.45, ease: EASE_OUT, delay: reduceMotion ? 0 : 0.06 }}
-                    className="mx-auto mt-6 w-full max-w-5xl sm:mt-8"
+                    className="mx-auto mt-6 w-full max-w-6xl sm:mt-8"
                   >
                     <div className="mb-5 text-center sm:mb-6">
                       <p className="whatsapp-landing-accent text-xs font-black uppercase tracking-[0.28em] text-[#c6994a]">{channelsEyebrow}</p>
                       <h2 className="mt-2 font-serif text-2xl tracking-[-0.04em] text-white sm:mt-3 sm:text-3xl lg:text-4xl">{activeCopy?.title}</h2>
                       <p className="whatsapp-landing-muted mx-auto mt-2 max-w-2xl text-sm leading-7 text-white/58 sm:mt-3 sm:text-base">{activeCopy?.subtitle}</p>
                     </div>
+                    <JourneyNavigation locale={activeLocale!} />
                     <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-2 lg:items-stretch lg:gap-6">
                       <ChannelCard level="formiga" locale={activeLocale!} reduceMotion={reduceMotion} />
                       <ChannelCard level="lobo" locale={activeLocale!} reduceMotion={reduceMotion} />
                     </div>
+                    <EliteJourneyCard locale={activeLocale!} />
                   </motion.div>
                 </motion.div>
               )}

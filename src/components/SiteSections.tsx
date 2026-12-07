@@ -22,6 +22,7 @@ import { GlobalMarketTicker } from "./GlobalMarketTicker";
 import { STATIC_MARKET_TICKER } from "../market/globalMarketTape";
 import { SiteSearchTrigger } from "./SiteSearch";
 import { SiteThemeToggle } from "./SiteThemeToggle";
+import { ELITE_LASTLINK_URL } from "../data/whatsappJourney";
 
 /** @deprecated use API /api/market-tape, mantido para compat. */
 export const ticker = STATIC_MARKET_TICKER.map((item) => [item.label, item.changeLabel, item.tone] as const);
@@ -31,7 +32,7 @@ export const fadeUp = {
   visible: { opacity: 1, y: 0 },
 };
 
-export const ELITE_LASTLINK_URL = "https://lastlink.com/p/CE761BB8E/checkout-payment/";
+export { ELITE_LASTLINK_URL };
 
 export const ELITE_STRIPE_LINKS = [
   "https://buy.stripe.com/28E3cuccK1dEaub26QdfG01",
