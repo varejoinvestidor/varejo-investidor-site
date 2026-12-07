@@ -10,7 +10,8 @@ import { absoluteSiteUrl } from "../config/site";
 import { getMarketContent, getMarketLabel, publicMarketSlugs, type MarketSlug } from "../data/marketContent";
 import { getInstitutionalMarketPage } from "../data/institutionalMarketPages";
 import { getCommodityReadingContent } from "../data/commodityReadingCases";
-import { CommodityReadingPanel, hasEditorialMarketArt, InstitutionalMarketSections, MarketInstitutionalHero } from "./InstitutionalMarketSections";
+import { getFundReadingContent } from "../data/fundReadingCases";
+import { CommodityReadingPanel, EditorialMarketHero, hasEditorialMarketArt, InstitutionalMarketSections, MarketInstitutionalHero } from "./InstitutionalMarketSections";
 import { MarketExperience } from "./markets/MarketExperience";
 import { MarketLearningPath } from "./markets/MarketLearningPath";
 import { MarketPageClosing } from "./markets/MarketPageClosing";
@@ -488,10 +489,11 @@ function ForexLibrarySections({
 
 export function MarketPage({ slug }: { slug: MarketSlug }) {
   const { locale, t, changeLocale } = useSiteLocale();
-  const pageLocale = slug === "fundos-imobiliarios" ? "pt" : locale;
+  const isFii = slug === "fundos-imobiliarios";
+  const pageLocale = isFii ? "pt" : locale;
   const institutionalPage = getInstitutionalMarketPage(slug, pageLocale);
   const editorialMarket = hasEditorialMarketArt(slug);
-  const readingCase = getCommodityReadingContent(slug, pageLocale);
+  const readingCase = getCommodityReadingContent(slug, pageLocale) ?? getFundReadingContent(slug, pageLocale);
   const content = getMarketContent(slug, pageLocale);
   const forexContent = slug === "forex" ? getForexLibraryContent(pageLocale) : null;
   const labels = pageLabels[pageLocale] ?? pageLabels.en;
@@ -529,6 +531,18 @@ export function MarketPage({ slug }: { slug: MarketSlug }) {
           </>
         ) : (
           <>
+        {isFii ? (
+          <>
+            <EditorialMarketHero slug="fundos-imobiliarios" locale={pageLocale} title={content.title} subtitle={content.subtitle} startId="fii-basicos" />
+            <MarketLearningPath locale={pageLocale} sections={[
+              { id: "fii-basicos", title: "O que é um FII e como funciona" },
+              { id: "market-worked-case", title: "Vacância e resultado por cota" },
+              { id: "fii-experiencia", title: "Estrutura e fluxo do fundo" },
+              { id: "fii-caracteristicas", title: "Características dos FIIs" },
+              { id: "fii-perguntas", title: "Perguntas frequentes" },
+            ]} />
+          </>
+        ) : (
         <section className="page-hero relative overflow-hidden px-5 pb-16 pt-28 md:px-8 md:pb-24 md:pt-36">
           <div className="absolute inset-0 terminal-grid opacity-50" />
           <div className="absolute left-1/2 top-1/3 h-80 w-80 -translate-x-1/2 rounded-full bg-gold/[0.08] blur-3xl" />
@@ -544,14 +558,15 @@ export function MarketPage({ slug }: { slug: MarketSlug }) {
             <p className="mt-6 max-w-3xl text-lg leading-8 text-paper/[0.68] md:text-xl">{content.subtitle}</p>
           </motion.div>
         </section>
+        )}
 
-        <MarketExperience slug={slug} locale={pageLocale} />
+        {!isFii && <MarketExperience slug={slug} locale={pageLocale} />}
 
         {forexContent ? (
           <ForexLibrarySections content={forexContent} locale={pageLocale} freeChannelLink={t.freeChannel.link} />
         ) : (
           <>
-        <section className="px-5 py-14 md:px-8 md:py-20">
+        <section id={isFii ? "fii-basicos" : undefined} className={isFii ? "market-fii-content scroll-mt-28 px-5 py-8 md:px-8 md:py-12" : "px-5 py-14 md:px-8 md:py-20"}>
           <div className="mx-auto grid max-w-7xl gap-5 lg:grid-cols-2">
             {[{ title: content.explanationTitle, text: content.explanation }, { title: content.howItWorksTitle, text: content.howItWorks }].map((block) => (
               <motion.article
@@ -572,9 +587,12 @@ export function MarketPage({ slug }: { slug: MarketSlug }) {
           </div>
         </section>
 
+        {isFii && readingCase ? <CommodityReadingPanel content={readingCase} /> : null}
+        {isFii && <div id="fii-experiencia" className="market-fii-experience scroll-mt-28"><MarketExperience slug={slug} locale={pageLocale} /></div>}
+
         <MarketLevelsUtilizationSection locale={pageLocale} levelsTitle={labels.levelsTitle} levelCards={levelCards} />
 
-        <section className="px-5 py-14 md:px-8 md:py-20">
+        <section id={isFii ? "fii-caracteristicas" : undefined} className="market-fii-content scroll-mt-28 px-5 py-14 md:px-8 md:py-20">
           <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold">{labels.characteristics}</p>
@@ -604,9 +622,9 @@ export function MarketPage({ slug }: { slug: MarketSlug }) {
           </div>
         </section>
 
-        <section className="px-5 py-14 md:px-8 md:py-20">
+        <section id={isFii ? "fii-perguntas" : undefined} className="market-fii-content scroll-mt-28 px-5 py-14 md:px-8 md:py-20">
           <div className="mx-auto max-w-7xl">
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold">{labels.faq}</p>
+            <h2 className="text-xs font-bold uppercase tracking-[0.3em] text-gold">{labels.faq}</h2>
             <div className="mt-8 grid gap-4 lg:grid-cols-3">
               {content.faqs.map((faq) => (
                 <article key={faq.question} className="border border-gold/[0.18] bg-white p-6">

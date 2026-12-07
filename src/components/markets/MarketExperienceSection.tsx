@@ -45,7 +45,7 @@ function LayerStack({ items }: { items: { label: string; detail: string }[] }) {
           transition={{ delay: index * 0.05 }}
           whileHover={{ x: 8, rotateY: -4 }}
           style={{ transformStyle: "preserve-3d", marginLeft: index * 6 }}
-          className="border border-gold/[0.2] bg-gradient-to-r from-ink to-[#121a2e] px-4 py-3 shadow-fine"
+          className="market-experience-layer border border-gold/[0.2] bg-gradient-to-r from-ink to-[#121a2e] px-4 py-3 shadow-fine"
         >
           <p className="font-serif text-lg tracking-[-0.03em] text-gold">{layer.label}</p>
           <p className="mt-1 text-sm leading-6 text-paper/[0.68]">{layer.detail}</p>
@@ -137,21 +137,21 @@ function FuturesCurveVisual() {
   );
 }
 
-function FiiYieldBars() {
-  const bars = [72, 88, 65, 91];
+function FiiCashFlowVisual() {
   return (
-    <div className="mt-5 flex h-28 items-end justify-between gap-2 border border-gold/[0.22] bg-[#0a0e12] px-4 pb-3 pt-6">
-      {bars.map((h, i) => (
-        <motion.div
-          key={h}
-          initial={{ height: 0 }}
-          whileInView={{ height: `${h}%` }}
-          viewport={{ once: true }}
-          transition={{ delay: i * 0.08 }}
-          className="w-full max-w-[52px] bg-gradient-to-t from-gold/80 to-gold/30"
-        />
+    <ol aria-label="Fluxo ilustrativo do caixa do FII" className="market-fii-flow mt-5 grid gap-2 rounded-lg border p-3 sm:grid-cols-3">
+      {[
+        ["01", "Receitas", "Aluguéis e outras entradas"],
+        ["02", "Despesas", "Custos e obrigações do fundo"],
+        ["03", "Resultado", "O que sobra após as despesas"],
+      ].map(([number, title, detail]) => (
+        <li key={number} className="market-fii-flow-step rounded-md border p-3">
+          <span className="text-xs font-black" aria-hidden="true">{number}</span>
+          <p className="mt-1 font-semibold">{title}</p>
+          <p className="mt-1 text-sm leading-6">{detail}</p>
+        </li>
       ))}
-    </div>
+    </ol>
   );
 }
 
@@ -244,7 +244,7 @@ export function MarketExperienceSection({ slug, locale }: { slug: MarketExperien
             {slug === "petroleo" ? <PipelineVisual /> : null}
             {slug === "ouro" ? <GoldUsdPulse /> : null}
             {slug === "commodities" ? <FuturesCurveVisual /> : null}
-            {slug === "fundos-imobiliarios" ? <FiiYieldBars /> : null}
+            {slug === "fundos-imobiliarios" ? <FiiCashFlowVisual /> : null}
 
             <p className="mt-8 text-xs font-black uppercase tracking-[0.22em] text-gold">{c.stackTitle}</p>
             <LayerStack items={c.stackItems} />

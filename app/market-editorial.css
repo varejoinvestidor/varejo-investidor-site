@@ -273,3 +273,47 @@ html[data-site-theme="light"] [data-market-editorial] a.market-learning-link p:f
 html[data-site-theme="light"] [data-market-editorial] .market-reading-disclaimer {
   color: var(--vi-guide-muted) !important;
 }
+
+html[data-site-theme="light"] [data-market-editorial="etfs"] {
+  --vi-guide-accent: #483372;
+  --vi-guide-action: #32254b;
+}
+
+html[data-site-theme="light"] [data-market-editorial="fundos-imobiliarios"] {
+  --vi-guide-accent: #514035;
+  --vi-guide-action: #392d27;
+}
+
+[data-market-editorial="fundos-imobiliarios"] .market-fii-content .terminal-module,
+html[data-site-theme="light"] [data-market-editorial="fundos-imobiliarios"] .market-fii-content .terminal-module {
+  border-color: var(--vi-guide-line) !important;
+  border-radius: .9rem;
+  background: var(--vi-guide-panel) !important;
+}
+
+[data-market-editorial="fundos-imobiliarios"] .market-fii-content .terminal-module > .luxury-grid { display: none; }
+
+[data-market-editorial="fundos-imobiliarios"] .market-fii-flow {
+  border-color: var(--vi-guide-line);
+  background: var(--vi-guide-soft);
+}
+
+[data-market-editorial="fundos-imobiliarios"] .market-fii-flow-step {
+  min-width: 0;
+  border-color: var(--vi-guide-line);
+  background: var(--vi-guide-panel);
+  color: var(--vi-guide-ink);
+}
+
+[data-market-editorial="fundos-imobiliarios"] .market-fii-flow-step > span { color: var(--vi-guide-accent); }
+
+html[data-site-theme="light"] [data-market-editorial="fundos-imobiliarios"] .market-fii-experience .market-experience-layer {
+  background: var(--vi-guide-soft) !important;
+  border-color: var(--vi-guide-line) !important;
+}
+
+@media (min-width: 1200px) {
+  [data-market-editorial="fundos-imobiliarios"] .market-learning-steps {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
