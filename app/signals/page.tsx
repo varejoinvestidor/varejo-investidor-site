@@ -18,6 +18,7 @@ import {
 import { ForexBrokerBannerWide } from "../../src/components/ForexBrokerBannerWide";
 import { eliteReportPaths } from "../../src/data/eliteReportPaths";
 import { EliteHistoryPanel } from "../../src/components/EliteHistoryPanel";
+import { ResearchEliteFaq } from "../../src/components/elite/research-faq/ResearchEliteFaq";
 import { isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
 import { ElitePaymentCards } from "../../src/components/ElitePaymentCards";
 import { getLoboChannelUrlWithFallback } from "../../src/data/whatsappChannels";
@@ -2010,6 +2011,8 @@ export default function SignalsPage() {
           <FreeChannelCTA t={t} />
         </div>
       </section>
+
+      {isPt && <ResearchEliteFaq freeUrl={freeSignalsTestUrl} reportUrl={eliteReportPaths.pt} />}
 
       <BrokerBanners t={t} />
 

@@ -1,0 +1,322 @@
+[
+  {
+    "n": 1,
+    "slug": "01-o-que-e-o-canal-elite-do-varejo-investidor",
+    "category": "sobre",
+    "q": "O que é o Canal Elite do Varejo Investidor?",
+    "a": "O Canal Elite é a assinatura de Research do Varejo Investidor. Os assinantes recebem sinais operacionais e análises pelo WhatsApp. A decisão de usar as informações e executar uma operação é sempre do investidor.",
+    "priority": true
+  },
+  {
+    "n": 2,
+    "slug": "02-desde-quando-o-varejo-investidor-envia-sinais",
+    "category": "sobre",
+    "q": "Desde quando o Varejo Investidor envia sinais?",
+    "a": "O Varejo Investidor acompanha e publica sinais desde 2018. O Relatório Elite reúne registros dos períodos disponíveis; esses registros não garantem a repetição de resultados.",
+    "priority": false
+  },
+  {
+    "n": 3,
+    "slug": "03-qual-e-a-diferenca-entre-os-niveis-formiga-lobo-e-harpia",
+    "category": "sobre",
+    "q": "Qual é a diferença entre os níveis Formiga, Lobo e Harpia?",
+    "a": "A Formação se organiza em Formiga (fundamentos), Lobo (leitura e aplicação) e Harpia (visão avançada e patrimonial). Os canais gratuitos e o Elite são produtos distintos da Formação; consulte o escopo de cada oferta.",
+    "priority": false
+  },
+  {
+    "n": 4,
+    "slug": "04-qual-e-a-diferenca-entre-o-canal-lobo-gratuito-e-o-canal-elite",
+    "category": "sobre",
+    "q": "Qual é a diferença entre o Canal Lobo gratuito e o Canal Elite?",
+    "a": "O Lobo é gratuito e oferece conteúdo educativo e análises selecionadas. O Elite é uma assinatura que dá acesso aos sinais destinados a assinantes e às análises operacionais. Confira na oferta os conteúdos e benefícios disponíveis para o seu plano.",
+    "priority": true
+  },
+  {
+    "n": 5,
+    "slug": "05-o-canal-elite-e-adequado-para-iniciantes",
+    "category": "sobre",
+    "q": "O Canal Elite é adequado para iniciantes?",
+    "a": "Quem está começando pode conhecer primeiro a base educacional do Varejo Investidor. Um sinal não substitui o entendimento dos riscos, da plataforma ou do tamanho da posição. Uma conta demonstrativa, se disponível, não reproduz todos os riscos reais.",
+    "priority": true
+  },
+  {
+    "n": 6,
+    "slug": "06-como-receberei-os-sinais-do-canal-elite",
+    "category": "funcionamento",
+    "q": "Como receberei os sinais do Canal Elite?",
+    "a": "Os sinais destinados a assinantes são enviados pelo WhatsApp. Confira o procedimento de acesso na oferta contratada e não confunda o canal gratuito com o Elite.",
+    "priority": true
+  },
+  {
+    "n": 7,
+    "slug": "07-quantos-sinais-sao-enviados-por-dia",
+    "category": "funcionamento",
+    "q": "Quantos sinais são enviados por dia?",
+    "a": "A frequência depende do cenário, da liquidez e das oportunidades identificadas. Não há uma quantidade mínima garantida, e pode haver dias sem envio.",
+    "priority": true
+  },
+  {
+    "n": 8,
+    "slug": "08-em-quais-horarios-os-sinais-sao-enviados",
+    "category": "funcionamento",
+    "q": "Em quais horários os sinais são enviados?",
+    "a": "A página Research informa as janelas habituais em horário de Brasília. São referências, não uma agenda de publicações: horários e frequência podem mudar conforme o mercado.",
+    "priority": true
+  },
+  {
+    "n": 9,
+    "slug": "09-quais-informacoes-estao-presentes-em-cada-sinal",
+    "category": "funcionamento",
+    "q": "Quais informações estão presentes em cada sinal?",
+    "a": "Um sinal informa ativo, direção, entrada ou preço de referência, objetivo (Take Profit) e stop planejado (Stop Loss). O objetivo pode não ser atingido, e o stop não garante o preço de execução.",
+    "priority": false
+  },
+  {
+    "n": 10,
+    "slug": "10-preciso-executar-todas-as-operacoes-enviadas",
+    "category": "funcionamento",
+    "q": "Preciso executar todas as operações enviadas?",
+    "a": "Não. O investidor possui autonomia para selecionar quais operações deseja executar. A decisão deve considerar disponibilidade de capital, exposição acumulada, correlação entre ativos, condições de mercado e tolerância ao risco. Executar todos os sinais indiscriminadamente pode aumentar a exposição financeira e comprometer a consistência do gerenciamento de risco.",
+    "priority": false
+  },
+  {
+    "n": 11,
+    "slug": "11-o-que-acontece-se-eu-receber-um-sinal-atrasado",
+    "category": "funcionamento",
+    "q": "O que acontece se eu receber um sinal atrasado?",
+    "a": "O preço pode apresentar mudanças significativas após o envio de um sinal. Caso a cotação esteja distante da entrada indicada, a relação entre risco e retorno poderá ter sido alterada. O investidor não deverá executar uma operação automaticamente apenas porque recebeu a notificação. É necessário avaliar se a oportunidade continua válida ou aguardar uma nova referência operacional.",
+    "priority": false
+  },
+  {
+    "n": 12,
+    "slug": "12-o-canal-elite-informa-alteracoes-nas-operacoes",
+    "category": "funcionamento",
+    "q": "O Canal Elite informa alterações nas operações?",
+    "a": "Quando aplicável, a equipe pode comunicar mudanças de cenário ou acompanhamento da operação. Não conte com atualizações em todos os sinais: acompanhe o mercado e gerencie sua posição. Preços, execução e riscos podem ser diferentes na sua conta.",
+    "priority": false
+  },
+  {
+    "n": 13,
+    "slug": "13-qual-metodologia-e-utilizada-na-elaboracao-dos-sinais",
+    "category": "ichimoku",
+    "q": "Qual metodologia é utilizada na elaboração dos sinais?",
+    "a": "O Varejo Investidor utiliza o Ichimoku Kinko Hyo como fundamento de sua leitura operacional. A metodologia considera tendência, equilíbrio de preços, regiões de suporte e resistência, posicionamento das médias e estrutura da nuvem. A análise também observa o contexto do ativo e as condições de mercado, buscando identificar oportunidades com critérios operacionais definidos.",
+    "priority": true
+  },
+  {
+    "n": 14,
+    "slug": "14-o-que-e-o-ichimoku-kinko-hyo",
+    "category": "ichimoku",
+    "q": "O que é o Ichimoku Kinko Hyo?",
+    "a": "Ichimoku Kinko Hyo é um sistema japonês de análise técnica desenvolvido para interpretar diferentes dimensões do comportamento dos preços. Seus componentes permitem observar equilíbrio, tendência, regiões de suporte e resistência e relações temporais. Diferentemente de um indicador isolado, o Ichimoku oferece uma leitura integrada do contexto de mercado.",
+    "priority": false
+  },
+  {
+    "n": 15,
+    "slug": "15-quais-sao-os-componentes-do-ichimoku",
+    "category": "ichimoku",
+    "q": "Quais são os componentes do Ichimoku?",
+    "a": "O Ichimoku possui cinco componentes principais: Tenkan-sen, Kijun-sen, Senkou Span A, Senkou Span B e Chikou Span. Cada elemento desempenha uma função na interpretação do preço, do equilíbrio e da tendência. A leitura conjunta permite compreender relações entre movimento recente, estrutura histórica e possíveis regiões de interesse operacional.",
+    "priority": false
+  },
+  {
+    "n": 16,
+    "slug": "16-como-interpretar-as-cores-do-ichimoku-utilizadas-pelo-varejo-investidor",
+    "category": "ichimoku",
+    "q": "Como interpretar as cores do Ichimoku utilizadas pelo Varejo Investidor?",
+    "a": "Nos materiais da marca, é comum ver a Tenkan-sen em vermelho, a Kijun-sen em azul e nuvens em vermelho e azul. As cores dependem da configuração da plataforma e, sozinhas, não indicam compra ou venda.",
+    "priority": false
+  },
+  {
+    "n": 17,
+    "slug": "17-o-ichimoku-funciona-em-todos-os-mercados",
+    "category": "ichimoku",
+    "q": "O Ichimoku funciona em todos os mercados?",
+    "a": "O Ichimoku pode ser aplicado a diferentes mercados e períodos gráficos, incluindo moedas, metais, índices, commodities e criptoativos. Entretanto, cada mercado possui características próprias de volatilidade, liquidez e comportamento. A aplicação da metodologia exige adaptação ao contexto, não sendo possível garantir resultados equivalentes em todos os ativos ou condições econômicas.",
+    "priority": false
+  },
+  {
+    "n": 18,
+    "slug": "18-quais-mercados-sao-acompanhados-pelo-canal-elite",
+    "category": "mercados",
+    "q": "Quais mercados são acompanhados pelo Canal Elite?",
+    "a": "O Canal Elite acompanha oportunidades nos mercados internacionais de moedas, ouro, petróleo, índices financeiros e criptoativos. A seleção dos ativos depende das condições de mercado, da liquidez e da metodologia operacional. O objetivo não é operar todos os mercados diariamente, mas identificar oportunidades que apresentem características compatíveis com a estrutura de análise.",
+    "priority": false
+  },
+  {
+    "n": 19,
+    "slug": "19-quais-sao-as-corretoras-utilizadas-pelo-varejo-investidor",
+    "category": "mercados",
+    "q": "Quais são as corretoras utilizadas pelo Varejo Investidor?",
+    "a": "Consulte as instituições apresentadas no site e verifique, para seu país, a entidade que atende você, a autorização aplicável e os termos do produto. Uma indicação ou um link de parceria não é endosso de uma autoridade.",
+    "priority": true
+  },
+  {
+    "n": 20,
+    "slug": "20-sou-obrigado-a-utilizar-as-corretoras-indicadas",
+    "category": "mercados",
+    "q": "Sou obrigado a utilizar as corretoras indicadas?",
+    "a": "Consulte os termos da oferta e esclareça dúvidas no suporte oficial. Compare os instrumentos, as especificações e as regras de execução antes de supor que uma referência seja equivalente em outra plataforma.",
+    "priority": false
+  },
+  {
+    "n": 21,
+    "slug": "21-quais-plataformas-posso-utilizar-para-executar-os-sinais",
+    "category": "mercados",
+    "q": "Quais plataformas posso utilizar para executar os sinais?",
+    "a": "A compatibilidade depende da corretora, do instrumento e do país. Verifique as especificações na documentação oficial da instituição e da plataforma antes de tomar uma decisão.",
+    "priority": false
+  },
+  {
+    "n": 22,
+    "slug": "22-por-que-o-preco-pode-ser-diferente-na-minha-corretora",
+    "category": "mercados",
+    "q": "Por que o preço pode ser diferente na minha corretora?",
+    "a": "Diferenças de cotação podem ocorrer devido aos provedores de liquidez, spreads, horários de negociação, características contratuais e condições de execução. Também existem diferenças entre mercados à vista e derivativos. Antes de executar um sinal, o investidor deverá verificar se o instrumento corresponde ao ativo analisado e se a relação entre entrada, objetivo e risco permanece adequada.",
+    "priority": false
+  },
+  {
+    "n": 23,
+    "slug": "23-posso-utilizar-uma-conta-demonstrativa",
+    "category": "mercados",
+    "q": "Posso utilizar uma conta demonstrativa?",
+    "a": "Se a sua plataforma oferecer conta demonstrativa para o ativo, ela pode ajudar a conhecer o ambiente sem usar capital real. A simulação não reproduz necessariamente a liquidez, o deslizamento, os custos ou a pressão de operar com dinheiro.",
+    "priority": false
+  },
+  {
+    "n": 24,
+    "slug": "24-qual-e-o-capital-minimo-para-comecar-a-operar",
+    "category": "risco",
+    "q": "Qual é o capital mínimo para começar a operar?",
+    "a": "O capital necessário depende dos instrumentos utilizados, dos requisitos da corretora, do tamanho mínimo das posições e do gerenciamento de risco. Não existe um valor universal que seja adequado a todos os investidores. A escolha deve considerar a capacidade de suportar perdas, os custos operacionais e a exposição pretendida. Nunca utilize recursos destinados a despesas essenciais ou compromissos financeiros.",
+    "priority": true
+  },
+  {
+    "n": 25,
+    "slug": "25-como-definir-o-tamanho-do-lote-de-uma-operacao",
+    "category": "risco",
+    "q": "Como definir o tamanho do lote de uma operação?",
+    "a": "O tamanho da posição depende do instrumento, do valor de cada variação de preço, da distância até o stop, dos custos e da exposição total. O mesmo lote pode representar riscos muito diferentes; copiar o tamanho de outra conta não replica o risco.",
+    "priority": false
+  },
+  {
+    "n": 26,
+    "slug": "26-o-que-e-stop-loss",
+    "category": "risco",
+    "q": "O que é Stop Loss?",
+    "a": "Stop Loss é uma ordem destinada a encerrar uma posição quando o mercado alcança determinada condição de preço desfavorável. Sua finalidade é estabelecer um limite de perda planejado. Entretanto, em situações de baixa liquidez, gaps ou movimentos abruptos, a execução pode ocorrer em preço diferente do solicitado. O Stop Loss reduz determinados riscos, mas não garante uma perda máxima exata.",
+    "priority": false
+  },
+  {
+    "n": 27,
+    "slug": "27-o-que-e-take-profit",
+    "category": "risco",
+    "q": "O que é Take Profit?",
+    "a": "Take Profit é uma ordem destinada a encerrar uma posição quando o mercado alcança determinada região de preço favorável. Sua função é estabelecer um objetivo operacional previamente definido. O mercado pode não atingir esse objetivo, e as condições de execução podem variar. O Take Profit deve ser analisado em conjunto com a entrada, o Stop Loss e o contexto da operação.",
+    "priority": false
+  },
+  {
+    "n": 28,
+    "slug": "28-o-que-e-alavancagem-e-quais-sao-seus-riscos",
+    "category": "risco",
+    "q": "O que é alavancagem e quais são seus riscos?",
+    "a": "Alavancagem significa assumir exposição maior do que o valor depositado como margem. Ela pode ampliar as perdas e provocar o encerramento de posições. Consulte as regras do instrumento e as proteções da sua conta.",
+    "priority": false
+  },
+  {
+    "n": 29,
+    "slug": "29-posso-operar-varios-sinais-simultaneamente",
+    "category": "risco",
+    "q": "Posso operar vários sinais simultaneamente?",
+    "a": "Várias posições podem reagir ao mesmo evento e perder valor ao mesmo tempo. Avalie a exposição total e a margem em uso: um conjunto de operações não tem necessariamente o mesmo risco que cada posição isolada.",
+    "priority": false
+  },
+  {
+    "n": 30,
+    "slug": "30-onde-posso-consultar-os-resultados-historicos-do-canal-elite",
+    "category": "resultados",
+    "q": "Onde posso consultar os resultados históricos do Canal Elite?",
+    "a": "Use o botão Relatório histórico nesta seção para consultar os registros disponibilizados. Observe os períodos e os critérios de contabilização, e não confunda o resultado registrado para um sinal com o de uma conta individual.",
+    "priority": true
+  },
+  {
+    "n": 31,
+    "slug": "31-o-que-sao-pips-e-como-interpretar-os-resultados",
+    "category": "resultados",
+    "q": "O que são pips e como interpretar os resultados?",
+    "a": "Pip é uma unidade utilizada para representar determinadas variações de preço, especialmente no mercado Forex. Seu valor financeiro depende do instrumento, do tamanho da posição e da moeda da conta. Resultados expressos em pips não representam automaticamente rentabilidade percentual ou lucro monetário. Outros mercados podem utilizar pontos, ticks ou unidades específicas de variação.",
+    "priority": false
+  },
+  {
+    "n": 32,
+    "slug": "32-por-que-meu-resultado-pode-ser-diferente-do-relatorio",
+    "category": "resultados",
+    "q": "Por que meu resultado pode ser diferente do relatório?",
+    "a": "O resultado individual depende do preço de execução, do lote utilizado, dos custos, da corretora, da liquidez, das operações selecionadas e das decisões tomadas pelo investidor. Os relatórios representam os registros da estrutura de sinais conforme sua metodologia de contabilização. Eles não reproduzem necessariamente o desempenho financeiro de cada assinante.",
+    "priority": false
+  },
+  {
+    "n": 33,
+    "slug": "33-o-canal-elite-possui-uma-taxa-de-acerto-garantida",
+    "category": "resultados",
+    "q": "O Canal Elite possui uma taxa de acerto garantida?",
+    "a": "Não. A taxa de acerto pode variar conforme os mercados, os períodos analisados e as condições econômicas. Uma estratégia não deve ser avaliada exclusivamente pela quantidade de operações positivas, mas também pela relação entre ganhos e perdas, exposição, custos e consistência. Nenhuma metodologia garante uma taxa de acerto permanente ou resultados positivos.",
+    "priority": false
+  },
+  {
+    "n": 34,
+    "slug": "34-posso-viver-exclusivamente-dos-sinais-do-canal-elite",
+    "category": "resultados",
+    "q": "Posso viver exclusivamente dos sinais do Canal Elite?",
+    "a": "Não há garantia de renda nem de retorno. Você pode perder dinheiro; resultados variam conforme condições de mercado, exposição, custos e execução.",
+    "priority": false
+  },
+  {
+    "n": 35,
+    "slug": "35-quais-sao-os-planos-de-assinatura-disponiveis",
+    "category": "assinaturas",
+    "q": "Quais são os planos de assinatura disponíveis?",
+    "a": "Consulte o preço, o prazo e as condições mostrados na seção de planos e no checkout oficial. As opções podem depender da moeda e da plataforma de pagamento.",
+    "priority": true
+  },
+  {
+    "n": 36,
+    "slug": "36-como-receberei-acesso-apos-realizar-o-pagamento",
+    "category": "assinaturas",
+    "q": "Como receberei acesso após realizar o pagamento?",
+    "a": "Siga as orientações apresentadas após a confirmação do pagamento. Se não encontrar as instruções, use o suporte oficial indicado no site. Não compartilhe senhas nem dados de acesso à sua conta financeira.",
+    "priority": true
+  },
+  {
+    "n": 37,
+    "slug": "37-como-funcionam-o-cancelamento-a-renovacao-e-o-reembolso",
+    "category": "assinaturas",
+    "q": "Como funcionam o cancelamento, a renovação e o reembolso?",
+    "a": "Consulte os termos da oferta e a legislação aplicável. Use o ambiente oficial de pagamento ou o suporte para consultar sua situação. Cancelar renovação futura e solicitar reembolso de uma cobrança são ações distintas.",
+    "priority": false
+  },
+  {
+    "n": 38,
+    "slug": "38-o-canal-elite-tambem-oferece-conteudos-educacionais",
+    "category": "educacao",
+    "q": "O Canal Elite também oferece conteúdos educacionais?",
+    "a": "Confira na oferta os materiais incluídos na assinatura. Não presuma que o Canal Elite dê acesso aos 15 níveis da Formação Varejo Investidor.",
+    "priority": false
+  },
+  {
+    "n": 39,
+    "slug": "39-qual-e-a-diferenca-entre-o-canal-elite-o-select-e-o-private",
+    "category": "educacao",
+    "q": "Qual é a diferença entre o Canal Elite, o Select e o Private?",
+    "a": "No Elite, o assinante recebe sinais e decide se executa por conta própria. O Select e o Private são serviços distintos: consulte as páginas oficiais para entender o escopo, as condições e o tipo de acompanhamento de cada um.",
+    "priority": false
+  },
+  {
+    "n": 40,
+    "slug": "40-como-posso-entrar-em-contato-com-o-suporte",
+    "category": "educacao",
+    "q": "Como posso entrar em contato com o suporte?",
+    "a": "Use os canais de contato oficiais listados no site. Para dúvidas sobre assinatura ou acesso, tenha uma referência do pedido à mão, mas não envie senhas nem dados bancários.",
+    "priority": false
+  }
+]

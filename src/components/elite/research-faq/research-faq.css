@@ -1,0 +1,44 @@
+.research-faq {
+  --rf-bg: #101415;
+  --rf-card: #181d1e;
+  --rf-text: #f6f8f6;
+  --rf-muted: #bcc9c1;
+  --rf-edge: #5e6c64;
+  --rf-accent: #93d8ad;
+  --rf-active: #91d5a7;
+  --rf-active-text: #111d15;
+  background: var(--rf-bg) !important;
+  color: var(--rf-text) !important;
+  padding: clamp(2rem, 6vw, 5rem) clamp(1rem, 4vw, 2.5rem);
+  scroll-margin-top: 9rem;
+}
+html[data-site-theme="light"] .research-faq {
+  --rf-bg: #f6f8f6;
+  --rf-card: #fff;
+  --rf-text: #171d19;
+  --rf-muted: #425548;
+  --rf-edge: #697e70;
+  --rf-accent: #155839;
+  --rf-active: #17613f;
+  --rf-active-text: #fff;
+}
+#elite-faq :is(h2, h3, summary, label, a) { color: inherit !important; }
+.research-faq-wrap { max-width: 68rem; margin: auto; }
+.research-faq h2 { font-family: Georgia, serif; font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.1; margin-block: .6rem; }
+.research-faq h3 { font-weight: 700; font-size: 1.25rem; margin-block: 1rem .5rem; }
+#elite-faq p { color: var(--rf-muted) !important; line-height: 1.6; }
+#elite-faq .research-faq-label { color: var(--rf-accent) !important; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; font-size: .75rem; }
+.research-faq-controls { display: grid; gap: .65rem; margin-block: 1.5rem; }
+.research-faq-controls nav, .research-faq-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+.research-faq :is(input, nav button, .research-faq-links a) { border: 1px solid var(--rf-edge); border-radius: .25rem; padding: .6rem .75rem; color: var(--rf-text); background: var(--rf-card); }
+.research-faq input::placeholder { color: var(--rf-muted); opacity: 1; }
+.research-faq button[aria-pressed="true"] { color: var(--rf-active-text) !important; background: var(--rf-active) !important; }
+.research-faq-item { background: var(--rf-card); border-bottom: 1px solid var(--rf-edge); }
+.research-faq-item summary { cursor: pointer; padding: .8rem .95rem; font-weight: 700; overflow-wrap: anywhere; }
+.research-faq-item summary span { margin-inline-start: .3rem; }
+.research-faq-item p { padding: 0 .95rem .95rem; }
+.research-faq-links { margin-top: 1.5rem; }
+.research-faq-links a, .research-faq-risk a { text-decoration: underline; }
+.research-faq-risk { margin-top: 1rem; font-size: .88rem; }
+.research-faq :is(a, button, input, summary):focus-visible { outline: 2px solid var(--rf-accent); outline-offset: 3px; }
+.research-faq-item { scroll-margin-top: 9rem; }
