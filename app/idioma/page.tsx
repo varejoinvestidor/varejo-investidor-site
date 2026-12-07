@@ -8,8 +8,8 @@ import { countryDisplayName } from "../../src/analytics/regions";
 import { LANGUAGE_CATALOG } from "../../src/i18n/languageCatalog";
 import { languageGateUiLocale, suggestLocaleFromRequestHeaders, type SuggestedLocaleResult } from "../../src/i18n/suggestLocale";
 
-export function generateMetadata(): Metadata {
-  const h = headers();
+export async function generateMetadata(): Promise<Metadata> {
+  const h = await headers();
   const fromEdge = suggestLocaleFromRequestHeaders(h);
   const uiLocale = languageGateUiLocale(fromEdge.locale, fromEdge.source);
   return {
@@ -19,15 +19,15 @@ export function generateMetadata(): Metadata {
   };
 }
 
-function resolveInitialSuggestion(): SuggestedLocaleResult & { uiLocale: ReturnType<typeof languageGateUiLocale> } {
-  const h = headers();
+async function resolveInitialSuggestion(): Promise<SuggestedLocaleResult & { uiLocale: ReturnType<typeof languageGateUiLocale> }> {
+  const h = (await headers());
   const fromEdge = suggestLocaleFromRequestHeaders(h);
   const uiLocale = languageGateUiLocale(fromEdge.locale, fromEdge.source);
   return { ...fromEdge, uiLocale };
 }
 
-export default function IdiomaPage() {
-  const initial = resolveInitialSuggestion();
+export default async function IdiomaPage() {
+  const initial = await resolveInitialSuggestion();
   const countryLabel = initial.countryCode ? countryDisplayName(initial.countryCode) : null;
   const languageName =
     LANGUAGE_CATALOG.find((item) => item.locale === initial.locale)?.nativeName ?? "English";

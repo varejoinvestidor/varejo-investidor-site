@@ -6,9 +6,10 @@ export const metadata = {
 };
 
 type PageProps = {
-  searchParams?: { export?: string };
+  searchParams?: Promise<{ export?: string }>;
 };
 
-export default function PosPadraoOuroReelPage({ searchParams }: PageProps) {
+export default async function PosPadraoOuroReelPage(props: PageProps) {
+  const searchParams = await props.searchParams;
   return <PosPadraoOuroReel exportMode={searchParams?.export === "1"} />;
 }

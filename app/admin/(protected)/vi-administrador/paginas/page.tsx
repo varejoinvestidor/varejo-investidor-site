@@ -9,9 +9,10 @@ import { fetchTopPaths, probeAnalyticsSchema } from "../../../../../src/analytic
 import { resolveAnalyticsRange } from "../../../../../src/analytics/periods";
 import type { AnalyticsPeriodKey } from "../../../../../src/analytics/types";
 
-type Props = { searchParams?: { period?: string } };
+type Props = { searchParams?: Promise<{ period?: string }> };
 
-export default async function ViAdministradorPaginasPage({ searchParams }: Props) {
+export default async function ViAdministradorPaginasPage(props: Props) {
+  const searchParams = await props.searchParams;
   const period = (searchParams?.period ?? "30d") as AnalyticsPeriodKey;
   const range = resolveAnalyticsRange(period);
   const schema = await probeAnalyticsSchema();

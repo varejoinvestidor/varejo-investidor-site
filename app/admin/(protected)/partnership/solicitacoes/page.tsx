@@ -3,7 +3,8 @@ import { createPublisherServiceClient } from "../../../../../src/publisher/supab
 
 const STATUSES = ["received", "review", "contacted", "meeting", "documents", "approved", "formalization", "active", "declined", "archived"];
 
-export default async function ApplicationsPage({ searchParams }: { searchParams?: { category?: string; status?: string } }) {
+export default async function ApplicationsPage(props: { searchParams?: Promise<{ category?: string; status?: string }> }) {
+  const searchParams = await props.searchParams;
   const db = createPublisherServiceClient();
   let query = db?.from("partner_interest").select("id, category, name, email, country, language, status, created_at").order("created_at", { ascending: false }).limit(200);
   if (searchParams?.category) query = query?.eq("category", searchParams.category);

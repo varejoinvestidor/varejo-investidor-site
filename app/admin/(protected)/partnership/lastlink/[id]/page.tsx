@@ -14,7 +14,8 @@ function line(label: string, value: unknown) {
   );
 }
 
-export default async function LastlinkSalePage({ params }: { params: { id: string } }) {
+export default async function LastlinkSalePage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   await requirePartnershipRestrictedPage();
   const gate = await partnershipDb(true);
   if (!gate.db) return <p className="text-sm text-paper/70">{gate.error}</p>;

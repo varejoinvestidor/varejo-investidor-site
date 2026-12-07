@@ -16,7 +16,7 @@ type Props = {
 
 function CopyArticleLink({ item }: { item: ArticleListItem }) {
   const [state, setState] = useState<"idle" | "copied" | "error">("idle");
-  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
   const published = item.status === "published";
   const label = !published ? "Disponível após publicação" : state === "copied" ? "Link copiado" : state === "error" ? "Não foi possível copiar. Tente novamente." : "Copiar link do artigo";

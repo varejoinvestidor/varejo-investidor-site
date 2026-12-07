@@ -40,11 +40,12 @@ function Bars({ title, rows }: { title: string; rows: { label: string; value: nu
   );
 }
 
-export default async function LastlinkPage({
-  searchParams,
-}: {
-  searchParams?: Record<string, string | undefined>;
-}) {
+export default async function LastlinkPage(
+  props: {
+    searchParams?: Promise<Record<string, string | undefined>>;
+  }
+) {
+  const searchParams = await props.searchParams;
   await requirePartnershipRestrictedPage();
   const gate = await partnershipDb(true);
   const filters = {

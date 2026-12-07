@@ -6,7 +6,8 @@ import { requirePublisherManagerPage } from "../../../../../src/publisher/admin/
 import { redirect } from "next/navigation";
 import { generateSignalArticle } from "../../../../../src/publisher/articles/actions";
 
-export default async function AdminEliteDesempenhoPage({ searchParams }: { searchParams: { erro?: string } }) {
+export default async function AdminEliteDesempenhoPage(props: { searchParams: Promise<{ erro?: string }> }) {
+  const searchParams = await props.searchParams;
   await requirePublisherManagerPage();
 
   const data = await fetchStaffEliteData();

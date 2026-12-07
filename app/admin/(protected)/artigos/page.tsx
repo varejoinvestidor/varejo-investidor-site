@@ -9,16 +9,17 @@ import { ArticleBannersBackfillButton } from "../../../../src/publisher/admin/Ar
 import { ArticlesPortalNav } from "../../../../src/publisher/admin/ArticlesPortalNav";
 
 type Props = {
-  searchParams?: {
+  searchParams?: Promise<{
     status?: string;
     q?: string;
     language?: string;
     category?: string;
     sort?: string;
-  };
+  }>;
 };
 
-export default async function AdminArtigosPage({ searchParams }: Props) {
+export default async function AdminArtigosPage(props: Props) {
+  const searchParams = await props.searchParams;
   const status = searchParams?.status as ArticleStatus | undefined;
   const sort = searchParams?.sort as "updated" | "views" | "published" | undefined;
 

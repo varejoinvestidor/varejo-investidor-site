@@ -10,7 +10,7 @@ import "../../../insights-research.css";
 
 export const revalidate = 3600;
 
-type Props = { params: { locale: string; slug: string } };
+type Props = { params: Promise<{ locale: string; slug: string }> };
 
 export async function generateStaticParams() {
   const locales = SUPPORTED_LOCALES.filter((l) => l !== "pt" && l !== "en");
@@ -31,13 +31,15 @@ function resolveLocale(segment: string): SupportedLocale | null {
   return locale;
 }
 
-export async function generateMetadata({ params }: Props) {
+export async function generateMetadata(props: Props) {
+  const params = await props.params;
   const locale = resolveLocale(params.locale);
   if (!locale) return { title: "Artigo" };
   return createPublisherSlugMetadata(locale, locale, params.slug);
 }
 
-export default async function LocalizedPublisherArticleSlug({ params }: Props) {
+export default async function LocalizedPublisherArticleSlug(props: Props) {
+  const params = await props.params;
   const locale = resolveLocale(params.locale);
   if (!locale) notFound();
   return PublisherArticleSlugPage({ language: locale, pageLocale: locale, slug: params.slug });

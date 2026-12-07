@@ -5,10 +5,10 @@ import { createPublisherServiceClient } from "./service";
 import { isSupabaseConfigured, requireSupabaseAnonKey, requireSupabaseUrl } from "../env";
 import type { PublisherProfile } from "../types";
 
-export function createPublisherServerClient() {
+export async function createPublisherServerClient() {
   if (!isSupabaseConfigured()) return null;
 
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
 
   return createServerClient(requireSupabaseUrl(), requireSupabaseAnonKey(), {
     cookies: {
@@ -29,7 +29,7 @@ export function createPublisherServerClient() {
 }
 
 export async function getPublisherSession() {
-  const supabase = createPublisherServerClient();
+  const supabase = await createPublisherServerClient();
   if (!supabase) return { supabase: null, user: null, profile: null };
 
   const {

@@ -1,11 +1,12 @@
 import { Suspense } from "react";
 import { AdminLoginClient } from "../../../src/publisher/admin/AdminLoginClient";
 
-export default function AdminLoginPage({
-  searchParams,
-}: {
-  searchParams?: { returnTo?: string; error?: string };
-}) {
+export default async function AdminLoginPage(
+  props: {
+    searchParams?: Promise<{ returnTo?: string; error?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const returnTo = searchParams?.returnTo?.startsWith("/admin") ? searchParams.returnTo : "/admin";
   const urlError = searchParams?.error;
 

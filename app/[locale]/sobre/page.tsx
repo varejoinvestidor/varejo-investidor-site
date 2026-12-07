@@ -1,0 +1,9 @@
+import { notFound } from "next/navigation";
+import { normalizeUrlLocaleSegment } from "../../../src/i18n/routing";
+import Page from "../../sobre/page";
+
+export default async function LocalizedPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!normalizeUrlLocaleSegment(locale)) notFound();
+  return <Page />;
+}

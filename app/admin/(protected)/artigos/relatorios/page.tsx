@@ -3,7 +3,10 @@ import { requirePublisherManagerPage } from "../../../../../src/publisher/admin/
 import { SUPPORTED_LOCALES } from "../../../../../src/i18n/locales";
 import { createPublisherServiceClient } from "../../../../../src/publisher/supabase/service";
 
-export default async function AdminArticleReportsPage({ searchParams }: { searchParams?: { language?: string; device?: string; days?: string } }) {
+export default async function AdminArticleReportsPage(
+  props: { searchParams?: Promise<{ language?: string; device?: string; days?: string }> }
+) {
+  const searchParams = await props.searchParams;
   await requirePublisherManagerPage();
   const db = createPublisherServiceClient();
   const days = Number(searchParams?.days || 30);

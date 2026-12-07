@@ -2,7 +2,8 @@ import { SUPPORTED_LOCALES } from "../../../../../src/i18n/locales";
 import { savePartnersHero } from "../../../../../src/partners/adminActions";
 import { createPublisherServiceClient } from "../../../../../src/publisher/supabase/service";
 
-export default async function PartnersContentPage({ searchParams }: { searchParams?: { language?: string } }) {
+export default async function PartnersContentPage(props: { searchParams?: Promise<{ language?: string }> }) {
+  const searchParams = await props.searchParams;
   const language = searchParams?.language || "pt";
   const db = createPublisherServiceClient();
   const current = db ? (await db.from("partners_page_content").select("*").eq("language", language).maybeSingle()).data : null;

@@ -16,7 +16,8 @@ const LABELS: Record<string, string> = {
   list: "Listagem de artigos",
 };
 
-export default async function AdminArticleSettingsPage({ searchParams }: { searchParams?: { language?: string; preview?: string } }) {
+export default async function AdminArticleSettingsPage(props: { searchParams?: Promise<{ language?: string; preview?: string }> }) {
+  const searchParams = await props.searchParams;
   await requirePublisherManagerPage();
   const language = searchParams?.language || "pt";
   const db = createPublisherServiceClient();

@@ -21,24 +21,24 @@ export const viewport = {
 };
 
 export async function generateMetadata(): Promise<Metadata> {
-  const headerStore = headers();
+  const headerStore = await headers();
   const pathname = headerStore.get("x-varejo-pathname") ?? "/";
   const requestedLocale = headerStore.get("x-varejo-locale");
   const locale: Locale = isSupportedLocale(requestedLocale) ? requestedLocale : DEFAULT_LOCALE;
   return buildPageMetadata(pathname, locale);
 }
 
-function getRequestLocale(): Locale {
-  const requestedLocale = headers().get("x-varejo-locale");
+async function getRequestLocale(): Promise<Locale> {
+  const requestedLocale = (await headers()).get("x-varejo-locale");
   return isSupportedLocale(requestedLocale) ? requestedLocale : DEFAULT_LOCALE;
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const locale = getRequestLocale();
+  const locale = await getRequestLocale();
 
   return (
     <html lang={localeToHtmlLang(locale)} dir={isRtlLocale(locale) ? "rtl" : "ltr"} suppressHydrationWarning>

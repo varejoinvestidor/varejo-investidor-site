@@ -7,16 +7,18 @@ import "../../../insights-research.css";
 
 export const revalidate = 3600;
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {
   return staticParamsForPublisherAndLegacy("en", "en");
 }
 
-export async function generateMetadata({ params }: Props) {
+export async function generateMetadata(props: Props) {
+  const params = await props.params;
   return createPublisherSlugMetadata("en", "en", params.slug);
 }
 
-export default async function PublisherArticleSlug({ params }: Props) {
+export default async function PublisherArticleSlug(props: Props) {
+  const params = await props.params;
   return PublisherArticleSlugPage({ language: "en", pageLocale: "en", slug: params.slug });
 }

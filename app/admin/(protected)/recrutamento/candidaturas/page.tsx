@@ -2,7 +2,10 @@ import Link from "next/link";
 import { ApplicationsBoard } from "../../../../../src/careers/ApplicationsBoard";
 import { careersDb } from "../../../../../src/careers/queries";
 
-export default async function CandidaturasPage({ searchParams }: { searchParams?: { q?: string; stage?: string; view?: string } }) {
+export default async function CandidaturasPage(
+  props: { searchParams?: Promise<{ q?: string; stage?: string; view?: string }> }
+) {
+  const searchParams = await props.searchParams;
   const db = careersDb();
   const { data: apps } = db
     ? await db.from("careers_applications").select("id, protocol, stage, created_at, job_id, candidate_id").order("created_at", { ascending: false }).limit(300)

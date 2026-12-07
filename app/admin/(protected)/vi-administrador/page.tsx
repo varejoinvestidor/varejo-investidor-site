@@ -16,9 +16,10 @@ function StatCard({ label, value, hint }: { label: string; value: string; hint?:
   );
 }
 
-type Props = { searchParams?: { period?: string } };
+type Props = { searchParams?: Promise<{ period?: string }> };
 
-export default async function ViAdministradorOverviewPage({ searchParams }: Props) {
+export default async function ViAdministradorOverviewPage(props: Props) {
+  const searchParams = await props.searchParams;
   const period = (searchParams?.period ?? "30d") as AnalyticsPeriodKey;
   const schema = await probeAnalyticsSchema();
   const publisherCounts = await getDashboardCounts();

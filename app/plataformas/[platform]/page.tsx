@@ -6,7 +6,8 @@ export function generateStaticParams() {
   return platformSlugs.map((platform) => ({ platform }));
 }
 
-export function generateMetadata({ params }: { params: { platform: string } }) {
+export async function generateMetadata(props: { params: Promise<{ platform: string }> }) {
+  const params = await props.params;
   const content = getPlatformContent("pt", params.platform);
   if (!content) return {};
   return {
@@ -15,7 +16,8 @@ export function generateMetadata({ params }: { params: { platform: string } }) {
   };
 }
 
-export default function PlatformPtPage({ params }: { params: { platform: string } }) {
+export default async function PlatformPtPage(props: { params: Promise<{ platform: string }> }) {
+  const params = await props.params;
   if (!getPlatformContent("pt", params.platform)) notFound();
   return <PlatformPage pageLocale="pt" slug={params.platform} />;
 }

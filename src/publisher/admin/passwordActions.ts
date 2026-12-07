@@ -13,7 +13,7 @@ export async function requestPasswordResetAction(
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   if (!email) return { error: "Informe o e-mail da conta." };
 
-  const supabase = createPublisherServerClient();
+  const supabase = await createPublisherServerClient();
   if (!supabase) return { error: "Supabase não configurado." };
 
   const redirectTo = absoluteSiteUrl("/auth/callback?next=/admin/atualizar-senha");
@@ -42,7 +42,7 @@ export async function updatePasswordAction(
     return { error: "As senhas não coincidem." };
   }
 
-  const supabase = createPublisherServerClient();
+  const supabase = await createPublisherServerClient();
   if (!supabase) return { error: "Sessão inválida. Solicite um novo link." };
 
   const {

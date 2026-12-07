@@ -19,7 +19,7 @@ export async function publisherLoginAction(
     return { error: "Informe e-mail e senha." };
   }
 
-  const supabase = createPublisherServerClient();
+  const supabase = await createPublisherServerClient();
   if (!supabase) {
     return { error: "Supabase não configurado no servidor." };
   }

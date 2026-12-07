@@ -9,7 +9,7 @@ import { isSupportedLocale, type Locale } from "../../src/i18n";
 import { partnersCopyFor } from "../../src/partners/copy";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const requested = headers().get("x-varejo-locale");
+  const requested = (await headers()).get("x-varejo-locale");
   const locale: Locale = isSupportedLocale(requested) ? requested : "pt";
   const copy = partnersCopyFor(locale);
   return buildPageMetadata("/partners", locale, {
@@ -31,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const requested = headers().get("x-varejo-locale");
+  const requested = (await headers()).get("x-varejo-locale");
   const locale: Locale = isSupportedLocale(requested) ? requested : "pt";
   const settings = await loadPartnersPublicSettings(locale);
   const jsonLd = {
