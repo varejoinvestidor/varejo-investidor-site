@@ -685,12 +685,11 @@ export default function SelectPage() {
           </motion.div>
           <div className="mx-auto w-full min-w-0 max-w-[480px]">
             <Image
-              src="/characters/select-lobo-executivo.webp"
+              src="/characters/lobo-xilo-select-hero.webp"
               alt="Varejo Investidor Select"
-              width={1199}
-              height={1312}
-              priority
-              sizes="(min-width: 1024px) 480px, (min-width: 640px) 440px, 90vw"
+              width={914}
+              height={1000}
+              priority unoptimized
               className="block h-auto max-h-[640px] w-full object-contain"
             />
           </div>
@@ -759,7 +758,7 @@ export default function SelectPage() {
           <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
             <SectionHeader title={copy.operations.title} text={copy.operations.subtitle} />
             <div className="character-plate min-w-0">
-              <Image src="/characters/select-estrutura-original.png" alt={copy.operations.title} width={1536} height={1024} unoptimized className="mx-auto h-auto w-auto max-w-full object-contain" />
+              <Image src="/characters/lobo-xilo-select-estrutura.webp" alt={copy.operations.title} width={1000} height={667} unoptimized className="mx-auto h-auto w-auto max-w-full object-contain" />
             </div>
           </div>
           <div className="relative mt-12 grid gap-4 md:grid-cols-3 xl:grid-cols-6">
@@ -894,7 +893,7 @@ export default function SelectPage() {
         <div className="relative mx-auto max-w-7xl">
           <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)]">
             <div className="character-plate min-w-0">
-              <Image src="/characters/select-para-quem-original.png" alt={copy.profile.title} width={1312} height={1199} unoptimized className="mx-auto h-auto w-auto max-w-full object-contain" />
+              <Image src="/characters/lobo-xilo-select-perfil.webp" alt={copy.profile.title} width={1000} height={914} unoptimized className="mx-auto h-auto w-auto max-w-full object-contain" />
             </div>
             <SectionHeader title={copy.profile.title} text={copy.profile.subtitle} />
           </div>

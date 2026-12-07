@@ -1630,7 +1630,7 @@ export default function SignalsPage() {
             text={signalPageCopy?.howText ?? "Nossa equipe acompanha os mercados globais e envia análises e sinais diretamente no WhatsApp. Você recebe todas as informações da operação e executa na sua própria conta."}
           />
           <div className="character-plate mx-auto mt-8 min-w-0 max-w-3xl">
-            <Image src="/characters/research-sinais-laptop-original.png" alt={signalPageCopy?.howTitle ?? "Sinais no WhatsApp"} width={1536} height={1024} unoptimized className="mx-auto h-auto w-auto max-w-full object-contain" />
+            <Image src="/characters/lobo-xilo-research-duo.webp" alt={signalPageCopy?.howTitle ?? "Sinais no WhatsApp"} width={1000} height={667} unoptimized className="mx-auto h-auto w-auto max-w-full object-contain" />
           </div>
           <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {howItems.map((item, index) => (

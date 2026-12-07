@@ -1972,11 +1972,10 @@ export default function Home() {
           </div>
           <div className="min-w-0 space-y-6">
             <Image
-              src="/characters/home-select-cubos.webp"
+              src="/characters/lobo-xilo-home-select.webp"
               alt={selectHome.title}
-              width={1353}
-              height={1162}
-              sizes="(min-width: 1024px) 560px, 92vw"
+              width={1000}
+              height={667} unoptimized
               className="mx-auto block h-auto max-h-[480px] w-full max-w-[560px] object-contain"
             />
           <div className="home-tier-cards grid gap-4 sm:grid-cols-2">
