@@ -15,7 +15,7 @@ import { CommercialDonut, CommercialSimulator, EquitySimulator, PartnerFaq, exam
 
 const stages = [
   { src: "/characters/partners-etapa-formiga.webp", width: 1312, height: 1199, name: "Formiga", role: "Afiliado", rate: "affiliate" as const, phrase: "Construa sua própria operação comercial.", href: "#form-afiliado", cta: "Quero ser afiliado" },
-  { src: "/characters/partners-etapa-lobo.webp", width: 1193, height: 1319, name: "Lobo", role: "Líder", rate: "leader" as const, phrase: "Construa equipes. Desenvolva mercados.", href: "#form-lider", cta: "Quero liderar um mercado" },
+  { src: "/characters/lobo-xilo-partner-wolf.webp", width: 904, height: 1000, name: "Lobo", role: "Líder", rate: "leader" as const, phrase: "Construa equipes. Desenvolva mercados.", href: "#form-lider", cta: "Quero liderar um mercado" },
   { ...INSTITUTIONAL_CHARACTER_ART.harpia, name: "Harpia", role: "Sócio", rate: "equity" as const, phrase: "Não apenas participe da operação. Participe da construção da organização.", href: "#estrutura", cta: "Conhecer a estrutura societária" },
 ];
 
@@ -81,7 +81,7 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
                   <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#3dce8a]">{stage.name} · {stage.role}</p>
                   <p className="mt-3 font-serif text-3xl leading-tight">{stage.rate === "equity" ? `${rate(stage.rate)}% societária` : `${rate(stage.rate)}%`}</p>
                   <div className="mt-4 flex h-[300px] items-end justify-center">
-                    <Image src={stage.src} alt={stage.name} width={stage.width} height={stage.height} className="max-h-[300px] w-auto max-w-full object-contain object-bottom" />
+                    <Image src={stage.src} unoptimized={stage.rate === "leader"} alt={stage.name} width={stage.width} height={stage.height} className="max-h-[300px] w-auto max-w-full object-contain object-bottom" />
                   </div>
                   <p className="mt-4 min-h-[3.5rem] text-sm leading-7 text-paper/75">{stage.phrase}</p>
                   <a href={stage.href} className={`${btn} mt-auto`}>{stage.cta}</a>

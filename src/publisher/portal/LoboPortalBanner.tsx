@@ -33,7 +33,7 @@ export function LoboPortalBanner({
   const subtitle = banner?.subtitle || copy.bannerSubtitle;
   const extra = banner?.extra || copy.bannerExtra;
   const cta = banner?.cta || copy.bannerCta;
-  const wolf = banner?.character_image || banner?.image_desktop || "/characters/partners-etapa-lobo.webp";
+  const wolf = banner?.character_image || banner?.image_desktop || "/characters/lobo-xilo-partner-wolf.webp";
   return (
     <section ref={ref} className="lobo-portal-banner bg-transparent px-5 py-8 md:px-8">
       <a

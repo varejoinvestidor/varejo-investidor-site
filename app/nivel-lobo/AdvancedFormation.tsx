@@ -20,7 +20,7 @@ const trackLocales = new Set<SupportedLocale>(["pt", "en", "es", "he"]);
 const characterLocales = new Set<SupportedLocale>(["pt", "en", "es", "he", "hi", "ja"]);
 
 const art = {
-  lobo: { code: "L", image: { src: "/characters/partners-etapa-lobo.webp", width: 1193, height: 1319 } },
+  lobo: { code: "L", image: { src: "/characters/lobo-xilo-partner-wolf.webp", width: 904, height: 1000 } },
   harpia: { code: "H", image: INSTITUTIONAL_CHARACTER_ART.harpia },
 } as const;
 
@@ -78,7 +78,7 @@ export function AdvancedFormation({ level, locale: initialLocale }: { level: Adv
             <div className={styles.portraitTags}><span>VI / {mascot.code}</span><span>01–05</span></div>
             <div className={styles.portraitGrid} />
             <span className={styles.watermark}>{mascot.code}</span>
-            <Image {...mascot.image} alt=""
+            <Image {...mascot.image} unoptimized={level === "lobo"} alt=""
               sizes="(min-width: 1160px) 480px, (min-width: 800px) 42vw, 90vw" priority className={styles.mascot} />
           </figure>
         </div>
