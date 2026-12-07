@@ -27,7 +27,7 @@ import { localizedPath } from "../../src/i18n/routing";
 import "../signals-whatsapp-3d.css";
 
 const howItWorks = [
-  "2 a 5 sinais por dia",
+  "Normalmente 1 a 3 sinais por dia de operação",
   "Recebimento direto no WhatsApp",
   "Entrada, alvo e stop definidos",
   "Análises de mercado",
@@ -53,7 +53,7 @@ const formigaBullets = [
 
 const eliteBullets = [
   "sinais completos",
-  "2 a 5 sinais dia",
+  "Normalmente 1 a 3 sinais por dia de operação",
   "entrada, alvo e stop definidos",
   "análises de mercado",
   "Forex",
@@ -132,7 +132,7 @@ const signalCopyByLocale = {
     howEyebrow: "WhatsApp",
     howTitle: "How signals sent on WhatsApp work",
     howText: "Our team follows global markets and sends analysis and signals directly on WhatsApp. You receive the trade information and execute it in your own account.",
-    howItems: ["2 to 5 signals per day", "Direct WhatsApp delivery", "Entry, target, and stop defined", "Market analysis and context"],
+    howItems: ["Typically 1 to 3 signals per trading day", "Direct WhatsApp delivery", "Entry, target, and stop defined", "Market analysis and context"],
     scheduleEyebrow: "Trading hours",
     scheduleTitle: "Trading Hours",
     scheduleText: "Signals are usually sent during the main liquidity windows of the market, from 8 AM to 3 PM and also from 9 PM to midnight, Brasília time.",
@@ -161,7 +161,7 @@ const signalCopyByLocale = {
     eliteTitle: "Elite Harpy Channel",
     eliteStructure: "Elite Structure",
     eliteButton: "Join Elite",
-    eliteItems: ["complete signals", "2 to 5 signals per day", "entry, target, and stop defined", "market analysis", "Forex", "gold", "oil", "indices", "crypto", "institutional reading", "closed community", "recorded Ant-level classes", "recorded Wolf-level classes", "recorded Harpy-level classes", "Elite structure"],
+    eliteItems: ["complete signals", "Typically 1 to 3 signals per trading day", "entry, target, and stop defined", "market analysis", "Forex", "gold", "oil", "indices", "crypto", "institutional reading", "closed community", "recorded Ant-level classes", "recorded Wolf-level classes", "recorded Harpy-level classes", "Elite structure"],
     packagesEyebrow: "Packages",
     packagesTitle: "Elite Access",
     packagesText: "Choose your package to access 100% of signals, the exclusive group, market analysis, recorded classes, and Harpy-level content inside Varejo Investidor.",
@@ -174,7 +174,7 @@ const signalCopyByLocale = {
     howEyebrow: "WhatsApp",
     howTitle: "Cómo funcionan las señales enviadas por WhatsApp",
     howText: "Nuestro equipo acompaña los mercados globales y envía análisis y señales directamente por WhatsApp. Recibes la información de la operación y la ejecutas en tu propia cuenta.",
-    howItems: ["2 a 5 señales por día", "Envío directo por WhatsApp", "Entrada, objetivo y stop definidos", "Análisis y contexto de mercado"],
+    howItems: ["Habitualmente, de 1 a 3 señales por día de operación", "Envío directo por WhatsApp", "Entrada, objetivo y stop definidos", "Análisis y contexto de mercado"],
     scheduleEyebrow: "Horarios operativos",
     scheduleTitle: "Horarios operativos",
     scheduleText: "Las señales suelen enviarse durante los principales períodos de liquidez del mercado, entre las 8h y las 15h, y también entre las 21h y las 00h, horario de Brasilia.",
@@ -203,7 +203,7 @@ const signalCopyByLocale = {
     eliteTitle: "Canal Elite Harpía",
     eliteStructure: "Estructura Elite",
     eliteButton: "Entrar al Elite",
-    eliteItems: ["señales completas", "2 a 5 señales por día", "entrada, objetivo y stop definidos", "análisis de mercado", "Forex", "oro", "petróleo", "índices", "cripto", "lectura institucional", "comunidad cerrada", "clases grabadas nivel Hormiga", "clases grabadas nivel Lobo", "clases grabadas nivel Harpía", "estructura Elite"],
+    eliteItems: ["señales completas", "Habitualmente, de 1 a 3 señales por día de operación", "entrada, objetivo y stop definidos", "análisis de mercado", "Forex", "oro", "petróleo", "índices", "cripto", "lectura institucional", "comunidad cerrada", "clases grabadas nivel Hormiga", "clases grabadas nivel Lobo", "clases grabadas nivel Harpía", "estructura Elite"],
     packagesEyebrow: "Paquetes",
     packagesTitle: "Acceso al Elite",
     packagesText: "Elige tu paquete para acceder al 100% de las señales, grupo exclusivo, análisis, clases grabadas y contenido nivel Harpía dentro de Varejo Investidor.",
@@ -217,7 +217,7 @@ const signalCopyByLocale = {
     howTitle: "Comment fonctionnent les signaux envoyés sur WhatsApp",
     howText:
       "Notre équipe suit les marchés mondiaux et envoie analyses et signaux directement sur WhatsApp. Vous recevez les informations de l'opération et l'exécutez sur votre propre compte.",
-    howItems: ["2 à 5 signaux par jour", "Envoi direct sur WhatsApp", "Entrée, objectif et stop définis", "Analyse de marché et contexte"],
+    howItems: ["Généralement 1 à 3 signaux par jour de trading", "Envoi direct sur WhatsApp", "Entrée, objectif et stop définis", "Analyse de marché et contexte"],
     scheduleEyebrow: "Horaires d'envoi",
     scheduleTitle: "Horaires d'envoi",
     scheduleText:
@@ -250,7 +250,7 @@ const signalCopyByLocale = {
     eliteButton: "Rejoindre Elite",
     eliteItems: [
       "signaux complets",
-      "2 à 5 signaux par jour",
+      "Généralement 1 à 3 signaux par jour de trading",
       "entrée, objectif et stop définis",
       "analyses de marché",
       "Forex",
@@ -279,7 +279,7 @@ const signalCopyByLocale = {
     howTitle: "So funktionieren Signale auf WhatsApp",
     howText:
       "Unser Team verfolgt die globalen Märkte und sendet Analysen und Signale direkt per WhatsApp. Sie erhalten die Trade-Infos und führen sie auf Ihrem eigenen Konto aus.",
-    howItems: ["2 bis 5 Signale pro Tag", "Direkt per WhatsApp", "Einstieg, Ziel und Stop definiert", "Marktanalyse und Kontext"],
+    howItems: ["In der Regel 1 bis 3 Signale pro Handelstag", "Direkt per WhatsApp", "Einstieg, Ziel und Stop definiert", "Marktanalyse und Kontext"],
     scheduleEyebrow: "Sendezeiten",
     scheduleTitle: "Sendezeiten",
     scheduleText:
@@ -312,7 +312,7 @@ const signalCopyByLocale = {
     eliteButton: "Elite beitreten",
     eliteItems: [
       "vollständige Signale",
-      "2 bis 5 Signale pro Tag",
+      "In der Regel 1 bis 3 Signale pro Handelstag",
       "Einstieg, Ziel und Stop",
       "Marktanalyse",
       "Forex",
@@ -340,7 +340,7 @@ const signalCopyByLocale = {
     howTitle: "Come funzionano i segnali inviati su WhatsApp",
     howText:
       "Il nostro team segue i mercati globali e invia analisi e segnali direttamente su WhatsApp. Ricevi le informazioni dell'operazione e le esegui sul tuo conto.",
-    howItems: ["2-5 segnali al giorno", "Invio diretto su WhatsApp", "Ingresso, obiettivo e stop definiti", "Analisi e contesto di mercato"],
+    howItems: ["Di norma da 1 a 3 segnali per giornata operativa", "Invio diretto su WhatsApp", "Ingresso, obiettivo e stop definiti", "Analisi e contesto di mercato"],
     scheduleEyebrow: "Orari di invio",
     scheduleTitle: "Orari di invio",
     scheduleText:
@@ -373,7 +373,7 @@ const signalCopyByLocale = {
     eliteButton: "Entra in Elite",
     eliteItems: [
       "segnali completi",
-      "2-5 segnali al giorno",
+      "Di norma da 1 a 3 segnali per giornata operativa",
       "ingresso, obiettivo e stop",
       "analisi di mercato",
       "Forex",
@@ -401,7 +401,7 @@ const signalCopyByLocale = {
     howTitle: "Cara kerja sinyal yang dikirim lewat WhatsApp",
     howText:
       "Tim kami memantau pasar global dan mengirim analisis serta sinyal langsung ke WhatsApp. Anda menerima informasi trading dan mengeksekusinya di akun sendiri.",
-    howItems: ["2–5 sinyal per hari", "Pengiriman langsung WhatsApp", "Entry, target, dan stop ditetapkan", "Analisis pasar dan konteks"],
+    howItems: ["Biasanya 1–3 sinyal per hari perdagangan", "Pengiriman langsung WhatsApp", "Entry, target, dan stop ditetapkan", "Analisis pasar dan konteks"],
     scheduleEyebrow: "Jam pengiriman",
     scheduleTitle: "Jam pengiriman sinyal",
     scheduleText:
@@ -434,7 +434,7 @@ const signalCopyByLocale = {
     eliteButton: "Gabung Elite",
     eliteItems: [
       "sinyal lengkap",
-      "2–5 sinyal per hari",
+      "Biasanya 1–3 sinyal per hari perdagangan",
       "entry, target, stop",
       "analisis pasar",
       "Forex",
@@ -462,7 +462,7 @@ const signalCopyByLocale = {
     howTitle: "Cách hoạt động của tín hiệu gửi qua WhatsApp",
     howText:
       "Đội ngũ theo dõi thị trường toàn cầu và gửi phân tích cùng tín hiệu trực tiếp trên WhatsApp. Bạn nhận thông tin giao dịch và thực hiện trên tài khoản của mình.",
-    howItems: ["2–5 tín hiệu mỗi ngày", "Gửi trực tiếp qua WhatsApp", "Điểm vào, mục tiêu và stop đã xác định", "Phân tích thị trường và bối cảnh"],
+    howItems: ["Thông thường có 1–3 tín hiệu mỗi ngày giao dịch", "Gửi trực tiếp qua WhatsApp", "Điểm vào, mục tiêu và stop đã xác định", "Phân tích thị trường và bối cảnh"],
     scheduleEyebrow: "Giờ gửi",
     scheduleTitle: "Giờ gửi tín hiệu",
     scheduleText:
@@ -495,7 +495,7 @@ const signalCopyByLocale = {
     eliteButton: "Tham gia Elite",
     eliteItems: [
       "tín hiệu đầy đủ",
-      "2–5 tín hiệu mỗi ngày",
+      "Thông thường có 1–3 tín hiệu mỗi ngày giao dịch",
       "điểm vào, mục tiêu, stop",
       "phân tích thị trường",
       "Forex",
@@ -523,7 +523,7 @@ const signalCopyByLocale = {
     howTitle: "Jak działają sygnały wysyłane na WhatsApp",
     howText:
       "Nasz zespół śledzi rynki globalne i wysyła analizy oraz sygnały bezpośrednio na WhatsApp. Otrzymujesz informacje o transakcji i realizujesz ją na własnym koncie.",
-    howItems: ["2–5 sygnałów dziennie", "Wysyłka bezpośrednio na WhatsApp", "Wejście, cel i stop określone", "Analiza rynku i kontekst"],
+    howItems: ["Zwykle 1–3 sygnały na dzień handlowy", "Wysyłka bezpośrednio na WhatsApp", "Wejście, cel i stop określone", "Analiza rynku i kontekst"],
     scheduleEyebrow: "Godziny wysyłki",
     scheduleTitle: "Godziny wysyłki sygnałów",
     scheduleText:
@@ -556,7 +556,7 @@ const signalCopyByLocale = {
     eliteButton: "Dołącz do Elite",
     eliteItems: [
       "pełne sygnały",
-      "2–5 sygnałów dziennie",
+      "Zwykle 1–3 sygnały na dzień handlowy",
       "wejście, cel i stop",
       "analiza rynku",
       "Forex",
@@ -584,7 +584,7 @@ const signalCopyByLocale = {
     howTitle: "سیگنال‌های ارسالی در واتساپ چگونه کار می‌کنند",
     howText:
       "تیم ما بازارهای جهانی را دنبال می‌کند و تحلیل و سیگنال را مستقیماً در واتساپ ارسال می‌کند. اطلاعات معامله را دریافت می‌کنید و در حساب خود اجرا می‌کنید.",
-    howItems: ["۲ تا ۵ سیگنال در روز", "ارسال مستقیم در واتساپ", "ورود، هدف و حد ضرر مشخص", "تحلیل بازار و زمینه"],
+    howItems: ["معمولاً ۱ تا ۳ سیگنال در هر روز معاملاتی", "ارسال مستقیم در واتساپ", "ورود، هدف و حد ضرر مشخص", "تحلیل بازار و زمینه"],
     scheduleEyebrow: "زمان ارسال",
     scheduleTitle: "زمان ارسال سیگنال",
     scheduleText:
@@ -617,7 +617,7 @@ const signalCopyByLocale = {
     eliteButton: "عضویت در Elite",
     eliteItems: [
       "سیگنال کامل",
-      "۲ تا ۵ سیگنال در روز",
+      "معمولاً ۱ تا ۳ سیگنال در هر روز معاملاتی",
       "ورود، هدف و حد ضرر",
       "تحلیل بازار",
       "فوركس",
@@ -645,7 +645,7 @@ const signalCopyByLocale = {
     howTitle: "WhatsApp پر بھیجے گئے سگنلز کیسے کام کرتے ہیں",
     howText:
       "ہماری ٹیم عالمی مارکیٹس کی نگرانی کرتی ہے اور تجزیہ و سگنلز براہ راست WhatsApp پر بھیجتی ہے۔ آپ کو ٹریڈ کی معلومات ملتی ہے اور آپ اپنے اکاؤنٹ میں عمل درآمد کرتے ہیں۔",
-    howItems: ["روزانہ 2 سے 5 سگنلز", "براہ راست WhatsApp ڈیلیوری", "انٹری، ہدف اور اسٹاپ طے", "مارکیٹ تجزیہ اور سیاق"],
+    howItems: ["عموماً ہر تجارتی دن 1 سے 3 سگنلز", "براہ راست WhatsApp ڈیلیوری", "انٹری، ہدف اور اسٹاپ طے", "مارکیٹ تجزیہ اور سیاق"],
     scheduleEyebrow: "بھیجنے کا وقت",
     scheduleTitle: "سگنل بھیجنے کا وقت",
     scheduleText:
@@ -678,7 +678,7 @@ const signalCopyByLocale = {
     eliteButton: "Elite میں شامل ہوں",
     eliteItems: [
       "مکمل سگنلز",
-      "روزانہ 2–5 سگنلز",
+      "عموماً ہر تجارتی دن 1 سے 3 سگنلز",
       "انٹری، ہدف، اسٹاپ",
       "مارکیٹ تجزیہ",
       "Forex",
@@ -705,7 +705,7 @@ const signalCopyByLocale = {
     howEyebrow: "WhatsApp",
     howTitle: "WhatsApp 交易信号如何运作",
     howText: "团队跟踪全球市场，通过 WhatsApp 直接发送分析与信号。您收到交易信息后在自己的账户执行。",
-    howItems: ["每天 2–5 条信号", "WhatsApp 直送", "明确入场、目标与止损", "市场分析与背景"],
+    howItems: ["通常每个交易日有 1–3 条信号", "WhatsApp 直送", "明确入场、目标与止损", "市场分析与背景"],
     scheduleEyebrow: "发送时段",
     scheduleTitle: "信号发送时间",
     scheduleText: "信号通常在巴西利亚时间 8:00–15:00 与 21:00–24:00 的主要流动性窗口发送。",
@@ -736,7 +736,7 @@ const signalCopyByLocale = {
     eliteButton: "加入 Elite",
     eliteItems: [
       "完整信号",
-      "每天 2–5 条",
+      "通常每个交易日有 1–3 条信号",
       "入场、目标、止损",
       "市场分析",
       "Forex",
@@ -764,7 +764,7 @@ const signalCopyByLocale = {
     howTitle: "Paano gumagana ang mga signal sa WhatsApp",
     howText:
       "Sinusubaybayan ng team ang global markets at nagpapadala ng analysis at signals direkta sa WhatsApp. Matatanggap mo ang trade info at i-e-execute mo sa sariling account.",
-    howItems: ["2 hanggang 5 signal bawat araw", "Direktang delivery sa WhatsApp", "Entry, target, at stop na naka-define", "Market analysis at konteksto"],
+    howItems: ["Karaniwang 1 hanggang 3 signal sa bawat araw ng trading", "Direktang delivery sa WhatsApp", "Entry, target, at stop na naka-define", "Market analysis at konteksto"],
     scheduleEyebrow: "Oras ng pagpapadala",
     scheduleTitle: "Iskedyul ng signals",
     scheduleText:
@@ -797,7 +797,7 @@ const signalCopyByLocale = {
     eliteButton: "Sumali sa Elite",
     eliteItems: [
       "kumpletong signals",
-      "2–5 signals bawat araw",
+      "Karaniwang 1 hanggang 3 signal sa bawat araw ng trading",
       "entry, target, stop",
       "market analysis",
       "Forex",
@@ -825,7 +825,7 @@ const signalCopyByLocale = {
     howTitle: "Как работают сигналы в WhatsApp",
     howText:
       "Команда отслеживает мировые рынки и отправляет аналитику и сигналы прямо в WhatsApp. Вы получаете данные сделки и исполняете её на своём счёте.",
-    howItems: ["2–5 сигналов в день", "Прямая доставка в WhatsApp", "Вход, цель и стоп заданы", "Аналитика и контекст рынка"],
+    howItems: ["Обычно от 1 до 3 сигналов за торговый день", "Прямая доставка в WhatsApp", "Вход, цель и стоп заданы", "Аналитика и контекст рынка"],
     scheduleEyebrow: "Время отправки",
     scheduleTitle: "Расписание сигналов",
     scheduleText:
@@ -858,7 +858,7 @@ const signalCopyByLocale = {
     eliteButton: "Войти в Elite",
     eliteItems: [
       "полные сигналы",
-      "2–5 сигналов в день",
+      "Обычно от 1 до 3 сигналов за торговый день",
       "вход, цель, стоп",
       "анализ рынка",
       "Forex",
@@ -886,7 +886,7 @@ const signalCopyByLocale = {
     howTitle: "WhatsApp-এ পাঠানো সিগন্যাল কীভাবে কাজ করে",
     howText:
       "আমাদের দল বৈশ্বিক মার্কেট পর্যবেক্ষণ করে এবং বিশ্লেষণ ও সিগন্যাল সরাসরি WhatsApp-এ পাঠায়। আপনি ট্রেডের তথ্য পান এবং নিজের অ্যাকাউন্টে বাস্তবায়ন করেন।",
-    howItems: ["প্রতিদিন ২–৫টি সিগন্যাল", "সরাসরি WhatsApp ডেলিভারি", "এন্ট্রি, টার্গেট ও স্টপ নির্ধারিত", "মার্কেট বিশ্লেষণ ও প্রসঙ্গ"],
+    howItems: ["সাধারণত প্রতি ট্রেডিং দিনে ১–৩টি সিগন্যাল", "সরাসরি WhatsApp ডেলিভারি", "এন্ট্রি, টার্গেট ও স্টপ নির্ধারিত", "মার্কেট বিশ্লেষণ ও প্রসঙ্গ"],
     scheduleEyebrow: "পাঠানোর সময়",
     scheduleTitle: "সিগন্যাল পাঠানোর সময়",
     scheduleText:
@@ -919,7 +919,7 @@ const signalCopyByLocale = {
     eliteButton: "Elite-এ যোগ দিন",
     eliteItems: [
       "সম্পূর্ণ সিগন্যাল",
-      "প্রতিদিন ২–৫টি",
+      "সাধারণত প্রতি ট্রেডিং দিনে ১–৩টি সিগন্যাল",
       "এন্ট্রি, টার্গেট, স্টপ",
       "মার্কেট বিশ্লেষণ",
       "Forex",
@@ -947,7 +947,7 @@ const signalCopyByLocale = {
     howTitle: "สัญญาณที่ส่งผ่าน WhatsApp ทำงานอย่างไร",
     howText:
       "ทีมของเราติดตามตลาดโลกและส่งบทวิเคราะห์พร้อมสัญญาณไปยัง WhatsApp โดยตรง คุณได้รับข้อมูลการเทรดและดำเนินการในบัญชีของคุณเอง",
-    howItems: ["วันละ 2–5 สัญญาณ", "ส่งตรงผ่าน WhatsApp", "จุดเข้า เป้าหมาย และสต็อปชัดเจน", "บทวิเคราะห์และบริบทตลาด"],
+    howItems: ["โดยปกติ 1–3 สัญญาณต่อวันซื้อขาย", "ส่งตรงผ่าน WhatsApp", "จุดเข้า เป้าหมาย และสต็อปชัดเจน", "บทวิเคราะห์และบริบทตลาด"],
     scheduleEyebrow: "ช่วงเวลาส่ง",
     scheduleTitle: "ช่วงเวลาส่งสัญญาณ",
     scheduleText:
@@ -980,7 +980,7 @@ const signalCopyByLocale = {
     eliteButton: "เข้าร่วม Elite",
     eliteItems: [
       "สัญญาณครบ",
-      "วันละ 2–5 สัญญาณ",
+      "โดยปกติ 1–3 สัญญาณต่อวันซื้อขาย",
       "จุดเข้า เป้าหมาย สต็อป",
       "วิเคราะห์ตลาด",
       "Forex",
@@ -1008,7 +1008,7 @@ const signalCopyByLocale = {
     howTitle: "WhatsApp으로 전달되는 신호의 작동 방식",
     howText:
       "팀이 글로벌 시장을 추적하고 분석과 신호를 WhatsApp으로 직접 보냅니다. 거래 정보를 받아 본인 계좌에서 실행합니다.",
-    howItems: ["하루 2–5개 신호", "WhatsApp 직접 전달", "진입·목표·손절 명시", "시장 분석과 맥락"],
+    howItems: ["보통 거래일당 신호 1–3개", "WhatsApp 직접 전달", "진입·목표·손절 명시", "시장 분석과 맥락"],
     scheduleEyebrow: "발송 시간",
     scheduleTitle: "신호 발송 시간",
     scheduleText:
@@ -1041,7 +1041,7 @@ const signalCopyByLocale = {
     eliteButton: "Elite 참여",
     eliteItems: [
       "전체 신호",
-      "하루 2–5개",
+      "보통 거래일당 신호 1–3개",
       "진입·목표·손절",
       "시장 분석",
       "Forex",
@@ -1068,7 +1068,7 @@ const signalCopyByLocale = {
     howEyebrow: "قناة النخبة",
     howTitle: "كيف تعمل قناة النخبة",
     howText: "تقدم قناة النخبة عمليات مباشرة منظمة عبر واتساب مع سياق تشغيلي وإدارة مخاطر.",
-    howItems: ["2 إلى 5 إشارات يوميا", "إرسال مباشر عبر واتساب", "دخول وهدف ووقف محددة", "سياق تشغيلي وقراءة للسوق"],
+    howItems: ["عادةً من 1 إلى 3 إشارات في يوم التداول", "إرسال مباشر عبر واتساب", "دخول وهدف ووقف محددة", "سياق تشغيلي وقراءة للسوق"],
     scheduleEyebrow: "أوقات التشغيل",
     scheduleTitle: "أوقات التشغيل",
     scheduleText: "ترسل الإشارات غالبا خلال فترات السيولة الرئيسية في السوق، من 8 صباحا إلى 3 مساء، وكذلك من 9 مساء إلى منتصف الليل بتوقيت برازيليا.",
@@ -1097,7 +1097,7 @@ const signalCopyByLocale = {
     eliteTitle: "قناة Elite Harpy",
     eliteStructure: "هيكل النخبة",
     eliteButton: "انضم إلى النخبة",
-    eliteItems: ["إشارات كاملة", "2 إلى 5 إشارات يوميا", "عمليات منظمة", "سياق تشغيلي", "Forex", "ذهب", "نفط", "مؤشرات", "كريبتو", "قراءة مؤسسية", "مجتمع مغلق", "دروس النملة المسجلة", "دروس الذئب المسجلة", "دروس الهاربي المسجلة", "هيكل النخبة"],
+    eliteItems: ["إشارات كاملة", "عادةً من 1 إلى 3 إشارات في يوم التداول", "عمليات منظمة", "سياق تشغيلي", "Forex", "ذهب", "نفط", "مؤشرات", "كريبتو", "قراءة مؤسسية", "مجتمع مغلق", "دروس النملة المسجلة", "دروس الذئب المسجلة", "دروس الهاربي المسجلة", "هيكل النخبة"],
     packagesEyebrow: "الباقات",
     packagesTitle: "وصول النخبة",
     packagesText: "اختر باقتك للوصول إلى 100% من الإشارات، المجموعة الحصرية، التحليلات، الدروس المسجلة ومحتوى مستوى الهاربي.",
@@ -1110,7 +1110,7 @@ const signalCopyByLocale = {
     howEyebrow: "ערוץ Elite",
     howTitle: "איך הסיגנלים ב-WhatsApp עובדים",
     howText: "הצוות שלנו עוקב אחרי השווקים הגלובליים ושולח ניתוח וסיגנלים ישירות ב-WhatsApp. אתם מקבלים את פרטי העסקה ומבצעים בחשבון שלכם.",
-    howItems: ["2 עד 5 סיגנלים ביום", "משלוח ישיר ב-WhatsApp", "כניסה, יעד וסטופ מוגדרים", "ניתוח שוק והקשר תפעולי"],
+    howItems: ["בדרך כלל 1 עד 3 סיגנלים ביום מסחר", "משלוח ישיר ב-WhatsApp", "כניסה, יעד וסטופ מוגדרים", "ניתוח שוק והקשר תפעולי"],
     scheduleEyebrow: "שעות מסחר",
     scheduleTitle: "שעות שליחה",
     scheduleText: "הסיגנלים נשלחים בדרך כלל בחלונות הנזילות המרכזיים בשוק, בין 08:00 ל-15:00 ובין 21:00 ל-00:00 בשעון ברזília.",
@@ -1139,7 +1139,7 @@ const signalCopyByLocale = {
     eliteTitle: "ערוץ Elite Harpia",
     eliteStructure: "מבנה Elite",
     eliteButton: "הצטרפו ל-Elite",
-    eliteItems: ["סיגנלים מלאים", "2-5 סיגנלים ביום", "כניסה, יעד וסטופ", "ניתוח שוק", "Forex", "זהב", "נפט", "מדדים", "קריפטו", "קריאה מוסדית", "קהילה סגורה", "שיעורים מוקלטים Formiga", "שיעורים מוקלטים Lobo", "שיעורים מוקלטים Harpia", "מבנה Elite"],
+    eliteItems: ["סיגנלים מלאים", "בדרך כלל 1 עד 3 סיגנלים ביום מסחר", "כניסה, יעד וסטופ", "ניתוח שוק", "Forex", "זהב", "נפט", "מדדים", "קריפטו", "קריאה מוסדית", "קהילה סגורה", "שיעורים מוקלטים Formiga", "שיעורים מוקלטים Lobo", "שיעורים מוקלטים Harpia", "מבנה Elite"],
     packagesEyebrow: "חבילות",
     packagesTitle: "גישה ל-Elite",
     packagesText: "בחרו חבילה לגישה ל-100% מהסיגנלים, קבוצה בלעדית, ניתוחים, שיעורים מוקלטים ותוכן ברמת Harpia.",
@@ -1152,7 +1152,7 @@ const signalCopyByLocale = {
     howEyebrow: "WhatsApp",
     howTitle: "WhatsApp üzerinden gönderilen sinyaller nasıl çalışır",
     howText: "Ekibimiz küresel piyasaları takip eder ve analizleri ve sinyalleri doğrudan WhatsApp üzerinden gönderir. İşlem bilgilerini alır ve kendi hesabınızda uygularsınız.",
-    howItems: ["Günde 2 ila 5 sinyal", "Doğrudan WhatsApp gönderimi", "Giriş, hedef ve stop belirlenmiş", "Piyasa analizi ve bağlamı"],
+    howItems: ["Genellikle işlem günü başına 1 ila 3 sinyal", "Doğrudan WhatsApp gönderimi", "Giriş, hedef ve stop belirlenmiş", "Piyasa analizi ve bağlamı"],
     scheduleEyebrow: "İşlem saatleri",
     scheduleTitle: "İşlem saatleri",
     scheduleText: "Sinyaller genellikle piyasanın ana likidite dönemlerinde, Brasília saatine göre 08:00-15:00 ve 21:00-00:00 arasında gönderilir.",
@@ -1181,7 +1181,7 @@ const signalCopyByLocale = {
     eliteTitle: "Elite Harpia Kanalı",
     eliteStructure: "Elite Yapı",
     eliteButton: "Elite'e katıl",
-    eliteItems: ["tam sinyaller", "günde 2 ila 5 sinyal", "giriş, hedef ve stop belirlenmiş", "piyasa analizi", "Forex", "altın", "petrol", "endeksler", "kripto", "kurumsal okuma", "kapalı topluluk", "Karınca seviyesi kayıtlı dersler", "Kurt seviyesi kayıtlı dersler", "Harpia seviyesi kayıtlı dersler", "Elite yapı"],
+    eliteItems: ["tam sinyaller", "Genellikle işlem günü başına 1 ila 3 sinyal", "giriş, hedef ve stop belirlenmiş", "piyasa analizi", "Forex", "altın", "petrol", "endeksler", "kripto", "kurumsal okuma", "kapalı topluluk", "Karınca seviyesi kayıtlı dersler", "Kurt seviyesi kayıtlı dersler", "Harpia seviyesi kayıtlı dersler", "Elite yapı"],
     packagesEyebrow: "Paketler",
     packagesTitle: "Elite Erişim",
     packagesText: "Sinyallerin %100'üne, özel gruba, piyasa analizlerine, kayıtlı derslere ve Harpia seviyesi içeriğe erişmek için paketini seç.",
@@ -1195,7 +1195,7 @@ const signalCopyByLocale = {
     howTitle: "WhatsAppで届くシグナルの仕組み",
     howText:
       "チームが世界市場を追跡し、分析とシグナルをWhatsAppで直接お届けします。取引情報を受け取り、ご自身の口座で実行できます。",
-    howItems: ["1日2〜5件のシグナル", "WhatsAppへ直接配信", "エントリー・目標・ストップを明示", "市場分析と背景"],
+    howItems: ["通常、取引日あたり1〜3件のシグナル", "WhatsAppへ直接配信", "エントリー・目標・ストップを明示", "市場分析と背景"],
     scheduleEyebrow: "配信時間",
     scheduleTitle: "配信スケジュール",
     scheduleText:
@@ -1250,7 +1250,7 @@ const signalCopyByLocale = {
     eliteButton: "Eliteに参加",
     eliteItems: [
       "フルシグナル",
-      "1日2〜5件",
+      "通常、取引日あたり1〜3件のシグナル",
       "エントリー・目標・ストップ",
       "市場分析",
       "Forex",
@@ -1286,7 +1286,7 @@ const signalCopyByLocale = {
     howTitle: "WhatsApp पर भेजे गए सिग्नल कैसे काम करते हैं",
     howText:
       "हमारी टीम वैश्विक बाजारों का अनुसरण करती है और विश्लेषण व सिग्नल सीधे WhatsApp पर भेजती है। आप ट्रेड जानकारी पाकर अपने खाते में निष्पादित करते हैं।",
-    howItems: ["दिन में 2–5 सिग्नल", "सीधे WhatsApp डिलीवरी", "एंट्री, लक्ष्य और स्टॉप तय", "बाजार विश्लेषण और संदर्भ"],
+    howItems: ["आमतौर पर हर कारोबारी दिन 1 से 3 सिग्नल", "सीधे WhatsApp डिलीवरी", "एंट्री, लक्ष्य और स्टॉप तय", "बाजार विश्लेषण और संदर्भ"],
     scheduleEyebrow: "भेजने का समय",
     scheduleTitle: "सिग्नल भेजने का समय",
     scheduleText:
@@ -1333,7 +1333,7 @@ const signalCopyByLocale = {
     eliteButton: "एलीट में प्रवेश करें",
     eliteItems: [
       "पूर्ण सिग्नल",
-      "दिन में 2–5 सिग्नल",
+      "आमतौर पर हर कारोबारी दिन 1 से 3 सिग्नल",
       "एंट्री, लक्ष्य, स्टॉप तय",
       "बाजार विश्लेषण",
       "Forex",
