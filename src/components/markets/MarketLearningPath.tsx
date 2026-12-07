@@ -41,7 +41,7 @@ function stepLabel(index: number, title: string, locale: Locale): string {
   return locale === "pt" ? "Aprofunde" : locale === "es" ? "Profundiza" : "Go deeper";
 }
 
-export function MarketLearningPath({ sections, locale }: { sections: InstitutionalSection[]; locale: Locale }) {
+export function MarketLearningPath({ sections, locale }: { sections: Pick<InstitutionalSection, "id" | "title">[]; locale: Locale }) {
   const copy = pathCopy(locale);
   const steps = sections.slice(0, 6).map((s, i) => ({
     id: s.id,

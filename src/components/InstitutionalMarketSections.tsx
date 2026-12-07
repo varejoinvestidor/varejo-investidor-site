@@ -72,6 +72,8 @@ const editorialMarketArt = {
   commodities: { src: "/mercados/editorial/commodities-v1.webp", alt: ["Formiga observa trigo, cobre e um contêiner de carga", "Formiga examines wheat, copper and a cargo container", "Formiga examina trigo, cobre y un contenedor de carga"] },
   ouro: { src: "/mercados/editorial/ouro-v1.webp", alt: ["Harpia analisa barras de ouro", "Harpia examines gold bars", "Harpia analiza barras de oro"] },
   petroleo: { src: "/mercados/editorial/petroleo-v1.webp", alt: ["Lobo observa barris de petróleo, uma refinaria e um petroleiro", "Lobo examines oil barrels, a refinery and a tanker", "Lobo analiza barriles de petróleo, una refinería y un buque petrolero"] },
+  etfs: { src: "/mercados/editorial/etfs-v1.webp", alt: ["Harpia analisa duas carteiras de ETF com empresas em comum", "Harpia compares two ETF baskets with overlapping holdings", "Harpia compara dos carteras de ETF con empresas en común"] },
+  "fundos-imobiliarios": { src: "/mercados/editorial/fundos-imobiliarios-v1.webp", alt: ["Lobo estuda uma maquete com galpão logístico, edifício comercial e centro de compras", "Lobo studies a model with a logistics warehouse, office building, and shopping center", "Lobo estudia una maqueta con un almacén, un edificio de oficinas y un centro comercial"] },
 } as const;
 
 export function hasEditorialMarketArt(slug: MarketSlug): slug is keyof typeof editorialMarketArt {
@@ -84,7 +86,7 @@ export function CommodityReadingPanel({ content }: { content: CommodityReadingCo
       <div className="market-reading-grid mx-auto grid max-w-7xl gap-7 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
           <p className="market-editorial-kicker"><span aria-hidden="true" /> {content.eyebrow}</p>
-          <h2 id="market-worked-case" className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">{content.title}</h2>
+          <h2 id="market-worked-case" className="scroll-mt-28 mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">{content.title}</h2>
           <h3 className="mt-5 text-xl font-bold">{content.caseTitle}</h3>
           <p className="mt-3 leading-7">{content.scenario}</p>
           <p className="market-reading-summary mt-5 p-4 font-semibold leading-7">{content.takeaway}</p>
@@ -106,33 +108,44 @@ export function CommodityReadingPanel({ content }: { content: CommodityReadingCo
   );
 }
 
-export function MarketInstitutionalHero({ page, locale }: { page: InstitutionalMarketPage; locale: Locale }) {
-  const art = hasEditorialMarketArt(page.slug) ? editorialMarketArt[page.slug] : null;
-  if (art) {
-    const language = locale === "pt" ? 0 : locale === "es" ? 2 : 1;
-    const firstTopic = page.sections[0];
-    return (
-      <section className="market-editorial-hero px-5 md:px-8">
-        <div className="mx-auto grid max-w-7xl min-w-0 items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-          <div className="min-w-0">
-            <p className="market-editorial-kicker">
-              <span aria-hidden="true" /> {["Biblioteca de Mercados", "Market Library", "Biblioteca de Mercados"][language]}
-            </p>
-            <h1>{page.hero.title}</h1>
-            <p className="market-editorial-lead">{page.hero.subtitle}</p>
-            {firstTopic ? (
-              <a className="market-editorial-start" href={`#${firstTopic.id}`}>
-                {["Começar pelo básico", "Start with the basics", "Empezar por lo básico"][language]}
-              </a>
-            ) : null}
-          </div>
-          <figure className="market-editorial-art">
-            <Image src={art.src} alt={art.alt[language]} width={1240} height={827} priority
-              sizes="(min-width: 1280px) 650px, (min-width: 1024px) 52vw, 92vw" />
-          </figure>
+export function EditorialMarketHero({
+  slug, locale, title, subtitle, startId,
+}: {
+  slug: keyof typeof editorialMarketArt;
+  locale: Locale;
+  title: string;
+  subtitle: string;
+  startId?: string;
+}) {
+  const art = editorialMarketArt[slug];
+  const language = locale === "pt" ? 0 : locale === "es" ? 2 : 1;
+  return (
+    <section className="market-editorial-hero px-5 md:px-8">
+      <div className="mx-auto grid max-w-7xl min-w-0 items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+        <div className="min-w-0">
+          <p className="market-editorial-kicker">
+            <span aria-hidden="true" /> {["Biblioteca de Mercados", "Market Library", "Biblioteca de Mercados"][language]}
+          </p>
+          <h1>{title}</h1>
+          <p className="market-editorial-lead">{subtitle}</p>
+          {startId ? (
+            <a className="market-editorial-start" href={`#${startId}`}>
+              {["Começar pelo básico", "Start with the basics", "Empezar por lo básico"][language]}
+            </a>
+          ) : null}
         </div>
-      </section>
-    );
+        <figure className="market-editorial-art">
+          <Image src={art.src} alt={art.alt[language]} width={1240} height={827} priority
+            sizes="(min-width: 1280px) 650px, (min-width: 1024px) 52vw, 92vw" />
+        </figure>
+      </div>
+    </section>
+  );
+}
+
+export function MarketInstitutionalHero({ page, locale }: { page: InstitutionalMarketPage; locale: Locale }) {
+  if (hasEditorialMarketArt(page.slug)) {
+    return <EditorialMarketHero slug={page.slug} locale={locale} title={page.hero.title} subtitle={page.hero.subtitle} startId={page.sections[0]?.id} />;
   }
 
   return (
