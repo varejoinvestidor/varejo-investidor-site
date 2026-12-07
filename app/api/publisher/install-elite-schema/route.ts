@@ -10,11 +10,11 @@ export const maxDuration = 120;
 
 async function authorized(request: Request) {
   if (assertCronBearer(request)) return true;
-  const { profile } = await getPublisherSession();
-  return profile?.role === "admin" || profile?.role === "editor";
+  const { user, profile } = await getPublisherSession();
+  return Boolean(user) && profile?.role === "admin";
 }
 
-/** Aplica migrations Elite + recarrega cache PostgREST (CRON_SECRET ou sessão admin/editor). */
+/** Aplica migrations Elite + recarrega cache PostgREST (CRON_SECRET ou sessão de administrador). */
 export async function POST(request: Request) {
   if (!(await authorized(request))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

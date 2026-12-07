@@ -107,36 +107,34 @@ export async function invitePublisherUser(input: {
         email,
         password,
         email_confirm: true,
-        user_metadata: { role, full_name: fullName },
+        user_metadata: { full_name: fullName },
       });
       if (error) return { ok: false as const, error: error.message };
       userId = data.user.id;
     } else {
       const { data, error } = await service.auth.admin.inviteUserByEmail(email, {
         redirectTo: `${siteUrl}/auth/callback?next=/admin`,
-        data: { role, full_name: fullName },
+        data: { full_name: fullName },
       });
       if (error) return { ok: false as const, error: error.message };
       userId = data.user?.id;
     }
   }
 
-  if (userId) {
-    await service.from("profiles").upsert({
-      id: userId,
-      email,
-      full_name: fullName,
-      role,
-      invited_by: user?.id ?? null,
-    });
-  } else if (exists?.id) {
-    await service.from("profiles").upsert({
-      id: exists.id,
-      email,
-      full_name: fullName,
-      role,
-      invited_by: user?.id ?? null,
-    });
+  if (!userId) {
+    return { ok: false as const, error: "Não foi possível identificar a conta convidada." };
+  }
+
+  // Only this verified administrator action assigns Publisher permissions.
+  const { error: profileError } = await service.from("profiles").upsert({
+    id: userId,
+    email,
+    full_name: fullName,
+    role,
+    invited_by: user?.id ?? null,
+  }, { onConflict: "id" });
+  if (profileError) {
+    return { ok: false as const, error: "Conta identificada, mas o acesso ao Publisher não foi configurado. Tente novamente pelo painel." };
   }
 
   revalidatePath("/admin/usuarios");
