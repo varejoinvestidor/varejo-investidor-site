@@ -66,7 +66,7 @@ export function PublisherArticleView({
           <ul className="mt-5 space-y-3">
             {article.sources.map((source) => (
               <li key={source.url}>
-                <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">
+                <a href={source.url} target="_blank" rel="noopener noreferrer" className="article-content-link">
                   {source.label}
                 </a>
               </li>

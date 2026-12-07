@@ -241,3 +241,26 @@
     line-height: 1.02 !important;
   }
 }
+
+/* Inline citations and the Sources list, not promotional CTA or navigation. */
+.insight-article a.article-content-link,
+.insight-article a.article-content-link :where(span,strong,em,s,code) {
+  color: #8fc7ff !important;
+}
+html[data-site-theme="light"] .insight-article a.article-content-link,
+html[data-site-theme="light"] .insight-article a.article-content-link :where(span,strong,em,s,code) {
+  color: #0657a7 !important;
+}
+.insight-article a.article-content-link {
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  text-decoration-thickness: .075em;
+  overflow-wrap: anywhere;
+}
+.insight-article a.article-content-link:is(:hover,:focus-visible) {
+  text-decoration-thickness: .13em;
+}
+.insight-article a.article-content-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

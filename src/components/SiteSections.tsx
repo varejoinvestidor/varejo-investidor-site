@@ -1202,7 +1202,14 @@ export function SupportFooter({
             <div className="footer-support-block">
               <div>
                 <p className="footer-heading">{t.support.title}</p>
-                <p className="mt-3 max-w-xl text-sm leading-7 text-paper/[0.58]">{t.support.text}</p>
+                <a
+                  href={t.support.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-support-contact mt-2 inline-flex min-h-11 max-w-full items-center text-sm font-semibold leading-6"
+                >
+                  <bdi>{t.support.text}</bdi>
+                </a>
               </div>
               <a
                 href={t.support.link}

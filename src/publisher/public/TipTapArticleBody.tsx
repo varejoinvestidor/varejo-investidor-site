@@ -75,7 +75,7 @@ function renderText(node: TipTapNode, key: string): ReactNode {
       const href = safeUrl(mark.attrs?.href as string | undefined);
       if (href) {
         el = (
-          <a key={`${key}-l`} href={href} target="_blank" rel="noopener noreferrer nofollow" className="text-gold underline-offset-4 hover:underline">
+          <a key={`${key}-l`} href={href} target="_blank" rel="noopener noreferrer nofollow" className="article-content-link">
             {el}
           </a>
         );
