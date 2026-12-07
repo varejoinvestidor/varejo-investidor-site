@@ -21,6 +21,13 @@
     min-width: 0;
   }
 
+  .site-header .site-brand-tagline {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.2;
+    margin-top: 0.2rem;
+  }
+
   .site-header-menu > .nav-link {
     padding-inline: 0.58rem !important;
   }
@@ -76,5 +83,16 @@
 
   .site-search-trigger--header {
     display: inline-flex !important;
+  }
+}
+
+/* The monogram has fixed dimensions; its adjacent name is regular text. */
+@media (max-width: 1279px) {
+  .site-chrome .site-header .site-brand span.site-brand-name {
+    width: auto !important;
+    height: auto !important;
+    white-space: normal !important;
+    overflow-wrap: normal;
+    line-height: 1.1;
   }
 }

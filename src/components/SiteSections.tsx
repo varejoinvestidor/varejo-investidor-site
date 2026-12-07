@@ -479,8 +479,8 @@ export function SiteChrome({
           <a href={localizedHref("home")} className="site-brand group flex min-w-0 items-center gap-3">
             <span className="grid h-9 w-9 shrink-0 place-items-center border border-ink bg-ink text-xs font-bold text-paper sm:h-10 sm:w-10">VI</span>
             <span className="min-w-0 leading-tight">
-              <span className="block truncate font-serif text-lg sm:text-xl">Varejo Investidor</span>
-              <span className="hidden truncate text-[10px] uppercase tracking-[0.18em] text-ink/[0.45] xl:block">{brandTagline}</span>
+              <span className="site-brand-name block font-serif text-lg sm:text-xl">Varejo Investidor</span>
+              <span className="site-brand-tagline hidden text-[10px] uppercase tracking-[0.12em] text-ink/[0.45] xl:block">{brandTagline}</span>
             </span>
           </a>
 
