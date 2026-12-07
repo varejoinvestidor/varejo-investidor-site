@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { eliteFaqCategories, eliteFaqPt } from "../src/elite/faq/catalog";
+import { eliteFaqCategories } from "../src/elite/faq/catalog";
+import eliteFaqPt from "../src/elite/faq/pt.json";
 import { eliteLocalWindows } from "../src/elite/faq/time";
 
 test("Elite FAQ seed: 40 unique questions, eight topics and 12 priorities", () => {

@@ -1,5 +1,3 @@
-import portuguese from "./pt.json";
-
 export const ELITE_FAQ_PRODUCT = "elite";
 export const ELITE_FAQ_MAX_ANSWER = 600;
 export const eliteFaqCategories = [
@@ -25,10 +23,6 @@ export interface EliteFaqItem {
 export function isEliteFaqCategory(value: string): value is EliteFaqCategory {
   return eliteFaqCategories.some(({id}) => id === value);
 }
-export const eliteFaqPt: readonly EliteFaqItem[] = portuguese.map((item) => {
-  if (!isEliteFaqCategory(item.category)) throw new Error("Categoria inválida no FAQ Elite.");
-  return {...item, category: item.category};
-});
 export function normalizeFaqText(value: string) {
   return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
 }

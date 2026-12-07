@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { ELITE_FAQ_PRODUCT, eliteFaqPt, isEliteFaqCategory, type EliteFaqItem } from "../../../../src/elite/faq/catalog";
+import { ELITE_FAQ_PRODUCT, isEliteFaqCategory, type EliteFaqItem } from "../../../../src/elite/faq/catalog";
+import { eliteFaqPt } from "../../../../src/elite/faq/seed";
 import { createPublisherServiceClient } from "../../../../src/publisher/supabase/service";
 
 export const dynamic = "force-dynamic";
