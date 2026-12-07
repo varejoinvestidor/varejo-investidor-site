@@ -1,6 +1,14 @@
 import { expect, test } from "@playwright/test";
 
 const headings = {
+  fr: ["Quatre étapes pour évoluer financièrement", "Un cadre construit depuis 2018", "Notre méthode commence par la formation."],
+  de: ["Vier Schritte der finanziellen Entwicklung", "Seit 2018 aufgebaut", "Unsere Methode beginnt mit Bildung."],
+  it: ["Quattro tappe di crescita finanziaria", "Una struttura costruita dal 2018", "Il nostro metodo parte dalla formazione."],
+  ar: ["أربع مراحل للتطور المالي", "منظومة نبنيها منذ 2018", "منهجنا يبدأ بالتعلّم."],
+  fa: ["چهار مرحله برای پیشرفت مالی", "ساختاری که از سال ۲۰۱۸ شکل گرفته است", "روش ما با یادگیری آغاز می‌شود."],
+  hi: ["वित्तीय विकास की चार सीढ़ियाँ", "2018 से विकसित होती व्यवस्था", "हमारी पद्धति सीखने से शुरू होती है।"],
+  ur: ["مالی ترقی کے چار مرحلے", "2018 سے قائم ہوتا ہوا نظام", "ہمارا طریقہ سیکھنے سے شروع ہوتا ہے۔"],
+  bn: ["আর্থিক উন্নতির চার ধাপ", "২০১৮ সাল থেকে গড়ে ওঠা কাঠামো", "আমাদের পদ্ধতির শুরু শেখা দিয়ে।"],
   tr: ["Dört adımda finansal gelişim", "2018’den beri büyüyen bir yapı", "Yöntemimiz eğitimle başlar."],
   ru: ["Четыре этапа финансового развития", "Развиваемся с 2018 года", "Наша методика начинается с обучения."],
   id: ["Empat tahap perkembangan finansial", "Dibangun sejak 2018", "Metode kami dimulai dari pendidikan."],
@@ -45,6 +53,6 @@ for (const [locale, [journeyTitle, authorityTitle, educationTitle]] of Object.en
     for (const title of [journeyTitle, authorityTitle, educationTitle]) {
       await expect(cardGroup(title)).not.toContainText(/WEALTH JOURNEY|Starting point|Evolving investors|Explore (Elite|Select|Private)|signals sent|Structured education|Wealth support|View Formation/i);
     }
-    if (locale === "he") await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    if (["ar", "fa", "ur", "he"].includes(locale)) await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   });
 }
