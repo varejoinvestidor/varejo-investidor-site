@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { ELITE_LASTLINK_PLANS_PT } from "../../src/data/eliteLastlinkPricingPt";
+import { INSTITUTIONAL_CHARACTER_ART } from "../../src/data/institutionalCharacterArt";
 import { ElitePaymentCards } from "../../src/components/ElitePaymentCards";
 import { InstitutionalServiceCard } from "../../src/components/InstitutionalServiceCard";
 import {
@@ -729,10 +730,8 @@ export default function ServicesPage() {
             <div className="services-hero-glow" />
             <div className="services-hero-floor" />
             <Image
-              src="/characters/services-acordo.webp"
+              {...INSTITUTIONAL_CHARACTER_ART.servicesAgreement}
               alt={t.servicesPage.title}
-              width={1536}
-              height={1024}
               sizes="(min-width: 1280px) 50vw, (min-width: 1024px) 48vw, 96vw"
               priority
               className="services-hero-image"
@@ -1024,7 +1023,7 @@ export default function ServicesPage() {
               </div>
             </div>
             <div className="character-plate min-w-0">
-              <Image src="/characters/servicos-capacidade-original.png" alt="Capacidade operacional" width={1312} height={1199} unoptimized className="mx-auto h-auto w-auto max-w-full object-contain" />
+              <Image {...INSTITUTIONAL_CHARACTER_ART.research} alt="Capacidade operacional" sizes="(min-width: 1024px) 500px, 90vw" className="mx-auto h-auto w-auto max-w-full object-contain" />
             </div>
             </div>
 

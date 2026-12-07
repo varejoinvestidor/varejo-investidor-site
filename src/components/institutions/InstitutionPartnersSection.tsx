@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { InstitutionLogoCard } from "../private/InstitutionLogoCard";
 import { brazilInstitutionBrands, globalInstitutionBrands } from "../../data/institutionBrands";
+import { INSTITUTIONAL_CHARACTER_ART } from "../../data/institutionalCharacterArt";
 import { fadeUp } from "../SiteSections";
 
 type Props = {
@@ -32,10 +33,8 @@ export function InstitutionPartnersSection({ eyebrow, title, text, brazilLabel, 
             <p className="mt-6 text-base leading-8 text-paper/[0.68] md:text-lg">{text}</p>
           </div>
           <Image
-            src="/characters/home-instituicoes.webp"
+            {...INSTITUTIONAL_CHARACTER_ART.institutions}
             alt={title}
-            width={1536}
-            height={1024}
             sizes="(min-width: 1024px) 624px, 92vw"
             className="mx-auto block h-auto w-full max-w-[680px] object-contain"
           />

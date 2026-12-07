@@ -35,11 +35,13 @@ export function SiteThemeBoot() {
 export function useSiteThemeState() {
   const [pref, setPrefState] = useState<SiteThemePreference>("light");
   const [resolved, setResolved] = useState<SiteThemeResolved>("light");
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const current = readSiteThemePreference();
     setPrefState(current);
     setResolved(resolveSiteTheme(current));
+    setReady(true);
   }, []);
 
   const setPref = (next: SiteThemePreference) => {
@@ -49,5 +51,5 @@ export function useSiteThemeState() {
     setResolved(resolveSiteTheme(next));
   };
 
-  return { pref, resolved, setPref };
+  return { pref, resolved, ready, setPref };
 }

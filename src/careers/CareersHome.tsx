@@ -6,6 +6,7 @@ import { careersCopy } from "./copy";
 import { countryName, flagEmoji } from "./iso3166";
 import { filterJobs, pageWindow, type PublicJob } from "./logic";
 import { localizedPath } from "../i18n/routing";
+import { INSTITUTIONAL_CHARACTER_ART } from "../data/institutionalCharacterArt";
 
 type CountryOption = { code: string; name: string; flag: string };
 
@@ -123,7 +124,7 @@ export function CareersHome({
           </div>
           <div className="relative min-h-[280px]">
             <img
-              src="/characters/home-metodologia-trio.webp"
+              {...INSTITUTIONAL_CHARACTER_ART.trio}
               alt="Formiga, Lobo e Harpia"
               className="mx-auto w-full max-w-md object-contain"
             />

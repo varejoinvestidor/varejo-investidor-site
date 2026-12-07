@@ -317,3 +317,39 @@ html[data-site-theme="light"] [data-market-editorial="fundos-imobiliarios"] .mar
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
+
+/* A market name is the title, not a continuation of the category label. */
+a.market-explore-card,
+html[data-site-theme="light"] a.market-explore-card {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: start;
+  gap: .28rem;
+  min-height: 4.5rem;
+  padding: .75rem 1rem;
+  border-radius: .5rem;
+  text-align: start;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+a.market-explore-card .market-explore-eyebrow {
+  display: block;
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+a.market-explore-card .market-explore-title {
+  display: block;
+  max-width: 100%;
+  font-size: clamp(1.08rem, 4vw, 1.3rem);
+  font-weight: 750 !important;
+  line-height: 1.23;
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+}
+a.market-explore-card:focus-visible {
+  outline: 3px solid #8071b0;
+  outline-offset: 2px;
+}

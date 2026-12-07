@@ -537,27 +537,27 @@ html[data-site-theme="light"] input[type="checkbox"] {
   }
 }
 
-/* A página de idiomas permanece escura para a arte dos personagens, que tem fundo preto. */
-html[data-site-theme="light"] .language-gate,
-html[data-site-theme="light"] .language-gate section {
+/* Legacy treatment for other language-gate surfaces, not /idioma. */
+html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]),
+html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) section {
   background: #030303 !important;
   background-image: none !important;
   color: #f4f0e8 !important;
 }
 
-html[data-site-theme="light"] .language-gate h1,
-html[data-site-theme="light"] .language-gate h2,
-html[data-site-theme="light"] .language-gate p,
-html[data-site-theme="light"] .language-gate .font-serif {
+html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) h1,
+html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) h2,
+html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) p,
+html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) .font-serif {
   color: #f4f0e8 !important;
 }
 
-html[data-site-theme="light"] .language-gate .text-gold,
-html[data-site-theme="light"] .language-gate [class*="text-gold"] {
+html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) .text-gold,
+html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) [class*="text-gold"] {
   color: #e6c98a !important;
 }
 
-html[data-site-theme="light"] .language-gate .bg-ink {
+html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) .bg-ink {
   background-color: #0c0c0c !important;
   color: #e6c98a !important;
 }
@@ -1047,8 +1047,8 @@ html[data-site-theme="light"] .footer-link {
   html[data-site-theme="light"] .channel-split-copy,
   html[data-site-theme="light"] .education-levels-visual,
   html[data-site-theme="light"] .formation-character,
-  html[data-site-theme="light"] .language-gate,
-  html[data-site-theme="light"] .language-gate section {
+  html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]),
+  html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) section {
     background: #070707 !important;
     background-image: none !important;
     color: #f7f4ec !important;
@@ -1058,9 +1058,9 @@ html[data-site-theme="light"] .footer-link {
   html[data-site-theme="light"] .channel-split-banner p,
   html[data-site-theme="light"] .channel-split-banner span,
   html[data-site-theme="light"] .channel-split-subtitle,
-  html[data-site-theme="light"] .language-gate h1,
-  html[data-site-theme="light"] .language-gate h2,
-  html[data-site-theme="light"] .language-gate p {
+  html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) h1,
+  html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) h2,
+  html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) p {
     color: #f7f4ec !important;
   }
 

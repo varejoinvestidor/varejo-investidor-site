@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import { SiteThemeToggle } from "./SiteThemeToggle";
 import { LocaleFlagIcon } from "./LocaleFlagIcon";
 import { LANGUAGE_CATALOG, persistLanguageChoice } from "../i18n/languageCatalog";
 import { getLanguageGateBadgeForUi, getLanguageGateCopy } from "../i18n/languageGateCopy";
@@ -128,64 +129,65 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
   const suggestedEntry = LANGUAGE_CATALOG.find((item) => item.locale === suggested);
 
   return (
-    <main className="language-gate relative flex min-h-screen flex-col overflow-hidden bg-[#030303] text-[#f4f0e8]">
+    <main data-language-gate-screen className="language-gate relative flex min-h-screen flex-col overflow-hidden">
       <div className="language-gate-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
       <div className="language-gate-glow pointer-events-none absolute -left-32 top-20 h-96 w-96 rounded-full bg-gold/[0.08] blur-3xl" aria-hidden="true" />
       <div className="language-gate-glow pointer-events-none absolute -right-20 bottom-0 h-[28rem] w-[28rem] rounded-full bg-rise/[0.06] blur-3xl" aria-hidden="true" />
 
-      <header className="relative z-10 flex items-center justify-between px-6 py-8 md:px-12">
+      <header className="relative z-10 mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-5 md:px-12 md:py-7">
         <div className="flex items-center gap-3">
-          <span className="grid h-10 w-10 place-items-center border border-gold/30 bg-ink text-xs font-bold text-gold">VI</span>
+          <span className="language-gate-logo grid h-10 w-10 shrink-0 place-items-center border border-gold/30 bg-ink text-xs font-bold text-gold">VI</span>
           <div>
             <p className="font-serif text-xl tracking-[-0.03em]">Varejo Investidor</p>
-            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#f4f0e8]/45">{copy.platformTagline}</p>
+            <p className="language-gate-muted text-xs font-bold leading-5">{copy.platformTagline}</p>
           </div>
         </div>
-        <p className="hidden text-[10px] font-bold uppercase tracking-[0.22em] text-gold/80 md:block">
-          {getLanguageGateBadgeForUi(uiLocale)}
-        </p>
+        <div className="flex flex-wrap items-center gap-4">
+          <p className="language-gate-muted hidden text-xs font-semibold lg:block">{getLanguageGateBadgeForUi(uiLocale)}</p>
+          <SiteThemeToggle locale={uiLocale} variant="gate" />
+        </div>
       </header>
 
-      <section className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 gap-10 px-6 pb-16 md:grid-cols-[0.95fr_1.05fr] md:items-center md:px-12">
+      <section className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 gap-7 px-5 pb-14 md:grid-cols-[0.95fr_1.05fr] md:items-start md:gap-10 md:px-12">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduceMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="order-2 md:order-1"
+          className="min-w-0 md:pt-5"
         >
           <p className="text-xs font-bold uppercase tracking-[0.34em] text-gold">{copy.eyebrow}</p>
-          <h1 className="mt-5 text-balance font-serif text-4xl leading-[1.02] tracking-[-0.04em] md:text-6xl">{copy.title}</h1>
-          <p className="mt-5 max-w-md text-base leading-8 text-[#f4f0e8]/68">{copy.subtitle}</p>
+          <h1 className="mt-5 text-balance font-serif text-[clamp(2rem,6vw,3.55rem)] leading-[1.12] tracking-[-0.038em]">{copy.title}</h1>
+          <p className="language-gate-muted mt-4 max-w-md text-base leading-7">{copy.subtitle}</p>
 
-          <div className="mt-6 rounded-lg border border-gold/25 bg-gold/[0.06] px-4 py-3 text-sm leading-relaxed text-[#f4f0e8]/78">
+          <div className="language-gate-callout mt-5 rounded-lg border px-4 py-3 text-sm leading-relaxed">
             {hint}
           </div>
 
-          <p className="mt-4 text-sm text-[#f4f0e8]/52">
+          <p className="language-gate-muted mt-4 text-sm">
             {copy.suggestedLead}{" "}
             <span className="font-semibold text-gold">{languageName}</span>
-            <span className="text-[#f4f0e8]/40">. {copy.suggestedPending}</span>
+            <span className="language-gate-muted">. {copy.suggestedPending}</span>
           </p>
 
           {suggestedEntry ? (
             <button
               type="button"
               onClick={() => chooseLocale(suggested)}
-              className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded border border-gold/55 bg-gold px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-ink transition hover:bg-gold/90"
+              className="language-gate-continue mt-5 inline-flex min-h-[44px] items-center gap-2 rounded border border-gold/55 bg-gold px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-ink transition hover:bg-gold/90"
             >
               <LocaleFlagIcon locale={suggested} className="h-3.5 w-5 overflow-hidden rounded-[2px]" />
               {copy.continueIn(suggestedEntry.nativeName)}
             </button>
           ) : null}
 
-          <div className="language-gate-mascot-frame mt-10 hidden md:block">
+          <div className="language-gate-mascot-frame mt-7">
             <Image
-              src="/characters/trio-corporativo-home.webp"
-              alt="Formiga, Lobo e Harpia, personagens oficiais Varejo Investidor"
-              width={1536}
-              height={1024}
-              sizes="448px"
-              className="language-gate-mascot h-auto w-full max-w-md"
+              src="/banners/artes/trio-retrato-v2.webp"
+              alt=""
+              width={1120}
+              height={747}
+              sizes="(max-width: 767px) 272px, 448px"
+              className="language-gate-mascot mx-auto h-auto w-full max-w-[17rem] md:mx-0 md:max-w-md"
               priority
             />
           </div>
@@ -195,28 +197,10 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
           initial={reduceMotion ? false : { opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduceMotion ? 0 : 0.7, delay: reduceMotion ? 0 : 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="order-1 md:order-2"
+          className="min-w-0"
         >
-          <div className="language-gate-mobile-mascots mb-5 flex justify-center md:hidden">
-            <div className="relative w-full max-w-[17.5rem] sm:max-w-[19.5rem]">
-              <div className="pointer-events-none absolute inset-x-4 bottom-0 h-10 bg-gold/[0.08] blur-2xl" aria-hidden="true" />
-              <Image
-                src="/characters/trio-corporativo-home.webp"
-                alt="Formiga, Lobo e Harpia, personagens oficiais Varejo Investidor"
-                width={1536}
-                height={1024}
-                sizes="(max-width: 640px) 280px, 312px"
-                className="language-gate-mascot language-gate-mobile-mascots-image relative mx-auto h-auto w-full object-contain"
-                priority
-              />
-            </div>
-          </div>
-          <div
-            className="language-gate-panel border border-gold/[0.22] bg-[#050505]/90 p-4 shadow-premium backdrop-blur-md md:p-6"
-            role="list"
-            aria-label={copy.listAria}
-          >
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="language-gate-panel rounded-xl border p-3 md:p-5">
+            <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2" aria-label={copy.listAria}>
               {orderedCatalog.map((item, index) => {
                 const isSuggested = item.locale === suggested;
                 const isRtl = isRtlLocale(item.locale);
@@ -225,10 +209,9 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
                 const isHover = hovered === item.locale;
 
                 return (
+                  <li key={item.locale}>
                   <motion.button
-                    key={item.locale}
                     type="button"
-                    role="listitem"
                     initial={reduceMotion ? false : { opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: reduceMotion ? 0 : 0.35, delay: reduceMotion ? 0 : index * 0.02 }}
@@ -237,7 +220,8 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
                     onMouseLeave={() => setHovered(null)}
                     onFocus={() => setHovered(item.locale)}
                     onBlur={() => setHovered(null)}
-                    className={`language-gate-option group flex w-full items-center gap-3 border px-4 py-3 text-left transition ${
+                    data-suggested={isSuggested ? "true" : undefined}
+                    className={`language-gate-option group flex min-h-[56px] w-full items-center gap-3 rounded-md border px-3 py-2 text-start transition ${
                       isSuggested
                         ? "border-gold/55 bg-gold/[0.07]"
                         : "border-[#f4f0e8]/10 bg-[#f4f0e8]/[0.02] hover:border-gold/40 hover:bg-gold/[0.06]"
@@ -248,7 +232,7 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
                     <LocaleFlagIcon locale={item.locale} className="h-4 w-6 shrink-0 overflow-hidden rounded-[3px] shadow-[0_0_0_1px_rgba(255,255,255,0.12)]" />
                     <span className="min-w-0 flex-1">
                       <span className="language-gate-name-row flex flex-wrap items-center gap-2">
-                        <span className="language-gate-native-name block truncate font-serif text-lg tracking-[-0.02em]">
+                        <span className="language-gate-native-name block text-base font-bold leading-snug">
                           {item.nativeName}
                         </span>
                         {isSuggested ? (
@@ -257,7 +241,7 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
                           </span>
                         ) : null}
                       </span>
-                      <span className="mt-0.5 flex items-center gap-2 text-[11px] text-[#f4f0e8]/48">
+                      <span className="language-gate-muted mt-0.5 flex flex-wrap items-center gap-x-2 text-xs leading-5">
                         <span>{item.englishName}</span>
                         {tier ? (
                           <>
@@ -271,11 +255,12 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
                       {copy.enter}
                     </span>
                   </motion.button>
+                  </li>
                 );
               })}
-            </div>
+            </ul>
           </div>
-          <p className="mt-4 text-center text-[11px] leading-6 text-[#f4f0e8]/42 md:text-left">{copy.expandingNote}</p>
+          <p className="language-gate-muted mt-4 text-start text-xs leading-6">{copy.expandingNote}</p>
         </motion.div>
       </section>
     </main>

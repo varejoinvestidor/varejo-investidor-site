@@ -15,6 +15,7 @@ import {
 import { translations, type Locale } from "../i18n";
 import { isRtlLocale, localeToHtmlLang } from "../i18n/locales";
 import { normalizedEliteReports } from "../data/eliteReports";
+import { INSTITUTIONAL_CHARACTER_ART } from "../data/institutionalCharacterArt";
 import { ForexBrokerBannerWide } from "./ForexBrokerBannerWide";
 import { fxproButtonLabels, fxproLinks } from "../data/fxproLinks";
 import { eliteReportCopyJa } from "../data/eliteReportCopyJa";
@@ -1032,7 +1033,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
             </motion.div>
             <div>
               <div className="character-plate min-w-0">
-                <Image src="/characters/elite-historico-whatsapp-original.png" alt={copy.label} width={1536} height={1024} priority unoptimized className="mx-auto h-auto w-auto max-w-full object-contain" />
+                <Image {...INSTITUTIONAL_CHARACTER_ART.research} alt={copy.label} sizes="(min-width: 1024px) 580px, 90vw" priority className="mx-auto h-auto w-auto max-w-full object-contain" />
               </div>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {heroStats.map((stat) => (
