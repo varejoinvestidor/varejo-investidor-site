@@ -35,6 +35,11 @@ for (const [locale, [journeyTitle, authorityTitle, educationTitle]] of Object.en
     await expect(journey.locator(".level-card").nth(2)).toHaveAttribute("href", new RegExp(`/${locale}/select$`));
     await expect(journey.locator(".level-card").nth(3)).toHaveAttribute("href", new RegExp(`/${locale}/private$`));
     await expect(cardGroup(authorityTitle).locator("article")).toHaveCount(5);
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    const clipped = await journey.locator(".level-card :is(h3, p, span)").evaluateAll((items) =>
+      items.filter((item) => item.scrollWidth > item.clientWidth + 2).map((item) => item.textContent),
+    );
+    expect(clipped).toEqual([]);
     await expect(cardGroup(educationTitle).locator("a")).toHaveAttribute("href", new RegExp(`/${locale}/educacao$`));
 
     for (const title of [journeyTitle, authorityTitle, educationTitle]) {
