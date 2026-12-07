@@ -239,13 +239,13 @@ html[data-site-theme="light"] .whatsapp-channels-landing .whatsapp-journey-check
 
 /* /idioma supports the same permanent appearance preference as the rest of the site. */
 main[data-language-gate-screen] {
-  --gate-bg: #111318;
-  --gate-surface: #20242e;
-  --gate-option: #272d38;
-  --gate-ink: #f2f3f6;
-  --gate-muted: #ccd2df;
-  --gate-border: #596374;
-  --gate-accent: #dcc89a;
+  --gate-bg: var(--vi-night-background);
+  --gate-surface: var(--vi-night-panel);
+  --gate-option: var(--vi-night-control);
+  --gate-ink: var(--vi-night-text);
+  --gate-muted: var(--vi-night-muted);
+  --gate-border: var(--vi-night-border);
+  --gate-accent: var(--vi-night-accent);
   --gate-on-accent: #20190f;
   --gate-selected: #393224;
   background: var(--gate-bg) !important;

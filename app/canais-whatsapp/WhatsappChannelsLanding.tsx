@@ -1,11 +1,11 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { AdaptiveEditorialImage } from "../../src/components/AdaptiveEditorialImage";
+import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { LocaleFlagIcon } from "../../src/components/LocaleFlagIcon";
 import { SiteChrome, SupportFooter } from "../../src/components/SiteSections";
-import { FORMATION_TRACK_UI } from "../../src/data/formationPricing";
+
 import {
   whatsappChannels,
   whatsappGateUiCopy,
@@ -22,8 +22,8 @@ import { localizedPath } from "../../src/i18n/routing";
 import { ELITE_LASTLINK_URL, whatsappFormigaBenefits, whatsappJourneyCopy } from "../../src/data/whatsappJourney";
 
 const WHATSAPP_CHARACTER_IMAGES: Record<WhatsAppChannelLevel, string> = {
-  formiga: FORMATION_TRACK_UI.formiga.image,
-  lobo: FORMATION_TRACK_UI.lobo.image,
+  formiga: "/banners/artes/formiga-harpia-v2-dark.webp",
+  lobo: "/banners/artes/lobo-harpia-v2-dark.webp",
 };
 
 const STORAGE_KEY = "varejo_whatsapp_landing_language";
@@ -95,7 +95,7 @@ function ChannelCard({
       <div className="whatsapp-channel-card-body text-center">
         <span lang={lang} className="whatsapp-journey-badge">{isLobo ? "02" : "01"} · {journey.free}</span>
         <div className="whatsapp-channel-figure relative mx-auto w-full max-w-[10.5rem] sm:max-w-[13rem] lg:max-w-[14rem]">
-          <AdaptiveEditorialImage
+          <Image
             src={characterSrc}
             alt={levelCopy.title}
             width={640}
@@ -364,8 +364,8 @@ function EliteJourneyCard({ locale }: { locale: WhatsAppLandingLocale }) {
           </div>
           <p className="whatsapp-landing-muted mt-4 text-sm leading-6">{copy.risk}</p>
         </div>
-        <AdaptiveEditorialImage
-          src={FORMATION_TRACK_UI.harpia.image}
+        <Image
+          src="/banners/artes/elite-harpia-v2-dark.webp"
           alt="Harpia"
           width={640}
           height={420}
@@ -459,7 +459,7 @@ export default function WhatsAppChannelsLanding() {
       <main
         lang={localeToHtmlLang(chromeLocale)}
         dir={pageDir}
-        className={`language-gate whatsapp-channels-landing relative min-h-screen overflow-hidden bg-[#050505] text-white ${styles.main}`}
+        className={`whatsapp-channels-landing relative min-h-screen overflow-hidden bg-[#050505] text-white ${styles.main}`}
       >
       <div className="language-gate-grid pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
       <div className="language-gate-glow pointer-events-none absolute -left-32 top-16 h-96 w-96 rounded-full bg-gold/[0.08] blur-3xl" aria-hidden="true" />

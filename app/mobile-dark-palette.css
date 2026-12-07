@@ -1,0 +1,98 @@
+/* The dark language screen is the source palette for these mobile pages. */
+:root {
+  --vi-night-background: #111318;
+  --vi-night-panel: #20242e;
+  --vi-night-control: #272d38;
+  --vi-night-text: #f2f3f6;
+  --vi-night-muted: #ccd2df;
+  --vi-night-border: #596374;
+  --vi-night-accent: #dcc89a;
+}
+
+@media (max-width: 767px) {
+  html[data-site-theme="dark"] body:has(:is(.home-hero, .whatsapp-channels-landing, .signals-page, .elite-report-page)) {
+    background: var(--vi-night-background) !important;
+  }
+
+  html[data-site-theme="dark"] body:has(:is(.home-hero, .whatsapp-channels-landing, .signals-page, .elite-report-page)) :is(.site-header, .mobile-navigation-drawer, .institutional-footer),
+  html[data-site-theme="dark"] :is(main:has(> .home-hero), .whatsapp-channels-landing, .signals-page, .elite-report-page),
+  html[data-site-theme="dark"] :is(main:has(> .home-hero), .whatsapp-channels-landing, .signals-page, .elite-report-page) > section {
+    background: var(--vi-night-background) !important;
+    color: var(--vi-night-text) !important;
+  }
+
+  /* Remove the warm/green washes; keep status colors and charts semantic. */
+  html[data-site-theme="dark"] :is(.home-hero, .signals-hero)::after {
+    background: none !important;
+  }
+
+  html[data-site-theme="dark"] :is(.home-hero, .signals-hero) > :is(.finance-particles, .cinematic-noise, .rounded-full),
+  html[data-site-theme="dark"] .whatsapp-channels-landing > :is(.language-gate-grid, .language-gate-glow) {
+    display: none;
+  }
+
+  html[data-site-theme="dark"] .home-hero .hero-stat-card,
+  html[data-site-theme="dark"] .whatsapp-channels-landing :is(.language-gate-panel, .whatsapp-channel-card, .whatsapp-journey-elite, .whatsapp-journey-checkout),
+  html[data-site-theme="dark"] .signals-hero :is(p.border-l, .operational-chip, .signal-terminal-wrap) {
+    background: var(--vi-night-panel) !important;
+    border-color: var(--vi-night-border) !important;
+    box-shadow: none;
+  }
+
+  html[data-site-theme="dark"] .whatsapp-channels-landing {
+    --journey-surface: var(--vi-night-panel);
+    --journey-rule: var(--vi-night-border);
+    --journey-accent: var(--vi-night-accent);
+    --journey-text: var(--vi-night-text);
+    --journey-muted: var(--vi-night-muted);
+  }
+
+  html[data-site-theme="dark"] .whatsapp-channels-landing :is(.language-gate-compact-trigger, .language-gate-option, .whatsapp-journey-nav a) {
+    background: var(--vi-night-control) !important;
+    border-color: var(--vi-night-border);
+    color: var(--vi-night-text) !important;
+  }
+
+  html[data-site-theme="dark"] .whatsapp-channels-landing .language-gate-option[aria-pressed="true"] {
+    background: #393224 !important;
+    border-color: var(--vi-night-accent);
+  }
+
+  html[data-site-theme="dark"] .whatsapp-channels-landing .whatsapp-landing-code {
+    color: var(--vi-night-accent);
+  }
+
+  html[data-site-theme="dark"] :is(.home-hero, .signals-hero) :is(h1, h2),
+  html[data-site-theme="dark"] .whatsapp-channels-landing h1 {
+    color: var(--vi-night-text) !important;
+  }
+
+  html[data-site-theme="dark"] .home-hero p,
+  html[data-site-theme="dark"] .signals-hero p,
+  html[data-site-theme="dark"] .whatsapp-channels-landing .whatsapp-landing-muted {
+    color: var(--vi-night-muted) !important;
+  }
+}
+
+@media (max-width: 767px) {
+  main.whatsapp-channels-landing > div > section {
+    padding-block: 1.25rem 2.25rem;
+  }
+
+  .whatsapp-channels-landing h1 {
+    font-size: clamp(1.9rem, 8.2vw, 2.65rem) !important;
+    overflow-wrap: anywhere;
+  }
+
+  .whatsapp-channels-landing .whatsapp-journey-nav ol {
+    gap: .375rem;
+  }
+
+  .whatsapp-channels-landing .whatsapp-journey-nav a {
+    height: 100%;
+    flex-direction: column;
+    gap: .15rem;
+    padding: .4rem .25rem;
+    overflow-wrap: anywhere;
+  }
+}

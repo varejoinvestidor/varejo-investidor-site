@@ -12,6 +12,7 @@ import "./site-search.css";
 import "./site-header-layout.css";
 import "./site-theme.css";
 import "./market-editorial.css";
+import "./mobile-dark-palette.css";
 import { SiteThemeBoot } from "../src/theme/SiteThemeBoot";
 import { SITE_THEME_BOOT_SCRIPT } from "../src/theme/siteTheme";
 
