@@ -66,21 +66,15 @@ export async function POST(request: Request) {
     }
   }
 
-  const { error: profileError } = await admin
-    .from("profiles")
-    .update({ role: "admin", full_name: fullName, email })
-    .eq("id", userId);
-
+  // An auth account does not receive a Publisher profile automatically.
+  const { error: profileError } = await admin.from("profiles").upsert({
+    id: userId,
+    email,
+    full_name: fullName,
+    role: "admin",
+  }, { onConflict: "id" });
   if (profileError) {
-    const { error: upsertError } = await admin.from("profiles").upsert({
-      id: userId,
-      email,
-      full_name: fullName,
-      role: "admin",
-    });
-    if (upsertError) {
-      return NextResponse.json({ error: upsertError.message }, { status: 500 });
-    }
+    return NextResponse.json({ error: "Não foi possível provisionar o perfil de administrador." }, { status: 500 });
   }
 
   return NextResponse.json({ ok: true, email, userId });
