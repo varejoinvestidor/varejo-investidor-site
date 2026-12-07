@@ -152,7 +152,7 @@ export function FormationPricingSection({
                       alt={`Personagem ${ui.title}, Formação Varejo Investidor`}
                       width={640}
                       height={360}
-                      className="h-36 w-full object-cover object-top opacity-90"
+                      className="h-40 w-full bg-[#f2f3f4] object-contain object-center"
                       sizes="(max-width: 1280px) 100vw, 360px"
                     />
                   </div>

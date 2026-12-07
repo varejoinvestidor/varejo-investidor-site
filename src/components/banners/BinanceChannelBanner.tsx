@@ -1,5 +1,7 @@
 "use client";
 
+import { BRAND_BANNER_ART } from "../../data/brandBannerMedia";
+
 import { binanceChannelBannerCopy } from "./binanceChannelBannerCopy";
 import { ChannelSplitBannerA } from "./ChannelSplitBannerA";
 
@@ -21,7 +23,7 @@ export function BinanceChannelBanner({ language = "pt", href: hrefProp, classNam
 
   return (
     <ChannelSplitBannerA
-      image="/characters/hero-main.png"
+      image={BRAND_BANNER_ART.binance}
       imageAlt="Binance · mercado cripto global"
       eyebrow={copy.eyebrow}
       title={copy.title}

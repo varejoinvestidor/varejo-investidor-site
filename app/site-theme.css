@@ -1534,3 +1534,9 @@ html[data-site-theme="light"] .whatsapp-channels-landing :is(button, input, a):f
   outline: 2px solid var(--wa-focus);
   outline-offset: 2px;
 }
+
+/* Artwork is a self-contained editorial plate; preserve it in both themes. */
+.channel-split-media[data-banner-art="editorial"],
+html[data-site-theme="light"] .channel-split-media[data-banner-art="editorial"] {
+  background: #f2f3f4 !important;
+}

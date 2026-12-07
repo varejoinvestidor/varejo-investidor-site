@@ -1,3 +1,5 @@
+import { BRAND_BANNER_ART } from "./brandBannerMedia";
+
 export type FormationTrackId = "formiga" | "lobo" | "harpia";
 
 export type FormationLevelProduct = {
@@ -137,16 +139,16 @@ export const FORMATION_TRACK_UI: Record<
   formiga: {
     title: "FORMIGA",
     tone: "rise",
-    image: "/characters/education-formation-premium.png",
+    image: BRAND_BANNER_ART.formiga,
   },
   lobo: {
     title: "LOBO",
     tone: "gold",
-    image: "/characters/home-hero-official-20260527.png",
+    image: BRAND_BANNER_ART.lobo,
   },
   harpia: {
     title: "HARPIA",
     tone: "elite",
-    image: "/characters/services-hero-institutional.png",
+    image: BRAND_BANNER_ART.elite,
   },
 };
