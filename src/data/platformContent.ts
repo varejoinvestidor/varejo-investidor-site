@@ -1,4 +1,5 @@
 import type { Locale } from "../i18n";
+import { SUPPORTED_LOCALES } from "../i18n/locales";
 import { localeToUrlSegment } from "../i18n/routing";
 import { fxproButtonLabels, fxproLinks } from "./fxproLinks";
 import { getInsightsPath, insightLabels } from "./insightsContent";
@@ -161,6 +162,9 @@ const mt5: Record<Locale, Omit<PlatformContent, "slug" | "label" | "ctaLabel" | 
     ],
   },
 };
+
+// Variants with real translated body content rather than the English fallback.
+export const indexablePlatformLocales = SUPPORTED_LOCALES.filter((locale) => Object.prototype.hasOwnProperty.call(mt5, locale));
 
 function adaptPlatform(
   base: typeof mt5,

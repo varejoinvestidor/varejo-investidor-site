@@ -9,6 +9,8 @@ import {
   type SupportedLocale,
 } from "../i18n/locales";
 import { pageSeoCopy } from "../seo/pageSeo";
+import { eliteReportPaths, getEliteReportLocale } from "./eliteReportPaths";
+import { getPlatformPath, indexablePlatformLocales, platformSlugs, type PlatformSlug } from "./platformContent";
 import { localizedPath } from "../i18n/routing";
 
 export const SITE_LANGUAGE_ALTERNATES: Record<string, string> = {
@@ -56,9 +58,42 @@ export function buildHreflangMap(pathname: string): Record<string, string> {
   return languages;
 }
 
+function explicitAlternates(pathname: string, locale: Locale): { canonical: string; languages: Record<string, string> } | undefined {
+  const reportLocale = getEliteReportLocale(pathname);
+  if (reportLocale) {
+    return {
+      canonical: eliteReportPaths[reportLocale],
+      languages: {
+        "x-default": eliteReportPaths.pt,
+        ...Object.fromEntries(SUPPORTED_LOCALES.map((lang) => [hreflangKey(lang), eliteReportPaths[lang]])),
+      },
+    };
+  }
+
+  const match = pathname.match(/^\/(?:[a-z]{2,3}\/)?(?:plataformas|platforms)\/([^/]+)$/);
+  if (match && platformSlugs.includes(match[1] as PlatformSlug)) {
+    const slug = match[1] as PlatformSlug;
+    return {
+      canonical: getPlatformPath(isSupportedLocale(locale) && indexablePlatformLocales.includes(locale) ? locale : "en", slug),
+      languages: {
+        "x-default": getPlatformPath("en", slug),
+        ...Object.fromEntries(indexablePlatformLocales.map((lang) => [hreflangKey(lang), getPlatformPath(lang, slug)])),
+      },
+    };
+  }
+}
+
 export function buildPageMetadata(pathname: string, locale: Locale, overrides?: Partial<Metadata>): Metadata {
-  const safeLocale = isSupportedLocale(locale) ? locale : DEFAULT_LOCALE;
-  const canonicalPath = localizedPath(pathname === "/home" ? "/" : pathname, safeLocale);
+  if (pathname === "/sucesso" || pathname === "/cancelado") {
+    return {
+      title: pathname === "/sucesso" ? "Checkout confirmado | Varejo Investidor" : "Checkout cancelado | Varejo Investidor",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const safeLocale = getEliteReportLocale(pathname) ?? (isSupportedLocale(locale) ? locale : DEFAULT_LOCALE);
+  const alternates = explicitAlternates(pathname, safeLocale);
+  const canonicalPath = alternates?.canonical ?? localizedPath(pathname === "/home" ? "/" : pathname, safeLocale);
   const ogLocale = safeLocale === "pt" ? "pt_BR" : safeLocale === "he" ? "he_IL" : safeLocale;
 
   const copy = pageSeoCopy(pathname, safeLocale);
@@ -69,10 +104,7 @@ export function buildPageMetadata(pathname: string, locale: Locale, overrides?: 
     metadataBase: new URL(SITE_URL),
     title,
     description,
-    alternates: {
-      canonical: canonicalPath,
-      languages: buildHreflangMap(pathname),
-    },
+    alternates: alternates ?? { canonical: canonicalPath, languages: buildHreflangMap(pathname) },
     openGraph: {
       title,
       description,

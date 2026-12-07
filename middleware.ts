@@ -7,6 +7,7 @@ import { DEFAULT_LOCALE, isSupportedLocale, type SupportedLocale } from "./src/i
 import { localeFromPublicPath, localizedPath, normalizeUrlLocaleSegment } from "./src/i18n/routing";
 import { localeFromAcceptLanguage, suggestLocale } from "./src/i18n/suggestLocale";
 import { countryCodeFromRequestHeaders } from "./src/analytics/regions";
+import { getEliteReportLocale } from "./src/data/eliteReportPaths";
 import { refreshPublisherSession } from "./src/publisher/supabase/middleware";
 
 function canonicalPublicRedirect(pathname: string) {
@@ -89,6 +90,8 @@ function getLocaleFromRequest(request: NextRequest) {
   const urlLocale = normalizeUrlLocaleSegment(firstSegment);
   if (urlLocale) return urlLocale;
   if (!firstSegment) return "pt";
+  const reportLocale = getEliteReportLocale(request.nextUrl.pathname);
+  if (reportLocale) return reportLocale;
   const publicPathLocale = localeFromPublicPath(request.nextUrl.pathname);
   if (publicPathLocale) return publicPathLocale;
 
