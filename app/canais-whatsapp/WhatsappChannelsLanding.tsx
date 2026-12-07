@@ -16,7 +16,7 @@ import {
 } from "../../src/data/whatsappChannels";
 import type { Locale } from "../../src/i18n";
 import { localizedPath } from "../../src/i18n/routing";
-import { ELITE_LASTLINK_URL, whatsappJourneyCopy } from "../../src/data/whatsappJourney";
+import { ELITE_LASTLINK_URL, whatsappFormigaBenefits, whatsappJourneyCopy } from "../../src/data/whatsappJourney";
 
 const WHATSAPP_CHARACTER_IMAGES: Record<WhatsAppChannelLevel, string> = {
   formiga: FORMATION_TRACK_UI.formiga.image,
@@ -71,6 +71,7 @@ function ChannelCard({
 
   const characterSrc = WHATSAPP_CHARACTER_IMAGES[level];
   const { copy: journey, lang } = whatsappJourneyCopy(locale);
+  const benefits = isLobo ? { heading: journey.receives, items: journey.lobo, lang } : whatsappFormigaBenefits(locale);
 
   return (
     <motion.article
@@ -104,10 +105,10 @@ function ChannelCard({
         <p className="whatsapp-landing-accent mt-3 text-[10px] font-black uppercase tracking-[0.28em] text-[#c6994a]">Varejo Investidor</p>
         <h2 id={level + "-title"} className="mt-2 font-serif text-3xl leading-none tracking-[-0.045em] text-white sm:text-[2rem] lg:text-4xl">{levelCopy.title}</h2>
         <p className="whatsapp-landing-muted mt-3 max-w-md text-sm leading-7 text-white/68 sm:text-base sm:leading-8">{levelCopy.description}</p>
-        <div lang={lang} className="whatsapp-journey-receives mt-4 w-full flex-1 text-start">
-          <h3 className="whatsapp-journey-label">{journey.receives}</h3>
+        <div lang={benefits.lang} className="whatsapp-journey-receives mt-4 w-full flex-1 text-start">
+          <h3 className="whatsapp-journey-label">{benefits.heading}</h3>
           <ul>
-            {journey[level].map((item) => <li key={item}>{item}</li>)}
+            {benefits.items.map((item) => <li key={item}>{item}</li>)}
           </ul>
         </div>
         {available ? (
