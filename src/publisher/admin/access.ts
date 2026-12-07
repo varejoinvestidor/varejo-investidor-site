@@ -46,6 +46,7 @@ export const ADMIN_AREAS: AdminArea[] = [
   { href: "/admin/eventos", label: "Eventos", group: "Publisher", min: "equipe" },
   { href: "/admin/relatorio-elite", label: "Relatório Elite", group: "VI Research", min: "socio" },
   { href: "/admin/relatorio-elite/desempenho", label: "Desempenho & lotes", group: "VI Research", min: "socio" },
+  { href: "/admin/relatorio-elite/faq", label: "Perguntas frequentes Elite", group: "VI Research", min: "equipe", directionOnly: true },
   { href: "/admin/partnership", label: "Visão geral", group: "Partnership", min: "afiliado" },
   { href: "/admin/partnership/parceiros", label: "Afiliados e líderes", group: "Partnership", min: "lider" },
   { href: "/admin/partnership/solicitacoes", label: "Solicitações", group: "Partnership", min: "lider" },
