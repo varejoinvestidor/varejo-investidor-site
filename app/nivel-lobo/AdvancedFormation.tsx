@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { SiteChrome, SupportFooter, useSiteLocale } from "../../src/components/SiteSections";
 import { getEducationTrack } from "../../src/data/educationTracks";
 import { FORMATION_CHARACTER_PACKAGES, formatFormationPrice, productsByTrack } from "../../src/data/formationPricing";
@@ -9,7 +11,7 @@ import { getFormationPricingUi } from "../../src/data/formationPricingUi";
 import { getLevelCharacterCopy, getLevelPageUi, getOtherLevelLinks } from "../../src/data/institutionalLevelPages";
 import { getLoboChannelButtonLabel, getLoboChannelUrlWithFallback } from "../../src/data/whatsappChannels";
 import { isRtlLocale, localeToHtmlLang, translations, type SupportedLocale } from "../../src/i18n";
-import { localizedPath } from "../../src/i18n/routing";
+import { localeFromPublicPath, localizedPath } from "../../src/i18n/routing";
 import { getAdvancedEditorial, type AdvancedTrack } from "./editorialCopy";
 import styles from "./advancedFormation.module.css";
 
@@ -21,8 +23,17 @@ const art = {
   harpia: { code: "H", file: "/characters/partners-etapa-harpia.webp", width: 1199, height: 1312 },
 } as const;
 
-export function AdvancedFormation({ level, locale }: { level: AdvancedTrack; locale: SupportedLocale }) {
+export function AdvancedFormation({ level, locale: initialLocale }: { level: AdvancedTrack; locale: SupportedLocale }) {
   const { changeLocale } = useSiteLocale();
+  const pathname = usePathname();
+  const [locale, setLocale] = useState(initialLocale);
+  useEffect(() => {
+    // The locale prefix can be removed by the internal rewrite.
+    const routed = localeFromPublicPath(window.location.pathname) ?? initialLocale;
+    setLocale(routed);
+    document.documentElement.lang = localeToHtmlLang(routed);
+    document.documentElement.dir = isRtlLocale(routed) ? "rtl" : "ltr";
+  }, [initialLocale, pathname]);
   const t = translations[locale];
   const language = localeToHtmlLang(locale);
   const direction = isRtlLocale(locale) ? "rtl" : "ltr";
