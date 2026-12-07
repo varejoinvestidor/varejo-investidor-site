@@ -6,16 +6,16 @@ import type { PrivateFaqItem } from "../../../../src/private/faq/catalog";
 
 export async function GET(request: Request) {
   const locale = new URL(request.url).searchParams.get("locale") || "pt";
-  const fallback = privateFaqItems(locale).items;
+  const { items: fallback } = await privateFaqItems(locale);
   const db = createPublisherServiceClient();
-  if (!db) return NextResponse.json({ source: "code" });
+  if (!db) return NextResponse.json({ source: "code", items: fallback });
   const questions = await db
     .from("institutional_faq_questions")
     .select("id, slug, category_id, position, priority, sensitive, status")
     .eq("product", PRIVATE_FAQ_PRODUCT)
     .eq("status", "published")
     .order("position");
-  if (questions.error || !questions.data?.length) return NextResponse.json({ source: "code" });
+  if (questions.error || !questions.data?.length) return NextResponse.json({ source: "code", items: fallback });
   const ids = questions.data.map((row) => row.id);
   const translations = await db
     .from("institutional_faq_question_translations")
@@ -23,7 +23,7 @@ export async function GET(request: Request) {
     .in("question_id", ids)
     .eq("language", locale)
     .eq("status", "published");
-  if (translations.error) return NextResponse.json({ source: "code" });
+  if (translations.error) return NextResponse.json({ source: "code", items: fallback });
   const byId = new Map((translations.data ?? []).map((row) => [row.question_id, row]));
   const bySlug = new Map(fallback.map((item) => [item.slug, item]));
   const items: PrivateFaqItem[] = [];
@@ -43,6 +43,6 @@ export async function GET(request: Request) {
       a: answer,
     });
   }
-  if (!items.length) return NextResponse.json({ source: "code" });
+  if (!items.length) return NextResponse.json({ source: "code", items: fallback });
   return NextResponse.json({ source: "database", items });
 }
