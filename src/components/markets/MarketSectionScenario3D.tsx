@@ -349,7 +349,7 @@ function LayerStackScene({ labels }: { labels: string[] }) {
       {labels.map((label, index) => (
         <motion.div
           key={label}
-          className="absolute left-0 right-0 border border-gold/25 bg-gradient-to-r from-ink to-[#101828] px-4 py-2"
+          className="market-scenario-layer absolute left-0 right-0 border border-gold/25 bg-gradient-to-r from-ink to-[#101828] px-4 py-2"
           style={{ top: index * 30, marginLeft: index * 5, zIndex: 10 - index }}
           animate={{ y: [index * 30, index * 30 - 3, index * 30] }}
           transition={{ duration: 3, repeat: Infinity, delay: index * 0.08 }}

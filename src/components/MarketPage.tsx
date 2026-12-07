@@ -489,6 +489,7 @@ export function MarketPage({ slug }: { slug: MarketSlug }) {
   const { locale, t, changeLocale } = useSiteLocale();
   const pageLocale = slug === "fundos-imobiliarios" ? "pt" : locale;
   const institutionalPage = getInstitutionalMarketPage(slug, pageLocale);
+  const editorialMarket = slug === "cripto" || slug === "forex" || slug === "acoes";
   const content = getMarketContent(slug, pageLocale);
   const forexContent = slug === "forex" ? getForexLibraryContent(pageLocale) : null;
   const labels = pageLabels[pageLocale] ?? pageLabels.en;
@@ -510,7 +511,7 @@ export function MarketPage({ slug }: { slug: MarketSlug }) {
     <>
       <SiteChrome t={t} locale={locale} onLocaleChange={changeLocale} />
       <SchemaScripts slug={slug} locale={pageLocale} />
-      <main lang={localeToHtmlLang(pageLocale)} dir={direction} className="min-h-screen bg-ink text-paper">
+      <main lang={localeToHtmlLang(pageLocale)} dir={direction} className="min-h-screen bg-ink text-paper" data-market-editorial={editorialMarket ? slug : undefined}>
         {institutionalPage ? (
           <>
             <MarketInstitutionalHero page={institutionalPage} locale={pageLocale} />

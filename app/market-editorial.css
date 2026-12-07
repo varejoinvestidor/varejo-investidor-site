@@ -1,0 +1,224 @@
+/* Editorial market guides: keep typography, art and illustrations independent of the global theme overrides. */
+[data-market-editorial] {
+  --vi-guide-page: #0e121a;
+  --vi-guide-panel: #151b25;
+  --vi-guide-ink: #f7f7fb;
+  --vi-guide-muted: #c6cfdf;
+  --vi-guide-line: #3c485b;
+  --vi-guide-soft: #222b3a;
+  --vi-guide-accent: #e5a9b8;
+  --vi-guide-action: #ead5dc;
+  --vi-guide-on-action: #26151c;
+  background: var(--vi-guide-page) !important;
+  color: var(--vi-guide-ink) !important;
+}
+
+html[data-site-theme="light"] [data-market-editorial] {
+  --vi-guide-page: #f5f6f8;
+  --vi-guide-panel: #fff;
+  --vi-guide-ink: #141923;
+  --vi-guide-muted: #414b5d;
+  --vi-guide-line: #c3cad6;
+  --vi-guide-soft: #edf1f6;
+  --vi-guide-accent: #733048;
+  --vi-guide-action: #251922;
+  --vi-guide-on-action: #fff;
+}
+
+html[data-site-theme="light"] [data-market-editorial="forex"] {
+  --vi-guide-accent: #174871;
+  --vi-guide-action: #133450;
+}
+
+html[data-site-theme="light"] [data-market-editorial="acoes"] {
+  --vi-guide-accent: #543775;
+  --vi-guide-action: #332446;
+}
+
+[data-market-editorial] .market-editorial-hero {
+  padding-block: clamp(6.5rem, 12vw, 9.5rem) clamp(2.25rem, 6vw, 4.75rem);
+  background: var(--vi-guide-page) !important;
+}
+
+[data-market-editorial] .market-editorial-hero h1,
+html[data-site-theme="light"] [data-market-editorial] .market-editorial-hero h1 {
+  margin-block: .8rem 1rem;
+  max-width: 19ch;
+  font-size: clamp(2.25rem, 4.65vw, 5rem);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  color: var(--vi-guide-ink) !important;
+}
+
+[data-market-editorial] .market-editorial-kicker,
+html[data-site-theme="light"] [data-market-editorial] .market-editorial-kicker {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  font-weight: 800;
+  font-size: .8125rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--vi-guide-accent) !important;
+}
+
+.market-editorial-kicker span {
+  display: inline-block;
+  width: 1.35rem;
+  height: .19rem;
+  border-radius: 1rem;
+  background: currentColor;
+}
+
+[data-market-editorial] .market-editorial-lead,
+html[data-site-theme="light"] [data-market-editorial] .market-editorial-lead {
+  max-width: 52ch;
+  font-size: clamp(1rem, 2vw, 1.22rem);
+  line-height: 1.65;
+  color: var(--vi-guide-muted) !important;
+}
+
+[data-market-editorial] a.market-editorial-start,
+html[data-site-theme="light"] [data-market-editorial] a.market-editorial-start {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.8rem;
+  padding: .55rem 1rem;
+  margin-block-start: 1.5rem;
+  border: 1px solid var(--vi-guide-action);
+  border-radius: .45rem;
+  color: var(--vi-guide-on-action) !important;
+  background: var(--vi-guide-action) !important;
+  font-weight: 700;
+}
+
+[data-market-editorial] a.market-editorial-start:hover { text-decoration: underline; }
+
+[data-market-editorial] a:is(.market-editorial-start, .market-learning-link):focus-visible {
+  outline: 3px solid var(--vi-guide-accent);
+  outline-offset: 3px;
+}
+
+[data-market-editorial] .market-editorial-art {
+  margin: 0;
+  padding: clamp(.35rem, 1vw, .7rem);
+  border: 1px solid var(--vi-guide-line);
+  border-radius: .9rem;
+  background: var(--vi-guide-panel);
+  box-shadow: 0 14px 34px rgb(0 0 0 / .1);
+}
+
+[data-market-editorial] .market-editorial-art img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1240 / 827;
+  display: block;
+  border-radius: .48rem;
+  object-fit: contain;
+}
+
+[data-market-editorial] .market-learning-path {
+  background: var(--vi-guide-soft) !important;
+  border-block: 1px solid var(--vi-guide-line);
+}
+
+[data-market-editorial] .market-learning-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: visible;
+}
+
+[data-market-editorial] .market-learning-steps > li { min-width: 0; }
+
+[data-market-editorial] a.market-learning-link,
+html[data-site-theme="light"] [data-market-editorial] a.market-learning-link {
+  display: block;
+  padding: .75rem;
+  min-height: 7.5rem;
+  border: 1px solid var(--vi-guide-line);
+  border-radius: .55rem;
+  background: var(--vi-guide-panel) !important;
+}
+
+[data-market-editorial] a.market-learning-link:hover { border-color: var(--vi-guide-accent); }
+[data-market-editorial] a.market-learning-link > span,
+html[data-site-theme="light"] [data-market-editorial] a.market-learning-link > span {
+  background: var(--vi-guide-soft);
+  border-color: var(--vi-guide-line);
+  color: var(--vi-guide-accent) !important;
+}
+
+[data-market-editorial] a.market-learning-link p {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: .875rem;
+}
+
+[data-market-editorial] a.market-learning-link p:first-of-type { font-size: .75rem; }
+
+[data-market-editorial] .market-editorial-chapter { padding-block: clamp(1.3rem, 3.1vw, 2.4rem); }
+
+[data-market-editorial] .market-editorial-chapter-card,
+html[data-site-theme="light"] [data-market-editorial] .market-editorial-chapter-card {
+  border: 1px solid var(--vi-guide-line) !important;
+  border-radius: .9rem;
+  background: var(--vi-guide-panel) !important;
+  box-shadow: 0 8px 22px rgb(0 0 0 / .06) !important;
+}
+
+[data-market-editorial] .market-editorial-chapter-card > .terminal-grid { display: none; }
+
+[data-market-editorial] .market-editorial-intro {
+  background: var(--vi-guide-soft) !important;
+  border: 0;
+  border-inline-start: 3px solid var(--vi-guide-accent);
+}
+
+[data-market-editorial] .market-editorial-chapter-card [class*="tracking-"].text-rise,
+html[data-site-theme="light"] [data-market-editorial] .market-editorial-chapter-card [class*="tracking-"].text-rise {
+  color: var(--vi-guide-accent) !important;
+  font-size: .75rem;
+}
+
+[data-market-editorial] .market-editorial-diagram > div {
+  border-radius: .55rem;
+  border-color: var(--vi-guide-line) !important;
+}
+
+html[data-site-theme="light"] [data-market-editorial] .market-editorial-diagram > div {
+  background: var(--vi-guide-soft) !important;
+}
+
+/* The stock layer scene had a hard-coded dark gradient beneath now-dark text. */
+html[data-site-theme="light"] [data-market-editorial] .market-editorial-diagram .market-scenario-layer {
+  background: #fff !important;
+  border-color: var(--vi-guide-line) !important;
+}
+
+html[data-site-theme="light"] [data-market-editorial] .market-editorial-diagram span[class*="bg-ink"],
+html[data-site-theme="light"] [data-market-editorial] .market-editorial-diagram div[class*="bg-ink/90"] {
+  background: #fff !important;
+  border-color: var(--vi-guide-line) !important;
+  box-shadow: 0 4px 10px rgb(20 25 35 / .12) !important;
+}
+
+@media (min-width: 640px) {
+  [data-market-editorial] .market-learning-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1200px) {
+  [data-market-editorial] .market-learning-steps { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  [data-market-editorial] .market-editorial-chapter-card { padding: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-market-editorial] .market-editorial-diagram [aria-hidden="true"] { visibility: hidden; }
+  [data-market-editorial] .market-learning-link { transition: none; }
+}

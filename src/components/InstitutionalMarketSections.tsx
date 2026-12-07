@@ -64,7 +64,41 @@ function relatedMarketSlugs(locale: Locale, current: MarketSlug): MarketSlug[] {
   return base.filter((s) => s !== current);
 }
 
+const editorialMarketArt = {
+  cripto: { src: "/mercados/editorial/cripto-v1.webp", alt: ["Formiga estuda blocos conectados de uma rede blockchain", "Formiga examines connected blocks in a blockchain network", "Formiga estudia bloques conectados de una red blockchain"] },
+  forex: { src: "/mercados/editorial/forex-v1.webp", alt: ["Lobo analisa rotas de câmbio num globo", "Lobo studies currency routes on a globe", "Lobo analiza rutas cambiarias en un globo"] },
+  acoes: { src: "/mercados/editorial/acoes-v1.webp", alt: ["Harpia observa empresas, uma bolsa de valores e um gráfico", "Harpia observes companies, a stock exchange and a chart", "Harpia observa empresas, una bolsa y un gráfico"] },
+} as const;
+
 export function MarketInstitutionalHero({ page, locale }: { page: InstitutionalMarketPage; locale: Locale }) {
+  const art = page.slug === "cripto" || page.slug === "forex" || page.slug === "acoes" ? editorialMarketArt[page.slug] : null;
+  if (art) {
+    const language = locale === "pt" ? 0 : locale === "es" ? 2 : 1;
+    const firstTopic = page.sections[0];
+    return (
+      <section className="market-editorial-hero px-5 md:px-8">
+        <div className="mx-auto grid max-w-7xl min-w-0 items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+          <div className="min-w-0">
+            <p className="market-editorial-kicker">
+              <span aria-hidden="true" /> {["Biblioteca de Mercados", "Market Library", "Biblioteca de Mercados"][language]}
+            </p>
+            <h1>{page.hero.title}</h1>
+            <p className="market-editorial-lead">{page.hero.subtitle}</p>
+            {firstTopic ? (
+              <a className="market-editorial-start" href={`#${firstTopic.id}`}>
+                {["Começar pelo básico", "Start with the basics", "Empezar por lo básico"][language]}
+              </a>
+            ) : null}
+          </div>
+          <figure className="market-editorial-art">
+            <Image src={art.src} alt={art.alt[language]} width={1240} height={827} priority
+              sizes="(min-width: 1280px) 650px, (min-width: 1024px) 52vw, 92vw" />
+          </figure>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="market-institutional-hero relative overflow-hidden px-5 pb-12 pt-28 md:px-8 md:pb-20 md:pt-36">
       <div className="absolute inset-0 terminal-grid opacity-40" aria-hidden="true" />
@@ -135,7 +169,7 @@ export function InstitutionalMarketSections({
             : restParagraphs;
 
         return (
-        <section key={section.id} id={section.id} className="scroll-mt-28 px-5 py-12 md:px-8 md:py-16">
+        <section key={section.id} id={section.id} className="market-editorial-chapter scroll-mt-28 px-5 py-12 md:px-8 md:py-16">
           <div className="mx-auto max-w-7xl">
             <motion.article
               variants={fadeUp}
@@ -143,7 +177,7 @@ export function InstitutionalMarketSections({
               whileInView="visible"
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.45, delay: index * 0.02 }}
-              className="terminal-module relative overflow-hidden border border-gold/[0.2] bg-white p-6 text-paper shadow-fine md:p-9"
+              className="market-editorial-chapter-card terminal-module relative overflow-hidden border border-gold/[0.2] bg-white p-6 text-paper shadow-fine md:p-9"
             >
               <div className="absolute inset-0 terminal-grid opacity-[0.22]" aria-hidden="true" />
               <div className="relative">
@@ -153,7 +187,7 @@ export function InstitutionalMarketSections({
                 ) : null}
                 <h2 className="mt-3 font-serif text-3xl leading-[1.05] tracking-[-0.04em] md:text-5xl">{section.title}</h2>
                 {leigo ? (
-                  <div className="mt-5 rounded-sm border border-rise/35 bg-rise/[0.06] p-5">
+                  <div className="market-editorial-intro mt-5 rounded-sm border border-rise/35 bg-rise/[0.06] p-5">
                     <p className="text-[10px] font-black uppercase tracking-[0.2em] text-rise">{phase.leigoHint}</p>
                     <p className="mt-3 text-base leading-8 text-paper/[0.82]">{leigo}</p>
                   </div>
@@ -165,12 +199,14 @@ export function InstitutionalMarketSections({
                     ))}
                   </div>
                 ) : null}
-                <InstitutionalSectionArchitecture3D
-                  slug={currentSlug}
-                  sectionIndex={index}
-                  title={section.title}
-                  locale={locale}
-                />
+                <div className="market-editorial-diagram">
+                  <InstitutionalSectionArchitecture3D
+                    slug={currentSlug}
+                    sectionIndex={index}
+                    title={section.title}
+                    locale={locale}
+                  />
+                </div>
                 {after3d.length ? (
                   <div className="mt-5 space-y-4 border-t border-gold/[0.12] pt-5 text-base leading-8 text-paper/[0.68]">
                     <p className="text-[10px] font-black uppercase tracking-[0.18em] text-gold/80">

@@ -50,19 +50,19 @@ export function MarketLearningPath({ sections, locale }: { sections: Institution
   }));
 
   return (
-    <section className="border-b border-gold/[0.14] bg-[#06080c] px-5 py-10 md:px-8 md:py-12">
+    <section className="market-learning-path border-b border-gold/[0.14] bg-[#06080c] px-5 py-10 md:px-8 md:py-12">
       <div className="mx-auto max-w-7xl">
         <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
           <p className="text-xs font-black uppercase tracking-[0.3em] text-gold">{copy.eyebrow}</p>
           <h2 className="mt-3 font-serif text-3xl tracking-[-0.04em] text-paper md:text-4xl">{copy.title}</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-paper/60 md:text-base">{copy.hint}</p>
         </motion.div>
-        <ol className="mt-8 flex gap-3 overflow-x-auto pb-2 md:grid md:grid-cols-6 md:overflow-visible">
+        <ol className="market-learning-steps mt-8 flex gap-3 overflow-x-auto pb-2 md:grid md:grid-cols-6 md:overflow-visible">
           {steps.map((step, index) => (
             <li key={step.id} className="min-w-[140px] flex-1 md:min-w-0">
               <a
                 href={`#${step.id}`}
-                className="group block h-full border border-gold/[0.22] bg-ink/80 p-3 transition hover:border-gold/50"
+                className="market-learning-link group block h-full border border-gold/[0.22] bg-ink/80 p-3 transition hover:border-gold/50"
               >
                 <span className="flex h-8 w-8 items-center justify-center rounded-full border border-gold/40 text-xs font-black text-gold">
                   {index + 1}
