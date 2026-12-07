@@ -221,7 +221,7 @@ html[data-site-theme="light"] [data-market-editorial] .market-editorial-diagram 
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-market-editorial] .market-editorial-diagram [aria-hidden="true"] { visibility: hidden; }
+  [data-market-editorial] .market-editorial-diagram > div [aria-hidden="true"] { visibility: hidden; }
   [data-market-editorial] .market-learning-link { transition: none; }
 }
 
