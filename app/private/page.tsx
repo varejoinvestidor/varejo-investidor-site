@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { AdaptiveEditorialImage } from "../../src/components/AdaptiveEditorialImage";
 import Image from "next/image";
 import {
   SiteChrome,
@@ -655,7 +656,7 @@ export default function PrivatePage() {
             ))}
           </div>
           <div className="mx-auto w-full min-w-0 max-w-[480px]">
-            <Image
+            <AdaptiveEditorialImage
               {...INSTITUTIONAL_CHARACTER_ART.research}
               alt={copy.flow.title}
               sizes="(min-width: 1024px) 480px, (min-width: 640px) 440px, 90vw"
@@ -674,7 +675,7 @@ export default function PrivatePage() {
           <p className="mt-5 max-w-3xl text-base leading-8 text-paper/[0.68] md:text-lg">{copy.pillars.subtitle}</p>
             </div>
             <div className="character-plate min-w-0">
-              <Image {...INSTITUTIONAL_CHARACTER_ART.privatePlanning} alt={copy.pillars.title} sizes="(min-width: 1024px) 500px, 90vw" className="mx-auto h-auto w-auto max-w-full object-contain" />
+              <AdaptiveEditorialImage {...INSTITUTIONAL_CHARACTER_ART.privatePlanning} alt={copy.pillars.title} sizes="(min-width: 1024px) 500px, 90vw" className="mx-auto h-auto w-auto max-w-full object-contain" />
             </div>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">

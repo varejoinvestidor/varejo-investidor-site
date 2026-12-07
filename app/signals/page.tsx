@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { AdaptiveEditorialImage } from "../../src/components/AdaptiveEditorialImage";
 import Image from "next/image";
 import {
   BrokerBanners,
@@ -1690,7 +1691,7 @@ export default function SignalsPage() {
             </div>
             <div className="research-ichimoku-visual relative overflow-hidden">
               <div className="relative">
-                <Image
+                <AdaptiveEditorialImage
                   {...INSTITUTIONAL_CHARACTER_ART.study}
                   alt=""
                   sizes="(max-width: 768px) 100vw, 72vw"

@@ -1,9 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import Image from "next/image";
+import { AdaptiveEditorialImage } from "../../src/components/AdaptiveEditorialImage";
 import { useEffect, useMemo, useState } from "react";
 import { LocaleFlagIcon } from "../../src/components/LocaleFlagIcon";
+import { SiteChrome, SupportFooter } from "../../src/components/SiteSections";
 import { FORMATION_TRACK_UI } from "../../src/data/formationPricing";
 import {
   whatsappChannels,
@@ -14,7 +15,9 @@ import {
   type WhatsAppChannelLevel,
   type WhatsAppLandingLocale,
 } from "../../src/data/whatsappChannels";
-import type { Locale } from "../../src/i18n";
+import { isSupportedLocale, localeToHtmlLang, translations, type Locale } from "../../src/i18n";
+import { persistLanguageChoice } from "../../src/i18n/languageCatalog";
+import styles from "./whatsappChrome.module.css";
 import { localizedPath } from "../../src/i18n/routing";
 import { ELITE_LASTLINK_URL, whatsappFormigaBenefits, whatsappJourneyCopy } from "../../src/data/whatsappJourney";
 
@@ -92,7 +95,7 @@ function ChannelCard({
       <div className="whatsapp-channel-card-body text-center">
         <span lang={lang} className="whatsapp-journey-badge">{isLobo ? "02" : "01"} · {journey.free}</span>
         <div className="whatsapp-channel-figure relative mx-auto w-full max-w-[10.5rem] sm:max-w-[13rem] lg:max-w-[14rem]">
-          <Image
+          <AdaptiveEditorialImage
             src={characterSrc}
             alt={levelCopy.title}
             width={640}
@@ -361,7 +364,7 @@ function EliteJourneyCard({ locale }: { locale: WhatsAppLandingLocale }) {
           </div>
           <p className="whatsapp-landing-muted mt-4 text-sm leading-6">{copy.risk}</p>
         </div>
-        <Image
+        <AdaptiveEditorialImage
           src={FORMATION_TRACK_UI.harpia.image}
           alt="Harpia"
           width={640}
@@ -396,6 +399,7 @@ function EliteJourneyCard({ locale }: { locale: WhatsAppLandingLocale }) {
 export default function WhatsAppChannelsLanding() {
   const reduceMotion = useReducedMotion();
   const [selectedLocale, setSelectedLocale] = useState<WhatsAppLandingLocale | null>(null);
+  const [suggestedLocale, setSuggestedLocale] = useState<WhatsAppLandingLocale | null>(null);
   const [search, setSearch] = useState("");
   const [compactPickerOpen, setCompactPickerOpen] = useState(false);
 
@@ -403,41 +407,46 @@ export default function WhatsAppChannelsLanding() {
   const activeCopy = activeLocale ? whatsappLandingCopy[activeLocale] : null;
   const pageDir = activeLocale && RTL_LOCALES.has(activeLocale) ? "rtl" : "ltr";
   const channelsRevealed = Boolean(activeLocale);
-  const homeHref = localizedPath("/", activeLocale ? flagLocale(activeLocale) : "pt");
-  const homeCopy = whatsappJourneyCopy(activeLocale);
+  const chromeLocale = activeLocale ? flagLocale(activeLocale) : "pt";
+  const chromeCopy = translations[chromeLocale];
 
   useEffect(() => {
-    const saved = typeof window !== "undefined" ? window.localStorage.getItem(STORAGE_KEY) : null;
-    if (!saved) return;
+    const saved = window.localStorage.getItem(STORAGE_KEY) ?? window.localStorage.getItem("varejo_language");
     const normalized = saved === "pt-pt" ? "pt" : saved;
     if (isLandingLocale(normalized)) {
       setSelectedLocale(normalized);
-      if (normalized !== saved) {
-        window.localStorage.setItem(STORAGE_KEY, normalized);
-      }
+      if (normalized !== saved) window.localStorage.setItem(STORAGE_KEY, normalized);
       dispatchLandingEvent("language_detected", { language: normalized, source: "storage" });
+      return;
     }
+
+    const controller = new AbortController();
+    void fetch("/api/geo/suggest", { signal: controller.signal })
+      .then((response) => response.ok ? response.json() : null)
+      .then((data) => {
+        if (data?.source !== "default" && isLandingLocale(data?.locale)) setSuggestedLocale(data.locale);
+      })
+      .catch(() => {});
+    return () => controller.abort();
   }, []);
 
   useEffect(() => {
-    if (!activeLocale) {
-      document.documentElement.lang = "pt-BR";
-      document.documentElement.dir = "ltr";
-      return;
-    }
-    document.documentElement.lang = activeLocale === "pt-pt" ? "pt-PT" : activeLocale === "pt" ? "pt-BR" : activeLocale;
-    document.documentElement.dir = RTL_LOCALES.has(activeLocale) ? "rtl" : "ltr";
-  }, [activeLocale]);
+    document.documentElement.lang = localeToHtmlLang(chromeLocale);
+    document.documentElement.dir = pageDir;
+  }, [chromeLocale, pageDir]);
 
-  function handleLanguageSelect(nextLocale: WhatsAppLandingLocale) {
+  function handleLanguageSelect(nextLocale: Locale | WhatsAppLandingLocale) {
+    if (!isLandingLocale(nextLocale)) return;
     setSelectedLocale(nextLocale);
+    setSearch("");
+    setCompactPickerOpen(false);
     window.localStorage.setItem(STORAGE_KEY, nextLocale);
-    dispatchLandingEvent(selectedLocale ? "language_changed" : "language_detected", { language: nextLocale });
-    if (!selectedLocale) {
-      setCompactPickerOpen(false);
-    }
+    const siteLocale = flagLocale(nextLocale);
+    if (isSupportedLocale(siteLocale)) persistLanguageChoice(siteLocale);
+    dispatchLandingEvent(activeLocale ? "language_changed" : "language_detected", { language: nextLocale });
   }
 
+  const suggestedMeta = whatsappLandingLocales.find(({ locale }) => locale === suggestedLocale);
   const gateUi = activeLocale ? whatsappGateUiCopy[activeLocale] : null;
   const gateTitle = gateUi?.gateTitle ?? WHATSAPP_LANGUAGE_GATE.title;
   const gateSubtitle = gateUi?.gateSubtitle ?? WHATSAPP_LANGUAGE_GATE.subtitle;
@@ -445,27 +454,18 @@ export default function WhatsAppChannelsLanding() {
   const channelsEyebrow = activeLocale ? whatsappGateUiCopy[activeLocale].channelsEyebrow : "Formiga / Lobo";
 
   return (
-    <main dir={pageDir} className="language-gate whatsapp-channels-landing relative min-h-screen overflow-hidden bg-[#050505] text-white">
+    <>
+      <SiteChrome locale={chromeLocale} t={chromeCopy} onLocaleChange={handleLanguageSelect} />
+      <main
+        lang={localeToHtmlLang(chromeLocale)}
+        dir={pageDir}
+        className={`language-gate whatsapp-channels-landing relative min-h-screen overflow-hidden bg-[#050505] text-white ${styles.main}`}
+      >
       <div className="language-gate-grid pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
       <div className="language-gate-glow pointer-events-none absolute -left-32 top-16 h-96 w-96 rounded-full bg-gold/[0.08] blur-3xl" aria-hidden="true" />
       <div className="language-gate-glow pointer-events-none absolute -right-24 bottom-0 h-[26rem] w-[26rem] rounded-full bg-[#128c4a]/[0.07] blur-3xl" aria-hidden="true" />
 
-      <div className="relative mx-auto flex min-h-screen w-full max-w-6xl flex-col px-5 py-5 sm:px-8 sm:py-6 lg:px-10">
-        <header className="flex flex-wrap items-center justify-between gap-3">
-          <a href={homeHref} className="flex min-w-0 items-center gap-3" aria-label="Varejo Investidor">
-            <span aria-hidden="true" className="whatsapp-landing-logo grid h-11 w-11 shrink-0 place-items-center border border-[#c6994a]/55 bg-[#c6994a] text-xs font-black text-black">
-              VI
-            </span>
-            <div className="min-w-0">
-              <p className="truncate font-serif text-xl leading-none tracking-[-0.04em] text-white sm:text-2xl">Varejo Investidor</p>
-              <p className="whatsapp-landing-muted mt-1 hidden text-[10px] font-bold uppercase tracking-[0.24em] text-white/40 sm:block">WhatsApp Oficial</p>
-            </div>
-          </a>
-          <a href={homeHref} lang={homeCopy.lang} className="whatsapp-journey-back">
-            <span aria-hidden="true">←</span> {homeCopy.copy.back}
-          </a>
-        </header>
-
+      <div className="relative mx-auto flex w-full max-w-6xl flex-col px-5 sm:px-8 lg:px-10">
         <section className={`flex flex-1 flex-col ${channelsRevealed ? "py-6 sm:py-8" : "py-10 sm:py-14"}`}>
           <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col">
             <AnimatePresence mode="wait">
@@ -492,6 +492,16 @@ export default function WhatsAppChannelsLanding() {
                     transition={{ duration: reduceMotion ? 0 : 0.4, ease: EASE_OUT, delay: reduceMotion ? 0 : 0.05 }}
                     className="language-gate-panel mx-auto mt-8 max-w-3xl border border-gold/[0.22] bg-[#050505]/90 p-4 shadow-premium backdrop-blur-md md:p-5"
                   >
+                    {suggestedMeta ? (
+                      <div className={styles.suggestion}>
+                        <p className="whatsapp-landing-muted mb-2 text-sm">Idioma sugerido</p>
+                        <LanguageOptionButton
+                          {...suggestedMeta}
+                          selected={false}
+                          onSelect={handleLanguageSelect}
+                        />
+                      </div>
+                    ) : null}
                     <LanguageSearchGrid
                       activeLocale={activeLocale}
                       search={search}
@@ -533,7 +543,7 @@ export default function WhatsAppChannelsLanding() {
                   >
                     <div className="mb-5 text-center sm:mb-6">
                       <p className="whatsapp-landing-accent text-xs font-black uppercase tracking-[0.28em] text-[#c6994a]">{channelsEyebrow}</p>
-                      <h2 className="mt-2 font-serif text-2xl tracking-[-0.04em] text-white sm:mt-3 sm:text-3xl lg:text-4xl">{activeCopy?.title}</h2>
+                      <h1 className="mt-2 font-serif text-2xl tracking-[-0.04em] text-white sm:mt-3 sm:text-3xl lg:text-4xl">{activeCopy?.title}</h1>
                       <p className="whatsapp-landing-muted mx-auto mt-2 max-w-2xl text-sm leading-7 text-white/58 sm:mt-3 sm:text-base">{activeCopy?.subtitle}</p>
                     </div>
                     <JourneyNavigation locale={activeLocale!} />
@@ -549,10 +559,9 @@ export default function WhatsAppChannelsLanding() {
           </div>
         </section>
 
-        <footer className="whatsapp-landing-muted border-t border-white/10 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-white/34 sm:py-5">
-          Varejo Investidor
-        </footer>
       </div>
-    </main>
+      </main>
+      <SupportFooter locale={chromeLocale} t={chromeCopy} onLocaleChange={handleLanguageSelect} />
+    </>
   );
 }

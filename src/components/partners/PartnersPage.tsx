@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { AdaptiveEditorialImage } from "../AdaptiveEditorialImage";
 import { SiteChrome, SupportFooter, useSiteLocale } from "../SiteSections";
 import { LANGUAGE_CATALOG } from "../../i18n/languageCatalog";
 import { isRtlLocale } from "../../i18n/locales";
@@ -51,7 +52,7 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
               </ul>
             </div>
             <div className="partners-visual-card min-w-0">
-              <Image
+              <AdaptiveEditorialImage
                 {...INSTITUTIONAL_CHARACTER_ART.study}
                 alt="Formiga, Lobo e Harpia em uma reunião"
                 priority

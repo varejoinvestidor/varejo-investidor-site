@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
+import { AdaptiveEditorialImage } from "../../src/components/AdaptiveEditorialImage";
 import {
   FreeChannelCTA,
   SiteChrome,
@@ -464,7 +464,7 @@ export default function SobrePage() {
             transition={{ duration: 0.6 }}
             className="about-hero-visual relative mx-auto flex min-h-[24rem] w-full items-center justify-center sm:min-h-[32rem] lg:min-h-[44rem]"
           >
-            <Image
+            <AdaptiveEditorialImage
               src="/banners/artes/home-harpia-v2.webp"
               alt="Personagens Formiga, Lobo e Harpia representando a estrutura global do Varejo Investidor"
               width={1536}

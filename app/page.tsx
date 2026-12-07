@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { motion } from "framer-motion";
+import { AdaptiveEditorialImage } from "../src/components/AdaptiveEditorialImage";
 import Image from "next/image";
 import { FormigaChannelBanner } from "../src/components/banners/FormigaChannelBanner";
 import { InstitutionPartnersSection } from "../src/components/institutions/InstitutionPartnersSection";
@@ -1922,7 +1923,7 @@ export default function Home() {
             </a>
           </div>
           <div className="min-w-0 space-y-6">
-            <Image
+            <AdaptiveEditorialImage
               {...INSTITUTIONAL_CHARACTER_ART.research}
               alt={eliteHome.title}
               sizes="(min-width: 1024px) 680px, 92vw"
@@ -2034,7 +2035,7 @@ export default function Home() {
             </a>
           </div>
           <div className="min-w-0 space-y-6">
-            <Image
+            <AdaptiveEditorialImage
               {...INSTITUTIONAL_CHARACTER_ART.privatePlanning}
               alt={privateHome.title}
               sizes="(min-width: 1024px) 680px, 92vw"
