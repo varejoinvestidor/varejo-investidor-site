@@ -14,6 +14,8 @@
 }
 
 html[data-site-theme="light"] [data-market-editorial] {
+  background: var(--vi-guide-page) !important;
+  color: var(--vi-guide-ink) !important;
   --vi-guide-page: #f5f6f8;
   --vi-guide-panel: #fff;
   --vi-guide-ink: #141923;
