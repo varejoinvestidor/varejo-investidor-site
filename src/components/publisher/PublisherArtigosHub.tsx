@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { SiteChrome, SupportFooter, fadeUp, useSiteLocale } from "../SiteSections";
 import { FormigaChannelBanner } from "../banners/FormigaChannelBanner";
 import type { Locale } from "../../i18n";
+import { INSTITUTIONAL_CHARACTER_ART } from "../../data/institutionalCharacterArt";
 import type { PublisherHubCopy } from "../../publisher/public/hubCopy";
 import { dateLocaleForArticles } from "../../publisher/public/hubCopy";
 import type { PublicArticleSummary } from "../../publisher/public/types";
@@ -88,10 +89,8 @@ export function PublisherArtigosHub({
                 <p className="mt-5 max-w-2xl text-lg leading-relaxed text-paper/[0.68]">{copy.subtitle}</p>
               </div>
               <Image
-                src="/characters/artigos-mercado.webp"
+                {...INSTITUTIONAL_CHARACTER_ART.trio}
                 alt={copy.title}
-                width={1536}
-                height={1024}
                 priority
                 sizes="(min-width: 1024px) 600px, 90vw"
                 className="mx-auto block h-auto w-full max-w-[600px] object-contain"

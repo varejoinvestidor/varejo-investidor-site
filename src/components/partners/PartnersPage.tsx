@@ -8,13 +8,14 @@ import { localizedPath } from "../../i18n/routing";
 import { partnersCopyFor } from "../../partners/copy";
 import { portalCopy } from "../../partners/portalCopy";
 import { DEFAULT_PARTNERS_PUBLIC, type PartnersPublicSettings } from "../../partners/publicSettings";
+import { INSTITUTIONAL_CHARACTER_ART } from "../../data/institutionalCharacterArt";
 import { PartnerForm } from "./PartnerForm";
 import { CommercialDonut, CommercialSimulator, EquitySimulator, PartnerFaq, exampleRows } from "./CommercialTools";
 
 const stages = [
   { src: "/characters/partners-etapa-formiga.webp", width: 1312, height: 1199, name: "Formiga", role: "Afiliado", rate: "affiliate" as const, phrase: "Construa sua própria operação comercial.", href: "#form-afiliado", cta: "Quero ser afiliado" },
   { src: "/characters/partners-etapa-lobo.webp", width: 1193, height: 1319, name: "Lobo", role: "Líder", rate: "leader" as const, phrase: "Construa equipes. Desenvolva mercados.", href: "#form-lider", cta: "Quero liderar um mercado" },
-  { src: "/characters/partners-etapa-harpia.webp", width: 1199, height: 1312, name: "Harpia", role: "Sócio", rate: "equity" as const, phrase: "Não apenas participe da operação. Participe da construção da organização.", href: "#estrutura", cta: "Conhecer a estrutura societária" },
+  { ...INSTITUTIONAL_CHARACTER_ART.harpia, name: "Harpia", role: "Sócio", rate: "equity" as const, phrase: "Não apenas participe da operação. Participe da construção da organização.", href: "#estrutura", cta: "Conhecer a estrutura societária" },
 ];
 
 const btn = "inline-flex min-h-12 items-center justify-center bg-[#0f8f56] px-5 text-xs font-bold uppercase tracking-[0.14em] text-white";
@@ -51,10 +52,8 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
             </div>
             <div className="partners-visual-card min-w-0">
               <Image
-                src="/characters/partners-conselho-global-original.png"
-                alt="Formiga, Lobo e Harpia no conselho global"
-                width={1536}
-                height={1024}
+                {...INSTITUTIONAL_CHARACTER_ART.study}
+                alt="Formiga, Lobo e Harpia em uma reunião"
                 priority
                 unoptimized
                 className="mx-auto h-auto w-auto max-w-full object-contain object-center"

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { INSTITUTIONAL_CHARACTER_ART } from "../../data/institutionalCharacterArt";
 
 type Props = {
   subtitle?: string;
@@ -13,7 +14,7 @@ export function AdminBrand({ subtitle = "VI Publisher", href = "/admin", classNa
   const content = (
     <>
       <Image
-        src="/characters/hero-official-transparent.png"
+        src={INSTITUTIONAL_CHARACTER_ART.trio.src}
         alt=""
         width={44}
         height={44}

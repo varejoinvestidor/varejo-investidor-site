@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_DESCRIPTION, SITE_NAME } from "../../src/config/site";
+import { INSTITUTIONAL_CHARACTER_ART } from "../../src/data/institutionalCharacterArt";
 import "./admin.css";
 
 export const metadata: Metadata = {
@@ -9,8 +10,8 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   icons: {
-    icon: "/characters/hero-official-transparent.png",
-    apple: "/characters/hero-official-transparent.png",
+    icon: INSTITUTIONAL_CHARACTER_ART.trio.src,
+    apple: INSTITUTIONAL_CHARACTER_ART.trio.src,
   },
   robots: { index: false, follow: false },
 };

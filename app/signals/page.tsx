@@ -17,6 +17,7 @@ import {
 } from "../../src/components/SiteSections";
 import { ForexBrokerBannerWide } from "../../src/components/ForexBrokerBannerWide";
 import { eliteReportPaths } from "../../src/data/eliteReportPaths";
+import { INSTITUTIONAL_CHARACTER_ART } from "../../src/data/institutionalCharacterArt";
 import { EliteHistoryPanel } from "../../src/components/EliteHistoryPanel";
 import { ResearchEliteFaq } from "../../src/components/elite/research-faq/ResearchEliteFaq";
 import { isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
@@ -1690,10 +1691,8 @@ export default function SignalsPage() {
             <div className="research-ichimoku-visual relative overflow-hidden">
               <div className="relative">
                 <Image
-                  src="/signals/ichimoku-team-v2.webp"
-                  alt={signalPageCopy?.methodTitle ?? "Análise do Ichimoku em equipe"}
-                  width={1536}
-                  height={1024}
+                  {...INSTITUTIONAL_CHARACTER_ART.study}
+                  alt=""
                   sizes="(max-width: 768px) 100vw, 72vw"
                   className="block h-auto w-full object-contain"
                 />

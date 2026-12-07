@@ -14,6 +14,7 @@ import {
 } from "../../src/components/SiteSections";
 import { ForexBrokerBannerWide } from "../../src/components/ForexBrokerBannerWide";
 import { FormationPricingSection } from "../../src/components/FormationPricingSection";
+import { INSTITUTIONAL_CHARACTER_ART } from "../../src/data/institutionalCharacterArt";
 import { isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
 import { formationCourseJsonLd } from "../../src/seo/pageSeo";
 import { tracksHe } from "../../src/data/educationTracks";
@@ -521,10 +522,8 @@ export default function EducationPage() {
           <div className="education-levels-glow" />
           <div className="education-levels-floor" />
           <Image
-            src="/characters/educacao-equipe-aprendizado.webp"
+            {...INSTITUTIONAL_CHARACTER_ART.study}
             alt="Varejo Investidor education characters"
-            width={1536}
-            height={1024}
             sizes="(min-width: 1024px) 1120px, 96vw"
             className="education-levels-image education-levels-image-portrait relative z-10"
           />

@@ -16,6 +16,7 @@ import { InstitutionLogoCard } from "../../src/components/private/InstitutionLog
 import { PrivateFaq } from "../../src/components/private/PrivateFaq";
 import { privateFaqChrome } from "../../src/private/faq/chrome";
 import { brazilInstitutionBrands, globalInstitutionBrands } from "../../src/data/institutionBrands";
+import { INSTITUTIONAL_CHARACTER_ART } from "../../src/data/institutionalCharacterArt";
 import { isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
 
 const PRIVATE_CONTACT_URL =
@@ -545,10 +546,8 @@ export default function PrivatePage() {
 
           <div className="mx-auto w-full min-w-0 max-w-[500px]">
             <Image
-              src="/characters/private-familia.webp"
+              {...INSTITUTIONAL_CHARACTER_ART.privateFamily}
               alt="Varejo Investidor Private"
-              width={1218}
-              height={1292}
               priority
               sizes="(min-width: 1024px) 500px, (min-width: 640px) 480px, 90vw"
               className="block h-auto max-h-[620px] w-full object-contain"
@@ -657,10 +656,8 @@ export default function PrivatePage() {
           </div>
           <div className="mx-auto w-full min-w-0 max-w-[480px]">
             <Image
-              src="/characters/private-ecossistema.webp"
+              {...INSTITUTIONAL_CHARACTER_ART.research}
               alt={copy.flow.title}
-              width={1218}
-              height={1292}
               sizes="(min-width: 1024px) 480px, (min-width: 640px) 440px, 90vw"
               className="block h-auto max-h-[600px] w-full object-contain"
             />
@@ -677,7 +674,7 @@ export default function PrivatePage() {
           <p className="mt-5 max-w-3xl text-base leading-8 text-paper/[0.68] md:text-lg">{copy.pillars.subtitle}</p>
             </div>
             <div className="character-plate min-w-0">
-              <Image src="/characters/private-relatorios-original.png" alt={copy.pillars.title} width={1312} height={1199} unoptimized className="mx-auto h-auto w-auto max-w-full object-contain" />
+              <Image {...INSTITUTIONAL_CHARACTER_ART.privatePlanning} alt={copy.pillars.title} sizes="(min-width: 1024px) 500px, 90vw" className="mx-auto h-auto w-auto max-w-full object-contain" />
             </div>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">

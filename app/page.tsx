@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { FormigaChannelBanner } from "../src/components/banners/FormigaChannelBanner";
 import { InstitutionPartnersSection } from "../src/components/institutions/InstitutionPartnersSection";
+import { INSTITUTIONAL_CHARACTER_ART } from "../src/data/institutionalCharacterArt";
 import { SiteChrome, SupportFooter, fadeUp, trackVarejoClick, useSiteLocale } from "../src/components/SiteSections";
 import { getInsightsPath } from "../src/data/insightsContent";
 import { getHomeLocalizedCards } from "../src/i18n/homeScreenshotCards";
@@ -1730,10 +1731,8 @@ export default function Home() {
           >
             <div className="hero-image-wrapper relative mx-auto flex min-h-[15rem] items-center justify-center sm:min-h-[24rem] md:min-h-[34rem] lg:min-h-[44rem] xl:min-h-[48rem]">
               <Image
-                src="/characters/trio-corporativo-home.webp"
+                {...INSTITUTIONAL_CHARACTER_ART.trio}
                 alt="Personagens oficiais Formiga, Lobo e Harpia do Varejo Investidor"
-                width={1536}
-                height={1024}
                 priority
                 sizes="(min-width: 1536px) 720px, (min-width: 1024px) 640px, (min-width: 640px) 520px, 340px"
                 className="hero-main-image hero-mascot-image relative z-10 h-auto w-full object-contain"
@@ -1878,7 +1877,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-[1280px] gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
           <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.55 }} className="section-team-stage relative mx-auto flex w-full max-w-[34rem] justify-center lg:max-w-none">
             <div className="section-team-depth absolute inset-0" />
-            <Image src="/characters/home-metodologia-trio.webp" alt="Personagens Formiga, Lobo e Harpia do Varejo Investidor" width={1199} height={1312} sizes="(min-width: 1024px) 46vw, 92vw" className="relative z-10 block h-auto max-h-[620px] w-full object-contain" />
+            <Image {...INSTITUTIONAL_CHARACTER_ART.trio} alt="Personagens Formiga, Lobo e Harpia do Varejo Investidor" sizes="(min-width: 1024px) 46vw, 92vw" className="relative z-10 block h-auto max-h-[620px] w-full object-contain" />
           </motion.div>
 
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ duration: 0.55 }} variants={fadeUp} className="level-card system-module relative overflow-hidden p-8 shadow-fine md:p-10">
@@ -1924,10 +1923,8 @@ export default function Home() {
           </div>
           <div className="min-w-0 space-y-6">
             <Image
-              src="/characters/home-elite-smartphones.webp"
+              {...INSTITUTIONAL_CHARACTER_ART.research}
               alt={eliteHome.title}
-              width={1536}
-              height={1024}
               sizes="(min-width: 1024px) 680px, 92vw"
               className="mx-auto block h-auto w-full max-w-[680px] object-contain"
             />
@@ -2038,10 +2035,8 @@ export default function Home() {
           </div>
           <div className="min-w-0 space-y-6">
             <Image
-              src="/characters/home-private-xadrez.webp"
+              {...INSTITUTIONAL_CHARACTER_ART.privatePlanning}
               alt={privateHome.title}
-              width={1536}
-              height={1024}
               sizes="(min-width: 1024px) 680px, 92vw"
               className="mx-auto block h-auto w-full max-w-[680px] object-contain"
             />

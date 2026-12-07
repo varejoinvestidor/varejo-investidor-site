@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SiteChrome, SupportFooter, useSiteLocale } from "../../src/components/SiteSections";
 import { getEducationTrack } from "../../src/data/educationTracks";
+import { INSTITUTIONAL_CHARACTER_ART } from "../../src/data/institutionalCharacterArt";
 import { FORMATION_CHARACTER_PACKAGES, formatFormationPrice, productsByTrack } from "../../src/data/formationPricing";
 import { getFormationPricingUi } from "../../src/data/formationPricingUi";
 import { getLevelCharacterCopy, getLevelPageUi, getOtherLevelLinks } from "../../src/data/institutionalLevelPages";
@@ -19,8 +20,8 @@ const trackLocales = new Set<SupportedLocale>(["pt", "en", "es", "he"]);
 const characterLocales = new Set<SupportedLocale>(["pt", "en", "es", "he", "hi", "ja"]);
 
 const art = {
-  lobo: { code: "L", file: "/characters/partners-etapa-lobo.webp", width: 1193, height: 1319 },
-  harpia: { code: "H", file: "/characters/partners-etapa-harpia.webp", width: 1199, height: 1312 },
+  lobo: { code: "L", image: { src: "/characters/partners-etapa-lobo.webp", width: 1193, height: 1319 } },
+  harpia: { code: "H", image: INSTITUTIONAL_CHARACTER_ART.harpia },
 } as const;
 
 export function AdvancedFormation({ level, locale: initialLocale }: { level: AdvancedTrack; locale: SupportedLocale }) {
@@ -77,7 +78,7 @@ export function AdvancedFormation({ level, locale: initialLocale }: { level: Adv
             <div className={styles.portraitTags}><span>VI / {mascot.code}</span><span>01–05</span></div>
             <div className={styles.portraitGrid} />
             <span className={styles.watermark}>{mascot.code}</span>
-            <Image src={mascot.file} alt="" width={mascot.width} height={mascot.height}
+            <Image {...mascot.image} alt=""
               sizes="(min-width: 1160px) 480px, (min-width: 800px) 42vw, 90vw" priority className={styles.mascot} />
           </figure>
         </div>

@@ -236,3 +236,135 @@ html[data-site-theme="light"] .whatsapp-channels-landing {
 html[data-site-theme="light"] .whatsapp-channels-landing .whatsapp-journey-checkout {
   background: var(--journey-surface) !important;
 }
+
+/* /idioma supports the same permanent appearance preference as the rest of the site. */
+main[data-language-gate-screen] {
+  --gate-bg: #111318;
+  --gate-surface: #20242e;
+  --gate-option: #272d38;
+  --gate-ink: #f2f3f6;
+  --gate-muted: #ccd2df;
+  --gate-border: #596374;
+  --gate-accent: #dcc89a;
+  --gate-on-accent: #20190f;
+  --gate-selected: #393224;
+  background: var(--gate-bg) !important;
+  color: var(--gate-ink) !important;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html[data-site-theme="light"] main[data-language-gate-screen] {
+  --gate-bg: #f6f6f4;
+  --gate-surface: #fff;
+  --gate-option: #fff;
+  --gate-ink: #161920;
+  --gate-muted: #465165;
+  --gate-border: #aeb7c5;
+  --gate-accent: #514223;
+  --gate-on-accent: #fff;
+  --gate-selected: #f2ebda;
+  background: var(--gate-bg) !important;
+}
+
+main[data-language-gate-screen] > section,
+html[data-site-theme="light"] main[data-language-gate-screen] > section {
+  background: transparent !important;
+}
+
+main[data-language-gate-screen] h1,
+main[data-language-gate-screen] .language-gate-native-name,
+html[data-site-theme="light"] main[data-language-gate-screen] h1,
+html[data-site-theme="light"] main[data-language-gate-screen] .language-gate-native-name {
+  color: var(--gate-ink) !important;
+}
+
+main[data-language-gate-screen] .language-gate-muted,
+main[data-language-gate-screen] .language-gate-muted span,
+html[data-site-theme="light"] main[data-language-gate-screen] .language-gate-muted,
+html[data-site-theme="light"] main[data-language-gate-screen] .language-gate-muted span {
+  color: var(--gate-muted) !important;
+}
+
+main[data-language-gate-screen] :is(.language-gate-panel, .language-gate-callout),
+html[data-site-theme="light"] main[data-language-gate-screen] :is(.language-gate-panel, .language-gate-callout) {
+  border-color: var(--gate-border) !important;
+  background: var(--gate-surface) !important;
+  color: var(--gate-ink) !important;
+  box-shadow: 0 6px 24px rgb(0 0 0 / .07);
+}
+
+main[data-language-gate-screen] .language-gate-option,
+html[data-site-theme="light"] main[data-language-gate-screen] .language-gate-option {
+  border-color: var(--gate-border) !important;
+  background: var(--gate-option) !important;
+  color: var(--gate-ink) !important;
+}
+
+main[data-language-gate-screen] .language-gate-option:is([data-suggested], :hover),
+html[data-site-theme="light"] main[data-language-gate-screen] .language-gate-option:is([data-suggested], :hover) {
+  background: var(--gate-selected) !important;
+  border-color: var(--gate-accent) !important;
+}
+
+main[data-language-gate-screen] :is(.language-gate-logo,.language-gate-suggested-badge,.language-gate-enter-label),
+html[data-site-theme="light"] main[data-language-gate-screen] :is(.language-gate-logo,.language-gate-suggested-badge,.language-gate-enter-label) {
+  color: var(--gate-accent) !important;
+}
+main[data-language-gate-screen] .language-gate-suggested-badge,
+html[data-site-theme="light"] main[data-language-gate-screen] .language-gate-suggested-badge {
+  border-color: var(--gate-accent) !important;
+  background: var(--gate-selected) !important;
+  box-shadow: none;
+}
+main[data-language-gate-screen] .language-gate-enter-label {
+  text-shadow: none;
+  letter-spacing: .06em;
+  padding-inline-start: .3rem;
+  margin-inline-start: auto;
+  margin-left: unset;
+  padding-left: unset;
+}
+main[data-language-gate-screen] .language-gate-continue,
+html[data-site-theme="light"] main[data-language-gate-screen] .language-gate-continue {
+  background: var(--gate-accent) !important;
+  color: var(--gate-on-accent) !important;
+  border-color: var(--gate-accent) !important;
+}
+main[data-language-gate-screen] .site-theme-toggle-gate .site-theme-toggle-inner {
+  background: var(--gate-surface);
+  border-color: var(--gate-border);
+}
+main[data-language-gate-screen] .site-theme-toggle-gate .site-theme-toggle-btn {
+  min-height: 2.75rem;
+  min-width: 3rem;
+  color: var(--gate-ink);
+  padding: .35rem .65rem;
+  font-size: .8rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+main[data-language-gate-screen] .site-theme-toggle-gate button[aria-pressed="true"] {
+  background: var(--gate-accent);
+  color: var(--gate-on-accent);
+}
+main[data-language-gate-screen] button:focus-visible {
+  outline: 3px solid var(--gate-accent);
+  outline-offset: 2px;
+}
+main[data-language-gate-screen] .language-gate-mascot {
+  background: transparent !important;
+  max-height: clamp(8rem, 36vw, 18rem);
+  object-fit: contain;
+  object-position: center bottom;
+  filter: none !important;
+}
+html[data-site-theme="light"] main[data-language-gate-screen] .language-gate-glow { display: none; }
+
+.language-gate-loading {
+  background: #111318 !important;
+  color: #f2f3f6 !important;
+}
+html[data-site-theme="light"] .language-gate-loading {
+  background: #f6f6f4 !important;
+  color: #161920 !important;
+}
