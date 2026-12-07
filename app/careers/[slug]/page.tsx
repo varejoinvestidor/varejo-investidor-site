@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "../../../src/security/serializeJsonLd";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
@@ -116,7 +117,7 @@ export default async function CareerJobPage({ params }: { params: { slug: string
   return (
     <CareersFrame>
       <main className="careers-page bg-[#050505] text-[#f4f0e8]">
-        {jsonLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} /> : null}
+        {jsonLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} /> : null}
         <article className="mx-auto max-w-3xl px-5 py-16">
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#3dce8a]">{found.job.code}</p>
           <h1 className="mt-3 font-serif text-4xl text-white md:text-5xl">{translation.title}</h1>

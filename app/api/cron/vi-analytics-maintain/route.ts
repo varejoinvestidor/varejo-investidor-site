@@ -15,6 +15,19 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
+  // The recurring monitoring job must not run DDL or scan the data.
+  // Keep the explicit manual maintenance workflow backwards compatible.
+  if (new URL(request.url).searchParams.get("mode") === "check") {
+    const admin = createPublisherServiceClient();
+    if (!admin) return NextResponse.json({ ok: false, state: "unconfigured" }, { status: 503 });
+    const { error } = await admin
+      .from("site_analytics_events").select("id", { head: true }).limit(0);
+    return NextResponse.json(
+      { ok: !error, state: error ? "unavailable" : "ok" },
+      { status: error ? 503 : 200 },
+    );
+  }
+
   const ensured = await ensureViAnalyticsSchema();
   if (!ensured.ok) {
     return NextResponse.json(

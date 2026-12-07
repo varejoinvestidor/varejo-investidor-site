@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "../../src/security/serializeJsonLd";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import PartnersPage from "../../src/components/partners/PartnersPage";
@@ -44,7 +45,7 @@ export default async function Page() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
       <PartnersPage settings={settings} />
     </>
   );

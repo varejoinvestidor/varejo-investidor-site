@@ -222,7 +222,8 @@ export async function middleware(request: NextRequest) {
     },
   });
 
-  if (isPublisherPath(pathname) || pathname.startsWith("/api/")) {
+  // Cron handlers authenticate bearer tokens independently of browser sessions.
+  if (isPublisherPath(pathname) || pathname.startsWith("/api/publisher/")) {
     response = await refreshPublisherSession(request, response);
   }
 

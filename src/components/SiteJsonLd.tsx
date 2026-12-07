@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "../security/serializeJsonLd";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../config/site";
 import { getSiteSocialLinksForLanguage } from "../config/siteSocialLinks";
 
@@ -26,8 +27,8 @@ export function SiteJsonLd() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(organization) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(website) }} />
     </>
   );
 }

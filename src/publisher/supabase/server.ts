@@ -1,6 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
-import { ensurePublisherProfile, isPublisherOwnerEmail } from "../admin/ensurePublisherProfile";
+import { ensurePublisherProfile, isVerifiedPublisherOwner } from "../admin/ensurePublisherProfile";
 import { createPublisherServiceClient } from "./service";
 import { isSupabaseConfigured, requireSupabaseAnonKey, requireSupabaseUrl } from "../env";
 import type { PublisherProfile } from "../types";
@@ -44,12 +44,12 @@ export async function getPublisherSession() {
     .eq("id", user.id)
     .maybeSingle();
 
-  if (user.email) {
+  if (isVerifiedPublisherOwner(user)) {
     const needsProfileSync =
-      !profile || (isPublisherOwnerEmail(user.email) && profile.role !== "admin");
+      !profile || profile.role !== "admin";
 
     if (needsProfileSync) {
-      await ensurePublisherProfile(user.id, user.email);
+      await ensurePublisherProfile(user);
       const service = createPublisherServiceClient();
       if (service) {
         const { data: repaired } = await service
