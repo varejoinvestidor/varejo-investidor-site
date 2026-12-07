@@ -12,8 +12,9 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({ error: "generic" }, { status: 400 });
   }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return NextResponse.json({ error: "generic" }, { status: 400 });
   const result = await submitApplication({
-    jobSlug: String(body.jobSlug ?? ""),
+    jobSlug: String(body.jobSlug ?? "").slice(0, 200),
     locale: String(body.locale ?? "pt").slice(0, 8),
     fullName: String(body.fullName ?? "").trim().slice(0, 180),
     email: String(body.email ?? "").trim().slice(0, 180),
@@ -29,9 +30,13 @@ export async function POST(request: Request) {
     availability: String(body.availability ?? "").slice(0, 160),
     presentation: String(body.presentation ?? "").slice(0, 6000),
     privacy: body.privacy === true,
-    resumePath: String(body.resumePath ?? ""),
-    resumeName: String(body.resumeName ?? "curriculo.pdf").slice(0, 120),
-    answers: Array.isArray(body.answers) ? (body.answers as { questionId: string; answer: string }[]).slice(0, 30) : [],
+    resumePath: String(body.resumePath ?? "").slice(0, 96),
+    resumeBinding: String(body.resumeBinding ?? "").slice(0, 96),
+    answers: Array.isArray(body.answers) ? body.answers.slice(0, 30).flatMap((item) =>
+      typeof item?.questionId === "string" && typeof item?.answer === "string"
+        ? [{ questionId: item.questionId.slice(0, 120), answer: item.answer.slice(0, 4000) }]
+        : [],
+    ) : [],
     honeypot: String(body.company_website ?? ""),
   });
   if ("error" in result) {

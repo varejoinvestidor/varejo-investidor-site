@@ -258,24 +258,31 @@ export async function saveSettingsAction(formData: FormData) {
 async function anonymizeCandidate(actorId: string, id: string) {
   const db = careersDb();
   if (!db || !id) return;
-  const { data: apps } = await db.from("careers_applications").select("resume_path").eq("candidate_id", id);
-  const paths = (apps ?? []).map((row) => row.resume_path).filter(Boolean) as string[];
-  if (paths.length) await db.storage.from("careers-resumes").remove(paths);
-  await db
+  const { error } = await db
     .from("careers_candidates")
     .update({
       full_name: "Anonimizado",
       email: `anon-${id.slice(0, 8)}@anon.local`,
       phone: null,
+      residence_country: null,
+      city: null,
       linkedin: null,
       portfolio: null,
+      languages: [],
       experience: null,
+      salary_expectation: null,
+      salary_currency: null,
+      availability: null,
       bio: null,
       anonymized_at: new Date().toISOString(),
     })
     .eq("id", id);
+  if (error) return;
+  const { data: apps } = await db.from("careers_applications").select("resume_path").eq("candidate_id", id);
+  const paths = (apps ?? []).map((row) => row.resume_path).filter(Boolean) as string[];
+  if (paths.length) await db.storage.from("careers-resumes").remove(paths);
   await db.from("careers_candidate_notes").delete().eq("candidate_id", id);
-  await db.from("careers_applications").update({ resume_path: null, presentation: null }).eq("candidate_id", id);
+  await db.from("careers_applications").update({ resume_path: null, presentation: null, profile_snapshot: null }).eq("candidate_id", id);
   await audit(actorId, "anonymize", "careers_candidates", id);
 }
 

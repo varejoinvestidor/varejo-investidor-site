@@ -15,8 +15,13 @@ export async function GET(request: Request) {
   const ids = (recruiters ?? []).map((row) => row.user_id as string);
   if (!canManageCareers(profile.role, user.id, ids)) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   const path = new URL(request.url).searchParams.get("path") ?? "";
-  if (!path.startsWith("resumes/") && !path.startsWith("talent/")) return NextResponse.json({ error: "forbidden" }, { status: 403 });
-  const { data, error } = await db.storage.from(RESUME_BUCKET).createSignedUrl(path, 60);
+  if (path.length > 300 || (!path.startsWith("resumes/") && !path.startsWith("talent/"))) {
+    return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  }
+  const table = path.startsWith("resumes/") ? "careers_applications" : "careers_talent_pool";
+  const { data: reference, error: readError } = await db.from(table).select("id").eq("resume_path", path).limit(1).maybeSingle();
+  if (readError || !reference) return NextResponse.json({ error: "missing" }, { status: 404 });
+  const { data, error } = await db.storage.from(RESUME_BUCKET).createSignedUrl(path, 60, { download: true });
   if (error || !data?.signedUrl) return NextResponse.json({ error: "missing" }, { status: 404 });
-  return NextResponse.redirect(data.signedUrl);
+  return NextResponse.redirect(data.signedUrl, { headers: { "Cache-Control": "private, no-store" } });
 }

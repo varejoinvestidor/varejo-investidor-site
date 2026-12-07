@@ -1,20 +1,21 @@
 import Link from "next/link";
 import { ApplicationsBoard } from "../../../../../src/careers/ApplicationsBoard";
 import { careersDb } from "../../../../../src/careers/queries";
+import { applicationApplicant } from "../../../../../src/careers/applicantSnapshot";
 
 export default async function CandidaturasPage({ searchParams }: { searchParams?: { q?: string; stage?: string; view?: string } }) {
   const db = careersDb();
   const { data: apps } = db
-    ? await db.from("careers_applications").select("id, protocol, stage, created_at, job_id, candidate_id").order("created_at", { ascending: false }).limit(300)
+    ? await db.from("careers_applications").select("id, protocol, stage, created_at, job_id, candidate_id, profile_snapshot").order("created_at", { ascending: false }).limit(300)
     : { data: [] };
   const candidateIds = Array.from(new Set((apps ?? []).map((row) => row.candidate_id)));
   const jobIds = Array.from(new Set((apps ?? []).map((row) => row.job_id)));
-  const { data: people } = db && candidateIds.length ? await db.from("careers_candidates").select("id, full_name, email").in("id", candidateIds) : { data: [] };
+  const { data: people } = db && candidateIds.length ? await db.from("careers_candidates").select("id, full_name, email, anonymized_at").in("id", candidateIds) : { data: [] };
   const { data: jobs } = db && jobIds.length ? await db.from("careers_jobs").select("id, code").in("id", jobIds) : { data: [] };
   const q = (searchParams?.q ?? "").toLowerCase();
   const rows = (apps ?? [])
     .map((app) => {
-      const person = (people ?? []).find((item) => item.id === app.candidate_id);
+      const person = applicationApplicant(app.profile_snapshot, (people ?? []).find((item) => item.id === app.candidate_id));
       const job = (jobs ?? []).find((item) => item.id === app.job_id);
       return { id: app.id as string, protocol: app.protocol as string, stage: app.stage as string, name: person?.full_name ?? "—", email: person?.email ?? "", job: job?.code ?? "", created_at: app.created_at as string };
     })
