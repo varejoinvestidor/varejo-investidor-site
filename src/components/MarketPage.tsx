@@ -9,7 +9,8 @@ import { getForexLibraryContent, type ForexLibraryContent } from "../data/forexL
 import { absoluteSiteUrl } from "../config/site";
 import { getMarketContent, getMarketLabel, publicMarketSlugs, type MarketSlug } from "../data/marketContent";
 import { getInstitutionalMarketPage } from "../data/institutionalMarketPages";
-import { InstitutionalMarketSections, MarketInstitutionalHero } from "./InstitutionalMarketSections";
+import { getCommodityReadingContent } from "../data/commodityReadingCases";
+import { CommodityReadingPanel, hasEditorialMarketArt, InstitutionalMarketSections, MarketInstitutionalHero } from "./InstitutionalMarketSections";
 import { MarketExperience } from "./markets/MarketExperience";
 import { MarketLearningPath } from "./markets/MarketLearningPath";
 import { MarketPageClosing } from "./markets/MarketPageClosing";
@@ -489,6 +490,8 @@ export function MarketPage({ slug }: { slug: MarketSlug }) {
   const { locale, t, changeLocale } = useSiteLocale();
   const pageLocale = slug === "fundos-imobiliarios" ? "pt" : locale;
   const institutionalPage = getInstitutionalMarketPage(slug, pageLocale);
+  const editorialMarket = hasEditorialMarketArt(slug);
+  const readingCase = getCommodityReadingContent(slug, pageLocale);
   const content = getMarketContent(slug, pageLocale);
   const forexContent = slug === "forex" ? getForexLibraryContent(pageLocale) : null;
   const labels = pageLabels[pageLocale] ?? pageLabels.en;
@@ -510,11 +513,12 @@ export function MarketPage({ slug }: { slug: MarketSlug }) {
     <>
       <SiteChrome t={t} locale={locale} onLocaleChange={changeLocale} />
       <SchemaScripts slug={slug} locale={pageLocale} />
-      <main lang={localeToHtmlLang(pageLocale)} dir={direction} className="min-h-screen bg-ink text-paper">
+      <main lang={localeToHtmlLang(pageLocale)} dir={direction} className="min-h-screen bg-ink text-paper" data-market-editorial={editorialMarket ? slug : undefined}>
         {institutionalPage ? (
           <>
             <MarketInstitutionalHero page={institutionalPage} locale={pageLocale} />
             <MarketLearningPath sections={institutionalPage.sections} locale={pageLocale} />
+            {readingCase ? <CommodityReadingPanel content={readingCase} /> : null}
             <InstitutionalMarketSections page={institutionalPage} locale={pageLocale} currentSlug={slug} />
             <MarketLevelsUtilizationSection locale={pageLocale} levelsTitle={labels.levelsTitle} levelCards={levelCards} />
             {forexContent ? (
