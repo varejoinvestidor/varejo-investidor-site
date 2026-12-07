@@ -8,6 +8,7 @@ export function isVerifiedPublisherOwner(user: PublisherIdentity) {
 
 /** Garante linha em `profiles` (ex.: usuário criado antes da migration). */
 export async function ensurePublisherProfile(user: PublisherIdentity & { id: string }) {
+  if (!isVerifiedPublisherOwner(user)) return false;
   const { id: userId, email = "" } = user;
   const admin = createPublisherServiceClient();
   if (!admin) return false;
@@ -18,12 +19,10 @@ export async function ensurePublisherProfile(user: PublisherIdentity & { id: str
     .eq("id", userId)
     .maybeSingle();
 
-  const ownerAdmin = isVerifiedPublisherOwner(user);
-
   if (existing) {
     const patch: Record<string, string> = {};
     if (email && existing.email !== email) patch.email = email;
-    if (ownerAdmin && existing.role !== "admin") patch.role = "admin";
+    if (existing.role !== "admin") patch.role = "admin";
     if (Object.keys(patch).length) {
       await admin.from("profiles").update(patch).eq("id", userId);
     }
@@ -34,7 +33,7 @@ export async function ensurePublisherProfile(user: PublisherIdentity & { id: str
     id: userId,
     email,
     full_name: (email.split("@")[0] || "Editor").slice(0, 80),
-    role: ownerAdmin ? "admin" : "author",
+    role: "admin",
   });
 
   return !error;

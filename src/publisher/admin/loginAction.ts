@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createPublisherServerClient } from "../supabase/server";
-import { ensurePublisherProfile } from "./ensurePublisherProfile";
+import { ensurePublisherProfile, isVerifiedPublisherOwner } from "./ensurePublisherProfile";
 
 export type LoginState = { error?: string } | null;
 
@@ -30,7 +30,7 @@ export async function publisherLoginAction(
   }
 
   const user = signInData.user;
-  if (user?.id && user.email) {
+  if (user?.id && isVerifiedPublisherOwner(user)) {
     await ensurePublisherProfile(user);
   }
 

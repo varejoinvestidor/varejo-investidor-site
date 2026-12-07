@@ -44,9 +44,9 @@ export async function getPublisherSession() {
     .eq("id", user.id)
     .maybeSingle();
 
-  if (user.email) {
+  if (isVerifiedPublisherOwner(user)) {
     const needsProfileSync =
-      !profile || (isVerifiedPublisherOwner(user) && profile.role !== "admin");
+      !profile || profile.role !== "admin";
 
     if (needsProfileSync) {
       await ensurePublisherProfile(user);
