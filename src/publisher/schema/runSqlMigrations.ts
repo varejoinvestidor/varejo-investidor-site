@@ -1,7 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import pg from "pg";
-import { postgresConnectionHint, resolvePostgresConnectionString } from "./postgresConnection";
+import { createPublisherPostgresClient, postgresConnectionHint } from "./postgresConnection";
 
 export const ARTICLE_BANNERS_MIGRATION_FILES = ["20260310120000_article_banners.sql"] as const;
 
@@ -42,19 +41,17 @@ export const FULL_PUBLISHER_MIGRATION_FILES = [
   "20260308120001_storage_publisher_media.sql",
   "20260308130000_publisher_public_views.sql",
   ...SUPABASE_INCREMENTAL_MIGRATION_FILES,
+  "20261207180000_publisher_profile_provisioning.sql",
 ] as const;
 
 export async function runSqlMigrationFiles(
   files: readonly string[],
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  const conn = resolvePostgresConnectionString();
-  if (!conn) {
+  const client = createPublisherPostgresClient();
+  if (!client) {
     return { ok: false, error: `Conexão Postgres indisponível no servidor. ${postgresConnectionHint()}` };
   }
 
-  process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
-
-  const client = new pg.Client({ connectionString: conn, ssl: { rejectUnauthorized: false } });
   const root = process.cwd();
 
   try {

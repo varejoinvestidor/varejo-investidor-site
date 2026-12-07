@@ -1,12 +1,18 @@
+import pg from "pg";
+
 function isUsablePostgresUrl(url?: string | null): url is string {
   const value = url?.trim();
   if (!value) return false;
   if (value.includes("[SENSITIVE]") || /placeholder|changeme/i.test(value)) return false;
   try {
-    const normalized = value.replace(/^postgresql:/, "postgres:");
-    const parsed = new URL(normalized);
+    const parsed = new URL(value);
+    if (parsed.protocol !== "postgres:" && parsed.protocol !== "postgresql:") return false;
     const host = parsed.hostname?.toLowerCase() ?? "";
-    if (!host || host === "base") return false;
+    if (!host || host === "base" || /[/%\\]/.test(host)) return false;
+    // Validate percent encoding before using this candidate.
+    decodeURIComponent(parsed.username);
+    decodeURIComponent(parsed.password);
+    decodeURIComponent(parsed.pathname);
     return true;
   } catch {
     return false;
@@ -34,7 +40,27 @@ export function resolvePostgresConnectionString(): string | null {
   if (host === "base" || password.includes("[SENSITIVE]")) return null;
 
   const port = process.env.POSTGRES_PORT?.trim() || "5432";
-  return `postgresql://${encodeURIComponent(user)}:${encodeURIComponent(password)}@${host}:${port}/${database}?sslmode=require`;
+  const fallback = `postgresql://${encodeURIComponent(user)}:${encodeURIComponent(password)}@${host}:${port}/${encodeURIComponent(database)}`;
+  return isUsablePostgresUrl(fallback) ? fallback : null;
+}
+
+/** Never let URI SSL parameters override certificate and hostname verification. */
+export function createPublisherPostgresClient(): pg.Client | null {
+  const connectionString = resolvePostgresConnectionString();
+  if (!connectionString) return null;
+
+  const parsed = new URL(connectionString);
+  const ca = process.env.SUPABASE_DB_CA_CERT?.replace(/\\n/g, "\n").trim();
+  // Pass the connection fields directly: pg lets URI sslmode/sslrootcert replace ssl.
+  return new pg.Client({
+    host: parsed.hostname.replace(/^\[(.+)\]$/, "$1"),
+    port: parsed.port ? Number(parsed.port) : 5432,
+    user: decodeURIComponent(parsed.username) || undefined,
+    password: decodeURIComponent(parsed.password) || undefined,
+    database: decodeURIComponent(parsed.pathname.slice(1)) || undefined,
+    application_name: parsed.searchParams.get("application_name") ?? undefined,
+    ssl: { rejectUnauthorized: true, ...(ca ? { ca } : {}) },
+  });
 }
 
 export function postgresConnectionHint(): string {
