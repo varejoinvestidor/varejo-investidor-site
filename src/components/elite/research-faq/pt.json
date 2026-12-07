@@ -52,7 +52,7 @@
     "slug": "07-quantos-sinais-sao-enviados-por-dia",
     "category": "funcionamento",
     "q": "Quantos sinais são enviados por dia?",
-    "a": "A frequência depende do cenário, da liquidez e das oportunidades identificadas. Não há uma quantidade mínima garantida, e pode haver dias sem envio.",
+    "a": "Normalmente são enviados de 1 a 3 sinais por dia de operação, com cobertura ao longo de praticamente todo o ano. A frequência depende da liquidez e das oportunidades identificadas; alguns dias podem não ter envio.",
     "priority": true
   },
   {
@@ -60,7 +60,7 @@
     "slug": "08-em-quais-horarios-os-sinais-sao-enviados",
     "category": "funcionamento",
     "q": "Em quais horários os sinais são enviados?",
-    "a": "A página Research informa as janelas habituais em horário de Brasília. São referências, não uma agenda de publicações: horários e frequência podem mudar conforme o mercado.",
+    "a": "As janelas habituais são das 8h às 15h e das 21h à meia-noite, no horário de Brasília. Os envios se concentram nesses períodos, mas não têm horário fixo: o momento depende da liquidez e das oportunidades do mercado.",
     "priority": true
   },
   {
