@@ -46,6 +46,7 @@ export function ChannelSplitBannerA({
   sceneGlow = "rgba(198,153,74,0.16)",
   className = "",
 }: Props) {
+  const editorialArt = image.startsWith("/banners/artes/");
   const borderAccent = accent === "rise" ? "border-rise/28" : "border-gold/28";
   const btnClass =
     accent === "rise"
@@ -61,7 +62,11 @@ export function ChannelSplitBannerA({
     <article
       className={`channel-split-banner grid overflow-hidden border ${borderAccent} bg-ink text-paper shadow-fine ${panelMinClass} md:grid-cols-[minmax(240px,44%)_1fr] ${className}`}
     >
-      <div className={`channel-split-media relative min-h-[240px] overflow-hidden md:min-h-full ${imagePanelClass}`}>
+      <div data-banner-art={editorialArt ? "editorial" : undefined} className={`channel-split-media relative min-h-[240px] overflow-hidden md:min-h-full ${imagePanelClass}`}>
+        {editorialArt ? (
+          <Image src={image} alt={imageAlt} fill sizes="(max-width: 768px) 100vw, 440px" className="object-contain p-1" />
+        ) : (
+        <>
         <div className="absolute inset-0 bg-gradient-to-br from-black via-[#060a12] to-black" aria-hidden="true" />
         {imageStyle === "scene" ? (
           <>
@@ -105,6 +110,8 @@ export function ChannelSplitBannerA({
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ink to-transparent" aria-hidden="true" />
           </>
         ) : null}
+        </>
+        )}
       </div>
       <div className={`channel-split-copy flex flex-col justify-center gap-4 bg-gradient-to-br ${panelGradient} px-6 py-8 md:gap-5 md:px-10 md:py-10`}>
         <p className={`text-[10px] font-black uppercase tracking-[0.3em] ${eyebrowColor}`}>{eyebrow}</p>

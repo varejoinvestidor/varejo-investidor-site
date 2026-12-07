@@ -1,3 +1,4 @@
+import { BRAND_BANNER_ART } from "../brandBannerMedia";
 import type { FormationTrackId } from "../formationPricing";
 import type { SupportedLocale } from "../../i18n/locales";
 
@@ -57,21 +58,21 @@ export type LevelHeroMedia = {
 
 export const LEVEL_HERO_MEDIA: Record<LevelId, LevelHeroMedia> = {
   formiga: {
-    hero: "/characters/education-formation-premium.png",
+    hero: BRAND_BANNER_ART.formiga,
     heroAlt: "Formiga, fundação educacional Varejo Investidor",
-    philosophy: "/characters/home-structure-horizontal-cutout.png",
+    philosophy: BRAND_BANNER_ART.educacao,
     philosophyAlt: "Formiga, Lobo e Harpia, progressão da formação",
   },
   lobo: {
-    hero: "/characters/home-hero-official-20260527.png",
+    hero: BRAND_BANNER_ART.lobo,
     heroAlt: "Lobo, estratégia e leitura de mercado",
-    philosophy: "/characters/home-hero-institutional.png",
+    philosophy: BRAND_BANNER_ART.institucional,
     philosophyAlt: "Visão institucional de mercados e estratégia",
   },
   harpia: {
-    hero: "/characters/services-hero-institutional.png",
+    hero: BRAND_BANNER_ART.elite,
     heroAlt: "Harpia, visão global e patrimônio",
-    philosophy: "/characters/about-hero-institutional.png",
+    philosophy: BRAND_BANNER_ART.private,
     philosophyAlt: "Macroeconomia e estrutura patrimonial global",
   },
 };
@@ -82,27 +83,27 @@ export const CHANNEL_SPLIT_BANNER_MEDIA: Record<
   { hero: string; heroAlt: string }
 > = {
   formiga: {
-    hero: "/characters/education-formation-premium.png",
+    hero: BRAND_BANNER_ART.formiga,
     heroAlt: "Formiga, fundação educacional Varejo Investidor",
   },
   lobo: {
-    hero: "/characters/home-hero-official-20260527.png",
+    hero: BRAND_BANNER_ART.lobo,
     heroAlt: "Lobo, estratégia e leitura de mercado",
   },
   elite: {
-    hero: "/characters/services-hero-institutional.png",
+    hero: BRAND_BANNER_ART.elite,
     heroAlt: "Harpia, Research Elite Varejo Investidor",
   },
   educacao: {
-    hero: "/characters/education-formation-premium.png",
+    hero: BRAND_BANNER_ART.educacao,
     heroAlt: "Formiga, Lobo e Harpia, base educacional Varejo Investidor",
   },
   select: {
-    hero: "/characters/services-hero-team.png",
+    hero: BRAND_BANNER_ART.select,
     heroAlt: "Select, estratégia patrimonial e exposição global",
   },
   private: {
-    hero: "/characters/services-hero-institutional.png",
+    hero: BRAND_BANNER_ART.private,
     heroAlt: "Private, estrutura patrimonial internacional",
   },
 };

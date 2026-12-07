@@ -465,13 +465,13 @@ export default function SobrePage() {
             className="about-hero-visual relative mx-auto flex min-h-[24rem] w-full items-center justify-center sm:min-h-[32rem] lg:min-h-[44rem]"
           >
             <Image
-              src="/characters/about-hero-official-20260527.png"
+              src="/banners/artes/home-harpia-v2.webp"
               alt="Personagens Formiga, Lobo e Harpia representando a estrutura global do Varejo Investidor"
               width={1536}
               height={1024}
               priority
               sizes="(min-width: 1280px) 50vw, (min-width: 1024px) 48vw, 94vw"
-              className="hero-about-image about-hero-image relative z-10 h-auto w-full object-contain object-center"
+              className="hero-about-image about-hero-image relative z-10 h-auto w-full rounded-lg border border-black/10 object-contain object-center"
             />
           </motion.div>
         </div>

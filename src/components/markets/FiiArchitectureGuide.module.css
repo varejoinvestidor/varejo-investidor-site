@@ -1,0 +1,54 @@
+.guide {
+  --fii-panel: #111915;
+  --fii-tile: #19231d;
+  --fii-text: #f6faf7;
+  --fii-secondary: #d0ddd4;
+  --fii-accent: #9fddb7;
+  --fii-border: #405247;
+  min-inline-size: 0;
+  border: 1px solid var(--fii-border);
+  border-radius: 1.5rem;
+  padding: clamp(1rem, 3.5vw, 2.5rem);
+  background: var(--fii-panel);
+  color: var(--fii-text);
+  overflow-wrap: anywhere;
+}
+
+:global(html[data-site-theme="light"]) .guide {
+  --fii-panel: #f8fbf9;
+  --fii-tile: #eef4ef;
+  --fii-text: #15271c;
+  --fii-secondary: #30483a;
+  --fii-accent: #1e6540;
+  --fii-border: #bccfc2;
+}
+
+.hero { max-inline-size: 70ch; }
+.hero h2 { font-size: clamp(1.7rem, 3.8vw, 2.8rem); line-height: 1.12; margin-block: .4rem .85rem; }
+.kicker { color: var(--fii-accent); font-size: .8rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.guide p, .guide dd, .checklist { line-height: 1.58; }
+.hero > p:last-child, .content section > p, .tile dd, .tile p, .metrics dd { color: var(--fii-secondary); }
+.nav, .flow { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1.1rem; }
+.nav a { display: block; border: 1px solid var(--fii-border); border-radius: .7rem; padding: .45rem .7rem; }
+.guide a { color: var(--fii-accent); text-decoration: underline; text-underline-offset: .18em; }
+.guide a:focus-visible { outline: 2px solid var(--fii-accent); outline-offset: .2rem; }
+.content { display: grid; gap: 1.55rem; margin-block-start: 1.5rem; }
+.content section { border-block-start: 1px solid var(--fii-border); padding-block-start: 1.25rem; scroll-margin-block-start: 7rem; }
+.content h3 { color: var(--fii-text); font-size: clamp(1.2rem, 2.8vw, 1.65rem); line-height: 1.3; margin-block: 0 .6rem; }
+.flow li { background: var(--fii-tile); border: 1px solid var(--fii-border); border-radius: .5rem; padding: .45rem .7rem; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-block-start: .85rem; }
+.tile { min-inline-size: 0; background: var(--fii-tile); border: 1px solid var(--fii-border); border-radius: .8rem; padding: .9rem; }
+.tile h4, .tile dt, .metrics dt { color: var(--fii-text); font-weight: 680; margin-block-end: .3rem; }
+.tile dd, .metrics dd { margin-inline-start: 0; }
+.tile p + p { margin-block-start: .45rem; }
+.tile p.path { color: var(--fii-accent); font-weight: 650; }
+.reference { font-size: .85rem; margin-block-start: .75rem; }
+.note { border-inline-start: .25rem solid var(--fii-accent); margin-block-start: .85rem; padding-inline-start: .75rem; }
+.metrics { display: grid; gap: .65rem; margin-block-start: 1rem; }
+.checklist { margin-block: .7rem; padding-inline-start: 1.4rem; list-style: decimal; color: var(--fii-secondary); }
+.checklist li + li { margin-block-start: .45rem; }
+
+@media (max-width: 640px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .nav a { padding: .55rem .65rem; }
+}

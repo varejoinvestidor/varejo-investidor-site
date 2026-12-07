@@ -291,11 +291,11 @@ export function InstitutionalMarketSections({
                     {section.visualGrid.map((item, vIndex) => (
                       <motion.div
                         key={item.label}
-                        initial={currentSlug === "etfs" ? false : { opacity: 0, rotateX: 14, y: 12 }}
-                        whileInView={currentSlug === "etfs" ? undefined : { opacity: 1, rotateX: 6, y: 0 }}
+                        initial={hasEditorialMarketArt(currentSlug) ? false : { opacity: 0, rotateX: 14, y: 12 }}
+                        whileInView={hasEditorialMarketArt(currentSlug) ? undefined : { opacity: 1, rotateX: 6, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: vIndex * 0.04 }}
-                        whileHover={currentSlug === "etfs" ? undefined : { rotateY: -5, z: 12 }}
+                        whileHover={hasEditorialMarketArt(currentSlug) ? undefined : { rotateY: -5, z: 12 }}
                         style={{ transformStyle: "preserve-3d" }}
                         className="border border-gold/[0.22] bg-ink p-4 text-paper shadow-fine"
                       >

@@ -13,6 +13,9 @@ import { getCommodityReadingContent } from "../data/commodityReadingCases";
 import { getFundReadingContent } from "../data/fundReadingCases";
 import { CommodityReadingPanel, EditorialMarketHero, hasEditorialMarketArt, InstitutionalMarketSections, MarketInstitutionalHero } from "./InstitutionalMarketSections";
 import { MarketExperience } from "./markets/MarketExperience";
+import { MarketEditorialScene } from "./markets/EtfEditorialScene";
+import { FiiArchitectureGuide } from "./markets/FiiArchitectureGuide";
+import { fiiMarketScenes } from "../data/fiiMarketScenes";
 import { MarketLearningPath } from "./markets/MarketLearningPath";
 import { MarketPageClosing } from "./markets/MarketPageClosing";
 import { type MarketLevelId } from "./markets/MarketLevelCharacterCard";
@@ -519,7 +522,7 @@ export function MarketPage({ slug }: { slug: MarketSlug }) {
         {institutionalPage ? (
           <>
             <MarketInstitutionalHero page={institutionalPage} locale={pageLocale} />
-            <MarketLearningPath sections={institutionalPage.sections} locale={pageLocale} hasInteractiveScenes={slug === "etfs"} />
+            <MarketLearningPath sections={institutionalPage.sections} locale={pageLocale} hasInteractiveScenes />
             {readingCase ? <CommodityReadingPanel content={readingCase} /> : null}
             <InstitutionalMarketSections page={institutionalPage} locale={pageLocale} currentSlug={slug} />
             <MarketLevelsUtilizationSection locale={pageLocale} levelsTitle={labels.levelsTitle} levelCards={levelCards} />
@@ -534,8 +537,9 @@ export function MarketPage({ slug }: { slug: MarketSlug }) {
         {isFii ? (
           <>
             <EditorialMarketHero slug="fundos-imobiliarios" locale={pageLocale} title={content.title} subtitle={content.subtitle} startId="fii-basicos" />
-            <MarketLearningPath locale={pageLocale} sections={[
+            <MarketLearningPath locale={pageLocale} hasInteractiveScenes sections={[
               { id: "fii-basicos", title: "O que é um FII e como funciona" },
+              { id: "fii-arquitetura-titulo", title: "A arquitetura de um FII" },
               { id: "market-worked-case", title: "Vacância e resultado por cota" },
               { id: "fii-experiencia", title: "Estrutura e fluxo do fundo" },
               { id: "fii-caracteristicas", title: "Características dos FIIs" },
@@ -587,8 +591,17 @@ export function MarketPage({ slug }: { slug: MarketSlug }) {
           </div>
         </section>
 
+        {isFii && <FiiArchitectureGuide />}
         {isFii && readingCase ? <CommodityReadingPanel content={readingCase} /> : null}
-        {isFii && <div id="fii-experiencia" className="market-fii-experience scroll-mt-28"><MarketExperience slug={slug} locale={pageLocale} /></div>}
+        {isFii && (
+          <section id="fii-experiencia" className="scroll-mt-28 px-5 py-10 md:px-8 md:py-16" aria-labelledby="fii-cenarios">
+            <div className="mx-auto max-w-7xl">
+              <p className="market-editorial-kicker"><span aria-hidden="true" /> Aplicação prática</p>
+              <h2 id="fii-cenarios" className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">Explore os cenários de FIIs</h2>
+              {fiiMarketScenes.map((scene, index) => <MarketEditorialScene key={scene.title} scene={scene} index={index} locale={pageLocale} slug={slug} />)}
+            </div>
+          </section>
+        )}
 
         <MarketLevelsUtilizationSection locale={pageLocale} levelsTitle={labels.levelsTitle} levelCards={levelCards} />
 

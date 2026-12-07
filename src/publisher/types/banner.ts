@@ -159,6 +159,9 @@ export function isChannelBannerPreset(preset: ArticleBannerPreset | undefined): 
 
 export function inferChannelBannerPreset(banner: ArticleBanner): ArticleBannerPreset | undefined {
   if (isChannelBannerPreset(banner.preset)) return banner.preset;
+  const artwork = banner.image_url.match(/\/banners\/artes\/(formiga|lobo|elite|educacao|select|private|binance)-harpia-v2\.webp(?:$|[?#])/i);
+  const mediaPreset = artwork?.[1].toLowerCase() as ArticleBannerPreset | undefined;
+  if (isChannelBannerPreset(mediaPreset)) return mediaPreset;
   const hay = `${banner.image_url} ${banner.alt}`.toLowerCase();
   if (
     hay.includes("canal-lobo") ||

@@ -5,7 +5,7 @@ import type { Locale } from "../../i18n";
 import { getEtfScene, type EtfScene, type EtfSceneState } from "../../data/etfSceneCopy";
 import styles from "./etfEditorialScene.module.css";
 
-type DrawingProps = { kind: EtfScene["kind"]; state: EtfSceneState; selected: number };
+type DrawingProps = { kind: EtfScene["kind"]; state: EtfSceneState; selected: number; isEtf: boolean };
 
 function Block({ x, y, h = 32, w = 46, depth = 13, highlighted = false }: {
   x: number; y: number; h?: number; w?: number; depth?: number; highlighted?: boolean;
@@ -19,7 +19,7 @@ function Block({ x, y, h = 32, w = 46, depth = 13, highlighted = false }: {
   );
 }
 
-function SceneDrawing({ kind, state, selected }: DrawingProps) {
+function SceneDrawing({ kind, state, selected, isEtf }: DrawingProps) {
   const weights = state.items.map((item) => item.weight).filter((weight): weight is number => weight !== undefined);
   const count = Math.min(state.items.length, 4);
   let drawing;
@@ -29,7 +29,7 @@ function SceneDrawing({ kind, state, selected }: DrawingProps) {
     drawing = <>{bounded.map((v, i) => <Block key={i} x={122 + 71 * i} y={91} w={40} h={10 + v * .75} highlighted={i === 0} />)}</>;
   } else if (kind === "nav") {
     // Qualitative comparison, not a scaled price chart; exact values are below.
-    const boxed = selected === 0 ? 17 : selected === 2 ? -16 : 0;
+    const boxed = isEtf ? (selected === 0 ? 17 : selected === 2 ? -16 : 0) : (selected === 0 ? 12 : -9);
     drawing = <>
       <path className={styles.guide} d="M75 57H308 M75 88H308" />
       <Block x={112} y={92} h={36 + boxed} w={52} highlighted />
@@ -82,15 +82,19 @@ function SceneDrawing({ kind, state, selected }: DrawingProps) {
 
 export function EtfEditorialScene({ index, locale }: { index: number; locale: Locale }) {
   const scene = getEtfScene(index, locale);
+  return scene ? <MarketEditorialScene scene={scene} index={index} locale={locale} slug="etfs" /> : null;
+}
+
+export function MarketEditorialScene({ scene, index, locale, slug }: { scene: EtfScene; index: number; locale: Locale; slug: string }) {
   const [chosen, setChosen] = useState(0);
   const id = useId();
-  if (!scene || scene.states.length === 0) return null;
+  if (scene.states.length === 0) return null;
   const selected = Math.min(chosen, scene.states.length - 1);
   const current = scene.states[selected];
   const isPt = locale === "pt";
 
   return (
-    <figure className={styles.scene} aria-labelledby={`${id}-title`} data-etf-editorial-scene={scene.kind}>
+    <figure className={styles.scene} aria-labelledby={`${id}-title`} data-market-editorial-scene={scene.kind} data-market-scene-slug={slug} data-etf-editorial-scene={slug === "etfs" ? scene.kind : undefined}>
       <div className={styles.heading}>
         <p className={styles.kicker}>{isPt ? "Cenário interativo" : "Interactive scene"} <span aria-hidden="true">/ {String(index + 1).padStart(2,"0")}</span></p>
         <h3 id={`${id}-title`}>{scene.title}</h3>
@@ -105,7 +109,7 @@ export function EtfEditorialScene({ index, locale }: { index: number; locale: Lo
       </div>
       <div className={styles.content} id={`${id}-result`} aria-live="polite" aria-atomic="true">
         <div className={styles.display}>
-          <SceneDrawing kind={scene.kind} state={current} selected={selected} />
+          <SceneDrawing kind={scene.kind} state={current} selected={selected} isEtf={slug === "etfs"} />
           <small className={styles.diagramCaption}>{isPt ? "Esquema ilustrativo" : "Illustrative diagram"}</small>
           <p className={styles.headline}>{current.headline}</p>
         </div>

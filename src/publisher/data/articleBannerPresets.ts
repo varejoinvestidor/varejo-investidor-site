@@ -1,3 +1,4 @@
+import { BRAND_BANNER_ART } from "../../data/brandBannerMedia";
 import { fxproLinks } from "../../data/fxproLinks";
 import { isSupportedLocale, type SupportedLocale } from "../../i18n/locales";
 import { localizedPath } from "../../i18n/routing";
@@ -20,27 +21,27 @@ export const PRODUCT_STRIP_BANNER_ASSETS: Record<
   { image: string; alt: string }
 > = {
   formiga: {
-    image: "/characters/education-formation-premium.png",
+    image: BRAND_BANNER_ART.formiga,
     alt: "Canal Formiga · banner alto com botão · Varejo Investidor",
   },
   lobo: {
-    image: "/characters/home-hero-official-20260527.png",
+    image: BRAND_BANNER_ART.lobo,
     alt: "Canal Lobo · modelo A · Varejo Investidor",
   },
   elite: {
-    image: "/characters/services-hero-institutional.png",
+    image: BRAND_BANNER_ART.elite,
     alt: "Canal Elite Harpia · Research · Varejo Investidor",
   },
   educacao: {
-    image: "/characters/education-formation-premium.png",
+    image: BRAND_BANNER_ART.educacao,
     alt: "Base educacional Formiga, Lobo e Harpia",
   },
   select: {
-    image: "/characters/services-hero-team.png",
+    image: BRAND_BANNER_ART.select,
     alt: "Select · estratégia patrimonial Varejo Investidor",
   },
   private: {
-    image: "/characters/services-hero-institutional.png",
+    image: BRAND_BANNER_ART.private,
     alt: "Private · estrutura patrimonial internacional",
   },
 };
@@ -139,7 +140,7 @@ export function resolveArticleBanner(banner: ArticleBanner, language: string): A
       return {
         ...banner,
         preset: "binance",
-        image_url: "/characters/hero-main.png",
+        image_url: BRAND_BANNER_ART.binance,
         alt: "Binance · conta cripto",
         href: BINANCE_URL,
       };
