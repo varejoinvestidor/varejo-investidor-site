@@ -1266,21 +1266,84 @@ html[data-site-theme="light"] .research-ichimoku-visual {
   -webkit-mask-image: radial-gradient(ellipse at center, #000 52%, rgba(0, 0, 0, 0.95) 65%, transparent 96%);
   mask-image: radial-gradient(ellipse at center, #000 52%, rgba(0, 0, 0, 0.95) 65%, transparent 96%);
 }
-html[data-site-theme="light"] .careers-page,
-html[data-site-theme="light"] .careers-page section,
-html[data-site-theme="light"] .careers-page article {
-  background: #050505 !important;
-  color: #f4f0e8 !important;
+/* Careers: keep surfaces, form controls and action states legible in the light theme. */
+html[data-site-theme="light"] .careers-page {
+  --careers-paper: #faf8f5;
+  --careers-ink: #1a1612;
+  --careers-muted: #554b40;
+  --careers-line: #d9d0c4;
+  --careers-control-line: #8b7d6d;
+  --careers-green: #0b6841;
+  background: var(--careers-paper) !important;
+  color: var(--careers-ink) !important;
 }
-html[data-site-theme="light"] .careers-page :is(h1, h2, h3, p, label, li) {
-  color: #f4f0e8 !important;
+html[data-site-theme="light"] .careers-page section {
+  background: transparent !important;
+  color: var(--careers-ink) !important;
 }
-html[data-site-theme="light"] .careers-page input,
-html[data-site-theme="light"] .careers-page select,
-html[data-site-theme="light"] .careers-page textarea {
-  background: #050505 !important;
-  color: #f4f0e8 !important;
-  border-color: rgba(255, 255, 255, 0.16) !important;
+html[data-site-theme="light"] .careers-page > section:first-child {
+  background: linear-gradient(135deg, #faf8f5, #f0ece3) !important;
+}
+html[data-site-theme="light"] .careers-page :is(#oportunidades, #talentos, #candidatar) {
+  scroll-margin-top: calc(var(--vi-site-chrome-height, 120px) + 1rem);
+}
+html[data-site-theme="light"] .careers-page :is(article, fieldset, div.border) {
+  background: #fff !important;
+  border-color: var(--careers-line) !important;
+  color: var(--careers-ink) !important;
+}
+html[data-site-theme="light"] .careers-page :is(h1, h2, h3, label, legend, li, dl, span) {
+  color: var(--careers-ink) !important;
+}
+html[data-site-theme="light"] .careers-page :is(p, [class*="text-white/"]) {
+  color: var(--careers-muted) !important;
+}
+html[data-site-theme="light"] .careers-page [class*="border-white"] {
+  border-color: var(--careers-line) !important;
+}
+html[data-site-theme="light"] .careers-page [class~="text-[#3dce8a]"] {
+  color: var(--careers-green) !important;
+}
+html[data-site-theme="light"] .careers-page [class~="text-[#ff8d7a]"] {
+  color: #9c271c !important;
+}
+html[data-site-theme="light"] .careers-page :is(a, button)[class~="bg-[#0f8f56]"] {
+  background: var(--careers-green) !important;
+  color: #fff !important;
+}
+html[data-site-theme="light"] .careers-page :is(a, button)[class~="bg-[#0f8f56]"]:hover:not(:disabled) {
+  background: #085436 !important;
+}
+html[data-site-theme="light"] .careers-page :is(a, button)[class~="border-[#0f8f56]"] {
+  border-color: var(--careers-green) !important;
+  color: var(--careers-green) !important;
+}
+html[data-site-theme="light"] .careers-page :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) {
+  background: #fff !important;
+  color: var(--careers-ink) !important;
+  border-color: var(--careers-control-line) !important;
+}
+html[data-site-theme="light"] .careers-page :is(input, textarea)::placeholder {
+  color: var(--careers-muted) !important;
+  opacity: 1;
+}
+html[data-site-theme="light"] .careers-page input:is([type="checkbox"], [type="radio"]) {
+  accent-color: var(--careers-green);
+}
+html[data-site-theme="light"] .careers-page input[type="file"] {
+  color: var(--careers-ink) !important;
+}
+html[data-site-theme="light"] .careers-page input[type="file"]::file-selector-button {
+  margin-inline-end: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--careers-control-line);
+  background: #f3efe7;
+  color: var(--careers-ink);
+  cursor: pointer;
+}
+html[data-site-theme="light"] .careers-page :is(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid var(--careers-green);
+  outline-offset: 2px;
 }
 html[data-site-theme="light"] .lobo-portal-banner {
   background: transparent !important;
