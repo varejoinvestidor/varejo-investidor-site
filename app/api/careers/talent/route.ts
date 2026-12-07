@@ -12,6 +12,7 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({ error: "generic" }, { status: 400 });
   }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return NextResponse.json({ error: "generic" }, { status: 400 });
   const result = await submitTalent({
     honeypot: String(body.company_website ?? ""),
     fullName: String(body.fullName ?? "").trim().slice(0, 180),
@@ -30,8 +31,8 @@ export async function POST(request: Request) {
     talentConsent: body.talentConsent === true,
     privacy: body.privacy === true,
     locale: String(body.locale ?? "pt").slice(0, 8),
-    resumePath: String(body.resumePath ?? ""),
-    resumeName: String(body.resumeName ?? "").slice(0, 120),
+    resumePath: String(body.resumePath ?? "").slice(0, 96),
+    resumeBinding: String(body.resumeBinding ?? "").slice(0, 96),
   });
   if ("error" in result) return NextResponse.json(result, { status: 400 });
   return NextResponse.json(result);

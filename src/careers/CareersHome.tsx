@@ -54,27 +54,32 @@ export function CareersHome({
     const form = new FormData(event.currentTarget);
     const file = form.get("resume");
     let resumePath = "";
-    let resumeName = "";
+    let resumeBinding = "";
     if (file instanceof File && file.size > 0) {
+      if (file.size > 10 * 1024 * 1024) {
+        setPending(false);
+        setTalentError(copy.errors.size);
+        return;
+      }
       const slot = await fetch("/api/careers/resume-slot", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ filename: file.name }),
+        body: JSON.stringify({ filename: file.name, purpose: "talent", email: form.get("email") }),
       });
-      const slotBody = (await slot.json()) as { path?: string; signedUrl?: string; error?: string };
-      if (!slot.ok || !slotBody.path || !slotBody.signedUrl) {
+      const slotBody = (await slot.json()) as { path?: string; signedUrl?: string; binding?: string; uploadMime?: string };
+      if (!slot.ok || !slotBody.path || !slotBody.signedUrl || !slotBody.binding || !slotBody.uploadMime) {
         setPending(false);
         setTalentError(copy.errors.generic);
         return;
       }
-      const uploaded = await fetch(slotBody.signedUrl, { method: "PUT", body: file, headers: { "Content-Type": file.type || "application/octet-stream" } });
+      const uploaded = await fetch(slotBody.signedUrl, { method: "PUT", body: file, headers: { "Content-Type": slotBody.uploadMime } });
       if (!uploaded.ok) {
         setPending(false);
         setTalentError(copy.errors.generic);
         return;
       }
       resumePath = slotBody.path;
-      resumeName = file.name;
+      resumeBinding = slotBody.binding;
     }
     const response = await fetch("/api/careers/talent", {
       method: "POST",
@@ -96,7 +101,7 @@ export function CareersHome({
         privacy: form.get("privacy") === "on",
         locale,
         resumePath,
-        resumeName,
+        resumeBinding,
         company_website: String(form.get("company_website") ?? ""),
       }),
     });

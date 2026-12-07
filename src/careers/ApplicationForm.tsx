@@ -29,7 +29,7 @@ export function ApplicationForm({
     const form = new FormData(event.currentTarget);
     const file = form.get("resume");
     let resumePath = "";
-    let resumeName = "";
+    let resumeBinding = "";
     if (file instanceof File && file.size > 0) {
       if (file.size > 10 * 1024 * 1024) {
         setPending(false);
@@ -39,10 +39,10 @@ export function ApplicationForm({
       const slot = await fetch("/api/careers/resume-slot", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ filename: file.name }),
+        body: JSON.stringify({ filename: file.name, purpose: "application", email: form.get("email"), jobSlug: slug }),
       });
-      const slotBody = (await slot.json()) as { path?: string; signedUrl?: string };
-      if (!slot.ok || !slotBody.signedUrl || !slotBody.path) {
+      const slotBody = (await slot.json()) as { path?: string; signedUrl?: string; binding?: string; uploadMime?: string };
+      if (!slot.ok || !slotBody.signedUrl || !slotBody.path || !slotBody.binding || !slotBody.uploadMime) {
         setPending(false);
         setError(copy.errors.generic);
         return;
@@ -50,7 +50,7 @@ export function ApplicationForm({
       const uploaded = await fetch(slotBody.signedUrl, {
         method: "PUT",
         body: file,
-        headers: { "Content-Type": file.type || "application/octet-stream" },
+        headers: { "Content-Type": slotBody.uploadMime },
       });
       if (!uploaded.ok) {
         setPending(false);
@@ -58,7 +58,7 @@ export function ApplicationForm({
         return;
       }
       resumePath = slotBody.path;
-      resumeName = file.name;
+      resumeBinding = slotBody.binding;
     }
     const answers = questions.map((question) => ({
       questionId: question.id,
@@ -85,7 +85,7 @@ export function ApplicationForm({
         presentation: String(form.get("presentation") ?? ""),
         privacy: form.get("privacy") === "on",
         resumePath,
-        resumeName,
+        resumeBinding,
         answers,
         company_website: String(form.get("company_website") ?? ""),
       }),
