@@ -224,3 +224,52 @@ html[data-site-theme="light"] [data-market-editorial] .market-editorial-diagram 
   [data-market-editorial] .market-editorial-diagram [aria-hidden="true"] { visibility: hidden; }
   [data-market-editorial] .market-learning-link { transition: none; }
 }
+
+html[data-site-theme="light"] [data-market-editorial="commodities"] {
+  --vi-guide-accent: #634027;
+  --vi-guide-action: #412d20;
+}
+
+html[data-site-theme="light"] [data-market-editorial="ouro"] {
+  --vi-guide-accent: #604318;
+  --vi-guide-action: #3d2c16;
+}
+
+html[data-site-theme="light"] [data-market-editorial="petroleo"] {
+  --vi-guide-accent: #284459;
+  --vi-guide-action: #203649;
+}
+
+[data-market-editorial] a.market-learning-link p:first-of-type,
+html[data-site-theme="light"] [data-market-editorial] a.market-learning-link p:first-of-type {
+  color: var(--vi-guide-accent) !important;
+}
+
+[data-market-editorial] .market-reading-grid {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--vi-guide-line);
+  border-radius: .9rem;
+  background: var(--vi-guide-panel);
+  overflow-wrap: anywhere;
+}
+
+[data-market-editorial] .market-reading-watch {
+  padding: clamp(.85rem, 2vw, 1.25rem);
+  border: 1px solid var(--vi-guide-line);
+  border-radius: .65rem;
+}
+
+[data-market-editorial] .market-reading-point {
+  border-block-start: 1px solid var(--vi-guide-line);
+}
+
+[data-market-editorial] .market-reading-summary {
+  border-inline-start: 3px solid var(--vi-guide-accent);
+  background: var(--vi-guide-soft);
+}
+
+[data-market-editorial] .market-reading-disclaimer,
+html[data-site-theme="light"] [data-market-editorial] .market-reading-disclaimer {
+  color: var(--vi-guide-muted) !important;
+}

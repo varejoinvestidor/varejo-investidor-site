@@ -11,6 +11,7 @@ import { getPublisherHubPath } from "../publisher/public/paths";
 import { getMarketLabel, type MarketSlug } from "../data/marketContent";
 import { InstitutionalSectionArchitecture3D } from "./markets/InstitutionalSectionArchitecture3D";
 import { sectionPhase } from "./markets/institutionalSectionPhase";
+import type { CommodityReadingContent } from "../data/commodityReadingCases";
 
 type MarketUiCopy = {
   brokerSection: string;
@@ -68,10 +69,45 @@ const editorialMarketArt = {
   cripto: { src: "/mercados/editorial/cripto-v1.webp", alt: ["Formiga estuda blocos conectados de uma rede blockchain", "Formiga examines connected blocks in a blockchain network", "Formiga estudia bloques conectados de una red blockchain"] },
   forex: { src: "/mercados/editorial/forex-v1.webp", alt: ["Lobo analisa rotas de câmbio num globo", "Lobo studies currency routes on a globe", "Lobo analiza rutas cambiarias en un globo"] },
   acoes: { src: "/mercados/editorial/acoes-v1.webp", alt: ["Harpia observa empresas, uma bolsa de valores e um gráfico", "Harpia observes companies, a stock exchange and a chart", "Harpia observa empresas, una bolsa y un gráfico"] },
+  commodities: { src: "/mercados/editorial/commodities-v1.webp", alt: ["Formiga observa trigo, cobre e um contêiner de carga", "Formiga examines wheat, copper and a cargo container", "Formiga examina trigo, cobre y un contenedor de carga"] },
+  ouro: { src: "/mercados/editorial/ouro-v1.webp", alt: ["Harpia analisa barras de ouro", "Harpia examines gold bars", "Harpia analiza barras de oro"] },
+  petroleo: { src: "/mercados/editorial/petroleo-v1.webp", alt: ["Lobo observa barris de petróleo, uma refinaria e um petroleiro", "Lobo examines oil barrels, a refinery and a tanker", "Lobo analiza barriles de petróleo, una refinería y un buque petrolero"] },
 } as const;
 
+export function hasEditorialMarketArt(slug: MarketSlug): slug is keyof typeof editorialMarketArt {
+  return Object.hasOwn(editorialMarketArt, slug);
+}
+
+export function CommodityReadingPanel({ content }: { content: CommodityReadingContent }) {
+  return (
+    <section className="market-reading-case px-5 py-8 md:px-8 md:py-12" aria-labelledby="market-worked-case">
+      <div className="market-reading-grid mx-auto grid max-w-7xl gap-7 lg:grid-cols-[1.05fr_0.95fr]">
+        <div>
+          <p className="market-editorial-kicker"><span aria-hidden="true" /> {content.eyebrow}</p>
+          <h2 id="market-worked-case" className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">{content.title}</h2>
+          <h3 className="mt-5 text-xl font-bold">{content.caseTitle}</h3>
+          <p className="mt-3 leading-7">{content.scenario}</p>
+          <p className="market-reading-summary mt-5 p-4 font-semibold leading-7">{content.takeaway}</p>
+          <p className="market-reading-disclaimer mt-4 text-sm leading-6">{content.disclaimer}</p>
+        </div>
+        <div className="market-reading-watch">
+          <h3 className="text-xl font-bold">{content.monitorTitle}</h3>
+          <dl className="mt-4">
+            {content.monitor.map((point) => (
+              <div key={point.title} className="market-reading-point py-4">
+                <dt className="font-bold">{point.title}</dt>
+                <dd className="mt-1 leading-7">{point.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function MarketInstitutionalHero({ page, locale }: { page: InstitutionalMarketPage; locale: Locale }) {
-  const art = page.slug === "cripto" || page.slug === "forex" || page.slug === "acoes" ? editorialMarketArt[page.slug] : null;
+  const art = hasEditorialMarketArt(page.slug) ? editorialMarketArt[page.slug] : null;
   if (art) {
     const language = locale === "pt" ? 0 : locale === "es" ? 2 : 1;
     const firstTopic = page.sections[0];
