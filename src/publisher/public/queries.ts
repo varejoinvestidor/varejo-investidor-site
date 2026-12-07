@@ -212,13 +212,13 @@ export function publisherArticleUrl(slug: string, language = "pt") {
   return absoluteSiteUrl(getPublisherArticlePath(language, slug));
 }
 
-export async function getPublisherSitemapEntries(): Promise<{ url: string; lastModified: Date }[]> {
+export async function getPublisherSitemapEntries(): Promise<{ url: string; lastModified?: Date }[]> {
   const { SUPPORTED_LOCALES } = await import("../../i18n/locales");
   const { getPublisherHubPath } = await import("./paths");
 
   const byLocale = await Promise.all(SUPPORTED_LOCALES.map((lang) => getPublishedArticles(lang, 500)));
   const hubSeen = new Set<string>();
-  const entries: { url: string; lastModified: Date }[] = [];
+  const entries: { url: string; lastModified?: Date }[] = [];
 
   for (let i = 0; i < SUPPORTED_LOCALES.length; i++) {
     const lang = SUPPORTED_LOCALES[i];
@@ -226,7 +226,7 @@ export async function getPublisherSitemapEntries(): Promise<{ url: string; lastM
     const hub = getPublisherHubPath(lang);
     if (!hubSeen.has(hub)) {
       hubSeen.add(hub);
-      entries.push({ url: absoluteSiteUrl(hub), lastModified: new Date() });
+      entries.push({ url: absoluteSiteUrl(hub) });
     }
     for (const a of articles) {
       entries.push({
