@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { AdaptiveEditorialImage } from "../AdaptiveEditorialImage";
 import { motion } from "framer-motion";
 import { trackVarejoClick } from "../SiteSections";
 
@@ -64,7 +65,7 @@ export function ChannelSplitBannerA({
     >
       <div data-banner-art={editorialArt ? "editorial" : undefined} className={`channel-split-media relative min-h-[240px] overflow-hidden md:min-h-full ${imagePanelClass}`}>
         {editorialArt ? (
-          <Image src={image} alt={imageAlt} fill sizes="(max-width: 768px) 100vw, 440px" className="object-contain p-1" />
+          <AdaptiveEditorialImage src={image} alt={imageAlt} fill sizes="(max-width: 768px) 100vw, 440px" className="object-contain p-1" />
         ) : (
         <>
         <div className="absolute inset-0 bg-gradient-to-br from-black via-[#060a12] to-black" aria-hidden="true" />

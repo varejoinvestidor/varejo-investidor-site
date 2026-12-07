@@ -1554,3 +1554,33 @@ html[data-site-theme="light"] .institutional-footer a.footer-support-contact {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
+
+/* Brand artwork chooses its edition from the actual site theme, including manual overrides. */
+html[data-site-theme="dark"] img[data-editorial-variant="light"] {
+  visibility: hidden;
+}
+
+html[data-site-theme="dark"] .channel-split-media[data-banner-art="editorial"],
+html[data-site-theme="dark"] [data-market-mascot],
+html[data-site-theme="dark"] .formation-character,
+html[data-site-theme="dark"] .formation-character img[data-editorial-variant] {
+  background: transparent !important;
+  box-shadow: none;
+}
+
+html[data-site-theme="dark"] .market-editorial-art {
+  background: transparent !important;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+html[data-site-theme="dark"] .partners-visual-card img[data-editorial-variant],
+html[data-site-theme="dark"] .education-levels-visual img[data-editorial-variant] {
+  background: transparent !important;
+  mix-blend-mode: normal !important;
+}
+
+html[data-site-theme="dark"] .education-levels-visual img[data-editorial-variant="dark"] {
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}

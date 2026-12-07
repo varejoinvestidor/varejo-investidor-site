@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { AdaptiveEditorialImage } from "../../src/components/AdaptiveEditorialImage";
 import Image from "next/image";
 import { ELITE_LASTLINK_PLANS_PT } from "../../src/data/eliteLastlinkPricingPt";
 import { INSTITUTIONAL_CHARACTER_ART } from "../../src/data/institutionalCharacterArt";
@@ -1023,7 +1024,7 @@ export default function ServicesPage() {
               </div>
             </div>
             <div className="character-plate min-w-0">
-              <Image {...INSTITUTIONAL_CHARACTER_ART.research} alt="Capacidade operacional" sizes="(min-width: 1024px) 500px, 90vw" className="mx-auto h-auto w-auto max-w-full object-contain" />
+              <AdaptiveEditorialImage {...INSTITUTIONAL_CHARACTER_ART.research} alt="Capacidade operacional" sizes="(min-width: 1024px) 500px, 90vw" className="mx-auto h-auto w-auto max-w-full object-contain" />
             </div>
             </div>
 

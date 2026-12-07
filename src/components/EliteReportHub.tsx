@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import Image from "next/image";
+import { AdaptiveEditorialImage } from "./AdaptiveEditorialImage";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -1040,7 +1040,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
             </motion.div>
             <div>
               <div className="character-plate min-w-0">
-                <Image {...INSTITUTIONAL_CHARACTER_ART.research} alt={copy.label} sizes="(min-width: 1024px) 580px, 90vw" priority className="mx-auto h-auto w-auto max-w-full object-contain" />
+                <AdaptiveEditorialImage {...INSTITUTIONAL_CHARACTER_ART.research} alt={copy.label} sizes="(min-width: 1024px) 580px, 90vw" priority className="mx-auto h-auto w-auto max-w-full object-contain" />
               </div>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {heroStats.map((stat) => (

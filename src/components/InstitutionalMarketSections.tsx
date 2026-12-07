@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { AdaptiveEditorialImage } from "./AdaptiveEditorialImage";
 import Image from "next/image";
 import type { Locale } from "../i18n";
 import type { InstitutionalMarketPage } from "../data/institutionalMarketPages/types";
@@ -135,7 +136,7 @@ export function EditorialMarketHero({
           ) : null}
         </div>
         <figure className="market-editorial-art">
-          <Image src={art.src} alt={art.alt[language]} width={1240} height={827} priority
+          <AdaptiveEditorialImage src={art.src} alt={art.alt[language]} width={1240} height={827} priority
             sizes="(min-width: 1280px) 650px, (min-width: 1024px) 52vw, 92vw" />
         </figure>
       </div>

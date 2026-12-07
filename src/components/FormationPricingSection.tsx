@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import Image from "next/image";
+import { AdaptiveEditorialImage } from "./AdaptiveEditorialImage";
 import {
   FORMATION_CHARACTER_PACKAGES,
   FORMATION_COMPLETE_OFFER,
@@ -147,7 +147,7 @@ export function FormationPricingSection({
                   className="flex min-h-full flex-col border border-gold/[0.18] bg-paper/[0.035] p-5 shadow-fine"
                 >
                   <div className="formation-character mb-4 overflow-hidden border border-gold/[0.14] bg-ink/[0.35]">
-                    <Image
+                    <AdaptiveEditorialImage
                       src={ui.image}
                       alt={`Personagem ${ui.title}, Formação Varejo Investidor`}
                       width={640}

@@ -1,0 +1,13 @@
+.main {
+  padding-block-start: var(--vi-site-chrome-height, var(--mobile-header-height, 12rem));
+}
+
+.main:global(.whatsapp-channels-landing) :global(:is(#formiga, #lobo, #elite-harpia)) {
+  scroll-margin-block-start: calc(var(--vi-site-chrome-height, var(--mobile-header-height, 12rem)) + 1rem);
+}
+
+.suggestion {
+  margin-block-end: 0.9rem;
+  padding-block-end: 0.9rem;
+  border-block-end: 1px solid var(--journey-border, rgba(127, 127, 127, 0.35));
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { serializeJsonLd } from "../../src/security/serializeJsonLd";
+import { AdaptiveEditorialImage } from "../../src/components/AdaptiveEditorialImage";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import Image from "next/image";
@@ -521,7 +522,7 @@ export default function EducationPage() {
         >
           <div className="education-levels-glow" />
           <div className="education-levels-floor" />
-          <Image
+          <AdaptiveEditorialImage
             {...INSTITUTIONAL_CHARACTER_ART.study}
             alt="Varejo Investidor education characters"
             sizes="(min-width: 1024px) 1120px, 96vw"

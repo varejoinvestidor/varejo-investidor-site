@@ -1,10 +1,10 @@
-import Image from "next/image";
+import { AdaptiveEditorialImage } from "../AdaptiveEditorialImage";
 import { INSTITUTIONAL_CHARACTER_ART } from "../../data/institutionalCharacterArt";
 
 export function GlobalAmbitionFigure({ label }: { label: string }) {
   return (
     <figure className="m-0 min-w-0">
-      <Image
+      <AdaptiveEditorialImage
         {...INSTITUTIONAL_CHARACTER_ART.research}
         alt={label}
         sizes="(max-width: 1023px) 90vw, 480px"
