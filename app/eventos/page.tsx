@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialImage } from "../../src/seo/socialImage";
 import EventsClient from "./EventsClient";
 
 export const metadata: Metadata = {
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
       "Mercado global, Forex, patrimônio, criptomoedas e metodologia Formiga, Lobo e Harpia em encontros presenciais.",
     url: "/eventos",
     type: "website",
+    images: [socialImage()],
   },
 };
 

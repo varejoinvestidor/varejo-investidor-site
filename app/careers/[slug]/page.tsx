@@ -1,5 +1,6 @@
 import { serializeJsonLd } from "../../../src/security/serializeJsonLd";
 import type { Metadata } from "next";
+import { shareSummary } from "../../../src/seo/socialImage";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { ApplicationForm } from "../../../src/careers/ApplicationForm";
@@ -24,21 +25,16 @@ function currentLocale() {
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const locale = currentLocale();
   const found = await getJobBySlug(params.slug);
-  if (!found || !jobPostingEligible({ status: found.job.status, publishAt: found.job.publish_at, closeAt: found.job.close_at })) {
+  if (!found || !(jobPostingEligible({ status: found.job.status, publishAt: found.job.publish_at, closeAt: found.job.close_at }) || found.job.status === "paused")) {
     return { title: "Careers | Varejo Investidor", robots: { index: false } };
   }
   const translation = pickTranslation(found.translations, locale, found.job.original_locale);
   const path = localizedPath(`/careers/${found.job.slug}`, locale);
+  const description = translation?.summary?.trim() || translation?.about?.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 190) || translation?.title || found.job.code;
   return {
-    title: `${translation?.title ?? found.job.code} | Varejo Investidor`,
-    description: translation?.summary ?? "",
+    ...shareSummary(path, `${translation?.title ?? found.job.code} | Varejo Investidor`, description),
+    ...(found.job.status === "paused" ? { robots: { index: false, follow: true } } : {}),
     alternates: { canonical: path },
-    openGraph: {
-      title: translation?.title ?? found.job.code,
-      description: translation?.summary ?? "",
-      url: absoluteSiteUrl(path),
-      type: "website",
-    },
   };
 }
 

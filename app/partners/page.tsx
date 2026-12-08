@@ -1,5 +1,6 @@
 import { serializeJsonLd } from "../../src/security/serializeJsonLd";
 import type { Metadata } from "next";
+import { socialImage } from "../../src/seo/socialImage";
 import { headers } from "next/headers";
 import PartnersPage from "../../src/components/partners/PartnersPage";
 import { loadPartnersPublicSettings } from "../../src/partners/publicSettings";
@@ -19,11 +20,13 @@ export async function generateMetadata(): Promise<Metadata> {
       title: copy.metaTitle,
       description: copy.metaDescription,
       type: "website",
+      images: [socialImage()],
       url: absoluteSiteUrl("/partners"),
       siteName: "Varejo Investidor",
     },
     twitter: {
       card: "summary_large_image",
+      images: [socialImage().url],
       title: copy.metaTitle,
       description: copy.metaDescription,
     },

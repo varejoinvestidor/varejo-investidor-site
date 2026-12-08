@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialImage } from "../../src/seo/socialImage";
 import "./select-premium.css";
 
 export const metadata: Metadata = {
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
       "Estrutura operacional premium para exposição global com acompanhamento profissional.",
     url: "/select",
     type: "website",
+    images: [socialImage()],
   },
 };
 
