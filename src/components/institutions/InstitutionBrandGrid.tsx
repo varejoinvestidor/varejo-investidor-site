@@ -1,9 +1,12 @@
+"use client";
+
 import { getInstitutionLocaleCatalog } from "../../data/institutionLocaleCatalog";
 import { isRtlLocale, localeToHtmlLang } from "../../i18n/locales";
+import { useRequestLocale } from "../../i18n/RequestLocale";
 import { InstitutionLogoCard } from "../private/InstitutionLogoCard";
 
 export function InstitutionBrandGrid({ locale }: { locale: string }) {
-  const { lang, local, global } = getInstitutionLocaleCatalog(locale);
+  const { lang, local, global } = getInstitutionLocaleCatalog(useRequestLocale(locale));
   return (
     <div className="grid gap-8" lang={localeToHtmlLang(lang)} dir={isRtlLocale(lang) ? "rtl" : "ltr"} data-institution-catalog={lang}>
       <div data-institution-group="local">
