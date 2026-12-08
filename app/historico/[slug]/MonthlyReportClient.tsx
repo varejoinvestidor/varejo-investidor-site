@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { SectionHeader, SiteChrome, SupportFooter, fadeUp, useSiteLocale } from "../../../src/components/SiteSections";
 import { isRtlLocale, localeToHtmlLang } from "../../../src/i18n/locales";
 import { eliteReportPaths } from "../../../src/data/eliteReportPaths";
+import { ELITE_LIVE_MAX_AGE_MS, ELITE_SNAPSHOT_MAX_AGE_MS, eliteSourceAt } from "../../../src/elite/publicEliteSnapshot";
 import type { MonthReportPageData } from "../../../src/elite/loadMonthReportPage";
 import { resolveOperationPips } from "../../../src/elite/resolveOperationPips";
 import type { EliteOperationRow } from "../../../src/elite/types";
@@ -185,6 +186,32 @@ export default function MonthlyReportClient({ payload }: { payload: MonthReportP
   const [directionFilter, setDirectionFilter] = useState("all");
   const [page, setPage] = useState(1);
 
+  const [checkedAt, setCheckedAt] = useState<number | null>(null);
+  const confirmedAt = payload.source.confirmedAt;
+  useEffect(() => {
+    if (!confirmedAt) return;
+    const markTime = () => setCheckedAt(Date.now());
+    markTime();
+    const age = Date.now() - Date.parse(confirmedAt);
+    const timers = [ELITE_LIVE_MAX_AGE_MS, ELITE_SNAPSHOT_MAX_AGE_MS]
+      .filter((limit) => age < limit)
+      .map((limit) => window.setTimeout(markTime, limit - age + 1));
+    document.addEventListener("visibilitychange", markTime);
+    return () => {
+      timers.forEach((timer) => window.clearTimeout(timer));
+      document.removeEventListener("visibilitychange", markTime);
+    };
+  }, [confirmedAt]);
+
+  const ageState = confirmedAt && checkedAt !== null
+    ? eliteSourceAt(confirmedAt, Math.max(checkedAt, Date.parse(confirmedAt))).state
+    : payload.source.state;
+  const sourceState = confirmedAt && ageState === "archive"
+    ? "unavailable"
+    : payload.source.state === "snapshot" ? "snapshot" : ageState;
+  const liveCountConfirmed = sourceState === "current";
+  const summary = sourceState === "unavailable" ? null : payload.summary;
+
   const sortedOps = useMemo(
     () =>
       [...payload.operations].sort((a, b) => {
@@ -221,10 +248,26 @@ export default function MonthlyReportClient({ payload }: { payload: MonthReportP
   const slice = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
   const periodLabel = `${payload.monthLabel}/${payload.year}`;
+  const sourceCopy = locale === "pt" ? {
+    current: "Última consulta confirmada", snapshot: "Última consulta confirmada (não está ao vivo)",
+    archive: "A fonte está indisponível. Exibindo o acervo histórico verificado.",
+    unavailable: "Não foi possível confirmar os dados deste mês.",
+    noReport: "Nenhum relatório confirmado para este mês nos dados disponíveis.",
+  } : locale === "es" ? {
+    current: "Última consulta confirmada", snapshot: "Última consulta confirmada (no está en directo)",
+    archive: "La fuente no está disponible. Se muestra el archivo histórico verificado.",
+    unavailable: "No se pudieron confirmar los datos de este mes.",
+    noReport: "No hay un informe confirmado para este mes en los datos disponibles.",
+  } : {
+    current: "Last confirmed source check", snapshot: "Last confirmed source check (not live)",
+    archive: "The source is unavailable. Showing the verified historical archive.",
+    unavailable: "This month's data could not be confirmed.",
+    noReport: "No confirmed report for this month in the available data.",
+  };
   const assetsPreview =
-    payload.summary.assets.length > 6
-      ? `${payload.summary.assets.slice(0, 6).join(" · ")} +${payload.summary.assets.length - 6}`
-      : payload.summary.assets.join(" · ") || "—";
+    (summary?.assets.length ?? 0) > 6
+      ? `${summary?.assets.slice(0, 6).join(" · ")} +${(summary?.assets.length ?? 0) - 6}`
+      : summary?.assets.join(" · ") || "—";
 
   return (
     <main
@@ -249,29 +292,38 @@ export default function MonthlyReportClient({ payload }: { payload: MonthReportP
             <h1 className="mt-4 font-serif text-4xl tracking-[-0.05em] text-paper md:text-6xl">
               {c.title} · {periodLabel}
             </h1>
-            <p className="mt-2 text-sm font-black uppercase tracking-[0.22em] text-gold/90">{payload.statusLabel}</p>
+            {payload.statusLabel && (liveCountConfirmed || payload.statusLabel === "Finalizado") && summary ? (
+              <p className="mt-2 text-sm font-black uppercase tracking-[0.22em] text-gold/90">{payload.statusLabel}</p>
+            ) : null}
+            <p role="status" data-elite-source={sourceState} className="mt-4 text-sm text-paper/80">
+              {sourceCopy[sourceState]}
+              {confirmedAt && sourceState !== "unavailable" ? <>: <time dateTime={confirmedAt}>{new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "long", timeZone: "UTC" }).format(new Date(confirmedAt))}</time></> : null}
+            </p>
+            {!summary && sourceState !== "unavailable" ? <p className="mt-2 text-sm text-paper/80">{sourceCopy.noReport}</p> : null}
           </motion.div>
 
-          <motion.div
+          {summary ? <motion.div
             initial="hidden"
             animate="visible"
             variants={fadeUp}
             transition={{ duration: 0.55, delay: 0.06 }}
             className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
           >
-            <Info highlight label={c.stats.signals} value={String(payload.summary.signals)} />
-            <Info highlight label={c.stats.pips} value={payload.summary.totalPipsLabel} />
-            <Info highlight label={c.stats.winRate} value={payload.summary.winRate} />
-            <Info highlight label={c.stats.closed} value={String(payload.summary.closed)} />
-            <Info label={c.stats.wins} value={String(payload.summary.wins)} />
-            <Info label={c.stats.losses} value={String(payload.summary.losses)} />
-            <Info label={c.stats.active} value={String(payload.summary.active)} />
-            <Info label={c.stats.bestAsset} value={payload.summary.bestAsset} />
+            <Info highlight label={c.stats.signals} value={String(summary.signals)} />
+            <Info highlight label={c.stats.pips} value={summary.totalPipsLabel} />
+            <Info highlight label={c.stats.winRate} value={summary.winRate} />
+            <Info highlight label={c.stats.closed} value={String(summary.closed)} />
+            <Info label={c.stats.wins} value={String(summary.wins)} />
+            <Info label={c.stats.losses} value={String(summary.losses)} />
+            <Info label={c.stats.active} value={liveCountConfirmed ? String(summary.active) : "—"} />
+            <Info label={c.stats.bestAsset} value={summary.bestAsset} />
             <Info label={c.stats.assets} value={assetsPreview} />
-            <Info label={c.stats.status} value={payload.statusLabel} />
-          </motion.div>
+            <Info label={c.stats.status} value={payload.statusLabel && (liveCountConfirmed || payload.statusLabel === "Finalizado") ? payload.statusLabel : "—"} />
+          </motion.div> : null}
         </div>
       </section>
+
+      {summary ? <>
 
       <section className="border-y border-white/8 bg-white/[0.02] px-5 py-14 md:px-8 md:py-18">
         <div className="mx-auto max-w-7xl">
@@ -380,7 +432,7 @@ export default function MonthlyReportClient({ payload }: { payload: MonthReportP
         </div>
       </section>
 
-      {payload.summary.byAsset.length > 0 ? (
+      {summary.byAsset.length > 0 ? (
         <section className="border-b border-white/8 px-5 py-14 md:px-8 md:py-18">
           <div className="mx-auto max-w-7xl">
             <SectionHeader eyebrow="Pips" title={c.assetTable.title} text={c.tableText} />
@@ -396,7 +448,7 @@ export default function MonthlyReportClient({ payload }: { payload: MonthReportP
                   </tr>
                 </thead>
                 <tbody>
-                  {payload.summary.byAsset.map((row) => (
+                  {summary.byAsset.map((row) => (
                     <tr key={row.asset} className="border-b border-white/6 odd:bg-white/[0.02] hover:bg-gold/[0.04]">
                       <td className="px-4 py-3 font-mono font-bold text-paper">{row.asset}</td>
                       <td className="px-4 py-3 text-paper/80">{row.operations}</td>
@@ -427,13 +479,15 @@ export default function MonthlyReportClient({ payload }: { payload: MonthReportP
           <EliteLotPipsPublicPanel
             locale={locale}
             defaultAsset={
-              payload.summary.bestAsset !== "—" ? payload.summary.bestAsset : payload.summary.assets[0] ?? "USD/JPY"
+              summary.bestAsset !== "—" ? summary.bestAsset : summary.assets[0] ?? "USD/JPY"
             }
-            defaultPips={Math.round(payload.summary.totalPips)}
-            assetOptions={payload.summary.assets.length ? payload.summary.assets : assets}
+            defaultPips={Math.round(summary.totalPips)}
+            assetOptions={summary.assets.length ? summary.assets : assets}
           />
         </div>
       </section>
+
+      </> : null}
 
       <SupportFooter t={t} locale={locale} onLocaleChange={changeLocale} />
     </main>

@@ -3,6 +3,7 @@
 import "./publisherPublicTheme.css";
 
 import Link from "next/link";
+import { PublisherCatalogNotice, type PublisherCatalogNoticeState } from "./PublisherCatalogNotice";
 import Image from "next/image";
 import { useMemo, useState, useCallback } from "react";
 import { motion } from "framer-motion";
@@ -29,12 +30,14 @@ export function PublisherArtigosHub({
   language,
   pageLocale,
   copy,
+  notice,
   portal,
 }: {
   articles: PublicArticleSummary[];
   language: string;
   pageLocale: Locale;
   copy: PublisherHubCopy;
+  notice?: PublisherCatalogNoticeState;
   portal?: {
     videos: PortalVideo[];
     banner: PortalBanner | null;
@@ -81,6 +84,11 @@ export function PublisherArtigosHub({
     <>
       <SiteChrome t={t} locale={locale} onLocaleChange={changeLocale} />
       <main lang={pageLocale} dir={pageLocale === "ar" || pageLocale === "fa" || pageLocale === "ur" || pageLocale === "he" ? "rtl" : "ltr"} className="vi-public-articles vi-public-articles--hub insights-portal insights-portal--editorial flex min-h-screen flex-col bg-ink text-paper">
+        {notice ? (
+          <div style={{ order: Math.max(0, blocks.indexOf("header") + 1) }}>
+            <PublisherCatalogNotice notice={notice} language={language} />
+          </div>
+        ) : null}
         {show("header") ? (
         <section style={{ order: blocks.indexOf("header") }} className="editorial-hub-intro border-b border-gold/[0.14] px-5 pb-10 pt-28 md:px-8 md:pb-12 md:pt-36">
           <motion.div variants={fadeUp} initial="hidden" animate="visible" className="editorial-hub-header mx-auto max-w-7xl">
@@ -216,7 +224,7 @@ export function PublisherArtigosHub({
           <div className="mx-auto max-w-7xl space-y-8">
             <h2 className="font-serif text-2xl tracking-tight text-paper md:text-3xl">Mais artigos</h2>
 
-            {!articles.length ? <p className="text-paper/55">{copy.empty}</p> : null}
+            {!articles.length && !notice ? <p className="text-paper/55">{copy.empty}</p> : null}
 
             <div className="editorial-magazine-grid">
               {visiblePosts.map((post, index) => {

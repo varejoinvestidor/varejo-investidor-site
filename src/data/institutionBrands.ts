@@ -26,7 +26,3 @@ export const globalInstitutionBrands: InstitutionBrand[] = [
   { name: "Nomad", domain: "nomadglobal.com", monogram: "N" },
   { name: "Avenue", domain: "avenue.us", monogram: "AV" },
 ];
-
-export function institutionLogoUrl(domain: string) {
-  return `https://logo.clearbit.com/${domain}`;
-}

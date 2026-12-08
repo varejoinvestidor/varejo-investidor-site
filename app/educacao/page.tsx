@@ -16,6 +16,7 @@ import {
 } from "../../src/components/SiteSections";
 import { ForexBrokerBannerWide } from "../../src/components/ForexBrokerBannerWide";
 import { ResearchCardSwitch } from "../../src/components/elite/ResearchCardSwitch";
+import { FormationFaq, formationFaqTitle } from "../../src/components/education/FormationFaq";
 import { FormationPricingSection } from "../../src/components/FormationPricingSection";
 import { INSTITUTIONAL_CHARACTER_ART } from "../../src/data/institutionalCharacterArt";
 import { isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
@@ -531,6 +532,9 @@ export default function EducationPage() {
             <a href="#grade" className="inline-flex min-h-11 items-center border border-ink/[0.16] bg-paper px-4 text-sm font-semibold text-ink">
               {locale === "pt" ? "Ver grade completa" : copy.tableTitle}
             </a>
+            <a href="#formacao-faq" className="inline-flex min-h-11 items-center border border-ink/[0.16] bg-paper px-4 text-sm font-semibold text-ink">
+              {formationFaqTitle(locale)}
+            </a>
           </nav>
         </div>
       </section>
@@ -967,6 +971,8 @@ export default function EducationPage() {
             </table>
           </div>
         </div>
+
+        <FormationFaq locale={locale} tracks={copy.tracks} />
 
         <FormationPricingSection locale={locale} />
 

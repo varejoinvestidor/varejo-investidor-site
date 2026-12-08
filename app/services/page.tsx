@@ -6,6 +6,7 @@ import Image from "next/image";
 import { ELITE_LASTLINK_PLANS_PT } from "../../src/data/eliteLastlinkPricingPt";
 import { INSTITUTIONAL_CHARACTER_ART } from "../../src/data/institutionalCharacterArt";
 import { ElitePaymentCards } from "../../src/components/ElitePaymentCards";
+import { ServicesFaq } from "../../src/components/services/ServicesFaq";
 import { EditorialCardIllustration } from "../../src/components/EditorialCardIllustration";
 import { InstitutionalServiceCard } from "../../src/components/InstitutionalServiceCard";
 import {
@@ -584,6 +585,7 @@ const serviceCardArt = ["study", "analysis", "conversation", "legacy"] as const;
 
 const highTicketServices = [
   {
+    id: "mentoria-4h",
     title: "Mentoria Individual 4 horas",
     description: "Sessão individual para leitura de perfil, estrutura operacional, risco e posicionamento no mercado.",
     workload: "4 horas",
@@ -596,6 +598,7 @@ const highTicketServices = [
     kind: "mentoria",
   },
   {
+    id: "mentoria-10h",
     title: "Mentoria Individual 10 horas",
     description: "Acompanhamento individual para construção de método, organização operacional e evolução estratégica.",
     workload: "10 horas",
@@ -608,6 +611,7 @@ const highTicketServices = [
     kind: "mentoria",
   },
   {
+    id: "consultoria-gold",
     title: "Consultoria Gold",
     description: "Consultoria premium para estrutura patrimonial, visão global, estratégia, risco e expansão.",
     capacityNote: "Para garantir acompanhamento individual e qualidade estratégica, esta consultoria possui limite anual de 40 participantes.",
@@ -621,6 +625,7 @@ const highTicketServices = [
     kind: "gold",
   },
   {
+    id: "consultoria-platinum",
     title: "Consultoria Platinum",
     description: "Consultoria anual de elite para patrimônio, sucessão, proteção de capital, visão global e expansão estratégica.",
     capacityNote: "A Consultoria Platinum possui capacidade limitada para preservar atendimento personalizado, planejamento patrimonial e acompanhamento estratégico de longo prazo.",
@@ -903,7 +908,7 @@ export default function ServicesPage() {
                     <span className="font-mono text-xs uppercase tracking-[0.18em] text-paper/[0.52]">{service.workload}</span>
                   </div>
 
-                  <h2 className="mt-6 font-serif text-4xl leading-[1.02] tracking-[-0.05em] md:text-5xl">{service.title}</h2>
+                  <h2 id={service.id} className="mt-6 scroll-mt-28 font-serif text-4xl leading-[1.02] tracking-[-0.05em] md:text-5xl">{service.title}</h2>
                   <EditorialCardIllustration name={serviceCardArt[index] ?? "conversation"} compact />
                   <p className="mt-4 text-base leading-8 text-paper/[0.68]">{service.description}</p>
                   {"capacityNote" in service ? (
@@ -1060,6 +1065,8 @@ export default function ServicesPage() {
           <FormigaChannelBanner language={locale} href={formigaHref} className="w-full" />
         </div>
       </section>
+
+      <ServicesFaq locale={locale} />
 
       <BrokerBanners t={t} />
 

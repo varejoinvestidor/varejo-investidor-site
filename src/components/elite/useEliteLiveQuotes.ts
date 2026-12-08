@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { ELITE_LIVE_MAX_AGE_MS } from "../../elite/publicEliteSnapshot";
 import { canonicalEliteAsset } from "../../elite/pipAsset";
 import { formatPipsLabel, pipsBetween } from "../../elite/pips";
 import type { EliteOperationCardModel } from "./EliteOperationCard";
 
 const POLL_MS = 20_000;
 
-export function useEliteLiveQuotes(assets: string[], enabled: boolean) {
+export function useEliteLiveQuotes(assets: string[], enabled: boolean, confirmedAt: string | null) {
   const [prices, setPrices] = useState<Record<string, number>>({});
   const [updatedAt, setUpdatedAt] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -15,33 +16,52 @@ export function useEliteLiveQuotes(assets: string[], enabled: boolean) {
   const key = useMemo(() => assets.map((a) => canonicalEliteAsset(a)).sort().join(","), [assets]);
 
   useEffect(() => {
-    if (!enabled || !key) return;
+    const expiresAt = confirmedAt ? Date.parse(confirmedAt) + ELITE_LIVE_MAX_AGE_MS : 0;
+    if (!enabled || !key || !Number.isFinite(expiresAt) || Date.now() >= expiresAt) {
+      setPrices({});
+      setUpdatedAt(null);
+      setLoading(false);
+      return;
+    }
 
-    let cancelled = false;
+    const controller = new AbortController();
+    const stillCurrent = () => !controller.signal.aborted && Date.now() < expiresAt;
 
     async function load() {
+      if (!stillCurrent()) return;
       setLoading(true);
       try {
-        const res = await fetch(`/api/elite/live-quotes?assets=${encodeURIComponent(key)}`, { cache: "no-store" });
+        const res = await fetch(`/api/elite/live-quotes?assets=${encodeURIComponent(key)}`, {
+          cache: "no-store",
+          signal: controller.signal,
+        });
         if (!res.ok) return;
         const data = (await res.json()) as { prices?: Record<string, number>; updatedAt?: string };
-        if (cancelled) return;
+        if (!stillCurrent()) return;
         setPrices(data.prices ?? {});
-        setUpdatedAt(data.updatedAt ?? new Date().toISOString());
+        setUpdatedAt(data.updatedAt ?? null);
       } catch {
-        /* cotação indisponível, mantém último valor */
+        /* Keep last confirmed quote only while its source snapshot is current. */
       } finally {
-        if (!cancelled) setLoading(false);
+        if (stillCurrent()) setLoading(false);
       }
     }
 
     void load();
-    const id = window.setInterval(load, POLL_MS);
+    const interval = window.setInterval(load, POLL_MS);
+    const expiry = window.setTimeout(() => {
+      controller.abort();
+      window.clearInterval(interval);
+      setPrices({});
+      setUpdatedAt(null);
+      setLoading(false);
+    }, Math.max(0, expiresAt - Date.now()));
     return () => {
-      cancelled = true;
-      window.clearInterval(id);
+      controller.abort();
+      window.clearInterval(interval);
+      window.clearTimeout(expiry);
     };
-  }, [enabled, key]);
+  }, [enabled, key, confirmedAt]);
 
   return { prices, updatedAt, loading };
 }

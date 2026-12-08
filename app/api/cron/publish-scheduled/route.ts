@@ -1,3 +1,5 @@
+import { revalidateTag } from "next/cache";
+import { PUBLISHER_CATALOG_TAG } from "../../../../src/publisher/public/catalog-cache-policy";
 import { NextResponse } from "next/server";
 import { createPublisherServiceClient } from "../../../../src/publisher/supabase/service";
 import { assertCronBearer } from "../../../../src/publisher/security/cronAuth";
@@ -47,6 +49,8 @@ export async function GET(request: Request) {
   if (updateError) {
     return NextResponse.json({ ok: false, error: updateError.message }, { status: 500 });
   }
+
+  revalidateTag(PUBLISHER_CATALOG_TAG);
 
   await supabase.from("activity_logs").insert(
     ids.map((id) => ({

@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { absoluteSiteUrl } from "../../config/site";
 import { getPublisherArticlePath } from "./paths";
 import { createPublisherPublicClient } from "../supabase/public";
@@ -5,7 +6,8 @@ import { resolveArticleBannersList } from "../types/banner";
 import { emptyArticleVideos, resolveArticleVideos } from "../types/video";
 import type { PublicArticleDetail, PublicArticleSummary } from "./types";
 
-const PUBLIC_ARTICLE_PATH = "/artigos";
+import { PUBLISHER_CATALOG_TAG, PUBLISHER_CATALOG_TTL_SECONDS, classifyCatalogSnapshot, publicCatalogImage } from "./catalog-cache-policy";
+
 
 type ArticleRow = {
   id: string;
@@ -31,8 +33,8 @@ type ArticleRow = {
   video_primary?: string | null;
 };
 
-async function hydrateSummaries(rows: ArticleRow[]): Promise<PublicArticleSummary[]> {
-  const supabase = createPublisherPublicClient();
+async function hydrateSummaries(rows: ArticleRow[], strictClient?: NonNullable<ReturnType<typeof createPublisherPublicClient>>): Promise<PublicArticleSummary[]> {
+  const supabase = strictClient ?? createPublisherPublicClient();
   if (!supabase || !rows.length) {
     return rows.map((row) => mapSummary(row, null, null));
   }
@@ -40,7 +42,7 @@ async function hydrateSummaries(rows: ArticleRow[]): Promise<PublicArticleSummar
   const categoryIds = Array.from(new Set(rows.map((r) => r.category_id).filter(Boolean))) as string[];
   const authorIds = Array.from(new Set(rows.map((r) => r.author_id).filter(Boolean))) as string[];
 
-  const [{ data: categories }, { data: authors }] = await Promise.all([
+  const [categoryResult, authorResult] = await Promise.all([
     categoryIds.length
       ? supabase.from("categories").select("id, slug, name_pt").in("id", categoryIds)
       : Promise.resolve({ data: [] as { id: string; slug: string; name_pt: string }[] }),
@@ -49,8 +51,11 @@ async function hydrateSummaries(rows: ArticleRow[]): Promise<PublicArticleSummar
       : Promise.resolve({ data: [] as { id: string; full_name: string | null }[] }),
   ]);
 
-  const categoryMap = new Map((categories ?? []).map((c) => [c.id, c]));
-  const authorMap = new Map((authors ?? []).map((a) => [a.id, a.full_name]));
+  if (strictClient && (
+    ("error" in categoryResult && categoryResult.error) || ("error" in authorResult && authorResult.error)
+  )) throw new Error("Publisher catalog taxonomy source unavailable");
+  const categoryMap = new Map((categoryResult.data ?? []).map((c) => [c.id, c]));
+  const authorMap = new Map((authorResult.data ?? []).map((a) => [a.id, a.full_name]));
 
   return rows.map((row) =>
     mapSummary(row, row.category_id ? categoryMap.get(row.category_id) : null, row.author_id ? authorMap.get(row.author_id) : null),
@@ -114,9 +119,12 @@ const listColumnsLegacy =
 const detailColumns = `${listColumns}, references_text, sources, banners`;
 const detailColumnsLegacy = `${listColumnsLegacy}, references_text, sources`;
 
-export async function getPublishedArticles(language = "pt", limit = 48): Promise<PublicArticleSummary[]> {
-  const supabase = createPublisherPublicClient();
-  if (!supabase) return [];
+async function fetchPublishedArticles(language: string, limit: number, strict = false): Promise<PublicArticleSummary[]> {
+  const supabase = createPublisherPublicClient(strict ? { sourceRead: true } : undefined);
+  if (!supabase) {
+    if (strict) throw new Error("Publisher catalog source unavailable");
+    return [];
+  }
 
   const { data, error } = await supabase
     .from("articles")
@@ -136,16 +144,60 @@ export async function getPublishedArticles(language = "pt", limit = 48): Promise
       .lte("published_at", new Date().toISOString())
       .order("published_at", { ascending: false })
       .limit(limit);
-    if (!fallback.error && fallback.data) return hydrateSummaries(fallback.data as ArticleRow[]);
+    if (!fallback.error && fallback.data) return hydrateSummaries(fallback.data as ArticleRow[], strict ? supabase : undefined);
   }
 
-  if (error || !data) return [];
-  return hydrateSummaries(data as ArticleRow[]);
+  if (error || !data) {
+    if (strict) throw new Error("Publisher catalog source unavailable");
+    return [];
+  }
+  return hydrateSummaries(data as ArticleRow[], strict ? supabase : undefined);
+}
+export function getPublishedArticles(language = "pt", limit = 48): Promise<PublicArticleSummary[]> {
+  return fetchPublishedArticles(language, limit);
 }
 
-export async function getPublishedArticleBySlug(slug: string, language = "pt"): Promise<PublicArticleDetail | null> {
-  const supabase = createPublisherPublicClient();
-  if (!supabase) return null;
+const getCachedCatalog = unstable_cache(async (language: string) => {
+  const articles = await fetchPublishedArticles(language, 48, true);
+  const siteOrigin = new URL(absoluteSiteUrl("/")).origin;
+  const storageOrigin = process.env.NEXT_PUBLIC_SUPABASE_URL
+    ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).origin
+    : undefined;
+  return {
+    capturedAt: new Date().toISOString(),
+    articles: articles.map((article) => ({
+      ...article,
+      cover_image: publicCatalogImage(article.cover_image, siteOrigin, storageOrigin),
+    })),
+  };
+}, ["publisher-catalog-v2"], { revalidate: PUBLISHER_CATALOG_TTL_SECONDS, tags: [PUBLISHER_CATALOG_TAG] });
+
+type PublicCatalogResult =
+  | { status: "current" | "snapshot"; capturedAt: string; articles: PublicArticleSummary[] }
+  | { status: "unavailable"; capturedAt: null; articles: [] };
+
+export async function getPublicArticleCatalog(language: string): Promise<PublicCatalogResult> {
+  try {
+    const snapshot = await getCachedCatalog(language);
+    const status = classifyCatalogSnapshot(snapshot.capturedAt, Date.now());
+    if (status === "current") return { ...snapshot, status };
+    if (status === "snapshot") {
+      const articles = snapshot.articles.map((item) => ({ ...item, videos: emptyArticleVideos() }));
+      return { ...snapshot, articles, status };
+    }
+  } catch {
+    // A cold cache cannot supply a previously verified catalog.
+  }
+  // Cold outage: never replace a previously verified snapshot with an error or a fabricated empty catalog.
+  return { status: "unavailable", capturedAt: null, articles: [] };
+}
+
+export async function getPublishedArticleBySlug(slug: string, language = "pt", strict = false): Promise<PublicArticleDetail | null> {
+  const supabase = createPublisherPublicClient(strict ? { sourceRead: true } : undefined);
+  if (!supabase) {
+    if (strict) throw new Error("Publisher article source unavailable");
+    return null;
+  }
 
   const client = supabase;
   const now = new Date().toISOString();
@@ -162,9 +214,14 @@ export async function getPublishedArticleBySlug(slug: string, language = "pt"): 
   }
 
   let row: ArticleRow | null = null;
+  let verifiedEmpty = false;
   for (const columns of [detailColumns, detailColumnsLegacy]) {
     for (const publishedFilter of ["lte", "null"] as const) {
       const { data, error } = await fetchRow(columns, publishedFilter);
+      if (strict && error && !/unknown column|column .+ does not exist|could not find .+ column/i.test(error.message)) {
+        throw new Error("Publisher article source unavailable");
+      }
+      if (!error && !data) verifiedEmpty = true;
       if (!error && data && typeof data === "object" && "id" in data) {
         row = data as ArticleRow;
         break;
@@ -173,10 +230,13 @@ export async function getPublishedArticleBySlug(slug: string, language = "pt"): 
     if (row) break;
   }
 
-  if (!row) return null;
+  if (!row) {
+    if (strict && !verifiedEmpty) throw new Error("Publisher article source unavailable");
+    return null;
+  }
 
   if (!row.banners && row.id) {
-    const { data: bannerOnly } = await client.from("articles").select("banners").eq("id", row.id).maybeSingle();
+    const { data: bannerOnly } = await client.from("articles").select("banners").eq("id", row.id).eq("status", "published").maybeSingle();
     if (bannerOnly && typeof bannerOnly === "object" && "banners" in bannerOnly) {
       row = { ...row, banners: bannerOnly.banners };
     }

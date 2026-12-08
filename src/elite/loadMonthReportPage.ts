@@ -1,9 +1,11 @@
 import { normalizedEliteReports } from "../data/eliteReports";
-import { mapOperations } from "./mapToHub";
+import { loadEliteMonthSource } from "./loadPublicEliteHub";
+import type { HubMonthlyReport, HubOperation } from "./mapToHub";
 import { monthSlug, parseMonthSlug, formatReportMonth } from "./reportMonth";
-import { reconcileMonthlyFromOperations } from "./reconcileMonthly";
-import { fetchPublicEliteData } from "./queries";
 import { summarizeMonthOperations } from "./monthReportSummaries";
+import type { EliteSourceStatus } from "./publicEliteSnapshot";
+import { resolveOperationPips } from "./resolveOperationPips";
+import { parseEliteSignalTier } from "./signalTier";
 import type { EliteMonthlyReportRow, EliteOperationRow } from "./types";
 
 export type MonthReportPageData = {
@@ -11,56 +13,101 @@ export type MonthReportPageData = {
   monthLabel: string;
   monthIndex: number;
   year: number;
-  statusLabel: string;
-  monthly: EliteMonthlyReportRow | null;
+  statusLabel: string | null;
+  source: EliteSourceStatus;
   operations: EliteOperationRow[];
-  summary: ReturnType<typeof summarizeMonthOperations>;
+  summary: ReturnType<typeof summarizeMonthOperations> | null;
 };
 
-export async function loadMonthReportPage(slug: string): Promise<MonthReportPageData | null> {
+function archiveMonthRow(row: HubMonthlyReport): EliteMonthlyReportRow {
+  return {
+    id: `archive-${row.year}-${row.monthIndex}`, year: row.year, month_index: row.monthIndex, month_label: row.month,
+    signals: row.signals, pips: row.pips, result_label: row.result, status_label: row.status, assets: row.assets,
+  };
+}
+
+function archiveOperationRow(op: HubOperation, index: number): EliteOperationRow {
+  const date = op.date.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  return {
+    id: `archive-${index}`, asset: op.asset, direction: op.direction, status: "closed", signal_tier: op.signalTier,
+    result_pips: op.pips, result_label: op.result, report_month: op.reportMonth,
+    traded_on: date ? `${date[3]}-${date[2]}-${date[1]}` : null,
+    updated_label: op.updatedAt, sort_order: index, show_public: true, signal_number: op.signalNumber,
+    entry_price: op.entryPrice, take_price: op.takePrice, stop_price: op.stopPrice, close_outcome: "manual",
+  };
+}
+
+/** Preserve resolved pips while removing reserved levels and internal DB row details from serialization. */
+function publicClosedRow(row: EliteOperationRow, index: number): EliteOperationRow {
+  const tier = parseEliteSignalTier(row.signal_tier);
+  const { pips, label } = resolveOperationPips(row);
+  return {
+    id: String(index), asset: row.asset, direction: row.direction, status: "closed", signal_tier: tier,
+    result_pips: pips, result_label: label, report_month: row.report_month, traded_on: row.traded_on,
+    updated_label: row.updated_label, sort_order: index, show_public: true, signal_number: row.signal_number,
+    entry_price: row.entry_price, take_price: tier === "free" ? row.take_price : null,
+    stop_price: tier === "free" ? row.stop_price : null, close_outcome: "manual", updated_at: row.updated_at,
+  };
+}
+
+export function composeMonthReportPage(
+  slug: string,
+  { source, snapshot, archive }: Awaited<ReturnType<typeof loadEliteMonthSource>>,
+): MonthReportPageData | null {
   const parsed = parseMonthSlug(slug);
   if (!parsed) return null;
 
   const reportMonth = formatReportMonth(parsed.month_label, parsed.year);
-  const remote = await fetchPublicEliteData();
+  const base = {
+    slug: monthSlug(parsed.month_label, parsed.year), monthLabel: parsed.month_label,
+    monthIndex: parsed.month_index, year: parsed.year,
+  };
+  const archiveMonth = archive.monthly.find((m) => m.year === parsed.year && m.monthIndex === parsed.month_index);
+  const remoteMonth = snapshot?.rawMonthRows.find((m) => m.year === parsed.year && m.month_index === parsed.month_index);
+  const remoteRows = snapshot?.rawOperationRows.filter((o) => o.show_public && o.report_month === reportMonth) ?? [];
 
-  let monthly: EliteMonthlyReportRow | null = null;
-  let operations: EliteOperationRow[] = [];
-
-  if (remote) {
-    const reconciled = reconcileMonthlyFromOperations(remote.monthly, remote.operations);
-    monthly =
-      reconciled.find((m) => m.year === parsed.year && m.month_index === parsed.month_index) ??
-      remote.monthly.find((m) => m.year === parsed.year && m.month_index === parsed.month_index) ??
-      null;
-    operations = remote.operations.filter((o) => o.show_public && o.report_month === reportMonth);
+  const useArchive = Boolean(archiveMonth && !remoteMonth && !remoteRows.length);
+  const monthly = useArchive && archiveMonth ? archiveMonthRow(archiveMonth) : remoteMonth ?? null;
+  const rows = useArchive
+    ? archive.completedOperations.filter((op) => op.reportMonth === reportMonth).map(archiveOperationRow)
+    : remoteRows;
+  if (!monthly && !rows.length) {
+    if (source.state === "current") return null;
+    return {
+      ...base, statusLabel: null, summary: null, operations: [],
+      source: source.confirmedAt ? source : { state: "unavailable", confirmedAt: null },
+    };
   }
 
-  const summary = summarizeMonthOperations(reportMonth, operations, monthly);
-
+  // No open operation rows belong in the public historical month view.
+  // A stale snapshot can retain confirmed totals, but never displays current active counts.
+  const summary = summarizeMonthOperations(reportMonth, rows, monthly);
+  const operations = rows.filter((o) => o.status === "closed").map(publicClosedRow);
   return {
-    slug: monthSlug(parsed.month_label, parsed.year),
-    monthLabel: parsed.month_label,
-    monthIndex: parsed.month_index,
-    year: parsed.year,
-    statusLabel: monthly?.status_label ?? (summary.active > 0 ? "Em andamento" : "Finalizado"),
-    monthly,
+    ...base,
+    statusLabel: monthly?.status_label ?? (source.state === "current" && summary.active > 0 ? "Em andamento" : null),
+    source: useArchive ? { state: "archive", confirmedAt: null } : source,
     operations,
     summary,
   };
+}
+
+export async function loadMonthReportPage(slug: string): Promise<MonthReportPageData | null> {
+  if (!parseMonthSlug(slug)) return null;
+  return composeMonthReportPage(slug, await loadEliteMonthSource());
 }
 
 export function isAnnualHistoricoSlug(slug: string): boolean {
   return /^\d{4}$/.test(slug);
 }
 
-/** Pre-build slugs when Supabase is available at build time. */
+/** Build only known public links, never treating an empty connection as a month. */
 export async function listHistoricoStaticSlugs(): Promise<string[]> {
   const years = normalizedEliteReports.map((r) => r.year);
-  const remote = await fetchPublicEliteData();
-  const months =
-    remote?.monthly.map((m) => monthSlug(m.month_label, m.year)) ?? [];
-  return [...years, ...months];
+  const { snapshot, archive } = await loadEliteMonthSource();
+  const months = [
+    ...archive.monthly.map((row) => monthSlug(row.month, row.year)),
+    ...(snapshot?.rawMonthRows.map((row) => monthSlug(row.month_label, row.year)) ?? []),
+  ];
+  return [...new Set([...years, ...months])];
 }
-
-export { mapOperations };

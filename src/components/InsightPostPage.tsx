@@ -1,5 +1,6 @@
 "use client";
 
+import { PublisherCatalogNotice } from "./publisher/PublisherCatalogNotice";
 import "./publisher/publisherPublicTheme.css";
 
 import { FaqEditorialHeading } from "./FaqEditorialArt";
@@ -86,7 +87,7 @@ function SchemaScripts({ post, hubTitle }: { post: InsightPost; hubTitle: string
   );
 }
 
-export function InsightPostPage({ pageLocale, slug }: { pageLocale: Locale; slug: string }) {
+export function InsightPostPage({ pageLocale, slug, contingencyArchive = false }: { pageLocale: Locale; slug: string; contingencyArchive?: boolean }) {
   const { locale, t, changeLocale } = useSiteLocale();
   const post = getPost(pageLocale, slug);
   const labels = insightLabels[pageLocale] ?? insightLabels.en;
@@ -154,7 +155,8 @@ export function InsightPostPage({ pageLocale, slug }: { pageLocale: Locale; slug
                 <div className="relative aspect-[16/9] w-full">
                   <Image src={post.image} alt={post.imageAlt} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 1024px" priority />
                 </div>
-                {post.imageCaption ? (
+                {contingencyArchive ? <PublisherCatalogNotice notice={{ kind: "archive" }} language={pageLocale} /> : null}
+          {post.imageCaption ? (
                   <figcaption className="border-t border-gold/[0.14] bg-paper/[0.03] px-5 py-3 text-sm text-paper/[0.58]">{post.imageCaption}</figcaption>
                 ) : null}
               </figure>

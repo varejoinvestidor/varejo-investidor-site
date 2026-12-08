@@ -100,12 +100,14 @@ function MultiMetricLineChart({ data, compact }: { data: PeriodTrendPoint[]; com
 export function ElitePeriodTrendChart({
   operations,
   variant = "admin",
+  snapshotTrend,
 }: {
-  operations: EliteOperationRow[];
+  operations?: EliteOperationRow[];
+  snapshotTrend?: Record<"week" | "month", PeriodTrendPoint[]>;
   variant?: "admin" | "public";
 }) {
   const [range, setRange] = useState<"week" | "month">("week");
-  const trend = useMemo(() => buildPeriodDailyTrend(operations, range), [operations, range]);
+  const trend = useMemo(() => snapshotTrend?.[range] ?? buildPeriodDailyTrend(operations ?? [], range), [operations, range, snapshotTrend]);
 
   const totals = useMemo(() => {
     const signals = trend.reduce((s, d) => s + d.signals, 0);

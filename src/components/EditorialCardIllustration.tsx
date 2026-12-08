@@ -36,8 +36,8 @@ export function EditorialCardIllustration({ name, compact = false }: { name: Car
       data-editorial-card-art={name}
       data-broker-art={name.startsWith("broker-") ? name.slice(7) : undefined}
       className={compact
-        ? "mx-auto my-4 block h-auto max-h-36 w-full max-w-[18rem] object-contain md:max-h-40"
-        : "mx-auto my-5 block h-auto max-h-44 w-full max-w-[26rem] object-contain md:max-h-52"}
+        ? "mx-auto my-4 block h-auto max-h-[clamp(9rem,19vw,11rem)] w-full min-w-0 max-w-[19rem] object-contain"
+        : "mx-auto my-5 block h-auto max-h-[clamp(11.5rem,22vw,14rem)] w-full min-w-0 max-w-[30rem] object-contain"}
     />
   );
 }

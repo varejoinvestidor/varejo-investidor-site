@@ -7,17 +7,20 @@ const ELITE_OPS_PAGE = 1000;
 
 async function fetchAllPublicEliteOperations(
   supabase: SupabaseClient,
+  signal?: AbortSignal,
 ): Promise<{ rows: EliteOperationRow[]; error: { code?: string; message?: string } | null }> {
   const rows: EliteOperationRow[] = [];
   for (let from = 0; ; from += ELITE_OPS_PAGE) {
     const to = from + ELITE_OPS_PAGE - 1;
-    const { data, error } = await supabase
+    const operationQuery = supabase
       .from("elite_operations")
-      .select("*")
+      .select("id,asset,direction,status,signal_tier,result_pips,result_label,report_month,traded_on,updated_label,sort_order,show_public,signal_number,entry_price,take_price,stop_price,close_outcome,updated_at")
       .eq("show_public", true)
       .order("sort_order", { ascending: true })
       .order("updated_at", { ascending: false })
+      .order("id", { ascending: true })
       .range(from, to);
+    const { data, error } = await (signal ? operationQuery.abortSignal(signal) : operationQuery);
 
     if (error) return { rows, error };
     const page = (data ?? []) as EliteOperationRow[];
@@ -48,16 +51,18 @@ async function fetchAllEliteOperationsStaff(
   return { rows, error: null };
 }
 
-export async function fetchPublicEliteData(): Promise<{
+export async function fetchPublicEliteData({ sourceRead = false }: { sourceRead?: boolean } = {}): Promise<{
   operations: EliteOperationRow[];
   monthly: EliteMonthlyReportRow[];
 } | null> {
-  const supabase = createPublisherPublicClient();
+  const supabase = createPublisherPublicClient({ sourceRead });
   if (!supabase) return null;
 
+  const signal = sourceRead ? AbortSignal.timeout(6000) : undefined;
+  const monthlyQuery = supabase.from("elite_monthly_reports").select("id,year,month_index,month_label,signals,pips,result_label,status_label,assets").order("year").order("month_index");
   const [{ rows: operations, error: opError }, { data: monthly, error: monthError }] = await Promise.all([
-    fetchAllPublicEliteOperations(supabase),
-    supabase.from("elite_monthly_reports").select("*").order("year").order("month_index"),
+    fetchAllPublicEliteOperations(supabase, signal),
+    signal ? monthlyQuery.abortSignal(signal) : monthlyQuery,
   ]);
 
   if (opError?.code === "PGRST205" || monthError?.code === "PGRST205") return null;

@@ -24,3 +24,14 @@
 @media (max-width: 660px) {
   .vi-ichimoku-guide .ichimoku-inspect, .vi-ichimoku-guide .ichimoku-workflow { grid-template-columns: minmax(0,1fr); }
 }
+
+.vi-ichimoku-guide .ichimoku-illustrated-card img[data-editorial-card-art] {
+  width: min(100%, 12rem);
+  height: clamp(5.5rem, 14vw, 7rem);
+  margin: .15rem auto .35rem;
+  object-fit: contain;
+}
+
+@media (min-width: 661px) {
+  .vi-ichimoku-guide .ichimoku-market-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

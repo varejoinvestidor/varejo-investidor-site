@@ -2,6 +2,7 @@ type GuideSection = { title: string; text: string };
 type GuideCopy = {
   components: GuideSection[];
   workflow: GuideSection[];
+  markets: (GuideSection & { href: string })[];
   uses: (GuideSection & { href: string })[];
   faq: { q: string; a: string }[];
   limits: string[];
@@ -23,6 +24,12 @@ export const ichimokuGuide: Record<"pt" | "en", GuideCopy> = {
       { title: "2. Confira a legenda da nuvem", text: "Nesta leitura do Varejo Investidor, azul representa contexto de venda e vermelho, contexto de compra. Outras plataformas podem usar cores diferentes. Uma cor nunca é uma ordem." },
       { title: "3. Compare as referências", text: "Confira Tenkan e Kijun para avaliar o equilíbrio e observe se o Chikou tem espaço diante dos preços históricos. Um cruzamento isolado não confirma a tese." },
       { title: "4. Defina o que invalida a leitura", text: "Considere período gráfico, liquidez, eventos e custos. Se o preço voltar para a nuvem após um rompimento, por exemplo, reavalie a hipótese em vez de manter a direção só pela cor." },
+    ],
+    markets: [
+      { title: "Ações e ETFs", text: "Use candles de uma sessão definida e confirme volume e liquidez. Um balanço divulgado após o fechamento pode provocar um salto na abertura seguinte; uma região que parecia protegida pela nuvem pode ser atravessada de uma vez.", href: "/acoes" },
+      { title: "Forex", text: "A liquidez muda entre sessões e pares. Um rompimento no horário de maior negociação não tem as mesmas condições de execução de um rompimento com spread largo no fim da sessão; a nuvem não revela esse custo.", href: "/forex" },
+      { title: "Criptoativos", text: "O mercado negocia 24 horas, mas o volume e o spread variam por par e corretora. Um pavio em uma plataforma pouco líquida pode alterar a máxima do candle e deslocar as linhas sem que o movimento apareça nas principais plataformas.", href: "/cripto" },
+      { title: "Índices e commodities", text: "Confirme se o gráfico mostra o índice à vista, um futuro ou outro produto. Em petróleo, por exemplo, a troca de vencimento num gráfico contínuo pode criar um salto que não representa uma mudança equivalente no preço do mesmo contrato.", href: "/commodities" },
     ],
     uses: [
       { title: "Formiga · fundamentos", text: "Começa por entender candles, tendência, suporte e resistência. O objetivo é ler o gráfico, não operar por cor.", href: "/nivel-formiga" },
@@ -60,6 +67,12 @@ export const ichimokuGuide: Record<"pt" | "en", GuideCopy> = {
       { title: "2. Check the cloud legend", text: "In this Varejo Investidor guide, blue marks selling context and red marks buying context. Other platforms can use different colors. Color alone is never an order." },
       { title: "3. Compare the references", text: "Check Tenkan and Kijun for equilibrium, and see whether Chikou has room relative to historical price. A crossover on its own does not confirm a hypothesis." },
       { title: "4. Define what invalidates the idea", text: "Account for timeframe, liquidity, events and costs. If price moves back into the cloud after a breakout, for example, revisit the hypothesis rather than relying solely on color." },
+    ],
+    markets: [
+      { title: "Stocks and ETFs", text: "Use candles from a defined session and check volume and liquidity. Earnings released after the close can trigger a gap at the next open, taking price through a cloud boundary without trading at intermediate levels.", href: "/acoes" },
+      { title: "Forex", text: "Liquidity varies by session and pair. A breakout during active trading and one during a wide-spread period near the session close do not have the same execution conditions; the cloud does not show that cost.", href: "/forex" },
+      { title: "Cryptoassets", text: "Trading runs around the clock, but volume and spreads vary by pair and exchange. A wick on a thin venue can change a candle high and move indicator lines even if the move never appears on the most active venues.", href: "/cripto" },
+      { title: "Indices and commodities", text: "Check whether the chart shows the cash index, a futures contract or another product. In oil, for example, switching expiries on a continuous chart can create a gap that does not reflect an equivalent move in the same contract.", href: "/commodities" },
     ],
     uses: [
       { title: "Formiga · foundations", text: "Begin with candles, trends, support and resistance. The goal is to read the chart, not to trade on color.", href: "/nivel-formiga" },
