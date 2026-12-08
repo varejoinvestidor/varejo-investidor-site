@@ -1,0 +1,166 @@
+.globe {
+  --surface: #111413;
+  --card: #1c2220;
+  --card-active: #28352e;
+  --stroke: #46514a;
+  --text: #f6f4eb;
+  --muted: #c1c9c2;
+  --accent: #f5cf83;
+  --number: #182019;
+  --ocean-lit: #375958;
+  --ocean-mid: #1b3435;
+  --ocean-edge: #0a171b;
+  --land-lit: #decba2;
+  --land-mid: #a29972;
+  --land-edge: #625e46;
+  --coast: #292d24;
+  --graticule: #a2bdb8;
+  --route: #ffdf92;
+  --globe-rim: #7f998f;
+  --globe-orbit: #596a61;
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  padding: clamp(0.65rem, 2.4vw, 1.35rem);
+  border: 1px solid var(--stroke);
+  border-radius: 1.25rem;
+  background: radial-gradient(ellipse at 50% 30%, var(--card), var(--surface) 74%);
+  color: var(--text);
+}
+
+:global(html[data-site-theme="light"]) .globe {
+  --surface: #f6f5ef;
+  --card: #fffdfa;
+  --card-active: #f1e7d2;
+  --stroke: #b9c5bd;
+  --text: #192f28;
+  --muted: #435951;
+  --accent: #785515;
+  --number: #fffdfa;
+  --ocean-lit: #d1e6e3;
+  --ocean-mid: #94bbba;
+  --ocean-edge: #5e8891;
+  --land-lit: #f3dba8;
+  --land-mid: #c7ac7a;
+  --land-edge: #9d8259;
+  --coast: #64573a;
+  --graticule: #254f50;
+  --route: #683a08;
+  --globe-rim: #427069;
+  --globe-orbit: #a4b8ab;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 32rem;
+  margin-inline: auto;
+  aspect-ratio: 1;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+.svg:active { cursor: grabbing; }
+
+.graticule,
+.route,
+.rim { fill: none; }
+.graticule { stroke: var(--graticule); stroke-width: 0.65; opacity: 0.29; }
+.country {
+  stroke: var(--coast);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+.route {
+  stroke: var(--route);
+  stroke-width: 1.7;
+  stroke-dasharray: 2.5 3.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.rim { stroke: var(--globe-rim); stroke-width: 2; }
+
+.pin { pointer-events: none; }
+.pinHalo { fill: var(--accent); opacity: 0.26; }
+.pinDisk { fill: var(--accent); stroke: var(--number); stroke-width: 1.5; }
+.pin text { fill: var(--number); font: 900 14px system-ui, sans-serif; }
+.pin[data-active="true"] .pinHalo { opacity: 0.61; }
+.pin[data-active="true"] .pinDisk { stroke-width: 2.5; }
+
+.caption {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 0.75rem;
+  margin: 0 0 0.65rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.reset {
+  min-height: 44px;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.regions {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.regions li { min-width: 0; }
+.regions .region {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  width: 100%;
+  height: 100%;
+  min-height: 48px;
+  padding: 0.5rem;
+  border: 1px solid var(--stroke);
+  border-radius: 0.6rem;
+  background: var(--card);
+  color: var(--text);
+  text-align: start;
+}
+.regions .region:is(:hover, [aria-pressed="true"]) {
+  background: var(--card-active);
+  border-color: var(--accent);
+}
+.globe button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.regionNumber {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--number);
+  font: 900 0.75rem system-ui, sans-serif;
+}
+.regionText {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+.regionText strong { display: block; font-size: 0.8125rem; }
+.regionText > span { color: var(--muted); }
+.credit { margin-top: 0.5rem; color: var(--muted); font-size: 0.75rem; }
+
+@media (min-width: 640px) {
+  .regions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .regions .region { padding: 0.6rem; gap: 0.5rem; }
+}
+.pinLeader { stroke: var(--accent); stroke-width: 1.75; }

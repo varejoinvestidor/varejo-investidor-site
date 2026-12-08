@@ -24,6 +24,7 @@ export const toolsDirectoryCopy: Record<"pt" | "en" | "es", Copy> = {
       ["Mercado · Agenda", "Calendário econômico", "Identifique divulgações que podem mexer com as moedas e ativos que você acompanha.", "Verifique o fuso do calendário e confirme o horário na fonte da divulgação."],
       ["Patrimônio · Planejamento", "Calculadora de juros compostos", "Projete o efeito dos aportes, do prazo, do retorno estimado e da inflação sobre o patrimônio.", "Teste taxas diferentes e separe valores nominais de poder de compra."],
       ["Patrimônio · Diagnóstico", "Raio-X da Carteira Global", "Mapeie a concentração da sua carteira por moeda, mercado e classe de ativo.", "Use valores da mesma data e não confunda moeda de negociação com exposição econômica."],
+      ["Análise técnica · Indicadores", "Guia Ichimoku", "Entenda a nuvem, o Chikou e a leitura do Varejo Investidor com exemplos e cenários 3D.", "A cor da nuvem contextualiza a leitura, mas não é uma ordem."],
     ],
     faqTitle: "Dúvidas de uso",
     faq: [
@@ -48,6 +49,7 @@ export const toolsDirectoryCopy: Record<"pt" | "en" | "es", Copy> = {
       ["Markets · Calendar", "Economic calendar", "Find releases that may affect the markets you follow.", "Check the time zone and confirm the release time at the source."],
       ["Wealth · Planning", "Compound interest calculator", "Project the effect of contributions, time, assumed returns and inflation.", "Try multiple rates and distinguish nominal values from purchasing power."],
       ["Wealth · Portfolio review", "Global Portfolio X-Ray", "Review portfolio concentration by currency, market and asset class.", "Use a single valuation date and distinguish trading currency from economic exposure."],
+      ["Technical analysis · Indicators", "Ichimoku guide", "Explore the cloud, Chikou and Varejo Investidor’s reading conventions with 3D scenarios and examples.", "A cloud color describes context; it is not an order."],
     ],
     faqTitle: "Usage questions",
     faq: [
@@ -72,6 +74,7 @@ export const toolsDirectoryCopy: Record<"pt" | "en" | "es", Copy> = {
       ["Mercados · Agenda", "Calendario económico", "Encuentra publicaciones relevantes para los mercados que sigues.", "Comprueba el huso horario y confirma la hora con la fuente."],
       ["Patrimonio · Planificación", "Calculadora de interés compuesto", "Proyecta el efecto de los aportes, el plazo, el rendimiento supuesto y la inflación.", "Prueba distintas tasas y separa el valor nominal del poder adquisitivo."],
       ["Patrimonio · Diagnóstico", "Radiografía de la cartera global", "Analiza la concentración por moneda, mercado y clase de activo.", "Usa la misma fecha de valoración y distingue moneda de negociación de exposición económica."],
+      ["Análisis técnico · Indicadores", "Guía Ichimoku", "Conoce la nube, el Chikou y la lectura de Varejo Investidor con ejemplos y escenarios 3D.", "El color de la nube indica contexto, no una orden."],
     ],
     faqTitle: "Preguntas de uso",
     faq: [

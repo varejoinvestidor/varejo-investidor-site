@@ -1,0 +1,107 @@
+.experience {
+  --imi-surface: #161b26;
+  --imi-display: #101721;
+  --imi-lift: #232c3b;
+  --imi-border: #475268;
+  --imi-grid: #435069;
+  --imi-ink: #f4f5fa;
+  --imi-muted: #c4ccde;
+  --imi-accent: #ead09a;
+  --imi-buy: #f6818e;
+  --imi-buy-fill: #a32e50;
+  --imi-buy-depth: #cc5370;
+  --imi-sell: #8fbbff;
+  --imi-sell-fill: #325da8;
+  --imi-sell-depth: #557bc3;
+  --imi-neutral: #cbb3ef;
+  --imi-neutral-fill: #65478b;
+  --imi-neutral-depth: #8261ac;
+  --imi-chikou: #f8ce54;
+  --imi-candle-fill: #283247;
+  color: var(--imi-ink);
+}
+
+:global(html[data-site-theme="light"]) .experience {
+  --imi-surface: #f8faff;
+  --imi-display: #e7edf9;
+  --imi-lift: #fff;
+  --imi-border: #a7b3cd;
+  --imi-grid: #aab8d1;
+  --imi-ink: #151c2d;
+  --imi-muted: #434f65;
+  --imi-accent: #674a15;
+  --imi-buy: #96243e;
+  --imi-buy-fill: #ef9baa;
+  --imi-buy-depth: #f9bdc8;
+  --imi-sell: #234c94;
+  --imi-sell-fill: #8bb0ed;
+  --imi-sell-depth: #b2cdf8;
+  --imi-neutral: #543681;
+  --imi-neutral-fill: #bea4e5;
+  --imi-neutral-depth: #d8c2f1;
+  --imi-chikou: #906000;
+  --imi-candle-fill: #fff;
+}
+
+.experience h2, .scene h3, .scene h4 {
+  color: var(--imi-ink) !important;
+  overflow-wrap: anywhere;
+}
+
+.lead, .scene .muted, .scene .note {
+  color: var(--imi-muted) !important;
+  line-height: 1.55;
+}
+
+.layout { display: grid; gap: 1rem; margin-top: 1rem; }
+.scene {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(.875rem, 3vw, 1.375rem);
+  border: 1px solid var(--imi-border);
+  border-radius: .8rem;
+  background: var(--imi-surface);
+  overflow-wrap: anywhere;
+}
+
+.scene .kicker { color: var(--imi-accent) !important; text-transform: uppercase; font-size: .75rem; font-weight: 800; letter-spacing: .09em; }
+.scene h3 { font-size: 1.25rem; font-weight: 800; line-height: 1.25; margin: .25rem 0; }
+.controls { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: 1rem; }
+.controls button {
+  min-height: 2.75rem;
+  padding: .4rem .65rem;
+  border: 1px solid var(--imi-border);
+  border-radius: .4rem;
+  background: var(--imi-lift);
+  color: var(--imi-ink);
+  font-size: .875rem;
+  font-weight: 650;
+}
+.controls button[aria-pressed="true"] { border-color: var(--tone-line); color: var(--tone-line); font-weight: 800; box-shadow: inset 0 -2px var(--tone-line); }
+.controls button:hover { text-decoration: underline; }
+.controls button:focus-visible { outline: 2px solid var(--imi-accent); outline-offset: 2px; }
+.canvas { border: 1px solid var(--imi-border); border-radius: .55rem; background: var(--imi-display); }
+.drawing { display: block; width: 100%; height: auto; }
+.floor { fill: var(--imi-lift); }
+.grid, .now { fill: none; stroke: var(--imi-grid); stroke-width: 1; }
+.now { stroke-dasharray: 4 4; }
+.cloud .face { fill: var(--tone-fill); opacity: .65; }
+.cloud .top { fill: var(--tone-depth); opacity: .8; }
+.cloud .side, .cloud .shadow { fill: var(--tone-fill); }
+.cloud .edge { fill: none; stroke: var(--tone-line); stroke-width: 1.35; }
+.experience [data-tone="buy"] { --tone-line: var(--imi-buy); --tone-fill: var(--imi-buy-fill); --tone-depth: var(--imi-buy-depth); }
+.experience [data-tone="sell"] { --tone-line: var(--imi-sell); --tone-fill: var(--imi-sell-fill); --tone-depth: var(--imi-sell-depth); }
+.experience [data-tone="neutral"] { --tone-line: var(--imi-neutral); --tone-fill: var(--imi-neutral-fill); --tone-depth: var(--imi-neutral-depth); }
+.candles { fill: var(--imi-candle-fill); stroke: var(--imi-ink); stroke-width: 1.2; }
+.candles [data-up="true"] rect { fill: var(--imi-ink); }
+.chikou { fill: none; stroke: var(--imi-chikou); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 4 3; }
+.legend { display: flex; flex-wrap: wrap; gap: .35rem .8rem; margin: 0; padding: 0 .7rem .65rem; list-style: none; color: var(--imi-muted); font-size: .75rem; }
+.legend li { display: inline-flex; gap: .35rem; align-items: baseline; }
+.legend span { flex: 0 0 .65rem; width: .65rem; height: .5rem; background: var(--imi-ink); }
+.legend [data-sample="buy"] { background: var(--imi-buy); }
+.legend [data-sample="sell"] { background: var(--imi-sell); }
+.legend [data-sample="neutral"] { background: var(--imi-neutral); }
+.legend [data-sample="chikou"] { background: var(--imi-chikou); }
+.resultTitle { font-size: 1.05rem; font-weight: 800; margin-block: .8rem .35rem; }
+.note { font-size: .75rem; margin-top: .7rem; }
+@media (min-width: 950px) { .layout { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

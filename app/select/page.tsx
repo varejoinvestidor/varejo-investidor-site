@@ -879,7 +879,7 @@ export default function SelectPage() {
             <h2 className="mt-4 font-serif text-4xl leading-[1] tracking-[-0.045em] md:text-6xl">{copy.global.title}</h2>
             <p className="mt-6 text-base leading-8 text-ink/[0.68] md:text-lg">{copy.global.text}</p>
           </motion.div>
-          <SelectGlobalMap copy={copy.global} />
+          <SelectGlobalMap copy={copy.global} locale={locale} />
         </div>
       </section>
 
@@ -891,11 +891,15 @@ export default function SelectPage() {
             {copy.markets.cards.map(([title, items], index) => (
               <PremiumCard key={title} className="min-h-[320px]">
                 <h3 className="font-serif text-4xl tracking-[-0.05em] text-paper">{title}</h3>
-                <div className="mt-4">
-                  <SelectEditorialArt kind={marketArt[index] ?? "opportunity"} />
-                </div>
-                <div className="mt-6 grid gap-2">
-                  {items.map((item) => <p key={item} className="border-l border-gold pl-4 text-sm font-black uppercase tracking-[0.14em] text-paper/[0.7]">{item}</p>)}
+                <div className="mt-4 grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] items-center gap-3 lg:flex lg:flex-col lg:items-stretch">
+                  <div className="order-2 min-w-0 lg:order-first">
+                    <SelectEditorialArt kind={marketArt[index] ?? "opportunity"} />
+                  </div>
+                  <ul className="grid min-w-0 gap-2">
+                    {items.map((item) => (
+                      <li key={item} className="border-s border-gold ps-2 text-xs font-black uppercase tracking-[0.09em] text-paper/[0.7] [overflow-wrap:anywhere] sm:ps-3 sm:text-sm">{item}</li>
+                    ))}
+                  </ul>
                 </div>
               </PremiumCard>
             ))}

@@ -1,0 +1,26 @@
+.vi-ichimoku-guide { overflow-wrap: anywhere; }
+.vi-ichimoku-guide .ichimoku-back { color: var(--tool-accent); font-weight: 730; font-size: .9rem; text-underline-offset: .22em; }
+.vi-ichimoku-guide .ichimoku-back:hover { text-decoration: underline; }
+.vi-ichimoku-guide .ichimoku-legend { border-block-start: 3px solid var(--tool-accent); }
+.vi-ichimoku-guide .ichimoku-legend h2 { font-size: clamp(1.1rem, 2.5vw, 1.55rem); }
+.vi-ichimoku-guide .ichimoku-legend ul { list-style: none; padding: 0; margin: 0; }
+.vi-ichimoku-guide .ichimoku-legend li { display: grid; grid-template-columns: 1rem minmax(0,1fr); gap: .65rem; border-block-start: 1px solid var(--tool-line); padding-block: .65rem; }
+.vi-ichimoku-guide .ichimoku-legend li > span { background: var(--key); inline-size: .8rem; block-size: .8rem; border-radius: .25rem; margin-block-start: .25rem; }
+.vi-ichimoku-guide [data-ichimoku-color="sell"] { --key: #2874e2; }
+.vi-ichimoku-guide [data-ichimoku-color="buy"] { --key: #db3b42; }
+.vi-ichimoku-guide [data-ichimoku-color="chikou"] { --key: #d9a300; }
+.vi-ichimoku-guide .ichimoku-legend li strong { color: var(--tool-text); font-size: .96rem; }
+.vi-ichimoku-guide .ichimoku-legend li p { margin: .18rem 0 0; font-size: .89rem; }
+.vi-ichimoku-guide .ichimoku-muted { margin-top: .95rem; font-size: .86rem; }
+.vi-ichimoku-guide .ichimoku-section-intro { max-width: 55rem; margin-block-end: 1.2rem; }
+.vi-ichimoku-guide .ichimoku-rule { border-block-start: 1px solid var(--tool-line); }
+.vi-ichimoku-guide .ichimoku-inspect, .vi-ichimoku-guide .ichimoku-workflow { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.vi-ichimoku-guide .ichimoku-workflow { list-style: none; padding: 0; }
+.vi-ichimoku-guide .ichimoku-formulas > div { display: grid; grid-template-columns: 1fr 1.2fr; gap: .65rem; padding-block: .6rem; border-block-end: 1px solid var(--tool-line); }
+.vi-ichimoku-guide .ichimoku-formulas dt { font-weight: 730; }
+.vi-ichimoku-guide .ichimoku-formulas dd { color: var(--tool-accent); font-family: ui-monospace, monospace; }
+.vi-ichimoku-guide .ichimoku-limits { margin-block-start: .85rem; padding-inline-start: 1.15rem; list-style: disc; color: var(--tool-muted); }
+.vi-ichimoku-guide .ichimoku-limits li + li { margin-block-start: .5rem; }
+@media (max-width: 660px) {
+  .vi-ichimoku-guide .ichimoku-inspect, .vi-ichimoku-guide .ichimoku-workflow { grid-template-columns: minmax(0,1fr); }
+}
