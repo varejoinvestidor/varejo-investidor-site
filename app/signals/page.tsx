@@ -1592,6 +1592,7 @@ export default function SignalsPage() {
               ))}
             </div>
             <a
+              data-vi-track="whatsapp_lobo_outbound"
               href={freeSignalsTestUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -1758,7 +1759,8 @@ export default function SignalsPage() {
                 ))}
               </div>
               <a
-                href={freeSignalsTestUrl}
+                data-vi-track="whatsapp_lobo_outbound"
+              href={freeSignalsTestUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-8 block border border-rise bg-rise px-5 py-4 text-center text-sm font-bold uppercase tracking-[0.16em] text-paper"
@@ -1968,7 +1970,8 @@ export default function SignalsPage() {
               </p>
               <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
                 <a
-                  href={freeSignalsTestUrl}
+                  data-vi-track="whatsapp_lobo_outbound"
+              href={freeSignalsTestUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="premium-button-gold border border-gold bg-gold px-7 py-4 text-center text-sm font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5"
@@ -1976,6 +1979,7 @@ export default function SignalsPage() {
                   {t.signalBlock.cta}
                 </a>
                 <a
+                  data-vi-track="whatsapp_formiga_outbound"
                   href={getFormigaChannelUrl(locale, t.freeChannel.link)}
                   target="_blank"
                   rel="noopener noreferrer"

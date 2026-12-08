@@ -1,3 +1,4 @@
+import { FOREX_TURNOVER } from "./forexTurnover";
 import type { Locale } from "../i18n";
 
 export type ForexLibraryContent = {
@@ -53,9 +54,9 @@ const en: ForexLibraryContent = {
     whatText: [
       "Forex, or the Foreign Exchange Market, is the global currency market.",
       "Banks, companies, governments, funds and investors trade currencies every day for international commerce, investments, currency protection and capital movement.",
-      "With more than US$ 7 trillion traded daily, Forex is the largest financial market on the planet.",
+      `Global OTC FX turnover averaged ${FOREX_TURNOVER.daily.en} in ${FOREX_TURNOVER.period.en}, according to the BIS.`,
     ],
-    whatCards: ["Global market", "More than US$ 7 trillion per day", "Works 24 hours", "High liquidity"],
+    whatCards: ["Global market", `${FOREX_TURNOVER.daily.en} · BIS, ${FOREX_TURNOVER.period.en}`, "Works 24 hours", "High liquidity"],
     pairsTitle: "How currency pairs work",
     pairsText: "In Forex, you always trade one currency against another. When you buy one currency, you automatically sell another.",
     pairs: [
@@ -126,9 +127,9 @@ export const forexLibraryContent: Record<Locale, ForexLibraryContent> = {
       whatText: [
         "Forex, ou Foreign Exchange Market, é o mercado global de moedas.",
         "Bancos, empresas, governos, fundos e investidores negociam moedas diariamente para comércio internacional, investimentos, proteção cambial e movimentação de capital.",
-        "Com mais de US$ 7 trilhões negociados diariamente, o Forex é o maior mercado financeiro do planeta.",
+        `O Forex de balcão negociou em média ${FOREX_TURNOVER.daily.pt} em ${FOREX_TURNOVER.period.pt}, segundo o BIS.`,
       ],
-      whatCards: ["Mercado global", "Mais de US$ 7 trilhões por dia", "Funciona 24 horas", "Alta liquidez"],
+      whatCards: ["Mercado global", `${FOREX_TURNOVER.daily.pt} · BIS, ${FOREX_TURNOVER.period.pt}`, "Funciona 24 horas", "Alta liquidez"],
       pairsTitle: "Como funcionam os pares de moedas",
       pairsText: "No Forex você sempre negocia uma moeda contra outra. Quando compra uma moeda, automaticamente vende outra.",
       pairs: [

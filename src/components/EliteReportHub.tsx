@@ -20,6 +20,7 @@ import { INSTITUTIONAL_CHARACTER_ART } from "../data/institutionalCharacterArt";
 import { ForexBrokerBannerWide } from "./ForexBrokerBannerWide";
 import { fxproButtonLabels, fxproLinks } from "../data/fxproLinks";
 import { eliteReportCopyJa } from "../data/eliteReportCopyJa";
+import { eliteReportCopyId, eliteTimelineId } from "../data/eliteReportCopyId";
 import { eliteReportCopyHi } from "../data/eliteReportCopyHi";
 import {
   ELITE_HISTORIC_SIGNALS_SENT,
@@ -423,7 +424,7 @@ const copyByLocale: Record<Locale, Copy> = {
   hi: eliteReportCopyHi as Copy,
   ar: undefined as never,
   tr: undefined as never,
-  id: undefined as never,
+  id: eliteReportCopyId,
   vi: undefined as never,
   th: undefined as never,
   ru: undefined as never,
@@ -433,7 +434,7 @@ const copyByLocale: Record<Locale, Copy> = {
   ko: undefined as never,
 };
 
-for (const locale of ["fr", "ar", "tr", "id", "vi", "th", "ru", "ur", "bn", "ko"] as Locale[]) {
+for (const locale of ["fr", "ar", "tr", "vi", "th", "ru", "ur", "bn", "ko"] as Locale[]) {
   copyByLocale[locale] = copyByLocale.en;
 }
 
@@ -739,7 +740,12 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
       : copy.heroStats.filter((_, index) => source.state === "current" || index !== 1);
 
   const monthlyReportsNewestFirst = useMemo(() => reportsData.slice().reverse(), [reportsData]);
-  const selectedTimelineEvent = timelineEvents.find((event) => event.year === selectedTimelineYear) ?? timelineEvents[timelineEvents.length - 1];
+  const timeline = locale === "id" ? timelineEvents.map((event, index) => {
+    const [title, summary, marker, context, impact, result] = eliteTimelineId[index];
+    return { ...event, title, shortTitle: title, summary, marker, context, impact, result };
+  }) : timelineEvents;
+  const selectedTimelineEvent = timeline.find((event) => event.year === selectedTimelineYear) ?? timeline[timeline.length - 1];
+  const timelineLabels = locale === "id" ? ["Ringkasan", "Tonggak utama", "Konteks", "Dampak", "Hasil"] : ["Resumo", "Marco principal", "Contexto", "Impacto", "Resultado"];
 
   const yearlyPerformance = useMemo(
     () => buildCumulativePerformanceByYear(completedOperationsData, reportsData, availableYears),
@@ -970,6 +976,9 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
               <h1 className="mt-5 max-w-4xl font-serif text-5xl leading-[0.94] tracking-[-0.06em] text-paper md:text-7xl">{copy.heroTitle}</h1>
               <p className="mt-6 max-w-3xl text-lg leading-8 text-paper/72 md:text-xl">{copy.heroSubtitle}</p>
               <p className="mt-6 max-w-3xl text-base leading-8 text-paper/62">{copy.centralMessage}</p>
+              {locale === "pt" && archiveOnly && <p className="mt-4 max-w-3xl text-sm leading-6 text-paper/80">O total de sinais enviados desde 2018 não é o tamanho desta amostra. Os pips e a taxa de acerto abaixo se referem às operações fechadas no acervo exibido, não a todos os sinais enviados.</p>}
+              {locale === "id" && archiveOnly && <p className="mt-4 max-w-3xl text-sm leading-6 text-paper/80">Pip dan tingkat keberhasilan dihitung dari transaksi tertutup dalam arsip, bukan dari seluruh sinyal yang pernah dikirim.</p>}
+
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a href="#historico-resultados" className="premium-button-gold inline-flex items-center justify-center bg-gold px-6 py-4 text-sm font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5">{copy.primaryButton}</a>
                 <a href={ctaHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center border border-gold/30 px-6 py-4 text-sm font-black uppercase tracking-[0.16em] text-paper transition hover:border-gold hover:text-gold">{copy.secondaryButton}</a>
@@ -1212,7 +1221,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
           <SectionHeader eyebrow="2018 - 2026" title={copy.timelineTitle} text={copy.timelineText} />
 
           <div className="mt-10 grid gap-4 md:grid-cols-4">
-            {timelineStats.map((stat) => (
+            {(locale === "id" ? [] : timelineStats).map((stat) => (
               <div key={stat.label} className="border border-gold/18 bg-black/45 p-5 shadow-[0_0_38px_rgba(201,155,62,0.05)]">
                 <p className="font-mono text-3xl font-black tracking-[-0.05em] text-gold md:text-4xl">{stat.value}</p>
                 <p className="mt-2 text-xs font-black uppercase tracking-[0.18em] text-paper/58">{stat.label}</p>
@@ -1224,9 +1233,9 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
             <div className="relative border border-white/10 bg-black/35 p-5 md:p-6">
               <div className="absolute bottom-8 left-[35px] top-8 w-px bg-gradient-to-b from-gold/70 via-gold/22 to-rise/65" />
               <div className="relative grid gap-1">
-                {timelineEvents.map((item, index) => {
+                {timeline.map((item, index) => {
                   const isActive = item.year === selectedTimelineEvent.year;
-                  const isLast = index === timelineEvents.length - 1;
+                  const isLast = index === timeline.length - 1;
                   const dotClass = item.tone === "green" ? "border-rise bg-rise shadow-[0_0_22px_rgba(22,163,74,0.22)]" : "border-gold bg-gold shadow-[0_0_22px_rgba(201,155,62,0.22)]";
                   const itemTone = item.tone === "green" ? "text-rise" : "text-gold";
 
@@ -1236,7 +1245,8 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
                       type="button"
                       onClick={() => setSelectedTimelineYear(item.year)}
                       className={["group relative grid w-full grid-cols-[38px_1fr] gap-4 py-3 text-left transition", isActive ? "translate-x-1" : "hover:translate-x-1"].join(" ")}
-                      aria-label={"Ver marco de " + item.year + ": " + item.title}
+                      aria-pressed={isActive}
+                      aria-label={(locale === "id" ? "Lihat tonggak " : "Ver marco de ") + item.year + ": " + item.title}
                     >
                       <span className={["relative z-10 mt-1 h-4 w-4 rounded-full border-2 transition", isActive ? dotClass : "border-gold/50 bg-black group-hover:border-gold"].join(" ")} />
                       <span className="min-w-0 pb-4">
@@ -1269,11 +1279,11 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
 
                 <div className="mt-8 grid gap-4">
                   {[
-                    { label: "Resumo", value: selectedTimelineEvent.summary, icon: "01", tone: "gold" },
-                    { label: "Marco principal", value: selectedTimelineEvent.marker, icon: "02", tone: "gold" },
-                    { label: "Contexto", value: selectedTimelineEvent.context, icon: "03", tone: "neutral" },
-                    { label: "Impacto", value: selectedTimelineEvent.impact, icon: "04", tone: "green" },
-                    { label: "Resultado", value: selectedTimelineEvent.result, icon: "05", tone: "green" },
+                    { label: timelineLabels[0], value: selectedTimelineEvent.summary, icon: "01", tone: "gold" },
+                    { label: timelineLabels[1], value: selectedTimelineEvent.marker, icon: "02", tone: "gold" },
+                    { label: timelineLabels[2], value: selectedTimelineEvent.context, icon: "03", tone: "neutral" },
+                    { label: timelineLabels[3], value: selectedTimelineEvent.impact, icon: "04", tone: "green" },
+                    { label: timelineLabels[4], value: selectedTimelineEvent.result, icon: "05", tone: "green" },
                   ].map((block) => (
                     <div
                       key={block.label}
@@ -1295,9 +1305,9 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
           </div>
 
           <div className="mt-8 border border-gold/18 bg-black/45 p-6 shadow-[0_0_50px_rgba(201,155,62,0.05)] md:p-8">
-            <p className="text-xs font-black uppercase tracking-[0.24em] text-gold">De sinais ao vivo a uma estrutura global</p>
+            <p className="text-xs font-black uppercase tracking-[0.24em] text-gold">{locale === "id" ? "Dari sinyal langsung ke platform global" : "De sinais ao vivo a uma estrutura global"}</p>
             <p className="mt-4 max-w-5xl text-sm leading-8 text-paper/70 md:text-base">
-              {"A linha do tempo mostra a evolu\u00e7\u00e3o do Varejo Investidor desde o in\u00edcio dos sinais Elite em 2018 at\u00e9 a expans\u00e3o internacional. O hist\u00f3rico operacional, as experi\u00eancias institucionais, as parcerias e o crescimento da comunidade formam a base da metodologia atual."}
+              {locale === "id" ? "Linimasa menunjukkan perkembangan kanal, kemitraan, dan komunitas sejak 2018 hingga ekspansi internasional." : "A linha do tempo mostra a evolu\u00e7\u00e3o do Varejo Investidor desde o in\u00edcio dos sinais Elite em 2018 at\u00e9 a expans\u00e3o internacional. O hist\u00f3rico operacional, as experi\u00eancias institucionais, as parcerias e o crescimento da comunidade formam a base da metodologia atual."}
             </p>
           </div>
         </div>
@@ -1305,7 +1315,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
 
       <section className="px-5 py-14 md:px-8 md:py-18">
         <div className="mx-auto max-w-7xl">
-          <SectionHeader eyebrow="Método" title={copy.depthTitle} text={copy.depthText} />
+          <SectionHeader eyebrow={locale === "id" ? "Metode" : "Método"} title={copy.depthTitle} text={copy.depthText} />
           <div className="mt-8 grid gap-4 md:grid-cols-4">
             {copy.depthCards.map((card, index) => (
               <article key={card.title} className="border border-white/10 bg-white/[0.03] p-6">
@@ -1349,7 +1359,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
 
       <section className="px-5 pb-12 md:px-8 md:pb-16">
         <div className="mx-auto max-w-7xl border border-white/10 bg-white/[0.03] p-5 text-sm leading-7 text-paper/64">
-          <p className="text-xs font-black uppercase tracking-[0.22em] text-gold">Disclaimer</p>
+          <p className="text-xs font-black uppercase tracking-[0.22em] text-gold">{locale === "id" ? "Peringatan risiko" : "Disclaimer"}</p>
           <p className="mt-3">{copy.disclaimer}</p>
         </div>
       </section>

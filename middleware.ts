@@ -7,7 +7,7 @@ import { DEFAULT_LOCALE, isSupportedLocale, type SupportedLocale } from "./src/i
 import { localeFromPublicPath, localizedPath, normalizeUrlLocaleSegment } from "./src/i18n/routing";
 import { localeFromAcceptLanguage, suggestLocale } from "./src/i18n/suggestLocale";
 import { countryCodeFromRequestHeaders } from "./src/analytics/regions";
-import { getEliteReportLocale } from "./src/data/eliteReportPaths";
+import { eliteReportPaths, getEliteReportLocale } from "./src/data/eliteReportPaths";
 import { refreshPublisherSession } from "./src/publisher/supabase/middleware";
 
 function canonicalPublicRedirect(pathname: string) {
@@ -213,6 +213,10 @@ export async function middleware(request: NextRequest) {
       targetPath = `/${[routeLocaleFolder === "tl" && firstSegment === "fil" ? "fil" : routeLocaleFolder, "artigos", ...rest.slice(1)].join("/")}`;
     } else if (rest.length === 1 && (firstPageSegment === "plataformas" || firstPageSegment === "canais-whatsapp")) {
       targetPath = `/${firstPageSegment}`;
+    } else if (pathname === eliteReportPaths[urlLocale]) {
+      // These report routes have dedicated localized entry points. Rewriting
+      // /id/elite-report to the root silently switched the content to English.
+      targetPath = null;
     } else if (firstPageSegment && rootHandledPages.has(firstPageSegment)) {
       targetPath = `/${rest.join("/")}`;
     } else if (firstSegment === "fil" && rest[0] !== "artigos" && !articleAliasSegments.has(rest[0] ?? "")) {

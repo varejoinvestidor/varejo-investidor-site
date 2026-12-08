@@ -92,6 +92,12 @@ export function GlobalCountryPanel({ snapshot, initialCountry, initialLanguage }
     : null;
   const label = pt ? "País ou economia" : "Country or economy";
   const absent = pt ? "Sem dado na fonte" : "Not reported by source";
+  const checkYear = checkedAt && Number.isFinite(checkedAt.valueOf()) ? checkedAt.getUTCFullYear() : null;
+  // Annual publications can lag; this explicit threshold describes age, not an outage.
+  const ageLabel = (year?: number) => year && checkYear && checkYear - year >= 3
+    ? (pt ? "Série com referência de 3 anos ou mais" : "Series reference is at least 3 years old")
+    : null;
+
   const name = country ? nameOf(country, lang, names) : "";
   const tabs: [Tab,string][] = pt
     ? [["economy","Economia"],["people","Pessoas e serviços"],["fiscal","Contas públicas"],["exterior","Exterior"],["history","Histórico e gráficos"],["compare","Comparar"],["ranking","Ranking"],["sources","Fontes"]]
@@ -150,7 +156,8 @@ export function GlobalCountryPanel({ snapshot, initialCountry, initialLanguage }
             </div>
             <div className="global-panel-update" data-global-panel-status={snapshot.status} role="status">
               <strong>{snapshot.status === "delayed" ? (pt ? "Mostrando o último conjunto confirmado" : "Showing the last verified dataset") : snapshot.status === "current" ? (pt ? "Verificação diária" : "Daily source check") : (pt ? "Dados temporariamente indisponíveis" : "Data temporarily unavailable")}</strong>
-              {date && <p>{pt ? "Fontes consultadas em" : "Sources checked on"} <time dateTime={snapshot.checkedAt ?? undefined}>{date}</time>.</p>}
+              {date && <p>{pt ? "Painel consultou as fontes em" : "Dashboard checked sources on"} <time dateTime={snapshot.checkedAt ?? undefined}>{date}</time>.</p>}
+              <p>{pt ? "O ano nos cards é a data-base da série, não a data da consulta." : "The year shown on a card is the observation period, not the date checked."}</p>
             </div>
           </div>
           {country ? <>
@@ -158,6 +165,7 @@ export function GlobalCountryPanel({ snapshot, initialCountry, initialLanguage }
               {averages.map(({label,value,year,href,daily}) => <article className="vi-tools-panel vi-tools-card" key={label}>
                 <h3>{label}</h3><strong className="global-panel-value">{value}</strong>
                 <p>{year ? `${daily ? (pt ? "Média estimada" : "Estimated average") : (pt ? "Referência" : "Reference year")} · ${year}` : (pt ? "Série sem observação disponível." : "No observation available for this series.")}</p>
+                {ageLabel(year) && <p className="global-panel-note">{ageLabel(year)}</p>}
                 <a href={href} className="global-panel-source" target="_blank" rel="noopener noreferrer">{pt ? "Fonte ↗" : "Source ↗"}</a>
               </article>)}
             </div>
@@ -200,6 +208,7 @@ export function GlobalCountryPanel({ snapshot, initialCountry, initialLanguage }
                     <h3>{metrics[key][pt ? 0 : 1]}</h3>
                     <strong className="global-panel-value">{obs ? amount(obs.value, metrics[key][2], country, lang) : absent}</strong>
                     <p>{obs ? `${pt ? "Referência" : "Period"}: ${obs.year}` : (pt ? "A ausência não significa zero." : "Missing data does not mean zero.")}</p>
+                    {ageLabel(obs?.year) && <p className="global-panel-note">{ageLabel(obs?.year)}</p>}
                     <a href={indicatorUrl(key, country.code)} className="global-panel-source" target="_blank" rel="noopener noreferrer">{pt ? "Banco Mundial ↗" : "World Bank ↗"}</a>
                   </article>;
                 })}

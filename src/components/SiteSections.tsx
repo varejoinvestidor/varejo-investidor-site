@@ -459,7 +459,7 @@ export function SiteChrome({
   const mobilePrimaryItems = firstNavItems;
   return (
     <div className="site-chrome fixed left-0 right-0 top-0 z-50">
-      <GlobalMarketTicker label={locale === "tl" ? "Talaan ng mga pandaigdigang pamilihan" : safeT.tickerLabel} />
+      <GlobalMarketTicker locale={locale} label={locale === "tl" ? "Talaan ng mga pandaigdigang pamilihan" : safeT.tickerLabel} />
 
       <header className="site-header border-b border-ink/[0.08] bg-paper/[0.84] shadow-glass backdrop-blur-2xl">
         <nav className="site-header-nav mx-auto flex max-w-[1440px] items-center gap-3 px-4 py-3 md:px-6 md:py-3.5" aria-label={navCopy.site}>

@@ -15,6 +15,7 @@ import {
   productsByTrack,
 } from "../data/formationPricing";
 import type { Locale } from "../i18n";
+import { localizedPath } from "../i18n/routing";
 import { getEducationTrack } from "../data/educationTracks";
 import { getFormationPricingUi } from "../data/formationPricingUi";
 import { fadeUp } from "./SiteSections";
@@ -31,12 +32,14 @@ type FormationPricingSectionProps = {
 function BuyAction({
   checkoutUrl,
   label,
-  pendingLabel,
+  guideHref,
+  guideLabel,
   emphasis = false,
 }: {
   checkoutUrl: string | null;
   label: string;
-  pendingLabel: string;
+  guideHref: string;
+  guideLabel: string;
   emphasis?: boolean;
 }) {
   if (checkoutUrl) {
@@ -57,22 +60,22 @@ function BuyAction({
   }
 
   return (
-    <span className="formation-pending inline-flex w-full cursor-not-allowed items-center justify-center border border-gold/[0.35] bg-gold/[0.12] px-5 py-4 text-xs font-black uppercase tracking-[0.16em] text-gold/80">
-      {pendingLabel}
-    </span>
+    <a href={guideHref} className="inline-flex min-h-11 w-full items-center justify-center border border-gold/50 px-3 py-2 text-center text-sm font-bold text-paper underline underline-offset-4 hover:border-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
+      {guideLabel} <span aria-hidden="true" className="ms-1">›</span>
+    </a>
   );
 }
 
 function LevelCard({
   product,
   buyLabel,
-  pendingLabel,
+  guideLabel,
   locale,
 }: {
   product: FormationLevelProduct;
   locale: Locale;
   buyLabel: string;
-  pendingLabel: string;
+  guideLabel: string;
 }) {
   return (
     <div className="formation-level-card border border-gold/[0.12] bg-ink/[0.42] p-4 transition duration-300 hover:border-gold/[0.32]">
@@ -82,7 +85,7 @@ function LevelCard({
           <p className="mt-2 font-serif text-3xl tracking-[-0.04em] text-gold">{formatFormationPrice(product.priceCents, locale)}</p>
         </div>
         <div className="w-full sm:w-[148px]">
-          <BuyAction checkoutUrl={product.checkoutUrl} label={buyLabel} pendingLabel={pendingLabel} />
+          <BuyAction checkoutUrl={product.checkoutUrl} label={buyLabel} guideHref={localizedPath("/educacao", locale) + "#grade"} guideLabel={guideLabel} />
         </div>
       </div>
     </div>
@@ -98,6 +101,7 @@ export function FormationPricingSection({
   const reduceMotion = useReducedMotion();
   const copy = getFormationPricingUi(locale);
   const international = locale !== "pt";
+  const guideLabel = ({ pt: "Ver grade", en: "View curriculum", es: "Ver el programa", fr: "Voir le programme", id: "Lihat kurikulum" } as Record<string, string>)[locale] ?? copy.area1;
   const formatPrice = (cents: number) => formatFormationPrice(cents, locale);
   const complete = international ? {
     ...FORMATION_COMPLETE_OFFER,
@@ -124,6 +128,9 @@ export function FormationPricingSection({
       <section className="formation-pricing relative overflow-hidden border border-gold/[0.45] bg-ink/[0.88] px-5 py-8 shadow-premium md:px-8 md:py-10">
         <div className="absolute inset-0 terminal-grid opacity-20" />
         <div className="relative mx-auto max-w-4xl text-center">
+          <p className="mb-4 text-sm font-semibold text-paper/85">{locale === "pt"
+            ? "Se uma opção não tiver botão de compra, você pode consultar a grade sem pagar. A compra só é possível nos itens com checkout ativo."
+            : copy.checkoutSoon}</p>
           <p className="text-xs font-black uppercase tracking-[0.3em] text-gold">{copy.eyebrow}</p>
           <h2 className="mt-4 font-serif text-4xl tracking-[-0.05em] text-gold md:text-6xl">{copy.title}</h2>
           <p className="mx-auto mt-4 max-w-3xl text-base leading-8 text-paper/[0.72] md:text-lg">{copy.intro}</p>
@@ -167,7 +174,7 @@ export function FormationPricingSection({
                         product={product}
                         locale={locale}
                         buyLabel={copy.buyLevel}
-                        pendingLabel={copy.checkoutSoon}
+                        guideLabel={guideLabel}
                       />
                     ))}
                   </div>
@@ -208,7 +215,8 @@ export function FormationPricingSection({
                     <BuyAction
                       checkoutUrl={pack.checkoutUrl}
                       label={copy.buyPackage}
-                      pendingLabel={copy.checkoutSoon}
+                      guideHref={localizedPath("/educacao", locale) + "#grade"}
+                      guideLabel={guideLabel}
                     />
                   </div>
                 </motion.article>
@@ -263,7 +271,8 @@ export function FormationPricingSection({
                 <BuyAction
                   checkoutUrl={complete.checkoutUrl}
                   label={copy.buyComplete}
-                  pendingLabel={copy.checkoutSoon}
+                  guideHref={localizedPath("/educacao", locale) + "#grade"}
+                      guideLabel={guideLabel}
                   emphasis
                 />
               </div>

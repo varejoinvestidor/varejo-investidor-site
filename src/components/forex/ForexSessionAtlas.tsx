@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { GlobalCountryGlobe, type GlobePoint } from "../atlas/GlobalCountryGlobe";
 import { FaqEditorialHeading } from "../FaqEditorialArt";
+import { FOREX_TURNOVER } from "../../data/forexTurnover";
 
 const sessions = [
   { code: "AUS", name: ["Sydney", "Sydney"], center: [151.21, -33.87], zone: "Australia/Sydney", open: 8, close: 17, pairs: "AUD/USD · NZD/USD · AUD/JPY" },
@@ -11,7 +12,7 @@ const sessions = [
   { code: "USA", name: ["Nova York", "New York"], center: [-74.01, 40.71], zone: "America/New_York", open: 8, close: 17, pairs: "EUR/USD · USD/CAD · GBP/USD" },
 ] satisfies (GlobePoint & { zone: string; open: number; close: number; pairs: string })[];
 const codes = sessions.map(s => s.code);
-const bishref = "https://www.bis.org/publications/202509-commentary-otc-derivatives";
+const bishref = FOREX_TURNOVER.source;
 const marketHoursHref = "https://www.oanda.com/us-en/skills-and-insights/education/trading-asset-classes/forex/when-is-the-best-time-for-forex-trading/";
 
 function local(now: Date, zone: string) {
@@ -93,7 +94,7 @@ export function ForexSessionAtlas({ lang }: { lang: "pt" | "en" }) {
       </section>
       <section className="px-4 py-8 md:px-8" aria-labelledby="forex-volume-title">
         <div className="mx-auto grid max-w-7xl gap-5 rounded-2xl border border-paper/20 bg-white p-5 md:grid-cols-[1fr_2fr] md:p-8">
-          <div><h2 id="forex-volume-title" className="font-serif text-3xl">{pt ? "Quanto o Forex movimenta?" : "How much trades in FX?"}</h2><p className="mt-3 text-3xl font-bold">{pt ? "US$ 9,6 trilhões/dia" : "US$9.6 trillion/day"}</p></div>
+          <div><h2 id="forex-volume-title" className="font-serif text-3xl">{pt ? "Quanto o Forex movimenta?" : "How much trades in FX?"}</h2><p className="mt-3 text-3xl font-bold">{FOREX_TURNOVER.daily[lang]}</p></div>
           <p className="max-w-3xl leading-7">{pt ? "Média global de abril de 2025, segundo o BIS. O valor é o giro de balcão e inclui spot, swaps, forwards, opções e outros instrumentos de câmbio; não é volume em tempo real nem volume exclusivo do varejo. A mesma pesquisa coloca o dólar em um dos lados de aproximadamente 89% das transações." : "Worldwide April 2025 daily average from the BIS. This is OTC turnover across spot, swaps, forwards, options and other FX instruments, not a live volume figure or a retail-only measure. The US dollar was on one side of roughly 89% of trades."}{" "}<a className="underline" href={bishref}>{pt ? "Ver a pesquisa do BIS" : "See the BIS survey"}</a></p>
         </div>
       </section>

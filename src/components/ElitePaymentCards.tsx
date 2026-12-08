@@ -37,6 +37,7 @@ export function ElitePaymentCards({ isPt, internationalSubscribeLabel }: ElitePa
               Assine o Canal Elite em reais, com checkout nacional seguro pela Lastlink.
             </p>
             <p className="mt-4 text-xs font-semibold tracking-[0.14em] text-paper/[0.68]">Planos à vista</p>
+            <p className="mt-2 text-sm leading-relaxed text-paper/[0.8]">Operar envolve risco de perdas. A assinatura não garante retorno; você decide se executa cada operação na sua própria conta.</p>
             <div className="mt-6 grid flex-1 gap-3 sm:grid-cols-2">
               {ELITE_LASTLINK_PLANS_PT.map((plan) => (
                 <div
@@ -64,6 +65,7 @@ export function ElitePaymentCards({ isPt, internationalSubscribeLabel }: ElitePa
               ))}
             </div>
             <a
+              data-vi-track="elite_checkout_outbound_brl"
               href={ELITE_LASTLINK_URL}
               target="_blank"
               rel="noopener noreferrer"
@@ -102,6 +104,7 @@ export function ElitePaymentCards({ isPt, internationalSubscribeLabel }: ElitePa
                 </div>
                 <p className="font-mono text-xl font-bold text-paper">{price}</p>
                 <a
+                  data-vi-track={`elite_checkout_outbound_usd_${index}`}
                   href={ELITE_STRIPE_LINKS[index]}
                   target="_blank"
                   rel="noopener noreferrer"

@@ -7,7 +7,12 @@ const REFRESH_MS = 45_000;
 // Keep this aligned with the mobile header rule in app/institutional.css.
 const VISIBLE_TICKER = "(min-width: 768px)";
 
-export function GlobalMarketTicker({ label }: { label: string }) {
+export function GlobalMarketTicker({ label, locale }: { label: string; locale: string }) {
+  const [paused, setPaused] = useState(false);
+  const toggleLabel = ({
+    pt: "Pausar rolagem das cotações", en: "Pause scrolling quotes", es: "Pausar el desplazamiento de cotizaciones",
+    fr: "Mettre en pause le défilement des cours", id: "Jeda pergerakan harga",
+  } as Record<string,string>)[locale] ?? "Pause scrolling quotes";
   const [items, setItems] = useState<MarketTapeItem[]>([]);
 
   useEffect(() => {
@@ -57,11 +62,15 @@ export function GlobalMarketTicker({ label }: { label: string }) {
             ●
           </span>
         ) : null}
-        <div className="ticker-track flex min-w-max gap-6">
+        <button type="button" data-vi-no-track className="ticker-pause shrink-0" aria-pressed={paused}
+          aria-label={toggleLabel} title={toggleLabel} onClick={() => setPaused(!paused)}>
+          <span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span>
+        </button>
+        <div className="ticker-track flex min-w-max gap-6" data-paused={paused}>
           {tape.map((label, index) => {
             const item = byLabel.get(label);
             return (
-              <span key={`${label}-${index}`} className="ticker-item flex items-center gap-2">
+              <span key={`${label}-${index}`} aria-hidden={index >= labels.length || undefined} className="ticker-item flex items-center gap-2">
                 <span className="text-paper/75">{label}</span>
                 <span className={`ticker-value ${item ? (item.tone === "up" ? "text-rise" : "text-fall") : "text-paper/50"}`}>
                   {item?.changeLabel ?? "—"}

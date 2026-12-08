@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { Locale } from "../../i18n";
 import { absoluteSiteUrl, SITE_NAME } from "../../config/site";
+import { buildHreflangMap } from "../../data/localeMetadata";
 import { socialImage } from "../../seo/socialImage";
 import { getPublisherHubCopy } from "./hubCopy";
 import type { PublicArticleDetail, PublicArticleSummary } from "./types";
@@ -14,18 +15,20 @@ export function publisherHubMetadata(): Metadata {
 export function publisherHubMetadataForLocale(language: string, _pageLocale: Locale, hubPath?: string): Metadata {
   const copy = getPublisherHubCopy(language);
   const url = absoluteSiteUrl(hubPath ?? getPublisherHubPath(language));
+  const image = socialImage("artigos");
   return {
     title: `${copy.title} | ${SITE_NAME}`,
     description: copy.subtitle,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: buildHreflangMap("/artigos") },
     openGraph: {
       title: `${copy.title} | ${SITE_NAME}`,
       description: copy.subtitle,
       url,
       type: "website",
       siteName: SITE_NAME,
-      images: [socialImage()],
+      images: [image],
     },
+    twitter: { card: "summary_large_image", title: `${copy.title} | ${SITE_NAME}`, description: copy.subtitle, images: [image.url] },
   };
 }
 

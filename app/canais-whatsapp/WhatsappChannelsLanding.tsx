@@ -116,6 +116,7 @@ function ChannelCard({
         </div>
         {available ? (
           <a
+            data-vi-track={`whatsapp_${level}_outbound`}
             href={href}
             target="_blank"
             rel="noopener noreferrer"
@@ -381,6 +382,7 @@ function EliteJourneyCard({ locale }: { locale: WhatsAppLandingLocale }) {
         </div>
         <div className="whatsapp-journey-checkout-actions">
           <a
+            data-vi-track="elite_checkout_outbound_brl"
             href={ELITE_LASTLINK_URL}
             target="_blank"
             rel="noopener noreferrer"
