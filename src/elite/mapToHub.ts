@@ -93,7 +93,7 @@ export function aggregateStats(closed: HubOperation[], monthly: HubMonthlyReport
   const winRate = closed.length ? `${((wins / closed.length) * 100).toFixed(1)}%` : "—";
 
   return {
-    totalSignals: totalSignals || 4500,
+    totalSignals,
     totalPips,
     winRate,
     closedCount: closed.length,

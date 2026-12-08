@@ -10,6 +10,7 @@ import { partnersCopyFor } from "../../partners/copy";
 import { portalCopy } from "../../partners/portalCopy";
 import { DEFAULT_PARTNERS_PUBLIC, type PartnersPublicSettings } from "../../partners/publicSettings";
 import { INSTITUTIONAL_CHARACTER_ART } from "../../data/institutionalCharacterArt";
+import { PartnersFeatureArt } from "./PartnersFeatureArt";
 import { PartnerEditorialVisuals } from "./PartnerEditorialVisuals";
 import { PartnerForm } from "./PartnerForm";
 import { CommercialDonut, CommercialSimulator, EquitySimulator, PartnerFaq, exampleRows } from "./CommercialTools";
@@ -59,13 +60,13 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
         </section>
 
         <section className="border-t border-white/10 px-5 py-16 md:px-8">
-          <div className="mx-auto grid max-w-6xl items-center gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+          <div className="mx-auto grid max-w-6xl min-w-0 items-center gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-12">
             <div>
               <h2 className="max-w-4xl font-serif text-4xl leading-tight md:text-5xl">{copy.ambitionTitle}</h2>
               <p className="mt-8 font-serif text-5xl tracking-[-0.04em] text-[#3dce8a] md:text-7xl">US$ 1 trilhão</p>
               <p className="mt-6 max-w-3xl text-base leading-8 text-paper/70">{copy.ambitionText}</p>
             </div>
-            <EditorialCardIllustration name="legacy" />
+            <PartnersFeatureArt scene="ambition" />
           </div>
         </section>
 
@@ -298,22 +299,25 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
         <PartnerFaq title={copy.faqTitle} items={settings.faq.length ? settings.faq : copy.faq} />
 
         <section className="border-t border-white/10 px-5 py-20 md:px-8">
-          <div className="mx-auto max-w-6xl">
-            <h2 className="max-w-3xl font-serif text-4xl md:text-5xl">{copy.finalTitle}</h2>
-            <p className="mt-4 max-w-2xl text-paper/70">{copy.finalText}</p>
-            <p className="mt-6 font-serif text-3xl text-[#3dce8a]">{copy.finalLine}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a href="#form-afiliado" className={btn}>Quero ser afiliado</a>
-              <a href="#form-lider" className={ghost}>Quero ser líder</a>
-              <a href="#estrutura" className={ghost}>Conhecer a estrutura societária</a>
-              <a href="#form-escritorio" className={ghost}>Apresentar um projeto de expansão</a>
+          <div className="mx-auto grid max-w-6xl min-w-0 items-center gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10">
+            <div className="min-w-0">
+              <h2 className="max-w-3xl font-serif text-4xl md:text-5xl">{copy.finalTitle}</h2>
+              <p className="mt-4 max-w-2xl text-paper/70">{copy.finalText}</p>
+              <p className="mt-6 font-serif text-3xl text-[#3dce8a]">{copy.finalLine}</p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <a href="#form-afiliado" className={btn}>Quero ser afiliado</a>
+                <a href="#form-lider" className={ghost}>Quero ser líder</a>
+                <a href="#estrutura" className={ghost}>Conhecer a estrutura societária</a>
+                <a href="#form-escritorio" className={ghost}>Apresentar um projeto de expansão</a>
+              </div>
+              <details className="mt-10 max-w-3xl">
+                <summary className="cursor-pointer text-sm text-paper/60">Elite Research Desk</summary>
+                <p className="mt-3 text-sm text-paper/55">{copy.careers}</p>
+                <PartnerForm id="form-analista" category="analyst" copy={formCopy} locale={locale} extra={["specialty", "history", "links", "presentation"]} />
+              </details>
+              <p className="mt-6 text-sm text-paper/55"><a className="text-[#3dce8a]" href={localizedPath("/careers", locale)}>Trabalhe Conosco</a></p>
             </div>
-            <details className="mt-10 max-w-3xl">
-              <summary className="cursor-pointer text-sm text-paper/60">Elite Research Desk</summary>
-              <p className="mt-3 text-sm text-paper/55">{copy.careers}</p>
-              <PartnerForm id="form-analista" category="analyst" copy={formCopy} locale={locale} extra={["specialty", "history", "links", "presentation"]} />
-            </details>
-            <p className="mt-6 text-sm text-paper/55"><a className="text-[#3dce8a]" href={localizedPath("/careers", locale)}>Trabalhe Conosco</a></p>
+            <PartnersFeatureArt scene="closing" />
           </div>
         </section>
       </main>

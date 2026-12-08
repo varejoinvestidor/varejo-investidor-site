@@ -1,12 +1,30 @@
 "use client";
 
-import { EditorialCardIllustration } from "../../../src/components/EditorialCardIllustration";
+import { EditorialCardIllustration, type CardIllustration } from "../../../src/components/EditorialCardIllustration";
 import { FaqEditorialHeading } from "../../../src/components/FaqEditorialArt";
+import { IchimokuCrossExample } from "../../../src/components/markets/IchimokuCrossExample";
 import { IchimokuScenes } from "../../../src/components/markets/IchimokuScenes";
 import { SiteChrome, SupportFooter, useSiteLocale } from "../../../src/components/SiteSections";
 import { ichimokuGuide, ichimokuFormulaSource } from "../../../src/data/ichimokuGuide";
 import { localizedPath } from "../../../src/i18n/routing";
 import "./ichimoku.css";
+
+const marketArt: Record<string, CardIllustration> = {
+  "/acoes": "allocation",
+  "/forex": "broker-forex",
+  "/cripto": "broker-cripto",
+  "/commodities": "analysis",
+};
+
+const methodArt: Record<string, CardIllustration> = {
+  "/nivel-formiga": "formiga",
+  "/nivel-lobo": "lobo",
+  "/nivel-harpia": "strategy",
+  "/sinais": "analysis",
+  "/select": "lobo",
+  "/private": "legacy",
+  "/servicos": "conversation",
+};
 
 const formulas = [
   ["9", "(116 + 100) ÷ 2 = 108"],
@@ -42,6 +60,8 @@ export function IchimokuGuidePage() {
               <p className="vi-tools-intro">{pt ? "Aprenda a relacionar preço, tendência e equilíbrio sem transformar uma cor em uma ordem. Compare cenários e veja onde o indicador entra na metodologia do Varejo Investidor." : "Connect price, trend and equilibrium without treating a color as an order. Compare scenarios and see where the indicator fits in Varejo Investidor’s methodology."}</p>
               <nav className="vi-tools-actions" aria-label={pt ? "Nesta página" : "On this page"}>
                 <a className="vi-tools-button vi-tools-primary" href="#cenarios">{pt ? "Testar cenários 3D" : "Explore the 3D scenarios"}</a>
+                <a className="vi-tools-button" href="#cruzamentos">{pt ? "Entender os cruzamentos" : "Understand the crossovers"}</a>
+                <a className="vi-tools-button" href="#mercados">{pt ? "Comparar mercados" : "Compare markets"}</a>
                 <a className="vi-tools-button" href="#metodologia">{pt ? "Ver aplicação no Varejo" : "See how Varejo applies it"}</a>
               </nav>
             </div>
@@ -76,6 +96,13 @@ export function IchimokuGuidePage() {
           <IchimokuScenes lang={lang} />
         </section>
 
+        <section className="vi-tools-wrap vi-tools-section ichimoku-rule" id="cruzamentos" aria-labelledby="ichimoku-cross-title">
+          <p className="vi-tools-kicker">{pt ? "Estudo de caso · valores fictícios" : "Case study · fictional values"}</p>
+          <h2 id="ichimoku-cross-title">{pt ? "O que um cruzamento confirma?" : "What does a crossover confirm?"}</h2>
+          <p className="ichimoku-section-intro">{pt ? "Um cruzamento pode chamar a atenção para uma mudança de equilíbrio. Compare a posição do preço e das linhas antes de decidir se existe uma hipótese a testar." : "A crossover can draw attention to a shift in equilibrium. Check the position of price and the lines before deciding whether there is a hypothesis to test."}</p>
+          <IchimokuCrossExample lang={lang} />
+        </section>
+
         <section className="vi-tools-wrap vi-tools-section ichimoku-rule" id="exemplo">
           <p className="vi-tools-kicker">{pt ? "Exemplo numérico · valores fictícios" : "Worked example · fictional values"}</p>
           <h2>{pt ? "Como os valores aparecem no gráfico" : "How the values appear on a chart"}</h2>
@@ -103,6 +130,22 @@ export function IchimokuGuidePage() {
           </ol>
         </section>
 
+        <section className="vi-tools-wrap vi-tools-section ichimoku-rule" id="mercados" aria-labelledby="ichimoku-markets-title">
+          <p className="vi-tools-kicker">{pt ? "Um indicador, diferentes mercados" : "One indicator, different markets"}</p>
+          <h2 id="ichimoku-markets-title">{pt ? "Onde o Ichimoku pode ser usado?" : "Where can Ichimoku be used?"}</h2>
+          <p className="ichimoku-section-intro">{pt ? "O cálculo pode ser aplicado a qualquer mercado com candles confiáveis de abertura, máxima, mínima e fechamento (OHLC). Isso não torna a leitura nem a execução equivalentes: cada ativo tem liquidez, horários, custos e lacunas de preço próprios." : "The calculation can be applied wherever open, high, low and close (OHLC) candles are reliable. That does not make interpretation or execution equivalent: assets differ in liquidity, trading hours, trading costs and gaps."}</p>
+          <div className="vi-tools-grid ichimoku-grid ichimoku-market-grid">
+            {data.markets.map(({title,text,href}) => (
+              <article className="vi-tools-panel vi-tools-card ichimoku-illustrated-card" key={href}>
+                <h3>{title}</h3>
+                <EditorialCardIllustration name={marketArt[href] ?? "analysis"} compact />
+                <p>{text}</p>
+                <a className="vi-tools-button" href={nav(href)}>{pt ? "Conhecer o mercado" : "Explore the market"}<span aria-hidden="true">→</span></a>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section className="vi-tools-wrap vi-tools-section ichimoku-rule" id="metodologia">
           <div className="ichimoku-inspect">
             <div>
@@ -113,7 +156,14 @@ export function IchimokuGuidePage() {
             <EditorialCardIllustration name="study" compact />
           </div>
           <div className="vi-tools-grid ichimoku-grid">
-            {data.uses.map(({title,text,href}) => <article className="vi-tools-panel vi-tools-card" key={title}><h3>{title}</h3><p>{text}</p><a className="vi-tools-button" href={nav(href)}>{pt ? "Conhecer" : "Learn more"}<span aria-hidden="true">→</span></a></article>)}
+            {data.uses.map(({title,text,href}) => (
+              <article className="vi-tools-panel vi-tools-card ichimoku-illustrated-card" key={href}>
+                <h3>{title}</h3>
+                <EditorialCardIllustration name={methodArt[href] ?? "study"} compact />
+                <p>{text}</p>
+                <a className="vi-tools-button" href={nav(href)}>{pt ? "Conhecer" : "Learn more"}<span aria-hidden="true">→</span></a>
+              </article>
+            ))}
           </div>
         </section>
 

@@ -1,7 +1,8 @@
 "use server";
 
 import { randomUUID } from "crypto";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { PUBLISHER_CATALOG_TAG } from "../public/catalog-cache-policy";
 import { requireAdminPassword } from "../admin/adminAuth";
 import { canEditArticle, canPublish } from "../permissions";
 import { sanitizeTipTapForSave } from "../editor/youtubeEmbed";
@@ -96,6 +97,7 @@ export type ActionResult<T = void> =
   | { ok: false; error: string };
 
 function revalidateArticlePaths(slug?: string, language?: string) {
+  revalidateTag(PUBLISHER_CATALOG_TAG);
   revalidatePath("/admin");
   revalidatePath("/admin/artigos");
   revalidatePath("/admin/agendamentos");

@@ -1,29 +1,76 @@
 import { unstable_cache } from "next/cache";
+import { packPublicEliteCache, unpackPublicEliteCache } from "./publicEliteCacheCodec";
 import { aggregateStats, mapMonthly, mapOperations } from "./mapToHub";
 import { mergeStaticEliteMonthsIntoHub } from "./mergeStaticEliteMonths";
+import {
+  ELITE_SOURCE_REFRESH_SECONDS,
+  publishEliteSnapshot,
+  prepareEliteArchiveRow,
+  protectElitePublicOperation,
+  type ConfirmedEliteSnapshot,
+  type EliteHistoryData,
+  eliteSourceAt,
+} from "./publicEliteSnapshot";
 import { fetchPublicEliteData } from "./queries";
 import { reconcileMonthlyFromOperations } from "./reconcileMonthly";
-import { computeTraderPerformance } from "./traderPerformance";
+import { buildPeriodDailyTrend, computeTraderPerformance } from "./traderPerformance";
+import type { EliteMonthlyReportRow, EliteOperationRow } from "./types";
 
-async function readPublicEliteHub() {
-  const remote = await fetchPublicEliteData();
-  if (!remote) return undefined;
+const archive = mergeStaticEliteMonthsIntoHub<EliteHistoryData>({ monthly: [], completedOperations: [] });
 
+type ServerSnapshot = ConfirmedEliteSnapshot & { rawMonthRows: EliteMonthlyReportRow[]; rawOperationRows: EliteOperationRow[] };
+
+async function readPublicEliteHub(): Promise<ServerSnapshot> {
+  const remote = await fetchPublicEliteData({ sourceRead: true });
+  // A failed revalidation must reject. A successful empty/error placeholder
+  // would overwrite the last good Data Cache value.
+  if (!remote) throw new Error("Elite public source unavailable");
+
+  const confirmedAt = new Date().toISOString();
   const { active, closed } = mapOperations(remote.operations);
-  const monthly = mapMonthly(reconcileMonthlyFromOperations(remote.monthly, remote.operations));
+  const rawMonthRows = reconcileMonthlyFromOperations(remote.monthly, remote.operations);
+  const monthly = mapMonthly(rawMonthRows);
   const merged = mergeStaticEliteMonthsIntoHub({ monthly, completedOperations: closed });
 
   return {
+    confirmedAt,
+    rawMonthRows,
+    rawOperationRows: remote.operations.map(prepareEliteArchiveRow),
     monthly: merged.monthly,
-    activeOperations: active,
-    completedOperations: merged.completedOperations,
+    activeOperations: active.map(protectElitePublicOperation),
+    completedOperations: merged.completedOperations.map(protectElitePublicOperation),
     stats: aggregateStats(merged.completedOperations, merged.monthly),
     traderPerformance: computeTraderPerformance(remote.operations),
-    operations: remote.operations,
+    trend: {
+      week: buildPeriodDailyTrend(remote.operations, "week"),
+      month: buildPeriodDailyTrend(remote.operations, "month"),
+    },
   };
 }
 
-/** Um cache só: todos os idiomas leem a mesma base e ela expira sozinha. */
-export const loadPublicEliteHub = unstable_cache(readPublicEliteHub, ["elite-public-hub"], {
-  revalidate: 60,
+/** Reuse one upstream fetch across routes and locales, with SWR on the data only. */
+const readCachedEliteHub = unstable_cache(async () => packPublicEliteCache(await readPublicEliteHub()), ["elite-public-hub-snapshot-v3"], {
+  revalidate: ELITE_SOURCE_REFRESH_SECONDS,
 });
+
+async function readEliteSourceSnapshot() {
+  let snapshot: ServerSnapshot | undefined;
+  try {
+    snapshot = unpackPublicEliteCache<ServerSnapshot>(await readCachedEliteHub());
+  } catch {
+    // A cold cache during an outage has no remotely confirmed data to show.
+  }
+  return { snapshot, archive, now: Date.now() };
+}
+
+export async function loadPublicEliteHub() {
+  const { snapshot, archive, now } = await readEliteSourceSnapshot();
+  return publishEliteSnapshot(snapshot, archive, now);
+}
+
+/** Server-side monthly report input; raw rows are never sent to the browser. */
+export async function loadEliteMonthSource() {
+  const { snapshot, archive, now } = await readEliteSourceSnapshot();
+  const source = eliteSourceAt(snapshot?.confirmedAt ?? null, now);
+  return { source, snapshot: source.state === "archive" ? undefined : snapshot, archive };
+}

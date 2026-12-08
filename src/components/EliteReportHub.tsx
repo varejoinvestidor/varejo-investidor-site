@@ -15,7 +15,6 @@ import {
 } from "./SiteSections";
 import { translations, type Locale } from "../i18n";
 import { isRtlLocale, localeToHtmlLang } from "../i18n/locales";
-import { normalizedEliteReports } from "../data/eliteReports";
 import { INSTITUTIONAL_CHARACTER_ART } from "../data/institutionalCharacterArt";
 import { ForexBrokerBannerWide } from "./ForexBrokerBannerWide";
 import { fxproButtonLabels, fxproLinks } from "../data/fxproLinks";
@@ -26,11 +25,8 @@ import {
   ELITE_MONTHLY_INITIAL_VISIBLE,
   ELITE_MONTHLY_LOAD_MORE,
 } from "../elite/constants";
-import type { HubMonthlyReport, HubOperation } from "../elite/mapToHub";
 import type { EliteSignalTier } from "../elite/signalTier";
 import { ElitePeriodTrendChart } from "../elite/ElitePeriodTrendChart";
-import type { PeriodPerformance } from "../elite/traderPerformance";
-import type { EliteOperationRow } from "../elite/types";
 import {
   InstitutionalChartFrame,
   PremiumAnnualBarChart,
@@ -42,13 +38,18 @@ import { EliteMonthlyHeatmap } from "./elite/EliteMonthlyHeatmap";
 import { EliteOperationCard, EliteOperationsPager, paginateList } from "./elite/EliteOperationCard";
 import { applyLivePipsToActiveOperations, useEliteLiveQuotes } from "./elite/useEliteLiveQuotes";
 import { sortOperationsByRecency } from "./elite/eliteOperationSort";
-import { buildCumulativePerformanceByYear, historicYears } from "../elite/yearlyHubAggregates";
+import { buildCumulativePerformanceByYear, yearFromReportMonth } from "../elite/yearlyHubAggregates";
+import {
+  ELITE_LIVE_MAX_AGE_MS,
+  ELITE_SNAPSHOT_MAX_AGE_MS,
+  ELITE_SOURCE_REFRESH_SECONDS,
+  eliteSourceAt,
+  type ElitePublicData,
+  type EliteSourceStatus,
+} from "../elite/publicEliteSnapshot";
 import { useOperationsPageSize } from "./elite/useOperationsPageSize";
 import { monthlyReportHref } from "../elite/monthlyReportLink";
 import { operationReportHref } from "../elite/operationReportLink";
-import { eliteAugust2018HubOperations, eliteAugust2018Monthly } from "../data/eliteAugust2018";
-import { eliteSeptember2018HubOperations, eliteSeptember2018Monthly } from "../data/eliteSeptember2018";
-import { eliteSeptember2022HubOperations, eliteSeptember2022Monthly } from "../data/eliteSeptember2022";
 
 import { eliteReportPaths } from "../data/eliteReportPaths";
 
@@ -435,47 +436,9 @@ for (const locale of ["fr", "ar", "tr", "id", "vi", "th", "ru", "ur", "bn", "ko"
   copyByLocale[locale] = copyByLocale.en;
 }
 
-const reports: MonthlyReport[] = [
-  {
-    year: eliteAugust2018Monthly.year,
-    month: eliteAugust2018Monthly.month,
-    monthIndex: eliteAugust2018Monthly.monthIndex,
-    signals: eliteAugust2018Monthly.signals,
-    result: eliteAugust2018Monthly.result,
-    pips: eliteAugust2018Monthly.pips,
-    status: eliteAugust2018Monthly.status,
-    assets: eliteAugust2018Monthly.assets,
-  },
-  {
-    year: eliteSeptember2018Monthly.year,
-    month: eliteSeptember2018Monthly.month,
-    monthIndex: eliteSeptember2018Monthly.monthIndex,
-    signals: eliteSeptember2018Monthly.signals,
-    result: eliteSeptember2018Monthly.result,
-    pips: eliteSeptember2018Monthly.pips,
-    status: eliteSeptember2018Monthly.status,
-    assets: eliteSeptember2018Monthly.assets,
-  },
-  { year: 2019, month: "Março", monthIndex: 2, signals: 96, result: "+9,8%", pips: 0, status: "Disponível", assets: ["GBP/JPY", "USOIL", "EUR/USD"] },
-  { year: 2020, month: "Junho", monthIndex: 5, signals: 112, result: "+14,6%", pips: 0, status: "Disponível", assets: ["XAU/USD", "NASDAQ", "BTC/USD"] },
-  { year: 2021, month: "Janeiro", monthIndex: 0, signals: 98, result: "+11,2%", pips: 0, status: "Disponível", assets: ["XAU/USD", "GBP/JPY"] },
-  {
-    year: eliteSeptember2022Monthly.year,
-    month: eliteSeptember2022Monthly.month,
-    monthIndex: eliteSeptember2022Monthly.monthIndex,
-    signals: eliteSeptember2022Monthly.signals,
-    result: eliteSeptember2022Monthly.result,
-    pips: eliteSeptember2022Monthly.pips,
-    status: eliteSeptember2022Monthly.status,
-    assets: eliteSeptember2022Monthly.assets,
-  },
-  { year: 2022, month: "Outubro", monthIndex: 9, signals: 118, result: "+15,9%", pips: 0, status: "Disponível", assets: ["EUR/USD", "USOIL", "S&P 500"] },
-  { year: 2023, month: "Julho", monthIndex: 6, signals: 126, result: "+17,3%", pips: 0, status: "Disponível", assets: ["XAU/USD", "NASDAQ", "GBP/JPY"] },
-  { year: 2024, month: "Março", monthIndex: 2, signals: 137, result: "+22,7%", pips: 0, status: "Disponível", assets: ["XAU/USD", "BTC/USD", "NASDAQ"] },
-  { year: 2025, month: "Novembro", monthIndex: 10, signals: 131, result: "+19,4%", pips: 0, status: "Disponível", assets: ["EUR/USD", "USOIL", "S&P 500"] },
-  { year: 2026, month: "Fevereiro", monthIndex: 1, signals: 1, result: "+187 pips", pips: 187, status: "Finalizado", assets: ["XAU/USD"] },
-  { year: 2026, month: "Maio", monthIndex: 4, signals: 2, result: "+805 pips", pips: 805, status: "Finalizado", assets: ["USOIL", "GBP/JPY"] },
-];
+const emptyReports: MonthlyReport[] = [];
+const noClosedOperations: Operation[] = [];
+const unknownSource = { state: "unavailable", confirmedAt: null } as const;
 
 const noActiveOperations: Operation[] = [];
 
@@ -503,17 +466,6 @@ const activeOperationsState: Record<string, { empty: string; unavailable: string
   vi: { empty: "Hiện không có giao dịch đang mở.", unavailable: "Hiện không thể xác nhận các tín hiệu đang hoạt động." },
   zh: { empty: "目前没有进行中的交易。", unavailable: "目前无法确认活跃信号。" },
 };
-
-const completedOperations: Operation[] = [
-  ...(eliteAugust2018HubOperations as Operation[]),
-  ...(eliteSeptember2018HubOperations as Operation[]),
-  ...(eliteSeptember2022HubOperations as Operation[]),
-  { asset: "XAU/USD", direction: "Compra", status: "closed", result: "+187 pips", pips: 187, date: "Fevereiro/2026", updatedAt: "Finalizado", reportMonth: "Fevereiro/2026" },
-  { asset: "USOIL", direction: "Compra", status: "closed", result: "+713 pips", pips: 713, date: "Maio/2026", updatedAt: "Finalizado", reportMonth: "Maio/2026" },
-  { asset: "GBP/JPY", direction: "Venda", status: "closed", result: "+92 pips", pips: 92, date: "Maio/2026", updatedAt: "Finalizado", reportMonth: "Maio/2026" },
-  { asset: "EUR/USD", direction: "Venda", status: "closed", result: "+58 pips", pips: 58, date: "Maio/2026", updatedAt: "Finalizado", reportMonth: "Maio/2026" },
-  { asset: "BTC/USD", direction: "Compra", status: "closed", result: "-34 pips", pips: -34, date: "Março/2024", updatedAt: "Finalizado", reportMonth: "Março/2024" },
-];
 
 const timelineStats = [
   { value: "2018", label: "Início dos sinais" },
@@ -679,21 +631,33 @@ function SelectField({ label, value, options, onChange }: { label: string; value
   );
 }
 
-type EliteHubData = {
-  monthly: HubMonthlyReport[];
-  activeOperations: HubOperation[];
-  completedOperations: HubOperation[];
-  stats?: { totalSignals: number; totalPips: number; winRate: string; closedCount: number };
-  traderPerformance?: PeriodPerformance[];
-  operations?: EliteOperationRow[];
-};
+function sourceLabel(source: EliteSourceStatus, locale: Locale) {
+  const labels = locale === "pt" ? {
+    current: "Última consulta confirmada",
+    snapshot: "Histórico da última consulta confirmada (não está ao vivo)",
+    archive: "A fonte está indisponível. Exibindo apenas o acervo histórico verificado, sem atualização ao vivo.",
+    unavailable: "Não foi possível consultar a fonte. Não há histórico recente confirmado disponível.",
+  } : locale === "es" ? {
+    current: "Última consulta confirmada",
+    snapshot: "Historial de la última consulta confirmada (no está en directo)",
+    archive: "La fuente no está disponible. Solo se muestra el archivo histórico verificado, sin actualización en directo.",
+    unavailable: "No se pudo consultar la fuente. No hay un historial reciente confirmado disponible.",
+  } : {
+    current: "Last confirmed source check",
+    snapshot: "History from the last confirmed source check (not live)",
+    archive: "The source is unavailable. Showing only the verified historical archive, without live updates.",
+    unavailable: "The source could not be reached. No recent confirmed history is available.",
+  };
+  return labels[source.state];
+}
 
-export default function EliteReportHub({ initialLocale, hubData, historyOnly = false }: { initialLocale: Locale; hubData?: EliteHubData; historyOnly?: boolean }) {
+export default function EliteReportHub({ initialLocale, hubData, historyOnly = false }: { initialLocale: Locale; hubData?: ElitePublicData; historyOnly?: boolean }) {
   const router = useRouter();
   const reduceMotion = useReducedMotion();
   const revealTransition = reduceMotion ? { duration: 0 } : { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const };
   const [locale, setLocale] = useState<Locale>(initialLocale);
-  const [selectedYear, setSelectedYear] = useState(2026);
+  const [requestedYear, setSelectedYear] = useState(2026);
+  const [checkedAt, setCheckedAt] = useState<number | null>(null);
   const [selectedMonthKey, setSelectedMonthKey] = useState("2026-4");
   const [selectedTimelineYear, setSelectedTimelineYear] = useState("2026");
   const [filters, setFilters] = useState({ year: "Todos", month: "Todos", asset: "Todos", direction: "Todos", status: "Todos" });
@@ -704,57 +668,51 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
 
   useEffect(() => {
     if (historyOnly) return;
-    const timer = window.setInterval(() => router.refresh(), 60_000);
+    const timer = window.setInterval(() => router.refresh(), ELITE_SOURCE_REFRESH_SECONDS * 1000);
     return () => window.clearInterval(timer);
   }, [router, historyOnly]);
 
-  const baseReportsData: MonthlyReport[] = hubData?.monthly?.length ? (hubData.monthly as MonthlyReport[]) : reports;
-  const hasLiveOperationsResponse = Array.isArray(hubData?.activeOperations);
-  const activeOperationsData: Operation[] = hubData?.activeOperations ?? noActiveOperations;
-  const baseCompletedOperations: Operation[] = hubData?.completedOperations?.length
-    ? (hubData.completedOperations as Operation[])
-    : completedOperations;
+  const suppliedSource = hubData?.source ?? unknownSource;
+  const confirmedAt = suppliedSource.confirmedAt;
+  useEffect(() => {
+    if (!confirmedAt) return;
+    const markTime = () => setCheckedAt(Date.now());
+    const age = Date.now() - Date.parse(confirmedAt);
+    markTime();
+    const timers = [ELITE_LIVE_MAX_AGE_MS, ELITE_SNAPSHOT_MAX_AGE_MS]
+      .filter((limit) => age < limit)
+      .map((limit) => window.setTimeout(markTime, limit - age + 1));
+    document.addEventListener("visibilitychange", markTime);
+    return () => {
+      timers.forEach((timer) => window.clearTimeout(timer));
+      document.removeEventListener("visibilitychange", markTime);
+    };
+  }, [confirmedAt]);
 
-  const reportsData = useMemo(() => {
-    let next = baseReportsData;
-    if (next.some((r) => r.year === 2018 && r.monthIndex === 7)) {
-      next = next.map((r) =>
-        r.year === 2018 && r.monthIndex === 7 ? ({ ...r, ...eliteAugust2018Monthly } as MonthlyReport) : r,
-      );
-    } else {
-      next = [...next, { ...eliteAugust2018Monthly } as MonthlyReport];
-    }
-    if (next.some((r) => r.year === 2018 && r.monthIndex === 8)) {
-      next = next.map((r) =>
-        r.year === 2018 && r.monthIndex === 8 ? ({ ...r, ...eliteSeptember2018Monthly } as MonthlyReport) : r,
-      );
-    } else {
-      next = [...next, { ...eliteSeptember2018Monthly } as MonthlyReport];
-    }
-    if (next.some((r) => r.year === 2022 && r.monthIndex === 8)) {
-      next = next.map((r) =>
-        r.year === 2022 && r.monthIndex === 8 ? ({ ...r, ...eliteSeptember2022Monthly } as MonthlyReport) : r,
-      );
-    } else {
-      next = [...next, { ...eliteSeptember2022Monthly } as MonthlyReport];
-    }
-    return next.sort((a, b) => a.year - b.year || a.monthIndex - b.monthIndex);
-  }, [baseReportsData]);
+  const derivedSource = confirmedAt && checkedAt !== null
+    ? eliteSourceAt(confirmedAt, Math.max(checkedAt, Date.parse(confirmedAt)))
+    : suppliedSource;
+  const source = suppliedSource.confirmedAt && derivedSource.state === "archive"
+    ? unknownSource
+    : suppliedSource.state === "snapshot" && derivedSource.state === "current"
+      ? suppliedSource
+      : derivedSource;
+  const displayedData = source.state === "unavailable" ? undefined : hubData;
+  const currentData = source.state === "current" ? displayedData : undefined;
+  const reportsData = displayedData?.monthly ?? emptyReports;
+  const completedOperationsData = displayedData?.completedOperations ?? noClosedOperations;
+  const hasLiveOperationsResponse = !historyOnly && Array.isArray(currentData?.activeOperations);
+  const activeOperationsData = hasLiveOperationsResponse ? currentData!.activeOperations! : noActiveOperations;
 
-  const completedOperationsData = useMemo(() => {
-    const rest = baseCompletedOperations.filter(
-      (op) =>
-        op.reportMonth !== "Agosto/2018" &&
-        op.reportMonth !== "Setembro/2018" &&
-        op.reportMonth !== "Setembro/2022",
-    );
-    return [
-      ...(eliteAugust2018HubOperations as Operation[]),
-      ...(eliteSeptember2018HubOperations as Operation[]),
-      ...(eliteSeptember2022HubOperations as Operation[]),
-      ...rest,
-    ];
-  }, [baseCompletedOperations]);
+  const availableYears = useMemo(() => {
+    const years = new Set(reportsData.map((report) => report.year));
+    for (const operation of completedOperationsData) {
+      const year = yearFromReportMonth(operation.reportMonth);
+      if (year !== null) years.add(year);
+    }
+    return [...years].sort((a, b) => a - b);
+  }, [reportsData, completedOperationsData]);
+  const selectedYear = availableYears.includes(requestedYear) ? requestedYear : availableYears.at(-1) ?? requestedYear;
 
   const t = translations[locale] ?? translations.en;
   const copy = copyByLocale[locale] ?? copyByLocale.en;
@@ -764,28 +722,28 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
     reportsData.find((report) => report.year === selectedYear && `${report.year}-${report.monthIndex}` === selectedMonthKey) ??
     selectedYearSummary.reports.at(-1);
   const publicSignalsHighlight = useMemo(() => {
-    const fromDb = hubData?.stats?.totalSignals ?? 0;
+    const fromDb = displayedData?.stats?.totalSignals ?? 0;
     return Math.max(ELITE_HISTORIC_SIGNALS_SENT, fromDb);
-  }, [hubData?.stats?.totalSignals]);
+  }, [displayedData?.stats?.totalSignals]);
 
   const heroStats =
-    hubData?.stats && hubData.stats.closedCount > 0
+    displayedData?.stats && displayedData.stats.closedCount > 0
       ? [
           "Desde agosto de 2018",
           `${publicSignalsHighlight.toLocaleString(locale === "pt" ? "pt-BR" : "en-US")} ${
             locale === "es" ? "señales enviadas" : locale === "en" ? "signals sent" : "sinais enviados"
           }`,
-          `${hubData.stats.totalPips >= 0 ? "+" : ""}${hubData.stats.totalPips.toLocaleString("pt-BR")} pips públicos`,
-          `Taxa de acerto (amostra): ${hubData.stats.winRate}`,
+          `${displayedData.stats.totalPips >= 0 ? "+" : ""}${displayedData.stats.totalPips.toLocaleString("pt-BR")} pips públicos`,
+          `Taxa de acerto (amostra): ${displayedData.stats.winRate}`,
         ]
-      : copy.heroStats;
+      : copy.heroStats.filter((_, index) => source.state === "current" || index !== 1);
 
   const monthlyReportsNewestFirst = useMemo(() => reportsData.slice().reverse(), [reportsData]);
   const selectedTimelineEvent = timelineEvents.find((event) => event.year === selectedTimelineYear) ?? timelineEvents[timelineEvents.length - 1];
 
   const yearlyPerformance = useMemo(
-    () => buildCumulativePerformanceByYear(completedOperationsData, reportsData, historicYears()),
-    [completedOperationsData, reportsData],
+    () => buildCumulativePerformanceByYear(completedOperationsData, reportsData, availableYears),
+    [completedOperationsData, reportsData, availableYears],
   );
 
   const annualData = useMemo(() => {
@@ -840,7 +798,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
     prices: livePrices,
     updatedAt: liveQuotesUpdatedAt,
     loading: liveQuotesLoading,
-  } = useEliteLiveQuotes(activeQuoteAssets, sortedActiveOperations.length > 0);
+  } = useEliteLiveQuotes(activeQuoteAssets, hasLiveOperationsResponse && sortedActiveOperations.length > 0, confirmedAt);
 
   const activeOperationsWithLivePips = useMemo(
     () => applyLivePipsToActiveOperations(sortedActiveOperations, livePrices),
@@ -917,6 +875,11 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
           <div className={chartStyles.intro}>
             <SectionHeader eyebrow="Dashboard" title={copy.dashboardTitle} text={copy.dashboardText} />
           </div>
+          <p role="status" data-elite-source={source.state} className={`${chartStyles.panel} mt-4 text-sm leading-relaxed`}>
+            {sourceLabel(source, locale)}
+            {source.confirmedAt ? <>: <time dateTime={source.confirmedAt}>{new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "long", timeZone: "UTC" }).format(new Date(source.confirmedAt))}</time></> : null}
+          </p>
+          {annualData.length > 0 ? <>
           <div className="elite-report-dashboard-grid mt-8 grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-2">
             <PremiumAnnualBarChart
               data={annualData}
@@ -994,6 +957,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
               </> : <p className="mt-3 text-sm text-[color:var(--chart-muted)]">{locale === "pt" ? "Sem relatório para este ano." : locale === "es" ? "Sin informe para este año." : "No report for this year."}</p>}
             </article>
           </div>
+          </> : null}
         </div>
       </section>
   );
@@ -1045,7 +1009,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
         </div>
       </section>
 
-      {hubData?.traderPerformance?.length ? (
+      {currentData?.traderPerformance?.length ? (
         <section className={`${chartStyles.dashboard} ${chartStyles.periodPerformance} border-y border-white/[0.06] px-4 py-16 md:px-8 md:py-20`}>
           <div className="mx-auto max-w-7xl">
             <div className={`${chartStyles.intro} max-w-3xl`}>
@@ -1064,7 +1028,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
               </p>
             </div>
             <div className="mt-10 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-              {hubData.traderPerformance.map((period) => (
+              {currentData.traderPerformance.map((period) => (
                 <article
                   key={period.key}
                   className={chartStyles.panel}
@@ -1088,8 +1052,8 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
                 </article>
               ))}
             </div>
-            {hubData.operations?.length ? (
-              <ElitePeriodTrendChart operations={hubData.operations} variant="public" />
+            {currentData.trend ? (
+              <ElitePeriodTrendChart snapshotTrend={currentData.trend} variant="public" />
             ) : null}
           </div>
         </section>
@@ -1102,7 +1066,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
           <SectionHeader eyebrow="Elite" title={copy.activeTitle} text={copy.activeText} />
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
             <OperationsStat label={operationsStats.live} value={hasLiveOperationsResponse ? formatNumber(sortedActiveOperations.length, locale) : "—"} tone="rise" />
-            <OperationsStat label={operationsStats.finished} value={String(completedOperationsData.length)} tone="gold" />
+            <OperationsStat label={operationsStats.finished} value={displayedData ? formatNumber(completedOperationsData.length, locale) : "—"} tone="gold" />
             <OperationsStat label={operationsStats.totalPublic} value={hasLiveOperationsResponse ? formatNumber(sortedActiveOperations.length + completedOperationsData.length, locale) : "—"} />
           </div>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
@@ -1137,7 +1101,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
         </div>
       </section>
 
-      <section id="historico-operacoes" className={`${chartStyles.dashboard} ${chartStyles.finalResults} border-y border-white/8 bg-white/[0.025] px-4 py-14 md:px-8 md:py-18`}>
+      {displayedData ? <section id="historico-operacoes" className={`${chartStyles.dashboard} ${chartStyles.finalResults} border-y border-white/8 bg-white/[0.025] px-4 py-14 md:px-8 md:py-18`}>
         <div className="mx-auto max-w-7xl">
           <div className={chartStyles.intro}>
             <SectionHeader eyebrow="Pips" title={copy.resultsTitle} text={copy.resultsText} />
@@ -1193,18 +1157,18 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
             />
           </div>
         </div>
-      </section>
+      </section> : null}
 
-      <section className="px-5 py-14 md:px-8 md:py-18">
+      {displayedData ? <section className="px-5 py-14 md:px-8 md:py-18">
         <div className="mx-auto max-w-7xl">
           <SectionHeader eyebrow="Elite" title={copy.monthlyTitle} text={copy.monthlyText} />
           <div className="mt-6 rounded-xl border border-gold/18 bg-black/30 px-4 py-4 md:flex md:items-center md:justify-between md:gap-6">
-            <p className="font-serif text-2xl tracking-tight text-paper md:text-3xl">
+            {displayedData.stats ? <p className="font-serif text-2xl tracking-tight text-paper md:text-3xl">
               {formatNumber(publicSignalsHighlight, locale)}{" "}
               <span className="text-lg text-paper/70">
                 {locale === "en" ? "signals sent" : locale === "es" ? "señales enviadas" : "sinais enviados"}
               </span>
-            </p>
+            </p> : null}
             <p className="mt-2 max-w-md text-sm leading-6 text-paper/55 md:mt-0">
               {locale === "en"
                 ? `Historic WhatsApp track record. Showing ${Math.min(monthlyReportsVisible, monthlyReportsNewestFirst.length)} of ${monthlyReportsNewestFirst.length} monthly reports.`
@@ -1257,7 +1221,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
             </button>
           ) : null}
         </div>
-      </section>
+      </section> : null}
 
       <section className="border-y border-white/8 bg-white/[0.025] px-5 py-14 md:px-8 md:py-18">
         <div className="mx-auto max-w-7xl">
