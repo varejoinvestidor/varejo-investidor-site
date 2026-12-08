@@ -1,5 +1,7 @@
 "use client";
 
+import "./publisherPublicTheme.css";
+
 import Link from "next/link";
 import Image from "next/image";
 import { useMemo, useState, useCallback } from "react";
@@ -78,7 +80,7 @@ export function PublisherArtigosHub({
   return (
     <>
       <SiteChrome t={t} locale={locale} onLocaleChange={changeLocale} />
-      <main lang={pageLocale} dir={pageLocale === "ar" || pageLocale === "fa" || pageLocale === "ur" || pageLocale === "he" ? "rtl" : "ltr"} className="insights-portal insights-portal--editorial flex min-h-screen flex-col bg-ink text-paper">
+      <main lang={pageLocale} dir={pageLocale === "ar" || pageLocale === "fa" || pageLocale === "ur" || pageLocale === "he" ? "rtl" : "ltr"} className="vi-public-articles vi-public-articles--hub insights-portal insights-portal--editorial flex min-h-screen flex-col bg-ink text-paper">
         {show("header") ? (
         <section style={{ order: blocks.indexOf("header") }} className="editorial-hub-intro border-b border-gold/[0.14] px-5 pb-10 pt-28 md:px-8 md:pb-12 md:pt-36">
           <motion.div variants={fadeUp} initial="hidden" animate="visible" className="editorial-hub-header mx-auto max-w-7xl">
@@ -93,7 +95,7 @@ export function PublisherArtigosHub({
                 alt={copy.title}
                 priority
                 sizes="(min-width: 1024px) 600px, 90vw"
-                className="mx-auto block h-auto w-full max-w-[600px] object-contain"
+                className="vi-articles-hero-art mx-auto block h-auto w-full max-w-[600px] object-contain"
               />
             </div>
           </motion.div>
@@ -113,6 +115,7 @@ export function PublisherArtigosHub({
               <nav aria-label="Categorias" className="editorial-category-rail flex min-w-0 gap-2 overflow-x-auto pb-1">
                 <button
                   type="button"
+                  aria-pressed={category === null}
                   onClick={() => setCategory(null)}
                   className={`editorial-category-all shrink-0 border px-4 py-2 text-[10px] font-bold uppercase tracking-wider transition ${
                     category === null ? "border-gold bg-gold/15 text-gold" : "border-gold/20 text-paper/55 hover:border-gold/40"
@@ -148,6 +151,7 @@ export function PublisherArtigosHub({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={copy.searchPlaceholder}
+                aria-label={copy.searchPlaceholder}
                 className="insight-search-input w-full max-w-md rounded border border-gold/[0.2] px-4 py-3 text-sm outline-none focus:border-gold/50"
               />
             </div>
@@ -262,7 +266,7 @@ export function PublisherArtigosHub({
               <button
                 type="button"
                 onClick={() => setVisible((v) => v + PAGE_SIZE)}
-                className="rounded border border-gold/30 px-6 py-2 text-xs font-bold uppercase tracking-wider text-gold"
+                className="vi-articles-more rounded border border-gold/30 px-6 py-2 text-xs font-bold uppercase tracking-wider text-gold"
               >
                 {copy.loadMore}
               </button>

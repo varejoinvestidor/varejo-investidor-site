@@ -1,6 +1,7 @@
 "use client";
 
 import { serializeJsonLd } from "../../src/security/serializeJsonLd";
+import { EditorialCardIllustration, type CardIllustration } from "../../src/components/EditorialCardIllustration";
 import { AdaptiveEditorialImage } from "../../src/components/AdaptiveEditorialImage";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
@@ -455,6 +456,18 @@ const localizedEducationCopy = {
   },
 };
 
+const trackArt = {
+  formiga: "formiga",
+  lobo: "lobo",
+  harpia: "strategy",
+} as const satisfies Record<Track["id"], CardIllustration>;
+
+const nextStepArt: Partial<Record<string, CardIllustration>> = {
+  "/sinais": "analysis",
+  "/select": "select",
+  "/private": "legacy",
+};
+
 function ProgressMarks({ value }: { value: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
@@ -505,7 +518,7 @@ export default function EducationPage() {
 
       <section id="topo" className="education-hero premium-stage px-5 pb-8 pt-32 md:px-8 md:pb-10 md:pt-40">
         <div className="mx-auto max-w-7xl">
-          <SectionHeader eyebrow={copy.eyebrow} title={copy.title} text={copy.text} />
+          <SectionHeader headingLevel={1} eyebrow={copy.eyebrow} title={copy.title} text={copy.text} />
           <div className="mt-6 inline-flex border border-gold/[0.32] bg-gold/[0.08] px-4 py-3 text-xs font-bold uppercase tracking-[0.2em] text-gold">
             {copy.seal}
           </div>
@@ -569,6 +582,7 @@ export default function EducationPage() {
                 </div>
                 <h2 className="mt-5 font-serif text-4xl leading-[1.04] tracking-[-0.04em]">{track.name}</h2>
                 <p className="mt-5 text-[15px] leading-8 text-ink/[0.68]">{track.subtitle}</p>
+                <EditorialCardIllustration name={trackArt[track.id]} compact />
                 <div className="education-track-line mt-7 h-1 bg-ink/[0.28]">
                   <div className={`h-full ${track.tone === "rise" ? "bg-rise" : "bg-gold"}`} style={{ width: `${((index + 1) / copy.tracks.length) * 100}%` }} />
                 </div>
@@ -619,6 +633,7 @@ export default function EducationPage() {
                 <div>
                   <h3 className="font-serif text-3xl tracking-[-0.03em] text-paper">{step.name}</h3>
                   <p className="mt-4 text-sm leading-7 text-paper/[0.65]">{step.description}</p>
+                  <EditorialCardIllustration name={nextStepArt[step.href] ?? "study"} compact />
                 </div>
                 <span className="mt-6 text-right text-xl text-gold transition-transform group-hover:translate-x-1" aria-hidden="true">
                   →
@@ -887,7 +902,10 @@ export default function EducationPage() {
         ) : null}
 
         <div id="grade" className="mx-auto mt-16 max-w-7xl">
-          <SectionHeader eyebrow={copy.tableEyebrow} title={copy.tableTitle} text={copy.tableText} />
+          <div className="grid items-center gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,0.45fr)]">
+            <SectionHeader eyebrow={copy.tableEyebrow} title={copy.tableTitle} text={copy.tableText} />
+            <EditorialCardIllustration name="study" compact />
+          </div>
           <div className="education-table mt-8 overflow-x-auto border border-ink/[0.12] bg-white shadow-fine">
             <table className="w-full min-w-[980px] border-collapse text-left">
               <thead className="border-b border-ink/[0.1] bg-paper/[0.04] text-xs uppercase tracking-[0.18em] text-gold">

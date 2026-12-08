@@ -1589,7 +1589,7 @@ export default function SignalsPage() {
         <div className="absolute left-0 top-36 h-80 w-80 rounded-full bg-gold/[0.08] blur-3xl" />
         <div className="relative mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
-            <SectionHeader eyebrow={t.signalBlock.eyebrow} title={t.signalBlock.title} text={t.signalBlock.text} />
+            <SectionHeader eyebrow={t.signalBlock.eyebrow} title={t.signalBlock.title} headingLevel={1} text={t.signalBlock.text} />
             {isPt ? (
               <p className="mt-5 max-w-2xl border-l border-gold/[0.45] bg-paper/[0.06] px-5 py-4 text-base font-semibold leading-8 text-paper/[0.88] shadow-fine md:text-lg">
                 {ptHeroSubtitle}

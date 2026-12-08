@@ -175,7 +175,8 @@ export function Sparkline({ tone = "up" }: { tone?: string }) {
   );
 }
 
-export function SectionHeader({ eyebrow, title, text }: { eyebrow: string; title: string; text: string }) {
+export function SectionHeader({ eyebrow, title, text, headingLevel = 2 }: { eyebrow: string; title: string; text: string; headingLevel?: 1 | 2 }) {
+  const Heading = headingLevel === 1 ? "h1" : "h2";
   return (
     <motion.div
       initial="hidden"
@@ -186,9 +187,9 @@ export function SectionHeader({ eyebrow, title, text }: { eyebrow: string; title
       className="max-w-4xl"
     >
       <p className="text-xs font-bold uppercase tracking-[0.32em] text-ink/[0.45]">{eyebrow}</p>
-      <h2 className="mt-4 text-balance font-serif text-4xl leading-[1] tracking-[-0.04em] md:text-6xl">
+      <Heading className="mt-4 text-balance font-serif text-4xl leading-[1] tracking-[-0.04em] md:text-6xl">
         {title}
-      </h2>
+      </Heading>
       <p className="mt-5 max-w-2xl text-base leading-8 text-ink/[0.66] md:text-lg">{text}</p>
     </motion.div>
   );

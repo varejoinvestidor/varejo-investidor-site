@@ -1,0 +1,96 @@
+/* Publisher routes share the site's palette without changing other Insights pages. */
+.vi-public-articles {
+  --article-bg: #080808;
+  --article-panel: #111312;
+  --article-line: #303733;
+  --article-text: #f7f6f2;
+  --article-muted: #b2bbb5;
+  --article-accent: #69d5a0;
+  --article-active: #11281d;
+  background: var(--article-bg) !important;
+  color: var(--article-text);
+}
+html[data-site-theme="light"] .vi-public-articles {
+  --article-bg: #f8f7f3;
+  --article-panel: #fff;
+  --article-line: #d5ded7;
+  --article-text: #171d19;
+  --article-muted: #455049;
+  --article-accent: #09643c;
+  --article-active: #e6f2e9;
+  background: var(--article-bg) !important;
+}
+html[data-site-theme="light"] .vi-public-articles section:not(footer *, .lobo-portal-banner, .channel-split-banner, .channel-split-banner *) {
+  background: transparent !important;
+}
+.vi-public-articles :is(.editorial-hub-intro, .vi-articles-post-intro),
+html[data-site-theme="light"] .vi-public-articles section:is(.editorial-hub-intro, .vi-articles-post-intro) {
+  background: radial-gradient(ellipse at top right, var(--article-active), var(--article-bg) 66%) !important;
+}
+.vi-public-articles .vi-articles-hero-art {
+  background: transparent !important;
+  mix-blend-mode: normal !important;
+}
+.vi-public-articles :is(.editorial-featured, .insight-editorial-card, .vi-articles-related, .insight-search-input, .insight-share a) {
+  background: var(--article-panel) !important;
+  border-color: var(--article-line) !important;
+}
+.vi-public-articles :is(.editorial-featured, .insight-editorial-card, .vi-articles-related, .insight-search-input, .insight-share a):is(:hover, :focus-visible) {
+  border-color: var(--article-accent) !important;
+}
+.vi-public-articles :is(section, figure, nav, .insight-share) {
+  border-color: var(--article-line);
+}
+.vi-public-articles :is(h1, h2, h3):not(footer *, .lobo-portal-banner *, .channel-split-banner *, [class*="text-gold"]) {
+  color: var(--article-text) !important;
+  overflow-wrap: anywhere;
+}
+.vi-public-articles :is(.editorial-hub-intro, .editorial-featured, .insight-editorial-card, .vi-articles-related, .vi-articles-post-intro, [data-portal-videos]) :is(p[class*="text-paper/"], p[class*="text-white/"], nav) {
+  color: var(--article-muted) !important;
+}
+.vi-public-articles :is(.editorial-hub-intro, .editorial-featured, .insight-editorial-card, .vi-articles-post-intro, .insight-share) [class*="text-gold"],
+.vi-public-articles .vi-articles-more,
+.vi-public-articles [data-portal-videos] a {
+  color: var(--article-accent) !important;
+}
+.vi-public-articles .insight-search-input {
+  color: var(--article-text) !important;
+}
+.vi-public-articles .insight-search-input::placeholder {
+  color: var(--article-muted);
+  opacity: 1;
+}
+.vi-public-articles .editorial-category-rail button,
+.vi-public-articles .vi-articles-more {
+  border-color: var(--article-line) !important;
+  color: var(--article-text) !important;
+  min-height: 44px;
+}
+.vi-public-articles .editorial-category-rail button[aria-pressed="true"] {
+  background: var(--article-active) !important;
+  border-color: var(--article-accent) !important;
+  color: var(--article-accent) !important;
+}
+.vi-public-articles--hub .editorial-category-rail .editorial-category-all {
+  display: inline-flex !important;
+  align-items: center;
+}
+.vi-public-articles :is(a, button, input):focus-visible {
+  outline: 2px solid var(--article-accent);
+  outline-offset: 2px;
+}
+.vi-public-articles :is(.vi-article-video-frame, [data-portal-videos] article > div:first-child) {
+  background: #000 !important;
+}
+@media (max-width: 767px) {
+  .vi-public-articles :is(.editorial-hub-intro, .vi-articles-post-intro) {
+    padding-top: calc(var(--mobile-header-height, 52px) + 1.5rem);
+  }
+  .vi-public-articles .vi-articles-post-intro h1 {
+    font-size: clamp(2.3rem, 10vw, 3.2rem);
+    line-height: 1.05;
+  }
+  .vi-public-articles--hub .editorial-category-rail {
+    padding: 4px;
+  }
+}

@@ -722,7 +722,7 @@ export default function ServicesPage() {
         <div className="absolute right-0 top-24 h-96 w-96 rounded-full bg-rise/[0.08] blur-3xl" />
         <div className="absolute left-0 top-36 h-80 w-80 rounded-full bg-gold/[0.08] blur-3xl" />
         <div className="relative mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:items-end">
-          <SectionHeader eyebrow={t.servicesPage.eyebrow} title={t.servicesPage.title} text={servicesIntro} />
+          <SectionHeader eyebrow={t.servicesPage.eyebrow} title={t.servicesPage.title} headingLevel={1} text={servicesIntro} />
 
           <motion.div
             initial={{ opacity: 0, y: 24, scale: 0.98 }}
