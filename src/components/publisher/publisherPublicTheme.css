@@ -94,3 +94,23 @@ html[data-site-theme="light"] .vi-public-articles section:is(.editorial-hub-intr
     padding: 4px;
   }
 }
+
+/* Keep the publisher's channel callout in the same theme as the page. */
+html[data-site-theme="light"] .vi-public-articles .lobo-portal-banner > a {
+  background: var(--article-panel) !important;
+  border: 1px solid var(--article-line) !important;
+  color: var(--article-text) !important;
+}
+html[data-site-theme="light"] .vi-public-articles .lobo-portal-banner h2 {
+  color: var(--article-text) !important;
+}
+html[data-site-theme="light"] .vi-public-articles .lobo-portal-banner p {
+  color: var(--article-muted) !important;
+}
+html[data-site-theme="light"] .vi-public-articles .lobo-portal-banner .lobo-portal-kicker {
+  color: var(--article-accent) !important;
+}
+html[data-site-theme] .vi-public-articles .lobo-portal-banner .lobo-portal-cta {
+  background: #09643c !important;
+  color: #fff !important;
+}
