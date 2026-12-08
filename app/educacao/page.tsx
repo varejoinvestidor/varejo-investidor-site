@@ -15,6 +15,7 @@ import {
   useSiteLocale,
 } from "../../src/components/SiteSections";
 import { ForexBrokerBannerWide } from "../../src/components/ForexBrokerBannerWide";
+import { ResearchCardSwitch } from "../../src/components/elite/ResearchCardSwitch";
 import { FormationPricingSection } from "../../src/components/FormationPricingSection";
 import { INSTITUTIONAL_CHARACTER_ART } from "../../src/data/institutionalCharacterArt";
 import { isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
@@ -501,6 +502,7 @@ function ProgressMarks({ value }: { value: number }) {
 export default function EducationPage() {
   const { locale, t, changeLocale } = useSiteLocale();
   const copy = localizedEducationCopy[locale as keyof typeof localizedEducationCopy] ?? localizedEducationCopy.en;
+  const trackLabels = copy.tracks.map(({ id }) => ({ formiga: "Formiga", lobo: "Lobo", harpia: "Harpia" })[id]);
   const formationRows = copy.tracks.flatMap((track) =>
     track.levels.map(([code, title, objective, progress]) => ({
       code,
@@ -522,6 +524,14 @@ export default function EducationPage() {
           <div className="mt-6 inline-flex border border-gold/[0.32] bg-gold/[0.08] px-4 py-3 text-xs font-bold uppercase tracking-[0.2em] text-gold">
             {copy.seal}
           </div>
+          <nav aria-label={copy.title} className="mt-5 flex flex-wrap gap-3">
+            <a href="#formacao" className="inline-flex min-h-11 items-center border border-gold/[0.42] bg-gold/[0.08] px-4 text-sm font-semibold text-ink">
+              {locale === "pt" ? "Escolher uma trilha" : copy.matrixTitle}
+            </a>
+            <a href="#grade" className="inline-flex min-h-11 items-center border border-ink/[0.16] bg-paper px-4 text-sm font-semibold text-ink">
+              {locale === "pt" ? "Ver grade completa" : copy.tableTitle}
+            </a>
+          </nav>
         </div>
       </section>
 
@@ -563,7 +573,8 @@ export default function EducationPage() {
           <div className="education-matrix-line mt-6 h-px bg-gradient-to-r from-rise via-gold to-gold" />
         </div>
 
-        <div id="formacao" className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-3">
+        <div id="formacao" className="mx-auto max-w-7xl scroll-mt-24">
+          <ResearchCardSwitch name="formation-tracks" title={copy.matrixTitle} labels={trackLabels}>
           {copy.tracks.map((track, index) => (
             <motion.article
               key={track.name}
@@ -601,6 +612,7 @@ export default function EducationPage() {
               </div>
             </motion.article>
           ))}
+          </ResearchCardSwitch>
         </div>
 
         <motion.section
@@ -901,12 +913,31 @@ export default function EducationPage() {
           </motion.section>
         ) : null}
 
-        <div id="grade" className="mx-auto mt-16 max-w-7xl">
+        <div id="grade" className="mx-auto mt-16 max-w-7xl scroll-mt-24">
           <div className="grid items-center gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,0.45fr)]">
             <SectionHeader eyebrow={copy.tableEyebrow} title={copy.tableTitle} text={copy.tableText} />
             <EditorialCardIllustration name="study" compact />
           </div>
-          <div className="education-table mt-8 overflow-x-auto border border-ink/[0.12] bg-white shadow-fine">
+          <div className="mt-6 lg:hidden">
+            <ResearchCardSwitch name="formation-grade" title={copy.tableTitle} labels={trackLabels}>
+              {copy.tracks.map((track) => (
+                <ul key={track.id} className="min-w-0 divide-y divide-ink/[0.12] border border-ink/[0.12] bg-white">
+                  {track.levels.map(([code, title, objective, progress]) => (
+                    <li key={code}>
+                      <details className="px-4 py-2.5">
+                        <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-ink [overflow-wrap:anywhere]">
+                          <span className="mr-2 font-mono font-bold text-gold">{code}</span>{title}
+                        </summary>
+                        <p className="mb-3 mt-1 text-sm leading-7 text-ink/[0.68]">{objective}</p>
+                        <div className="pb-2"><ProgressMarks value={progress} /></div>
+                      </details>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </ResearchCardSwitch>
+          </div>
+          <div className="education-table mt-8 hidden overflow-x-auto border border-ink/[0.12] bg-white shadow-fine lg:block">
             <table className="w-full min-w-[980px] border-collapse text-left">
               <thead className="border-b border-ink/[0.1] bg-paper/[0.04] text-xs uppercase tracking-[0.18em] text-gold">
                 <tr>

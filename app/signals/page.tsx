@@ -21,6 +21,8 @@ import { ForexBrokerBannerWide } from "../../src/components/ForexBrokerBannerWid
 import { eliteReportPaths } from "../../src/data/eliteReportPaths";
 import { INSTITUTIONAL_CHARACTER_ART } from "../../src/data/institutionalCharacterArt";
 import { EliteHistoryPanel } from "../../src/components/EliteHistoryPanel";
+import { ResearchCardSwitch } from "../../src/components/elite/ResearchCardSwitch";
+import { SelectEditorialArt } from "../../src/components/select/SelectEditorialArt";
 import { ResearchPrintGallery } from "../../src/components/elite/ResearchPrintGallery";
 import { ResearchEliteFaq } from "../../src/components/elite/research-faq/ResearchEliteFaq";
 import { isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
@@ -1731,17 +1733,23 @@ export default function SignalsPage() {
         </div>
       </section>
 
-      <section className="px-5 py-16 md:px-8 md:py-20">
+      <section id="escolha-seu-nivel" className="scroll-mt-24 px-5 py-16 md:px-8 md:py-20">
         <div className="mx-auto max-w-7xl">
           <SectionHeader
             eyebrow={signalPageCopy?.levelsEyebrow ?? "Níveis"}
             title={signalPageCopy?.levelsTitle ?? "Escolha seu nível"}
             text={signalPageCopy?.levelsText ?? "O Canal Lobo é a entrada gratuita do ecossistema. Comece por ele para acompanhar análises econômicas, educação financeira e atualizações de mercado antes de evoluir para o Elite Harpia."}
           />
-          <div className="mt-8 grid gap-5 lg:grid-cols-2">
+          <div className="mt-8">
+            <ResearchCardSwitch
+              name="levels"
+              title={signalPageCopy?.levelsTitle ?? "Escolha seu nível"}
+              labels={[signalPageCopy?.freeTitle ?? "Canal Lobo", signalPageCopy?.eliteTitle ?? "Canal Elite Harpia"]}
+            >
             <article className="terminal-module border border-rise/[0.22] bg-white p-6 md:p-8">
               <p className="text-xs font-bold uppercase tracking-[0.28em] text-rise">{signalPageCopy?.freeTitle ?? "Canal Lobo"}</p>
               <h3 className="mt-5 font-serif text-5xl tracking-[-0.05em]">{signalPageCopy?.freePrice ?? "Gratuito"}</h3>
+              <EditorialCardIllustration name="lobo" compact />
               <div className="mt-6 grid gap-3">
                 {freeItems.map((item) => (
                   <p key={item} className="border-l border-rise pl-4 text-sm uppercase tracking-[0.12em] text-ink/[0.66]">
@@ -1764,6 +1772,7 @@ export default function SignalsPage() {
               <div className="relative">
                 <p className="text-xs font-bold uppercase tracking-[0.28em] text-gold">{signalPageCopy?.eliteTitle ?? "Canal Elite Harpia"}</p>
                 <h3 className="mt-5 font-serif text-5xl tracking-[-0.05em]">{signalPageCopy?.eliteStructure ?? "Estrutura Elite"}</h3>
+                <EditorialCardIllustration name="elite" compact />
                 <div className="mt-6 grid gap-3 sm:grid-cols-2">
                   {eliteItems.map((item) => (
                     <p key={item} className="border-l border-gold pl-4 text-sm uppercase tracking-[0.12em] text-paper/[0.72]">
@@ -1789,11 +1798,12 @@ export default function SignalsPage() {
                 )}
               </div>
             </article>
+            </ResearchCardSwitch>
           </div>
         </div>
       </section>
 
-      <section className="relative overflow-hidden border-y border-gold/[0.14] bg-ink px-5 py-16 text-paper md:px-8 md:py-20">
+      <section id="comparar-elite-e-select" className="relative scroll-mt-24 overflow-hidden border-y border-gold/[0.14] bg-ink px-5 py-16 text-paper md:px-8 md:py-20">
         <div className="absolute inset-0 terminal-grid opacity-20" />
         <div className="absolute right-[8%] top-10 h-72 w-72 rounded-full bg-gold/[0.08] blur-3xl" />
         <div className="relative mx-auto max-w-7xl">
@@ -1806,6 +1816,9 @@ export default function SignalsPage() {
               <p className="mt-6 max-w-3xl text-base leading-8 text-paper/[0.72] md:text-lg">
                 {signalSelectCopy.text}
               </p>
+              <div className="mt-4">
+                <SelectEditorialArt kind="select" size="feature" />
+              </div>
               <a
                 href={selectPageHref}
                 className="premium-button-gold mt-8 inline-flex border border-gold bg-gold px-7 py-4 text-center text-xs font-black uppercase tracking-[0.18em] text-ink transition hover:-translate-y-0.5"
@@ -1813,7 +1826,11 @@ export default function SignalsPage() {
                 {signalSelectCopy.cta}
               </a>
             </motion.div>
-            <div className="grid gap-5 md:grid-cols-2">
+            <ResearchCardSwitch
+              name="comparison"
+              title={signalSelectCopy.title}
+              labels={signalSelectCopy.compare.map((block) => block.title)}
+            >
               {signalSelectCopy.compare.map((block, cardIndex) => (
                 <motion.article
                   key={block.title}
@@ -1830,7 +1847,9 @@ export default function SignalsPage() {
                 >
                   <div className="relative">
                     <h3 className="font-serif text-3xl tracking-[-0.05em] text-paper md:text-4xl">{block.title}</h3>
-                    <EditorialCardIllustration name={cardIndex === 0 ? "elite" : "select"} compact />
+                    <div className="my-4">
+                      <SelectEditorialArt kind={cardIndex === 0 ? "elite" : "select"} />
+                    </div>
                     <ol className="signals-compare-flow mt-7 flex flex-col gap-0">
                       {block.steps.map((step, index) => (
                         <li key={step} className="signals-compare-step">
@@ -1854,7 +1873,7 @@ export default function SignalsPage() {
                   </div>
                 </motion.article>
               ))}
-            </div>
+            </ResearchCardSwitch>
           </div>
         </div>
       </section>
