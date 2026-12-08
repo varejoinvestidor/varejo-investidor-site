@@ -10,6 +10,18 @@ export const globalPanelIndicators = {
   centralDebt: "GC.DOD.TOTL.GD.ZS",
 } as const;
 
+export const globalPanelContextIndicators = {
+  life: "SP.DYN.LE00.IN",
+  lifeFemale: "SP.DYN.LE00.FE.IN",
+  lifeMale: "SP.DYN.LE00.MA.IN",
+  sanitation: "SH.STA.BASS.ZS",
+  healthShare: "SH.XPD.GHED.GD.ZS",
+  exportsShare: "NE.EXP.GNFS.ZS",
+  importsShare: "NE.IMP.GNFS.ZS",
+  gdpPerCapita: "NY.GDP.PCAP.CD",
+} as const;
+export type GlobalPanelContextMetric = keyof typeof globalPanelContextIndicators;
+
 export type GlobalPanelMetric = keyof typeof globalPanelIndicators;
 export type GlobalPanelObservation = { year: number; value: number };
 export type GlobalPanelCountry = {
@@ -20,6 +32,7 @@ export type GlobalPanelCountry = {
   capital: string | null;
   currency: string | null;
   metrics: Partial<Record<GlobalPanelMetric, GlobalPanelObservation>>;
+  context?: Partial<Record<GlobalPanelContextMetric, GlobalPanelObservation>>;
   exchangeRate?: { unitsPerEuro: number; referenceDate: string };
 };
 

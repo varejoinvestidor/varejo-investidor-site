@@ -2,6 +2,8 @@
 import { unstable_cache } from "next/cache";
 import {
   globalPanelIndicators,
+  globalPanelContextIndicators,
+  type GlobalPanelContextMetric,
   type GlobalPanelCountry,
   type GlobalPanelMetric,
   type GlobalPanelSnapshot,
@@ -169,20 +171,43 @@ async function readEcbRates(now: Date) {
 
 type GlobalPanelData = Pick<GlobalPanelSnapshot, "countries"> & { checkedAt: string };
 
+const contextCodes = new Map<string, GlobalPanelContextMetric>(
+  Object.entries(globalPanelContextIndicators).map(([key, id]) => [id, key as GlobalPanelContextMetric]),
+);
+
+export function mergeWorldBankContext(countries: Map<string, GlobalPanelCountry>, rows: readonly unknown[], yearNow: number) {
+  for (const raw of rows) {
+    const row = record(raw);
+    const key = contextCodes.get(String(record(row.indicator).id));
+    const country = countries.get(String(row.countryiso3code));
+    const value = row.value;
+    const year = Number(row.date);
+    if (!key || !country || typeof value !== "number" || !Number.isFinite(value) || !Number.isInteger(year) || year < 1960 || year > yearNow) continue;
+    country.context ??= {};
+    if (!country.context[key] || country.context[key]!.year < year) country.context[key] = { value, year };
+  }
+}
+
 async function fetchVerifiedPanel(): Promise<GlobalPanelData> {
   const now = new Date();
   const year = now.getUTCFullYear();
   const signal = AbortSignal.timeout(15_000);
-  const [countryRows, groupedRows, fx] = await Promise.all([
+  const contextIds = Object.values(globalPanelContextIndicators);
+  const contextRead = Promise.allSettled([contextIds.slice(0, 4), contextIds.slice(4)].map(group => readWorldBank(
+    `/country/all/indicator/${group.join(";")}`, "source=2&format=json&mrnev=1&per_page=10000", AbortSignal.timeout(8_000),
+  )));
+  const [countryRows, groupedRows, fx, context] = await Promise.all([
     readWorldBank("/country", "format=json&per_page=400", signal),
     Promise.all(INDICATOR_GROUPS.map((ids) => readWorldBank(
       `/country/all/indicator/${ids.join(";")}`, "source=2&format=json&mrnev=1&per_page=10000", signal,
     ))),
     readEcbRates(now),
+    contextRead,
   ]);
   const countries = worldBankCountries(countryRows);
   if (countries.size < 180) throw new Error("World Bank country catalog incomplete");
   for (const [i, rows] of groupedRows.entries()) mergeWorldBankIndicators(countries, rows, INDICATOR_GROUPS[i], year);
+  for (const group of context) if (group.status === "fulfilled") mergeWorldBankContext(countries, group.value, year);
   if (fx) {
     for (const country of countries.values()) {
       const rate = country.currency ? fx.rates.get(country.currency) : undefined;
@@ -195,7 +220,7 @@ async function fetchVerifiedPanel(): Promise<GlobalPanelData> {
   };
 }
 
-const readCachedPanel = unstable_cache(fetchVerifiedPanel, ["global-country-panel-wdi-v2"], { revalidate: UPDATE_SECONDS });
+const readCachedPanel = unstable_cache(fetchVerifiedPanel, ["global-country-panel-wdi-v3"], { revalidate: UPDATE_SECONDS });
 
 export function classifyGlobalPanel(data: GlobalPanelData | undefined, nowMs: number): GlobalPanelSnapshot {
   const age = data ? nowMs - Date.parse(data.checkedAt) : Number.NaN;

@@ -35,3 +35,23 @@
   .vi-global-panel .global-panel-compare-row { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45rem .85rem; }
   .vi-global-panel .global-panel-compare-row dt { grid-column: 1 / -1; }
 }
+
+.global-context { min-width: 0; }
+.global-context h3 { margin-block-end: .35rem; }
+.global-context-list,.global-panel-ranking { list-style:none; margin:1rem 0; padding:0; }
+.global-context-list { display:grid; gap:.65rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.global-context-list li,.global-panel-ranking li { background:var(--tool-soft); border:1px solid var(--tool-line); border-radius:.55rem; min-width:0; padding:.75rem; }
+.global-context-label { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.45rem 1rem; }
+.global-context-label span { font-variant-numeric:tabular-nums; }
+.global-context-label small { color:var(--tool-muted); }
+.global-context-bar { height:.45rem; overflow:hidden; background:var(--tool-line); border-radius:2rem; margin:.7rem 0 .4rem; }
+.global-context-bar i { display:block; background:var(--tool-accent); height:100%; border-radius:inherit; }
+.global-panel-context-controls { display:flex; flex-wrap:wrap; align-items:end; gap:.6rem 1rem; }
+.global-panel-history-toggle { display:flex; align-items:center; gap:.5rem; font-weight:650; min-height:44px; }
+.global-panel-history-toggle input { width:1.2rem; height:1.2rem; accent-color:var(--tool-accent); }
+.global-panel-ranking { display:grid; gap:.4rem; }
+.global-panel-ranking li { display:grid; grid-template-columns:2ch minmax(0,1fr) auto; align-items:center; gap:.7rem; padding-block:.1rem; }
+.global-panel-ranking li[data-ranking-selected] { border-color:var(--tool-accent); }
+.global-panel-ranking button { min-height:44px; text-align:start; text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
+.global-panel-ranking button:focus-visible { outline:2px solid var(--tool-accent); outline-offset:2px; }
+@media(max-width:700px){.global-context-list{grid-template-columns:minmax(0,1fr);} .global-panel-context-controls .global-panel-country-pick{min-width:min(100%,12rem);}}

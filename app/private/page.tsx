@@ -13,11 +13,10 @@ import {
 import { hePrivateCopy } from "../../src/data/copy/privateCopyHe";
 import { jaPrivateCopy } from "../../src/data/copy/privateCopyJa";
 import { hiPrivateCopy } from "../../src/data/copy/privateCopyHi";
-import { InstitutionLogoCard } from "../../src/components/private/InstitutionLogoCard";
+import { InstitutionBrandGrid } from "../../src/components/institutions/InstitutionBrandGrid";
 import { EditorialCardIllustration, type CardIllustration } from "../../src/components/EditorialCardIllustration";
 import { PrivateFaq } from "../../src/components/private/PrivateFaq";
 import { privateFaqChrome } from "../../src/private/faq/chrome";
-import { brazilInstitutionBrands, globalInstitutionBrands } from "../../src/data/institutionBrands";
 import { INSTITUTIONAL_CHARACTER_ART } from "../../src/data/institutionalCharacterArt";
 import { isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
 
@@ -626,24 +625,7 @@ export default function PrivatePage() {
           </div>
 
           <EditorialCardIllustration name="institutions" />
-          <div className="mt-8 grid gap-8">
-            <div>
-              <p className="text-[10px] font-black uppercase tracking-[0.26em] text-paper/[0.5]">{copy.institutions.brazil}</p>
-              <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-5">
-                {brazilInstitutionBrands.map((brand) => (
-                  <InstitutionLogoCard key={brand.name} brand={brand} />
-                ))}
-              </div>
-            </div>
-            <div>
-              <p className="text-[10px] font-black uppercase tracking-[0.26em] text-paper/[0.5]">{copy.institutions.global}</p>
-              <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-6">
-                {globalInstitutionBrands.map((brand) => (
-                  <InstitutionLogoCard key={brand.name} brand={brand} />
-                ))}
-              </div>
-            </div>
-          </div>
+          <div className="mt-8"><InstitutionBrandGrid locale={locale} /></div>
           <p className="mt-8 max-w-4xl text-xs leading-6 text-paper/[0.48]">{privateFaqChrome(locale).institutionNote}</p>
           <p className="mt-2 max-w-4xl text-xs leading-6 text-paper/[0.62]"><a className="underline underline-offset-2" href="https://www.ubs.com/global/en/media/display-page-ndp/en-20240531-pbm.html" target="_blank" rel="noopener noreferrer">{locale === "pt" ? "Credit Suisse: marca histórica, incorporada ao UBS em 2024." : locale === "es" ? "Credit Suisse: marca histórica, integrada en UBS en 2024." : "Credit Suisse is a legacy brand; Credit Suisse AG merged into UBS AG in 2024."}</a></p>
         </motion.div>

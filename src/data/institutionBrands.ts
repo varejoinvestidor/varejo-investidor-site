@@ -13,6 +13,9 @@ export const brazilInstitutionBrands: InstitutionBrand[] = [
   { name: "Santander", domain: "santander.com.br", icon: "santander" },
   { name: "Safra", domain: "safra.com.br", icon: "safra" },
   { name: "Banco do Brasil", domain: "bb.com.br", icon: "bb" },
+  { name: "Caixa Econômica Federal", domain: "caixa.gov.br", icon: "caixa" },
+  { name: "Inter", domain: "inter.co", icon: "inter" },
+  { name: "Nubank", domain: "nubank.com.br", icon: "nubank" },
 ];
 
 export const globalInstitutionBrands: InstitutionBrand[] = [
@@ -26,4 +29,6 @@ export const globalInstitutionBrands: InstitutionBrand[] = [
   { name: "Binance", domain: "binance.com", icon: "binance" },
   { name: "Nomad", domain: "nomadglobal.com", icon: "nomad" },
   { name: "Avenue", domain: "avenue.us", icon: "avenue" },
+  { name: "Citi", domain: "citigroup.com", icon: "citi" },
+  { name: "HSBC", domain: "hsbc.com", icon: "hsbc" },
 ];
