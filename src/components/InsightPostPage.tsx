@@ -1,5 +1,6 @@
 "use client";
 
+import { FaqEditorialHeading } from "./FaqEditorialArt";
 import { serializeJsonLd } from "../security/serializeJsonLd";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -183,7 +184,9 @@ export function InsightPostPage({ pageLocale, slug }: { pageLocale: Locale; slug
 
                 {post.faq && post.faq.length ? (
                   <div className="mt-14 border-t border-gold/[0.14] pt-10">
-                    <h2 className="font-serif text-3xl tracking-[-0.04em]">{labels.faq}</h2>
+                    <FaqEditorialHeading art="formiga">
+                      <h2 className="font-serif text-3xl tracking-[-0.04em]">{labels.faq}</h2>
+                    </FaqEditorialHeading>
                     <div className="mt-6 space-y-4">
                       {post.faq.map((item) => (
                         <div key={item.question} className="border border-gold/[0.14] bg-paper/[0.03] p-5">

@@ -6,6 +6,7 @@ import Image from "next/image";
 import { ELITE_LASTLINK_PLANS_PT } from "../../src/data/eliteLastlinkPricingPt";
 import { INSTITUTIONAL_CHARACTER_ART } from "../../src/data/institutionalCharacterArt";
 import { ElitePaymentCards } from "../../src/components/ElitePaymentCards";
+import { EditorialCardIllustration } from "../../src/components/EditorialCardIllustration";
 import { InstitutionalServiceCard } from "../../src/components/InstitutionalServiceCard";
 import {
   BrokerBanners,
@@ -579,6 +580,8 @@ const compactServicesFallbackByLocale = {
 const elitePackagesFallbackByLocale = {
 } as const;
 
+const serviceCardArt = ["study", "analysis", "conversation", "legacy"] as const;
+
 const highTicketServices = [
   {
     title: "Mentoria Individual 4 horas",
@@ -794,6 +797,7 @@ export default function ServicesPage() {
                   {service.eyebrow}
                 </p>
                 <h2 className="mt-5 font-serif text-4xl leading-[1.02] tracking-[-0.05em] md:text-5xl">{service.title}</h2>
+                <EditorialCardIllustration name={service.href === "/private" ? "legacy" : "select"} compact />
                 <p className="mt-4 font-serif text-2xl leading-[1.14] tracking-[-0.04em] text-gold">{service.subtitle}</p>
                 <p className="mt-4 text-base leading-8 text-paper/[0.68]">{service.description}</p>
 
@@ -900,6 +904,7 @@ export default function ServicesPage() {
                   </div>
 
                   <h2 className="mt-6 font-serif text-4xl leading-[1.02] tracking-[-0.05em] md:text-5xl">{service.title}</h2>
+                  <EditorialCardIllustration name={serviceCardArt[index] ?? "conversation"} compact />
                   <p className="mt-4 text-base leading-8 text-paper/[0.68]">{service.description}</p>
                   {"capacityNote" in service ? (
                     <p className="mt-4 border-l border-gold/[0.55] pl-4 text-sm font-semibold leading-7 text-paper/[0.78]">
@@ -1058,7 +1063,7 @@ export default function ServicesPage() {
 
       <BrokerBanners t={t} />
 
-      <ContactSection t={t} />
+      <ContactSection t={t} illustrated />
 
       <ForexBrokerBannerWide language={locale} />
 

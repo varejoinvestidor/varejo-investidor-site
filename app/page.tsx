@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { AdaptiveEditorialImage } from "../src/components/AdaptiveEditorialImage";
 import Image from "next/image";
+import { EditorialCardIllustration } from "../src/components/EditorialCardIllustration";
 import { FormigaChannelBanner } from "../src/components/banners/FormigaChannelBanner";
 import { InstitutionPartnersSection } from "../src/components/institutions/InstitutionPartnersSection";
 import { INSTITUTIONAL_CHARACTER_ART } from "../src/data/institutionalCharacterArt";
@@ -2093,16 +2094,7 @@ export default function Home() {
                 <div className="mb-4">
                   <p className="text-xs font-bold uppercase tracking-[0.28em] text-gold">{account.fxproLabel}</p>
                 </div>
-                <Image
-                  src="/banners/artes/corretora-forex-harpia-v1.webp"
-                  data-broker-art="forex"
-                  alt=""
-                  width={600}
-                  height={400}
-                  unoptimized
-                  loading="lazy"
-                  className="mx-auto mb-5 block h-auto max-h-44 w-full max-w-[26rem] object-contain md:max-h-52"
-                />
+                <EditorialCardIllustration name="broker-forex" />
                 <div className="flex flex-1 flex-col">
                   <h3 className="font-serif text-3xl leading-[1.05] tracking-[-0.035em] md:text-4xl">{account.fxproTitle}</h3>
                   <p className="mt-5 max-w-xl flex-1 leading-8 text-ink/[0.64]">{account.fxproText}</p>
@@ -2119,16 +2111,7 @@ export default function Home() {
                 <div className="mb-4">
                   <p className="text-xs font-bold uppercase tracking-[0.28em] text-gold">{account.binanceLabel}</p>
                 </div>
-                <Image
-                  src="/banners/artes/corretora-cripto-harpia-v1.webp"
-                  data-broker-art="cripto"
-                  alt=""
-                  width={600}
-                  height={400}
-                  unoptimized
-                  loading="lazy"
-                  className="mx-auto mb-5 block h-auto max-h-44 w-full max-w-[26rem] object-contain md:max-h-52"
-                />
+                <EditorialCardIllustration name="broker-cripto" />
                 <div className="flex flex-1 flex-col">
                   <h3 className="font-serif text-3xl leading-[1.05] tracking-[-0.035em] md:text-4xl">{account.binanceTitle}</h3>
                   <p className="mt-5 max-w-xl flex-1 leading-8 text-ink/[0.64]">{account.binanceText}</p>
@@ -2182,6 +2165,7 @@ export default function Home() {
           <div className="absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-gold/[0.1] blur-3xl" />
           <div className="relative">
             <p className="text-xs font-bold uppercase tracking-[0.38em] text-gold">Varejo Investidor</p>
+            <EditorialCardIllustration name="home-journey" />
             <h2 className="mx-auto mt-6 max-w-4xl text-balance font-serif text-4xl leading-[1.05] tracking-[-0.045em] md:text-7xl">
               {copy.final.title}
             </h2>

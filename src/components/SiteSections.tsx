@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { EditorialCardIllustration } from "./EditorialCardIllustration";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { SUPPORTED_LOCALES, isRtlLocale, isSupportedLocale, localeToHtmlLang, translations, type Locale, type SupportedLocale } from "../i18n";
@@ -811,17 +812,10 @@ export function BrokerBanners({ t }: { t: (typeof translations)[Locale] }) {
             >
               <div className={broker.tone === "forex" ?"absolute inset-0 luxury-grid opacity-45" : "absolute inset-0 signal-grid opacity-50"} />
               <div className="relative">
-                <div
-                  className={`mb-6 grid h-14 w-14 place-items-center border font-mono text-2xl font-bold ${
-                    broker.tone === "forex" ?"border-rise/[0.35] text-rise" : "border-gold/[0.45] text-gold"
-                  }`}
-                  aria-hidden="true"
-                >
-                  {broker.symbol}
-                </div>
                 <p className={`text-xs font-bold uppercase tracking-[0.26em] ${broker.tone === "forex" ?"text-rise" : "text-ink/[0.45]"}`}>
                   {broker.label.toUpperCase()}
                 </p>
+                <EditorialCardIllustration name={broker.tone === "forex" ? "broker-forex" : "broker-cripto"} />
                 <h3 className="mt-6 font-serif text-4xl leading-[1.02] tracking-[-0.04em]">{broker.title}</h3>
                 <p className="mt-5 max-w-xl leading-8 text-ink/[0.66]">{broker.text}</p>
                 <div className="mt-6 grid gap-2 sm:grid-cols-2">
@@ -1259,7 +1253,7 @@ export function SupportFooter({
   );
 }
 
-export function ContactSection({ t }: { t: (typeof translations)[Locale] }) {
+export function ContactSection({ t, illustrated = false }: { t: (typeof translations)[Locale]; illustrated?: boolean }) {
   return (
     <section id="contato" className="px-5 py-16 md:px-8 md:py-20">
       <motion.div
@@ -1275,6 +1269,7 @@ export function ContactSection({ t }: { t: (typeof translations)[Locale] }) {
           <h2 className="mx-auto mt-5 max-w-4xl text-balance font-serif text-5xl leading-[1] tracking-[-0.05em] md:text-7xl">
             {t.contact.title}
           </h2>
+          {illustrated ? <EditorialCardIllustration name="conversation" compact /> : null}
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-paper/[0.68]">{t.contact.text}</p>
           <a
             href="#contato"

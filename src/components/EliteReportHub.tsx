@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { EditorialCardIllustration } from "./EditorialCardIllustration";
 import { AdaptiveEditorialImage } from "./AdaptiveEditorialImage";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -36,6 +37,7 @@ import {
   PremiumCumulativeAreaChart,
   PremiumDonutChart,
 } from "./elite/EliteHubCharts";
+import chartStyles from "./elite/EliteReportCharts.module.css";
 import { EliteMonthlyHeatmap } from "./elite/EliteMonthlyHeatmap";
 import { EliteOperationCard, EliteOperationsPager, paginateList } from "./elite/EliteOperationCard";
 import { applyLivePipsToActiveOperations, useEliteLiveQuotes } from "./elite/useEliteLiveQuotes";
@@ -475,50 +477,32 @@ const reports: MonthlyReport[] = [
   { year: 2026, month: "Maio", monthIndex: 4, signals: 2, result: "+805 pips", pips: 805, status: "Finalizado", assets: ["USOIL", "GBP/JPY"] },
 ];
 
-const activeOperations: Operation[] = [
-  {
-    asset: "XAU/USD",
-    direction: "Compra",
-    status: "active",
-    result: "Em andamento",
-    pips: 0,
-    date: "06/2026",
-    updatedAt: "Atualizado hoje",
-    reportMonth: "06/2026",
-    signalTier: "elite",
-    entryPrice: 3342.5,
-    takePrice: 3368,
-    stopPrice: 3325,
-  },
-  {
-    asset: "EUR/USD",
-    direction: "Venda",
-    status: "active",
-    result: "Em andamento",
-    pips: 0,
-    date: "06/2026",
-    updatedAt: "Atualizado hoje",
-    reportMonth: "06/2026",
-    signalTier: "free",
-    entryPrice: 1.0842,
-    takePrice: 1.0795,
-    stopPrice: 1.0872,
-  },
-  {
-    asset: "GBP/JPY",
-    direction: "Venda",
-    status: "active",
-    result: "Em andamento",
-    pips: 0,
-    date: "06/2026",
-    updatedAt: "Atualizado hoje",
-    reportMonth: "06/2026",
-    signalTier: "elite",
-    entryPrice: 199.45,
-    takePrice: 198.2,
-    stopPrice: 200.1,
-  },
-];
+const noActiveOperations: Operation[] = [];
+
+const activeOperationsState: Record<string, { empty: string; unavailable: string }> = {
+  pt: { empty: "Nenhuma operação ao vivo no momento.", unavailable: "Não foi possível confirmar os sinais ativos agora." },
+  es: { empty: "No hay operaciones activas en este momento.", unavailable: "No se pudieron confirmar las señales activas en este momento." },
+  en: { empty: "No live operations at the moment.", unavailable: "Live signals are currently unavailable." },
+  hi: { empty: "इस समय कोई सक्रिय ट्रेड नहीं है।", unavailable: "फ़िलहाल सक्रिय सिग्नल की पुष्टि नहीं हो सकी।" },
+  ja: { empty: "現在進行中の取引はありません。", unavailable: "現在、稼働中のシグナルを確認できません。" },
+  ar: { empty: "لا توجد عمليات نشطة حاليًا.", unavailable: "يتعذر تأكيد الإشارات النشطة حاليًا." },
+  bn: { empty: "এই মুহূর্তে কোনো সক্রিয় ট্রেড নেই।", unavailable: "এই মুহূর্তে সক্রিয় সংকেত নিশ্চিত করা যায়নি।" },
+  de: { empty: "Derzeit sind keine Trades aktiv.", unavailable: "Die aktiven Signale können derzeit nicht bestätigt werden." },
+  fa: { empty: "در حال حاضر هیچ معامله فعالی وجود ندارد.", unavailable: "در حال حاضر تأیید سیگنال‌های فعال ممکن نیست." },
+  fr: { empty: "Aucune opération en cours actuellement.", unavailable: "Impossible de confirmer les signaux actifs pour le moment." },
+  he: { empty: "אין עסקאות פעילות כרגע.", unavailable: "לא ניתן לאמת כרגע את האותות הפעילים." },
+  id: { empty: "Tidak ada transaksi aktif saat ini.", unavailable: "Sinyal aktif tidak dapat dikonfirmasi saat ini." },
+  it: { empty: "Nessuna operazione attiva al momento.", unavailable: "Al momento non è possibile confermare i segnali attivi." },
+  ko: { empty: "현재 진행 중인 거래가 없습니다.", unavailable: "현재 활성 신호를 확인할 수 없습니다." },
+  pl: { empty: "Obecnie nie ma aktywnych transakcji.", unavailable: "Obecnie nie można potwierdzić aktywnych sygnałów." },
+  ru: { empty: "Сейчас нет активных сделок.", unavailable: "Сейчас не удалось подтвердить активные сигналы." },
+  th: { empty: "ขณะนี้ไม่มีรายการซื้อขายที่เปิดอยู่", unavailable: "ขณะนี้ไม่สามารถยืนยันสัญญาณที่ใช้งานอยู่ได้" },
+  tl: { empty: "Walang aktibong trade sa ngayon.", unavailable: "Hindi makumpirma ang mga aktibong signal sa ngayon." },
+  tr: { empty: "Şu anda açık işlem yok.", unavailable: "Aktif sinyaller şu anda doğrulanamıyor." },
+  ur: { empty: "اس وقت کوئی فعال ٹریڈ نہیں ہے۔", unavailable: "اس وقت فعال سگنلز کی تصدیق نہیں ہو سکی۔" },
+  vi: { empty: "Hiện không có giao dịch đang mở.", unavailable: "Hiện không thể xác nhận các tín hiệu đang hoạt động." },
+  zh: { empty: "目前没有进行中的交易。", unavailable: "目前无法确认活跃信号。" },
+};
 
 const completedOperations: Operation[] = [
   ...(eliteAugust2018HubOperations as Operation[]),
@@ -725,9 +709,8 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
   }, [router, historyOnly]);
 
   const baseReportsData: MonthlyReport[] = hubData?.monthly?.length ? (hubData.monthly as MonthlyReport[]) : reports;
-  const activeOperationsData: Operation[] = hubData?.activeOperations?.length
-    ? (hubData.activeOperations as Operation[])
-    : activeOperations;
+  const hasLiveOperationsResponse = Array.isArray(hubData?.activeOperations);
+  const activeOperationsData: Operation[] = hubData?.activeOperations ?? noActiveOperations;
   const baseCompletedOperations: Operation[] = hubData?.completedOperations?.length
     ? (hubData.completedOperations as Operation[])
     : completedOperations;
@@ -811,7 +794,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
       return {
         year: row.year,
         signals: row.signals > 0 ? row.signals : summary.signals,
-        assets: summary.assets.length ? summary.assets : ["XAU/USD", "EUR/USD", "GBP/JPY"],
+        assets: summary.assets,
       };
     });
   }, [yearlyPerformance, reportsData, completedOperationsData]);
@@ -929,9 +912,11 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
   const setFilter = (key: keyof typeof filters, value: string) => setFilters((current) => ({ ...current, [key]: value }));
 
   const historyPanel = (
-      <section id="historico-resultados" className="px-5 py-14 md:px-8 md:py-18">
+      <section id="historico-resultados" className={`${chartStyles.dashboard} px-4 py-14 md:px-8 md:py-18`}>
         <div className="mx-auto max-w-7xl">
-          <SectionHeader eyebrow="Dashboard" title={copy.dashboardTitle} text={copy.dashboardText} />
+          <div className={chartStyles.intro}>
+            <SectionHeader eyebrow="Dashboard" title={copy.dashboardTitle} text={copy.dashboardText} />
+          </div>
           <div className="elite-report-dashboard-grid mt-8 grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-2">
             <PremiumAnnualBarChart
               data={annualData}
@@ -946,10 +931,10 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
               title={copy.chartHeatmap}
               footer={
                 locale === "pt"
-                  ? "Números = sinais do mês. Verde = pips positivos; vermelho = negativos."
+                  ? "Números = sinais do mês. +/− indica pips positivos/negativos."
                   : locale === "es"
-                    ? "Valor = señales del mes. Verde = pips positivos; rojo = negativos."
-                    : "Cell value = signals in that month. Green = positive pips; red = negative."
+                    ? "Valor = señales del mes. +/− indica pips positivos/negativos."
+                    : "Values are monthly signal counts. +/− indicates positive/negative pips."
               }
             >
               <EliteMonthlyHeatmap
@@ -985,28 +970,28 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
           </div>
 
           <div className="mt-4 grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2">
-            <article data-report-selected-year className="min-w-0 rounded-xl border border-gold/18 bg-black/30 p-4 md:p-5">
-              <p className="text-xs font-black uppercase tracking-[0.24em] text-gold">{copy.selectedYear}</p>
-              <h3 className="mt-3 font-mono text-4xl font-black text-paper">{selectedYear}</h3>
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                <Info label={copy.totalSignals} value={formatNumber(selectedYearSummary.signals, locale)} />
-                <Info label={copy.consolidatedResult} value={selectedYearSummary.result || copy.available} />
-                <Info label={copy.availableMonths} value={String(selectedYearSummary.reports.length)} />
-                <Info label={copy.mainAssets} value={selectedYearSummary.assets.join(", ") || "XAU/USD, EUR/USD"} />
-              </div>
+            <article data-report-selected-year className={chartStyles.panel}>
+              <p className={chartStyles.heading}>{copy.selectedYear}</p>
+              <h3 className="mt-3 font-mono text-4xl font-black text-[color:var(--chart-text)]">{selectedYear}</h3>
+              <dl className="mt-4 grid grid-cols-2 gap-2">
+                <HistoryMetric label={copy.totalSignals} value={formatNumber(selectedYearSummary.signals, locale)} />
+                <HistoryMetric signed label={copy.consolidatedResult} value={selectedYearSummary.result || copy.available} />
+                <HistoryMetric label={copy.availableMonths} value={String(selectedYearSummary.reports.length)} />
+                <HistoryMetric label={copy.mainAssets} value={selectedYearSummary.assets.join(", ") || "—"} />
+              </dl>
             </article>
-            <article data-report-selected-month className="min-w-0 border border-gold/16 bg-white/[0.03] p-4 md:p-6">
-              <p className="text-xs font-black uppercase tracking-[0.24em] text-gold">{copy.selectedMonth}</p>
+            <article data-report-selected-month className={chartStyles.panel}>
+              <p className={chartStyles.heading}>{copy.selectedMonth}</p>
               {selectedMonth ? <>
-              <h3 className="mt-3 break-words font-serif text-3xl tracking-[-0.04em] text-paper md:text-4xl">{selectedMonth.month}/{selectedMonth.year}</h3>
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                <Info label={copy.totalSignals} value={formatNumber(selectedMonth.signals, locale)} />
-                <Info label={copy.consolidatedResult} value={selectedMonth.result} />
-                <Info label={copy.mainAssets} value={selectedMonth.assets.join(", ")} />
-                <Info label={copy.status} value={selectedMonth.status} />
-              </div>
-              <a href={monthlyCardHref(selectedMonth)} className="mt-6 inline-flex w-full items-center justify-center border border-gold/30 px-5 py-3 text-xs font-black uppercase tracking-[0.16em] text-paper transition hover:border-gold hover:bg-gold hover:text-ink sm:w-auto">{copy.viewReport}</a>
-              </> : <p className="mt-3 text-sm text-paper/65">{locale === "pt" ? "Sem relatório para este ano." : locale === "es" ? "Sin informe para este año." : "No report for this year."}</p>}
+              <h3 className="mt-3 break-words font-serif text-3xl tracking-[-0.04em] text-[color:var(--chart-text)] md:text-4xl">{selectedMonth.month}/{selectedMonth.year}</h3>
+              <dl className="mt-4 grid grid-cols-2 gap-2">
+                <HistoryMetric label={copy.totalSignals} value={formatNumber(selectedMonth.signals, locale)} />
+                <HistoryMetric signed label={copy.consolidatedResult} value={selectedMonth.result} />
+                <HistoryMetric label={copy.mainAssets} value={selectedMonth.assets.join(", ")} />
+                <HistoryMetric label={copy.status} value={selectedMonth.status} />
+              </dl>
+              <a href={monthlyCardHref(selectedMonth)} className={chartStyles.summaryLink}>{copy.viewReport}</a>
+              </> : <p className="mt-3 text-sm text-[color:var(--chart-muted)]">{locale === "pt" ? "Sem relatório para este ano." : locale === "es" ? "Sin informe para este año." : "No report for this year."}</p>}
             </article>
           </div>
         </div>
@@ -1061,10 +1046,10 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
       </section>
 
       {hubData?.traderPerformance?.length ? (
-        <section className="border-y border-white/[0.06] px-5 py-16 md:px-8 md:py-20">
+        <section className={`${chartStyles.dashboard} ${chartStyles.periodPerformance} border-y border-white/[0.06] px-4 py-16 md:px-8 md:py-20`}>
           <div className="mx-auto max-w-7xl">
-            <div className="max-w-3xl">
-              <p className="text-[10px] font-black uppercase tracking-[0.3em] text-gold/75">
+            <div className={`${chartStyles.intro} max-w-3xl`}>
+              <p className="text-[10px] font-black uppercase tracking-[0.3em]">
                 {locale === "en" ? "Performance" : locale === "es" ? "Rendimiento" : "Desempenho"}
               </p>
               <h2 className="mt-3 font-serif text-4xl tracking-[-0.03em] text-paper md:text-5xl">
@@ -1082,9 +1067,9 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
               {hubData.traderPerformance.map((period) => (
                 <article
                   key={period.key}
-                  className="desk-stat-card rounded-sm border border-white/[0.08] bg-black/40 p-5 backdrop-blur-sm transition hover:border-gold/25"
+                  className={chartStyles.panel}
                 >
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gold">{period.label}</p>
+                  <p className={chartStyles.heading}>{period.label}</p>
                   <dl className="mt-5 space-y-3 text-sm">
                     <MetricRow
                       label={locale === "en" ? "Operations" : "Operações"}
@@ -1092,11 +1077,11 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
                       emphasize
                     />
                     <MetricRow label={locale === "en" ? "Closed" : "Finalizadas"} value={String(period.closed)} />
-                    <MetricRow label={locale === "en" ? "Win rate" : "Taxa de acerto"} value={period.winRate} accent="rise" />
+                    <MetricRow label={locale === "en" ? "Win rate" : "Taxa de acerto"} value={period.winRate} />
                     <MetricRow
                       label={locale === "en" ? "Pips" : "Pips"}
-                      value={`${period.pips >= 0 ? "+" : ""}${formatNumber(period.pips, locale)}`}
-                      accent={period.pips >= 0 ? "rise" : "fall"}
+                      value={`${period.pips > 0 ? "+" : ""}${formatNumber(period.pips, locale)}`}
+                      accent={period.pips > 0 ? "rise" : period.pips < 0 ? "fall" : undefined}
                       emphasize
                     />
                   </dl>
@@ -1116,9 +1101,9 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
         <div className="mx-auto max-w-7xl">
           <SectionHeader eyebrow="Elite" title={copy.activeTitle} text={copy.activeText} />
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            <OperationsStat label={operationsStats.live} value={String(sortedActiveOperations.length)} tone="rise" />
+            <OperationsStat label={operationsStats.live} value={hasLiveOperationsResponse ? formatNumber(sortedActiveOperations.length, locale) : "—"} tone="rise" />
             <OperationsStat label={operationsStats.finished} value={String(completedOperationsData.length)} tone="gold" />
-            <OperationsStat label={operationsStats.totalPublic} value={String(sortedActiveOperations.length + completedOperationsData.length)} />
+            <OperationsStat label={operationsStats.totalPublic} value={hasLiveOperationsResponse ? formatNumber(sortedActiveOperations.length + completedOperationsData.length, locale) : "—"} />
           </div>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {activePagination.slice.map((operation, index) => (
@@ -1136,7 +1121,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
           </div>
           {sortedActiveOperations.length === 0 ? (
             <p className="mt-8 rounded border border-dashed border-white/12 px-4 py-10 text-center text-sm text-paper/50">
-              {locale === "en" ? "No live operations at the moment." : locale === "es" ? "Sin operaciones activas." : "Nenhuma operação ao vivo no momento."}
+              {(activeOperationsState[locale] ?? activeOperationsState.en)[hasLiveOperationsResponse ? "empty" : "unavailable"]}
             </p>
           ) : null}
           <div className="mt-6">
@@ -1152,9 +1137,11 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
         </div>
       </section>
 
-      <section id="historico-operacoes" className="border-y border-white/8 bg-white/[0.025] px-5 py-14 md:px-8 md:py-18">
+      <section id="historico-operacoes" className={`${chartStyles.dashboard} ${chartStyles.finalResults} border-y border-white/8 bg-white/[0.025] px-4 py-14 md:px-8 md:py-18`}>
         <div className="mx-auto max-w-7xl">
-          <SectionHeader eyebrow="Pips" title={copy.resultsTitle} text={copy.resultsText} />
+          <div className={chartStyles.intro}>
+            <SectionHeader eyebrow="Pips" title={copy.resultsTitle} text={copy.resultsText} />
+          </div>
           <p className="mt-4 text-sm text-paper/55">
             {locale === "en"
               ? "Browse finished signals as cards. Paginate to see the full public history and operation volume."
@@ -1405,6 +1392,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
           <div className="relative">
             <p className="text-xs font-bold uppercase tracking-[0.28em] text-gold">Elite</p>
             <h2 className="mx-auto mt-5 max-w-4xl font-serif text-4xl leading-[1.05] tracking-[-0.045em] md:text-6xl">{copy.ctaTitle}</h2>
+            <EditorialCardIllustration name="analysis" />
             <p className="mx-auto mt-5 max-w-3xl leading-8 text-paper/72">{copy.ctaText}</p>
             <a href={ctaHref} target="_blank" rel="noopener noreferrer" className="premium-button-gold mt-8 inline-block w-full max-w-md border border-gold bg-gold px-6 py-4 text-center text-sm font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5">{copy.ctaButton}</a>
           </div>
@@ -1420,6 +1408,16 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
 
       <SupportFooter t={t} locale={locale} onLocaleChange={changeLocale} />
     </main>
+  );
+}
+
+function HistoryMetric({ label, value, signed }: { label: string; value: string; signed?: boolean }) {
+  const tone = !signed ? undefined : /^\+/.test(value.trim()) ? "positive" : /^[-−]/.test(value.trim()) ? "negative" : "neutral";
+  return (
+    <div className={chartStyles.summaryMetric}>
+      <dt>{label}</dt>
+      <dd data-result-tone={tone}>{value}</dd>
+    </div>
   );
 }
 
@@ -1453,11 +1451,11 @@ function MetricRow({
   emphasize?: boolean;
   accent?: "rise" | "fall";
 }) {
-  const valueClass = accent === "rise" ? "text-rise" : accent === "fall" ? "text-fall" : "text-paper";
+  const valueTone = accent === "rise" ? "positive" : accent === "fall" ? "negative" : "neutral";
   return (
-    <div className="flex items-baseline justify-between gap-3 border-b border-white/[0.06] pb-2 last:border-0 last:pb-0">
-      <dt className="text-[11px] uppercase tracking-[0.12em] text-paper/45">{label}</dt>
-      <dd className={`font-mono tabular-nums ${emphasize ? "text-lg font-black" : "text-sm font-bold"} ${valueClass}`}>{value}</dd>
+    <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-[color:var(--chart-line)] pb-2 last:border-0 last:pb-0">
+      <dt className="text-xs text-[color:var(--chart-muted)]">{label}</dt>
+      <dd className={`font-mono tabular-nums ${emphasize ? "text-lg font-black" : "text-sm font-bold"}`} data-result-tone={valueTone}>{value}</dd>
     </div>
   );
 }

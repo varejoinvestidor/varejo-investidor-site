@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, type CSSProperties, type ReactNode } from "react";
+import styles from "./EliteReportCharts.module.css";
 import type { Locale } from "../../i18n";
 
 function formatNumber(value: number, locale: Locale) {
@@ -8,7 +9,7 @@ function formatNumber(value: number, locale: Locale) {
 }
 
 function formatPips(value: number, locale: Locale) {
-  return `${value >= 0 ? "+" : ""}${formatNumber(value, locale)} pips`;
+  return `${value > 0 ? "+" : ""}${formatNumber(value, locale)} pips`;
 }
 
 type BarItem = { year: number; signals: number; assets: string[] };
@@ -16,10 +17,10 @@ type AreaItem = { year: number; value: number; signals: number };
 
 export function InstitutionalChartFrame({ title, children, footer }: { title: string; children: ReactNode; footer?: string }) {
   return (
-    <article className="min-w-0 rounded-xl border border-gold/18 bg-black/30 p-4 md:p-5">
-      <h3 className="text-xs font-black uppercase tracking-[0.2em] text-gold">{title}</h3>
+    <article className={styles.panel}>
+      <h3 className={styles.heading}>{title}</h3>
       <div className="mt-4 min-w-0">{children}</div>
-      {footer ? <p className="mt-3 text-[11px] leading-relaxed text-paper/45">{footer}</p> : null}
+      {footer ? <p className={styles.note}>{footer}</p> : null}
     </article>
   );
 }
@@ -44,7 +45,7 @@ export function PremiumAnnualBarChart({
 
   return (
     <InstitutionalChartFrame title={title} footer={footer}>
-      <div data-report-chart="annual" className="grid min-w-0 gap-1 md:flex md:min-h-[200px] md:items-end md:gap-1.5 md:pb-1 md:pt-2">
+      <div data-report-chart="annual" className={styles.annual}>
         {data.map((item) => {
           const ratio = item.signals / max;
           const detail = `${item.year}: ${formatNumber(item.signals, locale)} ${locale === "pt" ? "sinais" : locale === "es" ? "señales" : "signals"}${item.assets.length ? ` | ${item.assets.join(", ")}` : ""}`;
@@ -56,16 +57,12 @@ export function PremiumAnnualBarChart({
               aria-pressed={selectedYear === item.year}
               title={detail}
               onClick={() => onSelect(item.year)}
-              style={{ "--bar-share": `${ratio * 100}%`, "--bar-height": `${Math.max(20, ratio * 150)}px` } as CSSProperties}
-              className="group grid min-h-11 min-w-0 grid-cols-[3rem_minmax(0,1fr)_minmax(3.25rem,auto)] items-center gap-2 rounded border border-transparent px-1.5 text-start aria-pressed:border-gold/40 aria-pressed:bg-gold/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold md:min-h-0 md:flex md:max-w-10 md:flex-1 md:flex-col md:justify-end md:gap-1.5 md:px-0"
+              style={{ "--bar-share": `${ratio * 100}%`, "--bar-height": `${ratio * 126}px` } as CSSProperties}
+              className={styles.annualRow}
             >
-              <span className="order-3 whitespace-nowrap text-end font-mono text-xs font-bold tabular-nums text-paper/70 md:order-none md:text-[10px]">
-                {formatNumber(item.signals, locale)}
-              </span>
-              <span aria-hidden="true" className="order-2 flex h-3 min-w-0 w-full items-center rounded bg-gold/10 md:order-none md:h-[var(--bar-height)] md:bg-transparent">
-                <span className="h-full w-[var(--bar-share)] rounded border border-gold/28 bg-gradient-to-r from-rise/35 via-gold/40 to-gold/60 transition group-hover:border-gold/60 md:w-full md:rounded-t md:bg-gradient-to-t" />
-              </span>
-              <span className="order-1 font-mono text-xs font-black text-gold/90 md:order-none md:text-[10px]">{item.year}</span>
+              <span className={styles.annualYear}>{item.year}</span>
+              <span aria-hidden="true" className={styles.annualTrack}><span /></span>
+              <span className={styles.annualValue}>{formatNumber(item.signals, locale)}</span>
             </button>
           );
         })}
@@ -115,7 +112,8 @@ export function PremiumCumulativeAreaChart({
   }));
 
   const linePath = smoothPath(points);
-  const areaPath = linePath ? `${linePath} L ${points.at(-1)?.x} ${height} L ${points[0].x} ${height} Z` : "";
+  const zeroY = height - ((0 - min) / span) * (height - 8) - 4;
+  const areaPath = linePath ? `${linePath} L ${points.at(-1)?.x} ${zeroY} L ${points[0].x} ${zeroY} Z` : "";
 
   return (
     <InstitutionalChartFrame title={title}>
@@ -123,8 +121,8 @@ export function PremiumCumulativeAreaChart({
         <desc>{data.map((item) => `${item.year}: ${formatPips(item.value, locale)}`).join("; ")}</desc>
         <defs>
           <linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="rgba(198,153,74,0.22)" />
-            <stop offset="100%" stopColor="rgba(0,0,0,0)" />
+            <stop offset="0%" stopColor="var(--chart-accent)" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="var(--chart-accent)" stopOpacity="0" />
           </linearGradient>
         </defs>
         {[0.33, 0.66].map((t) => (
@@ -134,23 +132,27 @@ export function PremiumCumulativeAreaChart({
             x2={width}
             y1={height * t}
             y2={height * t}
-            stroke="rgba(255,255,255,0.05)"
+            stroke="var(--chart-line)"
             strokeWidth="0.12"
           />
         ))}
+        <line x1="0" x2={width} y1={zeroY} y2={zeroY} stroke="var(--chart-muted)" strokeWidth="0.25" strokeDasharray="1 1" />
         <path d={areaPath} fill={`url(#${gradientId})`} />
-        <path d={linePath} fill="none" stroke="#c6994a" strokeWidth="0.85" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={linePath} fill="none" stroke="var(--chart-accent)" strokeWidth="0.85" strokeLinecap="round" strokeLinejoin="round" />
         {points.map((p) => (
-          <circle key={p.year} cx={p.x} cy={p.y} r="1.15" fill="#0f8f56" stroke="#c6994a" strokeWidth="0.35">
+          <circle key={p.year} cx={p.x} cy={p.y} r="1.15" fill={p.value > 0 ? "var(--chart-positive)" : p.value < 0 ? "var(--chart-negative)" : "var(--chart-muted)"} stroke="var(--chart-surface)" strokeWidth="0.35">
             <title>{`${p.year}: ${formatPips(p.value, locale)}`}</title>
           </circle>
         ))}
       </svg>
-      <div className="mt-2 flex flex-wrap justify-between gap-2 font-mono text-[9px] font-medium text-paper/42">
+      <dl className={styles.resultValues}>
         {data.map((item) => (
-          <span key={item.year}>{item.year}</span>
+          <div key={item.year} className={styles.resultRow}>
+            <dt>{item.year}</dt>
+            <dd data-result-tone={item.value > 0 ? "positive" : item.value < 0 ? "negative" : "neutral"}>{formatPips(item.value, locale)}</dd>
+          </div>
         ))}
-      </div>
+      </dl>
     </InstitutionalChartFrame>
   );
 }
@@ -175,7 +177,7 @@ export function PremiumDonutChart({
     <InstitutionalChartFrame title={title}>
       <div data-report-chart="donut" className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-[minmax(0,180px)_minmax(0,1fr)] md:items-center">
         <svg viewBox="0 0 160 160" className="mx-auto block h-auto w-full max-w-40" aria-hidden="true">
-          <circle cx="80" cy="80" r={radius} fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth={stroke} />
+          <circle cx="80" cy="80" r={radius} fill="none" stroke="var(--chart-line)" strokeWidth={stroke} />
           {data.map((slice) => {
             const length = total > 0 ? (slice.value / total) * circumference : 0;
             const pct = total ? Math.round((slice.value / total) * 100) : 0;
@@ -199,10 +201,10 @@ export function PremiumDonutChart({
             offset += length;
             return node;
           })}
-          <text x="80" y="76" textAnchor="middle" fill="#c6994a" fontSize="18" fontWeight="700">
+          <text x="80" y="76" textAnchor="middle" fill="var(--chart-text)" fontSize="18" fontWeight="700">
             {formatNumber(total, locale)}
           </text>
-          <text x="80" y="94" textAnchor="middle" fill="rgba(255,255,255,0.42)" fontSize="9">
+          <text x="80" y="94" textAnchor="middle" fill="var(--chart-muted)" fontSize="9">
             {countLabel}
           </text>
         </svg>
@@ -211,16 +213,16 @@ export function PremiumDonutChart({
           {data.map((item) => (
             <li
               key={item.label}
-              className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-white/[0.06] py-2 last:border-0"
+              className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-[color:var(--chart-line)] py-2 last:border-0"
             >
-              <span className="flex min-w-0 items-center gap-2 break-words text-sm font-semibold text-paper/85">
+              <span className="flex min-w-0 items-center gap-2 break-words text-sm font-semibold text-[color:var(--chart-text)]">
                 <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: item.color }} />
                 {item.label}
               </span>
-              <span className="whitespace-nowrap font-mono text-sm font-black tabular-nums text-paper">
+              <span className="whitespace-nowrap font-mono text-sm font-black tabular-nums text-[color:var(--chart-text)]">
                 <span>{formatNumber(item.value, locale)}</span>
-                <span className="mx-1.5 text-paper/35">·</span>
-                <span className="text-paper/55">{total ? Math.round((item.value / total) * 100) : 0}%</span>
+                <span className="mx-1.5 text-[color:var(--chart-muted)]">·</span>
+                <span className="text-[color:var(--chart-muted)]">{total ? Math.round((item.value / total) * 100) : 0}%</span>
               </span>
             </li>
           ))}

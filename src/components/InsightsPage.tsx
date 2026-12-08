@@ -1,5 +1,6 @@
 "use client";
 
+import { FaqEditorialHeading } from "./FaqEditorialArt";
 import { serializeJsonLd } from "../security/serializeJsonLd";
 import Image from "next/image";
 import { useMemo, useState } from "react";
@@ -284,7 +285,9 @@ export function InsightsPage({ pageLocale }: { pageLocale: Locale }) {
           <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[0.95fr_1.05fr]">
             <FreeChannelCTA t={t} variant="dark" />
             <div className="border border-gold/[0.18] bg-white p-7 md:p-9">
-              <p className="text-xs font-bold uppercase tracking-[0.28em] text-gold">{labels.faq}</p>
+              <FaqEditorialHeading art="formiga">
+                <p className="text-xs font-bold uppercase tracking-[0.28em] text-gold">{labels.faq}</p>
+              </FaqEditorialHeading>
               <div className="mt-6 grid gap-4">
                 {(insightsFaq[pageLocale] ?? insightsFaq.en).map((faq) => (
                   <div key={faq.question} className="border border-gold/[0.12] bg-ink p-5">

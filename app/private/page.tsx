@@ -14,6 +14,7 @@ import { hePrivateCopy } from "../../src/data/copy/privateCopyHe";
 import { jaPrivateCopy } from "../../src/data/copy/privateCopyJa";
 import { hiPrivateCopy } from "../../src/data/copy/privateCopyHi";
 import { InstitutionLogoCard } from "../../src/components/private/InstitutionLogoCard";
+import { EditorialCardIllustration, type CardIllustration } from "../../src/components/EditorialCardIllustration";
 import { PrivateFaq } from "../../src/components/private/PrivateFaq";
 import { privateFaqChrome } from "../../src/private/faq/chrome";
 import { brazilInstitutionBrands, globalInstitutionBrands } from "../../src/data/institutionBrands";
@@ -498,10 +499,15 @@ function usePrivateLabels(locale: string) {
   return labelsByLocale[locale] ?? labelsByLocale.en;
 }
 
-function AccentCard({ title, text }: { title: string; text: string }) {
+const allocationCards = ["allocation", "institutions", "strategy", "analysis", "study", "legacy"] as const;
+const structureCards = ["strategy", "conversation", "analysis", "study", "institutions", "legacy"] as const;
+const flowCards = ["study", "allocation", "institutions", "analysis"] as const;
+const profileCards = ["strategy", "allocation", "conversation", "analysis", "legacy"] as const;
+
+function AccentCard({ title, text, art }: { title: string; text: string; art?: CardIllustration }) {
   return (
     <article className="relative overflow-hidden border border-gold/[0.18] bg-paper/[0.03] p-6 shadow-fine transition duration-300 hover:-translate-y-1 hover:border-gold/[0.5] hover:shadow-premium">
-      <span className="block h-2 w-2 rounded-full bg-gold shadow-[0_0_18px_rgba(201,155,62,0.5)]" />
+      {art ? <EditorialCardIllustration name={art} compact /> : <span className="block h-2 w-2 rounded-full bg-gold" />}
       <h3 className="mt-5 font-serif text-2xl leading-[1.05] tracking-[-0.035em] text-paper">{title}</h3>
       <p className="mt-4 text-sm leading-7 text-paper/[0.68]">{text}</p>
     </article>
@@ -579,8 +585,8 @@ export default function PrivatePage() {
             ))}
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:col-span-2 lg:grid-cols-3">
-            {copy.notConsulting.cards.map(([title, text]) => (
-              <AccentCard key={title} title={title} text={text} />
+            {copy.notConsulting.cards.map(([title, text], index) => (
+              <AccentCard key={title} title={title} text={text} art={allocationCards[index]} />
             ))}
           </div>
         </motion.div>
@@ -619,7 +625,8 @@ export default function PrivatePage() {
             </div>
           </div>
 
-          <div className="mt-12 grid gap-8">
+          <EditorialCardIllustration name="institutions" />
+          <div className="mt-8 grid gap-8">
             <div>
               <p className="text-[10px] font-black uppercase tracking-[0.26em] text-paper/[0.5]">{copy.institutions.brazil}</p>
               <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-5">
@@ -650,6 +657,7 @@ export default function PrivatePage() {
               <article key={title} className="relative min-w-0 border border-gold/[0.2] bg-paper/[0.04] p-6 shadow-fine">
                 <div className="absolute inset-x-0 top-0 h-1 bg-gold/[0.7]" />
                 <p className="text-[10px] font-black uppercase tracking-[0.22em] text-gold">{labels.step} {index + 1}</p>
+                <EditorialCardIllustration name={flowCards[index] ?? "analysis"} compact />
                 <h3 className="mt-5 break-words font-serif text-2xl leading-tight [overflow-wrap:anywhere]">{title}</h3>
                 <p className="mt-4 text-sm leading-7 text-paper/[0.64]">{text}</p>
               </article>
@@ -690,8 +698,8 @@ export default function PrivatePage() {
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={fadeUp} className="mx-auto max-w-[1280px]">
           <h2 className="font-serif text-4xl leading-[1.04] tracking-[-0.045em] md:text-6xl">{copy.structure.title}</h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {copy.structure.cards.map(([title, text]) => (
-              <AccentCard key={title} title={title} text={text} />
+            {copy.structure.cards.map(([title, text], index) => (
+              <AccentCard key={title} title={title} text={text} art={structureCards[index]} />
             ))}
           </div>
         </motion.div>
@@ -702,9 +710,9 @@ export default function PrivatePage() {
           <h2 className="font-serif text-4xl leading-[1.04] tracking-[-0.045em] md:text-6xl">{copy.audience.title}</h2>
           <p className="mt-5 max-w-3xl text-base leading-8 text-paper/[0.68] md:text-lg">{copy.audience.text}</p>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {copy.audience.cards.map((item) => (
+            {copy.audience.cards.map((item, index) => (
               <article key={item} className="border border-gold/[0.16] bg-paper/[0.035] p-5 shadow-fine transition hover:-translate-y-1 hover:border-gold/[0.45]">
-                <span className="block h-2 w-2 rounded-full bg-gold shadow-[0_0_18px_rgba(201,155,62,0.5)]" />
+                <EditorialCardIllustration name={profileCards[index] ?? "legacy"} compact />
                 <p className="mt-5 font-serif text-2xl leading-[1.08] tracking-[-0.035em]">{item}</p>
               </article>
             ))}
@@ -719,6 +727,7 @@ export default function PrivatePage() {
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={fadeUp} className="relative mx-auto max-w-4xl">
           <p className="text-xs font-black uppercase tracking-[0.34em] text-gold">{copy.cta.eyebrow}</p>
           <h2 className="mt-5 font-serif text-4xl leading-[1.04] tracking-[-0.045em] md:text-6xl">{copy.cta.title}</h2>
+          <EditorialCardIllustration name="legacy" />
           <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-paper/[0.7] md:text-lg">{copy.cta.text}</p>
           <p className="mx-auto mt-6 w-fit border border-gold/[0.3] bg-paper/[0.04] px-5 py-3 text-xs font-black uppercase tracking-[0.18em] text-gold">
             {copy.cta.minimum}

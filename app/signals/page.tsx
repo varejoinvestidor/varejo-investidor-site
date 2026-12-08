@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { AdaptiveEditorialImage } from "../../src/components/AdaptiveEditorialImage";
 import Image from "next/image";
+import { EditorialCardIllustration } from "../../src/components/EditorialCardIllustration";
 import {
   BrokerBanners,
   FreeChannelCTA,
@@ -1869,6 +1870,7 @@ export default function SignalsPage() {
                 >
                   <div className="relative">
                     <h3 className="font-serif text-3xl tracking-[-0.05em] text-paper md:text-4xl">{block.title}</h3>
+                    <EditorialCardIllustration name={cardIndex === 0 ? "elite" : "select"} compact />
                     <ol className="signals-compare-flow mt-7 flex flex-col gap-0">
                       {block.steps.map((step, index) => (
                         <li key={step} className="signals-compare-step">
@@ -1910,6 +1912,7 @@ export default function SignalsPage() {
             }
           />
           <div className="mt-8 border border-gold/[0.22] bg-ink p-5 shadow-premium md:p-6">
+            <EditorialCardIllustration name="packages" compact />
               <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.28em] text-gold">{signalPageCopy?.eliteTitle ?? "Canal Elite Harpia"}</p>
@@ -1977,6 +1980,7 @@ export default function SignalsPage() {
             <div className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/[0.08] blur-3xl" />
             <div className="relative mx-auto max-w-4xl">
               <p className="text-xs font-bold uppercase tracking-[0.32em] text-gold">WhatsApp</p>
+              <EditorialCardIllustration name="whatsapp" />
               <h2 className="mt-5 font-serif text-4xl leading-[1.04] tracking-[-0.04em] md:text-6xl">
                 Deixe a análise conosco e receba os sinais diretamente no WhatsApp.
               </h2>

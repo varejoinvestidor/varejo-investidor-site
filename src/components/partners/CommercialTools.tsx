@@ -1,5 +1,6 @@
 "use client";
 
+import { FaqEditorialHeading } from "../FaqEditorialArt";
 import { useEffect, useMemo, useState } from "react";
 import { ISO_COUNTRIES } from "../../careers/iso3166";
 import { equityIllustration, splitCommercial } from "../../partners/split";
@@ -118,7 +119,9 @@ export function PartnerFaq({ title, items }: { title: string; items: { q: string
   return (
     <section className="border-t border-white/10 px-5 py-16 md:px-8">
       <div className="mx-auto max-w-3xl">
-        <h2 className="font-serif text-4xl">{title}</h2>
+        <FaqEditorialHeading art="trio">
+          <h2 className="font-serif text-4xl">{title}</h2>
+        </FaqEditorialHeading>
         <div className="mt-8 divide-y divide-white/10 border-y border-white/10">
           {items.map((item) => (
             <details key={item.q} className="py-4">
