@@ -1,5 +1,6 @@
 "use client";
 
+import { SelectEditorialArt } from "./SelectEditorialArt";
 import { FaqEditorialHeading } from "../FaqEditorialArt";
 import { serializeJsonLd } from "../../security/serializeJsonLd";
 import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
@@ -141,6 +142,9 @@ export function SelectFaq({ locale, contactUrl }: { locale: string; contactUrl: 
         </ul>
         <div className="mt-12 border border-white/10 p-6 md:p-8">
           <h3 className="max-w-3xl font-serif text-3xl leading-tight md:text-4xl">{chrome.ctaTitle}</h3>
+          <div className="mt-5">
+            <SelectEditorialArt kind="objectives" size="feature" />
+          </div>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-white/70">{chrome.ctaText}</p>
           <p className="mt-5 border-l border-[#3dce8a] pl-4 font-serif text-xl leading-snug">{chrome.ctaLine}</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">

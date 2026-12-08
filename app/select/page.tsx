@@ -11,6 +11,7 @@ import {
   useSiteLocale,
 } from "../../src/components/SiteSections";
 import { SelectGlobalMap } from "../../src/components/select/SelectGlobalMap";
+import { SelectEditorialArt, type SelectArtKind } from "../../src/components/select/SelectEditorialArt";
 import { SelectFaq } from "../../src/components/select/SelectFaq";
 import type { SelectMapHubId } from "../../src/components/select/selectMapData";
 import { fxproButtonLabels, fxproLinks } from "../../src/data/fxproLinks";
@@ -496,6 +497,12 @@ function SectionHeader({ eyebrow, title, text }: { eyebrow?: string; title: stri
   );
 }
 
+const architectureArt = ["protection", "income", "growth", "opportunity"] as const;
+const marketArt = ["forex", "stocks", "crypto"] as const;
+const monitoringArt: readonly SelectArtKind[] = [
+  "documents", "protection", "select", "simulator", "income", "growth", "opportunity", "objectives",
+];
+
 function PremiumCard({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <motion.article
@@ -737,6 +744,9 @@ export default function SelectPage() {
                     <h3 className="font-serif text-3xl tracking-[-0.05em] md:text-4xl">{card.title}</h3>
                     <p className="max-w-sm text-sm font-bold leading-6 text-paper/[0.68]">{card.message}</p>
                   </div>
+                  <div className="mt-4">
+                    <SelectEditorialArt kind={card.select ? "select" : "elite"} size="feature" />
+                  </div>
                   <div className="select-comparison-steps mt-7 grid gap-2 sm:grid-cols-3 xl:grid-cols-6">
                     {card.steps.map((step, index) => (
                       <div key={step} className={`select-step-pill relative border p-3 text-center ${card.select ? "border-gold/[0.24] bg-gold/[0.06]" : "border-sky-300/[0.16] bg-white/[0.04]"}`}>
@@ -849,6 +859,9 @@ export default function SelectPage() {
                 <div className="relative text-center">
                   <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">{item.layer}</p>
                   <h3 className="mt-3 font-serif text-4xl tracking-[-0.05em] text-paper">{item.title}</h3>
+                  <div className="mt-4">
+                    <SelectEditorialArt kind={architectureArt[index] ?? "opportunity"} />
+                  </div>
                   <div className="mt-5 flex flex-wrap justify-center gap-2">
                     {item.items.map((detail) => <span key={detail} className="select-layer-chip border border-paper/[0.12] bg-ink/[0.28] px-3 py-2 text-xs font-bold uppercase tracking-[0.12em] text-paper/[0.72]">{detail}</span>)}
                   </div>
@@ -875,9 +888,12 @@ export default function SelectPage() {
         <div className="relative mx-auto max-w-7xl">
           <SectionHeader title={copy.markets.title} />
           <div className="mt-10 grid gap-5 lg:grid-cols-3">
-            {copy.markets.cards.map(([title, items]) => (
+            {copy.markets.cards.map(([title, items], index) => (
               <PremiumCard key={title} className="min-h-[320px]">
                 <h3 className="font-serif text-4xl tracking-[-0.05em] text-paper">{title}</h3>
+                <div className="mt-4">
+                  <SelectEditorialArt kind={marketArt[index] ?? "opportunity"} />
+                </div>
                 <div className="mt-6 grid gap-2">
                   {items.map((item) => <p key={item} className="border-l border-gold pl-4 text-sm font-black uppercase tracking-[0.14em] text-paper/[0.7]">{item}</p>)}
                 </div>
@@ -926,7 +942,10 @@ export default function SelectPage() {
         <div className="absolute left-[18%] top-20 h-72 w-72 bg-sky-500/[0.07] blur-3xl" />
         <div className="absolute right-[8%] bottom-16 h-80 w-80 bg-gold/[0.09] blur-3xl" />
         <div className="relative mx-auto max-w-7xl">
-          <SectionHeader title={copy.simulator.title} />
+          <div className="grid items-center gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,0.4fr)]">
+            <SectionHeader title={copy.simulator.title} />
+            <SelectEditorialArt kind="simulator" size="feature" />
+          </div>
           <div className="mt-10 grid gap-8 xl:grid-cols-[0.42fr_0.58fr]">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="select-sim-panel relative overflow-hidden border border-gold/[0.26] bg-gradient-to-br from-paper/[0.08] via-paper/[0.035] to-gold/[0.06] p-6 shadow-premium">
               <div className="absolute inset-0 luxury-grid opacity-6" />
@@ -1106,6 +1125,9 @@ export default function SelectPage() {
             <div>
               <p className="text-xs font-black uppercase tracking-[0.24em] text-gold">{simulatorNotes.remunerationTitle}</p>
               <p className="mt-5 text-base leading-8 text-paper/[0.68]">{simulatorNotes.remunerationText}</p>
+              <div className="mt-5">
+                <SelectEditorialArt kind="fees" />
+              </div>
             </div>
             <div className="grid gap-4 md:grid-cols-2">
               <div className="border border-sky-300/[0.18] bg-sky-950/[0.26] p-5">
@@ -1145,7 +1167,12 @@ export default function SelectPage() {
         <div className="mx-auto max-w-7xl">
           <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="max-w-5xl font-serif text-4xl leading-[1] tracking-[-0.045em] md:text-6xl">{copy.automatic.title}</motion.h2>
           <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {copy.automatic.cards.map((item) => <article key={item} className="border border-ink/[0.1] bg-white p-5 shadow-fine transition hover:-translate-y-1 hover:border-gold/[0.5]"><p className="text-sm font-black uppercase tracking-[0.14em] text-ink"><span className="mr-3 text-gold">✓</span>{item}</p></article>)}
+            {copy.automatic.cards.map((item, index) => (
+              <article key={item} className="flex min-w-0 flex-col items-center gap-3 border border-ink/[0.1] bg-white p-4 text-center shadow-fine transition hover:-translate-y-1 hover:border-gold/[0.5]">
+                <SelectEditorialArt kind={monitoringArt[index] ?? "documents"} size="tile" />
+                <p className="text-sm font-black uppercase tracking-[0.12em] text-ink [overflow-wrap:anywhere]">{item}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>

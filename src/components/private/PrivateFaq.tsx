@@ -1,6 +1,6 @@
 "use client";
 
-import { FaqEditorialHeading } from "../FaqEditorialArt";
+import { EditorialCardIllustration } from "../EditorialCardIllustration";
 import { serializeJsonLd } from "../../security/serializeJsonLd";
 import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { PRIVATE_FAQ_CATEGORIES, type PrivateFaqCategoryId, type PrivateFaqItem } from "../../private/faq/catalog";
@@ -126,15 +126,18 @@ export function PrivateFaq({ locale, contactUrl }: { locale: string; contactUrl:
   }
 
   return (
-    <section id="perguntas-frequentes" className="private-faq border-y border-white/10 bg-[#070807] px-5 py-16 text-[#f4f1ea] md:px-8 md:py-24">
-      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-14">
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <FaqEditorialHeading art="private">
+    <section id="perguntas-frequentes" className="private-faq w-full min-w-0 scroll-mt-24 break-words border-y border-white/10 bg-[#070807] px-4 py-12 text-[#f4f1ea] sm:px-5 md:px-8 md:py-24 [overflow-wrap:anywhere]">
+      <div className="mx-auto grid min-w-0 max-w-6xl grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-14">
+        <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
+          <div className="min-w-0">
             <p className="private-faq-accent text-[11px] font-bold uppercase tracking-[0.22em] text-[#3dce8a]">{chrome.kicker}</p>
             <h2 className="mt-4 font-serif text-4xl leading-[1.05] tracking-[-0.03em] md:text-5xl">{chrome.title}</h2>
             <p className="mt-4 font-serif text-2xl leading-snug text-white/80">{chrome.subtitle}</p>
             <p className="mt-4 max-w-xl text-sm leading-7 text-white/65">{chrome.description}</p>
-          </FaqEditorialHeading>
+          </div>
+          <div data-private-faq-illustration="intro">
+            <EditorialCardIllustration name="institutions" compact />
+          </div>
           <ul className="mt-8 space-y-2 text-sm text-white/75">
             {chrome.indicators.map((item) => (
               <li key={item} className="border border-white/10 px-3 py-2">{item}</li>
@@ -151,19 +154,19 @@ export function PrivateFaq({ locale, contactUrl }: { locale: string; contactUrl:
           </div>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <label htmlFor={searchId} className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/50">{chrome.search}</label>
           <input
             id={searchId}
             value={query}
             onChange={(event) => search(event.target.value)}
-            className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm outline-none focus-visible:border-[#3dce8a]"
+            className="mt-2 block w-full min-w-0 max-w-full border border-white/15 bg-transparent px-4 py-3 text-sm outline-none focus-visible:border-[#3dce8a]"
           />
-          <div className="mt-4 flex gap-2 overflow-x-auto lg:hidden" role="tablist" aria-label={chrome.title}>
+          <div className="mt-4 flex min-w-0 flex-wrap gap-2 lg:hidden" role="tablist" aria-label={chrome.title}>
             <FilterButton active={category === "all"} onClick={() => setCategory("all")}>{chrome.all}</FilterButton>
             {PRIVATE_FAQ_CATEGORIES.map((item) => (
               <FilterButton key={item.id} active={category === item.id} onClick={() => setCategory(item.id)}>
-                <span className="whitespace-nowrap">{chrome.categories[item.id]}</span>
+                <span className="min-w-0">{chrome.categories[item.id]}</span>
               </FilterButton>
             ))}
           </div>
@@ -187,15 +190,18 @@ export function PrivateFaq({ locale, contactUrl }: { locale: string; contactUrl:
             ))}
           </ul>
 
-          <div className="mt-12 border border-white/10 p-6 md:p-8">
+          <div className="mt-10 min-w-0 border border-white/10 p-4 sm:p-6 md:p-8">
             <p className="private-faq-accent text-[11px] font-bold uppercase tracking-[0.2em] text-[#3dce8a]">{chrome.ctaKicker}</p>
-            <h3 className="mt-3 font-serif text-3xl leading-tight md:text-4xl">{chrome.ctaTitle}</h3>
+            <h3 className="mt-3 font-serif text-[clamp(1.45rem,6vw,2rem)] leading-tight md:text-4xl">{chrome.ctaTitle}</h3>
+            <div data-private-faq-illustration="cta">
+              <EditorialCardIllustration name="legacy" compact />
+            </div>
             <p className="mt-4 text-sm leading-7 text-white/70">{chrome.ctaText}</p>
             <p className="mt-5 border-l border-[#3dce8a] pl-4 font-serif text-xl leading-snug">{chrome.ctaQuote}</p>
             <p className="mt-5 text-xs uppercase tracking-[0.16em] text-white/55">{chrome.ctaMinimum}</p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <a href={contactUrl} target="_blank" rel="noopener noreferrer" onClick={() => { trackVarejoClick("private_faq_analysis_click", { locale }); postEvent({ kind: "cta_primary", locale }); }} className="inline-flex min-h-12 items-center justify-center bg-[#0f8f56] px-5 text-xs font-bold uppercase tracking-[0.14em] text-white">{chrome.ctaPrimary}</a>
-              <a href={contactUrl} target="_blank" rel="noopener noreferrer" onClick={() => { trackVarejoClick("private_faq_team_click", { locale }); postEvent({ kind: "cta_secondary", locale }); }} className="inline-flex min-h-12 items-center justify-center border border-white/20 px-5 text-xs font-bold uppercase tracking-[0.14em]">{chrome.ctaSecondary}</a>
+            <div className="mt-6 flex min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a href={contactUrl} target="_blank" rel="noopener noreferrer" onClick={() => { trackVarejoClick("private_faq_analysis_click", { locale }); postEvent({ kind: "cta_primary", locale }); }} className="inline-flex min-h-12 items-center justify-center bg-[#0f8f56] px-4 text-center text-xs font-bold uppercase tracking-[0.14em] text-white">{chrome.ctaPrimary}</a>
+              <a href={contactUrl} target="_blank" rel="noopener noreferrer" onClick={() => { trackVarejoClick("private_faq_team_click", { locale }); postEvent({ kind: "cta_secondary", locale }); }} className="inline-flex min-h-12 items-center justify-center border border-white/20 px-4 text-center text-xs font-bold uppercase tracking-[0.14em]">{chrome.ctaSecondary}</a>
             </div>
             <p className="mt-4 text-xs leading-6 text-white/50">{chrome.ctaNote}</p>
           </div>
@@ -214,7 +220,7 @@ export function PrivateFaq({ locale, contactUrl }: { locale: string; contactUrl:
 
 function FilterButton({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
   return (
-    <button type="button" role="tab" aria-selected={active} onClick={onClick} className={`inline-flex items-center gap-2 border px-3 py-2 text-left text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3dce8a] ${active ? "border-[#3dce8a] text-white" : "border-white/10 text-white/70"}`}>
+    <button type="button" role="tab" aria-selected={active} onClick={onClick} className={`inline-flex min-h-10 min-w-0 max-w-full items-center gap-2 border px-3 py-2 text-start text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3dce8a] ${active ? "border-[#3dce8a] text-white" : "border-white/10 text-white/70"}`}>
       {children}
     </button>
   );
@@ -225,12 +231,12 @@ function FaqRow({ item, open, label, shareLabel, copied, onToggle, onShare }: { 
   return (
     <li id={item.slug} className="py-1">
       <h3>
-        <button type="button" aria-expanded={open} aria-controls={panelId} onClick={onToggle} className="flex w-full items-start justify-between gap-4 py-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3dce8a]">
-          <span>
+        <button type="button" aria-expanded={open} aria-controls={panelId} onClick={onToggle} className="flex w-full items-start justify-between gap-3 py-4 text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3dce8a]">
+          <span className="min-w-0">
             <span className="block text-[10px] uppercase tracking-[0.16em] text-white/40">{label}</span>
             <span className="mt-1 block font-serif text-xl leading-snug">{item.q}</span>
           </span>
-          <span aria-hidden="true" className="pt-1 text-[#3dce8a]">{open ? "-" : "+"}</span>
+          <span aria-hidden="true" className="shrink-0 pt-1 text-[#3dce8a]">{open ? "-" : "+"}</span>
         </button>
       </h3>
       <div id={panelId} role="region" hidden={!open}>
