@@ -635,17 +635,17 @@ function sourceLabel(source: EliteSourceStatus, locale: Locale) {
   const labels = locale === "pt" ? {
     current: "Última consulta confirmada",
     snapshot: "Histórico da última consulta confirmada (não está ao vivo)",
-    archive: "A fonte está indisponível. Exibindo apenas o acervo histórico verificado, sem atualização ao vivo.",
+    archive: "Acervo histórico integrado ao site. Os meses exibidos são os documentados; lacunas não significam zero sinais. Não inclui operações ao vivo.",
     unavailable: "Não foi possível consultar a fonte. Não há histórico recente confirmado disponível.",
   } : locale === "es" ? {
     current: "Última consulta confirmada",
     snapshot: "Historial de la última consulta confirmada (no está en directo)",
-    archive: "La fuente no está disponible. Solo se muestra el archivo histórico verificado, sin actualización en directo.",
+    archive: "Archivo histórico integrado en el sitio. Solo se muestran los meses documentados; una laguna no equivale a cero señales. No incluye operaciones en directo.",
     unavailable: "No se pudo consultar la fuente. No hay un historial reciente confirmado disponible.",
   } : {
     current: "Last confirmed source check",
     snapshot: "History from the last confirmed source check (not live)",
-    archive: "The source is unavailable. Showing only the verified historical archive, without live updates.",
+    archive: "The site includes the documented historical archive. Missing months do not mean zero signals. Live operations are not included.",
     unavailable: "The source could not be reached. No recent confirmed history is available.",
   };
   return labels[source.state];
@@ -726,12 +726,17 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
     return Math.max(ELITE_HISTORIC_SIGNALS_SENT, fromDb);
   }, [displayedData?.stats?.totalSignals]);
 
+  const archiveOnly = source.state === "archive" || historyOnly;
+  const firstArchiveYear = availableYears[0], lastArchiveYear = availableYears.at(-1);
+  const archiveRange = firstArchiveYear === lastArchiveYear ? String(firstArchiveYear ?? "") : `${firstArchiveYear}–${lastArchiveYear}`;
+  const archiveScope = `${reportsData.length} ${locale === "pt" ? "meses documentados" : locale === "es" ? "meses documentados" : "documented months"} · ${archiveRange}`;
   const heroStats =
     displayedData?.stats && displayedData.stats.closedCount > 0
       ? [
-          "Desde agosto de 2018",
-          `${publicSignalsHighlight.toLocaleString(locale === "pt" ? "pt-BR" : "en-US")} ${
-            locale === "es" ? "señales enviadas" : locale === "en" ? "signals sent" : "sinais enviados"
+          archiveOnly ? archiveScope : "Desde agosto de 2018",
+          `${(archiveOnly ? displayedData.stats.closedCount : publicSignalsHighlight).toLocaleString(locale === "pt" ? "pt-BR" : "en-US")} ${archiveOnly ?
+            (locale === "pt" ? "operações históricas encerradas" : locale === "es" ? "operaciones históricas cerradas" : "closed historical operations") :
+            (locale === "es" ? "señales enviadas" : locale === "en" ? "signals sent" : "sinais enviados")
           }`,
           `${displayedData.stats.totalPips >= 0 ? "+" : ""}${displayedData.stats.totalPips.toLocaleString("pt-BR")} pips públicos`,
           `Taxa de acerto (amostra): ${displayedData.stats.winRate}`,
@@ -764,25 +769,14 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
 
   const assetDistribution = useMemo(() => {
     const colors = ["#c6994a", "#16a34a", "#3b82f6", "#ef4444", "#8b5cf6", "#f97316", "#14b8a6", "#94a3b8"];
-    const map = new Map<string, number>();
-    const allSignals = [...completedOperationsData, ...activeOperationsData];
-    for (const op of allSignals) {
-      map.set(op.asset, (map.get(op.asset) ?? 0) + 1);
-    }
-    if (map.size === 0) {
-      for (const report of reportsData) {
-        for (const asset of report.assets) map.set(asset, (map.get(asset) ?? 0) + report.signals / report.assets.length);
-      }
-    }
-    return Array.from(map.entries())
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 8)
-      .map(([label, value], index) => ({
-        label,
-        value: Math.round(value),
-        color: colors[index % colors.length],
-      }));
-  }, [reportsData, completedOperationsData, activeOperationsData]);
+    const counts = new Map<string, number>();
+    for (const op of completedOperationsData) counts.set(op.asset, (counts.get(op.asset) ?? 0) + 1);
+    const sorted = Array.from(counts.entries()).sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0]));
+    const list = sorted.length > 8
+      ? [...sorted.slice(0,7), [locale === "pt" ? "Outros ativos" : locale === "es" ? "Otros activos" : "Other assets", sorted.slice(7).reduce((sum,[,n])=>sum+n,0)] as [string,number]]
+      : sorted;
+    return list.map(([label,value],index)=>({label,value,color:colors[index]}));
+  }, [completedOperationsData,locale]);
 
   const sortedActiveOperations = useMemo(
     () => sortOperationsByRecency(activeOperationsData),
@@ -877,6 +871,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
           </div>
           <p role="status" data-elite-source={source.state} className={`${chartStyles.panel} mt-4 text-sm leading-relaxed`}>
             {sourceLabel(source, locale)}
+            {source.state === "archive" && reportsData.length > 0 && <strong className="mt-2 block">{archiveScope}</strong>}
             {source.confirmedAt ? <>: <time dateTime={source.confirmedAt}>{new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "long", timeZone: "UTC" }).format(new Date(source.confirmedAt))}</time></> : null}
           </p>
           {annualData.length > 0 ? <>

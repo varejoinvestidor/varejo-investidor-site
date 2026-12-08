@@ -20,6 +20,14 @@ function monthBounds(year: number, monthIndex: number) {
   return { start, end, daysInMonth: end.getDate() };
 }
 
+/** Civil day from the reported trade date, without reusing audit timestamps or shifting by timezone. */
+function confirmedMonthDay(row: EliteOperationRow, year: number, monthIndex: number, daysInMonth: number): number | null {
+  const iso = row.traded_on?.match(/^(\d{4})-(\d{2})-(\d{2})(?:$|T)/);
+  if (!iso || Number(iso[1]) !== year || Number(iso[2]) !== monthIndex + 1) return null;
+  const day = Number(iso[3]);
+  return day >= 1 && day <= daysInMonth ? day : null;
+}
+
 function formatDay(d: Date) {
   return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}`;
 }
@@ -64,7 +72,7 @@ export function buildMonthScopedTrend(
   }
 
   if (range === "week") {
-    const { start, end } = monthBounds(year, monthIndex);
+    const { start, end, daysInMonth } = monthBounds(year, monthIndex);
     const buckets = new Map<number, PeriodTrendPoint>();
     let cursor = new Date(start);
     let week = 1;
@@ -83,10 +91,12 @@ export function buildMonthScopedTrend(
     }
 
     for (const row of rows) {
-      const ts = operationActivityTimestamp(row);
-      const day = ts > 0 ? new Date(ts) : new Date(year, monthIndex, 15);
-      const weekIndex = Math.min(Math.floor((day.getDate() - 1) / 7) + 1, buckets.size || 1);
-      const bucket = buckets.get(weekIndex) ?? buckets.values().next().value!;
+      const day = confirmedMonthDay(row, year, monthIndex, daysInMonth);
+      // Keep the trade in the month report and per-operation chart, but do not
+      // assign it to a particular calendar week without a confirmed trade date.
+      if (day === null) continue;
+      const weekIndex = Math.floor((day - 1) / 7) + 1;
+      const bucket = buckets.get(weekIndex)!;
       bucket.signals += 1;
       if (row.status === "closed") {
         bucket.closed += 1;
@@ -112,14 +122,7 @@ export function buildMonthScopedTrend(
 
   for (let d = 0; d < daysInMonth; d++) {
     const day = new Date(start.getFullYear(), start.getMonth(), start.getDate() + d);
-    const dayStart = new Date(day.getFullYear(), day.getMonth(), day.getDate());
-    const dayEnd = new Date(day.getFullYear(), day.getMonth(), day.getDate(), 23, 59, 59, 999);
-
-    const inDay = rows.filter((row) => {
-      const ts = operationActivityTimestamp(row);
-      if (ts > 0) return ts >= dayStart.getTime() && ts <= dayEnd.getTime();
-      return false;
-    });
+    const inDay = rows.filter((row) => confirmedMonthDay(row, year, monthIndex, daysInMonth) === d + 1);
 
     const closedInDay = inDay.filter((r) => r.status === "closed");
     const wins = closedInDay.filter((r) => resolveOperationPips(r).pips > 0).length;
