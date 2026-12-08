@@ -16,9 +16,8 @@ import { getCommodityReadingContent } from "../data/commodityReadingCases";
 import { getFundReadingContent } from "../data/fundReadingCases";
 import { CommodityReadingPanel, EditorialMarketHero, hasEditorialMarketArt, InstitutionalMarketSections, MarketInstitutionalHero } from "./InstitutionalMarketSections";
 import { MarketExperience } from "./markets/MarketExperience";
-import { MarketEditorialScene } from "./markets/EtfEditorialScene";
 import { FiiArchitectureGuide } from "./markets/FiiArchitectureGuide";
-import { fiiMarketScenes } from "../data/fiiMarketScenes";
+import { FiiPageNavigation, FiiScenarioGallery } from "./markets/FiiPageNavigation";
 import { MarketLearningPath } from "./markets/MarketLearningPath";
 import { MarketPageClosing } from "./markets/MarketPageClosing";
 import { type MarketLevelId } from "./markets/MarketLevelCharacterCard";
@@ -547,14 +546,7 @@ export function MarketPage({ slug }: { slug: MarketSlug }) {
         {isFii ? (
           <>
             <EditorialMarketHero slug="fundos-imobiliarios" locale={pageLocale} title={content.title} subtitle={content.subtitle} startId="fii-basicos" />
-            <MarketLearningPath locale={pageLocale} hasInteractiveScenes extraLinks={atlasLinks} sections={[
-              { id: "fii-basicos", title: "O que é um FII e como funciona" },
-              { id: "fii-arquitetura-titulo", title: "A arquitetura de um FII" },
-              { id: "market-worked-case", title: "Vacância e resultado por cota" },
-              { id: "fii-experiencia", title: "Estrutura e fluxo do fundo" },
-              { id: "fii-caracteristicas", title: "Características dos FIIs" },
-              { id: "fii-perguntas", title: "Perguntas frequentes" },
-            ]} />
+            <FiiPageNavigation />
           </>
         ) : (
         <section className="page-hero relative overflow-hidden px-5 pb-16 pt-28 md:px-8 md:pb-24 md:pt-36">
@@ -601,16 +593,13 @@ export function MarketPage({ slug }: { slug: MarketSlug }) {
           </div>
         </section>
 
-        {isFii && <FiiArchitectureGuide />}
-        {isFii && readingCase ? <CommodityReadingPanel content={readingCase} /> : null}
         {isFii && (
-          <section id="fii-experiencia" className="scroll-mt-28 px-5 py-10 md:px-8 md:py-16" aria-labelledby="fii-cenarios">
-            <div className="mx-auto max-w-7xl">
-              <p className="market-editorial-kicker"><span aria-hidden="true" /> Aplicação prática</p>
-              <h2 id="fii-cenarios" className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">Explore os cenários de FIIs</h2>
-              {fiiMarketScenes.map((scene, index) => <MarketEditorialScene key={scene.title} scene={scene} index={index} locale={pageLocale} slug={slug} />)}
-            </div>
-          </section>
+          <>
+            <FiiArchitectureGuide />
+            {readingCase ? <CommodityReadingPanel content={readingCase} /> : null}
+            <MarketWorldAtlas slug="fundos-imobiliarios" lang="pt" additionalFaq={content.faqs} legacyFaqAnchor="fii-perguntas" />
+            <FiiScenarioGallery />
+          </>
         )}
 
         <MarketLevelsUtilizationSection locale={pageLocale} levelsTitle={labels.levelsTitle} levelCards={levelCards} />
@@ -645,7 +634,7 @@ export function MarketPage({ slug }: { slug: MarketSlug }) {
           </div>
         </section>
 
-        <section id={isFii ? "fii-perguntas" : undefined} className="market-fii-content scroll-mt-28 px-5 py-14 md:px-8 md:py-20">
+        {!isFii && <section className="market-fii-content scroll-mt-28 px-5 py-14 md:px-8 md:py-20">
           <div className="mx-auto max-w-7xl">
             <FaqEditorialHeading art="lobo">
               <h2 className="text-xs font-bold uppercase tracking-[0.3em] text-gold">{labels.faq}</h2>
@@ -659,7 +648,7 @@ export function MarketPage({ slug }: { slug: MarketSlug }) {
               ))}
             </div>
           </div>
-        </section>
+        </section>}
 
         <section className="px-5 py-14 md:px-8 md:py-20">
           <div className="mx-auto max-w-7xl">
@@ -683,7 +672,7 @@ export function MarketPage({ slug }: { slug: MarketSlug }) {
           </>
         )}
 
-        {hasMarketWorldAtlas(slug) && <MarketWorldAtlas key={slug} slug={slug} lang={pageLocale === "pt" ? "pt" : "en"} />}
+        {!isFii && hasMarketWorldAtlas(slug) && <MarketWorldAtlas key={slug} slug={slug} lang={pageLocale === "pt" ? "pt" : "en"} />}
         <MarketPageClosing locale={pageLocale} slug={slug} />
 
         <SupportFooter t={t} locale={locale} onLocaleChange={changeLocale} />

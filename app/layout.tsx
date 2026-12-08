@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { ViSiteAnalytics } from "../src/analytics/ViSiteAnalytics";
 import { SiteJsonLd } from "../src/components/SiteJsonLd";
+import { RequestLocaleProvider } from "../src/i18n/RequestLocale";
 import { SiteSearchProvider } from "../src/components/SiteSearch";
 import { buildPageMetadata } from "../src/data/localeMetadata";
 import { DEFAULT_LOCALE, isRtlLocale, isSupportedLocale, localeToHtmlLang, type Locale } from "../src/i18n";
@@ -52,7 +53,7 @@ export default function RootLayout({
         <SiteThemeBoot />
         <SiteJsonLd />
         <ViSiteAnalytics />
-        <SiteSearchProvider locale={locale}>{children}</SiteSearchProvider>
+        <RequestLocaleProvider locale={locale}><SiteSearchProvider locale={locale}>{children}</SiteSearchProvider></RequestLocaleProvider>
       </body>
     </html>
   );

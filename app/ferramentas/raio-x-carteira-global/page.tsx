@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { EditorialCardIllustration, type CardIllustration } from "../../../src/components/EditorialCardIllustration";
+import { normalizePortfolio, parsePortfolioAmount } from "./portfolioMath";
 import { motion } from "framer-motion";
 import {
   FreeChannelCTA,
@@ -512,33 +514,9 @@ function formatCurrency(value: number, currency: CurrencyCode, locale: Locale) {
   const symbol = currencySymbols[currency] ?? currency;
   const formatted = new Intl.NumberFormat(locale === "pt" ? "pt-BR" : locale, {
     minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
+    maximumFractionDigits: currency === "BTC" || currency === "ETH" ? 8 : 2,
   }).format(value || 0);
   return `${symbol} ${formatted}`;
-}
-
-function parseMoneyInput(rawValue: string) {
-  const cleaned = rawValue.replace(/[^\d,.-]/g, "").trim();
-  if (!cleaned) return 0;
-
-  const lastComma = cleaned.lastIndexOf(",");
-  const lastDot = cleaned.lastIndexOf(".");
-  let normalized = cleaned;
-
-  if (lastComma > -1 && lastDot > -1) {
-    const decimalSeparator = lastComma > lastDot ? "," : ".";
-    const thousandSeparator = decimalSeparator === "," ? "." : ",";
-    normalized = cleaned.replaceAll(thousandSeparator, "").replace(decimalSeparator, ".");
-  } else if (lastComma > -1) {
-    normalized = cleaned.replaceAll(".", "").replace(",", ".");
-  } else if (lastDot > -1) {
-    const parts = cleaned.split(".");
-    const lastPart = parts[parts.length - 1];
-    normalized = parts.length === 2 && lastPart.length === 3 ? cleaned.replaceAll(".", "") : cleaned;
-  }
-
-  const parsed = Number(normalized);
-  return Number.isFinite(parsed) ? Math.max(parsed, 0) : 0;
 }
 
 function formatMoneyInput(value: number, currency: CurrencyCode, locale: Locale) {
@@ -733,6 +711,10 @@ function assetTone(id: AssetId) {
   return "border-white/10";
 }
 
+const explanationsArt: Record<keyof Copy["cards"], CardIllustration> = {
+  capital:"allocation", assetClass:"analysis", country:"home-journey", currency:"broker-forex", sector:"institutions", diversification:"strategy",
+};
+
 export default function PortfolioXRayPage() {
   const { locale, t, changeLocale } = useSiteLocale();
   const copy = copyByLocale[locale] ?? copyByLocale.en;
@@ -743,6 +725,14 @@ export default function PortfolioXRayPage() {
   const activeAssetTypeOptions = locale === "hi" ? portfolioXRayHiPack.assetTypeOptions : assetTypeOptions;
   const activeCustodyOptions = locale === "hi" ? portfolioXRayHiPack.custodyOptions : custodyOptions;
   const hiRuntime = locale === "hi" ? portfolioXRayHiPack.runtime : null;
+  const [baseChoice, setBaseChoice] = useState<CurrencyCode | null>(null);
+  const [countryChoice, setCountryChoice] = useState<CountryCode | null>(null);
+  const [currencyRates, setCurrencyRates] = useState<Partial<Record<CurrencyCode,string>>>({});
+  const [demoRates, setDemoRates] = useState(false);
+  const referenceCurrency:CurrencyCode = baseChoice ?? (locale === "pt" ? "BRL" : "USD");
+  const homeByLocale:Record<string,CountryCode> = {pt:"BR",en:"US",es:"ES",fr:"FR",de:"DE",ar:"SA",hi:"IN",ur:"PK",bn:"BD",tr:"TR",ru:"RU",id:"ID",vi:"VN",th:"TH",zh:"CN",ja:"JP",ko:"KR"};
+  const homeCountry = countryChoice ?? homeByLocale[locale] ?? "US";
+
 
   const initialInputs = useMemo<AssetInput[]>(
     () =>
@@ -798,7 +788,8 @@ export default function PortfolioXRayPage() {
           setItems(
             initialInputs.map((base, index) => {
               const saved = parsed[index];
-              return saved?.id === base.id ? { ...base, ...saved, id: base.id } : base;
+              return saved?.id === base.id && typeof saved.value === "number" && Number.isFinite(saved.value) && saved.value >= 0 && currencies.includes(saved.currency)
+                ? { ...base, ...saved, id: base.id } : base;
             }),
           );
         }
@@ -829,8 +820,8 @@ export default function PortfolioXRayPage() {
       commodities: { value: brl ? 4_000 : 2_800, currency: "USD", country: "GL" },
       cash: { value: brl ? 12_000 : 5_000, currency: brl ? "BRL" : "USD", country: brl ? "BR" : "US" },
     };
-    setItems((current) =>
-      current.map((item) => {
+    setItems(
+      initialInputs.map((item) => {
         const sample = samples[item.id];
         if (!sample) return item;
         return {
@@ -840,25 +831,37 @@ export default function PortfolioXRayPage() {
         };
       }),
     );
+    setBaseChoice(brl ? "BRL" : "USD");
+    setCurrencyRates(brl ? {USD:"5",USDT:"5"} : {USDT:"1"});
+    setDemoRates(true);
     setExpandedAssets(activeAssets.map((asset) => asset.id));
   };
 
   const clearPortfolio = () => {
     setItems(initialInputs);
+    setCurrencyRates({});
+    setDemoRates(false);
     setExpandedAssets(["fixedIncome"]);
   };
 
-  const populatedItems = useMemo(() => items.filter((item) => item.value > 0), [items]);
+  const conversion = useMemo(() => normalizePortfolio(items, referenceCurrency, currencyRates), [items,referenceCurrency,currencyRates]);
+  const populatedItems = conversion.converted;
+  const rawInputs = conversion.entered;
+  const total = conversion.total;
+  const currenciesToConvert = [...new Set(rawInputs.map(x=>x.currency).filter(x=>x!==referenceCurrency))];
+  const rateBlock = conversion.missing.length > 0 || conversion.invalidTotal;
+  const totalText = rateBlock ? (locale==="pt"?"Aguardando câmbio":"Awaiting exchange rates") : total > 0 ? formatCurrency(total,referenceCurrency,locale) : copy.noData;
+  const shareText = (share:number) => total > 0 ? formatPercent(share,locale) : copy.noData;
+
   const analysisProgress = useMemo(() => {
-    const filledClasses = populatedItems.length;
+    const filledClasses = rawInputs.length;
     const classPart = (filledClasses / activeAssets.length) * 55;
     const detailPart =
-      populatedItems.length > 0
-        ? (populatedItems.filter((item) => item.custody && item.assetType).length / populatedItems.length) * 45
+      rawInputs.length > 0
+        ? (rawInputs.filter((item) => item.custody && item.assetType).length / rawInputs.length) * 45
         : 0;
     return Math.round(clamp(classPart + detailPart, 0, 100));
-  }, [activeAssets.length, populatedItems]);
-  const total = useMemo(() => populatedItems.reduce((sum, item) => sum + item.value, 0), [populatedItems]);
+  }, [activeAssets.length, rawInputs]);
   const assetGroups = useMemo(() => sumGroups(populatedItems, (item) => item.id), [populatedItems]);
   const countryGroups = useMemo(() => sumGroups(populatedItems, (item) => item.country), [populatedItems]);
   const currencyGroups = useMemo(() => sumGroups(populatedItems, (item) => item.currency), [populatedItems]);
@@ -872,12 +875,12 @@ export default function PortfolioXRayPage() {
   );
 
   const topAsset = assetGroups[0];
-  const topCountry = countryGroups[0];
+  const topCountry = countryGroups.find(([country])=>country !== "GL");
   const topCurrency = currencyGroups[0];
   const topAssetType = assetTypeGroups[0];
   const topCustody = custodyGroups[0];
 
-  const internationalShare = total > 0 ? (populatedItems.filter((item) => item.country !== "BR").reduce((sum, item) => sum + item.value, 0) / total) * 100 : 0;
+  const internationalShare = total > 0 ? (populatedItems.filter((item) => item.country !== homeCountry).reduce((sum, item) => sum + item.value, 0) / total) * 100 : 0;
   const strongCurrencyShare = total > 0 ? (populatedItems.filter((item) => strongCurrencies.has(item.currency)).reduce((sum, item) => sum + item.value, 0) / total) * 100 : 0;
   const riskAssetShare = total > 0 ? (populatedItems.filter((item) => riskAssets.has(item.id)).reduce((sum, item) => sum + item.value, 0) / total) * 100 : 0;
   const custodyShare = (category: keyof typeof custodyCategoryLabels) =>
@@ -897,7 +900,7 @@ export default function PortfolioXRayPage() {
     const topConcentration = topAsset ? (topAsset[1] / total) * 100 : 100;
     const concentrationScore = clamp((100 - topConcentration) * 0.19, 0, 19);
     return Math.round(classScore + countryScore + currencyScore + sectorScore + concentrationScore);
-  }, [assetGroups, countryGroups, currencyGroups, assetTypeGroups, topAsset, total]);
+  }, [activeAssets.length, assetGroups, countryGroups, currencyGroups, assetTypeGroups, topAsset, total]);
 
   const levelKey = getTone(diversificationScore);
   const behavior = useMemo(() => {
@@ -915,6 +918,7 @@ export default function PortfolioXRayPage() {
   }, [copy.noData, currencyGroups, hiRuntime, internationalShare, locale, riskAssetShare, strongCurrencyShare, total]);
 
   const alerts = useMemo(() => {
+    if (total <= 0) return [];
     const list: string[] = [];
     const topAssetPct = total > 0 && topAsset ? (topAsset[1] / total) * 100 : 0;
     const topCountryPct = total > 0 && topCountry ? (topCountry[1] / total) * 100 : 0;
@@ -935,6 +939,7 @@ export default function PortfolioXRayPage() {
   }, [bankShare, exchangeShare, hiRuntime, internationalShare, locale, riskAssetShare, selfCustodyShare, topAsset, topCountry, topCurrency, topCustody, total]);
 
   const recommendations = useMemo(() => {
+    if (total <= 0) return [];
     const list: string[] = [];
     const R = hiRuntime?.recommendations;
     if (diversificationScore < 45) {
@@ -953,7 +958,7 @@ export default function PortfolioXRayPage() {
       list.push(R ? R.good : locale === "pt" ? "Sua carteira já mostra boa distribuição. O próximo passo é revisar a estrutura com frequência e ajustar conforme seus objetivos." : "Your portfolio already shows good distribution. The next step is reviewing the structure regularly and adjusting it to your objectives.");
     }
     return list;
-  }, [diversificationScore, hiRuntime, internationalShare, locale, riskAssetShare, strongCurrencyShare]);
+  }, [diversificationScore, hiRuntime, internationalShare, locale, riskAssetShare, strongCurrencyShare, total]);
 
   const pillarScores = useMemo(() => {
     const liquidity = total > 0 ? ((assetGroups.find(([id]) => id === "cash")?.[1] ?? 0) / total) * 100 : 0;
@@ -1040,7 +1045,7 @@ export default function PortfolioXRayPage() {
               />
             </motion.div>
             <span className="text-xs font-semibold text-paper/62">
-              {formatCurrency(total, topCurrency?.[0] ?? (locale === "pt" ? "BRL" : "USD"), locale)}
+              {totalText}
             </span>
           </div>
         </div>
@@ -1067,15 +1072,15 @@ export default function PortfolioXRayPage() {
           >
             <p className="text-xs font-black uppercase tracking-[0.26em] text-gold">{copy.resultsTitle}</p>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              <ResultCard label={copy.totalCapital} value={formatCurrency(total, topCurrency?.[0] ?? (locale === "pt" ? "BRL" : "USD"), locale)} />
+              <ResultCard label={copy.totalCapital} value={totalText} />
               <ResultCard
                 label={copy.diversificationLevel}
-                value={`${diversificationScore}/100`}
+                value={total > 0 ? `${diversificationScore}/100` : copy.noData}
                 description={copy.levelDescriptions[levelKey]}
                 tone={levelKey === "harpia" ? "green" : levelKey === "lobo" ? "gold" : "red"}
               />
-              <ResultCard label={copy.internationalShare} value={formatPercent(internationalShare, locale)} />
-              <ResultCard label={copy.strongCurrencyShare} value={formatPercent(strongCurrencyShare, locale)} />
+              <ResultCard label={copy.internationalShare} value={shareText(internationalShare)} />
+              <ResultCard label={copy.strongCurrencyShare} value={shareText(strongCurrencyShare)} />
             </div>
           </motion.div>
         </div>
@@ -1100,6 +1105,7 @@ export default function PortfolioXRayPage() {
               <div key={key} className="border border-white/10 bg-white/[0.03] p-5">
                 <p className="text-xs font-black uppercase tracking-[0.24em] text-gold">{copy.cards[key]}</p>
                 <p className="mt-4 text-sm leading-7 text-paper/68">{description}</p>
+                <EditorialCardIllustration name={explanationsArt[key]} compact />
               </div>
             ))}
           </div>
@@ -1150,13 +1156,36 @@ export default function PortfolioXRayPage() {
               </div>
             </div>
           </div>
+          <fieldset className="mt-8 border border-gold/20 bg-white/[0.04] p-4 md:p-5">
+            <legend className="px-2 font-bold">{locale==="pt"?"Base para o diagnóstico":"Analysis base"}</legend>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label={locale==="pt"?"Moeda de referência":"Reporting currency"}>
+                <select className="min-h-11 w-full border border-gold/25 bg-ink px-3 py-2 text-paper" value={referenceCurrency} onChange={e=>{setBaseChoice(e.target.value as CurrencyCode);setCurrencyRates({});setDemoRates(false);}}>
+                  {currencies.map(c=><option key={c} value={c}>{c}</option>)}
+                </select>
+              </Field>
+              <Field label={locale==="pt"?"País de referência para a exposição internacional":"Home country for exposure calculations"}>
+                <select className="min-h-11 w-full border border-gold/25 bg-ink px-3 py-2 text-paper" value={homeCountry} onChange={e=>setCountryChoice(e.target.value as CountryCode)}>
+                  {activeCountries.filter(c=>c.code!=="GL").map(c=><option key={c.code} value={c.code}>{c.name}</option>)}
+                </select>
+              </Field>
+            </div>
+            <p className="mt-3 text-sm leading-6 text-paper/80">{locale==="pt"?"Informe cada valor na moeda original. Para calcular o total e a concentração em uma única moeda, use taxas do mesmo dia. As taxas são inseridas manualmente e não são cotações em tempo real.":"Enter each amount in its original currency. Use same-date rates to calculate the total and each share in one reporting currency. Rates are entered manually and are not live quotes."}</p>
+            {currenciesToConvert.length > 0 && <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-portfolio-fx>
+              {currenciesToConvert.map(c=><Field key={c} label={`1 ${c} = ? ${referenceCurrency}`}>
+                <input className="min-h-11 w-full border border-gold/25 bg-ink px-3 py-2 text-paper" type="text" inputMode="decimal" value={currencyRates[c]??""} onChange={e=>{setCurrencyRates(prev=>({...prev,[c]:e.target.value}));}} />
+              </Field>)}
+            </div>}
+            {demoRates && <p className="mt-3 text-sm text-paper/85">{locale==="pt"?"Os valores e câmbios carregados no exemplo são ilustrativos. Revise as taxas antes de usar seus próprios dados.":"Loaded example amounts and exchange rates are illustrative. Check the rates before using your own data."}</p>}
+            {rateBlock && <p className="mt-3 font-semibold text-paper" role="status">{locale==="pt"?"Complete as taxas positivas para liberar o total e a análise.":"Enter positive exchange rates to calculate the total and analysis."} {conversion.missing.join(", ")}</p>}
+          </fieldset>
           <div className="mt-8 grid gap-3 md:grid-cols-5">
             {[
-              [locale === "pt" ? "Capital total preenchido" : "Filled capital", formatCurrency(total, topCurrency?.[0] ?? (locale === "pt" ? "BRL" : "USD"), locale)],
-              [locale === "pt" ? "Classes preenchidas" : "Filled classes", String(populatedItems.length)],
-              [locale === "pt" ? "Países diferentes" : "Different countries", String(countryGroups.length)],
-              [locale === "pt" ? "Moedas diferentes" : "Different currencies", String(currencyGroups.length)],
-              [locale === "pt" ? "Instituições diferentes" : "Different institutions", String(custodyGroups.length)],
+              [locale === "pt" ? "Capital total preenchido" : "Filled capital", totalText],
+              [locale === "pt" ? "Classes preenchidas" : "Filled classes", String(rawInputs.length)],
+              [locale === "pt" ? "Países diferentes" : "Different countries", String(new Set(rawInputs.filter(x=>x.country!=="GL").map(x=>x.country)).size)],
+              [locale === "pt" ? "Moedas diferentes" : "Different currencies", String(new Set(rawInputs.map(x=>x.currency)).size)],
+              [locale === "pt" ? "Instituições diferentes" : "Different institutions", String(new Set(rawInputs.map(x=>x.custody).filter(Boolean)).size)],
             ].map(([label, value]) => (
               <div key={label} className="border border-gold/14 bg-black/35 p-4">
                 <p className="text-[10px] font-black uppercase tracking-[0.2em] text-paper/52">{label}</p>
@@ -1205,9 +1234,9 @@ export default function PortfolioXRayPage() {
                             onChange={(event) => {
                               const rawValue = event.target.value;
                               updateItem(asset.id, "valueText", rawValue);
-                              updateItem(asset.id, "value", parseMoneyInput(rawValue));
+                              updateItem(asset.id, "value", parsePortfolioAmount(rawValue, locale));
                             }}
-                            onBlur={() => updateItem(asset.id, "valueText", formatMoneyInput(item.value, item.currency, locale))}
+                            onBlur={() => { if(item.value>0 || !item.valueText.trim()) updateItem(asset.id, "valueText", formatMoneyInput(item.value, item.currency, locale)); }}
                             placeholder={locale === "pt" ? "Ex.: 1.000,00" : "Ex: 1,000.00"}
                             className="w-full border border-gold/22 bg-ink px-4 py-3 text-sm font-semibold text-paper outline-none transition placeholder:text-paper/28 focus:border-gold"
                           />
@@ -1292,24 +1321,24 @@ export default function PortfolioXRayPage() {
           <p className="text-xs font-black uppercase tracking-[0.28em] text-gold">{copy.resultsTitle}</p>
           <p className="mt-4 max-w-4xl text-base leading-8 text-paper/68">{copy.resultsText}</p>
           <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
-            <ResultCard label={copy.totalCapital} value={formatCurrency(total, topCurrency?.[0] ?? (locale === "pt" ? "BRL" : "USD"), locale)} />
+            <ResultCard label={copy.totalCapital} value={totalText} />
             <ResultCard label={copy.topAsset} value={topAsset ? `${activeAssets.find((asset) => asset.id === topAsset[0])?.label} · ${formatPercent((topAsset[1] / total) * 100, locale)}` : copy.noData} />
             <ResultCard label={copy.topCountry} value={topCountry ? `${activeCountries.find((country) => country.code === topCountry[0])?.name} · ${formatPercent((topCountry[1] / total) * 100, locale)}` : copy.noData} />
             <ResultCard label={copy.topCurrency} value={topCurrency ? `${topCurrency[0]} · ${formatPercent((topCurrency[1] / total) * 100, locale)}` : copy.noData} />
             <ResultCard label={copy.topSector} value={topAssetType ? `${topAssetType[0]} · ${formatPercent((topAssetType[1] / total) * 100, locale)}` : copy.noData} />
             <ResultCard label={locale === "pt" ? "Maior concentração por instituição" : "Largest concentration by institution"} value={topCustody ? `${topCustody[0]} · ${formatPercent((topCustody[1] / total) * 100, locale)}` : copy.noData} />
-            <ResultCard label={copy.internationalShare} value={formatPercent(internationalShare, locale)} />
-            <ResultCard label={copy.strongCurrencyShare} value={formatPercent(strongCurrencyShare, locale)} />
-            <ResultCard label={copy.riskAssetsShare} value={formatPercent(riskAssetShare, locale)} />
-            <ResultCard label={locale === "pt" ? "Percentual em bancos" : "Share in banks"} value={formatPercent(bankShare, locale)} />
-            <ResultCard label={locale === "pt" ? "Percentual em corretoras" : "Share in brokers"} value={formatPercent(brokerShare, locale)} />
-            <ResultCard label={locale === "pt" ? "Percentual em exchanges" : "Share in exchanges"} value={formatPercent(exchangeShare, locale)} />
-            <ResultCard label={locale === "pt" ? "Percentual em corretoras Forex" : "Share in Forex brokers"} value={formatPercent(forexBrokerShare, locale)} />
-            <ResultCard label={locale === "pt" ? "Percentual em carteira própria" : "Share in self-custody"} value={formatPercent(selfCustodyShare, locale)} />
-            <ResultCard label={copy.diversificationLevel} value={`${diversificationScore}/100`} />
+            <ResultCard label={copy.internationalShare} value={shareText(internationalShare)} />
+            <ResultCard label={copy.strongCurrencyShare} value={shareText(strongCurrencyShare)} />
+            <ResultCard label={copy.riskAssetsShare} value={shareText(riskAssetShare)} />
+            <ResultCard label={locale === "pt" ? "Percentual em bancos" : "Share in banks"} value={shareText(bankShare)} />
+            <ResultCard label={locale === "pt" ? "Percentual em corretoras" : "Share in brokers"} value={shareText(brokerShare)} />
+            <ResultCard label={locale === "pt" ? "Percentual em exchanges" : "Share in exchanges"} value={shareText(exchangeShare)} />
+            <ResultCard label={locale === "pt" ? "Percentual em corretoras Forex" : "Share in Forex brokers"} value={shareText(forexBrokerShare)} />
+            <ResultCard label={locale === "pt" ? "Percentual em carteira própria" : "Share in self-custody"} value={shareText(selfCustodyShare)} />
+            <ResultCard label={copy.diversificationLevel} value={total > 0 ? `${diversificationScore}/100` : copy.noData} />
             <ResultCard
               label={copy.varejoClassification}
-              value={copy.levelNames[levelKey]}
+              value={total > 0 ? copy.levelNames[levelKey] : copy.noData}
               description={copy.levelDescriptions[levelKey]}
               tone={levelKey === "harpia" ? "green" : levelKey === "lobo" ? "gold" : "red"}
             />
@@ -1317,6 +1346,7 @@ export default function PortfolioXRayPage() {
         </div>
       </section>
 
+      {total > 0 && <>
       <section className="px-5 py-12 md:px-8">
         <div className="mx-auto max-w-7xl">
           <p className="text-xs font-black uppercase tracking-[0.28em] text-gold">{copy.chartsTitle}</p>
@@ -1326,7 +1356,7 @@ export default function PortfolioXRayPage() {
               <DonutChart data={assetChartData} total={total} locale={locale} />
             </InstitutionalChartFrame>
             <InstitutionalChartFrame title={copy.byCountry}>
-              <Bars data={countryChartData} total={total} locale={locale} currency={topCurrency?.[0] ?? (locale === "pt" ? "BRL" : "USD")} />
+              <Bars data={countryChartData} total={total} locale={locale} currency={referenceCurrency} />
             </InstitutionalChartFrame>
             <InstitutionalChartFrame title={copy.byCurrency}>
               <Bars data={currencyChartData} total={total} locale={locale} />
@@ -1422,7 +1452,7 @@ export default function PortfolioXRayPage() {
               </div>
               <div className="flex items-center justify-between border border-white/10 px-4 py-3 text-sm text-paper/74">
                 <span>{copy.globalVision}</span>
-                <span className="font-black text-paper">{formatPercent(internationalShare, locale)}</span>
+                <span className="font-black text-paper">{shareText(internationalShare)}</span>
               </div>
               <div className="flex items-center justify-between border border-white/10 px-4 py-3 text-sm text-paper/74">
                 <span>{copy.localDependency}</span>
@@ -1466,6 +1496,8 @@ export default function PortfolioXRayPage() {
           </div>
         </div>
       </section>
+
+      </>}
 
       <section className="px-5 pb-12 pt-8 md:px-8 md:pb-16">
         <div className="mx-auto max-w-7xl border border-gold/18 bg-white/[0.03] p-6 shadow-[0_0_80px_rgba(198,153,74,0.06)] md:p-8">

@@ -1,6 +1,8 @@
 ﻿"use client";
 
 import { useMemo, useState } from "react";
+import { EditorialCardIllustration } from "../../../src/components/EditorialCardIllustration";
+import { forexPairs, modeledLot, pipPerLot, positive, type ForexPair } from "./forexMath";
 import { motion } from "framer-motion";
 import {
   FreeChannelCTA,
@@ -157,22 +159,7 @@ const defaultCurrencyByLocale: Record<Locale, Currency> = {
   ko: "KRW",
 };
 
-const usdRateByCurrency: Record<Currency, number> = {
-  USD: 1,
-  BRL: 5.45,
-  EUR: 0.92,
-  GBP: 0.78,
-  JPY: 156,
-  KRW: 1370,
-  INR: 83,
-  TRY: 32,
-  IDR: 16200,
-  VND: 25400,
-  THB: 36.5,
-  RUB: 90,
-  PKR: 278,
-  BDT: 117,
-};
+
 
 const currencies: Currency[] = ["USD", "BRL", "EUR", "GBP", "JPY", "KRW", "INR", "TRY", "IDR", "VND", "THB", "RUB", "PKR", "BDT"];
 const lotColumns = [0.01, 0.05, 0.1, 0.2, 0.3, 0.5, 1];
@@ -421,7 +408,7 @@ const copyByLocale: Partial<Record<Locale, ToolCopy>> = {
 };
 
 function formatMoney(value: number, currency: Currency, locale: Locale) {
-  if (!Number.isFinite(value)) return `${currencySymbols[currency]} 0`;
+  if (!Number.isFinite(value)) return "—";
   return new Intl.NumberFormat(localeMap[locale] ?? "en-US", {
     style: "currency",
     currency,
@@ -430,7 +417,7 @@ function formatMoney(value: number, currency: Currency, locale: Locale) {
 }
 
 function formatNumber(value: number, locale: Locale, digits = 2) {
-  if (!Number.isFinite(value)) return "0";
+  if (!Number.isFinite(value)) return "—";
   return new Intl.NumberFormat(localeMap[locale] ?? "en-US", {
     maximumFractionDigits: digits,
     minimumFractionDigits: digits,
@@ -485,14 +472,19 @@ export default function ForexCalculatorPage() {
   const [basePips, setBasePips] = useState(100);
   const [riskTarget, setRiskTarget] = useState(1);
   const [accountCurrency, setAccountCurrency] = useState<Currency>(defaultCurrencyByLocale[locale] ?? "USD");
-  const [dollarRate, setDollarRate] = useState(usdRateByCurrency[defaultCurrencyByLocale[locale] ?? "USD"]);
-  const [targetRate, setTargetRate] = useState(usdRateByCurrency[defaultCurrencyByLocale[locale] ?? "USD"]);
+  const [pair, setPair] = useState<ForexPair>("EUR/USD");
+  const [units, setUnits] = useState(100_000);
+  const [quoteRate, setQuoteRate] = useState(0);
+  const quote = forexPairs[pair].quote;
+  const perLot = pipPerLot(pair, accountCurrency, quoteRate, units);
+  const [targetRate, setTargetRate] = useState(0);
   const [dailyGoal, setDailyGoal] = useState(50);
   const [tradingDays, setTradingDays] = useState(20);
   const [objectiveCapital, setObjectiveCapital] = useState(1000);
   const [objectiveCapitalDraft, setObjectiveCapitalDraft] = useState("1000");
   const [monthlyObjective, setMonthlyObjective] = useState(1000);
   const [objectiveStop, setObjectiveStop] = useState(100);
+  const [objectivePips, setObjectivePips] = useState(100);
   const [objectiveDays, setObjectiveDays] = useState(20);
   const [evolutionCapital, setEvolutionCapital] = useState(1000);
   const [evolutionCapitalDraft, setEvolutionCapitalDraft] = useState("1000");
@@ -503,38 +495,36 @@ export default function ForexCalculatorPage() {
 
   const calculations = useMemo(() => {
     const safeCapital = Math.max(capital, 0);
-    const safeLot = Math.max(lot, 0);
-    const safeStop = Math.max(stopPips, 0);
+    const safeLot = positive(lot);
+    const safeStop = positive(stopPips);
     const safeBasePips = Math.max(basePips, 0);
-    const safeDollarRate = Math.max(dollarRate, 0.0001);
-    const pipValue = safeLot * 10 * safeDollarRate;
+    const pipValue = safeLot * perLot;
     const operationRisk = pipValue * safeStop;
-    const operationRiskPercent = safeCapital > 0 ? (operationRisk / safeCapital) * 100 : 0;
+    const operationRiskPercent = (operationRisk / positive(safeCapital)) * 100;
     const resultBase = pipValue * safeBasePips;
     const result500 = pipValue * 500;
     const result1000 = pipValue * 1000;
     const impactBase = safeCapital > 0 ? (resultBase / safeCapital) * 100 : 0;
-    const recommendedLot = safeStop > 0 ? (safeCapital * (riskTarget / 100)) / (safeStop * 10 * safeDollarRate) : 0;
-    const pipsToDouble = pipValue > 0 ? safeCapital / pipValue : 0;
+    const recommendedLot = modeledLot(safeCapital, riskTarget, safeStop, perLot);
+    const pipsToDouble = positive(safeCapital) / positive(pipValue);
     const pipsToZero = pipsToDouble;
-    const wrongTradesToZero = operationRisk > 0 ? safeCapital / operationRisk : 0;
-    const wrongTradesToDrawdown = operationRisk > 0 ? (safeCapital * 0.7) / operationRisk : 0;
+    const wrongTradesToZero = positive(safeCapital) / positive(operationRisk);
+    const wrongTradesToDrawdown = (positive(safeCapital) * 0.7) / positive(operationRisk);
     const riskLevel = classifyRisk(operationRiskPercent);
-    const dailyLocal = dailyGoal * targetRate;
+    const usdConversion = accountCurrency === "USD" ? 1 : positive(targetRate);
+    const dailyLocal = Math.max(0, dailyGoal) * usdConversion;
     const monthlyLocal = dailyLocal * tradingDays;
     const yearlyLocal = monthlyLocal * 12;
     const monthlyObjectiveLocal = monthlyObjective;
-    const objectiveDailyLocal = objectiveDays > 0 ? monthlyObjectiveLocal / objectiveDays : 0;
-    const objectivePipsPerDay = safeDollarRate > 0 && objectiveDays > 0 ? objectiveDailyLocal / (10 * safeDollarRate) : 0;
-    const objectiveRequiredLot = objectiveDays > 0 && objectiveStop > 0
-      ? objectiveDailyLocal / objectiveStop / 10 / safeDollarRate
-      : 0;
-    const objectiveRiskMoney = objectiveRequiredLot * 10 * safeDollarRate * objectiveStop;
-    const objectiveRisk = objectiveCapital > 0 ? (objectiveRiskMoney / objectiveCapital) * 100 : 0;
+    const objectiveDailyLocal = Number.isInteger(objectiveDays) && objectiveDays <= 31 ? Math.max(0, monthlyObjectiveLocal) / positive(objectiveDays) : Number.NaN;
+    const objectivePipsPerDay = objectiveDailyLocal / positive(perLot);
+    const objectiveRequiredLot = objectiveDays > 0 ? objectiveDailyLocal / positive(objectivePips) / positive(perLot) : Number.NaN;
+    const objectiveRiskMoney = objectiveRequiredLot * perLot * positive(objectiveStop);
+    const objectiveRisk = (objectiveRiskMoney / positive(objectiveCapital)) * 100;
     const suggestedCapitalHarpia = objectiveRiskMoney / 0.003;
     const suggestedCapitalLobo = objectiveRiskMoney / 0.01;
     const suggestedCapitalFormiga = objectiveRiskMoney / 0.03;
-    const evolutionMonthly = evolutionDailyTarget * targetRate * evolutionDays;
+    const evolutionMonthly = Math.max(0, evolutionDailyTarget) * usdConversion * evolutionDays;
 
     return {
       pipValue,
@@ -561,12 +551,12 @@ export default function ForexCalculatorPage() {
       suggestedCapitalFormiga,
       evolutionMonthly,
     };
-  }, [capital, lot, stopPips, basePips, dollarRate, riskTarget, dailyGoal, tradingDays, targetRate, monthlyObjective, objectiveStop, objectiveCapital, objectiveDays, evolutionDailyTarget, evolutionDays]);
+  }, [capital, lot, stopPips, basePips, perLot, accountCurrency, riskTarget, dailyGoal, tradingDays, targetRate, monthlyObjective, objectiveStop, objectivePips, objectiveCapital, objectiveDays, evolutionDailyTarget, evolutionDays]);
 
   function updateCurrency(nextCurrency: Currency) {
     setAccountCurrency(nextCurrency);
-    setDollarRate(usdRateByCurrency[nextCurrency]);
-    setTargetRate(usdRateByCurrency[nextCurrency]);
+    setQuoteRate(0);
+    setTargetRate(0);
     setCapitalDraft(formatMoney(capital, nextCurrency, locale));
     setObjectiveCapitalDraft(formatMoney(objectiveCapital, nextCurrency, locale));
     setEvolutionCapitalDraft(formatMoney(evolutionCapital, nextCurrency, locale));
@@ -648,6 +638,7 @@ export default function ForexCalculatorPage() {
         <div className="mx-auto mt-8 grid max-w-7xl gap-5 lg:grid-cols-3">
           {copy.cards.map((card, index) => (
             <div key={card.title} className="border border-gold/16 bg-paper/[0.025] p-5">
+              <EditorialCardIllustration name={(["formiga", "lobo", "analysis"] as const)[index % 3]} compact />
               <span className="text-xs font-black text-gold">0{index + 1}</span>
               <h3 className="mt-4 font-serif text-2xl tracking-[-0.04em] text-paper">{card.title}</h3>
               <p className="mt-3 text-sm leading-6 text-paper/62">{card.text}</p>
@@ -725,6 +716,19 @@ export default function ForexCalculatorPage() {
                   ))}
                 </select>
               </Field>
+              <Field label={locale === "pt" ? "Par de moedas" : "Currency pair"} help={`1 pip = ${forexPairs[pair].pip} ${quote}`}>
+                <select value={pair} onChange={event => { setPair(event.target.value as ForexPair); setQuoteRate(0); }} className="w-full border border-gold/20 bg-ink px-4 py-3 text-sm font-bold text-paper">
+                  {Object.keys(forexPairs).map(item => <option key={item} value={item}>{item}</option>)}
+                </select>
+              </Field>
+              <Field label={locale === "pt" ? "Unidades por lote" : "Units per lot"} help={locale === "pt" ? "Confira o tamanho de contrato na corretora. Apenas pares Forex; não se aplica a ouro, índices, petróleo ou cripto." : "Check the contract size with your broker. FX pairs only; this does not apply to gold, indices, oil or crypto."}>
+                <NumberInput value={units} min={1} onChange={setUnits} />
+              </Field>
+              {quote !== accountCurrency && (
+                <Field label={`${quote} → ${accountCurrency}`} help={locale === "pt" ? `Informe quantas unidades de ${accountCurrency} equivalem a 1 ${quote}. Se tiver a taxa inversa, divida 1 por ela. Sem cotação automática.` : `Enter ${accountCurrency} per 1 ${quote}. If your rate is reversed, take its reciprocal. No live rate is applied.`}>
+                  <NumberInput value={quoteRate} min={0} step={0.00000001} onChange={setQuoteRate} />
+                </Field>
+              )}
               <Field label={copy.labels.lotSize} help={copy.helps.lot}>
                 <div className="flex gap-2">
                   <button
@@ -764,6 +768,7 @@ export default function ForexCalculatorPage() {
             </div>
             <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-paper/50">Base de cálculo fixa: 100 pips</p>
           </div>
+          <p className="mt-3 text-sm text-paper/70"><a className="underline" href="https://www.oanda.com/us-en/skills-and-insights/education/introduction-to-trading/basics/what-is-a-pip/" target="_blank" rel="noopener noreferrer">Fonte técnica / Technical source: OANDA</a></p>
         </div>
       </section>
 
@@ -779,7 +784,7 @@ export default function ForexCalculatorPage() {
         </thead>
         <tbody>
           {pipValueLots.map((lotColumn) => {
-            const pipValue = lotColumn * 10 * dollarRate;
+            const pipValue = lotColumn * perLot;
             return (
               <tr key={lotColumn} className="border-t border-gold/10">
                 <Td>{lotColumn.toFixed(2)}</Td>
@@ -802,8 +807,8 @@ export default function ForexCalculatorPage() {
             ))}
             <div className={`border bg-paper/[0.035] p-5 ${resultTone(calculations.riskLevel)}`}>
               <p className="text-[10px] font-black uppercase tracking-[0.22em] text-gold">{copy.results.classification}</p>
-              <p className="mt-3 text-3xl font-black text-paper">{activeLevel.label}</p>
-              <p className="mt-3 text-sm leading-6 text-paper/64">{activeLevel.text}</p>
+              <p className="mt-3 text-3xl font-black text-paper">{Number.isFinite(calculations.operationRiskPercent) ? activeLevel.label : "—"}</p>
+              <p className="mt-3 text-sm leading-6 text-paper/64">{Number.isFinite(calculations.operationRiskPercent) ? activeLevel.text : "Preencha o capital, o lote, o stop e a conversão, quando necessária."}</p>
             </div>
           </div>
         </div>
@@ -833,9 +838,9 @@ export default function ForexCalculatorPage() {
         </thead>
         <tbody>
           {simulatorLots.map((lotColumn) => {
-            const pipValue = lotColumn * 10 * dollarRate;
+            const pipValue = lotColumn * perLot;
             const riskMoney = pipValue * stopPips;
-            const riskPct = capital > 0 ? (riskMoney / capital) * 100 : 0;
+            const riskPct = (riskMoney / positive(capital)) * 100;
             const level = classifyRisk(riskPct);
             return (
               <tr key={lotColumn} className="border-t border-gold/10">
@@ -906,6 +911,9 @@ export default function ForexCalculatorPage() {
             <Field label="Meta mensal desejada" help="Valor na moeda da conta que você deseja buscar no mês.">
               <NumberInput value={monthlyObjective} min={0} onChange={setMonthlyObjective} />
             </Field>
+            <Field label="Pips favoráveis por dia (cenário)" help="Hipótese separada do stop; usada para dimensionar o lote da simulação.">
+              <NumberInput value={objectivePips} min={1} onChange={setObjectivePips} />
+            </Field>
             <Field label="Stop médio em pips" help="Distância média do stop usada para estimar risco.">
               <NumberInput value={objectiveStop} min={1} onChange={setObjectiveStop} />
             </Field>
@@ -915,7 +923,7 @@ export default function ForexCalculatorPage() {
             <ReadOnlyBox label="Moeda" value={accountCurrency} />
           </div>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <ResultCard label="Pips por dia necessários" value={`${formatNumber(calculations.objectivePipsPerDay, locale, 0)} pips`} />
+            <ResultCard label="Pips por dia com 1 lote" value={`${formatNumber(calculations.objectivePipsPerDay, locale, 0)} pips`} />
             <ResultCard label="Lote necessário" value={formatNumber(calculations.objectiveRequiredLot, locale, 3)} />
             <ResultCard label="Risco estimado" value={`${formatNumber(calculations.objectiveRisk, locale)}%`} />
             <ResultCard label="Compatibilidade da meta" value={calculations.objectiveRisk > 1 ? "Agressiva" : "Equilibrada"} />
@@ -937,7 +945,7 @@ export default function ForexCalculatorPage() {
               description="Referência agressiva: risco aproximado de 3,00% por operação."
             />
           </div>
-          {calculations.objectiveRisk > 1 ? (
+          {!Number.isFinite(calculations.objectiveRisk) ? null : calculations.objectiveRisk > 1 ? (
             <div className="mt-6 border border-fall/35 bg-fall/[0.08] p-4 text-sm leading-6 text-paper/72">
               A meta informada pode exigir risco elevado para o capital atual. Considere reduzir a meta, aumentar o capital ou diminuir a exposição.
             </div>
@@ -1051,7 +1059,7 @@ export default function ForexCalculatorPage() {
               </Field>
               <ReadOnlyBox label="Moeda da conta" value={accountCurrency} />
               <Field label="Cotação USD para moeda da conta" help={copy.helps.targetRate}>
-                <NumberInput value={targetRate} step={0.01} min={0.0001} onChange={setTargetRate} />
+                {accountCurrency === "USD" ? <p>1 USD = 1 USD</p> : <NumberInput value={targetRate} step={0.00000001} min={0} onChange={setTargetRate} />}
               </Field>
             </div>
           </div>
@@ -1078,7 +1086,7 @@ export default function ForexCalculatorPage() {
             <tr key={pips} className="border-t border-gold/10">
               <Td>{formatNumber(pips, locale, 0)}</Td>
               {lotColumns.map((lotColumn) => (
-                <Td key={`${pips}-${lotColumn}`}>{formatMoney(pips * lotColumn * 10 * dollarRate, accountCurrency, locale)}</Td>
+                <Td key={`${pips}-${lotColumn}`}>{formatMoney(pips * lotColumn * perLot, accountCurrency, locale)}</Td>
               ))}
             </tr>
           ))}
@@ -1097,7 +1105,7 @@ export default function ForexCalculatorPage() {
             <tr key={pips} className="border-t border-gold/10">
               <Td>{formatNumber(pips, locale, 0)}</Td>
               {lotColumns.map((lotColumn) => (
-                <Td key={`${pips}-${lotColumn}`}>{formatMoney(pips * lotColumn * 10 * dollarRate, accountCurrency, locale)}</Td>
+                <Td key={`${pips}-${lotColumn}`}>{formatMoney(pips * lotColumn * perLot, accountCurrency, locale)}</Td>
               ))}
             </tr>
           ))}

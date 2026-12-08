@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   SiteChrome,
@@ -8,6 +8,8 @@ import {
   fadeUp,
   useSiteLocale,
 } from "../../../src/components/SiteSections";
+import { EditorialCardIllustration, type CardIllustration } from "../../../src/components/EditorialCardIllustration";
+import { annualRateLimits, calculateYear, clampFinite, inflationLimits, moneyLimit, monthlyFactors, realAnnualRate, retirementPlan, safeAnnualPercent, safeInflationPercent, yearsLimit, type ContributionTiming } from "./compoundMath";
 import { fxproButtonLabels, fxproLinks } from "../../../src/data/fxproLinks";
 import type { Locale } from "../../../src/i18n";
 
@@ -120,6 +122,52 @@ const usdRateByCurrency: Record<Currency, number> = {
   JPY: 155,
   KRW: 1370,
 };
+
+const howIllustrations: CardIllustration[] = ["allocation", "formiga", "analysis", "legacy", "institutions"];
+const modelCopy = {
+  pt: {
+    timing: "Quando o aporte entra", start: "No início do mês", end: "No fim do mês",
+    method: "A taxa anual efetiva é convertida para o mês por (1 + taxa anual)^(1/12) − 1. Aportes de início de mês rendem desde aquele mês. Na comparação simples, só o valor inicial rende, sem reinvestimento.",
+    limits: "Taxa anual: −99% a 100%. Inflação anual: −90% a 100%. Valores fora das faixas são ajustados na simulação.",
+    limitApplied: "Há valores fora da faixa: o resultado usa o limite mais próximo.",
+    source: "Metodologia de depósitos regulares (Banco Central)",
+    retirement: "Os valores de aposentadoria estão em poder de compra de hoje. As retiradas ocorrem no fim do mês e a taxa mensal real é calculada após a inflação. A simulação pressupõe taxas constantes, não é uma previsão de renda.",
+    drawdownRequired: "Patrimônio para o prazo de retirada", incomeRequired: "Patrimônio para preservar o principal",
+    noPositiveYield: "Sem renda real com essa taxa", noIncomeNeeded: "Sem retirada mensal", notPreserved: "Com esses dados, a renda solicitada não é coberta sem consumir poder de compra do principal.", preserved: "Neste cenário de taxa constante, a renda é coberta sem consumir o principal em termos reais.",
+    lessThanYear: "Menos de 1 ano", capitalAlreadyZero: "Sem capital inicial",
+    fxLabel: "Taxa de câmbio usada",
+    fxReference: "Referência de câmbio ilustrativa até haver uma cotação válida. O mesmo câmbio é usado em todos os anos; não é uma projeção.",
+    fxMethod: "Câmbio fixo nesta simulação (moeda base por US$ 1); não é uma projeção.",
+  },
+  es: {
+    timing: "Momento del aporte", start: "Al inicio del mes", end: "Al final del mes",
+    method: "La tasa anual efectiva se convierte a mensual con (1 + tasa anual)^(1/12) − 1. Los aportes del inicio del mes rinden ese mes. Con interés simple solo rinde el capital inicial, sin reinvertir.",
+    limits: "Tasa anual: −99% a 100%. Inflación anual: −90% a 100%. Los valores fuera de rango se ajustan en la simulación.",
+    limitApplied: "Hay valores fuera de rango; el resultado usa el límite más cercano.",
+    source: "Metodología de aportes periódicos (Banco Central de Brasil)",
+    retirement: "Los valores están en poder adquisitivo de hoy. Los retiros se hacen al final del mes y la tasa mensual real descuenta la inflación. Las tasas son constantes en el modelo, no es un pronóstico.",
+    drawdownRequired: "Patrimonio necesario para el período", incomeRequired: "Patrimonio para preservar el principal",
+    noPositiveYield: "Sin renta real a esta tasa", noIncomeNeeded: "Sin retiros mensuales", notPreserved: "Los datos no cubren la renta deseada sin reducir el poder adquisitivo del principal.", preserved: "Con esta tasa constante, la renta se cubre sin consumir el principal en términos reales.",
+    lessThanYear: "Menos de 1 año", capitalAlreadyZero: "Sin capital inicial",
+    fxLabel: "Tipo de cambio usado",
+    fxReference: "Referencia de cambio ilustrativa hasta contar con una cotización válida. Se usa el mismo cambio en todos los años; no es un pronóstico.",
+    fxMethod: "Tipo de cambio fijo en esta simulación (moneda base por USD 1); no es un pronóstico.",
+  },
+  en: {
+    timing: "Contribution timing", start: "Start of the month", end: "End of the month",
+    method: "The effective annual rate is converted to a monthly rate by (1 + annual rate)^(1/12) − 1. Start-of-month deposits earn for that month. The simple comparison applies interest only to the initial principal, without reinvestment.",
+    limits: "Annual return: −99% to 100%. Annual inflation: −90% to 100%. Out-of-range values are limited in the estimate.",
+    limitApplied: "At least one input is out of range. The estimate uses the nearest limit.",
+    source: "Regular deposit methodology (Central Bank of Brazil)",
+    retirement: "Retirement values are in today's purchasing power. Withdrawals are taken at month end and the monthly real rate accounts for inflation. The model assumes constant rates and does not forecast income.",
+    drawdownRequired: "Capital required for the withdrawal period", incomeRequired: "Capital required to preserve principal",
+    noPositiveYield: "No real income at this rate", noIncomeNeeded: "No monthly withdrawals", notPreserved: "The requested income cannot be covered without losing purchasing power from principal under these inputs.", preserved: "At this constant rate, income is covered without consuming principal in real terms.",
+    lessThanYear: "Less than 1 year", capitalAlreadyZero: "No initial capital",
+    fxLabel: "Exchange rate used",
+    fxReference: "Illustrative exchange reference pending a valid quote. One exchange rate applies across all years; it is not a forecast.",
+    fxMethod: "The exchange rate (base currency per USD 1) is held constant in this model; it is not a forecast.",
+  },
+} as const;
 
 const binanceLink = "https://accounts.binance.com/register?ref=453580362";
 
@@ -512,7 +560,10 @@ function formatMoney(value: number, currency: Currency, locale: Locale) {
     ja: "ja-JP",
     ko: "ko-KR",
   };
-  return `${symbols[currency]} ${value.toLocaleString(localeMap[locale] ?? "en-US", { maximumFractionDigits: 2, minimumFractionDigits: 2 })}`;
+  const options: Intl.NumberFormatOptions = Math.abs(value) >= 1e12
+    ? { notation: "scientific", maximumFractionDigits: 3 }
+    : { maximumFractionDigits: 2, minimumFractionDigits: 2 };
+  return `${symbols[currency]} ${value.toLocaleString(localeMap[locale] ?? "en-US", options)}`;
 }
 
 function parseMoneyInput(value: string, locale: Locale) {
@@ -533,12 +584,15 @@ function parseMoneyInput(value: string, locale: Locale) {
     normalized = cleaned.replace(/[,.]/g, "");
   }
 
-  if (locale === "pt" && /^\d+\.\d{3}$/.test(cleaned)) {
-    normalized = cleaned.replaceAll(".", "");
+  const commaLocales: Locale[] = ["pt", "es", "fr", "de", "it", "pl", "tr", "id", "vi", "ru"];
+  const grouping = commaLocales.includes(locale) ? "." : ",";
+  if (!cleaned.includes(grouping === "." ? "," : ".") &&
+      /^-?\d{1,3}([,.]\d{3})+$/.test(cleaned) && cleaned.includes(grouping)) {
+    normalized = cleaned.replaceAll(grouping, "");
   }
 
   const parsed = Number(normalized);
-  return Number.isFinite(parsed) ? parsed : 0;
+  return clampFinite(parsed, 0, moneyLimit);
 }
 
 function parseRateInput(value: string) {
@@ -852,21 +906,9 @@ function getEnhancedLabels(locale: Locale) {
   return labels[locale === "pt" ? "pt" : locale === "hi" ? "hi" : "en"];
 }
 
-function calculateYear(initial: number, monthly: number, annualReturn: number, inflation: number, year: number) {
-  const months = year * 12;
-  const totalContributed = initial + monthly * months;
-  const simpleReturn = initial * annualReturn * year;
-  const simpleFinal = initial + monthly * months + simpleReturn;
-  const monthlyRate = Math.pow(1 + annualReturn, 1 / 12) - 1;
-  const futureInitial = initial * Math.pow(1 + monthlyRate, months);
-  const futureMonthly = monthlyRate === 0 ? monthly * months : monthly * ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate);
-  const compoundFinal = futureInitial + futureMonthly;
-  const realFinal = compoundFinal / Math.pow(1 + inflation, year);
-  return { year, totalContributed, simpleFinal, compoundFinal, realFinal };
-}
-
 function EvolutionChart({
   rows,
+  initial,
   currency,
   locale,
   copy,
@@ -876,6 +918,7 @@ function EvolutionChart({
   birthYear,
 }: {
   rows: ReturnType<typeof calculateYear>[];
+  initial: number;
   currency: Currency;
   locale: Locale;
   copy: CompoundCopy;
@@ -895,24 +938,27 @@ function EvolutionChart({
     { label: copy.levels.lobo.name, value: levelToLocal(600_000) },
     { label: copy.levels.harpia.name, value: levelToLocal(10_000_000) },
   ];
-  const maxCalculated = Math.max(...rows.flatMap((row) => [row.simpleFinal, row.compoundFinal, row.realFinal, row.totalContributed]), 1);
+  const chartRows = [{ year: 0, totalContributed: initial, simpleFinal: initial, compoundFinal: initial, realFinal: initial }, ...rows];
+  const maxCalculated = Math.max(...chartRows.flatMap((row) => [row.simpleFinal, row.compoundFinal, row.realFinal, row.totalContributed]), 1);
+  const minValue = visibleSeries.simple ? Math.min(0, ...chartRows.map(row => row.simpleFinal)) * 1.1 : 0;
   const maxValue = maxCalculated * 1.16;
   const visibleMilestones = milestones.filter((milestone) => milestone.value <= maxValue && milestone.value >= maxValue * 0.04);
   const hiddenMilestones = milestones.filter((milestone) => !visibleMilestones.includes(milestone));
   const interval = rows.length <= 10 ? 1 : rows.length <= 30 ? 2 : 5;
   const displayRows = rows.filter((row) => row.year === 1 || row.year === rows.length || row.year % interval === 0);
-  const x = (index: number) => padding + (index / Math.max(rows.length - 1, 1)) * (width - padding * 2);
-  const xForYear = (year: number) => padding + ((year - 1) / Math.max(rows.length - 1, 1)) * (width - padding * 2);
-  const y = (value: number) => height - padding - (value / maxValue) * (height - padding * 2);
-  const simplePath = rows.map((row, index) => `${index === 0 ? "M" : "L"} ${x(index)} ${y(row.simpleFinal)}`).join(" ");
-  const compoundPath = rows.map((row, index) => `${index === 0 ? "M" : "L"} ${x(index)} ${y(row.compoundFinal)}`).join(" ");
-  const realPath = rows.map((row, index) => `${index === 0 ? "M" : "L"} ${x(index)} ${y(row.realFinal)}`).join(" ");
+  const xForYear = (year: number) => padding + (year / Math.max(rows.length, 1)) * (width - padding * 2);
+  const y = (value: number) => height - padding - ((value - minValue) / (maxValue - minValue)) * (height - padding * 2);
+  const barY = (value: number) => Math.min(y(0), y(value));
+  const barHeight = (value: number) => Math.abs(y(0) - y(value));
+  const simplePath = chartRows.map(row => `${row.year === 0 ? "M" : "L"} ${xForYear(row.year)} ${y(row.simpleFinal)}`).join(" ");
+  const compoundPath = chartRows.map(row => `${row.year === 0 ? "M" : "L"} ${xForYear(row.year)} ${y(row.compoundFinal)}`).join(" ");
+  const realPath = chartRows.map(row => `${row.year === 0 ? "M" : "L"} ${xForYear(row.year)} ${y(row.realFinal)}`).join(" ");
   const toggleSeries = (key: keyof typeof visibleSeries) => {
     setVisibleSeries((current) => ({ ...current, [key]: !current[key] }));
   };
   const barWidth = Math.max(8, Math.min(26, (width - padding * 2) / Math.max(displayRows.length, 1) / 4));
   const tickStep = rows.length <= 10 ? 1 : rows.length <= 25 ? 5 : rows.length <= 50 ? 10 : 15;
-  const xTicks = rows.filter((row) => row.year !== 1 && (row.year === rows.length || row.year % tickStep === 0));
+  const xTicks = rows.filter((row) => row.year === rows.length || row.year % tickStep === 0);
   const final = rows[rows.length - 1];
   const tooltipForRow = (row: ReturnType<typeof calculateYear>) => {
     const projectedYear = startYear + row.year;
@@ -992,6 +1038,7 @@ function EvolutionChart({
         {[0, 1, 2, 3].map((line) => (
           <line key={line} x1={padding} x2={width - padding} y1={padding + line * 58} y2={padding + line * 58} stroke="rgba(255,255,255,0.06)" />
         ))}
+        <line x1={padding} x2={width - padding} y1={y(0)} y2={y(0)} stroke="currentColor" opacity=".28" />
         {renderYearTick(startYear, padding)}
         {xTicks.map((row) => renderYearTick(startYear + row.year, xForYear(row.year)))}
         {showMilestones && visibleMilestones.map((milestone) => {
@@ -1009,8 +1056,8 @@ function EvolutionChart({
             {visibleSeries.simple ? <path d={simplePath} fill="none" stroke="rgba(255,255,255,0.45)" strokeWidth="3" /> : null}
             {visibleSeries.compound ? <path d={compoundPath} fill="none" stroke="url(#compoundGradient)" strokeWidth="4" /> : null}
             {visibleSeries.real ? <path d={realPath} fill="none" stroke="#28d084" strokeWidth="3" strokeDasharray="7 7" /> : null}
-            {visibleSeries.compound && rows.map((row, index) => (
-              <circle key={row.year} cx={x(index)} cy={y(row.compoundFinal)} r="3.5" fill="#c99b3e">
+            {visibleSeries.compound && chartRows.map((row) => (
+              <circle key={row.year} cx={xForYear(row.year)} cy={y(row.compoundFinal)} r="3.5" fill="#c99b3e">
                 <title>{tooltipForRow(row)}</title>
               </circle>
             ))}
@@ -1020,10 +1067,10 @@ function EvolutionChart({
             const center = xForYear(row.year);
             return (
               <g key={row.year}>
-                {visibleSeries.simple ? <rect x={center - barWidth * 1.8} y={y(row.simpleFinal)} width={barWidth} height={height - padding - y(row.simpleFinal)} fill="rgba(255,255,255,0.35)"><title>{tooltipForRow(row)}</title></rect> : null}
-                <rect x={center - barWidth * 0.6} y={y(row.totalContributed)} width={barWidth} height={height - padding - y(row.totalContributed)} fill="rgba(255,255,255,0.18)"><title>{tooltipForRow(row)}</title></rect>
-                {visibleSeries.compound ? <rect x={center + barWidth * 0.6} y={y(row.compoundFinal)} width={barWidth} height={height - padding - y(row.compoundFinal)} fill="#c99b3e"><title>{tooltipForRow(row)}</title></rect> : null}
-                {visibleSeries.real ? <rect x={center + barWidth * 1.8} y={y(row.realFinal)} width={barWidth} height={height - padding - y(row.realFinal)} fill="#28d084"><title>{tooltipForRow(row)}</title></rect> : null}
+                {visibleSeries.simple ? <rect x={center - barWidth * 1.8} y={barY(row.simpleFinal)} width={barWidth} height={barHeight(row.simpleFinal)} fill="rgba(255,255,255,0.35)"><title>{tooltipForRow(row)}</title></rect> : null}
+                <rect x={center - barWidth * 0.6} y={barY(row.totalContributed)} width={barWidth} height={barHeight(row.totalContributed)} fill="rgba(255,255,255,0.18)"><title>{tooltipForRow(row)}</title></rect>
+                {visibleSeries.compound ? <rect x={center + barWidth * 0.6} y={barY(row.compoundFinal)} width={barWidth} height={barHeight(row.compoundFinal)} fill="#c99b3e"><title>{tooltipForRow(row)}</title></rect> : null}
+                {visibleSeries.real ? <rect x={center + barWidth * 1.8} y={barY(row.realFinal)} width={barWidth} height={barHeight(row.realFinal)} fill="#28d084"><title>{tooltipForRow(row)}</title></rect> : null}
               </g>
             );
           })
@@ -1148,14 +1195,14 @@ function RetirementChart({
           <line key={line} x1={padding} x2={width - padding} y1={padding + line * 50} y2={padding + line * 50} stroke="rgba(255,255,255,0.06)" />
         ))}
         <line x1={padding} x2={width - padding} y1={height - padding} y2={height - padding} stroke="rgba(255,255,255,0.16)" />
-        <path d={path} fill="none" stroke={capitalEndsYear ? "#ef4444" : "#28d084"} strokeWidth="4" />
+        <path d={path} fill="none" stroke={capitalEndsYear !== null ? "#ef4444" : "#28d084"} strokeWidth="4" />
         {rows.map((row, index) => (
-          <circle key={row.year} cx={x(index)} cy={y(row.wealth)} r="3" fill={capitalEndsYear ? "#ef4444" : "#28d084"}>
+          <circle key={row.year} cx={x(index)} cy={y(row.wealth)} r="3" fill={capitalEndsYear !== null ? "#ef4444" : "#28d084"}>
             <title>{`${copyByLocale[locale]?.tableHeaders?.[0] ?? "Year"}: ${startYear + row.year}${birthYear ? `\n${labels.age}: ${ageLabel(startYear + row.year - birthYear, labels)}` : ""}\n${labels.remainingWealth}: ${formatMoney(row.wealth, currency, locale)}`}</title>
           </circle>
         ))}
         {xTicks.map((row) => renderRetirementTick(row))}
-        {capitalEndsYear ? (
+        {capitalEndsYear !== null ? (
           <text x={width - padding} y={28} fill="#fca5a5" fontSize="12" textAnchor="end">
             {labels.capitalEnds}: {startYear + capitalEndsYear}{birthYear ? ` • ${labels.age}: ${ageLabel(startYear + capitalEndsYear - birthYear, labels)}` : ""}
           </text>
@@ -1176,19 +1223,23 @@ export default function CompoundInterestCalculatorPage() {
   const { locale, t, changeLocale } = useSiteLocale();
   const copy = copyByLocale[locale] ?? copyByLocale.en;
   const enhanced = getEnhancedLabels(locale);
+  const methodology = modelCopy[locale === "pt" || locale === "es" ? locale : "en"];
   const educationHref = locale === "hi" ? "/hi/education" : locale === "pt" ? "/educacao" : "/en/education";
   const globalAccountEyebrow = locale === "hi" ? "वैश्विक खाता" : locale === "pt" ? "Conta global" : "Global account";
   const currentYear = new Date().getFullYear();
-  const maxYears = Math.max(1, 2100 - currentYear);
+  const maxYears = Math.max(1, Math.min(yearsLimit, 2100 - currentYear));
   const defaultCurrency = defaultCurrencyByLocale[locale] ?? "USD";
   const [initial, setInitial] = useState(10000);
   const [monthly, setMonthly] = useState(1000);
   const [annualReturn, setAnnualReturn] = useState(8);
+  const [timing, setTiming] = useState<ContributionTiming>("end");
   const [inflation, setInflation] = useState(4);
   const [years, setYears] = useState(20);
   const [currency, setCurrency] = useState<Currency>(defaultCurrency);
   const [dollarRate, setDollarRate] = useState(usdRateByCurrency[defaultCurrency]);
   const [dollarRateDisplay, setDollarRateDisplay] = useState(String(usdRateByCurrency[defaultCurrency]));
+  const manualRateCurrency = useRef<Currency | null>(null);
+  const [dollarRateSource, setDollarRateSource] = useState<"reference" | "quote" | "manual">("reference");
   const [birthYearInput, setBirthYearInput] = useState("");
   const [retirementBirthYearInput, setRetirementBirthYearInput] = useState("");
   const [retirementWealth, setRetirementWealth] = useState(1_000_000);
@@ -1207,6 +1258,8 @@ export default function CompoundInterestCalculatorPage() {
   useEffect(() => {
     setDollarRate(usdRateByCurrency[currency]);
     setDollarRateDisplay(String(usdRateByCurrency[currency]));
+    manualRateCurrency.current = null;
+    setDollarRateSource("reference");
   }, [currency]);
 
   useEffect(() => {
@@ -1220,9 +1273,10 @@ export default function CompoundInterestCalculatorPage() {
       .then((response) => response.json())
       .then((data) => {
         const bid = Number(data?.[`USD${currency}`]?.bid);
-        if (active && Number.isFinite(bid) && bid > 0) {
+        if (active && manualRateCurrency.current !== currency && Number.isFinite(bid) && bid > 0) {
           setDollarRate(bid);
           setDollarRateDisplay(String(bid));
+          setDollarRateSource("quote");
         }
       })
       .catch(() => undefined);
@@ -1231,10 +1285,16 @@ export default function CompoundInterestCalculatorPage() {
     };
   }, [currency]);
 
+  const effectiveAnnual = safeAnnualPercent(annualReturn);
+  const effectiveInflation = safeInflationPercent(inflation);
+  const effectiveRetirementReturn = safeAnnualPercent(retirementReturn);
+  const effectiveRetirementInflation = safeInflationPercent(retirementInflation);
+  const outOfRange = effectiveAnnual !== annualReturn || effectiveInflation !== inflation;
+  const retirementOutOfRange = effectiveRetirementReturn !== retirementReturn || effectiveRetirementInflation !== retirementInflation;
   const rows = useMemo(() => {
-    const safeYears = Math.max(1, Math.min(maxYears, Math.round(years || 1)));
-    return Array.from({ length: safeYears }, (_, index) => calculateYear(initial, monthly, annualReturn / 100, inflation / 100, index + 1));
-  }, [initial, monthly, annualReturn, inflation, years, maxYears]);
+    const safeYears = Math.round(clampFinite(years, 1, maxYears, 1));
+    return Array.from({ length: safeYears }, (_, index) => calculateYear(initial, monthly, effectiveAnnual / 100, effectiveInflation / 100, index + 1, timing));
+  }, [initial, monthly, effectiveAnnual, effectiveInflation, years, maxYears, timing]);
   const safeSimulationYears = rows.length;
   const safeWithdrawalYears = Math.max(1, Math.min(maxYears, Math.round(withdrawalYears || 1)));
   const birthYear = parseBirthYear(birthYearInput, currentYear);
@@ -1251,56 +1311,37 @@ export default function CompoundInterestCalculatorPage() {
   const realUsdFinal = currency === "USD" ? result.realFinal : result.realFinal / Math.max(dollarRate, 0.01);
   const levelKey = getLevel(usdFinal);
   const level = copy.levels[levelKey];
-  const realAnnualReturn = ((1 + annualReturn / 100) / (1 + inflation / 100) - 1) * 100;
+  const realAnnualReturn = realAnnualRate(effectiveAnnual / 100, effectiveInflation / 100) * 100;
   const purchasingLoss = Math.max(0, result.compoundFinal - result.realFinal);
   const nextTargetUsd = levelKey === "formiga" ? 600_000 : levelKey === "lobo" ? 10_000_000 : null;
   const nextLevelKey: WealthLevel | null = levelKey === "formiga" ? "lobo" : levelKey === "lobo" ? "harpia" : null;
   const nextTargetLocal = nextTargetUsd === null ? null : currency === "USD" ? nextTargetUsd : nextTargetUsd * Math.max(dollarRate, 0.01);
   const months = Math.max(1, safeSimulationYears * 12);
-  const monthlyRate = Math.pow(1 + annualReturn / 100, 1 / 12) - 1;
-  const growthFactor = Math.pow(1 + monthlyRate, months);
-  const annuityFactor = monthlyRate === 0 ? months : (growthFactor - 1) / monthlyRate;
+  const { growth: growthFactor, annuity: annuityFactor } = monthlyFactors(effectiveAnnual / 100, months, timing);
   const targetGapLocal = nextTargetLocal === null ? 0 : Math.max(0, nextTargetLocal - result.compoundFinal);
   const requiredMonthly = nextTargetLocal === null ? null : (nextTargetLocal - initial * growthFactor) / annuityFactor;
   const monthlyFuture = monthly * annuityFactor;
   const requiredInitial = nextTargetLocal === null ? null : (nextTargetLocal - monthlyFuture) / growthFactor;
   const loboCrossYear = rows.find((row) => (currency === "USD" ? row.compoundFinal : row.compoundFinal / Math.max(dollarRate, 0.01)) > 600_000)?.year;
   const harpiaCrossYear = rows.find((row) => (currency === "USD" ? row.compoundFinal : row.compoundFinal / Math.max(dollarRate, 0.01)) > 10_000_000)?.year;
-  const retirementRealReturn = ((1 + retirementReturn / 100) / (1 + retirementInflation / 100) - 1);
-  const safeRetirementReturn = Math.max(retirementRealReturn, 0.0001);
-  const neededRetirementWealth = retirementIncome * 12 / safeRetirementReturn;
-  const retirementMonthlyRate = Math.pow(1 + safeRetirementReturn, 1 / 12) - 1;
-  const withdrawalMonths = Math.max(1, safeWithdrawalYears * 12);
-  const generatedMonthlyIncome = retirementWealth * safeRetirementReturn / 12;
+  const retirement = useMemo(() => retirementPlan(retirementWealth, retirementIncome, effectiveRetirementReturn / 100, effectiveRetirementInflation / 100, safeWithdrawalYears),
+    [retirementWealth, retirementIncome, effectiveRetirementReturn, effectiveRetirementInflation, safeWithdrawalYears]);
+  const retirementRealReturn = retirement.annualReal;
+  const isIncomeStrategy = retirementStrategy === "income";
+  const neededRetirementWealth = isIncomeStrategy ? retirement.yieldOnlyRequired : retirement.drawdownRequired;
+  const generatedMonthlyIncome = retirement.yieldOnly;
   const monthlyIncomeGap = generatedMonthlyIncome - retirementIncome;
-  const monthlyCapacityForPeriod = retirementMonthlyRate === 0
-    ? retirementWealth / withdrawalMonths
-    : retirementWealth * retirementMonthlyRate / (1 - Math.pow(1 + retirementMonthlyRate, -withdrawalMonths));
-  const durationMonths = retirementIncome <= retirementWealth * retirementMonthlyRate
-    ? Infinity
-    : Math.log(retirementIncome / (retirementIncome - retirementWealth * retirementMonthlyRate)) / Math.log(1 + retirementMonthlyRate);
   const retirementLevelUsd = currency === "USD" ? retirementWealth : retirementWealth / Math.max(dollarRate, 0.01);
   const retirementLevelKey = getLevel(retirementLevelUsd);
   const retirementLevel = copy.levels[retirementLevelKey];
-  const retirementSustains = retirementStrategy === "income"
-    ? retirementWealth >= neededRetirementWealth
-    : monthlyCapacityForPeriod >= retirementIncome;
-  const durationLabel = retirementStrategy === "income"
-    ? (retirementWealth >= neededRetirementWealth ? "∞" : enhanced.notReached)
-    : `${Math.floor(durationMonths / 12).toLocaleString(copy.lang)} ${enhanced.yearsSuffix}`;
-  const retirementProjectionRows = useMemo(() => {
-    const yearlyRows: { year: number; wealth: number }[] = [];
-    let wealth = retirementWealth;
-    const maxProjectionYears = safeWithdrawalYears;
-    for (let year = 0; year <= maxProjectionYears; year += 1) {
-      yearlyRows.push({ year, wealth: Math.max(0, wealth) });
-      for (let month = 0; month < 12; month += 1) {
-        wealth = wealth * (1 + retirementMonthlyRate) - retirementIncome;
-      }
-    }
-    return yearlyRows;
-  }, [retirementWealth, safeWithdrawalYears, retirementMonthlyRate, retirementIncome]);
-  const capitalEndsYear = retirementProjectionRows.find((row) => row.year > 0 && row.wealth <= 0)?.year ?? null;
+  const retirementSustains = isIncomeStrategy ? retirement.preservesCapital : retirement.lastsHorizon;
+  const durationLabel = retirementIncome === 0 ? methodology.noIncomeNeeded : isIncomeStrategy
+    ? (retirementSustains ? "∞" : enhanced.notReached)
+    : retirement.durationMonths === Infinity ? "∞"
+    : retirement.durationMonths < 12 ? methodology.lessThanYear
+    : `${Math.floor(retirement.durationMonths / 12).toLocaleString(copy.lang)} ${enhanced.yearsSuffix}`;
+  const retirementProjectionRows = retirement.rows;
+  const capitalEndsYear = retirement.capitalEndsYear;
 
   const resultCards = [
     ...(birthYear ? [
@@ -1308,8 +1349,8 @@ export default function CompoundInterestCalculatorPage() {
       [enhanced.finalProjectionAge, ageInYearLabel(finalProjectionAge ?? 0, finalProjectionYear, locale, enhanced)],
       [enhanced.finalYear, `${finalProjectionYear}`],
     ] : [[enhanced.finalYear, `${finalProjectionYear}`]]),
-    [enhanced.nominalReturn, `${annualReturn.toLocaleString(copy.lang, { maximumFractionDigits: 2 })}%`],
-    [enhanced.projectedInflation, `${inflation.toLocaleString(copy.lang, { maximumFractionDigits: 2 })}%`],
+    [enhanced.nominalReturn, `${effectiveAnnual.toLocaleString(copy.lang, { maximumFractionDigits: 2 })}%`],
+    [enhanced.projectedInflation, `${effectiveInflation.toLocaleString(copy.lang, { maximumFractionDigits: 2 })}%`],
     [enhanced.realReturn, `${realAnnualReturn.toLocaleString(copy.lang, { maximumFractionDigits: 2 })}%`],
     [copy.results.totalContributed, formatMoney(result.totalContributed, currency, locale)],
     [enhanced.nominalFinal, formatMoney(result.compoundFinal, currency, locale)],
@@ -1372,6 +1413,9 @@ export default function CompoundInterestCalculatorPage() {
                     {suffix ? <span className="pl-4 text-sm font-black text-gold">{suffix as string}</span> : null}
                     <input
                       type={type as string}
+                      min={label === copy.form.years ? 1 : label === enhanced.inflation ? inflationLimits.min : annualRateLimits.min}
+                      max={label === copy.form.years ? maxYears : annualRateLimits.max}
+                      step={label === copy.form.years ? 1 : "any"}
                       value={value as number}
                       onChange={(event) => (setter as (value: number) => void)(Number(event.target.value))}
                       className="w-full bg-transparent px-4 py-3 text-lg font-bold text-paper outline-none"
@@ -1380,6 +1424,13 @@ export default function CompoundInterestCalculatorPage() {
                   {label === enhanced.inflation ? <span className="mt-2 block text-xs leading-5 text-paper/[0.58]">{enhanced.inflationHelp}</span> : null}
                 </label>
               ))}
+              <label className="block">
+                <span className="text-[11px] font-black uppercase tracking-[0.16em] text-paper">{methodology.timing}</span>
+                <select value={timing} onChange={(event) => setTiming(event.target.value as ContributionTiming)} className="mt-2 w-full border border-gold/[0.18] bg-ink px-4 py-3 text-lg font-bold text-paper outline-none focus:border-gold">
+                  <option value="end">{methodology.end}</option>
+                  <option value="start">{methodology.start}</option>
+                </select>
+              </label>
               <label className="block">
                 <span className="text-[11px] font-black uppercase tracking-[0.16em] text-paper">{copy.form.currency}</span>
                 <select
@@ -1393,16 +1444,20 @@ export default function CompoundInterestCalculatorPage() {
                 </select>
               </label>
               <label className="block">
-                <span className="text-[11px] font-black uppercase tracking-[0.16em] text-paper">{copy.form.dollarRate}</span>
+                <span className="text-[11px] font-black uppercase tracking-[0.16em] text-paper">{methodology.fxLabel}</span>
                 <input
                   inputMode="decimal"
                   value={dollarRateDisplay}
                   onChange={(event) => {
                     setDollarRateDisplay(event.target.value);
-                    setDollarRate(parseRateInput(event.target.value));
+                    const entered = parseRateInput(event.target.value);
+                    manualRateCurrency.current = currency;
+                    setDollarRateSource(entered > 0 ? "manual" : "reference");
+                    setDollarRate(entered > 0 ? entered : usdRateByCurrency[currency]);
                   }}
                   onBlur={() => {
-                    const parsed = parseRateInput(dollarRateDisplay) || usdRateByCurrency[currency];
+                    const entered = parseRateInput(dollarRateDisplay);
+                    const parsed = entered > 0 ? entered : usdRateByCurrency[currency];
                     setDollarRate(parsed);
                     setDollarRateDisplay(parsed.toLocaleString(copy.lang, { maximumFractionDigits: 4, minimumFractionDigits: 2 }));
                   }}
@@ -1410,7 +1465,9 @@ export default function CompoundInterestCalculatorPage() {
                 />
               </label>
             </div>
-            <p className="mt-4 text-sm leading-6 text-paper/[0.58]">{copy.form.dollarHelp}</p>
+            <p className="mt-4 text-sm leading-6 text-paper/[0.68]">{currency !== "USD" && dollarRateSource === "reference" ? methodology.fxReference : methodology.fxMethod}</p>
+            <p className="mt-2 text-xs leading-5 text-paper/[0.62]">{methodology.limits}</p>
+            {outOfRange && <p role="status" className="mt-1 text-sm font-semibold text-gold">{methodology.limitApplied}</p>}
             <div className="mt-5 border border-gold/[0.14] bg-ink/[0.52] p-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
@@ -1491,7 +1548,7 @@ export default function CompoundInterestCalculatorPage() {
                     [enhanced.currentAge, ageLabel(currentAge ?? 0, enhanced)],
                     [enhanced.finalProjectionAge, ageInYearLabel(finalProjectionAge ?? 0, finalProjectionYear, locale, enhanced)],
                   ] : [[enhanced.finalYear, `${finalProjectionYear}`]]),
-                  [enhanced.nominalReturn, `${annualReturn.toLocaleString(copy.lang, { maximumFractionDigits: 2 })}%`],
+                  [enhanced.nominalReturn, `${effectiveAnnual.toLocaleString(copy.lang, { maximumFractionDigits: 2 })}%`],
                   [enhanced.realReturn, `${realAnnualReturn.toLocaleString(copy.lang, { maximumFractionDigits: 2 })}%`],
                 ].map(([label, value]) => (
                   <div key={label} className="border border-paper/[0.1] bg-ink/[0.42] p-3">
@@ -1503,20 +1560,20 @@ export default function CompoundInterestCalculatorPage() {
             </div>
             <label className="mt-6 block">
               <span className="text-[11px] font-black uppercase tracking-[0.16em] text-paper">
-                {copy.results.totalYears}: {years} {enhanced.yearsSuffix}
+                {copy.results.totalYears}: {safeSimulationYears} {enhanced.yearsSuffix}
               </span>
               <input
                 type="range"
                 min={1}
                 max={maxYears}
-                value={Math.min(years, maxYears)}
+                value={safeSimulationYears}
                 onChange={(event) => setYears(Number(event.target.value))}
                 className="mt-3 w-full accent-gold"
               />
-              <span className="mt-2 block text-xs text-paper/[0.55]">{enhanced.finalYear}: {currentYear + Math.min(years, maxYears)}</span>
+              <span className="mt-2 block text-xs text-paper/[0.55]">{enhanced.finalYear}: {currentYear + safeSimulationYears}</span>
             </label>
           </div>
-          <EvolutionChart rows={rows} currency={currency} locale={locale} copy={copy} dollarRate={dollarRate} labels={enhanced} startYear={currentYear} birthYear={birthYear} />
+          <EvolutionChart rows={rows} initial={initial} currency={currency} locale={locale} copy={copy} dollarRate={dollarRate} labels={enhanced} startYear={currentYear} birthYear={birthYear} />
           <div className="mt-4 border border-gold/[0.16] bg-paper/[0.035] p-4 text-sm leading-6 text-paper/[0.68]">
             <span className="font-bold text-gold">{enhanced.crossing}: </span>
             {loboCrossYear
@@ -1571,21 +1628,26 @@ export default function CompoundInterestCalculatorPage() {
           <div>
             <h2 className="font-serif text-4xl tracking-[-0.04em] md:text-5xl">{copy.how.title}</h2>
             <p className="mt-5 text-lg leading-8 text-paper/[0.72]">{copy.how.text}</p>
+            <p className="mt-4 text-sm leading-7 text-paper/[0.72]">{methodology.method}</p>
+            <a className="mt-2 inline-block text-sm text-gold underline underline-offset-4" href="https://www3.bcb.gov.br/CALCIDADAO/publico/exibirMetodologiaAplicacaoDepositosRegulares.do?method=exibirMetodologiaAplicacaoDepositosRegulares">{methodology.source}</a>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               <div className="border border-paper/[0.1] bg-paper/[0.04] p-5">
                 <h3 className="text-lg font-black text-gold">{copy.how.simpleTitle}</h3>
+                <EditorialCardIllustration name="study" compact />
                 <p className="mt-3 text-sm leading-6 text-paper/[0.66]">{copy.how.simpleText}</p>
               </div>
               <div className="border border-gold/[0.22] bg-gold/[0.06] p-5">
                 <h3 className="text-lg font-black text-gold">{copy.how.compoundTitle}</h3>
+                <EditorialCardIllustration name="strategy" compact />
                 <p className="mt-3 text-sm leading-6 text-paper/[0.66]">{copy.how.compoundText}</p>
               </div>
             </div>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            {copy.how.cards.map(([title, text]) => (
+            {copy.how.cards.map(([title, text], index) => (
               <article key={title} className="border border-gold/[0.14] bg-paper/[0.035] p-5">
                 <h3 className="font-black uppercase tracking-[0.12em] text-gold">{title}</h3>
+                <EditorialCardIllustration name={howIllustrations[index] ?? "study"} compact />
                 <p className="mt-3 text-sm leading-6 text-paper/[0.68]">{text}</p>
               </article>
             ))}
@@ -1662,7 +1724,9 @@ export default function CompoundInterestCalculatorPage() {
               <p className="mt-5 text-lg leading-8 text-paper/[0.72]">{enhanced.retirementIntro}</p>
               <div className="mt-6 border border-gold/[0.16] bg-paper/[0.035] p-5">
                 <h3 className="font-serif text-2xl text-gold">{enhanced.retirementExplanationTitle}</h3>
+                <EditorialCardIllustration name="legacy" compact />
                 <p className="mt-4 text-sm leading-7 text-paper/[0.68]">{enhanced.retirementExplanationText}</p>
+                <p className="mt-3 text-sm leading-7 text-paper/[0.68]">{methodology.retirement}</p>
               </div>
             </div>
 
@@ -1686,14 +1750,14 @@ export default function CompoundInterestCalculatorPage() {
                   <span className="text-[11px] font-black uppercase tracking-[0.16em] text-paper">{enhanced.retirementReturn}</span>
                   <div className="mt-2 flex items-center border border-gold/[0.18] bg-ink">
                     <span className="pl-4 text-sm font-black text-gold">%</span>
-                    <input type="number" value={retirementReturn} onChange={(event) => setRetirementReturn(Number(event.target.value))} className="w-full bg-transparent px-4 py-3 text-lg font-bold text-paper outline-none" />
+                    <input type="number" min={annualRateLimits.min} max={annualRateLimits.max} step="any" value={retirementReturn} onChange={(event) => setRetirementReturn(Number(event.target.value))} className="w-full bg-transparent px-4 py-3 text-lg font-bold text-paper outline-none" />
                   </div>
                 </label>
                 <label className="block">
                   <span className="text-[11px] font-black uppercase tracking-[0.16em] text-paper">{enhanced.retirementInflation}</span>
                   <div className="mt-2 flex items-center border border-gold/[0.18] bg-ink">
                     <span className="pl-4 text-sm font-black text-gold">%</span>
-                    <input type="number" value={retirementInflation} onChange={(event) => setRetirementInflation(Number(event.target.value))} className="w-full bg-transparent px-4 py-3 text-lg font-bold text-paper outline-none" />
+                    <input type="number" min={inflationLimits.min} max={inflationLimits.max} step="any" value={retirementInflation} onChange={(event) => setRetirementInflation(Number(event.target.value))} className="w-full bg-transparent px-4 py-3 text-lg font-bold text-paper outline-none" />
                   </div>
                 </label>
                 <label className="block sm:col-span-2">
@@ -1741,22 +1805,23 @@ export default function CompoundInterestCalculatorPage() {
                 </div>
               </div>
 
+              {retirementOutOfRange && <p role="status" className="mt-3 text-sm font-semibold text-gold">{methodology.limitApplied}</p>}
               <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {[
                   [enhanced.desiredWealth, formatMoney(retirementWealth, currency, locale)],
-                  [enhanced.neededWealth, formatMoney(neededRetirementWealth, currency, locale)],
+                  [isIncomeStrategy ? methodology.incomeRequired : methodology.drawdownRequired, neededRetirementWealth === null ? methodology.noPositiveYield : formatMoney(neededRetirementWealth, currency, locale)],
                   [enhanced.desiredIncome, formatMoney(retirementIncome, currency, locale)],
                   [enhanced.generatedIncome, formatMoney(generatedMonthlyIncome, currency, locale)],
                   [enhanced.realReturn, `${(retirementRealReturn * 100).toLocaleString(copy.lang, { maximumFractionDigits: 2 })}%`],
-                  [enhanced.projectedInflation, `${retirementInflation.toLocaleString(copy.lang, { maximumFractionDigits: 2 })}%`],
+                  [enhanced.projectedInflation, `${effectiveRetirementInflation.toLocaleString(copy.lang, { maximumFractionDigits: 2 })}%`],
                   [enhanced.chosenStrategy, retirementStrategy === "income" ? enhanced.liveIncome : enhanced.spendWealth],
                   [enhanced.estimatedDuration, durationLabel],
-                  [enhanced.capitalEnds, capitalEndsYear ? `${currentYear + capitalEndsYear}` : enhanced.capitalDoesNotEnd],
-                  ...(retirementBirthYear ? [
+                  ...(!isIncomeStrategy ? [[enhanced.capitalEnds, capitalEndsYear === 0 ? methodology.capitalAlreadyZero : capitalEndsYear !== null ? `${currentYear + capitalEndsYear}` : enhanced.capitalDoesNotEnd]] : []),
+                  ...(!isIncomeStrategy ? (retirementBirthYear ? [
                     [enhanced.currentAge, ageLabel(retirementCurrentAge ?? 0, enhanced)],
                     [enhanced.finalProjectionAge, ageInYearLabel(retirementFinalProjectionAge ?? 0, retirementFinalProjectionYear, locale, enhanced)],
-                    [capitalEndsYear ? enhanced.ageAtCapitalEnd : enhanced.capitalDoesNotEndUntil, capitalEndsYear ? ageInYearLabel(currentYear + capitalEndsYear - retirementBirthYear, currentYear + capitalEndsYear, locale, enhanced) : `${retirementFinalProjectionYear} • ${ageLabel(retirementFinalProjectionAge ?? 0, enhanced)}`],
-                  ] : [[enhanced.finalYear, `${retirementFinalProjectionYear}`]]),
+                    [capitalEndsYear !== null ? enhanced.ageAtCapitalEnd : enhanced.capitalDoesNotEndUntil, capitalEndsYear !== null ? ageInYearLabel(currentYear + capitalEndsYear - retirementBirthYear, currentYear + capitalEndsYear, locale, enhanced) : `${retirementFinalProjectionYear} • ${ageLabel(retirementFinalProjectionAge ?? 0, enhanced)}`],
+                  ] : [[enhanced.finalYear, `${retirementFinalProjectionYear}`]]) : []),
                   [copy.results.level, retirementLevel.name],
                 ].map(([label, value]) => (
                   <div key={label} className="border border-gold/[0.14] bg-ink/[0.46] p-4">
@@ -1779,7 +1844,7 @@ export default function CompoundInterestCalculatorPage() {
                 capitalEndsYear={capitalEndsYear}
               />
               <p className={`mt-5 border-l pl-4 text-sm font-semibold leading-6 ${retirementSustains ? "border-rise text-rise" : "border-red-500 text-red-300"}`}>
-                {retirementSustains ? enhanced.retirementOk : enhanced.retirementAlert}
+                {isIncomeStrategy ? (retirementSustains ? methodology.preserved : methodology.notPreserved) : (retirementSustains ? enhanced.retirementOk : enhanced.retirementAlert)}
               </p>
               <p className="mt-4 text-sm leading-7 text-paper/[0.68]">{retirementLevel.text}</p>
             </div>

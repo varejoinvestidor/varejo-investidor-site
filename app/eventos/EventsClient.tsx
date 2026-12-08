@@ -9,6 +9,7 @@ import {
   useSiteLocale,
 } from "../../src/components/SiteSections";
 import { type Locale } from "../../src/i18n";
+import { EditorialCardIllustration, type CardIllustration } from "../../src/components/EditorialCardIllustration";
 
 type EventCopy = {
   eyebrow: string;
@@ -57,6 +58,10 @@ const baseCards: EventCopy["cards"] = [
   { title: "Networking", text: "Conexão com investidores, empresários e pessoas interessadas em evolução financeira." },
   { title: "Perguntas e respostas", text: "Um momento direto para tirar dúvidas com a equipe e aprofundar os temas do encontro." },
 ];
+
+// Every translation retains the same event topics and track order.
+const topicArt = ["analysis", "broker-forex", "broker-cripto", "allocation", "conversation", "study"] as const satisfies readonly CardIllustration[];
+const trackArt = ["formiga", "lobo", "packages"] as const satisfies readonly CardIllustration[];
 
 const tracks: EventCopy["tracks"] = [
   { title: "Formiga", text: "Organização financeira, orçamento, dívidas, investimentos básicos e primeiros passos.", pillars: ["base", "disciplina", "educação", "controle", "constância"] },
@@ -760,6 +765,7 @@ export default function EventsClient() {
 
           <motion.div variants={fadeUp} initial="hidden" animate="visible" transition={{ duration: 0.7, delay: 0.12 }} className="border border-gold/18 bg-paper/[0.035] p-6 shadow-premium">
             <p className="text-[11px] font-black uppercase tracking-[0.24em] text-gold">{copy.sideTitle}</p>
+            <div data-event-art="hero"><EditorialCardIllustration name="home-journey" /></div>
             <div className="mt-5 grid gap-3">
               {copy.sideItems.map((item, index) => (
                 <div key={item} className="flex items-center gap-3 border border-gold/10 bg-ink/70 px-4 py-3">
@@ -776,9 +782,10 @@ export default function EventsClient() {
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.7fr_1fr] lg:items-start">
           <SectionTitle eyebrow={copy.findEyebrow} title={copy.findTitle} />
           <div className="grid gap-4 sm:grid-cols-2">
-            {copy.cards.map((card) => (
+            {copy.cards.map((card, index) => (
               <div key={card.title} className="border border-gold/14 bg-paper/[0.035] p-5 transition hover:-translate-y-1 hover:border-gold/45 hover:bg-paper/[0.055]">
                 <h3 className="text-lg font-black uppercase text-paper">{card.title}</h3>
+                <div data-event-art="topic"><EditorialCardIllustration name={topicArt[index] ?? "study"} compact /></div>
                 <p className="mt-3 text-sm leading-6 text-paper/62">{card.text}</p>
               </div>
             ))}
@@ -795,6 +802,7 @@ export default function EventsClient() {
               <div key={track.title} className={`border p-6 shadow-premium ${index === 0 ? "border-red-500/30 bg-red-500/[0.04]" : index === 1 ? "border-gold/30 bg-gold/[0.04]" : "border-rise/30 bg-rise/[0.04]"}`}>
                 <p className="text-[10px] font-black uppercase tracking-[0.22em] text-gold">Nível</p>
                 <h3 className="mt-3 text-2xl font-black uppercase text-paper">{track.title}</h3>
+                <div data-event-art="track"><EditorialCardIllustration name={trackArt[index] ?? "home-journey"} compact /></div>
                 <p className="mt-4 text-sm leading-7 text-paper/68">{track.text}</p>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {track.pillars.map((pillar) => <span key={pillar} className="border border-gold/14 bg-ink/70 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-paper/62">{pillar}</span>)}
@@ -820,7 +828,7 @@ export default function EventsClient() {
         </div>
       </section>
 
-      <section id="convites" className="border-y border-gold/14 bg-paper/[0.025] px-5 py-14 md:px-8 md:py-20">
+      <section id="convites" className="scroll-mt-28 border-y border-gold/14 bg-paper/[0.025] px-5 py-14 md:px-8 md:py-20">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.82fr_1fr] lg:items-start">
           <div>
             <SectionTitle eyebrow={copy.formEyebrow} title={copy.formTitle} />

@@ -221,11 +221,15 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
           </div>
         </section>
 
-        <section className="border-t border-white/10 px-5 py-16 md:px-8">
-          <div className="mx-auto max-w-6xl">
-            <h2 className="font-serif text-4xl">{copy.rewardsTitle}</h2>
-            <p className="mt-4 max-w-3xl text-paper/70">{copy.rewardsText}</p>
-            <p className="mt-4 text-xs text-paper/45">{copy.rewardsNote}</p>
+        <section id="reconhecimento-parceiros" className="scroll-mt-24 border-t border-white/10 px-5 py-12 md:px-8 md:py-16" aria-labelledby="partners-rewards-title">
+          <div className="mx-auto grid max-w-6xl min-w-0 items-center gap-6 rounded-xl border border-gold/20 bg-paper/[0.04] p-5 md:p-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+            <div>
+              <h2 id="partners-rewards-title" className="font-serif text-3xl md:text-4xl">{copy.rewardsTitle}</h2>
+              <p className="mt-4 max-w-3xl text-paper/80">{copy.rewardsText}</p>
+              <p className="mt-4 text-xs leading-6 text-paper/65">{copy.rewardsNote}</p>
+            </div>
+            <Image src="/characters/partners-reconhecimento.webp" alt="" width={840} height={560}
+              unoptimized loading="lazy" sizes="(min-width:1024px) 500px, 90vw" className="mx-auto h-auto w-full max-w-[540px] rounded-lg object-contain" />
           </div>
         </section>
 

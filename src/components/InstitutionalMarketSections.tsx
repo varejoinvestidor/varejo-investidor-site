@@ -249,6 +249,17 @@ export function InstitutionalMarketSections({
                     ))}
                   </div>
                 ) : null}
+                <figure className="market-card-original-art" data-market-card-illustration={section.id}>
+                  <Image
+                    src={`/markets/card-art/${currentSlug}/${String(index + 1).padStart(2, "0")}.webp`}
+                    width={768}
+                    height={512}
+                    sizes="(max-width: 700px) 92vw, (max-width: 1200px) 78vw, 864px"
+                    loading="lazy"
+                    alt=""
+                    unoptimized
+                  />
+                </figure>
                 <div className="market-editorial-diagram">
                   <InstitutionalSectionArchitecture3D
                     slug={currentSlug}

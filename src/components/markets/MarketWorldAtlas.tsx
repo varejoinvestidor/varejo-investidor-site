@@ -19,10 +19,16 @@ const maps = Object.fromEntries(Object.entries(atlas).map(([key, value]) => [key
 }))])) as Record<MarketAtlasSlug, GlobePoint[]>;
 const countryCodes = Object.fromEntries(Object.entries(maps).map(([key, points]) => [key, points.map(p => p.code)])) as Record<MarketAtlasSlug, string[]>;
 
-export default function MarketWorldAtlas({ slug, lang }: { slug: MarketAtlasSlug; lang: "pt" | "en" }) {
+export default function MarketWorldAtlas({ slug, lang, additionalFaq, legacyFaqAnchor }: {
+  slug: MarketAtlasSlug;
+  lang: "pt" | "en";
+  additionalFaq?: readonly { question: string; answer: string }[];
+  legacyFaqAnchor?: string;
+}) {
   const data = atlas[slug];
   const copy = data[lang];
   const pt = lang === "pt";
+  const faq = [...(additionalFaq ?? []).map(({ question, answer }) => [question, answer] as const), ...copy.faq];
   const [selectedCode, setSelectedCode] = useState(data.points[0].code);
   const selected = data.points.find(p => p.code === selectedCode) ?? data.points[0];
   const index = pt ? 0 : 1;
@@ -48,10 +54,10 @@ export default function MarketWorldAtlas({ slug, lang }: { slug: MarketAtlasSlug
         </div>
       </section>
       <section id="atlas-perguntas" className="scroll-mt-24 px-4 pb-12 md:px-8 md:pb-16">
-        <div className="mx-auto max-w-7xl">
+        <div id={legacyFaqAnchor} className="mx-auto max-w-7xl scroll-mt-24">
           <FaqEditorialHeading art="lobo"><h2 className="font-serif text-4xl">{pt ? "Perguntas frequentes sobre este mercado" : "Frequently asked questions about this market"}</h2></FaqEditorialHeading>
           <div className="mt-5 grid items-start gap-3 lg:grid-cols-2">
-            {copy.faq.map(([q,a]) => (
+            {faq.map(([q,a]) => (
               <details key={q} className="rounded-xl border border-paper/20 bg-white px-5">
                 <summary className="min-h-12 cursor-pointer py-4 font-bold">{q}</summary>
                 <p className="pb-5 text-sm leading-7 text-paper/85">{a}</p>
