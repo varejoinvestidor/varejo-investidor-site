@@ -22,7 +22,7 @@ export type LanguageGateUiCopy = {
 
 const en: LanguageGateUiCopy = {
   platformTagline: "Global financial platform",
-  eyebrow: "Varejo Investidor 2.0",
+  eyebrow: "Varejo Investidor",
   title: "Choose your language",
   subtitle:
     "Select how you want to experience Varejo Investidor. Your choice defines navigation, content and regional formatting for every visit.",
