@@ -109,10 +109,6 @@ export function detectLocale(): Locale {
   return detectLocaleFromNavigator();
 }
 
-function isLocale(value: string | null): value is Locale {
-  return isSupportedLocale(value);
-}
-
 function localeFromPath(pathname: string | null): Locale | null {
   const insightsLocale = localeFromInsightsPath(pathname);
   if (insightsLocale) return insightsLocale;
@@ -132,14 +128,12 @@ export function useSiteLocale() {
 
   useEffect(() => {
     const routedLocale = localeFromPath(pathname);
-    const saved =
-      window.localStorage.getItem("varejo_language") ??
-      window.localStorage.getItem("language") ??
-      window.localStorage.getItem("varejo-investidor-locale");
-    const nextLocale = routedLocale ?? (isLocale(saved) ? saved : detectLocale());
+    // The URL (including internal locale rewrites) determines the content language.
+    // Do not substitute saved/browser locale for an explicitly shared public page.
+    const nextLocale = routedLocale ?? requestLocale;
     setLocale(nextLocale);
     applyDocumentLocale(nextLocale);
-  }, [pathname]);
+  }, [pathname, requestLocale]);
 
   function changeLocale(nextLocale: Locale) {
     setLocale(nextLocale);

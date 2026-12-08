@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next";
 import { absoluteSiteUrl } from "../src/config/site";
 import { eliteReportPaths } from "../src/data/eliteReportPaths";
-import { insightPosts, getInsightsPath, insightsBasePath } from "../src/data/insightsContent";
+import { getInsightsPath, insightsBasePath } from "../src/data/insightsContent";
 import { getPlatformPath, indexablePlatformLocales, platformSlugs } from "../src/data/platformContent";
-import type { Locale } from "../src/i18n";
+import { SUPPORTED_LOCALES } from "../src/i18n/locales";
+import { marketSearchLocales, resourceSearchLocales } from "../src/seo/localizedSearch";
 import { localizedPath } from "../src/i18n/routing";
+import { editorialPosts } from "../src/data/insights/registry";
 import { getPublisherSitemapEntries } from "../src/publisher/public/queries";
 
 const localizedPages = [
@@ -24,26 +26,7 @@ const localizedPages = [
   "/eventos",
 ];
 
-/** Mercados e ferramentas canônicas em português. As versões localizadas apontam o canonical para estas URLs. */
-const portugueseOnlyPages = [
-  "/forex",
-  "/acoes",
-  "/cripto",
-  "/etfs",
-  "/ouro",
-  "/petroleo",
-  "/commodities",
-  "/fundos-imobiliarios",
-  "/plataformas",
-  "/ferramentas",
-  "/ferramentas/calculadora-forex",
-  "/ferramentas/calculadora-juros-compostos",
-  "/ferramentas/raio-x-carteira-global",
-  "/ferramentas/calendario-economico",
-  "/ferramentas/painel-global",
-];
-
-const sitemapLocales: Locale[] = ["pt", "en", "es", "fr", "it", "de", "fa", "hi", "ar", "he", "tr", "id", "vi", "th", "ru", "ur", "bn", "ja", "ko", "zh", "pl", "tl"];
+const markets = ["/forex", "/acoes", "/cripto", "/etfs", "/ouro", "/petroleo", "/commodities"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const urls = new Map<string, MetadataRoute.Sitemap[number]>();
@@ -55,31 +38,43 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   };
 
-  for (const locale of sitemapLocales) {
+  for (const locale of SUPPORTED_LOCALES) {
     for (const page of localizedPages) add(localizedPath(page, locale));
     const elite = eliteReportPaths[locale];
     if (elite) add(elite);
   }
-  for (const page of portugueseOnlyPages) add(page);
+  add("/fundos-imobiliarios"); // Portuguese-only market guide.
+  for (const page of markets) for (const locale of marketSearchLocales) add(localizedPath(page, locale));
+  for (const [page, locales] of Object.entries(resourceSearchLocales)) {
+    for (const locale of locales) add(localizedPath(page, locale));
+  }
   for (const path of Object.values(insightsBasePath)) add(path);
 
-  for (const post of insightPosts) {
-    if (post.status !== "published" || post.locale === "pt") continue;
+  const today = new Date().toISOString().slice(0, 10);
+  for (const post of editorialPosts) {
+    // This editorial archive remains public even when the Publisher cannot connect.
+    if (post.date > today) continue; // The registry already filters publication status.
     add(getInsightsPath(post.locale, post.slug), post.dateModified || post.date);
   }
   for (const locale of indexablePlatformLocales) {
     for (const slug of platformSlugs) add(getPlatformPath(locale, slug));
   }
-  for (const entry of await getPublisherSitemapEntries()) {
-    const date = entry.lastModified;
-    urls.set(entry.url, date && Number.isFinite(date.getTime()) ? { url: entry.url, lastModified: date } : { url: entry.url });
+  try {
+    for (const entry of await getPublisherSitemapEntries()) {
+      const date = entry.lastModified;
+      // When Publisher has a valid timestamp it supersedes the bundled archive copy.
+      if (date && Number.isFinite(date.getTime())) urls.set(entry.url, { url: entry.url, lastModified: date });
+      else if (!urls.has(entry.url)) urls.set(entry.url, { url: entry.url });
+    }
+  } catch {
+    // An editorial read failure must not remove the public sitemap.
   }
 
   try {
     const { listPublicJobs } = await import("../src/careers/queries");
     const bundle = await listPublicJobs();
     for (const job of bundle.jobs) {
-      for (const locale of sitemapLocales) add(localizedPath(`/careers/${job.slug}`, locale));
+      for (const locale of SUPPORTED_LOCALES) add(localizedPath(`/careers/${job.slug}`, locale));
     }
   } catch {
     // O catálogo de vagas depende do Supabase. O sitemap institucional continua sem ele.

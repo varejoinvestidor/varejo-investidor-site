@@ -1,9 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import { SiteThemeToggle } from "./SiteThemeToggle";
 import { LocaleFlagIcon } from "./LocaleFlagIcon";
 import { LANGUAGE_CATALOG, persistLanguageChoice } from "../i18n/languageCatalog";
@@ -43,7 +42,6 @@ function useCountryDisplayName(countryCode: string | null, uiLocale: SupportedLo
 }
 
 export function LanguageGateScreen({ initial, countryLabel, languageName: initialLanguageName }: Props) {
-  const reduceMotion = useReducedMotion();
   const searchParams = useSearchParams();
   const [hovered, setHovered] = useState<SupportedLocale | null>(null);
 
@@ -112,18 +110,20 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
         ? copy.browserHint(languageName)
         : copy.defaultHint;
 
-  function chooseLocale(locale: SupportedLocale) {
+  function languageDestination(locale: SupportedLocale) {
+    const returnTo = searchParams?.get("returnTo");
+    return returnTo && /^\/(?![\/\\])/.test(returnTo) && !returnTo.includes("\\") && !returnTo.startsWith("/idioma")
+      ? returnTo
+      : localizedPath("/", locale);
+  }
+
+  function chooseLocale(event: MouseEvent<HTMLAnchorElement>, locale: SupportedLocale) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
     persistLanguageChoice(locale);
     document.documentElement.lang = localeToHtmlLang(locale);
     document.documentElement.dir = isRtlLocale(locale) ? "rtl" : "ltr";
-
-    const returnTo = searchParams?.get("returnTo");
-    const destination =
-      returnTo && returnTo.startsWith("/") && !returnTo.startsWith("/idioma")
-        ? returnTo
-        : localizedPath("/", locale);
-
-    window.location.assign(destination);
+    window.location.assign(languageDestination(locale));
   }
 
   const suggestedEntry = LANGUAGE_CATALOG.find((item) => item.locale === suggested);
@@ -149,10 +149,7 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
       </header>
 
       <section className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 gap-7 px-5 pb-14 md:grid-cols-[0.95fr_1.05fr] md:items-start md:gap-10 md:px-12">
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: reduceMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}
+        <div
           className="min-w-0 md:pt-5"
         >
           <p className="text-xs font-bold uppercase tracking-[0.34em] text-gold">{copy.eyebrow}</p>
@@ -170,14 +167,14 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
           </p>
 
           {suggestedEntry ? (
-            <button
-              type="button"
-              onClick={() => chooseLocale(suggested)}
+            <a
+              href={languageDestination(suggested)}
+              onClick={(event) => chooseLocale(event, suggested)}
               className="language-gate-continue mt-5 inline-flex min-h-[44px] items-center gap-2 rounded border border-gold/55 bg-gold px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-ink transition hover:bg-gold/90"
             >
               <LocaleFlagIcon locale={suggested} className="h-3.5 w-5 overflow-hidden rounded-[2px]" />
               {copy.continueIn(suggestedEntry.nativeName)}
-            </button>
+            </a>
           ) : null}
 
           <div className="language-gate-mascot-frame mt-7">
@@ -191,17 +188,14 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
               priority
             />
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: reduceMotion ? 0 : 0.7, delay: reduceMotion ? 0 : 0.08, ease: [0.22, 1, 0.36, 1] }}
+        <div
           className="min-w-0"
         >
           <div className="language-gate-panel rounded-xl border p-3 md:p-5">
             <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2" aria-label={copy.listAria}>
-              {orderedCatalog.map((item, index) => {
+              {orderedCatalog.map((item) => {
                 const isSuggested = item.locale === suggested;
                 const isRtl = isRtlLocale(item.locale);
                 const tier =
@@ -210,12 +204,9 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
 
                 return (
                   <li key={item.locale}>
-                  <motion.button
-                    type="button"
-                    initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: reduceMotion ? 0 : 0.35, delay: reduceMotion ? 0 : index * 0.02 }}
-                    onClick={() => chooseLocale(item.locale)}
+                  <a
+                    href={languageDestination(item.locale)}
+                    onClick={(event) => chooseLocale(event, item.locale)}
                     onMouseEnter={() => setHovered(item.locale)}
                     onMouseLeave={() => setHovered(null)}
                     onFocus={() => setHovered(item.locale)}
@@ -254,14 +245,14 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
                     <span className="language-gate-enter-label text-[10px] font-bold uppercase tracking-[0.18em] text-gold opacity-90 transition md:text-gold/70 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
                       {copy.enter}
                     </span>
-                  </motion.button>
+                  </a>
                   </li>
                 );
               })}
             </ul>
           </div>
           <p className="language-gate-muted mt-4 text-start text-xs leading-6">{copy.expandingNote}</p>
-        </motion.div>
+        </div>
       </section>
     </main>
   );

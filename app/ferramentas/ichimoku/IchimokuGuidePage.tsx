@@ -84,6 +84,20 @@ export function IchimokuGuidePage() {
           </div>
         </section>
 
+        <section className="vi-tools-wrap vi-tools-section" id="resposta-rapida" aria-labelledby="ichimoku-answer-title">
+          <div className="vi-tools-panel vi-tools-card">
+            <h2 id="ichimoku-answer-title">{pt ? "A nuvem do Ichimoku prevê o preço?" : "Does the Ichimoku cloud predict the price?"}</h2>
+            <p>{pt
+              ? "Não. As duas linhas da nuvem são calculadas com dados disponíveis hoje e desenhadas à frente no gráfico. Uma nuvem à direita do último candle não contém cotações futuras."
+              : "No. The cloud’s two lines are calculated from data already available and plotted ahead. A cloud drawn to the right of the latest candle does not contain future prices."}</p>
+            <p>{pt
+              ? "Para reproduzir a leitura, confira o período dos candles e os parâmetros usados na plataforma antes de comparar o gráfico com os exemplos deste guia."
+              : "To reproduce a reading, check the candle interval and platform settings before comparing your chart with this guide’s examples."}</p>
+            <p><a className="vi-tools-button" href="#exemplo">{pt ? "Conferir o exemplo com números" : "Check the worked example"}</a>{" "}
+              <a className="vi-tools-button" href="https://www.metatrader5.com/en/terminal/help/indicators/trend_indicators/ikh" target="_blank" rel="noopener noreferrer">{pt ? "Fonte: cálculo no manual do MetaTrader 5" : "Source: MetaTrader 5 calculation guide"}</a></p>
+          </div>
+        </section>
+
         <section className="vi-tools-wrap vi-tools-section" id="como-adicionar" aria-labelledby="ichimoku-free-title">
           <article className="vi-tools-panel vi-tools-card ichimoku-free-card">
             <p className="vi-tools-kicker">{pt ? "Indicador nativo · Sem compra separada" : "Built-in indicator · No separate purchase"}</p>

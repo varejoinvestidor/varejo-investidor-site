@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import type { Locale } from "../../i18n";
 import { absoluteSiteUrl, SITE_NAME } from "../../config/site";
 import { socialImage } from "../../seo/socialImage";
+import { searchAlternates } from "../../seo/localizedSearch";
+import { SUPPORTED_LOCALES } from "../../i18n/locales";
 import { getPublisherHubCopy } from "./hubCopy";
 import type { PublicArticleDetail, PublicArticleSummary } from "./types";
 import { getPublisherHubPath } from "./paths";
@@ -17,7 +19,7 @@ export function publisherHubMetadataForLocale(language: string, _pageLocale: Loc
   return {
     title: `${copy.title} | ${SITE_NAME}`,
     description: copy.subtitle,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: searchAlternates("/artigos", SUPPORTED_LOCALES) },
     openGraph: {
       title: `${copy.title} | ${SITE_NAME}`,
       description: copy.subtitle,
@@ -26,6 +28,7 @@ export function publisherHubMetadataForLocale(language: string, _pageLocale: Loc
       siteName: SITE_NAME,
       images: [socialImage()],
     },
+    twitter: { card: "summary_large_image", title: `${copy.title} | ${SITE_NAME}`, description: copy.subtitle, images: [socialImage().url] },
   };
 }
 
@@ -92,11 +95,11 @@ export function publisherArticleJsonLd(article: PublicArticleDetail) {
     "@type": "Article",
     headline: article.title,
     description: article.seo_description || article.excerpt,
-    inLanguage: article.language,
+    inLanguage: article.language === "pt" ? "pt-BR" : article.language === "tl" ? "fil" : article.language,
     datePublished: article.published_at,
     dateModified: article.updated_at,
     author,
-    publisher: { "@type": "Organization", name: SITE_NAME, url: absoluteSiteUrl("/") },
+    publisher: { "@type": "Organization", "@id": absoluteSiteUrl("/#organization"), name: SITE_NAME, url: absoluteSiteUrl("/") },
     image: article.cover_image ? [article.cover_image] : undefined,
     mainEntityOfPage: url,
     url,

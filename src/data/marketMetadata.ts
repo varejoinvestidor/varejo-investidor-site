@@ -3,7 +3,7 @@ import type { Locale } from "../i18n";
 import { localizedPath } from "../i18n/routing";
 import { socialImage } from "../seo/socialImage";
 import { absoluteSiteUrl } from "../config/site";
-import { buildHreflangMap } from "./localeMetadata";
+import { marketSearchLocales, searchAlternates } from "../seo/localizedSearch";
 import { getForexLibraryContent } from "./forexLibraryContent";
 import { getMarketContent, type MarketSlug } from "./marketContent";
 import { getInstitutionalMarketPage } from "./institutionalMarketPages";
@@ -16,15 +16,17 @@ export function createMarketMetadata(slug: MarketSlug, locale: Locale = "pt"): M
       ? getForexLibraryContent(locale)
       : getMarketContent(slug, locale);
   const path = `/${slug}`;
-  const url = absoluteSiteUrl(localizedPath(path, locale));
+  const indexableLocale = slug === "fundos-imobiliarios" ? "pt" : locale === "pt" ? "pt" : "en";
+  const canonical = localizedPath(path, indexableLocale);
+  const url = absoluteSiteUrl(canonical);
   const preview = socialImage(slug === "forex" ? "forex" : "site");
 
   return {
     title: content.metaTitle,
     description: content.metaDescription,
     alternates: {
-      canonical: path,
-      languages: slug === "fundos-imobiliarios" ? { "pt-BR": path } : buildHreflangMap(path),
+      canonical,
+      languages: slug === "fundos-imobiliarios" ? undefined : searchAlternates(path, marketSearchLocales),
     },
     openGraph: {
       title: content.metaTitle,

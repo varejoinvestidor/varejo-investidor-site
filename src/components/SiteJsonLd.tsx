@@ -1,5 +1,7 @@
 import { serializeJsonLd } from "../security/serializeJsonLd";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../config/site";
+import { SUPPORTED_LOCALES } from "../i18n/locales";
+import { languageTag } from "../seo/localizedSearch";
 import { getSiteSocialLinksForLanguage } from "../config/siteSocialLinks";
 
 export function SiteJsonLd() {
@@ -9,6 +11,7 @@ export function SiteJsonLd() {
   const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
     name: SITE_NAME,
     url: SITE_URL,
     description: SITE_DESCRIPTION,
@@ -18,11 +21,12 @@ export function SiteJsonLd() {
   const website = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
     name: SITE_NAME,
     url: SITE_URL,
     description: SITE_DESCRIPTION,
-    publisher: organization,
-    inLanguage: ["pt-BR", "en", "es"],
+    publisher: { "@id": organization["@id"] },
+    inLanguage: SUPPORTED_LOCALES.map(languageTag),
   };
 
   return (

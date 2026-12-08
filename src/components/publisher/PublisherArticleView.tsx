@@ -17,6 +17,7 @@ import { ArticleBannerBlock, PublisherArticleBanners } from "./PublisherArticleB
 import { ArticleHeroVideo } from "./ArticleHeroVideo";
 import { hasArticleVideo, youtubePosterUrl } from "../../publisher/types/video";
 import { localizedPath } from "../../i18n/routing";
+import { dateLocaleForArticles } from "../../publisher/public/hubCopy";
 
 export function PublisherArticleView({
   article,
@@ -144,9 +145,9 @@ export function PublisherArticleView({
               </nav>
               <p className="mt-6 text-xs font-bold uppercase tracking-[0.28em] text-gold">
                 {article.category_name ?? "Editorial"} ·{" "}
-                {new Date(article.published_at).toLocaleDateString(
-                  pageLang === "en" ? "en-US" : pageLang === "es" ? "es-ES" : "pt-BR",
-                )}{" "}
+                <time dateTime={article.published_at}>{new Date(article.published_at).toLocaleDateString(
+                  dateLocaleForArticles(lang), { timeZone: "UTC" },
+                )}</time>{" "}
                 · {reading} min
               </p>
               <h1 className="mt-5 font-serif text-5xl leading-[0.96] tracking-[-0.05em] text-paper md:text-7xl">{article.title}</h1>

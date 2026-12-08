@@ -136,8 +136,8 @@ export function InsightPostPage({ pageLocale, slug, contingencyArchive = false }
                 </a>
               </nav>
               <p className="mt-6 text-xs font-bold uppercase tracking-[0.28em] text-gold">
-                {getCategoryLabel(pageLocale, post.category)} · {post.date}
-                {post.dateModified !== post.date ? ` · ${labels.updated ?? "Updated"} ${post.dateModified}` : ""} · {post.readingTime}
+                {getCategoryLabel(pageLocale, post.category)} · <time dateTime={post.date}>{post.date}</time>
+                {post.dateModified && post.dateModified !== post.date ? <> · {labels.updated ?? "Updated"} <time dateTime={post.dateModified}>{post.dateModified}</time></> : null} · {post.readingTime}
               </p>
               <h1 className="mt-5 font-serif text-5xl leading-[0.96] tracking-[-0.05em] text-paper md:text-7xl">{post.title}</h1>
               {post.subtitle ? (

@@ -1,12 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
-import {
-  LANGUAGE_GATE_COOKIE,
-  LANGUAGE_GATE_PATH,
-} from "./src/i18n/languageCatalog";
-import { DEFAULT_LOCALE, isSupportedLocale, type SupportedLocale } from "./src/i18n/locales";
-import { localeFromPublicPath, localizedPath, normalizeUrlLocaleSegment } from "./src/i18n/routing";
-import { localeFromAcceptLanguage, suggestLocale } from "./src/i18n/suggestLocale";
-import { countryCodeFromRequestHeaders } from "./src/analytics/regions";
+import { localeFromPublicPath, normalizeUrlLocaleSegment } from "./src/i18n/routing";
+import { isSupportedLocale } from "./src/i18n/locales";
+import { localeFromAcceptLanguage } from "./src/i18n/suggestLocale";
 import { getEliteReportLocale } from "./src/data/eliteReportPaths";
 import { refreshPublisherSession } from "./src/publisher/supabase/middleware";
 
@@ -55,46 +50,6 @@ function isPublisherPath(pathname: string) {
   return pathname === "/admin" || pathname.startsWith("/admin/") || pathname.startsWith("/auth/");
 }
 
-function isSearchBot(userAgent: string | null) {
-  if (!userAgent) return false;
-  // WhatsApp has a dedicated user agent that may not contain 'bot' or 'crawler'.
-  // This only skips the public language picker; protected layouts still enforce auth.
-  return /^WhatsApp(?:[/ ]|$)/i.test(userAgent) || /googlebot|bingbot|slurp|duckduckbot|baiduspider|yandex|facebookexternalhit|twitterbot|linkedinbot|lighthouse|bot|crawler|spider|preview/i.test(
-    userAgent,
-  );
-}
-
-function hasCompletedLanguageGate(request: NextRequest) {
-  return (
-    request.cookies.get(LANGUAGE_GATE_COOKIE)?.value === "1" ||
-    request.cookies.get("varejo_language_selected")?.value === "true"
-  );
-}
-
-function getSavedLocaleFromCookies(request: NextRequest): SupportedLocale | null {
-  const saved =
-    request.cookies.get("varejo_language")?.value ??
-    request.cookies.get("language")?.value ??
-    request.cookies.get("varejo-investidor-locale")?.value;
-  return isSupportedLocale(saved) ? saved : null;
-}
-
-function isChannelsLanding(pathname: string) {
-  const parts = pathname.split("/").filter(Boolean);
-  return (parts.length === 1 && parts[0] === "canais-whatsapp") ||
-    (parts.length === 2 && Boolean(normalizeUrlLocaleSegment(parts[0])) && parts[1] === "canais-whatsapp");
-}
-
-function isLanguageGateExempt(pathname: string) {
-  // The WhatsApp landing asks for its own channel language, so don't add a second picker.
-  if (isChannelsLanding(pathname)) return true;
-  if (pathname === "/api" || pathname.startsWith("/api/")) return true;
-  if (pathname === LANGUAGE_GATE_PATH || pathname.startsWith(`${LANGUAGE_GATE_PATH}/`)) return true;
-  if (isPublisherPath(pathname)) return true;
-  if (pathname === "/auth/callback" || pathname.startsWith("/auth/")) return true;
-  return false;
-}
-
 function getLocaleFromRequest(request: NextRequest) {
   const firstSegment = request.nextUrl.pathname.split("/").filter(Boolean)[0];
   const urlLocale = normalizeUrlLocaleSegment(firstSegment);
@@ -105,10 +60,16 @@ function getLocaleFromRequest(request: NextRequest) {
   const publicPathLocale = localeFromPublicPath(request.nextUrl.pathname);
   if (publicPathLocale) return publicPathLocale;
 
-  const savedLocale = getSavedLocaleFromCookies(request);
-  if (savedLocale) return savedLocale;
+  // Keep the existing locale preference on private surfaces and the explicit picker.
+  if (isPublisherPath(request.nextUrl.pathname) || request.nextUrl.pathname === "/idioma") {
+    const saved = request.cookies.get("varejo_language")?.value ??
+      request.cookies.get("language")?.value ?? request.cookies.get("varejo-investidor-locale")?.value;
+    return isSupportedLocale(saved) ? saved : localeFromAcceptLanguage(request.headers.get("accept-language"));
+  }
 
-  return localeFromAcceptLanguage(request.headers.get("accept-language"));
+  // An unprefixed public URL represents the Portuguese version; the language picker
+  // can still suggest a language independently when explicitly opened.
+  return "pt";
 }
 
 export async function middleware(request: NextRequest) {
@@ -123,36 +84,6 @@ export async function middleware(request: NextRequest) {
 
   if (pathname.startsWith("/api/") && !pathname.startsWith("/api/publisher/") && !pathname.startsWith("/api/cron/")) {
     return NextResponse.next();
-  }
-
-  if (!isSearchBot(request.headers.get("user-agent"))) {
-    if (!isLanguageGateExempt(pathname) && !hasCompletedLanguageGate(request)) {
-      const gateUrl = request.nextUrl.clone();
-      gateUrl.pathname = LANGUAGE_GATE_PATH;
-      const returnTo = `${pathname}${request.nextUrl.search}`;
-      if (returnTo && returnTo !== "/") {
-        gateUrl.searchParams.set("returnTo", returnTo);
-      }
-      const redirect = NextResponse.redirect(gateUrl);
-      const country = countryCodeFromRequestHeaders(request.headers);
-      const suggested = suggestLocale({
-        countryCode: country,
-        acceptLanguage: request.headers.get("accept-language"),
-      });
-      redirect.cookies.set("varejo_geo_country", country ?? "", { path: "/", maxAge: 3600, sameSite: "lax" });
-      redirect.cookies.set("varejo_geo_locale", suggested.locale, { path: "/", maxAge: 3600, sameSite: "lax" });
-      return redirect;
-    }
-
-    if (hasCompletedLanguageGate(request) && pathname === "/") {
-      const saved = getSavedLocaleFromCookies(request);
-      if (saved) {
-        const target = localizedPath("/", saved);
-        if (target !== pathname) {
-          return NextResponse.redirect(new URL(target, request.url));
-        }
-      }
-    }
   }
 
   const requestHeaders = new Headers(request.headers);

@@ -5,9 +5,9 @@ import {
   DEFAULT_LOCALE,
   SUPPORTED_LOCALES,
   isSupportedLocale,
-  localeToHtmlLang,
   type SupportedLocale,
 } from "../i18n/locales";
+import { languageTag, resourceSearchLocales, searchAlternates } from "../seo/localizedSearch";
 import { pageSeoCopy } from "../seo/pageSeo";
 import { socialImage } from "../seo/socialImage";
 import { resourcePageSeo } from "../seo/resourcePageSeo";
@@ -43,11 +43,7 @@ export const SITE_LANGUAGE_ALTERNATES: Record<string, string> = {
   he: "/he",
 };
 
-function hreflangKey(locale: SupportedLocale): string {
-  if (locale === "pt") return "pt-BR";
-  if (locale === "tl") return "fil";
-  return localeToHtmlLang(locale);
-}
+const hreflangKey = languageTag;
 
 export function buildHreflangMap(pathname: string): Record<string, string> {
   const normalized = pathname === "/home" ? "/" : pathname;
@@ -63,6 +59,19 @@ export function buildHreflangMap(pathname: string): Record<string, string> {
 }
 
 function explicitAlternates(pathname: string, locale: Locale): { canonical: string; languages: Record<string, string> } | undefined {
+  const publicPath = localizedPath(pathname, "pt");
+  const resourceLocales = resourceSearchLocales[publicPath];
+  if (resourceLocales) {
+    // There are actual PT+EN editorial bodies for this allowlist, unlike generated chrome variants.
+    const canonicalLocale = resourceLocales.includes("en") && locale !== "pt" ? "en" : "pt";
+    return {
+      canonical: localizedPath(publicPath, canonicalLocale),
+      languages: resourceLocales.length > 1 ? searchAlternates(publicPath, resourceLocales) : {},
+    };
+  }
+  if (publicPath === "/idioma" || publicPath === "/canais-whatsapp") {
+    return { canonical: publicPath, languages: {} };
+  }
   const reportLocale = getEliteReportLocale(pathname);
   if (reportLocale) {
     return {
@@ -106,8 +115,8 @@ export function buildPageMetadata(pathname: string, locale: Locale, overrides?: 
   const copy = platform
     ? { title: `${platform.label} | Varejo Investidor`, description: platform.slug === "metatrader-5" ? platform.metaDescription : getPlatformEditorial(safeLocale).copy.cards[platform.slug].use }
     : resourcePageSeo(publicPath, safeLocale) ?? pageSeoCopy(pathname, safeLocale);
-  const title = copy?.title ?? `${SITE_NAME} | Research, Formação e Mercado Global`;
-  const description = copy?.description ?? SITE_DESCRIPTION;
+  const title = (typeof overrides?.title === "string" ? overrides.title : copy?.title) ?? `${SITE_NAME} | Research, Formação e Mercado Global`;
+  const description = overrides?.description ?? copy?.description ?? SITE_DESCRIPTION;
 
   return {
     metadataBase: new URL(SITE_URL),
