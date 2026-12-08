@@ -396,9 +396,9 @@ function EliteJourneyCard({ locale }: { locale: WhatsAppLandingLocale }) {
   );
 }
 
-export default function WhatsAppChannelsLanding() {
+export default function WhatsAppChannelsLanding({ initialLocale }: { initialLocale: Locale | null }) {
   const reduceMotion = useReducedMotion();
-  const [selectedLocale, setSelectedLocale] = useState<WhatsAppLandingLocale | null>(null);
+  const [selectedLocale, setSelectedLocale] = useState<WhatsAppLandingLocale | null>(isLandingLocale(initialLocale) ? initialLocale : null);
   const [suggestedLocale, setSuggestedLocale] = useState<WhatsAppLandingLocale | null>(null);
   const [search, setSearch] = useState("");
   const [compactPickerOpen, setCompactPickerOpen] = useState(false);
@@ -411,6 +411,7 @@ export default function WhatsAppChannelsLanding() {
   const chromeCopy = translations[chromeLocale];
 
   useEffect(() => {
+    if (isLandingLocale(initialLocale)) return;
     const saved = window.localStorage.getItem(STORAGE_KEY) ?? window.localStorage.getItem("varejo_language");
     const normalized = saved === "pt-pt" ? "pt" : saved;
     if (isLandingLocale(normalized)) {
@@ -428,7 +429,7 @@ export default function WhatsAppChannelsLanding() {
       })
       .catch(() => {});
     return () => controller.abort();
-  }, []);
+  }, [initialLocale]);
 
   useEffect(() => {
     document.documentElement.lang = localeToHtmlLang(chromeLocale);

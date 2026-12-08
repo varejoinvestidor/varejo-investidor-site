@@ -27,7 +27,7 @@ import { ResearchPrintGallery } from "../../src/components/elite/ResearchPrintGa
 import { ResearchEliteFaq } from "../../src/components/elite/research-faq/ResearchEliteFaq";
 import { isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
 import { ElitePaymentCards } from "../../src/components/ElitePaymentCards";
-import { getLoboChannelUrlWithFallback } from "../../src/data/whatsappChannels";
+import { getFormigaChannelUrl, getLoboChannelUrlWithFallback } from "../../src/data/whatsappChannels";
 import { getSignalSelectCopy } from "../../src/data/signalsResearchCopy";
 import { localizedPath } from "../../src/i18n/routing";
 import "../signals-whatsapp-3d.css";
@@ -76,10 +76,10 @@ const eliteBullets = [
 ];
 
 const prices = [
-  ["MENSAL", "R$ 149,90", "US$ 30"],
-  ["TRIMESTRAL", "R$ 397,90", "US$ 80"],
-  ["SEMESTRAL", "R$ 697,90", "US$ 145"],
-  ["ANUAL", "R$ 1.197,90", "US$ 240"],
+  ["MENSAL", "US$ 30", ""],
+  ["TRIMESTRAL", "US$ 80", ""],
+  ["SEMESTRAL", "US$ 145", ""],
+  ["ANUAL", "US$ 240", ""],
 ];
 
 const eliteBenefits = [
@@ -1758,7 +1758,7 @@ export default function SignalsPage() {
                 ))}
               </div>
               <a
-                href={t.freeChannel.link}
+                href={freeSignalsTestUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-8 block border border-rise bg-rise px-5 py-4 text-center text-sm font-bold uppercase tracking-[0.16em] text-paper"
@@ -1976,7 +1976,7 @@ export default function SignalsPage() {
                   {t.signalBlock.cta}
                 </a>
                 <a
-                href={freeSignalsTestUrl}
+                  href={getFormigaChannelUrl(locale, t.freeChannel.link)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="premium-button-ghost border border-paper/[0.22] bg-paper/[0.04] px-7 py-4 text-center text-sm font-black uppercase tracking-[0.16em] text-paper transition hover:-translate-y-0.5 hover:border-rise hover:text-rise"

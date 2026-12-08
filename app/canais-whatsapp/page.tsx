@@ -1,3 +1,5 @@
+import { headers } from "next/headers";
+import { normalizeUrlLocaleSegment } from "../../src/i18n/routing";
 import type { Metadata } from "next";
 import WhatsAppChannelsLanding from "./WhatsappChannelsLanding";
 
@@ -17,5 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default function CanaisWhatsAppPage() {
-  return <WhatsAppChannelsLanding />;
+  const pathname = headers().get("x-varejo-pathname") ?? "/canais-whatsapp";
+  const explicitLocale = normalizeUrlLocaleSegment(pathname.split("/").filter(Boolean)[0] ?? "");
+  return <WhatsAppChannelsLanding initialLocale={explicitLocale} />;
 }

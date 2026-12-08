@@ -2,39 +2,36 @@ export type EliteLastlinkPlanPt = {
   period: string;
   validity: string;
   total: string;
-  monthlyEquivalent: string;
   badge?: string;
   featured?: boolean;
 };
 
-/** Tabela Lastlink (Canal Elite), somente exibição PT-BR em /servicos e /sinais. */
+/** Tabela Lastlink (Canal Elite), fonte única dos totais à vista em BRL. */
 export const ELITE_LASTLINK_PLANS_PT: EliteLastlinkPlanPt[] = [
   {
     period: "Mensal",
     validity: "1 mês de assinatura",
-    total: "R$ 157,50",
-    monthlyEquivalent: "R$ 157,50/mês",
+    total: "R$ 164,00",
   },
   {
     period: "Trimestral",
     validity: "3 meses de assinatura",
-    total: "R$ 420,00",
-    monthlyEquivalent: "R$ 140,00/mês",
+    total: "R$ 437,00",
   },
   {
     period: "Semestral",
     validity: "6 meses de assinatura",
-    total: "R$ 761,25",
-    monthlyEquivalent: "R$ 126,88/mês",
+    total: "R$ 805,00",
   },
   {
     period: "Anual",
     validity: "12 meses de assinatura",
-    total: "R$ 1.260,00",
-    monthlyEquivalent: "R$ 105,00/mês",
+    total: "R$ 1.335,00",
     badge: "MAIOR ECONOMIA",
     featured: true,
   },
 ];
 
-export const ELITE_LASTLINK_HERO_MONTHLY_PT = "R$ 105,00/mês";
+export const ELITE_LASTLINK_PRICE_SUMMARY_PT = ELITE_LASTLINK_PLANS_PT
+  .map(({ period, total }) => `${period}: ${total}`)
+  .join(" · ") + " (à vista).";

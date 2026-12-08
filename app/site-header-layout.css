@@ -102,3 +102,26 @@
     line-height: 1.1;
   }
 }
+
+/* Give translated menu labels a full row instead of splitting words
+   between the fixed brand and control group. */
+@media (min-width: 1280px) {
+  .site-header-nav {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    row-gap: .45rem;
+  }
+  .site-header-nav > .site-brand { grid-area: 1 / 1; justify-self: start; }
+  .site-header-nav > .site-header-actions { grid-area: 1 / 2; }
+  .site-header-nav > .site-header-menu {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-wrap: wrap;
+  }
+  .site-header-menu > .nav-link {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+}

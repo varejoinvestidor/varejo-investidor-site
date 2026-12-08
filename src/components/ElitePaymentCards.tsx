@@ -5,7 +5,7 @@ import {
   ELITE_LASTLINK_URL,
   ELITE_STRIPE_LINKS,
 } from "./SiteSections";
-import { ELITE_LASTLINK_HERO_MONTHLY_PT, ELITE_LASTLINK_PLANS_PT } from "../data/eliteLastlinkPricingPt";
+import { ELITE_LASTLINK_PLANS_PT } from "../data/eliteLastlinkPricingPt";
 
 const INTERNATIONAL_ELITE_PRICES = [
   ["Monthly", "Mensal", "US$ 30"],
@@ -36,12 +36,7 @@ export function ElitePaymentCards({ isPt, internationalSubscribeLabel }: ElitePa
             <p className="mt-4 leading-8 text-paper/[0.68]">
               Assine o Canal Elite em reais, com checkout nacional seguro pela Lastlink.
             </p>
-            <p className="mt-3 border-l-2 border-gold/40 pl-3 text-xs leading-relaxed text-paper/55">
-              Pagamento em reais (BRL) sujeito à variação cambial do dólar (USD) no momento da cobrança. O valor final pode
-              ser ajustado conforme a cotação vigente na Lastlink.
-            </p>
-            <p className="mt-6 font-serif text-3xl tracking-[-0.04em] text-gold">A partir de {ELITE_LASTLINK_HERO_MONTHLY_PT}</p>
-            <p className="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-paper/[0.48]">no plano anual</p>
+            <p className="mt-4 text-xs font-semibold tracking-[0.14em] text-paper/[0.68]">Planos à vista</p>
             <div className="mt-6 grid flex-1 gap-3 sm:grid-cols-2">
               {ELITE_LASTLINK_PLANS_PT.map((plan) => (
                 <div
@@ -64,7 +59,7 @@ export function ElitePaymentCards({ isPt, internationalSubscribeLabel }: ElitePa
                     ) : null}
                   </div>
                   <p className="mt-3 font-mono text-xl font-bold text-paper">{plan.total}</p>
-                  <p className="mt-1 text-xs font-semibold tracking-[0.05em] text-paper/[0.55]">{plan.monthlyEquivalent}</p>
+                  <p className="mt-1 text-xs font-semibold tracking-[0.05em] text-paper/[0.55]">à vista</p>
                 </div>
               ))}
             </div>
