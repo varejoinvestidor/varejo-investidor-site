@@ -701,8 +701,20 @@ export default function PrivatePage() {
 
       <section aria-labelledby="private-costs-title" className="border-b border-gold/[0.12] bg-ink px-5 py-12 md:px-8 md:py-16 lg:px-12 xl:px-16">
         <div className="mx-auto max-w-[1280px] border border-gold/[0.28] bg-paper/[0.045] p-5 shadow-fine sm:p-8">
-          <h2 id="private-costs-title" className="font-serif text-3xl leading-tight tracking-tight text-paper sm:text-4xl">{terms.title}</h2>
-          <p className="mt-3 max-w-4xl text-sm leading-7 text-paper/[0.8] md:text-base">{terms.custody}</p>
+          <div className="grid items-center gap-4 md:grid-cols-[minmax(0,1fr)_minmax(190px,24%)] md:gap-8">
+            <div className="min-w-0">
+              <h2 id="private-costs-title" className="font-serif text-3xl leading-tight tracking-tight text-paper sm:text-4xl">{terms.title}</h2>
+              <p className="mt-3 max-w-4xl text-sm leading-7 text-paper/[0.8] md:text-base">{terms.custody}</p>
+            </div>
+            <Image
+              src="/banners/artes/private-custos-harpia-v1.webp"
+              alt=""
+              width={560}
+              height={374}
+              unoptimized
+              className="h-auto w-full max-w-[180px] justify-self-center object-contain md:max-w-[248px] md:justify-self-end"
+            />
+          </div>
           <dl className="mt-6 grid grid-cols-1 gap-px border border-gold/[0.16] bg-gold/[0.16] sm:grid-cols-2 xl:grid-cols-4">
             {[...terms.minimums, ...terms.fees].map(([label, value, note]) => (
               <div key={label} className="min-w-0 bg-ink p-5">
