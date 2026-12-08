@@ -13,7 +13,7 @@ import {
 const countriesTopo = worldTopo as unknown as Topology;
 const worldCountries = feature(countriesTopo, countriesTopo.objects.countries) as FeatureCollection;
 
-function geodesicLine(a: [number, number], b: [number, number], steps = 72): [number, number][] {
+function geodesicLine(a: [number, number], b: [number, number], steps = 48): [number, number][] {
   const interp = geoInterpolate(a, b);
   const coords: [number, number][] = [];
   for (let i = 0; i <= steps; i++) {
@@ -21,6 +21,15 @@ function geodesicLine(a: [number, number], b: [number, number], steps = 72): [nu
   }
   return coords;
 }
+
+const flowShapes = SELECT_MAP_FLOW_EDGES.map((edge) => ({
+  edge,
+  line: {
+    type: "Feature",
+    properties: {},
+    geometry: { type: "LineString", coordinates: geodesicLine(SELECT_MAP_HUB_LONLAT[edge.from], SELECT_MAP_HUB_LONLAT[edge.to]) },
+  } satisfies Feature<LineString>,
+}));
 
 export type GlobeRenderModel = {
   sphere: string | null;
@@ -31,7 +40,7 @@ export type GlobeRenderModel = {
 };
 
 export function buildGlobeModel(rotation: [number, number, number]): GlobeRenderModel {
-  const { width, height, scale, centerY } = SELECT_GLOBE_VIEW;
+  const { width, scale, centerY } = SELECT_GLOBE_VIEW;
   const projection = geoOrthographic()
     .scale(scale)
     .translate([width / 2, centerY])
@@ -58,7 +67,7 @@ export function buildGlobeModel(rotation: [number, number, number]): GlobeRender
     const projected = projection(lonlat);
     const visible =
       !!projected &&
-      geoDistance(lonlat, [centerLon, centerLat]) < Math.PI / 2 + 0.08;
+      geoDistance(lonlat, [centerLon, centerLat]) < Math.PI / 2;
     return {
       id,
       x: projected?.[0] ?? 0,
@@ -67,14 +76,9 @@ export function buildGlobeModel(rotation: [number, number, number]): GlobeRender
     };
   });
 
-  const flows = SELECT_MAP_FLOW_EDGES.map((edge) => {
+  const flows = flowShapes.map(({ edge, line }) => {
     const from = SELECT_MAP_HUB_LONLAT[edge.from];
     const to = SELECT_MAP_HUB_LONLAT[edge.to];
-    const line: Feature<LineString> = {
-      type: "Feature",
-      properties: {},
-      geometry: { type: "LineString", coordinates: geodesicLine(from, to) },
-    };
     const d = path(line) ?? "";
     const visible =
       d.length > 0 &&

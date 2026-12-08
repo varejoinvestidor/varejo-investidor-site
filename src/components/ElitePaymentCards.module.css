@@ -1,0 +1,18 @@
+.regionBadge {
+  display: inline-block;
+  inline-size: fit-content;
+  border: 1px solid #526e8b;
+  background: #14283e;
+  color: #e2efff;
+  padding: .4rem .65rem;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .11em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+:global(html[data-site-theme="light"]) .regionBadge {
+  border-color: #9bb4cf;
+  background: #e7f0fb;
+  color: #143452;
+}

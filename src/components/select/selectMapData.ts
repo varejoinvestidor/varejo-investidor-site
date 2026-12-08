@@ -11,7 +11,7 @@ export type SelectMapFlowEdge = {
 };
 
 /** Natural Earth 110m, proporções reais na projeção ortográfica. */
-export const SELECT_GLOBE_VIEW = { width: 1000, height: 540, scale: 255, centerY: 268 };
+export const SELECT_GLOBE_VIEW = { width: 640, height: 640, scale: 286, centerY: 320 };
 
 export const SELECT_MAP_HUB_LONLAT: Record<SelectMapHubId, [number, number]> = {
   us: [-98.5, 39.5],
@@ -31,18 +31,6 @@ export const SELECT_MAP_FLOW_EDGES: readonly SelectMapFlowEdge[] = [
   { id: "eu-latam", from: "eu", to: "latam", duration: 6.2, delay: 1.4 },
   { id: "sg-latam", from: "sg", to: "latam", duration: 7.4, delay: 2 },
 ];
-
-export const SELECT_MAP_LABEL_OFFSET: Record<
-  SelectMapHubId,
-  { dx: number; dy: number; align: "left" | "right" | "center" }
-> = {
-  us: { dx: -108, dy: -72, align: "left" },
-  uk: { dx: -96, dy: -80, align: "left" },
-  eu: { dx: 64, dy: -64, align: "left" },
-  jp: { dx: 88, dy: -56, align: "right" },
-  sg: { dx: 92, dy: 40, align: "right" },
-  latam: { dx: -96, dy: 72, align: "left" },
-};
 
 export function flowsTouchingHub(hubId: SelectMapHubId): string[] {
   return SELECT_MAP_FLOW_EDGES.filter(

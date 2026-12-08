@@ -1,5 +1,6 @@
 "use client";
 
+import styles from "./ElitePaymentCards.module.css";
 import {
   ELITE_LASTLINK_URL,
   ELITE_STRIPE_LINKS,
@@ -7,10 +8,10 @@ import {
 import { ELITE_LASTLINK_HERO_MONTHLY_PT, ELITE_LASTLINK_PLANS_PT } from "../data/eliteLastlinkPricingPt";
 
 const INTERNATIONAL_ELITE_PRICES = [
-  ["Monthly", "US$ 30"],
-  ["3 Months", "US$ 80"],
-  ["6 Months", "US$ 145"],
-  ["Annual", "US$ 240"],
+  ["Monthly", "Mensal", "US$ 30"],
+  ["3 Months", "Trimestral", "US$ 80"],
+  ["6 Months", "Semestral", "US$ 145"],
+  ["Annual", "Anual", "US$ 240"],
 ] as const;
 
 type ElitePaymentCardsProps = {
@@ -83,8 +84,8 @@ export function ElitePaymentCards({ isPt, internationalSubscribeLabel }: ElitePa
         <div className="absolute inset-0 terminal-grid opacity-20" aria-hidden="true" />
         <div className="absolute right-0 top-0 h-56 w-56 rounded-full bg-gold/[0.08] blur-3xl" aria-hidden="true" />
         <div className="relative flex h-full flex-col">
-          <span className="inline-block w-fit border border-[#31547a] bg-[#132437] px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-gold">
-            Internacional
+          <span data-payment-region="international" className={styles.regionBadge}>
+            {isPt ? "Internacional" : "International"}
           </span>
           <p className="mt-6 text-xs font-bold uppercase tracking-[0.26em] text-gold">Stripe</p>
           <h3 className="mt-3 font-serif text-4xl tracking-[-0.05em] text-paper">
@@ -96,10 +97,10 @@ export function ElitePaymentCards({ isPt, internationalSubscribeLabel }: ElitePa
               : "Subscribe to the Elite Channel in dollars through Stripe for international clients."}
           </p>
           <div className="mt-6 grid flex-1 gap-3">
-            {INTERNATIONAL_ELITE_PRICES.map(([period, price], index) => (
+            {INTERNATIONAL_ELITE_PRICES.map(([period, periodPt, price], index) => (
               <div key={period} className="grid gap-3 border border-[#31547a]/70 bg-paper/[0.035] p-4 sm:grid-cols-[1fr_auto_auto] sm:items-center">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-paper/[0.62]">{period}</p>
+                  <p className="text-sm font-bold uppercase tracking-[0.12em] text-paper/[0.72]">{isPt ? periodPt : period}</p>
                   {index === 3 ? (
                     <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.14em] text-gold">{isPt ? "Maior economia" : "Best value"}</p>
                   ) : null}

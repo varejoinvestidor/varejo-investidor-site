@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { EditorialCardIllustration, type CardIllustration } from "../EditorialCardIllustration";
 import { SiteChrome, SupportFooter, useSiteLocale } from "../SiteSections";
 import { LANGUAGE_CATALOG } from "../../i18n/languageCatalog";
 import { isRtlLocale } from "../../i18n/locales";
@@ -21,6 +22,8 @@ const stages = [
 
 const btn = "inline-flex min-h-12 items-center justify-center bg-[#0f8f56] px-5 text-xs font-bold uppercase tracking-[0.14em] text-white";
 const ghost = "inline-flex min-h-12 items-center justify-center border border-white/20 px-5 text-xs font-bold uppercase tracking-[0.14em]";
+
+const onboardingArt: readonly CardIllustration[] = ["formiga", "conversation", "analysis", "institutions", "strategy"];
 
 export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { settings?: PartnersPublicSettings }) {
   const { locale, changeLocale, t } = useSiteLocale();
@@ -56,10 +59,13 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
         </section>
 
         <section className="border-t border-white/10 px-5 py-16 md:px-8">
-          <div className="mx-auto max-w-6xl">
-            <h2 className="max-w-4xl font-serif text-4xl leading-tight md:text-5xl">{copy.ambitionTitle}</h2>
-            <p className="mt-8 font-serif text-5xl tracking-[-0.04em] text-[#3dce8a] md:text-7xl">US$ 1 trilhão</p>
-            <p className="mt-6 max-w-3xl text-base leading-8 text-paper/70">{copy.ambitionText}</p>
+          <div className="mx-auto grid max-w-6xl items-center gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+            <div>
+              <h2 className="max-w-4xl font-serif text-4xl leading-tight md:text-5xl">{copy.ambitionTitle}</h2>
+              <p className="mt-8 font-serif text-5xl tracking-[-0.04em] text-[#3dce8a] md:text-7xl">US$ 1 trilhão</p>
+              <p className="mt-6 max-w-3xl text-base leading-8 text-paper/70">{copy.ambitionText}</p>
+            </div>
+            <EditorialCardIllustration name="legacy" />
           </div>
         </section>
 
@@ -112,12 +118,15 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
         </section>
 
         <section id="lideres" className="border-t border-white/10 px-5 py-16 md:px-8">
-          <div className="mx-auto max-w-6xl">
-            <h2 className="max-w-3xl font-serif text-4xl">{copy.leaderTitle}</h2>
-            <p className="mt-4 max-w-3xl text-paper/70">{copy.leaderText}</p>
-            <p className="mt-4 max-w-3xl text-sm text-paper/50">{copy.leaderNote}</p>
-            <p className="mt-6 font-serif text-2xl">O afiliado desenvolve clientes. O líder desenvolve operações.</p>
-            <a href="#form-lider" className={`${btn} mt-8`}>Quero desenvolver um mercado</a>
+          <div className="mx-auto grid max-w-6xl items-center gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+            <div>
+              <h2 className="max-w-3xl font-serif text-4xl">{copy.leaderTitle}</h2>
+              <p className="mt-4 max-w-3xl text-paper/70">{copy.leaderText}</p>
+              <p className="mt-4 max-w-3xl text-sm text-paper/50">{copy.leaderNote}</p>
+              <p className="mt-6 font-serif text-2xl">O afiliado desenvolve clientes. O líder desenvolve operações.</p>
+              <a href="#form-lider" className={`${btn} mt-8`}>Quero desenvolver um mercado</a>
+            </div>
+            <EditorialCardIllustration name="lobo" />
           </div>
         </section>
 
@@ -156,9 +165,21 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
               <p className="mt-6 font-serif text-4xl text-[#3dce8a]">{settings.equity}% do Varejo Investidor</p>
               <p className="mt-4 max-w-3xl text-paper/70">{copy.equityText}</p>
               <div className="mt-8 grid gap-4 md:grid-cols-3">
-                <article className="border border-white/10 p-4"><h3 className="font-serif text-2xl">Varejo Investidor</h3><p className="mt-2 text-sm text-paper/70">100% do capital societário.</p></article>
-                <article className="border border-white/10 p-4"><h3 className="font-serif text-2xl">Demais participações</h3><p className="mt-2 text-sm text-paper/70">{100 - settings.equity}%.</p></article>
-                <article className="border border-white/10 p-4"><h3 className="font-serif text-2xl">Sociedade independente</h3><p className="mt-2 text-sm text-paper/70">{settings.equity}%. Os sócios ficam abaixo desta sociedade. Quantidade e percentuais individuais não estão definidos.</p></article>
+                <article className="border border-white/10 p-4">
+                  <EditorialCardIllustration name="institutions" compact />
+                  <h3 className="font-serif text-2xl">Varejo Investidor</h3>
+                  <p className="mt-2 text-sm text-paper/70">100% do capital societário.</p>
+                </article>
+                <article className="border border-white/10 p-4">
+                  <EditorialCardIllustration name="allocation" compact />
+                  <h3 className="font-serif text-2xl">Demais participações</h3>
+                  <p className="mt-2 text-sm text-paper/70">{100 - settings.equity}%.</p>
+                </article>
+                <article className="border border-white/10 p-4">
+                  <EditorialCardIllustration name="conversation" compact />
+                  <h3 className="font-serif text-2xl">Sociedade independente</h3>
+                  <p className="mt-2 text-sm text-paper/70">{settings.equity}%. Os sócios ficam abaixo desta sociedade. Quantidade e percentuais individuais não estão definidos.</p>
+                </article>
               </div>
               <p className="mt-6 max-w-3xl text-sm leading-7 text-paper/55">{copy.equityNo}</p>
               <EquitySimulator locale={locale} equity={settings.equity} enabled={settings.equitySimulator} />
@@ -245,6 +266,7 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
               {copy.steps.map((step, index) => (
                 <li key={step.title} className="border border-white/10 p-4">
                   <p className="text-[11px] text-[#3dce8a]">0{index + 1}</p>
+                  <EditorialCardIllustration name={onboardingArt[index] ?? "study"} compact />
                   <h3 className="mt-2 font-serif text-xl">{step.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-paper/70">{step.text}</p>
                 </li>
