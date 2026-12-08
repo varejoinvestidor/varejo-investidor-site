@@ -9,6 +9,7 @@ import { pt, type DeskCopy } from "./copy";
 import { europe } from "./copy-europe";
 import { asia } from "./copy-asia";
 import { other } from "./copy-other";
+import { businessCopy, DeskBusinessModels, DeskBusinessExamples } from "./BusinessSections";
 import { DeskLayoutShell } from "./layout-shell";
 import styles from "./prop-desk.module.css";
 
@@ -41,7 +42,6 @@ export function generateMetadata(): Metadata {
   };
 }
 
-const navigation = [[1, "modelos"], [2, "etapas"], [3, "risco"], [5, "elite"], [6, "perguntas"]] as const;
 const refs = [
   [3, "https://ftmo.com/en/trading-objectives/"],
   [5, "https://ftmo.com/en/forbidden-trading-practices/"],
@@ -50,6 +50,7 @@ const refs = [
 export default function PropDeskPage() {
   const locale = requestLocale();
   const c = copy[locale];
+  const business = businessCopy[locale];
   return (
     <DeskLayoutShell initialLocale={locale}>
       <main className={styles.page} lang={localeToHtmlLang(locale)} dir={isRtlLocale(locale) ? "rtl" : "ltr"}>
@@ -59,19 +60,23 @@ export default function PropDeskPage() {
               <Link className={styles.eyebrow} href={localizedPath("/forex", locale)}>{c.labels[0]}</Link>
               <h1>{c.title}</h1>
               <p>{c.intro}</p>
-              <a className={styles.button} href="#elite">{c.labels[5]}</a>
+              <a className={styles.button} href="#elite"><span>{c.labels[5]}</span><span className={styles.ctaArrow} aria-hidden="true">↓</span></a>
             </div>
             <div className={styles.art}>
               <Image src={art} alt="" fill sizes="(max-width: 760px) 100vw, 500px" priority />
             </div>
           </header>
           <nav className={styles.jump} aria-label={c.title}>
-            {navigation.map(([i, href]) => <a key={href} href={`#${href}`}>{c.labels[i]}</a>)}
+            {[
+              [c.labels[1], "modelos"], [business.business, "negocio"], [c.labels[2], "etapas"], [c.labels[3], "risco"],
+              [business.scenarios, "demonstrativos"], [c.labels[5], "elite"], [c.labels[6], "perguntas"],
+            ].map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}
           </nav>
           <section id="modelos" className={styles.section}>
             <h2>{c.labels[1]}</h2>
             <div className={styles.grid}>{c.model.map(([title, body]) => <article key={title} className={styles.card}><h3>{title}</h3><p>{body}</p></article>)}</div>
           </section>
+          <DeskBusinessModels locale={locale} />
           <section id="etapas" className={styles.section}>
             <h2>{c.labels[2]}</h2>
             <ol className={styles.steps}>{c.phases.map(([title, body], i) => <li key={title} className={styles.card}><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{body}</p></li>)}</ol>
@@ -81,6 +86,7 @@ export default function PropDeskPage() {
             <div className={styles.grid}>{c.risks.map(([title, body]) => <article key={title} className={styles.card}><h3>{title}</h3><p>{body}</p></article>)}</div>
             <aside className={styles.example}><h3>{c.labels[4]}</h3><p>{c.example}</p></aside>
           </section>
+          <DeskBusinessExamples locale={locale} />
           <section id="elite" className={`${styles.section} ${styles.elite}`}>
             <h2>{c.labels[5]}</h2>
             <p>{c.elite}</p>
@@ -94,6 +100,7 @@ export default function PropDeskPage() {
           <aside className={styles.refs}>
             <h2>{c.labels[8]}</h2>
             <ul>{refs.map(([i, href]) => <li key={href}><a href={href} hrefLang="en" target="_blank" rel="noopener noreferrer">FTMO · {c.labels[i]}</a></li>)}</ul>
+            <p><a href="https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions" hrefLang="en" target="_blank" rel="noopener noreferrer">Topstep · {business.business}</a></p>
             <p>{c.note}</p>
           </aside>
         </div>

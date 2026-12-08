@@ -29,7 +29,13 @@
   }
 
   .site-header-menu > .nav-link {
-    padding-inline: 0.58rem !important;
+    min-inline-size: 0;
+    padding-inline: clamp(.26rem, calc(.2rem + .4vw), .58rem) !important;
+    text-align: center;
+    white-space: normal;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    line-height: 1.2;
   }
 
   .desktop-language-area {
