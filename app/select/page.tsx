@@ -1,5 +1,6 @@
 "use client";
 
+import { SELECT_MANAGEMENT_FEE, SELECT_REFERENCE_RATE, SELECT_PERFORMANCE_RATE } from "../../src/select/fees";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import type { ReactNode } from "react";
@@ -29,9 +30,6 @@ import {
 const SELECT_CONTACT_URL =
   "https://wa.me/5519983393147?text=Ol%C3%A1%2C%20quero%20solicitar%20uma%20apresenta%C3%A7%C3%A3o%20do%20Varejo%20Investidor%20Select.";
 const BINANCE_URL = "https://accounts.binance.com/register?ref=453580362";
-const SELECT_MANAGEMENT_FEE = 0.7;
-const SELECT_REFERENCE_RATE = 14;
-const SELECT_PERFORMANCE_RATE = 30;
 
 type Copy = {
   hero: {

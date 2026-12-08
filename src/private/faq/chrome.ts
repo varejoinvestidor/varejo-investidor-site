@@ -1,3 +1,4 @@
+import { privateTerms } from "../terms";
 import type { SupportedLocale } from "../../i18n/locales";
 import type { PrivateFaqCategoryId } from "./catalog";
 
@@ -467,6 +468,7 @@ export const PRIVATE_FAQ_CHROME: Record<SupportedLocale, PrivateFaqChrome> = {
 };
 
 export function privateFaqChrome(locale: string): PrivateFaqChrome {
-  if (locale in PRIVATE_FAQ_CHROME) return PRIVATE_FAQ_CHROME[locale as SupportedLocale];
-  return en;
+  const chrome = PRIVATE_FAQ_CHROME[locale as SupportedLocale] ?? en;
+  const { minimumSummary } = privateTerms(locale);
+  return { ...chrome, indicators: [minimumSummary, chrome.indicators[1], chrome.indicators[2], chrome.indicators[3]], ctaMinimum: minimumSummary };
 }

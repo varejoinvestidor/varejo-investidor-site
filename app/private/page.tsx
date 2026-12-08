@@ -16,6 +16,7 @@ import { hiPrivateCopy } from "../../src/data/copy/privateCopyHi";
 import { InstitutionBrandGrid } from "../../src/components/institutions/InstitutionBrandGrid";
 import { EditorialCardIllustration, type CardIllustration } from "../../src/components/EditorialCardIllustration";
 import { PrivateFaq } from "../../src/components/private/PrivateFaq";
+import { privateTerms } from "../../src/private/terms";
 import { privateFaqChrome } from "../../src/private/faq/chrome";
 import { INSTITUTIONAL_CHARACTER_ART } from "../../src/data/institutionalCharacterArt";
 import { isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
@@ -81,7 +82,6 @@ type PrivateCopy = {
     eyebrow: string;
     title: string;
     text: string;
-    minimum: string;
     disclaimer: string;
   };
 };
@@ -101,11 +101,10 @@ const ptCopy: PrivateCopy = {
     eyebrow: "CAMADA PATRIMONIAL GLOBAL",
     title: "Private Varejo Investidor",
     subtitle: "Não gerimos apenas investimentos. Organizamos patrimônio, estrutura e continuidade.",
-    text: "Para clientes com patrimônio acima de US$ 1 milhão que buscam alocação global, leitura de mercado, controle patrimonial e acompanhamento direto sem precisar transferir seus recursos para fora da instituição em que confiam.",
+    text: "Para clientes que buscam alocação global, leitura de mercado, controle patrimonial e acompanhamento direto sem precisar transferir seus recursos para fora da instituição em que confiam.",
     primary: "Solicitar análise Private",
     secondary: "Conhecer estrutura patrimonial",
     cards: [
-      ["Patrimônio mínimo", "Acima de US$ 1 milhão"],
       ["Modelo", "Estrutura patrimonial global"],
       ["Foco", "Controle, proteção e continuidade"],
     ],
@@ -130,7 +129,7 @@ const ptCopy: PrivateCopy = {
     title: "Critérios de entrada",
     text: "O Private Varejo Investidor é destinado a clientes com patrimônio relevante, visão de longo prazo e necessidade de uma estrutura mais próxima, estratégica e organizada.",
     cards: [
-      "Patrimônio acima de US$ 1 milhão",
+
       "Interesse em alocação global",
       "Necessidade de acompanhamento direto",
       "Busca por relatórios e controle patrimonial",
@@ -140,7 +139,6 @@ const ptCopy: PrivateCopy = {
   structure: {
     title: "Estrutura Private",
     cards: [
-      ["Patrimônio mínimo", "Acima de US$ 1 milhão"],
       ["Atendimento", "Direto e estratégico"],
       ["Relatórios", "Mensais"],
       ["Reuniões", "Periódicas"],
@@ -195,7 +193,7 @@ const ptCopy: PrivateCopy = {
     eyebrow: "PRIVATE",
     title: "Estruture seu patrimônio em nível global",
     text: "Clientes Private precisam de mais do que produtos financeiros. Precisam de uma estrutura clara, acompanhamento direto e visão internacional para proteger, organizar e expandir patrimônio ao longo do tempo.",
-    minimum: "Patrimônio mínimo: US$ 1.000.000",
+
     disclaimer: "Conteúdo institucional e educacional. Não representa recomendação individual, oferta pública ou promessa de rentabilidade.",
   },
 };
@@ -205,11 +203,10 @@ const enCopy: PrivateCopy = {
     eyebrow: "GLOBAL WEALTH LAYER",
     title: "Private Varejo Investidor",
     subtitle: "We do not only manage investments. We organize wealth, structure, and continuity.",
-    text: "For clients with wealth above US$ 1 million seeking global allocation, market reading, wealth control, and direct monitoring without needing to transfer resources away from the institution they trust.",
+    text: "For clients seeking global allocation, market reading, wealth control, and direct monitoring without needing to transfer resources away from the institution they trust.",
     primary: "Request Private analysis",
     secondary: "Explore the wealth structure",
     cards: [
-      ["Minimum wealth", "Above US$ 1 million"],
       ["Model", "Global wealth structure"],
       ["Focus", "Control, protection, and continuity"],
     ],
@@ -234,7 +231,7 @@ const enCopy: PrivateCopy = {
     title: "Entry criteria",
     text: "Private Varejo Investidor is designed for clients with relevant wealth, a long-term view, and the need for a closer, strategic, and organized structure.",
     cards: [
-      "Wealth above US$ 1 million",
+
       "Interest in global allocation",
       "Need for direct monitoring",
       "Search for reports and wealth control",
@@ -244,7 +241,6 @@ const enCopy: PrivateCopy = {
   structure: {
     title: "Private structure",
     cards: [
-      ["Minimum wealth", "Above US$ 1 million"],
       ["Service", "Direct and strategic"],
       ["Reports", "Monthly"],
       ["Meetings", "Periodic"],
@@ -299,7 +295,7 @@ const enCopy: PrivateCopy = {
     eyebrow: "PRIVATE",
     title: "Structure your wealth at a global level",
     text: "Private clients need more than financial products. They need a clear structure, direct monitoring, and international vision to protect, organize, and expand wealth over time.",
-    minimum: "Minimum wealth: US$ 1,000,000",
+
     disclaimer: "Institutional and educational content. It does not represent individual recommendation, public offering, or promise of returns.",
   },
 };
@@ -317,11 +313,10 @@ const copyByLocale: Record<string, PrivateCopy> = {
       eyebrow: "CAPA PATRIMONIAL GLOBAL",
       title: "Private Varejo Investidor",
       subtitle: "No gestionamos solo inversiones. Organizamos patrimonio, estructura y continuidad.",
-      text: "Para clientes con patrimonio superior a US$ 1 millón que buscan asignación global, lectura de mercado, control patrimonial y seguimiento directo sin transferir recursos fuera de la institución en la que confían.",
+      text: "Para clientes que buscan asignación global, lectura de mercado, control patrimonial y seguimiento directo sin transferir recursos fuera de la institución en la que confían.",
       primary: "Solicitar análisis Private",
       secondary: "Conocer la estructura patrimonial",
       cards: [
-        ["Patrimonio mínimo", "Superior a US$ 1 millón"],
         ["Modelo", "Estructura patrimonial global"],
         ["Foco", "Control, protección y continuidad"],
       ],
@@ -346,7 +341,7 @@ const copyByLocale: Record<string, PrivateCopy> = {
       title: "Criterios de entrada",
       text: "Private Varejo Investidor está destinado a clientes con patrimonio relevante, visión de largo plazo y necesidad de una estructura más cercana, estratégica y organizada.",
       cards: [
-        "Patrimonio superior a US$ 1 millón",
+
         "Interés en asignación global",
         "Necesidad de seguimiento directo",
         "Búsqueda de reportes y control patrimonial",
@@ -356,7 +351,6 @@ const copyByLocale: Record<string, PrivateCopy> = {
     structure: {
       title: "Estructura Private",
       cards: [
-        ["Patrimonio mínimo", "Superior a US$ 1 millón"],
         ["Atención", "Directa y estratégica"],
         ["Reportes", "Mensuales"],
         ["Reuniones", "Periódicas"],
@@ -411,7 +405,7 @@ const copyByLocale: Record<string, PrivateCopy> = {
       eyebrow: "PRIVATE",
       title: "Estructure su patrimonio a nivel global",
       text: "Los clientes Private necesitan más que productos financieros. Necesitan una estructura clara, seguimiento directo y visión internacional para proteger, organizar y expandir patrimonio a lo largo del tiempo.",
-      minimum: "Patrimonio mínimo: US$ 1.000.000",
+
       disclaimer: "Contenido institucional y educativo. No representa recomendación individual, oferta pública ni promesa de rentabilidad.",
     },
   },
@@ -518,6 +512,8 @@ export default function PrivatePage() {
   const copy = usePrivateCopy(locale);
   const labels = usePrivateLabels(locale);
   const isRtl = isRtlLocale(locale);
+  const terms = privateTerms(locale);
+  const minimumCard: [string, string] = [terms.minimum, terms.summary];
 
   return (
     <main lang={localeToHtmlLang(locale)} dir={isRtl ? "rtl" : "ltr"} className="min-h-screen overflow-hidden bg-ink text-paper">
@@ -561,7 +557,7 @@ export default function PrivatePage() {
           </div>
 
           <motion.div initial="hidden" animate="visible" variants={fadeUp} className="grid min-w-0 gap-4 md:grid-cols-3 lg:col-span-2">
-            {copy.hero.cards.map(([label, value]) => (
+            {[minimumCard, ...copy.hero.cards].map(([label, value]) => (
               <article key={label} className="relative overflow-hidden border border-gold/[0.24] bg-paper/[0.045] p-6 shadow-fine">
                 <p className="text-[10px] font-black uppercase tracking-[0.24em] text-paper/[0.52]">{label}</p>
                 <p className="mt-3 font-serif text-3xl leading-[1.02] tracking-[-0.04em] text-gold">{value}</p>
@@ -681,7 +677,7 @@ export default function PrivatePage() {
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={fadeUp} className="mx-auto max-w-[1280px]">
           <h2 className="font-serif text-4xl leading-[1.04] tracking-[-0.045em] md:text-6xl">{copy.structure.title}</h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {copy.structure.cards.map(([title, text], index) => (
+            {[minimumCard, ...copy.structure.cards].map(([title, text], index) => (
               <AccentCard key={title} title={title} text={text} art={structureCards[index]} />
             ))}
           </div>
@@ -693,7 +689,7 @@ export default function PrivatePage() {
           <h2 className="font-serif text-4xl leading-[1.04] tracking-[-0.045em] md:text-6xl">{copy.audience.title}</h2>
           <p className="mt-5 max-w-3xl text-base leading-8 text-paper/[0.68] md:text-lg">{copy.audience.text}</p>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {copy.audience.cards.map((item, index) => (
+            {[terms.minimumSummary, ...copy.audience.cards].map((item, index) => (
               <article key={item} className="border border-gold/[0.16] bg-paper/[0.035] p-5 shadow-fine transition hover:-translate-y-1 hover:border-gold/[0.45]">
                 <EditorialCardIllustration name={profileCards[index] ?? "legacy"} compact />
                 <p className="mt-5 font-serif text-2xl leading-[1.08] tracking-[-0.035em]">{item}</p>
@@ -701,6 +697,22 @@ export default function PrivatePage() {
             ))}
           </div>
         </motion.div>
+      </section>
+
+      <section aria-labelledby="private-costs-title" className="border-b border-gold/[0.12] bg-ink px-5 py-12 md:px-8 md:py-16 lg:px-12 xl:px-16">
+        <div className="mx-auto max-w-[1280px] border border-gold/[0.28] bg-paper/[0.045] p-5 shadow-fine sm:p-8">
+          <h2 id="private-costs-title" className="font-serif text-3xl leading-tight tracking-tight text-paper sm:text-4xl">{terms.title}</h2>
+          <p className="mt-3 max-w-4xl text-sm leading-7 text-paper/[0.8] md:text-base">{terms.custody}</p>
+          <dl className="mt-6 grid grid-cols-1 gap-px border border-gold/[0.16] bg-gold/[0.16] sm:grid-cols-2 xl:grid-cols-4">
+            {[...terms.minimums, ...terms.fees].map(([label, value, note]) => (
+              <div key={label} className="min-w-0 bg-ink p-5">
+                <dt className="text-xs font-bold text-gold">{label}</dt>
+                <dd className="mt-3 font-serif text-[clamp(1.35rem,3vw,2rem)] leading-tight text-paper"><bdi>{value}</bdi></dd>
+                {note && <dd className="mt-2 text-sm leading-6 text-paper/[0.8]">{note}</dd>}
+              </div>
+            ))}
+          </dl>
+        </div>
       </section>
 
       <PrivateFaq locale={locale} contactUrl={PRIVATE_CONTACT_URL} />
@@ -713,7 +725,7 @@ export default function PrivatePage() {
           <EditorialCardIllustration name="legacy" />
           <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-paper/[0.7] md:text-lg">{copy.cta.text}</p>
           <p className="mx-auto mt-6 w-fit border border-gold/[0.3] bg-paper/[0.04] px-5 py-3 text-xs font-black uppercase tracking-[0.18em] text-gold">
-            {copy.cta.minimum}
+            {terms.minimumSummary}
           </p>
           <div className="mt-9 flex justify-center">
             <a

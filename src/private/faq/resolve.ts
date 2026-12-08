@@ -1,3 +1,4 @@
+import { privateTerms } from "../terms";
 import type { SupportedLocale } from "../../i18n/locales";
 import { isSupportedLocale, SUPPORTED_LOCALES } from "../../i18n/locales";
 import { ADDITIONAL_FAQ_LOCALES, loadFaqLocale } from "../../faq-locales/loader";
@@ -11,6 +12,22 @@ const PACKS: Partial<Record<SupportedLocale, { q: string; a: string }[]>> = {
   es: PRIVATE_FAQ_ES,
 };
 
+function termsItems(items: PrivateFaqItem[], locale: SupportedLocale): PrivateFaqItem[] {
+  const terms = privateTerms(locale);
+  return items.map((item) => {
+    if (item.slug === "patrimonio-minimo") return { ...item, q: terms.minimum, a: terms.minimumSummary };
+    if (item.slug === "remuneracao") {
+      const [management, performance] = terms.fees;
+      return {
+        ...item,
+        q: terms.title,
+        a: `${management[0]}: ${management[1]}. ${performance[0]}: ${performance[1]}. ${performance[2]} ${terms.custody}`,
+      };
+    }
+    return item;
+  });
+}
+
 export function privateFaqBaseItems(locale: string): { items: PrivateFaqItem[]; answerLocale: SupportedLocale } {
   const requested = isSupportedLocale(locale) ? locale : "en";
   const pack = PACKS[requested];
@@ -21,7 +38,7 @@ export function privateFaqBaseItems(locale: string): { items: PrivateFaqItem[]; 
     q: text[index]?.q ?? item.q,
     a: text[index]?.a ?? item.a,
   }));
-  return { items, answerLocale };
+  return { items: termsItems(items, requested), answerLocale };
 }
 
 export async function privateFaqItems(locale: string): Promise<{ items: PrivateFaqItem[]; answerLocale: SupportedLocale }> {
@@ -30,7 +47,7 @@ export async function privateFaqItems(locale: string): Promise<{ items: PrivateF
   if (text?.length !== PRIVATE_FAQ_PT.length) return privateFaqBaseItems(locale);
   return {
     answerLocale: locale,
-    items: PRIVATE_FAQ_PT.map((item, index) => ({ ...item, ...text[index] })),
+    items: termsItems(PRIVATE_FAQ_PT.map((item, index) => ({ ...item, ...text[index] })), locale),
   };
 }
 

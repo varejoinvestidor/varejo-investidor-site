@@ -1,3 +1,4 @@
+import { privateTerms } from "../private/terms";
 import type { SupportedLocale } from "../i18n/locales";
 
 export type HomeSelectCardCopy = {
@@ -192,7 +193,7 @@ export const homeSelectCopyByLocale: Record<SupportedLocale, HomeSelectCardCopy>
   ),
 };
 
-export const homePrivateCopyByLocale: Record<SupportedLocale, HomePrivateCardCopy> = {
+const baseHomePrivateCopyByLocale: Record<SupportedLocale, HomePrivateCardCopy> = {
   pt: {
     eyebrow: "VAREJO INVESTIDOR PRIVATE",
     title: "Estrutura patrimonial global.",
@@ -448,3 +449,19 @@ export const homePrivateCopyByLocale: Record<SupportedLocale, HomePrivateCardCop
     ],
   ),
 };
+
+
+export const homePrivateCopyByLocale = Object.fromEntries(
+  (Object.keys(baseHomePrivateCopyByLocale) as SupportedLocale[]).map((locale) => {
+    const base = baseHomePrivateCopyByLocale[locale];
+    const terms = privateTerms(locale);
+    return [locale, {
+      ...base,
+      subtitle: terms.minimumSummary,
+      cards: [
+        ...terms.minimums.map(([label, value]) => ({ label, value })),
+        ...base.cards.slice(1),
+      ],
+    }];
+  }),
+) as Record<SupportedLocale, HomePrivateCardCopy>;

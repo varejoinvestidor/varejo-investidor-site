@@ -1,3 +1,4 @@
+import { isPrivateTermsFaq } from "../../../../src/private/terms";
 import { NextResponse } from "next/server";
 import { createPublisherServiceClient } from "../../../../src/publisher/supabase/service";
 import { PRIVATE_FAQ_PRODUCT } from "../../../../src/private/faq/catalog";
@@ -30,8 +31,9 @@ export async function GET(request: Request) {
   for (const row of questions.data) {
     const translated = byId.get(row.id);
     const base = bySlug.get(row.slug);
-    const answer = translated?.answer || base?.a;
-    const question = translated?.question || base?.q;
+    const currentTerms = isPrivateTermsFaq(row.slug) ? base : undefined;
+    const answer = currentTerms?.a || translated?.answer || base?.a;
+    const question = currentTerms?.q || translated?.question || base?.q;
     if (!question || !answer || answer.length > 600) continue;
     items.push({
       n: row.position,
