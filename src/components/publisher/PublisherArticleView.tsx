@@ -1,5 +1,7 @@
 "use client";
 
+import "./publisherPublicTheme.css";
+
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { SiteChrome, SupportFooter, fadeUp, useSiteLocale } from "../SiteSections";
@@ -130,9 +132,9 @@ export function PublisherArticleView({
   return (
     <>
       <SiteChrome t={t} locale={locale} onLocaleChange={changeLocale} />
-      <main className="insight-article min-h-screen bg-ink text-paper">
+      <main className="vi-public-articles vi-public-articles--post insight-article min-h-screen bg-ink text-paper">
         <article>
-          <section className="relative overflow-hidden border-b border-gold/[0.14] px-5 pb-12 pt-28 md:px-8 md:pb-16 md:pt-36">
+          <section className="vi-articles-post-intro relative overflow-hidden border-b border-gold/[0.14] px-5 pb-12 pt-28 md:px-8 md:pb-16 md:pt-36">
             <div className="absolute inset-0 terminal-grid opacity-45" />
             <motion.div variants={fadeUp} initial="hidden" animate="visible" className="relative mx-auto max-w-5xl">
               <nav aria-label="Breadcrumb" className="text-[10px] font-bold uppercase tracking-[0.16em] text-paper/[0.45]">
@@ -257,7 +259,7 @@ function RelatedArticleList({
 
   return (
     <div className="mt-8 grid gap-4">
-      <Link href={hrefFor(featured.slug)} className="grid overflow-hidden border border-gold/[0.22] hover:border-gold/50 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+      <Link href={hrefFor(featured.slug)} className="vi-articles-related grid overflow-hidden border border-gold/[0.22] hover:border-gold/50 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
         {media ? (
           <span className="relative block min-h-[14rem] bg-black">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -278,7 +280,7 @@ function RelatedArticleList({
         <ul className="grid gap-4 md:grid-cols-2">
           {rest.map((item) => (
             <li key={item.id}>
-              <Link href={hrefFor(item.slug)} className="block border border-gold/[0.14] p-5 hover:border-gold/40">
+              <Link href={hrefFor(item.slug)} className="vi-articles-related block border border-gold/[0.14] p-5 hover:border-gold/40">
                 <p className="font-serif text-xl text-paper">{item.title}</p>
                 {item.excerpt ? <p className="mt-2 text-sm leading-6 text-paper/55">{item.excerpt.slice(0, 120)}</p> : null}
               </Link>

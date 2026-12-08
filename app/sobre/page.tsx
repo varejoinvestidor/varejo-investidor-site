@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { EditorialCardIllustration } from "../../src/components/EditorialCardIllustration";
-import { AdaptiveEditorialImage } from "../../src/components/AdaptiveEditorialImage";
+import Image from "next/image";
 import {
   FreeChannelCTA,
   SiteChrome,
@@ -469,11 +469,11 @@ export default function SobrePage() {
             transition={{ duration: 0.6 }}
             className="about-hero-visual relative mx-auto flex w-full min-w-0 items-center justify-center"
           >
-            <AdaptiveEditorialImage
-              src="/banners/artes/home-harpia-v2.webp"
+            <Image
+              src="/banners/artes/home-harpia-v2-dark.webp"
               alt="Personagens Formiga, Lobo e Harpia representando a estrutura global do Varejo Investidor"
-              width={1080}
-              height={720}
+              width={960}
+              height={640}
               priority
               unoptimized
               sizes="(min-width: 1280px) 50vw, (min-width: 1024px) 48vw, 94vw"

@@ -1,5 +1,7 @@
 "use client";
 
+import "./publisher/publisherPublicTheme.css";
+
 import { FaqEditorialHeading } from "./FaqEditorialArt";
 import { serializeJsonLd } from "../security/serializeJsonLd";
 import Image from "next/image";
@@ -117,10 +119,10 @@ export function InsightPostPage({ pageLocale, slug }: { pageLocale: Locale; slug
       <main
         lang={localeToHtmlLang(pageLocale)}
         dir={isRtlLocale(pageLocale) ? "rtl" : "ltr"}
-        className="insight-article min-h-screen bg-ink text-paper"
+        className="vi-public-articles vi-public-articles--post insight-article min-h-screen bg-ink text-paper"
       >
         <article>
-          <section className="relative overflow-hidden border-b border-gold/[0.14] px-5 pb-12 pt-28 md:px-8 md:pb-16 md:pt-36">
+          <section className="vi-articles-post-intro relative overflow-hidden border-b border-gold/[0.14] px-5 pb-12 pt-28 md:px-8 md:pb-16 md:pt-36">
             <div className="absolute inset-0 terminal-grid opacity-45" />
             <motion.div variants={fadeUp} initial="hidden" animate="visible" transition={{ duration: 0.55 }} className="relative mx-auto max-w-5xl">
               <nav aria-label="Breadcrumb" className="text-[10px] font-bold uppercase tracking-[0.16em] text-paper/[0.45]">
@@ -173,7 +175,7 @@ export function InsightPostPage({ pageLocale, slug }: { pageLocale: Locale; slug
                     <ul className="mt-5 space-y-3">
                       {post.sources.map((source) => (
                         <li key={source.url}>
-                          <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-gold underline-offset-4 hover:underline">
+                          <a href={source.url} target="_blank" rel="noopener noreferrer" className="article-content-link">
                             {source.label}
                           </a>
                         </li>
