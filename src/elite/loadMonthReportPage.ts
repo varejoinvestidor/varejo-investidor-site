@@ -1,5 +1,5 @@
 import { normalizedEliteReports } from "../data/eliteReports";
-import { loadEliteMonthSource } from "./loadPublicEliteHub";
+import { getEmbeddedEliteArchive, loadEliteMonthSource } from "./loadPublicEliteHub";
 import type { HubMonthlyReport, HubOperation } from "./mapToHub";
 import { monthSlug, parseMonthSlug, formatReportMonth } from "./reportMonth";
 import { summarizeMonthOperations } from "./monthReportSummaries";
@@ -93,7 +93,12 @@ export function composeMonthReportPage(
 }
 
 export async function loadMonthReportPage(slug: string): Promise<MonthReportPageData | null> {
-  if (!parseMonthSlug(slug)) return null;
+  const month = parseMonthSlug(slug);
+  if (!month) return null;
+  const archive = getEmbeddedEliteArchive();
+  if (archive.monthly.some(report=>report.year===month.year && report.monthIndex===month.month_index)) {
+    return composeMonthReportPage(slug,{source:{state:"archive",confirmedAt:null},snapshot:undefined,archive});
+  }
   return composeMonthReportPage(slug, await loadEliteMonthSource());
 }
 
@@ -101,13 +106,7 @@ export function isAnnualHistoricoSlug(slug: string): boolean {
   return /^\d{4}$/.test(slug);
 }
 
-/** Build only known public links, never treating an empty connection as a month. */
+/** Monthly history resolves on demand; do not prebuild every archived month or query Supabase here. */
 export async function listHistoricoStaticSlugs(): Promise<string[]> {
-  const years = normalizedEliteReports.map((r) => r.year);
-  const { snapshot, archive } = await loadEliteMonthSource();
-  const months = [
-    ...archive.monthly.map((row) => monthSlug(row.month, row.year)),
-    ...(snapshot?.rawMonthRows.map((row) => monthSlug(row.month_label, row.year)) ?? []),
-  ];
-  return [...new Set([...years, ...months])];
+  return normalizedEliteReports.map((report) => report.year);
 }

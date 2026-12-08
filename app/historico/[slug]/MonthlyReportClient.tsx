@@ -250,20 +250,21 @@ export default function MonthlyReportClient({ payload }: { payload: MonthReportP
   const periodLabel = `${payload.monthLabel}/${payload.year}`;
   const sourceCopy = locale === "pt" ? {
     current: "Última consulta confirmada", snapshot: "Última consulta confirmada (não está ao vivo)",
-    archive: "A fonte está indisponível. Exibindo o acervo histórico verificado.",
+    archive: "Acervo histórico do site. Este período não é atualizado ao vivo.",
     unavailable: "Não foi possível confirmar os dados deste mês.",
     noReport: "Nenhum relatório confirmado para este mês nos dados disponíveis.",
   } : locale === "es" ? {
     current: "Última consulta confirmada", snapshot: "Última consulta confirmada (no está en directo)",
-    archive: "La fuente no está disponible. Se muestra el archivo histórico verificado.",
+    archive: "Archivo histórico del sitio. Este período no se actualiza en directo.",
     unavailable: "No se pudieron confirmar los datos de este mes.",
     noReport: "No hay un informe confirmado para este mes en los datos disponibles.",
   } : {
     current: "Last confirmed source check", snapshot: "Last confirmed source check (not live)",
-    archive: "The source is unavailable. Showing the verified historical archive.",
+    archive: "The site’s historical archive. This period does not update live.",
     unavailable: "This month's data could not be confirmed.",
     noReport: "No confirmed report for this month in the available data.",
   };
+  const unconfirmedDays = sourceState === "archive" ? payload.operations.filter((operation) => !operation.traded_on).length : 0;
   const assetsPreview =
     (summary?.assets.length ?? 0) > 6
       ? `${summary?.assets.slice(0, 6).join(" · ")} +${(summary?.assets.length ?? 0) - 6}`
@@ -297,6 +298,7 @@ export default function MonthlyReportClient({ payload }: { payload: MonthReportP
             ) : null}
             <p role="status" data-elite-source={sourceState} className="mt-4 text-sm text-paper/80">
               {sourceCopy[sourceState]}
+              {unconfirmedDays > 0 && <span className="mt-1 block">{locale === "pt" ? `${unconfirmedDays} operações têm mês confirmado, mas não dia. Elas não entram na distribuição por semana.` : locale === "es" ? `${unconfirmedDays} operaciones tienen un mes confirmado, pero no un día. No se cuentan en la distribución semanal.` : `${unconfirmedDays} operations have a confirmed month but not an exact day. They are excluded from the weekly breakdown.`}</span>}
               {confirmedAt && sourceState !== "unavailable" ? <>: <time dateTime={confirmedAt}>{new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "long", timeZone: "UTC" }).format(new Date(confirmedAt))}</time></> : null}
             </p>
             {!summary && sourceState !== "unavailable" ? <p className="mt-2 text-sm text-paper/80">{sourceCopy.noReport}</p> : null}

@@ -2,13 +2,14 @@ import { unstable_cache } from "next/cache";
 import { packPublicEliteCache, unpackPublicEliteCache } from "./publicEliteCacheCodec";
 import { aggregateStats, mapMonthly, mapOperations } from "./mapToHub";
 import { mergeStaticEliteMonthsIntoHub } from "./mergeStaticEliteMonths";
+import { loadVerifiedEliteArchive } from "./elitePublicArchive";
+import { mergeStableEliteHistory } from "./mergeStableEliteHistory";
 import {
   ELITE_SOURCE_REFRESH_SECONDS,
   publishEliteSnapshot,
   prepareEliteArchiveRow,
   protectElitePublicOperation,
   type ConfirmedEliteSnapshot,
-  type EliteHistoryData,
   eliteSourceAt,
 } from "./publicEliteSnapshot";
 import { fetchPublicEliteData } from "./queries";
@@ -16,7 +17,8 @@ import { reconcileMonthlyFromOperations } from "./reconcileMonthly";
 import { buildPeriodDailyTrend, computeTraderPerformance } from "./traderPerformance";
 import type { EliteMonthlyReportRow, EliteOperationRow } from "./types";
 
-const archive = mergeStaticEliteMonthsIntoHub<EliteHistoryData>({ monthly: [], completedOperations: [] });
+const archive = loadVerifiedEliteArchive();
+export function getEmbeddedEliteArchive() { return archive; }
 
 type ServerSnapshot = ConfirmedEliteSnapshot & { rawMonthRows: EliteMonthlyReportRow[]; rawOperationRows: EliteOperationRow[] };
 
@@ -65,7 +67,10 @@ async function readEliteSourceSnapshot() {
 
 export async function loadPublicEliteHub() {
   const { snapshot, archive, now } = await readEliteSourceSnapshot();
-  return publishEliteSnapshot(snapshot, archive, now);
+  const publicView = publishEliteSnapshot(snapshot, archive, now);
+  if (publicView.source.state === "archive" || publicView.source.state === "unavailable") return publicView;
+  // Merge only after unpacking live data; the fixed archive never enters the live cache.
+  return { ...publicView, ...mergeStableEliteHistory(archive, publicView) };
 }
 
 /** Server-side monthly report input; raw rows are never sent to the browser. */
