@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
 import { CareersFrame } from "../../src/careers/CareersFrame";
 import { CareersHome } from "../../src/careers/CareersHome";
+import { shareSummary } from "../../src/seo/socialImage";
+import { localizedPath } from "../../src/i18n/routing";
 import { careersCopy } from "../../src/careers/copy";
 import { listCountries, listPublicJobs } from "../../src/careers/queries";
 import { toPublicJob } from "../../src/careers/present";
@@ -13,8 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = currentLocale();
   const copy = careersCopy(locale);
   return {
-    title: `${copy.heroTitle} | Varejo Investidor`,
-    description: copy.heroText,
+    ...shareSummary(localizedPath("/careers", locale), `${copy.heroTitle} | Varejo Investidor`, copy.heroText),
     alternates: { canonical: "/careers" },
   };
 }

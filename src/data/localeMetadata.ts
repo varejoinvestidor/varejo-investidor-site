@@ -10,9 +10,12 @@ import {
 } from "../i18n/locales";
 import { pageSeoCopy } from "../seo/pageSeo";
 import { socialImage } from "../seo/socialImage";
+import { resourcePageSeo } from "../seo/resourcePageSeo";
 import { eliteReportPaths, getEliteReportLocale } from "./eliteReportPaths";
 import { getPlatformPath, indexablePlatformLocales, platformSlugs, type PlatformSlug } from "./platformContent";
 import { localizedPath } from "../i18n/routing";
+import { getPlatformContent } from "./platformContent";
+import { getPlatformEditorial } from "../components/platforms/platformEditorial";
 
 export const SITE_LANGUAGE_ALTERNATES: Record<string, string> = {
   "x-default": "/en",
@@ -97,7 +100,12 @@ export function buildPageMetadata(pathname: string, locale: Locale, overrides?: 
   const canonicalPath = alternates?.canonical ?? localizedPath(pathname === "/home" ? "/" : pathname, safeLocale);
   const ogLocale = safeLocale === "pt" ? "pt_BR" : safeLocale === "he" ? "he_IL" : safeLocale;
 
-  const copy = pageSeoCopy(pathname, safeLocale);
+  const publicPath = localizedPath(pathname, "pt");
+  const platformSlug = publicPath.match(/^\/(?:plataformas|platforms)\/([^/]+)$/)?.[1];
+  const platform = platformSlug ? getPlatformContent(safeLocale, platformSlug) : null;
+  const copy = platform
+    ? { title: `${platform.label} | Varejo Investidor`, description: platform.slug === "metatrader-5" ? platform.metaDescription : getPlatformEditorial(safeLocale).copy.cards[platform.slug].use }
+    : resourcePageSeo(publicPath, safeLocale) ?? pageSeoCopy(pathname, safeLocale);
   const title = copy?.title ?? `${SITE_NAME} | Research, Formação e Mercado Global`;
   const description = copy?.description ?? SITE_DESCRIPTION;
 

@@ -29,9 +29,29 @@ export function publisherHubMetadataForLocale(language: string, _pageLocale: Loc
   };
 }
 
+function articleShareExcerpt(content: Record<string, unknown>): string {
+  const fragments: string[] = [];
+  let length = 0;
+  function visit(value: unknown, depth: number) {
+    if (!value || typeof value !== "object" || depth > 24 || length >= 210) return;
+    const node = value as { type?: string; text?: string; content?: unknown[] };
+    if (node.type === "text" && typeof node.text === "string") {
+      const piece = node.text.trim().slice(0, 210 - length);
+      if (piece) { fragments.push(piece); length += piece.length + 1; }
+    }
+    if (Array.isArray(node.content)) for (const child of node.content) {
+      visit(child, depth + 1);
+      if (length >= 210) break;
+    }
+  }
+  visit(content, 0);
+  const paragraph = fragments.join(" ").replace(/\s+/g, " ").trim();
+  return paragraph.length <= 185 ? paragraph : paragraph.slice(0, 185).replace(/\s+\S*$/, "") + "…";
+}
+
 export function publisherArticleMetadata(article: PublicArticleDetail): Metadata {
   const title = article.seo_title || article.title;
-  const description = article.seo_description || article.excerpt || article.subtitle;
+  const description = [article.seo_description, article.excerpt, article.subtitle].find((text) => Boolean(text?.trim()))?.trim() || articleShareExcerpt(article.content) || article.title;
   const url = publisherArticleUrl(article.slug, article.language);
   const images = article.cover_image ? [{ url: article.cover_image, alt: article.title }] : [socialImage()];
 

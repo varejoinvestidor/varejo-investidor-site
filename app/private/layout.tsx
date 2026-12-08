@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialImage } from "../../src/seo/socialImage";
 
 export const metadata: Metadata = {
   title: "Private Varejo Investidor | Gestão Patrimonial Global",
@@ -14,9 +15,11 @@ export const metadata: Metadata = {
     url: "/private",
     siteName: "Varejo Investidor",
     type: "website",
+    images: [socialImage()],
   },
   twitter: {
     card: "summary_large_image",
+    images: [socialImage().url],
     title: "Private Varejo Investidor",
     description:
       "Alocação global, relatórios mensais e acompanhamento patrimonial para clientes Private.",

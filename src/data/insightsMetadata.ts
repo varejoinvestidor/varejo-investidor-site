@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { Locale } from "../i18n";
 import { absoluteSiteUrl } from "../config/site";
+import { socialImage } from "../seo/socialImage";
 import { getTranslationAlternates } from "./insights/registry";
 import { getInsightsPath, getPost, getPostsByLocale, insightsBasePath, insightsHero } from "./insightsContent";
 
@@ -44,12 +45,14 @@ export function createInsightsMetadata(locale: Locale): Metadata {
       url,
       siteName: "Varejo Investidor",
       type: "website",
+      images: [socialImage()],
       locale: locale === "pt" ? "pt_BR" : locale,
     },
     twitter: {
       card: "summary_large_image",
       title: `${hero.title} | Varejo Investidor`,
       description: hero.metaDescription,
+      images: [socialImage().url],
     },
     robots: { index: true, follow: true },
   };
