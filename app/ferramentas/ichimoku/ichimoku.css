@@ -35,3 +35,7 @@
 @media (min-width: 661px) {
   .vi-ichimoku-guide .ichimoku-market-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.vi-ichimoku-guide [data-ichimoku-color="kijun"] { --key: #174fb2; }
+.vi-ichimoku-guide [data-ichimoku-color="tenkan"] { --key: #bf2431; }
+.ichimoku-free-card { align-items: start; }

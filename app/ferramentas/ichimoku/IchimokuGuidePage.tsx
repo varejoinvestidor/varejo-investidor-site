@@ -42,6 +42,8 @@ export function IchimokuGuidePage() {
   const nav = (href: string) => localizedPath(href, locale);
   const formulaLabels = ["Tenkan-sen", "Kijun-sen", "Senkou Span A", "Senkou Span B", "Chikou Span"];
   const palette = [
+    { kind: "tenkan", title: pt ? "Linha vermelha · Tenkan" : "Red line · Tenkan", body: pt ? "Referência de equilíbrio de 9 candles." : "Nine-candle equilibrium reference." },
+    { kind: "kijun", title: pt ? "Linha azul · Kijun" : "Blue line · Kijun", body: pt ? "Linha-base de 26 candles; não é a nuvem azul." : "26-candle base line; distinct from the blue cloud." },
     { kind: "sell", title: pt ? "Nuvem azul · venda" : "Blue cloud · sell context", body: pt ? "Leitura vendedora no padrão Varejo." : "Varejo's convention for a bearish context." },
     { kind: "buy", title: pt ? "Nuvem vermelha · compra" : "Red cloud · buy context", body: pt ? "Leitura compradora no padrão Varejo." : "Varejo's convention for a bullish context." },
     { kind: "chikou", title: pt ? "Linha amarela · Chikou" : "Yellow line · Chikou", body: pt ? "Fechamento atual desenhado 26 candles para trás. Não é uma média móvel." : "The current close plotted 26 candles back. It is not a moving average." },
@@ -78,6 +80,16 @@ export function IchimokuGuidePage() {
               <p className="ichimoku-muted">{pt ? "As cores podem ser diferentes em outras plataformas. O que importa é a posição das linhas e do preço." : "Colors may differ across platforms. What matters is the relative position of the price and the lines."}</p>
             </aside>
           </div>
+        </section>
+
+        <section className="vi-tools-wrap vi-tools-section" id="como-adicionar" aria-labelledby="ichimoku-free-title">
+          <article className="vi-tools-panel vi-tools-card ichimoku-free-card">
+            <p className="vi-tools-kicker">{pt ? "Indicador nativo · Sem compra separada" : "Built-in indicator · No separate purchase"}</p>
+            <h2 id="ichimoku-free-title">{pt ? "O Ichimoku é gratuito" : "Ichimoku is free"}</h2>
+            <p>{pt ? "Na sua plataforma de negociação, abra um gráfico, vá em Indicadores e procure por Ichimoku. Ele também pode aparecer como Ichimoku Cloud, Nuvem de Ichimoku ou Ichimoku Kinko Hyo. Se a sua plataforma oferece a versão nativa, não é preciso comprar o indicador nem baixar um pacote externo." : "Open a chart in your trading platform, go to Indicators and search for Ichimoku. It may be listed as Ichimoku Cloud or Ichimoku Kinko Hyo. If your platform offers the built-in version, you do not need to buy the indicator or download a separate package."}</p>
+            <p>{pt ? "Exemplos: TradingView e MetaTrader 5. O indicador não tem cobrança separada; a plataforma ou o pacote de cotações pode ter custos próprios." : "Examples: TradingView and MetaTrader 5. There is no separate indicator fee; platform plans or market data may have their own costs."}</p>
+            <a className="vi-tools-button" href="https://www.metatrader5.com/en/terminal/help/indicators/trend_indicators/ikh" target="_blank" rel="noopener noreferrer">{pt ? "Ver no manual do MetaTrader 5" : "See the MetaTrader 5 manual"}<span aria-hidden="true">↗</span></a>
+          </article>
         </section>
 
         <section className="vi-tools-wrap vi-tools-section" id="componentes">

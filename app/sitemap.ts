@@ -39,6 +39,7 @@ const portugueseOnlyPages = [
   "/ferramentas/calculadora-juros-compostos",
   "/ferramentas/raio-x-carteira-global",
   "/ferramentas/calendario-economico",
+  "/ferramentas/painel-global",
 ];
 
 const sitemapLocales: Locale[] = ["pt", "en", "es", "fr", "it", "de", "fa", "hi", "ar", "he", "tr", "id", "vi", "th", "ru", "ur", "bn", "ja", "ko", "zh", "pl", "tl"];

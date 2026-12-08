@@ -1,5 +1,6 @@
 "use client";
 
+import { ForexSessionAtlas } from "./forex/ForexSessionAtlas";
 import { FaqEditorialHeading } from "./FaqEditorialArt";
 import { serializeJsonLd } from "../security/serializeJsonLd";
 import { motion } from "framer-motion";
@@ -524,6 +525,7 @@ export function MarketPage({ slug }: { slug: MarketSlug }) {
           <>
             <MarketInstitutionalHero page={institutionalPage} locale={pageLocale} />
             <MarketLearningPath sections={institutionalPage.sections} locale={pageLocale} hasInteractiveScenes />
+            {slug === "forex" && <ForexSessionAtlas lang={pageLocale === "pt" ? "pt" : "en"} />}
             {readingCase ? <CommodityReadingPanel content={readingCase} /> : null}
             <InstitutionalMarketSections page={institutionalPage} locale={pageLocale} currentSlug={slug} />
             <MarketLevelsUtilizationSection locale={pageLocale} levelsTitle={labels.levelsTitle} levelCards={levelCards} />

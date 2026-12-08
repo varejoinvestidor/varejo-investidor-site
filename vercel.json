@@ -12,5 +12,11 @@
   "github": {
     "autoJobCancelation": true
   },
-  "installCommand": "npm install --prefer-offline --no-fund"
+  "installCommand": "npm install --prefer-offline --no-fund",
+  "crons": [
+    {
+      "path": "/api/cron/painel-global",
+      "schedule": "0 11 * * *"
+    }
+  ]
 }
