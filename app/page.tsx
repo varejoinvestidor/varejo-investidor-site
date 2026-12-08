@@ -2090,10 +2090,19 @@ export default function Home() {
             <article className="broker-home-card broker-home-card-forex group relative flex h-full min-h-0 flex-col overflow-hidden border border-gold/[0.22] bg-white/[0.035] p-6 shadow-fine transition duration-300 hover:-translate-y-1 hover:border-gold/[0.55] hover:shadow-premium md:min-h-[360px] md:p-8">
               <div className="absolute inset-0 terminal-grid opacity-20" />
               <div className="relative flex h-full flex-col">
-                <div className="mb-8 flex items-center justify-between gap-4">
+                <div className="mb-4">
                   <p className="text-xs font-bold uppercase tracking-[0.28em] text-gold">{account.fxproLabel}</p>
-                  <span className="grid h-12 w-12 shrink-0 place-items-center border border-gold/[0.28] bg-ink font-mono text-sm font-black text-gold shadow-fine">FX</span>
                 </div>
+                <Image
+                  src="/banners/artes/corretora-forex-harpia-v1.webp"
+                  data-broker-art="forex"
+                  alt=""
+                  width={600}
+                  height={400}
+                  unoptimized
+                  loading="lazy"
+                  className="mx-auto mb-5 block h-auto max-h-44 w-full max-w-[26rem] object-contain md:max-h-52"
+                />
                 <div className="flex flex-1 flex-col">
                   <h3 className="font-serif text-3xl leading-[1.05] tracking-[-0.035em] md:text-4xl">{account.fxproTitle}</h3>
                   <p className="mt-5 max-w-xl flex-1 leading-8 text-ink/[0.64]">{account.fxproText}</p>
@@ -2107,10 +2116,19 @@ export default function Home() {
             <article className="broker-home-card broker-home-card-crypto group relative flex h-full min-h-0 flex-col overflow-hidden border border-gold/[0.22] bg-white/[0.035] p-6 shadow-fine transition duration-300 hover:-translate-y-1 hover:border-gold/[0.55] hover:shadow-premium md:min-h-[360px] md:p-8">
               <div className="absolute inset-0 terminal-grid opacity-20" />
               <div className="relative flex h-full flex-col">
-                <div className="mb-8 flex items-center justify-between gap-4">
+                <div className="mb-4">
                   <p className="text-xs font-bold uppercase tracking-[0.28em] text-gold">{account.binanceLabel}</p>
-                  <span className="grid h-12 w-12 shrink-0 place-items-center border border-gold/[0.28] bg-ink font-mono text-sm font-black text-gold shadow-fine">BTC</span>
                 </div>
+                <Image
+                  src="/banners/artes/corretora-cripto-harpia-v1.webp"
+                  data-broker-art="cripto"
+                  alt=""
+                  width={600}
+                  height={400}
+                  unoptimized
+                  loading="lazy"
+                  className="mx-auto mb-5 block h-auto max-h-44 w-full max-w-[26rem] object-contain md:max-h-52"
+                />
                 <div className="flex flex-1 flex-col">
                   <h3 className="font-serif text-3xl leading-[1.05] tracking-[-0.035em] md:text-4xl">{account.binanceTitle}</h3>
                   <p className="mt-5 max-w-xl flex-1 leading-8 text-ink/[0.64]">{account.binanceText}</p>
