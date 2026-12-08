@@ -200,6 +200,8 @@ export async function middleware(request: NextRequest) {
       targetPath = `/${[routeLocaleFolder, localizedPageAliases[firstPageSegment], ...rest.slice(1)].join("/")}`;
     } else if (firstPageSegment && articleAliasSegments.has(firstPageSegment)) {
       targetPath = `/${[routeLocaleFolder === "tl" && firstSegment === "fil" ? "fil" : routeLocaleFolder, "artigos", ...rest.slice(1)].join("/")}`;
+    } else if (firstPageSegment === "plataformas" && rest.length === 1) {
+      targetPath = "/plataformas";
     } else if (firstPageSegment && rootHandledPages.has(firstPageSegment)) {
       targetPath = `/${rest.join("/")}`;
     } else if (firstSegment === "fil" && rest[0] !== "artigos" && !articleAliasSegments.has(rest[0] ?? "")) {

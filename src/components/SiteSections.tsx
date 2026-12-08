@@ -1088,7 +1088,7 @@ export function SupportFooter({
     { href: localizedFooterPage("/private"), label: "Private" },
     { href: localizedFooterHref("services"), label: t.nav.services },
     { href: marketFooterLinks[0]?.href ?? "/forex", label: footerLabels.content },
-    { href: "/ferramentas/calculadora-forex", label: footerLabels.tools },
+    { href: localizedFooterPage("/ferramentas"), label: footerLabels.tools },
     { href: localizedFooterHref("about"), label: t.nav.about },
   ];
   const structureFooterTitle = locale === "pt" ? "Estrutura Patrimonial" : locale === "es" ? "Estructura Patrimonial" : "Wealth Structure";
@@ -1117,6 +1117,8 @@ export function SupportFooter({
     { href: t.support.link, label: locale === "pt" ? "Contato" : locale === "es" ? "Contacto" : "Contact" },
   ];
   const platformsAndToolsFooterLinks = [
+    { href: localizedFooterPage("/plataformas"), label: footerLabels.platforms },
+    { href: localizedFooterPage("/ferramentas"), label: footerLabels.tools },
     ...platformFooterLinks,
     { href: localizedFooterPage("/ferramentas/calculadora-forex"), label: footerLabels.forexCalculator },
     { href: localizedFooterPage("/ferramentas/calculadora-juros-compostos"), label: footerLabels.compoundInterestTool },

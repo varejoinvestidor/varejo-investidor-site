@@ -1,150 +1,114 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { FreeChannelCTA, SiteChrome, SupportFooter, fadeUp, useSiteLocale } from "./SiteSections";
+import { FreeChannelCTA, SiteChrome, SupportFooter } from "./SiteSections";
 import { getMarketLabel, type MarketSlug } from "../data/marketContent";
 import {
   getPlatformContent,
   getPlatformLabels,
   getPlatformPath,
+  indexablePlatformLocales,
   platformSlugs,
-  type PlatformSlug,
 } from "../data/platformContent";
-import type { Locale } from "../i18n";
-import { translations } from "../i18n";
+import { isRtlLocale, isSupportedLocale, localeToHtmlLang, translations, type Locale } from "../i18n";
+import { persistLanguageChoice } from "../i18n/languageCatalog";
+import { localizedPath } from "../i18n/routing";
+import { getPlatformEditorial, platformHubPath, platformSources } from "./platforms/platformEditorial";
+import s from "./platforms/platformEditorial.module.css";
 
 const relatedMarkets: MarketSlug[] = ["forex", "ouro", "petroleo", "commodities"];
 
-function marketPath(locale: Locale, slug: MarketSlug) {
-  const aliases: Record<Locale, Partial<Record<MarketSlug, string>>> = {
-    pt: { forex: "forex", acoes: "acoes", cripto: "cripto", etfs: "etfs", ouro: "ouro", petroleo: "petroleo", commodities: "commodities", "fundos-imobiliarios": "fundos-imobiliarios" },
-    en: { forex: "forex", acoes: "stocks", cripto: "crypto", etfs: "etfs", ouro: "gold", petroleo: "oil", commodities: "commodities" },
-    es: { forex: "forex", acoes: "acciones", cripto: "cripto", etfs: "etfs", ouro: "oro", petroleo: "petroleo", commodities: "commodities" },
-    hi: { forex: "forex", acoes: "stocks", cripto: "crypto", etfs: "etfs", ouro: "gold", petroleo: "oil", commodities: "commodities" },
-    ar: { forex: "forex", acoes: "stocks", cripto: "crypto", etfs: "etfs", ouro: "gold", petroleo: "oil", commodities: "commodities" },
-    tr: { forex: "forex", acoes: "stocks", cripto: "crypto", etfs: "etfs", ouro: "gold", petroleo: "oil", commodities: "commodities" },
-    id: { forex: "forex", acoes: "stocks", cripto: "crypto", etfs: "etfs", ouro: "gold", petroleo: "oil", commodities: "commodities" },
-    vi: { forex: "forex", acoes: "stocks", cripto: "crypto", etfs: "etfs", ouro: "gold", petroleo: "oil", commodities: "commodities" },
-    th: { forex: "forex", acoes: "stocks", cripto: "crypto", etfs: "etfs", ouro: "gold", petroleo: "oil", commodities: "commodities" },
-    ru: { forex: "forex", acoes: "stocks", cripto: "crypto", etfs: "etfs", ouro: "gold", petroleo: "oil", commodities: "commodities" },
-    ur: { forex: "forex", acoes: "stocks", cripto: "crypto", etfs: "etfs", ouro: "gold", petroleo: "oil", commodities: "commodities" },
-    bn: { forex: "forex", acoes: "stocks", cripto: "crypto", etfs: "etfs", ouro: "gold", petroleo: "oil", commodities: "commodities" },
-    ja: { forex: "forex", acoes: "stocks", cripto: "crypto", etfs: "etfs", ouro: "gold", petroleo: "oil", commodities: "commodities" },
-    ko: { forex: "forex", acoes: "stocks", cripto: "crypto", etfs: "etfs", ouro: "gold", petroleo: "oil", commodities: "commodities" },
-  };
-  const alias = (aliases[locale] ?? aliases.en)[slug] ?? slug;
-  return locale === "pt" ? `/${alias}` : `/${locale}/${alias}`;
-}
-
 export function PlatformPage({ pageLocale, slug }: { pageLocale: Locale; slug: string }) {
-  const { locale, t, changeLocale } = useSiteLocale();
-  const contentLocale = pageLocale ?? locale;
-  const content = getPlatformContent(contentLocale, slug);
-  const labels = getPlatformLabels(contentLocale);
-  const footerT = pageLocale ? translations[pageLocale] : t;
-
+  const locale = pageLocale;
+  const t = translations[locale] ?? translations.en;
+  const content = getPlatformContent(locale, slug);
+  const labels = getPlatformLabels(locale);
+  const { copy, copyLocale } = getPlatformEditorial(locale);
   if (!content) return null;
+
+  const editorial = copy.cards[content.slug];
+  const isMt5 = content.slug === "metatrader-5";
+  const detailLocale = indexablePlatformLocales.some((item) => item === locale) ? locale : "en";
+  const copyDir = "ltr";
+  const editorLang = localeToHtmlLang(copyLocale);
+  const nativeLang = localeToHtmlLang(locale);
+  const platform = content.slug;
+
+  function changeLocale(nextLocale: Locale) {
+    if (!isSupportedLocale(nextLocale)) return;
+    persistLanguageChoice(nextLocale);
+    const target = getPlatformPath(nextLocale, platform);
+    if (window.location.pathname !== target) window.location.assign(target + window.location.hash);
+  }
 
   return (
     <>
       <SiteChrome locale={locale} t={t} onLocaleChange={changeLocale} />
-      <main className="min-h-screen bg-paper text-ink">
-        <section className="page-hero relative overflow-hidden px-5 pb-14 pt-16 md:px-8 md:pb-20 md:pt-24">
-          <div className="absolute inset-0 luxury-grid opacity-45" />
-          <div className="absolute right-0 top-20 h-72 w-72 rounded-full bg-gold/[0.08] blur-3xl" />
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            transition={{ duration: 0.6 }}
-            className="relative mx-auto max-w-7xl"
-          >
-            <p className="text-xs font-bold uppercase tracking-[0.32em] text-gold">{labels.eyebrow}</p>
-            <h1 className="mt-5 max-w-4xl font-serif text-5xl leading-[0.96] tracking-[-0.05em] md:text-7xl">
-              {content.title}
-            </h1>
-            <p className="mt-6 max-w-3xl text-lg leading-8 text-ink/[0.68] md:text-xl">{content.subtitle}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a
-                href={content.ctaHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="premium-button-gold inline-flex min-h-12 items-center justify-center border border-gold bg-gold px-7 py-4 text-sm font-bold uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5"
-              >
-                {content.ctaLabel}
-              </a>
-              <a
-                href={labels.articlesHref}
-                className="inline-flex min-h-12 items-center justify-center border border-ink/[0.18] bg-white/[0.04] px-7 py-4 text-sm font-bold uppercase tracking-[0.16em] text-ink transition hover:border-gold hover:text-gold"
-              >
-                {labels.articles}
-              </a>
+      <main className={s.page} lang={nativeLang} dir={isRtlLocale(locale) ? "rtl" : "ltr"}>
+        <section className={s.hero}>
+          <div className={s.wrap + " " + s.heroGrid}>
+            <div>
+              <a className={s.link} href={platformHubPath(locale)}>‹ {labels.eyebrow}</a>
+              <h1 className={s.headline}>{content.label}</h1>
+              <p className={s.lead} lang={isMt5 ? localeToHtmlLang(detailLocale) : editorLang}>
+                {isMt5 ? content.subtitle : editorial.use}
+              </p>
+              <div className={s.actions}>
+                <a className={s.button} href={platformSources[content.slug]} target="_blank" rel="noopener noreferrer" lang={editorLang}>{copy.sources} ↗</a>
+                <a className={s.secondary} href="#roteiro" lang={editorLang}>{copy.demo}</a>
+              </div>
             </div>
-          </motion.div>
+            <aside className={s.callout} lang={editorLang} dir={copyDir}>
+              <p className={s.kicker}>{editorial.focus}</p>
+              <dl className={s.facts}>
+                <div><dt>{copy.best}</dt><dd>{editorial.use}</dd></div>
+                <div><dt>{copy.limits}</dt><dd>{editorial.caveat}</dd></div>
+              </dl>
+            </aside>
+          </div>
         </section>
 
-        <section className="px-5 py-14 md:px-8 md:py-20">
-          <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[0.84fr_1.16fr]">
-            <motion.article
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="terminal-module border border-gold/[0.22] bg-white/[0.035] p-6 shadow-fine md:p-8"
-            >
-              <p className="text-xs font-bold uppercase tracking-[0.26em] text-gold">{content.label}</p>
-              <p className="mt-5 text-lg leading-8 text-ink/[0.72]">{content.intro}</p>
-            </motion.article>
-            <div className="grid gap-4 md:grid-cols-3">
+        <section id="roteiro" aria-labelledby="plataforma-roteiro" className={[s.wrap, s.section, s.anchor].join(" ")} lang={editorLang} dir={copyDir}>
+          <h2 id="plataforma-roteiro" className={s.heading}>{copy.demo}</h2>
+          <ol role="list" className={s.grid + " " + s.steps}>
+            {editorial.steps.map((step) => <li className={s.callout} key={step}>{step}</li>)}
+          </ol>
+          <p className={s.copy + " mt-4"}>{copy.risk}</p>
+        </section>
+
+        {isMt5 && (
+          <section aria-label={content.label} className={[s.wrap, s.section, s.rule].join(" ")} lang={localeToHtmlLang(detailLocale)} dir={isRtlLocale(detailLocale) ? "rtl" : "ltr"}>
+            <p className={s.copy + " " + s.blockIntro}>{content.intro}</p>
+            <div className={s.grid}>
               {content.sections.map((section) => (
-                <motion.article
-                  key={section.title}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  className="level-card terminal-module border border-ink/[0.1] bg-white/[0.035] p-5 transition hover:-translate-y-1 hover:border-gold/[0.5]"
-                >
-                  <h2 className="font-serif text-2xl tracking-[-0.04em]">{section.title}</h2>
-                  <p className="mt-3 text-sm leading-7 text-ink/[0.65]">{section.text}</p>
-                  <div className="mt-5 flex flex-col gap-2">
-                    {section.bullets.map((bullet) => (
-                      <span key={bullet} className="border border-ink/[0.1] bg-paper/[0.035] px-3 py-2 text-xs font-bold uppercase tracking-[0.12em] text-ink/[0.58]">
-                        {bullet}
-                      </span>
-                    ))}
-                  </div>
-                </motion.article>
+                <article key={section.title} className={s.card}>
+                  <h2 className={s.cardTitle}>{section.title}</h2>
+                  <p className={s.copy}>{section.text}</p>
+                  <ul className={s.tags}>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
+                </article>
               ))}
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
-        <section className="px-5 pb-16 md:px-8 md:pb-20">
-          <div className="mx-auto max-w-7xl border border-ink/[0.1] bg-white/[0.035] p-6 md:p-8">
-            <p className="text-xs font-bold uppercase tracking-[0.26em] text-gold">{labels.related}</p>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {relatedMarkets.map((market) => (
-                <a key={market} href={marketPath(contentLocale, market)} className="border border-ink/[0.1] bg-paper/[0.04] p-4 font-bold transition hover:-translate-y-0.5 hover:border-gold hover:text-gold">
-                  {getMarketLabel(market, contentLocale)}
-                </a>
-              ))}
-            </div>
-            <div className="mt-5 flex flex-wrap gap-3">
-              {platformSlugs.filter((item) => item !== content.slug).map((item) => (
-                <a key={item} href={getPlatformPath(contentLocale, item as PlatformSlug)} className="text-sm font-semibold text-ink/[0.58] transition hover:text-gold">
-                  {getPlatformContent(contentLocale, item)?.label}
-                </a>
-              ))}
-            </div>
+        <section aria-labelledby="plataforma-proximos" className={[s.wrap, s.section, s.rule].join(" ")}>
+          <h2 id="plataforma-proximos" className={s.heading}>{labels.related}</h2>
+          <div className={s.links}>
+            {relatedMarkets.map((market) => (
+              <a key={market} href={localizedPath("/" + market, locale)} className={s.secondary}>{getMarketLabel(market, locale)}</a>
+            ))}
+          </div>
+          <div className={s.actions}>
+            <a href={content.ctaHref} target="_blank" rel="noopener noreferrer" className={s.button}>{content.ctaLabel} ↗</a>
+            <a href={labels.articlesHref} className={s.secondary}>{labels.articles}</a>
+            <a href={localizedPath("/ferramentas", locale)} lang={editorLang} className={s.secondary}>{copy.tools}</a>
+            {platformSlugs.filter((item) => item !== content.slug).map((item) => (
+              <a key={item} href={getPlatformPath(locale, item)} className={s.secondary}>{getPlatformContent(locale, item)?.label}</a>
+            ))}
           </div>
         </section>
-
-        <section className="px-5 pb-16 md:px-8">
-          <div className="mx-auto max-w-7xl">
-            <FreeChannelCTA t={footerT} />
-          </div>
-        </section>
+        <section className={s.wrap + " " + s.section}><FreeChannelCTA t={t} /></section>
       </main>
-      <SupportFooter t={footerT} locale={contentLocale} onLocaleChange={changeLocale} />
+      <SupportFooter t={t} locale={locale} onLocaleChange={changeLocale} />
     </>
   );
 }

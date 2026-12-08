@@ -52,7 +52,7 @@ for (const { path, width, theme, lang } of variants) {
     await checkBounds(page);
     if (path !== "/sinais" && lang !== "ar") {
       await expect(page.locator("main.elite-report-page")).toHaveAttribute("lang", lang);
-      await expect(page.locator("main.elite-report-page")).toHaveAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+      await expect(page.locator("main.elite-report-page")).toHaveAttribute("dir", "ltr");
     }
 
     const annual = report.locator("[data-report-chart=annual]");

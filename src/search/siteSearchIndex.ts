@@ -3,6 +3,7 @@ import { insightPosts, getInsightsPath, insightsBasePath } from "../data/insight
 import { getMarketLabel, publicMarketSlugs, type MarketSlug } from "../data/marketContent";
 import { getPlatformPath, platformSlugs, type PlatformSlug } from "../data/platformContent";
 import type { Locale } from "../i18n";
+import { localizedPath } from "../i18n/routing";
 import { isSupportedLocale } from "../i18n/locales";
 import { getPublishedArticles } from "../publisher/public/queries";
 import { getPublisherArticlePath } from "../publisher/public/paths";
@@ -48,6 +49,9 @@ function corePages(locale: Locale): SiteSearchDocument[] {
     { title: pt ? "Relatório Elite" : "Elite Report", href: elite, group: "Elite", keywords: "performance histórico pips" },
     { title: pt ? "Canais WhatsApp" : "WhatsApp channels", href: "/canais-whatsapp", group: "Canais" },
     { title: pt ? "Eventos" : "Events", href: "/eventos", group: "Páginas" },
+    { title: pt ? "Plataformas de negociação" : "Trading platforms", href: localizedPath("/plataformas", locale), group: "Plataformas", keywords: "metatrader ctrader tradingview" },
+    { title: pt ? "Ferramentas do investidor" : "Investor tools", href: localizedPath("/ferramentas", locale), group: "Ferramentas", keywords: "calculadora calendário carteira" },
+    { title: pt ? "Calculadora de lote Forex" : "Forex position size calculator", href: localizedPath("/ferramentas/lote-correto-forex", locale), group: "Ferramentas", keywords: "lote posição risco" },
     { title: pt ? "Calculadora de risco" : "Risk calculator", href: "/calculadora-de-risco", group: "Ferramentas", keywords: "risco forex" },
     {
       title: pt ? "Calculadora Forex" : "Forex calculator",

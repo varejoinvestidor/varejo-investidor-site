@@ -1,0 +1,64 @@
+"use client";
+
+import { SiteChrome, SupportFooter, useSiteLocale } from "../../src/components/SiteSections";
+import { isRtlLocale, localeToHtmlLang } from "../../src/i18n";
+import { localizedPath } from "../../src/i18n/routing";
+import { toolsDirectoryCopy } from "../../src/data/toolsDirectoryCopy";
+
+const routes = ["calculadora-forex", "lote-correto-forex", "calendario-economico", "calculadora-juros-compostos", "raio-x-carteira-global"] as const;
+const icons = ["↗", "±", "◷", "∑", "◎"] as const;
+
+export function ToolsDirectory() {
+  const { locale, t, changeLocale } = useSiteLocale();
+  const lang = locale === "pt" || locale === "es" ? locale : "en";
+  const c = toolsDirectoryCopy[lang];
+  const path = (href: string) => localizedPath(href, locale);
+  return (
+    <>
+      <SiteChrome locale={locale} t={t} onLocaleChange={changeLocale} />
+      <main className="vi-tools-hub" lang={localeToHtmlLang(lang)} dir="ltr">
+        <section className="vi-tools-hero">
+          <div className="vi-tools-wrap vi-tools-hero-grid">
+            <div>
+              <p className="vi-tools-kicker">{c.kicker}</p>
+              <h1>{c.title}</h1>
+              <p className="vi-tools-intro">{c.intro}</p>
+              <div className="vi-tools-actions">
+                <a className="vi-tools-button vi-tools-primary" href="#catalogo">{c.explore}</a>
+                <a className="vi-tools-button" href={path("/plataformas")}>{c.platforms}</a>
+              </div>
+            </div>
+            <aside className="vi-tools-panel vi-tools-path" aria-label={c.flow}>
+              <h2>{c.flow}</h2>
+              <ol>{c.steps.map(([title, detail], index) => <li key={title}><span aria-hidden="true">0{index + 1}</span><div><strong>{title}</strong><p>{detail}</p></div></li>)}</ol>
+            </aside>
+          </div>
+        </section>
+        <section className="vi-tools-wrap vi-tools-section" id="catalogo" aria-labelledby="vi-tool-catalog-title">
+          <p className="vi-tools-kicker">{c.explore}</p>
+          <h2 id="vi-tool-catalog-title">{c.catalog}</h2>
+          <div className="vi-tools-grid">
+            {c.cards.map(([group, title, use, caution], index) => (
+              <article className="vi-tools-panel vi-tools-card" key={routes[index]}>
+                <span className="vi-tools-icon" aria-hidden="true">{icons[index]}</span>
+                <p className="vi-tools-kicker">{group}</p>
+                <h3>{title}</h3>
+                <p>{use}</p>
+                <p className="vi-tools-caution"><strong>{c.check}</strong> {caution}</p>
+                <a className="vi-tools-button" href={path("/ferramentas/" + routes[index])} aria-label={c.open + " " + title}>{c.open} <span aria-hidden="true">→</span></a>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section className="vi-tools-wrap vi-tools-section vi-tools-bottom" aria-labelledby="vi-tool-questions">
+          <div>
+            <h2 id="vi-tool-questions">{c.faqTitle}</h2>
+            {c.faq.map(([q, a]) => <details key={q} className="vi-tools-panel"><summary>{q}</summary><p>{a}</p></details>)}
+          </div>
+          <aside className="vi-tools-panel vi-tools-note"><h3>{c.events}</h3><p>{c.eventsText}</p><a className="vi-tools-button" href={path("/eventos")}>{c.events} <span aria-hidden="true">→</span></a></aside>
+        </section>
+      </main>
+      <div dir={isRtlLocale(locale) ? "rtl" : "ltr"}><SupportFooter locale={locale} t={t} onLocaleChange={changeLocale} /></div>
+    </>
+  );
+}
