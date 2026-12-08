@@ -1,0 +1,77 @@
+.page {
+  --p-ink: #f2f3f6;
+  --p-muted: #ccd2df;
+  --p-bg: var(--vi-night-background, #111318);
+  --p-card: var(--vi-night-panel, #20242e);
+  --p-edge: #515767;
+  --p-accent: #dcc89a;
+  background: var(--p-bg) !important;
+  color: var(--p-ink) !important;
+  min-height: 60vh;
+  overflow-wrap: anywhere;
+}
+:global(html[data-site-theme="light"]) .page {
+  --p-ink: #1c1914;
+  --p-muted: #494136;
+  --p-bg: #f7f4ee;
+  --p-card: #fff;
+  --p-edge: #cec3ac;
+  --p-accent: #765522;
+}
+.wrap { max-width: 80rem; margin-inline: auto; padding-inline: clamp(1rem,4vw,3rem); }
+.hero {
+  padding-block: clamp(6.8rem,14vw,10rem) clamp(2rem,6vw,4.25rem);
+  border-block-end: 1px solid var(--p-edge);
+  background: radial-gradient(ellipse at 75% 5%, color-mix(in srgb, var(--p-accent) 13%, var(--p-bg)), var(--p-bg) 70%) !important;
+}
+.heroGrid { display: grid; grid-template-columns: minmax(0,1fr); gap: clamp(1.5rem,4vw,4rem); align-items: center; }
+.kicker { color: var(--p-accent) !important; font-size: .75rem; font-weight: 750; line-height: 1.4; letter-spacing: .14em; text-transform: uppercase; }
+.headline {
+  color: var(--p-ink) !important;
+  font: 500 clamp(2.15rem,7.5vw,4.75rem) / 1.01 Georgia, serif;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  margin-block: .65rem 1.25rem;
+}
+.heading, .cardTitle { color: var(--p-ink) !important; font: 500 clamp(1.65rem,4.5vw,2.75rem) / 1.12 Georgia, serif; text-wrap: balance; margin-block: .55rem 1rem; }
+.cardTitle { font-size: 1.55rem; }
+.lead, .copy, .facts dd, .steps li { color: var(--p-muted) !important; line-height: 1.62; }
+.lead { font-size: clamp(1.05rem,2vw,1.25rem); max-width: 42rem; }
+.copy { font-size: 1rem; max-width: 52rem; }
+.actions, .links, .tags { display: flex; flex-wrap: wrap; gap: .65rem; }
+.actions { margin-block-start: 1.35rem; }
+.button, .secondary, .link { display: inline-flex; align-items: center; min-height: 44px; color: var(--p-accent) !important; font-weight: 720; line-height: 1.3; }
+.button, .secondary { border: 1px solid var(--p-edge); border-radius: .3rem; justify-content: center; padding: .7rem 1rem; text-align: center; }
+.button { background: #dcc89a !important; color: #1e180b !important; border-color: #dcc89a; }
+.secondary { background: var(--p-card) !important; }
+.link { text-decoration: underline; text-underline-offset: .23em; }
+.page a:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 3px; }
+.button:hover, .secondary:hover { border-color: var(--p-accent); }
+.button:hover { background: #e6d4ac !important; }
+.art { justify-self: center; display: block; width: min(100%,26rem); height: auto; object-fit: contain; }
+.section { padding-block: clamp(2rem,5vw,4rem); }
+.anchor { scroll-margin-block-start: 8rem; }
+.blockIntro { margin-block-end: 1.35rem; }
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,17.75rem),1fr)); }
+.card, .callout { min-width: 0; padding: clamp(1rem,3vw,1.65rem); border: 1px solid var(--p-edge); border-radius: .4rem; background: var(--p-card) !important; }
+.card { display: flex; flex-direction: column; }
+.card .link { margin-block-start: auto; }
+.callout { border-inline-start: 3px solid var(--p-accent); }
+.facts { display: grid; gap: .85rem; margin-block: .75rem; }
+.facts dt { color: var(--p-ink); font-weight: 700; }
+.facts dd { margin: .2rem 0 0; }
+.tags { padding: 0; margin: .85rem 0 0; list-style: none; }
+.tags li { border: 1px solid var(--p-edge); border-radius: .3rem; padding: .3rem .55rem; color: var(--p-muted) !important; font-size: .82rem; }
+.steps { padding: 0; margin: 0; list-style: none; counter-reset: platform-step; }
+.steps li { counter-increment: platform-step; display: grid; grid-template-columns: 2.2rem minmax(0,1fr); align-items: start; gap: .65rem; }
+.steps li::before { content: "0" counter(platform-step); color: var(--p-accent); font: 700 1rem / 1.6 ui-monospace, monospace; }
+.rule { border-block-start: 1px solid var(--p-edge); }
+@media (min-width: 780px) {
+  .heroGrid { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); }
+}
+
+@media (max-width: 1279px) {
+  :global(html[data-site-theme]) main.page { padding-block-start: 0 !important; }
+  :global(html[data-site-theme]) main.page > section.hero { padding-block: clamp(1.65rem, 5vw, 3.5rem) !important; }
+}
+:global(html[data-site-theme]) main.page > section.section { padding-block: clamp(1.75rem, 4vw, 3.4rem) !important; }

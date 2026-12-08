@@ -22,6 +22,7 @@ import { GlobalMarketTicker } from "./GlobalMarketTicker";
 import { SiteSearchTrigger } from "./SiteSearch";
 import { SiteThemeToggle } from "./SiteThemeToggle";
 import { ELITE_LASTLINK_URL } from "../data/whatsappJourney";
+import { getLoboChannelButtonLabel, getLoboChannelUrlWithFallback } from "../data/whatsappChannels";
 
 /** @deprecated use API /api/market-tape, mantido para compat. */
 
@@ -400,6 +401,8 @@ export function SiteChrome({
     he: { markets: "שווקים", forex: "Forex", stocks: "מניות", crypto: "קריפטו", etfs: "ETFs", funds: "קרנות נדלן" },
   };
   const marketLabels = marketDropdownLabels[locale] ?? marketDropdownLabels.en;
+  const mobileLoboHref = getLoboChannelUrlWithFallback(locale);
+  const mobileLoboUsesEnglish = locale !== "en" && mobileLoboHref === getLoboChannelUrlWithFallback("en");
   const localePrefix = localeToUrlSegment(locale);
   const localizedPage = (path: string) => localizedPath(path, locale);
   const marketPrefix = localePrefix ? `/${localePrefix}` : "";
@@ -557,6 +560,9 @@ export function SiteChrome({
 
           <div className="mobile-drawer-actions">
             <a href={safeT.freeChannel.link} target="_blank" rel="noopener noreferrer" className="is-primary">{safeT.freeChannel.button}</a>
+            <a href={mobileLoboHref} target="_blank" rel="noopener noreferrer" className="is-channel" data-mobile-channel="lobo">
+              {getLoboChannelButtonLabel(locale)}{mobileLoboUsesEnglish ? " (EN)" : ""}
+            </a>
             <a href={localizedPage("/select")}>Select</a>
             <a href={localizedPage("/private")}>Private</a>
           </div>
@@ -1088,7 +1094,7 @@ export function SupportFooter({
     { href: localizedFooterPage("/private"), label: "Private" },
     { href: localizedFooterHref("services"), label: t.nav.services },
     { href: marketFooterLinks[0]?.href ?? "/forex", label: footerLabels.content },
-    { href: "/ferramentas/calculadora-forex", label: footerLabels.tools },
+    { href: localizedFooterPage("/ferramentas"), label: footerLabels.tools },
     { href: localizedFooterHref("about"), label: t.nav.about },
   ];
   const structureFooterTitle = locale === "pt" ? "Estrutura Patrimonial" : locale === "es" ? "Estructura Patrimonial" : "Wealth Structure";
@@ -1117,6 +1123,8 @@ export function SupportFooter({
     { href: t.support.link, label: locale === "pt" ? "Contato" : locale === "es" ? "Contacto" : "Contact" },
   ];
   const platformsAndToolsFooterLinks = [
+    { href: localizedFooterPage("/plataformas"), label: footerLabels.platforms },
+    { href: localizedFooterPage("/ferramentas"), label: footerLabels.tools },
     ...platformFooterLinks,
     { href: localizedFooterPage("/ferramentas/calculadora-forex"), label: footerLabels.forexCalculator },
     { href: localizedFooterPage("/ferramentas/calculadora-juros-compostos"), label: footerLabels.compoundInterestTool },

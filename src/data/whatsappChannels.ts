@@ -102,15 +102,15 @@ export const whatsappChannels: Partial<Record<WhatsAppLandingLocale, Partial<Rec
   },
   de: {
     formiga: "https://whatsapp.com/channel/0029VbBtwwfCXC3HTPFmzo0q",
-    lobo: "https://whatsapp.com/channel/0029Vb8JDbELo4hcxcQaOG2Z",
+    lobo: "https://whatsapp.com/channel/0029Vb9QC9vG8l5F0YlPJs3A",
   },
   it: {
     formiga: "https://whatsapp.com/channel/0029VbBtwwfCXC3HTPFmzo0q",
-    lobo: "https://whatsapp.com/channel/0029Vb8JDbELo4hcxcQaOG2Z",
+    lobo: "https://whatsapp.com/channel/0029Vb9rGNtGZNCuhZIj6L1P",
   },
   ru: {
     formiga: "https://whatsapp.com/channel/0029VbBtwwfCXC3HTPFmzo0q",
-    lobo: "https://whatsapp.com/channel/0029Vb8JDbELo4hcxcQaOG2Z",
+    lobo: "https://whatsapp.com/channel/0029VbF2uGXAInPhuWza7l1l",
   },
   id: {
     formiga: "https://whatsapp.com/channel/0029VbBtwwfCXC3HTPFmzo0q",
@@ -130,11 +130,11 @@ export const whatsappChannels: Partial<Record<WhatsAppLandingLocale, Partial<Rec
   },
   vi: {
     formiga: "https://whatsapp.com/channel/0029VbBtwwfCXC3HTPFmzo0q",
-    lobo: "https://whatsapp.com/channel/0029Vb8JDbELo4hcxcQaOG2Z",
+    lobo: "https://whatsapp.com/channel/0029Vb8pbXZISTkKUMWbeG2x",
   },
   th: {
     formiga: "https://whatsapp.com/channel/0029VbBtwwfCXC3HTPFmzo0q",
-    lobo: "https://whatsapp.com/channel/0029Vb8JDbELo4hcxcQaOG2Z",
+    lobo: "https://whatsapp.com/channel/0029Vb8y4aM84OmCRkqdl60s",
   },
   bn: {
     formiga: "https://whatsapp.com/channel/0029VbBtwwfCXC3HTPFmzo0q",

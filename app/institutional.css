@@ -384,6 +384,12 @@
     text-transform: uppercase;
   }
 
+  .mobile-drawer-actions .is-channel {
+    grid-column: 1 / -1;
+    padding: .45rem .7rem;
+    overflow-wrap: anywhere;
+  }
+
   .mobile-drawer-actions .is-primary {
     grid-column: 1 / -1;
     border-color: #c6994a;
