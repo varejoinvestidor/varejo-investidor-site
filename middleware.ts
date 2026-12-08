@@ -77,7 +77,15 @@ function getSavedLocaleFromCookies(request: NextRequest): SupportedLocale | null
   return isSupportedLocale(saved) ? saved : null;
 }
 
+function isChannelsLanding(pathname: string) {
+  const parts = pathname.split("/").filter(Boolean);
+  return (parts.length === 1 && parts[0] === "canais-whatsapp") ||
+    (parts.length === 2 && Boolean(normalizeUrlLocaleSegment(parts[0])) && parts[1] === "canais-whatsapp");
+}
+
 function isLanguageGateExempt(pathname: string) {
+  // The WhatsApp landing asks for its own channel language, so don't add a second picker.
+  if (isChannelsLanding(pathname)) return true;
   if (pathname === "/api" || pathname.startsWith("/api/")) return true;
   if (pathname === LANGUAGE_GATE_PATH || pathname.startsWith(`${LANGUAGE_GATE_PATH}/`)) return true;
   if (isPublisherPath(pathname)) return true;
@@ -200,8 +208,8 @@ export async function middleware(request: NextRequest) {
       targetPath = `/${[routeLocaleFolder, localizedPageAliases[firstPageSegment], ...rest.slice(1)].join("/")}`;
     } else if (firstPageSegment && articleAliasSegments.has(firstPageSegment)) {
       targetPath = `/${[routeLocaleFolder === "tl" && firstSegment === "fil" ? "fil" : routeLocaleFolder, "artigos", ...rest.slice(1)].join("/")}`;
-    } else if (firstPageSegment === "plataformas" && rest.length === 1) {
-      targetPath = "/plataformas";
+    } else if (rest.length === 1 && (firstPageSegment === "plataformas" || firstPageSegment === "canais-whatsapp")) {
+      targetPath = `/${firstPageSegment}`;
     } else if (firstPageSegment && rootHandledPages.has(firstPageSegment)) {
       targetPath = `/${rest.join("/")}`;
     } else if (firstSegment === "fil" && rest[0] !== "artigos" && !articleAliasSegments.has(rest[0] ?? "")) {
