@@ -1835,6 +1835,9 @@ export default function Home() {
             <h2 className="mt-5 text-balance font-serif text-4xl leading-[1.04] tracking-[-0.04em] md:text-6xl">
               {copy.intro.title}
             </h2>
+            <div data-home-editorial="intro">
+              <EditorialCardIllustration name="study" />
+            </div>
             <div className="home-stats mt-9 grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
               {introStats.map((stat) => (
                 <div key={stat} className="strategic-stat border-l-2 border-gold/[0.68] bg-paper px-4 py-4 shadow-fine">
@@ -1856,10 +1859,15 @@ export default function Home() {
 
       <section className="border-b border-gold/[0.12] bg-paper px-5 py-16 md:px-8 md:py-20 lg:px-12 xl:px-16">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }} variants={fadeUp} className="mx-auto max-w-[1280px]">
-          <div className="max-w-4xl">
-            <p className="text-xs font-black uppercase tracking-[0.34em] text-gold">{authority.eyebrow}</p>
-            <h2 className="mt-4 font-serif text-4xl leading-[1.04] tracking-[-0.04em] md:text-6xl">{authority.title}</h2>
-            <p className="mt-5 max-w-3xl text-base leading-8 text-ink/[0.68] md:text-lg">{authority.text}</p>
+          <div className="grid items-center gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.45fr)]">
+            <div>
+              <p className="text-xs font-black uppercase tracking-[0.34em] text-gold">{authority.eyebrow}</p>
+              <h2 className="mt-4 font-serif text-4xl leading-[1.04] tracking-[-0.04em] md:text-6xl">{authority.title}</h2>
+              <p className="mt-5 max-w-3xl text-base leading-8 text-ink/[0.68] md:text-lg">{authority.text}</p>
+            </div>
+            <div data-home-editorial="authority">
+              <EditorialCardIllustration name="institutions" />
+            </div>
           </div>
           <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
             {authority.cards.map((card) => (
