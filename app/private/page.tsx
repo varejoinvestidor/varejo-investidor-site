@@ -645,6 +645,7 @@ export default function PrivatePage() {
             </div>
           </div>
           <p className="mt-8 max-w-4xl text-xs leading-6 text-paper/[0.48]">{privateFaqChrome(locale).institutionNote}</p>
+          <p className="mt-2 max-w-4xl text-xs leading-6 text-paper/[0.62]"><a className="underline underline-offset-2" href="https://www.ubs.com/global/en/media/display-page-ndp/en-20240531-pbm.html" target="_blank" rel="noopener noreferrer">{locale === "pt" ? "Credit Suisse: marca histórica, incorporada ao UBS em 2024." : locale === "es" ? "Credit Suisse: marca histórica, integrada en UBS en 2024." : "Credit Suisse is a legacy brand; Credit Suisse AG merged into UBS AG in 2024."}</a></p>
         </motion.div>
       </section>
 

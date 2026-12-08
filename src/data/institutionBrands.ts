@@ -1,28 +1,29 @@
 export type InstitutionBrand = {
   name: string;
   domain: string;
-  monogram: string;
+  icon: string;
+  historical?: boolean;
 };
 
 export const brazilInstitutionBrands: InstitutionBrand[] = [
-  { name: "Itaú Private", domain: "itau.com.br", monogram: "IT" },
-  { name: "BTG Pactual", domain: "btgpactual.com", monogram: "BTG" },
-  { name: "XP Private", domain: "xpi.com.br", monogram: "XP" },
-  { name: "Bradesco", domain: "bradesco.com.br", monogram: "B" },
-  { name: "Santander", domain: "santander.com.br", monogram: "SAN" },
-  { name: "Safra", domain: "safra.com.br", monogram: "S" },
-  { name: "Banco do Brasil", domain: "bb.com.br", monogram: "BB" },
+  { name: "Itaú Private", domain: "itau.com.br", icon: "itau" },
+  { name: "BTG Pactual", domain: "btgpactual.com", icon: "btg" },
+  { name: "XP Private", domain: "xpi.com.br", icon: "xp" },
+  { name: "Bradesco", domain: "bradesco.com.br", icon: "bradesco" },
+  { name: "Santander", domain: "santander.com.br", icon: "santander" },
+  { name: "Safra", domain: "safra.com.br", icon: "safra" },
+  { name: "Banco do Brasil", domain: "bb.com.br", icon: "bb" },
 ];
 
 export const globalInstitutionBrands: InstitutionBrand[] = [
-  { name: "Morgan Stanley", domain: "morganstanley.com", monogram: "MS" },
-  { name: "J.P. Morgan", domain: "jpmorgan.com", monogram: "JPM" },
-  { name: "Goldman Sachs", domain: "goldmansachs.com", monogram: "GS" },
-  { name: "UBS", domain: "ubs.com", monogram: "UBS" },
-  { name: "Credit Suisse", domain: "credit-suisse.com", monogram: "CS" },
-  { name: "Interactive Brokers", domain: "interactivebrokers.com", monogram: "IB" },
-  { name: "Charles Schwab", domain: "schwab.com", monogram: "SCH" },
-  { name: "Binance", domain: "binance.com", monogram: "BN" },
-  { name: "Nomad", domain: "nomadglobal.com", monogram: "N" },
-  { name: "Avenue", domain: "avenue.us", monogram: "AV" },
+  { name: "Morgan Stanley", domain: "morganstanley.com", icon: "morgan-stanley" },
+  { name: "J.P. Morgan", domain: "jpmorgan.com", icon: "jp-morgan" },
+  { name: "Goldman Sachs", domain: "goldmansachs.com", icon: "goldman-sachs" },
+  { name: "UBS", domain: "ubs.com", icon: "ubs" },
+  { name: "Credit Suisse", domain: "credit-suisse.com", icon: "credit-suisse", historical: true },
+  { name: "Interactive Brokers", domain: "interactivebrokers.com", icon: "interactive-brokers" },
+  { name: "Charles Schwab", domain: "schwab.com", icon: "charles-schwab" },
+  { name: "Binance", domain: "binance.com", icon: "binance" },
+  { name: "Nomad", domain: "nomadglobal.com", icon: "nomad" },
+  { name: "Avenue", domain: "avenue.us", icon: "avenue" },
 ];

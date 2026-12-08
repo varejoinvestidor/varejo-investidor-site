@@ -41,7 +41,7 @@ function stepLabel(index: number, title: string, locale: Locale): string {
   return locale === "pt" ? "Aprofunde" : locale === "es" ? "Profundiza" : "Go deeper";
 }
 
-export function MarketLearningPath({ sections, locale, hasInteractiveScenes = false }: { sections: Pick<InstitutionalSection, "id" | "title">[]; locale: Locale; hasInteractiveScenes?: boolean }) {
+export function MarketLearningPath({ sections, locale, hasInteractiveScenes = false, extraLinks = [] }: { sections: Pick<InstitutionalSection, "id" | "title">[]; locale: Locale; hasInteractiveScenes?: boolean; extraLinks?: { href: string; label: string }[] }) {
   const copy = pathCopy(locale);
   const hint = hasInteractiveScenes ? (locale === "pt" ? "Entenda a ideia, compare as situações no cenário e confira a explicação." : "Grasp the idea, compare scenarios, and read the explanation.") : copy.hint;
   const steps = sections.slice(0, 6).map((s, i) => ({
@@ -76,6 +76,11 @@ export function MarketLearningPath({ sections, locale, hasInteractiveScenes = fa
             </li>
           ))}
         </ol>
+        {extraLinks.length > 0 && (
+          <div className="mt-4 flex flex-wrap gap-2">
+            {extraLinks.map(({ href, label }) => <a key={href} href={href} className="inline-flex min-h-11 items-center rounded-lg border border-gold/30 bg-ink/80 px-4 text-sm font-semibold text-paper underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">{label}</a>)}
+          </div>
+        )}
       </div>
     </section>
   );
