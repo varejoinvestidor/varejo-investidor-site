@@ -4,84 +4,300 @@
   "translationKey": "etfs-global-wealth",
   "status": "published",
   "title": "ETFs e ações globais na construção de patrimônio",
-  "subtitle": "Diversificação, moeda e horizonte em carteiras internacionais",
-  "description": "Carteiras globais começam com diversificação, moeda forte e estrutura de longo prazo — não com lista de tickers da semana.",
+  "subtitle": "Como combinar núcleo global, posições individuais e exposição cambial",
+  "description": "Aprenda a identificar ativos repetidos, calcular o efeito do câmbio e definir regras para rebalancear uma carteira internacional.",
   "category": "wealth",
   "author": "Varejo Investidor Research",
   "personaLead": "formiga",
   "datePublished": "2026-03-08",
-  "dateModified": "2026-03-08",
-  "image": "/insights/covers/etfs-acoes-globais-patrimonio.svg",
-  "imageAlt": "Barras ascendentes representando diversificação em ETFs globais",
-  "imageCaption": "Arte editorial — alocação global com método.",
-  "tags": ["ETFs", "Ações internacionais", "Diversificação", "Patrimônio", "Moeda"],
-  "relatedPosts": ["dolar-juros-e-mercado-global", "ciclos-economicos-varejo", "forex-ouro-e-petroleo"],
+  "dateModified": "2026-12-08",
+  "image": "/mercados/editorial/etfs-v1.webp",
+  "imageAlt": "Harpia em xilogravura observa duas cestas de ativos globais",
+  "imageCaption": "A composição das cestas revela se existem fontes de risco diferentes ou apenas dois veículos para os mesmos ativos.",
+  "tags": [
+    "ETFs",
+    "Ações internacionais",
+    "Diversificação",
+    "Patrimônio",
+    "Moeda"
+  ],
+  "relatedPosts": [
+    "dolar-juros-e-mercado-global",
+    "ciclos-economicos-varejo",
+    "forex-ouro-e-petroleo"
+  ],
   "seoTitle": "ETFs e ações globais na construção de patrimônio | Varejo Investidor",
-  "seoDescription": "Como combinar ETFs e ações internacionais na construção patrimonial com diversificação, moeda e gestão de risco.",
-  "introduction": "ETFs democratizaram acesso a índices e temas globais. Ainda assim, escolher um ticker sem política de alocação transforma diversificação em aparência estética. Construção patrimonial exige combinação de geografia, setor, fator de risco e moeda.",
+  "seoDescription": "Veja como combinar ETFs e ações globais, medir sobreposição e exposição cambial e rebalancear a carteira com critérios claros.",
+  "introduction": "Uma carteira pode ter vários tickers e continuar dependente de poucas empresas, um setor ou uma moeda. Antes de escolher um ETF ou uma ação estrangeira, defina a função de cada posição e verifique o que muda na carteira inteira. Os números a seguir são hipotéticos e servem para entender o método.",
   "blocks": [
     {
       "type": "heading",
       "id": "etfs-papel",
       "level": 2,
-      "text": "O papel dos ETFs na carteira"
+      "text": "1. Para que serve o ETF na carteira?"
     },
     {
       "type": "paragraph",
-      "text": "ETFs podem funcionar como núcleo de índice amplo, satélite temático ou camada de hedge. Custos, replicação, liquidez do fundo e diferença entre preço e valor patrimonial importam na execução. Prospectos e relatórios do gestor são a fonte primária — não títulos de blog genéricos."
+      "text": "Um ETF é um fundo cujas cotas são negociadas em bolsa. Muitos acompanham índices, mas o índice pode abranger vários países ou concentrar-se em um único setor. Um ETF amplo pode formar o núcleo da carteira; uma ação individual ou um ETF temático pode acrescentar uma exposição específica, desde que tenha um limite de peso. Liquidez para despesas de curto prazo cumpre outro papel."
     },
     {
       "type": "persona",
       "persona": "formiga",
       "title": "Leitura Formiga",
-      "text": "A Formiga começa pelo plano: meta de horizonte, aporte mensal e limite de volatilidade aceitável. ETFs entram para cumprir o plano, não para substituí-lo."
+      "text": "Antes do primeiro aporte, separe o dinheiro das despesas próximas do capital que pode permanecer investido por mais tempo."
+    },
+    {
+      "type": "paragraph",
+      "text": "Pense em três caixas com prazos diferentes. Uma família que precisa de R$ 18 mil em seis meses não pode tratar esse compromisso como se fosse um objetivo para daqui a 15 anos. Separar o que vence cedo reduz o risco de precisar vender ações em queda. Só depois de estimar o capital que pode oscilar faz sentido escolher quanto dele será núcleo global e quanto ficará em posições de convicção. Se a renda da família também depende do mesmo setor das ações que ela compra, o risco desse setor já está presente fora da carteira."
+    },
+    {
+      "type": "paragraph",
+      "text": "O índice é um conjunto de regras: quais empresas entram, como os pesos são definidos e quando a composição é revista. Em um índice ponderado pelo valor de mercado, as maiores companhias tendem a pesar mais. Um índice de pesos iguais reduz esse efeito entre os constituintes, mas pode exigir mais negociações para manter a regra. Um índice que cobre apenas mercados desenvolvidos não fica exposto a mercados emergentes só porque leva a palavra global no nome. Leia a metodologia antes de concluir que dois fundos cumprem a mesma função."
+    },
+    {
+      "type": "table",
+      "caption": "O que cada posição precisa resolver",
+      "headers": [
+        "Camada",
+        "Função",
+        "Risco a vigiar"
+      ],
+      "rows": [
+        [
+          "Liquidez para compromissos",
+          "Pagar despesas previsíveis sem vender ativos voláteis",
+          "Descasamento entre prazo e moeda da despesa"
+        ],
+        [
+          "Núcleo acionário global",
+          "Distribuir a exposição a empresas e mercados",
+          "Concentração do índice em poucos países ou grupos"
+        ],
+        [
+          "Posições satélite",
+          "Aumentar a exposição intencional a uma tese",
+          "Sobreposição, perda específica e custo de manutenção"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sobreposicao",
+      "level": 2,
+      "text": "2. Quantos ativos diferentes a carteira realmente tem?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Some o peso da mesma empresa em todos os fundos e nas posições diretas. Se o ETF global ocupa 80% da carteira e a empresa Alfa vale 5% dele, Alfa já representa 4% da carteira. Se os 20% restantes forem ações da própria Alfa, a exposição total é 24%. O segundo ticker aumentou a concentração nessa empresa."
+    },
+    {
+      "type": "scene",
+      "kind": "balance",
+      "title": "Mapa 3D: o peso escondido de uma empresa",
+      "summary": "Compare uma carteira composta apenas pelo ETF global com outra que acrescenta a ação Alfa.",
+      "states": [
+        {
+          "label": "Só o ETF global",
+          "description": "Com 100% no ETF, Alfa representa 5% da carteira.",
+          "items": [
+            {
+              "label": "Alfa via ETF",
+              "value": "5%",
+              "weight": 5
+            },
+            {
+              "label": "Outras empresas",
+              "value": "95%",
+              "weight": 95
+            }
+          ]
+        },
+        {
+          "label": "ETF e ação Alfa",
+          "description": "Alfa soma 4% pelo ETF e 20% pela ação direta: 24% no total.",
+          "items": [
+            {
+              "label": "Alfa via ETF",
+              "value": "4%",
+              "weight": 4
+            },
+            {
+              "label": "Alfa direta",
+              "value": "20%",
+              "weight": 20
+            },
+            {
+              "label": "Outras empresas",
+              "value": "76%",
+              "weight": 76
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Aplique o mesmo raciocínio ao setor, ao país e ao grupo econômico. Em outro exemplo fictício, R$ 60 mil estão em um ETF com 25% em tecnologia e R$ 40 mil em um fundo setorial integralmente tecnológico. São R$ 15 mil de tecnologia dentro do primeiro veículo e R$ 40 mil dentro do segundo, ou 55% da carteira. Separar os produtos por corretora não muda essa conta. Verifique também a data do arquivo de posições: medir hoje com a composição de meses atrás pode esconder mudanças de índice e de peso."
+    },
+    {
+      "type": "paragraph",
+      "text": "A empresa que aparece mais de uma vez pode ter classes de ações ou recibos negociados em bolsas diferentes. Agregue essas posições pelo emissor para avaliar concentração. Depois, separe dois mapas: o domicílio das empresas e a origem econômica das receitas, quando os relatórios divulgarem essa abertura. Uma companhia listada nos Estados Unidos pode vender em muitos países; uma carteira de empresas de vários países pode depender da mesma cadeia de semicondutores ou do mesmo cliente final. Nenhum desses mapas substitui o outro."
     },
     {
       "type": "heading",
       "id": "acoes-globais",
       "level": 2,
-      "text": "Ações internacionais e moeda"
+      "text": "3. O que muda quando o câmbio se move?"
     },
     {
       "type": "paragraph",
-      "text": "Comprar empresa listada em outra bolsa adiciona exposição cambial. Em períodos de dólar forte, parte do retorno pode vir da moeda; em reversões, o efeito pode ser inverso. Relatórios anuais e demonstrações em moeda de listagem ajudam a entender o negócio além da cotação."
+      "text": "Se um investimento sobe 10% em dólares e o dólar cai 8% em reais, o retorno bruto em reais é 1,10 × 0,92 − 1 = 1,2%. Isso considera a conversão no início e no fim, sem custos nem impostos. A moeda usada para negociar uma cota não revela, por si só, toda a exposição cambial: investigue os ativos do fundo e a existência de hedge, ou proteção cambial."
     },
     {
-      "type": "table",
-      "caption": "Camadas típicas de uma arquitetura patrimonial (ilustrativo)",
-      "headers": ["Camada", "Função"],
-      "rows": [
-        ["Liquidez", "Reserva e compromissos de curto prazo"],
-        ["Núcleo global", "Índices amplos ou ETFs equivalentes"],
-        ["Satélites", "Temas, setores ou fatores com limite de peso"],
-        ["Proteção", "Hedge cambial ou ativos de baixa correlação quando pertinente"]
-      ]
+      "type": "paragraph",
+      "text": "Mantenha três colunas na planilha: moeda em que a cota é negociada, moeda de referência do relatório do fundo e moedas ou mercados aos quais os ativos expõem a carteira. Um ETF negociado em reais pode acompanhar um índice estrangeiro sem neutralizar o câmbio. Um ETF negociado em dólares pode deter ações com resultados econômicos em ienes, euros ou outras moedas. Saber a moeda da cotação é indispensável para fazer a conta do retorno na moeda da sua despesa, mas não basta para identificar de onde vem o risco."
+    },
+    {
+      "type": "paragraph",
+      "text": "Considere R$ 10 mil convertidos a R$ 5,00 por dólar. A posição nasce com US$ 2 mil. Após uma alta de 10% do investimento, o saldo é US$ 2.200. Com o dólar a R$ 4,60, a reconversão vale R$ 10.120. Se, no mesmo ponto, o dólar fosse a R$ 5,40, seriam R$ 11.880. Os dois resultados usam o mesmo ativo e o mesmo retorno em dólares. Não some as variações diretamente: a segunda variação atua sobre um saldo que a primeira já modificou."
+    },
+    {
+      "type": "paragraph",
+      "text": "Uma classe com proteção cambial pode reduzir parte da exposição que a política se propõe a cobrir, mas não protege contra a queda das ações. Investigue qual moeda ela tenta proteger, se a proteção é integral ou parcial, com que frequência é ajustada e quanto custa. Se o objetivo é pagar uma despesa futura em outra moeda, compare a exposição com essa obrigação, não apenas com o saldo convertido para reais no aplicativo."
+    },
+    {
+      "type": "heading",
+      "id": "custos-e-execucao",
+      "level": 2,
+      "text": "4. Custos, preço e valor da cota"
+    },
+    {
+      "type": "paragraph",
+      "text": "O valor patrimonial por cota é a parcela dos ativos líquidos do fundo atribuída a cada cota. O preço em bolsa pode ficar acima ou abaixo desse valor. Antes de comparar produtos, leia o prospecto e verifique a taxa recorrente, o spread entre compra e venda, os custos cambiais e a diferença de retorno entre o fundo e seu índice. Para ações individuais, examine também receita por região, margens e dívida."
+    },
+    {
+      "type": "figure",
+      "src": "/markets/card-art/etfs/07.webp",
+      "alt": "Lobo pesa diferentes grupos de ativos em uma balança",
+      "caption": "Rebalancear devolve cada posição ao papel definido para ela, sem depender de uma previsão de mercado."
+    },
+    {
+      "type": "paragraph",
+      "text": "Compare custos que ocorrem em momentos diferentes. A taxa do fundo incide de forma recorrente e reduz o valor da cota ao longo do tempo. Já o spread é a distância entre o melhor preço de compra e o melhor de venda disponível na execução. Em um livro hipotético com compra a R$ 99,90 e venda a R$ 100,10, o spread é R$ 0,20, ou 0,20% sobre o ponto médio de R$ 100. Comprar pelo preço de venda e revender imediatamente pelo preço de compra, com as mesmas ofertas e quantidade suficiente, custaria R$ 0,20 por cota antes de outras despesas. Uma ordem maior pode encontrar preços diferentes."
+    },
+    {
+      "type": "paragraph",
+      "text": "A diferença de retorno em relação ao índice deve ser medida no mesmo período, na mesma moeda e com o mesmo tratamento dos dividendos. Se o índice de retorno total entregou 10,0% e a cota, na mesma base, entregou 9,6%, a diferença foi de 0,4 ponto percentual a favor do índice. Taxas, caixa, amostragem, impostos sobre rendimentos e operações do fundo podem contribuir. Já o erro de acompanhamento mede o quanto a diferença de retornos oscila ao longo do tempo. Um fundo pode ficar sistematicamente abaixo do índice por seus custos e ainda acompanhar seu comportamento com regularidade."
+    },
+    {
+      "type": "heading",
+      "id": "criacoes-resgates",
+      "level": 2,
+      "text": "5. Por que a cota pode fugir do valor patrimonial?"
+    },
+    {
+      "type": "paragraph",
+      "text": "O investidor de varejo normalmente negocia cotas já existentes na bolsa. A criação ou o resgate de grandes lotes em operações com o fundo segue regras próprias. Quando esses mecanismos funcionam e a diferença de preços compensa os custos, participantes do mercado podem negociar as cotas e os ativos da cesta, ajudando a aproximar o preço de mercado do valor dos ativos. O ajuste não é automático nem garantido: a cesta pode estar cara de negociar, fechada em outro fuso ou com preços pouco recentes."
+    },
+    {
+      "type": "paragraph",
+      "text": "Se a cota está a R$ 102 e o último valor patrimonial divulgado é R$ 100, o prêmio aparente é de 2%. Se os ativos subjacentes já se valorizaram enquanto o valor de referência ainda não foi atualizado, parte ou todo o desvio pode ser de horário, e não de preço excessivo. Confira os horários, a metodologia do valor informado e a profundidade do livro. O volume negociado na tela é uma pista, não uma medida completa de liquidez: também importam os mercados da cesta e a disponibilidade de contrapartes."
+    },
+    {
+      "type": "heading",
+      "id": "selecao-veiculos",
+      "level": 2,
+      "text": "6. Dois ETFs parecidos podem entregar resultados diferentes"
+    },
+    {
+      "type": "paragraph",
+      "text": "Para escolher entre dois veículos que seguem um índice semelhante, compare a lista de posições e o método de replicação. A replicação integral procura manter todos os constituintes; a amostragem usa um conjunto que busca reproduzir o comportamento do índice. Quando o prospecto prevê derivativos para obter exposição, leia como são tratados a contraparte, as garantias e os limites aplicáveis. Verifique também se o fundo distribui ou acumula rendimentos, a periodicidade e a possibilidade de reinvestimento. Esses detalhes importam mais que pequenas diferenças no nome do produto."
+    },
+    {
+      "type": "paragraph",
+      "text": "Teste o efeito dos custos para o seu padrão de aportes. Um custo fixo fictício de R$ 20 consome 4% de um aporte de R$ 500 e 0,4% de um aporte de R$ 5 mil, antes de spread e câmbio. Agrupar aportes pode reduzir o peso da tarifa, mas deixa parte do dinheiro fora do mercado por mais tempo. Compare esse custo inicial com a taxa recorrente e com custos de custódia, remessa e reinvestimento que realmente incidam. Não aplique a mesma regra tributária a domicílios, tipos de conta ou residências fiscais diferentes."
+    },
+    {
+      "type": "paragraph",
+      "text": "Uma ação individual permite examinar demonstrativos e construir uma tese própria, mas acrescenta riscos que um índice amplo distribui: dependência de uma linha de receita, refinanciamento da dívida, governança e avaliação da empresa. Se a hipótese é crescimento das receitas, acompanhe se as margens e o fluxo de caixa confirmam a tese. Para dimensionar o peso, imagine uma queda de 40% em uma posição que representa 10% da carteira: isoladamente, ela reduziria o valor total em 4%, antes de considerar mudanças nas demais posições."
     },
     {
       "type": "heading",
       "id": "rebalanceamento",
       "level": 2,
-      "text": "Rebalanceamento com disciplina"
+      "text": "7. Como rebalancear sem confundir disciplina com previsão"
     },
     {
       "type": "paragraph",
-      "text": "Rebalancear não é prever o futuro. É realinhar pesos quando mercados desviam a carteira dos limites acordados. A cadência pode ser por calendário ou por bandas — o essencial é registrar regras antes do estresse."
+      "text": "Suponha R$ 100 mil distribuídos em R$ 77 mil no núcleo e R$ 23 mil nos satélites. Sem oscilações, um aporte de R$ 10 mil somente nos satélites leva a carteira a R$ 110 mil, com R$ 77 mil no núcleo e R$ 33 mil nos satélites: exatamente 70% e 30%. Um aporte de R$ 5 mil já traria o núcleo para aproximadamente 73,3%, dentro da faixa, sem alcançar o peso central. A decisão de voltar à meta ou somente à faixa precisa estar na regra antes da operação."
+    },
+    {
+      "type": "paragraph",
+      "text": "Imagine uma meta de 70% para o núcleo e 30% para os satélites, com revisão quando o núcleo sair da faixa de 65% a 75%. Se ele chegar a 77%, a regra sinaliza uma revisão. Em alguns casos, direcionar aportes novos aos satélites reduz o desvio sem vender; se isso não bastar, compare custos, impostos e o risco de deixar a carteira fora da faixa."
     },
     {
       "type": "persona",
-      "persona": "lobo",
-      "title": "Leitura Lobo",
-      "text": "O Lobo revisa satélites com mais frequência que o núcleo, evitando que experimentos de curto prazo contaminem o horizonte estrutural."
+      "persona": "harpia",
+      "title": "Leitura Harpia",
+      "text": "Além de olhar os pesos, registre a jurisdição do fundo, o custodiante e a moeda das despesas que o patrimônio precisará financiar."
+    },
+    {
+      "type": "heading",
+      "id": "teste-estresse",
+      "level": 2,
+      "text": "8. Teste de estresse e revisão da carteira"
+    },
+    {
+      "type": "paragraph",
+      "text": "Modele mais de um choque e registre as premissas. Suponha que 60% da carteira estejam em um ETF de ações globais, 20% em ações individuais e 20% em caixa, todos os pesos medidos no começo do cenário. Se o ETF cair 15% e as ações individuais caírem 30%, ambos em reais, enquanto o caixa fica estável, a carteira perde 15%: 9 pontos percentuais do ETF e 6 das ações. Se esses retornos já tiverem sido convertidos para reais, aplicar de novo uma queda do dólar duplicaria o efeito cambial."
+    },
+    {
+      "type": "paragraph",
+      "text": "Faça um segundo teste com uma obrigação, não apenas com uma cotação. Se a reserva vale R$ 20 mil e as despesas previstas somam R$ 18 mil, sobra R$ 2 mil. Se uma despesa adicional de R$ 5 mil surge antes do próximo aporte, faltam R$ 3 mil, mesmo que a alocação de longo prazo ainda esteja dentro das bandas. O teste revela uma fragilidade de liquidez. Defina a ordem de uso dos recursos e marque as datas de revisão antes que a urgência force decisões."
+    },
+    {
+      "type": "paragraph",
+      "text": "Registre em uma página o objetivo, a moeda das despesas, os ativos que compõem o núcleo, o peso máximo de cada satélite, a faixa de rebalanceamento e a fonte usada para atualizar as posições. Reabra esse documento quando mudarem o horizonte, a renda, as obrigações ou a estrutura do fundo. Uma alta de preço, por si só, não torna uma tese mais sólida; uma queda, por si só, não revela se a hipótese original mudou."
     }
   ],
   "sources": [
-    { "label": "IOSCO — principles for ETFs", "url": "https://www.iosco.org/" },
-    { "label": "CVM — fundos e ETFs (educação)", "url": "https://www.gov.br/cvm/pt-br/canais_atendimento/investidor" }
+    {
+      "label": "CVM: como escolher um ETF",
+      "url": "https://www.gov.br/investidor/pt-br/investir/tipos-de-investimentos/etfs/como-escolher-um-etf"
+    },
+    {
+      "label": "SEC: funcionamento, custos e negociação dos ETFs",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-24"
+    },
+    {
+      "label": "SEC: taxas e despesas de fundos e ETFs",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/mutual-fund-and-etf-fees-and-expenses-investor-bulletin"
+    }
   ],
   "faq": [
     {
       "question": "Quantos ETFs são suficientes?",
-      "answer": "Não existe número mágico. O critério é cobertura intencional sem sobreposição redundante e com custos agregados controlados."
+      "answer": "Não há um número universal. Compare os ativos subjacentes, os pesos e a função de cada fundo antes de adicionar outro."
+    },
+    {
+      "question": "Dois ETFs globais sempre ampliam a diversificação?",
+      "answer": "Não. Se ambos carregam as mesmas empresas em pesos semelhantes, a exposição final pode mudar muito pouco."
+    },
+    {
+      "question": "ETF negociado em reais elimina o risco cambial?",
+      "answer": "Não necessariamente. A moeda de negociação indica como você paga ou recebe na bolsa; a política do fundo e seus ativos determinam a exposição cambial."
+    },
+    {
+      "question": "Quando um fundo com taxa menor pode sair mais caro?",
+      "answer": "Quando o spread, as despesas da plataforma ou de câmbio, a tributação ou a diferença de acompanhamento superam a economia de taxa. Compare os custos para a transação e o prazo que você pretende usar."
+    },
+    {
+      "question": "Por que um preço abaixo do valor patrimonial não garante oportunidade?",
+      "answer": "O valor patrimonial pode ter sido apurado em outro horário, e negociar os ativos da cesta pode ter custos e restrições. Compare referências atualizadas antes de interpretar o desconto."
+    },
+    {
+      "question": "Posso usar novos aportes para rebalancear?",
+      "answer": "Sim. Aportes direcionados à parte abaixo da meta podem reduzir o desvio sem vender. Se forem pequenos em relação à carteira, o ajuste será mais lento."
     }
   ]
 }

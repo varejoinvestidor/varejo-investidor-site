@@ -151,8 +151,17 @@ export const forexLibraryContent: Record<Locale, ForexLibraryContent> = {
       leverageText: "A alavancagem permite controlar posições maiores do que o capital disponível na conta. Com US$ 1.000 e alavancagem 1:100, a capacidade operacional pode chegar a US$ 100.000.",
       leverageWarning: "Maior alavancagem não significa lucro garantido. Também aumenta significativamente o risco.",
       pairsMainTitle: "Principais pares de moedas",
+      mainPairs: [
+        { pair: "EUR/USD", text: "Euro e dólar dos Estados Unidos" },
+        { pair: "GBP/USD", text: "Libra esterlina e dólar dos Estados Unidos" },
+        { pair: "USD/JPY", text: "Dólar e iene japonês" },
+        { pair: "AUD/USD", text: "Dólar australiano e dólar dos Estados Unidos" },
+        { pair: "USD/CAD", text: "Dólar dos Estados Unidos e dólar canadense" },
+        { pair: "USD/CHF", text: "Dólar e franco suíço" },
+      ],
+      sessions: ["Sydney", "Tóquio", "Londres", "Nova York"],
       sessionsTitle: "Sessões globais do Forex",
-      sessionsText: "O mercado funciona 24 horas por dia. O período entre Londres e Nova York normalmente concentra a maior liquidez e movimentação.",
+      sessionsText: "O mercado opera praticamente 24 horas por dia durante a semana de negociação. A sobreposição entre Londres e Nova York costuma concentrar liquidez; feriados, horários e pares podem mudar essa dinâmica.",
       levelsTitle: "Como Formiga, Lobo e Harpia utilizam o Forex",
       levels: [
         { title: "Formiga: o que aprende", tone: "rise", items: ["Moedas", "Pips", "Lotes", "Gestão de risco", "Conta internacional"] },

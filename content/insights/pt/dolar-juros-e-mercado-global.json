@@ -5,102 +5,317 @@
   "status": "published",
   "featured": true,
   "title": "O que o dólar revela sobre o mercado global",
-  "subtitle": "Taxas, liquidez e política monetária em uma leitura institucional para o investidor de varejo",
-  "description": "Dólar, juros, liquidez e risco continuam sendo a linguagem central dos ciclos globais. Entenda como leitura de câmbio e política monetária organiza decisões patrimoniais.",
+  "subtitle": "O que juros esperados, crédito e câmbio explicam sobre o preço dos ativos",
+  "description": "Entenda como as expectativas de juros e o financiamento em dólar afetam o câmbio, o crédito e o retorno de uma carteira.",
   "category": "monetary-policy",
   "author": "Varejo Investidor Research",
   "personaLead": "harpia",
   "datePublished": "2026-02-10",
-  "dateModified": "2026-03-08",
-  "image": "/insights/covers/dolar-juros-e-mercado-global.svg",
-  "imageAlt": "Ilustração editorial com curva dourada sobre grade escura representando dólar, juros e liquidez",
-  "imageCaption": "Arte editorial Varejo Investidor Research — leitura de dólar como termômetro de liquidez internacional.",
-  "tags": ["Dólar", "Política monetária", "Liquidez", "Fed", "Geopolítica financeira"],
-  "relatedPosts": ["forex-ouro-e-petroleo", "ciclos-economicos-varejo", "etfs-acoes-globais-patrimonio"],
+  "dateModified": "2026-12-08",
+  "image": "/markets/card-art/forex/05.webp",
+  "imageAlt": "Harpia em xilogravura, com balança, moedas e globo representando o câmbio e o crédito global.",
+  "imageCaption": "O câmbio conecta as decisões monetárias ao crédito, ao comércio e à carteira.",
+  "tags": [
+    "Dólar",
+    "Política monetária",
+    "Liquidez",
+    "Fed",
+    "Geopolítica financeira"
+  ],
+  "relatedPosts": [
+    "forex-ouro-e-petroleo",
+    "ciclos-economicos-varejo",
+    "etfs-acoes-globais-patrimonio"
+  ],
   "seoTitle": "O que o dólar revela sobre o mercado global | Varejo Investidor",
-  "seoDescription": "Como taxas de juros, liquidez e política monetária nos EUA e no mundo reorganizam ativos — leitura editorial para o investidor de varejo.",
-  "introduction": "O dólar não é apenas uma moeda de cotação. Ele condensa expectativas sobre política monetária americana, fluxos internacionais e o apetite global por risco. Quando bancos centrais ajustam condições financeiras, ativos deixam de se mover de forma isolada: renda fixa, crédito, commodities e ações passam a responder em cascata.",
+  "seoDescription": "Juros esperados, financiamento em dólar e câmbio: entenda como esses canais afetam dívida, preços e retorno, com uma simulação de carteira.",
+  "introduction": "O dólar pode subir no dia em que o Federal Reserve corta juros. Isso acontece se o mercado esperava um corte maior ou se investidores passam a buscar caixa em dólar. Para interpretar o movimento, compare o que mudou nas expectativas, o que aconteceu com o crédito e quais posições têm receitas ou dívidas na moeda americana.",
   "blocks": [
     {
       "type": "heading",
       "id": "liquidez-e-juros",
       "level": 2,
-      "text": "Liquidez, juros e o preço do dinheiro"
+      "text": "A taxa de hoje e o que o mercado esperava"
     },
     {
       "type": "paragraph",
-      "text": "Política monetária funciona como preço do dinheiro no tempo. Quando autoridades elevam ou reduzem o custo dos empréstimos, alteram incentivos para consumo, investimento e especulação. O Federal Reserve publica orientações e dados que ajudam o mercado a formar expectativas — não como previsão de curso, mas como mapa de variáveis que costumam aparecer antes de movimentos relevantes em ativos."
+      "text": "O banco central dos Estados Unidos, o Federal Reserve, define uma faixa para a taxa básica de curto prazo. Os preços de mercado incorporam expectativas para os próximos meses e anos. Se o corte anunciado já estava nos preços, o dólar pode reagir mais ao comunicado e à trajetória futura dos juros do que ao corte em si. Além disso, a taxa americana é só um lado da comparação: importa o que ocorre com as taxas esperadas no outro país."
     },
     {
-      "type": "persona",
-      "persona": "harpia",
-      "title": "Leitura Harpia",
-      "text": "A Harpia observa como o ciclo do dólar conversa com fluxos para mercados emergentes, reservas e tensões geopolíticas. O objetivo não é adivinhar um nível de câmbio, e sim entender se o cenário favorece ou penaliza ativos denominados em moeda forte."
+      "type": "paragraph",
+      "text": "A duração mede a sensibilidade aproximada de um título a uma mudança nos rendimentos de mercado. Um título com duração modificada de 6 pode perder cerca de 6% se o rendimento relevante subir um ponto percentual, antes de considerar outras mudanças. O exemplo é uma aproximação: não é uma perda prevista nem vale para a mesma variação da taxa básica."
+    },
+    {
+      "type": "paragraph",
+      "text": "Um jeito de organizar a análise é registrar duas coisas antes do anúncio: o que parece precificado para a reunião e o que o mercado espera das reuniões seguintes. Imagine que o banco central corte a taxa em 0,25 ponto percentual em duas reuniões diferentes. Na primeira, o mercado já contava com esse corte e recebe a indicação de que os próximos dependerão dos dados. Na segunda, a expectativa era de um corte de 0,50 ponto e o comunicado sugere uma pausa. A decisão observada é idêntica; a combinação de surpresa e trajetória não é. As reações podem divergir sem contradição."
+    },
+    {
+      "type": "paragraph",
+      "text": "Compare também os prazos. O rendimento de um título de dois anos costuma ser mais sensível à revisão do caminho da política monetária num horizonte curto. Um título de dez anos incorpora, entre outros fatores, expectativas de inflação e remuneração adicional por assumir risco de prazo. Rendimentos de dois e dez anos podem andar em direções diferentes. Uma explicação que usa apenas a taxa básica perde justamente a informação sobre onde a curva mudou."
+    },
+    {
+      "type": "paragraph",
+      "text": "Também vale separar juros nominais e reais. A aproximação mais simples para o juro real é subtrair a inflação esperada da taxa nominal para o mesmo período. Uma taxa nominal de 4% com inflação esperada de 2% sugere cerca de 2% de juro real; se a inflação esperada sobe para 3% sem mudança na taxa nominal, a aproximação cai para 1%. Expectativas são estimativas, não inflação já ocorrida. Mudanças nos juros reais podem alterar o custo de oportunidade de manter ativos que não pagam juros, mas não resumem o comportamento desses preços."
     },
     {
       "type": "heading",
       "id": "indice-dolar",
       "level": 2,
-      "text": "Índice do dólar e correlações práticas"
+      "text": "Um índice amplo não é a cotação do seu país"
     },
     {
       "type": "paragraph",
-      "text": "Índices amplos de dólar resumem a performance da moeda americana frente a um cesto. Esse movimento se conecta a commodities cotadas em dólar, ao custo de financiamento em moeda forte e ao diferencial de juros entre países. Para o investidor de varejo, a pergunta útil é: minha carteira está excessivamente concentrada em um único vetor macro?"
+      "text": "O índice amplo do Federal Reserve compara o dólar com uma cesta de moedas, usando pesos relacionados ao comércio dos Estados Unidos. Ele pode subir mesmo quando a moeda do seu país se valoriza frente ao dólar. Para quem vai pagar uma despesa específica, vale a taxa do par de moedas daquela obrigação. Para entender uma mudança global, vale comparar a cesta, os juros e os indicadores de crédito."
     },
     {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "Renda fixa global e duração passam a reagir com mais intensidade quando expectativas de juros mudam.",
-        "Moedas emergentes podem sofrer quando o dólar se fortalece e o crédito internacional fica mais caro.",
-        "Multimercados e estratégias flexíveis ganham importância como camada de adaptação a diferentes regimes."
+      "type": "figure",
+      "src": "/banners/artes/corretora-forex-harpia-v1.webp",
+      "alt": "Harpia do Varejo Investidor cercada por símbolos de moedas e commodities",
+      "caption": "O preço do dólar em uma cesta ampla e a cotação de um par individual respondem a forças diferentes."
+    },
+    {
+      "type": "heading",
+      "id": "par-e-cesta",
+      "level": 2,
+      "text": "A mesma alta pode contar histórias diferentes"
+    },
+    {
+      "type": "paragraph",
+      "text": "Um índice amplo é útil para separar um movimento internacional de outro mais localizado. Se o dólar sobe contra muitas moedas e a mudança coincide com uma surpresa nas taxas americanas, a hipótese externa ganha força. Se o índice amplo fica estável e apenas uma moeda cai bastante, vale investigar eventos locais, como inflação inesperada, comunicado do banco central, mudança no preço de uma exportação importante ou piora percebida nas contas públicas. Nenhum desses sinais, sozinho, prova a causa."
+    },
+    {
+      "type": "paragraph",
+      "text": "A unidade de cotação muda a interpretação. Se o par USD/BRL passa de 5,00 para 5,50, um dólar compra 10% mais reais. O real, medido em dólar, passa de US$ 0,20 para cerca de US$ 0,1818, queda de aproximadamente 9,09%. Os percentuais não são simétricos porque o denominador muda. Ao comparar gráficos, defina primeiro se você está medindo o valor do dólar em moeda local ou o valor da moeda local em dólares."
+    },
+    {
+      "type": "paragraph",
+      "text": "O nível da taxa e a velocidade do movimento também dizem coisas diferentes. Uma moeda relativamente estável a 5,50 pode ser compatível com contratos já ajustados àquele nível. Uma alta de 5,00 para 5,50 em pouco tempo pode criar falta de caixa em empresas que ainda não receberam em dólares ou que precisam repor estoque rapidamente. Na transmissão para os preços, considere estoques, concorrência, prazo de entrega, margem e capacidade de repassar custo. Uma variação cambial não vira automaticamente a mesma variação no preço da loja."
+    },
+    {
+      "type": "heading",
+      "id": "credito-em-dolar",
+      "level": 2,
+      "text": "O custo da dívida muda mesmo com o principal fixo"
+    },
+    {
+      "type": "paragraph",
+      "text": "Uma empresa recebe em moeda local e deve US$ 100 mil. Se cada dólar passar de 5,00 para 5,50 unidades da moeda local, a obrigação passa de 500 mil para 550 mil unidades, sem contar juros e sem proteção cambial. Receitas em dólar podem compensar parte desse efeito, mas a proteção depende de valores e datas: receita no ano que vem não paga dívida que vence amanhã."
+    },
+    {
+      "type": "scene",
+      "kind": "flow",
+      "title": "Cenário 3D: da taxa de câmbio ao caixa",
+      "summary": "Compare duas cotações em um exemplo fictício com a mesma dívida em dólar.",
+      "states": [
+        {
+          "label": "Cotação inicial",
+          "description": "Ao câmbio de 5,00, esta dívida equivale a 500 mil unidades de moeda local.",
+          "items": [
+            {
+              "label": "Principal",
+              "value": "US$ 100 mil"
+            },
+            {
+              "label": "Cotação",
+              "value": "5,00 por dólar"
+            },
+            {
+              "label": "Equivalente local",
+              "value": "500 mil"
+            }
+          ]
+        },
+        {
+          "label": "Dólar mais caro",
+          "description": "O saldo em dólar fica igual. A empresa precisa de 50 mil unidades adicionais em moeda local, antes de juros ou proteção.",
+          "items": [
+            {
+              "label": "Principal",
+              "value": "US$ 100 mil"
+            },
+            {
+              "label": "Cotação",
+              "value": "5,50 por dólar"
+            },
+            {
+              "label": "Equivalente local",
+              "value": "550 mil (+10%)"
+            }
+          ]
+        }
       ]
     },
     {
-      "type": "quote",
-      "text": "Entender macro não elimina volatilidade — organiza o lugar do risco dentro do patrimônio.",
-      "cite": "Metodologia Varejo Investidor"
+      "type": "paragraph",
+      "text": "O risco não acaba quando a empresa compara seus ativos e passivos na mesma moeda. Uma exportadora pode projetar US$ 200 mil de receita para daqui a seis meses e dever US$ 100 mil em 30 dias. No total do semestre há mais receita que dívida, mas o caixa primeiro precisa atravessar o vencimento. Veja quanto da receita está contratado, qual o risco de atraso, se há saldo imediatamente disponível e quanto custa renovar a dívida no período. Fluxos líquidos parecidos podem produzir riscos muito diferentes dependendo da ordem dos pagamentos."
+    },
+    {
+      "type": "paragraph",
+      "text": "Há pelo menos três preços que merecem ser vistos separadamente: o câmbio à vista, a taxa de referência do financiamento e a diferença de juros cobrada do tomador em relação a essa referência. Mesmo que o principal da dívida em dólar não mude, o custo total em moeda local pode subir por desvalorização cambial, pela alta da taxa de referência, por piora na percepção de crédito ou por uma combinação dos três. Se a obrigação já tem taxa fixa, referências novas não alteram o cupom contratado, mas podem alterar o custo de refinanciar quando ela vencer."
+    },
+    {
+      "type": "paragraph",
+      "text": "O BIS acompanha crédito em moeda estrangeira para tomadores fora da jurisdição emissora por meio de seus indicadores de liquidez global. Essa medida é diferente da liquidez de uma negociação, que diz respeito à possibilidade de comprar ou vender sem deslocar muito o preço. Mais crédito em dólar não significa que todo mercado tenha profundidade intradiária; pouco volume num horário específico também não prova escassez de financiamento global. São escalas e perguntas distintas."
+    },
+    {
+      "type": "heading",
+      "id": "mercado-e-financiamento",
+      "level": 2,
+      "text": "Quando a procura por caixa explica mais que os juros"
+    },
+    {
+      "type": "paragraph",
+      "text": "Numa fase de estresse, investidores e empresas podem aumentar a procura por dólares para liquidar dívidas, cobrir margens ou reduzir posições. Isso pode ocorrer enquanto a expectativa de juros americanos cai, por exemplo por receio de desaceleração. Observar apenas a aparente contradição entre juros e dólar perde o papel das obrigações: quem precisa pagar em dólar pode comprá-lo independentemente da própria opinião sobre a economia americana."
+    },
+    {
+      "type": "paragraph",
+      "text": "A análise pode começar por quatro observações. Veja se o dólar se fortalece de forma ampla ou apenas em pares específicos. Compare o movimento com o dos rendimentos dos títulos públicos em mais de um prazo. Confira se a remuneração adicional exigida no crédito privado se ampliou. Por fim, veja se os sinais aparecem ao mesmo tempo ou se mudar o horário da comparação altera a história. Correlação de um dia é uma pista; não é uma estimativa do que aconteceria sem o choque."
+    },
+    {
+      "type": "paragraph",
+      "text": "Um exercício é comparar duas hipóteses para a mesma alta no índice do dólar. Na primeira, os juros esperados sobem após dados americanos mais fortes e o crédito privado permanece relativamente estável. Na segunda, as taxas de referência caem, mas os spreads de crédito sobem e há procura por liquidez. A primeira descrição é mais compatível com uma revisão de juros; a segunda, com aumento de aversão ao risco. Em casos reais, os mecanismos podem coexistir. Indique quais observações sustentam a conclusão e quais ainda faltam."
+    },
+    {
+      "type": "table",
+      "caption": "Hipóteses para investigar, não regras de previsão",
+      "headers": [
+        "Hipótese",
+        "Pistas a observar",
+        "O que checar antes de concluir"
+      ],
+      "rows": [
+        [
+          "Surpresa de juros nos EUA",
+          "Rendimentos de curto prazo sobem e o dólar se fortalece após o anúncio.",
+          "O movimento supera o esperado e aparece em vários pares?"
+        ],
+        [
+          "Estresse no crédito",
+          "É maior a diferença de rendimento entre dívida privada e títulos públicos equivalentes.",
+          "Há sinais de procura por caixa e dificuldade de financiamento?"
+        ],
+        [
+          "Fator específico de um país",
+          "A moeda local perde valor enquanto a cesta ampla muda pouco.",
+          "O movimento coincide com evento local? Outras moedas comparáveis fizeram o mesmo?"
+        ]
+      ]
     },
     {
       "type": "heading",
       "id": "implicacoes-patrimonio",
       "level": 2,
-      "text": "Implicações para construção patrimonial"
+      "text": "O retorno do ativo e o efeito da moeda"
     },
     {
       "type": "paragraph",
-      "text": "Exposição internacional não se resume a comprar um ativo fora do país. Envolve moeda, liquidez, tributação e horizonte. Quando o dólar sobe rapidamente, investidores podem ter ganho em moeda e perda em preço de ativo ao mesmo tempo — ou o contrário. Uma alocação consciente separa convicção de longo prazo de aposta macro de curto prazo."
+      "text": "Imagine um ativo que cai 8% em dólar ao mesmo tempo que o dólar sobe 10% frente à sua moeda. O retorno convertido é calculado multiplicando os fatores: 0,92 × 1,10 − 1 = 1,2%, antes de custos e impostos. Somar −8% e 10% daria 2%, um resultado errado. Se a posição tiver proteção cambial, o efeito da moeda pode ser diferente."
+    },
+    {
+      "type": "paragraph",
+      "text": "Na carteira inteira, o efeito depende do peso inicial de cada posição. Suponha 40% em ativos externos que rendem 1,2% convertidos e 60% em ativos locais que perdem 3% no mesmo período. Sem aportes nem rebalanceamento, a parte externa contribui com 0,48 ponto percentual e a local com −1,80 ponto, somando −1,32% para a carteira. O exemplo trata todos os ativos de cada grupo como se tivessem o mesmo retorno, apenas para mostrar como a contribuição difere do retorno individual."
+    },
+    {
+      "type": "paragraph",
+      "text": "Existe exposição cambial até onde o extrato não mostra moeda estrangeira. Uma ação negociada em moeda local pode representar uma empresa com boa parte da receita em dólar ou com dívida externa relevante. Por outro lado, comprar uma cota negociada em outra moeda não determina, por si só, quais moedas governam o resultado do fundo. O que importa é o conjunto de ativos e passivos, as moedas dos fluxos e a existência de proteção. Distinguir moeda de negociação, moeda de referência e risco econômico evita contar a mesma exposição duas vezes."
+    },
+    {
+      "type": "paragraph",
+      "text": "A proteção também tem prazo e custo, e pode ser parcial. Cobrir 50% de uma despesa estimada reduz o impacto cambial sobre a parcela coberta nas condições do contrato. Não elimina o risco da parte restante nem garante que o valor coberto continuará adequado se a despesa ficar maior, menor ou atrasar. Para analisar um produto, leia o documento que explica o objetivo da proteção, a frequência dos ajustes e quais moedas são cobertas. O resultado pode ficar diferente do de uma posição sem proteção mesmo quando o ativo de origem é igual."
+    },
+    {
+      "type": "heading",
+      "id": "despesas-e-horizontes",
+      "level": 2,
+      "text": "O dinheiro tem data e moeda de uso"
+    },
+    {
+      "type": "paragraph",
+      "text": "Uma família com renda em reais e mensalidade universitária em dólares precisa olhar para o câmbio com uma pergunta diferente de quem investe por décadas. Para a família, o valor em dólares e o vencimento são conhecidos; o ponto a medir é quanto caixa em reais pode ser necessário se o câmbio variar. Para quem tem uma posição de longo prazo, além do câmbio, importam o desempenho dos ativos, os custos e o horizonte real de utilização. Tratar as duas necessidades como uma única aposta sobre a direção do dólar dificulta o planejamento."
+    },
+    {
+      "type": "paragraph",
+      "text": "Monte uma planilha de teste, não de previsão. Para uma despesa futura de US$ 2 mil, simule taxas de 4,75, 5,00 e 5,50. O equivalente bruto passa por R$ 9.500, R$ 10.000 e R$ 11.000. Se a renda disponível em reais não comporta o cenário mais caro, isso é uma estimativa de sensibilidade da obrigação. Não é indicação de que a taxa chegará a 5,50. Compare também os custos efetivos de conversão e a data em que o dinheiro precisará estar livre."
+    },
+    {
+      "type": "paragraph",
+      "text": "Na análise de risco, uma pequena diferença importa: ter exposição em dólar e depender de dólar são situações distintas. Uma pessoa pode ter parte da carteira exposta sem precisar usar os recursos no curto prazo. Uma empresa com folha de pagamento em moeda local e uma parcela relevante de dívida em dólar pode depender da relação entre preço e prazo. Liste compromissos antes de fazer uma projeção de retorno. É mais fácil definir quais riscos precisam de acompanhamento quando você sabe qual despesa cada fonte de caixa deve atender."
+    },
+    {
+      "type": "heading",
+      "id": "dados-e-limites",
+      "level": 2,
+      "text": "Como montar uma leitura que possa ser revisada"
+    },
+    {
+      "type": "paragraph",
+      "text": "Use a mesma janela de observação para todas as séries. Se o índice do dólar usa fechamento em determinado horário e o par local usa outra referência, uma notícia entre essas duas amostras pode produzir uma divergência artificial. Registre a fonte, a data, o horário e se os dados são de fechamento, média ou cotação intradiária. Ao comparar um valor publicado com uma série de mercado, deixe explícito o momento a que cada observação se refere."
+    },
+    {
+      "type": "paragraph",
+      "text": "Separe o diagnóstico de uma ação hipotética. O diagnóstico pode ser que a exposição a dólar amortecia parte de uma queda na moeda local naquele cenário. A decisão depende também de liquidez, custo, objetivo e tolerância a perdas, e não nasce automaticamente desse diagnóstico. Defina o que mudaria a hipótese: por exemplo, uma queda das taxas de mercado acompanhada de melhora no crédito pode enfraquecer uma narrativa de estresse, mesmo que o dólar demore a reagir."
+    },
+    {
+      "type": "paragraph",
+      "text": "Por fim, escreva a análise em três frases que possam ser confrontadas com os dados: o fato observado, a hipótese e o que a refutaria. Exemplo: o dólar subiu na cesta e no par local; a reprecificação de juros americanos parece contribuir; uma reversão dos rendimentos curtos sem reversão do dólar exigiria olhar para crédito ou fatores locais. Esse registro transforma uma opinião genérica em algo que pode ser atualizado com a próxima informação."
+    },
+    {
+      "type": "heading",
+      "id": "roteiro-leitura",
+      "level": 2,
+      "text": "O que conferir antes de concluir"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Compare o anúncio do banco central com o que o mercado esperava, e não apenas com a decisão anterior.",
+        "Confira se o movimento aparece no índice amplo e no par que afeta sua posição.",
+        "Identifique em que moeda estão receitas, obrigações e caixa, e compare os prazos.",
+        "Separe a mudança do preço do ativo do efeito do câmbio no retorno convertido."
+      ]
     },
     {
       "type": "persona",
-      "persona": "formiga",
-      "title": "Leitura Formiga",
-      "text": "A Formiga traduz o cenário em organização: reserva em moeda forte, parcelamento de aportes e limites de exposição por classe, evitando concentração em um único narrativo de mercado."
-    },
-    {
-      "type": "table",
-      "caption": "Checklist editorial (sem recomendação individual)",
-      "headers": ["Dimensão", "Pergunta para o investidor"],
-      "rows": [
-        ["Liquidez", "Consigo sustentar a posição se o ciclo demorar mais que o esperado?"],
-        ["Moeda", "Qual parte da carteira depende da direção do dólar?"],
-        ["Correlação", "Meus ativos reagem da mesma forma em estresse?"],
-        ["Governança", "Tenho regras claras para rebalanceamento?"]
-      ]
+      "persona": "harpia",
+      "title": "Leitura Harpia",
+      "text": "Quais posições dependeriam do mesmo fator se o dólar subisse e o crédito ficasse mais caro ao mesmo tempo? Essa pergunta revela concentrações que não aparecem olhando só o nome de cada ativo."
     }
   ],
   "sources": [
-    { "label": "Federal Reserve — painel de política monetária", "url": "https://www.federalreserve.gov/monetarypolicy.htm" },
-    { "label": "BIS — relatórios de mercados globais", "url": "https://www.bis.org/publ/index.htm" }
+    {
+      "label": "Federal Reserve — câmbio e política monetária",
+      "url": "https://www.federalreserve.gov/faqs/economy_12763.htm"
+    },
+    {
+      "label": "Federal Reserve de St. Louis — índice amplo do dólar (FRED)",
+      "url": "https://fred.stlouisfed.org/series/DTWEXBGS"
+    },
+    {
+      "label": "BIS — indicadores de liquidez global",
+      "url": "https://www.bis.org/statistics/gli.htm"
+    }
   ],
   "faq": [
     {
-      "question": "Artigos Globais oferecem recomendação personalizada?",
-      "answer": "Não. O conteúdo é educativo e analítico. Não substitui planejamento financeiro, gestão de risco ou assessoria individual."
+      "question": "O dólar sempre sobe quando o Fed aumenta os juros?",
+      "answer": "Não. O movimento depende da surpresa em relação ao que já estava nos preços, dos juros esperados nos demais países e da disposição dos investidores de assumir risco."
     },
     {
-      "question": "Devo usar o dólar como único indicador?",
-      "answer": "O dólar é um termômetro importante, mas incompleto. Combine leitura de juros, crédito, liquidez e fundamentos dos ativos que você realmente possui."
+      "question": "Posso usar o índice amplo para calcular o valor de uma despesa?",
+      "answer": "Não diretamente. A conversão usa a cotação efetiva do par de moedas da despesa, além de tarifas ou outros custos aplicáveis."
+    },
+    {
+      "question": "Um ativo em dólar sempre preserva poder de compra?",
+      "answer": "Não. O resultado depende do preço do ativo, do câmbio, dos custos e da inflação na moeda em que você pretende gastar."
+    },
+    {
+      "question": "Qual a diferença entre spread de crédito e spread cambial?",
+      "answer": "O spread de crédito é a diferença de rendimento em relação a uma referência comparável. O spread cambial, ao negociar, pode ser a diferença entre preços de compra e venda. Os dois podem aumentar no estresse, mas medem coisas diferentes."
+    },
+    {
+      "question": "Por que o dólar pode subir se os rendimentos americanos caem?",
+      "answer": "Porque a demanda por caixa e a redução de risco podem pesar mais naquele momento do que a diferença de juros. Compare o crédito, a cesta de moedas e o momento da mudança antes de atribuir a causa."
     }
   ]
 }

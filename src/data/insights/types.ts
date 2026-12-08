@@ -1,3 +1,4 @@
+import type { EtfScene } from "../etfSceneCopy";
 import type { Locale } from "../../i18n";
 
 export type InsightPublicationStatus =
@@ -33,6 +34,7 @@ export type InsightContentBlock =
       headers: string[];
       rows: string[][];
     }
+  | { type: "scene"; kind: EtfScene["kind"]; title: string; summary: string; states: { label: string; description: string; items: { label: string; value: string; weight?: number }[] }[] }
   | { type: "figure"; src: string; alt: string; caption?: string }
   | { type: "persona"; persona: InsightPersona; title: string; text: string };
 

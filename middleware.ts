@@ -105,12 +105,12 @@ export async function middleware(request: NextRequest) {
       sinais: "signals",
       educacao: "education",
       servicos: "services",
-      sobre: "about",
     };
 
     const rootHandledPages = new Set([
       "select",
       "private",
+      "sobre",
       "partners",
       "careers",
       "ferramentas",

@@ -1,0 +1,1673 @@
+{
+  "labels": {
+    "sceneLabel": "Etkileşimli 3D senaryo",
+    "choose": "Senaryo seçin",
+    "diagram": "Şematik gösterim, ölçekli değildir",
+    "breadcrumbs": "Sayfa yolu",
+    "tags": "Konular",
+    "updated": "Güncelleme",
+    "sources": "Kaynaklar",
+    "toc": "Bu yazıda",
+    "share": "Paylaş",
+    "minutes": "Okuma süresi: XQ000QX dk."
+  },
+  "records": [
+    {
+      "slug": "bitcoin-liquidez-e-risco",
+      "locale": "tr",
+      "translationKey": "bitcoin-liquidity-risk",
+      "status": "published",
+      "title": "Bitcoin, likidite ve risk: nelere bakmalı?",
+      "subtitle": "Çıkış maliyeti, portföy etkisi ve saklama riski nasıl ölçülür?",
+      "description": "Bitcoin teklif kitabını anlayın, siparişleri ve tutarları karşılaştırın ve bir düşüş portföyünüzü nasıl etkileyebileceğini görün.",
+      "category": "crypto",
+      "author": "Varejo Investidor Research",
+      "personaLead": "lobo",
+      "datePublished": "2026-03-04",
+      "dateModified": "2026-12-08",
+      "image": "/markets/card-art/cripto/08.webp",
+      "imageAlt": "Bir kasanın ve bir fiyat grafikinin arasındaki kurt, tutucu ve volatiliteyi temsil eder",
+      "imageCaption": "Sayı, ekranda ne kadar değerli bir varlığın ne kadar değerli olduğunu gösterir; likidite ve tutma, ticaret yapıp hareket edebileceğinizi belirler.",
+      "tags": [
+        "Bitcoin için",
+        "Kripto para birimi",
+        "likidite",
+        "Risk",
+        "Muhafızlık"
+      ],
+      "relatedPosts": [
+        "forex-ouro-e-petroleo",
+        "ciclos-economicos-varejo",
+        "dolar-juros-e-mercado-global"
+      ],
+      "seoTitle": "Bitcoin, likidite ve risk: nelere bakmalı? | Varejo Investidor",
+      "seoDescription": "Bitcoin'te spread, derinlik, slippage ve tutucu anlamak, interaktif bir senaryo ve cüzdan risk örnekleri ile.",
+      "introduction": "Bitcoin fiyatı ekranda 60.000 ABD doları görünüyor, ancak o fiyatta yalnızca küçük bir alış emri olduğunu düşünün. Büyük bir satış emrinin bir bölümü bu fiyattan, kalanı daha düşük bir fiyattan gerçekleşebilir. Ekrandaki fiyat ile işlemin sonucu bu nedenle farklıdır. Lobo üç şeye bakar: işlem maliyetine, pozisyonun portföye etkisine ve varlıkların transferini kimin kontrol ettiğine.",
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "liquidez-24-7",
+          "level": 2,
+          "text": "1. Açık pazar, sabit likidite anlamına gelmez"
+        },
+        {
+          "type": "paragraph",
+          "text": "Teklif kitabı belirli bir çift ve platformda satın alma ve satış niyetini bir araya getirir. en iyi satın alma ve en iyi satış arasındaki fark spread'dır. derinlik her fiyat aralığında mevcut miktardır. iki kitap aynı spread olabilir, ancak ortalama fiyat kötüleşmeden önce çok farklı siparişler içerir. aynı çift, zaman ve sipariş boyutu kullanarak platformları karşılaştırın. tarihi hacim, yalnız, şimdi ne kadar mevcut olduğunu söylemez."
+        },
+        {
+          "type": "figure",
+          "src": "/markets/card-art/cripto/09.webp",
+          "alt": "Blok katmanlarının yanında harpia, teklif seviyelerini temsil eder",
+          "caption": "Kitap katmanları: en iyi fiyat miktarı, aşağıdaki seviyelerde miktarı ve tüm sipariş için ortalama fiyatı."
+        },
+        {
+          "type": "paragraph",
+          "text": "likidite yerel: eğer bir BTC/USD çift bir platformda hareket ediyorsa, bu BTC/BRL'nin diğerinde karşılaştırılabilir derinlikleri olduğu anlamına gelmez. işlemin bitmesini istediğiniz para birimi sorunun bir parçasıdır. BTC'yi doların eşlik eden bir token için satmak ve sonra bu token'i gerçek olarak değiştirmek iki işlemdir, her biri spread, derinlik, ücretler ve zamanlama ile geçerlidir. ek dönüşüm, ilk sipariş ucuz görünse bile sonuçları kötüleştirebilir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Günlük hacmi karşılaştırmak yerine, aynı anda dört kayıt gözlemleyin: en iyi satın alma, en iyi satış, kabul ettiğiniz fiyatın kadar birikmiş miktar ve tahmini ortalama fiyat ve referans arasındaki fark. normal çıkışın belirli bir dönemden bağlı olup olmadığını bulmak için farklı saatlerde ve günlerde tekrarlayın. Gösterilen siparişleri kesin bir taahhütle karıştırmadan yapın: diğer katılımcıların müzakereleri ve iptalları siparişiniz gelmeden önce kitabı değiştirebilir."
+        },
+        {
+          "type": "paragraph",
+          "text": "En iyi alış 59.950 ABD doları, en iyi satış 60.050 ABD doları olsun. 100 dolarlık alış–satış farkı, 60.000 dolarlık orta fiyatın yaklaşık %0,17’sidir. Emirler değişmez ve derinlik yeterliyse 0,1 BTC’yi hemen almak 6.005 ABD dolarına mal olur, hemen satmak 5.995 ABD doları getirir. Orta fiyat değişmese ve en iyi fiyatların ötesinde kayma olmasa bile, komisyonlar öncesinde 10 dolar fark oluşur; bu tutar ekstrede ayrı bir ücret olarak görünmeyebilir."
+        },
+        {
+          "type": "heading",
+          "id": "execucao",
+          "level": 2,
+          "text": "2. Aldığınız fiyat için ödeme yapın"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir sipariş piyasaya sunulan teklifler karşı uygulanmasını arıyor. Sınırlı satış siparişleri bir minimum fiyatı belirler, ancak kısmen veya bile uygulanabilir. Slippage referans fiyatı ve elde edilen fiyat arasındaki fark. Bazı ayrı platform ücretleri ve eğer çekmek veya sonuç dönüştürmek gerekir, bu aşamada maliyet ve süreyi göz önünde bulundurmak."
+        },
+        {
+          "type": "scene",
+          "kind": "cards",
+          "title": "Aynı Bitcoin, iki emir defteri",
+          "summary": "Simülasyon: Her iki durumda da en iyi alış fiyatı US$ 60.000 iken 1 BTC piyasa emriyle satılır. Ücretler hariçtir; çizim ölçekli değildir.",
+          "states": [
+            {
+              "label": "Derin emir defteri",
+              "description": "Emirler değişmezse 1 BTC’nin tamamı en iyi alış fiyatından satılabilir.",
+              "items": [
+                {
+                  "label": "En iyi fiyattaki miktar",
+                  "value": "US$ 60.000’den 1 BTC"
+                },
+                {
+                  "label": "Ortalama satış fiyatı",
+                  "value": "BTC başına US$ 60.000"
+                },
+                {
+                  "label": "Referansa göre fark",
+                  "value": "US$ 0"
+                }
+              ]
+            },
+            {
+              "label": "Sığ emir defteri",
+              "description": "US$ 60.000’den yalnızca 0,25 BTC satılabilir. Kalan 0,75 BTC, emirler hâlâ açıksa US$ 59.600’den satılır.",
+              "items": [
+                {
+                  "label": "En iyi fiyattaki miktar",
+                  "value": "US$ 60.000’den 0,25 BTC"
+                },
+                {
+                  "label": "Ortalama satış fiyatı",
+                  "value": "BTC başına US$ 59.700"
+                },
+                {
+                  "label": "Referansa göre fark",
+                  "value": "US$ 300 daha az (%0,5)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Bu senaryoda US$ 300, miktarın tamamını görünen en iyi fiyattan satmaya göre ek maliyettir. Platform gerçekleşen US$ 59.700 üzerinden varsayımsal %0,20 komisyon alırsa US$ 119,40 daha kesilir. Net tutar US$ 59.580,60’a iner; başlangıç ölçütüne göre fark US$ 419,40’tır. Komisyon tablosu, tahsil yöntemi ve hacim eşikleri değişebilir. Alternatifleri karşılaştırmadan önce toplam maliyeti tek para biriminde hesaplayın."
+        },
+        {
+          "type": "table",
+          "caption": "Her tür düzenin kontrolü",
+          "headers": [
+            "düzen türü",
+            "Neyi tanımlayabilirsin",
+            "Şüphesiz olanlar"
+          ],
+          "rows": [
+            [
+              "Piyasaya",
+              "Satışa sunulan miktar veya değer, platformun",
+              "Kitap değişirse veya en iyi teklif küçükse ortalama fiyat"
+            ],
+            [
+              "Sınırlı",
+              "Maksimum Satış Fiyatı veya Minimum Satış Fiyatı",
+              "Ne zaman ve ne kadar sipariş verilecek"
+            ],
+            [
+              "Piyasayı durdur",
+              "Fiyatı: Kullanılabilir olduğunda",
+              "Atış sonrası fiyatı"
+            ],
+            [
+              "Sınırlı durak",
+              "Fiyat sınırı ve fiyat sınırı, mevcut olduğunda",
+              "Fiyat sınırı aştığında atış sonrası uygulama"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir durak atış fiyatı çıkış fiyatı değildir. bir durak atış siparişi 58.000 $'a atılırsa ve mevcut en iyi alıcı 57.400 $'a atılırsa, uygulama bu teklifde veya mevcut bir teklifde başlayabilir. Sınırlı bir durak bir sınırın altında bir satış engelleyebilir, ancak bir düşüş sırasında yatırımcı pozisyonuna bırakabilir. durak atış fiyatını belirlemek için değerlidir, ticaret durdurulursa ve platformda mevcut tüm oturum boyunca siparişi geçerli olup olmadığı."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sipariş bölünmesi, tek seferde talep ettiğiniz miktarı azaltabilir, ancak daha iyi bir fiyat garanti etmez. uygulama sırasında düşen bir pazar, son kısmı likiditeye daha pahalı hale getirebilir ve platform, sipariş başına minimum ücretler veya farklı koşullar uygulayabilir. para mevcut olması gereken bir saat varsa, uygulama, dönüşüm ve planın çekilmesi zamanını içerir. sınırsız zamanlı en ucuz yöntem, yarın ödenen bir borç için hizmet edemez."
+        },
+        {
+          "type": "heading",
+          "id": "custodia",
+          "level": 2,
+          "text": "3. Gümrük: Kimler varlıkları hareket edebilir?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Üçüncü taraf tutarında, sağlayıcı anahtarları kontrol eder: çekme kurallarını, varlıkların ayrılması ve kesintiler veya iflas durumunda ne olduğunu değerlendirir. Kendi tutarında, yatırımcı anahtarları kontrol eder ve geri dönüş ve güvenlik sorumluluğunu üstlenir. Hiçbir seçenek riski ortadan kaldırmaz. Süreci test etmenin bir yolu küçük bir miktarı aktarmaktır, ağ ve adresi doğrulamak ve hareketin tamamlandığını doğrulamak. Hiçbir zaman özel anahtarı veya geri dönüş cümlesini ortaya çıkarmaz."
+        },
+        {
+          "type": "figure",
+          "src": "/markets/card-art/cripto/02.webp",
+          "alt": "Bir kuyruk, bloklar arasındaki elleri bir lupa ile inceler",
+          "caption": "Transfer üç kontrol noktası vardır: adres, ağ ve alım doğrulama."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir portföy, hareketleri izin veren anahtarlara erişimi saklar veya yönetir; bilanço ağda kaydedilir. uyumlu bir portföyün geri dönüş ifadesinin anahtarlara erişimi kaybı durumunda iade edebilir, ancak başka bir kişinin fonları kontrol etmesine izin verebilir. Yatırım ve cihaz farklı şeylerdir: bir ekipman satın almak, tek başına, geri dönüş tutarını veya başarısızlık durumunda devamını çözmez."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir broker ticareti odaklayabilir ve varlıkları başka bir muhafazakarla tutabilir; bir muhafazakar portföy anahtarları saklayabilir, ancak piyasayı veya banka çekimini sağlayamaz. Her aşamayı kim çalıştırır, kim bir erişilemezlik için cevap verir ve nasıl hareketin tamamlandığını tespit edersiniz. iki farklı hizmetin yerine geçmesi fikri bu akışlarla gösterilmelidir, tahmin edilmez."
+        },
+        {
+          "type": "paragraph",
+          "text": "Tedarikçileri karşılaştırırken, varlıkların yasal mülkiyetini, geri çekilme sınırlarını, müşteri varlıklarının kullanımını ve iflas durumunda öngörülen işlemeyi koymayı düşünün. Bir rezerv beyanı, tek başına, tüm bu sorulara cevap vermez: varlıkları görmek, tedarikçinin tüm yükümlülüklerini, üçüncü şahıslara olan garantilerini veya geri ödeme süresini bilmek için yeterli değildir. Koruma ve prosedürler, yetki ve sözleşme uyarınca değişebilir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ayrıca, platformun hala bilanço gösterdiği durumun planını da planlayın, ancak güvenlik incelemesi için transferin engellenmesi. Bir alternatif sadece zaten erişilebilir ve içinde hareketli bir bilanço varsa yararlıdır; başka bir yerde kayıt olması, ilk tutulan varlıkları aktarmaz. Her işlemin tarih, miktar, ücret ve kimlik kaydı saklayın, bu kayıtta şifre veya geri dönüş cümleleri saklamadan. önceden hangi destek iletişimlerinin meşru olduğunu kontrol edin."
+        },
+        {
+          "type": "heading",
+          "id": "macro-cripto",
+          "level": 2,
+          "text": "4. Bir düşüş cüzdanınıza nasıl ulaşır"
+        },
+        {
+          "type": "paragraph",
+          "text": "Varsayımsal R$ 100.000’lik portföyün R$ 5.000’i Bitcoin olsun. Bu pozisyon %40 düşerse ve geri kalanı değişmezse kayıp R$ 2.000, yani başlangıç toplamının %2’sidir. Kalan R$ 95.000 de %10 düşerse birlikte kayıp R$ 11.500 olur. Senaryoları birlikte inceleyin: korelasyonlar değişebilir, kur da Brezilya realiyle ölçülen getiriyi etkiler. Bu bir fiyat tahmini veya portföy dağılımı önerisi değildir."
+        },
+        {
+          "type": "paragraph",
+          "text": "BTC US$ 60.000’den US$ 54.000’e inerse dolar cinsinden %10 düşer. Aynı dönemde doların kuru R$ 5,00’dan R$ 5,50’ye çıkarsa, kuramsal dönüşümde 1 BTC’nin karşılığı R$ 300.000’den R$ 297.000’e iner. Komisyonlar ve piyasa farkları hariç bu, real cinsinden %1 düşüştür. Yüzdeleri toplamak yerine 0,90 ile 1,10 çarpılır. Portföyü hedef ve giderlerinizin para birimiyle izleyin, kur riskini ayrıca kaydedin."
+        },
+        {
+          "type": "paragraph",
+          "text": "faizler, kredi koşulları ve risk isteği aynı anda Bitcoin, hisse senedi ve döviz etkileyebilir. eğer BTC ve bir teknoloji endeksi aynı hafta düştü ise, bu, neden ve her zaman bir araya düşecek kanıtları ortaya koymuyor. Harpia farklı pencereleri karşılaştırır ve ilişki stresli durumlarda tekrar ortaya çıkıyor mu kontrol eder. Ayrıca, ticaret altyapısında bir değişiklikten ağın kendine özgü bir olayını ayırır: her ikisi de tahsilatında hareket edebilir, ancak farklı yollarla tutma veya dönüşüm kapasitesini etkiler."
+        },
+        {
+          "type": "paragraph",
+          "text": "Geri dönüş sözünü için bir boyut seçmek yerine, varlıkların emebileceği kayıplarla başlayın. Bu dönemde, pozisyona atıfta bulunabilecek kayıp sınırı portföyün% 2 ise ve tahmin edilen şok % 40 ise,% 2'yi % 40'a bölmek, kalanın istikrarlı kalması olasılığı altında% 5'in başlangıç ağırlığını verir. Bu sonuç garanti edilen bir kayıp sınırı değildir: ücretler, daha kötü fiyatlar, erişim sorunları ve daha büyük düşüşler sonuçları değiştirebilir. Hesap, diğer kişiler için bir yüzde seçmek için maruz kalmayı değerlendirmek için kullanılır."
+        },
+        {
+          "type": "heading",
+          "id": "formas-de-exposicao",
+          "level": 2,
+          "text": "5. Geri dönüşü karşılaştırmadan önce araç karşılaştırın"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bitcoin'i göz önünde satın almak, fiyatı izleyen bir borsada ticaret edilen bir ürünü kullanmak ve bir türev ticareti, maruz kalmanın farklı yollarıdır. Birincisi, anahtarları kim kontrol ettiğini ve nereden para kazanabileceğini belirlemesini gerektirir. Bir listelenen ürün, bir profesyonel yapıya tutarını aktarabilir, ancak yönetim ücretini, ticaret kurallarını ve ürün fiyatı ve varlık değerinin olası farklılıklarını ekler. Ürün likiditesi ayrıca kendi pazarı ve saatine ve sadece Bitcoin işlemlerine bağlıdır."
+        },
+        {
+          "type": "paragraph",
+          "text": "Teminatlı türevde yatırılan tutar piyasa riskine açık pozisyon tutarıyla aynı olmayabilir. Varsayımsal US$ 5.000 tutarında bir pozisyon için US$ 1.000 teminat yatırılırsa %10 düşüş, masraflar öncesi US$ 500 kayıp, yani ilk teminatın yarısı demektir. Sözleşme ek teminat isteyebilir veya siz harekete geçmeden pozisyonu kapatabilir. Vade, düzenli fonlama ödemeleri ve zorunlu kapatma kurallarını kontrol edin; bunlar varlığı doğrudan almaktan farklıdır."
+        },
+        {
+          "type": "paragraph",
+          "text": "Kişisel karşılaştırma tablosu: doğrudan varlık veya araç, çıkış saatleri ve hedefleri, kim tutar, kalıcı maliyetler, likidasyon riski ve mevcut belgeler. bir fiyat farkı kitap tarafından açıklanamazsa, aynı varlık, para birimi, saat ve modüller karşılaştırdığınızı kontrol edin. bir ödeme sözleşmesi, bir ürün listelenmiş ve BTC görünümünde farklı fiyatlar sunabilir, bunlardan biri mutlaka yanlış olmadan."
+        },
+        {
+          "type": "heading",
+          "id": "rotina",
+          "level": 2,
+          "text": "6. Karar vermeden önce ne kaydetmelisiniz"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Sıkıntı: Yakın bir hesap bu paraya bağlı olup olmadığını belirleyin ve bir yatırım acil rezervini değişkenliklere maruz bırakın.",
+            "Kurt: çıkışın gerçek pozisyon boyutuna göre simüle edilir ve ortalama fiyat, ücretler ve tahammül edebileceğiniz en kötü sapma notu alın.",
+            "Harpia: platform, tutma, değişim ve çekme süresi bağımlılıkları haritalayın; bunlardan birinin değişmesi durumunda planı gözden geçirin."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "İşlemin bittiğinde, referans fiyatı, ortalama fiyatı ve kullanılabilir net değeri arasındaki farkı kaydedin. bir parça eksik ise, bir kitapta, ağda geçişte veya banka çıkışında tutulan olup olmadığını keşfedin. portföy testinde hesaplanan kayıpları gerçekten meydana gelen etkiyle karşılaştırın ve hangi olasılıkların başarısız olduğunu not edin. Bu, bir sonraki kararın “düştü veya düştü” daha iyi bir ölçüm veriyor: hangi aşamada pozisyonu para haline getireceğinizi veya yapmadığınızı gösteriyor."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Investor.gov (SEC): Kripto para tutma temelleri",
+          "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/crypto-asset-custody-basics-retail-investors-investor-bulletin-0"
+        },
+        {
+          "label": "Coinbase: Teklif Kitabı İşlemleri",
+          "url": "https://www.coinbase.com/en-br/learn/advanced-trading/what-is-an-order-book"
+        },
+        {
+          "label": "Coinbase: beklenen fiyat ve uygulama fiyatı arasındaki fark",
+          "url": "https://help.coinbase.com/en/coinbase/trading-and-funding/advanced-trade/slippage"
+        },
+        {
+          "label": "Investor.gov (SEC): Bitcoin ve Ether markası ile borsada ticaret edilen ürünler",
+          "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/ETPBulletinSeptember2024"
+        },
+        {
+          "label": "Coinbase: piyasa siparişleri, sınırlı ve sınırlı duraklar arasındaki farklılıklar",
+          "url": "https://www.coinbase.com/en-br/learn/advanced-trading/order-types"
+        }
+      ],
+      "faq": [
+        {
+          "question": "Piyasa 24 saat açıksa her zaman para çekebilir miyim?",
+          "answer": "Her zaman değil. İşlem, ağ üzerinden transfer, dövize çevirme ve banka hesabına çekim ayrı adımlardır; süreleri, limitleri ve kesintileri farklıdır."
+        },
+        {
+          "question": "Limit emir gerçekleşme riskini kaldırır mı?",
+          "answer": "Kabul edilen fiyatı sınırlar ancak istenen miktarın gerçekleşmesini garanti etmez. Emir beklemede kalabilir veya kısmen gerçekleşebilir."
+        },
+        {
+          "question": "Bitcoin acil durum birikiminin yerini tutar mı?",
+          "answer": "Acil durum birikiminin önceliği, harcama para biriminde istikrar ve hızlı erişimdir. Bitcoin’in fiyat oynaklığını, maliyetlerini ve çıkış süresini ayrıca değerlendirin."
+        },
+        {
+          "question": "Alış–satış farkı, fiyat kayması ve komisyon nasıl ayrılır?",
+          "answer": "Alış–satış farkı en iyi alış ile satış fiyatı arasındadır. Kayma, gerçekleşen fiyatı işlem öncesi referansla karşılaştırır. Komisyon açıkça kesilen ücrettir. Aynı maliyeti iki kez saymamak için referansı yazın."
+        },
+        {
+          "question": "BTC/BRL ve BTC/USD neden farklı hareket edebilir?",
+          "answer": "Real cinsinden fiyat hem Bitcoin’in dolar fiyatına hem dolar/real kuruna bağlıdır. Her paritenin kendi emir defteri de vardır. Aynı anı karşılaştırın ve kur, piyasalar arası fark, dönüşüm gideri etkilerini ayrı değerlendirin."
+        },
+        {
+          "question": "Varlıklarımı kendim saklarsam erişimden kim sorumlu?",
+          "answer": "Anahtarların kontrolü ve kurtarılması sizin sorumluluğunuzdadır. Güvenli saklama ve çalışır bir kurtarma yolu gerekir; destek görevlisi olduğunu söyleyenler dahil kimseyle kurtarma ifadesini paylaşmayın."
+        }
+      ]
+    },
+    {
+      "slug": "ciclos-economicos-varejo",
+      "locale": "tr",
+      "translationKey": "economic-cycles-retail",
+      "status": "published",
+      "title": "Bireysel yatırımcı ekonomik döngüleri neden anlamalı?",
+      "subtitle": "Ekonomik faaliyet, kredi ve enflasyon bütçeyi ve portföyü nasıl etkiler?",
+      "description": "Bir ekonomik döngünün aşamalarını ayırt etmeyi, faaliyet, enflasyon ve krediyi yorumlamayı ve bütçenin gelir şokuya dayanıklılığını test etmeyi öğrenin.",
+      "category": "risk",
+      "author": "Varejo Investidor Research",
+      "personaLead": "formiga",
+      "datePublished": "2026-02-26",
+      "dateModified": "2026-12-08",
+      "image": "/banners/artes/formiga-harpia-v2.webp",
+      "imageAlt": "Formiga para birimlerinin önünde hesaplarını kaydeder",
+      "imageCaption": "Günlük döngü, maliyetler, gelir ve kredi maliyetleri ile günlük olarak gelir.",
+      "tags": [
+        "döngüleri",
+        "likidite",
+        "Risk Yönetimi",
+        "Macro için",
+        "Mirasçılık"
+      ],
+      "relatedPosts": [
+        "dolar-juros-e-mercado-global",
+        "etfs-acoes-globais-patrimonio",
+        "bitcoin-liquidez-e-risco"
+      ],
+      "seoTitle": "Bireysel yatırımcı ekonomik döngüleri neden anlamalı? | Varejo Investidor",
+      "seoDescription": "Genişletme, yavaşlama, kırılma ve iyileşme anlamak için Brezilya göstergeleri, bir kas test ve etkileşimli senaryolar ile.",
+      "introduction": "Kredi koşulları sıkılaşır ve aile bütçeleri daralırken ekonomi büyümeye devam edebilir. Aradaki farkı görmek, koşullar değişmeden önce güvenlik payını sınamaya yarar. Amaç bir sonraki çeyreği tahmin etmek değil, geliri, borçları ve portföyü aynı anda neyin etkileyebileceğini anlamaktır.",
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "fases",
+          "level": 2,
+          "text": "4 aşama, sabit bir takvim yok"
+        },
+        {
+          "type": "paragraph",
+          "text": "Genişlemede, üretim ve talep artıyor. yavaşlamada, ekonominin hala büyüyebilir, ancak daha düşük bir hızda. çarpışmada, faaliyet seviyesi gözlemlenen kesintilerde düşüyor. iyileşme sırasında, faaliyet, önceki seviyesini geri kazanmak zorunda kalmadan, düşük bir noktadan ilerliyor. Örneğin, 100'ten 103'e geçerek 104'e geçerek, yavaşlamayı, yavaşlamayı değil."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir ihracatçı, finansman bağımlı mağazalar pahalı kredi ile acı çekerken dış talep ile nefes alabilir. Makroekonomik veriyi sonuçla bağlayan işin belirli maruz kalmasıdır."
+        },
+        {
+          "type": "figure",
+          "src": "/markets/card-art/acoes/04.webp",
+          "alt": "Çeşitli faaliyetleri ve ekonominin çeşitli sektörlerini temsil eden çerçeveler karşısında formülasyon",
+          "caption": "Her sektörün gelirlerinin ne hareket ettiğine bakın: tüketim, kredi ve dış talep mutlaka birlikte gelişmiyor."
+        },
+        {
+          "type": "heading",
+          "id": "ciclos-paralelos",
+          "level": 2,
+          "text": "Neden kredi döngüsü ve borsalı döngü bir arada gitmiyor"
+        },
+        {
+          "type": "paragraph",
+          "text": "Etkinlik, insanların ve şirketlerin ne ürettiğini ve satın aldığını ölçer. Kredi hem kredi isteğine hem de para ödünç almak isteğine cevap verir. Bir varlığın fiyatı, gelecekteki sonuçlar hakkında beklentileri, onları bekleme maliyetini ve risk almak için gerekli ödülü yansıtır. Bu nedenle, borsalar üretimden önce tepki verebilir ve kredi bir sektör geri dönmeye başladığında bile pahalı kalabilir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir şirketin parça ev satıyor düşünün. Merkez bankası temel oranını düşürür, ancak banka, eksiklik artarsa tüketici maliyetini yüksek tutabilir. Şirket, hisse senetleri yükselirken şu anda az satabilir çünkü piyasa daha da kötü bir çeyrek bekliyordu. Daha fazla ev satmak, kredi genişletmek ve bir hisse senetinin fiyatını incelemek farklı ajanların kararları, farklı zamanlamalar ve bilgilerle."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ülkeler arasındaki karşılaştırma da dikkat gerektirir. bir ülke bir çarpışma sonra yeniden büyümek olabilir, diğer ise yüksek bir üretim seviyesinden yavaşlar. bir para birimi veya bir eylem gözlemlenen durum ve beklenen durum arasındaki farkı tepki verebilir, aşama etiketine değil. bir hareket \"global\" olarak adlandırmadan önce, ekonomiyi, sektörü, dönemini ve kullanılan göstergesini belirtin."
+        },
+        {
+          "type": "heading",
+          "id": "indicadores",
+          "level": 2,
+          "text": "Bir olasılık oluşturmadan önce ne gözlemlenir"
+        },
+        {
+          "type": "table",
+          "caption": "3 işaretler farklı yayınlar boyunca karşılaştırmak için",
+          "headers": [
+            "işaret",
+            "Nerede gözlem",
+            "Yorum yapmaya dikkat edin"
+          ],
+          "rows": [
+            [
+              "faaliyetleri",
+              "Gerçek GSYİH, Üretim ve İş",
+              "Eşit dönemleri karşılaştırın; bir açıklama yeniden gözden geçirilebilir."
+            ],
+            [
+              "inflasyon",
+              "IPCA ve bileşenleri",
+              "Bir enflasyon düşüşü, fiyatların düştüğü anlamına gelmez."
+            ],
+            [
+              "Kredi",
+              "Alıcıya ücretler, koncessyonlar ve uygunsuzluk",
+              "Temel ücret kredi son ücret değildir."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "IBGE, Brezilya'nın göstergelerini bir araya getiriyor; Merkez Bankası, faiz, kredi, döviz ve beklentilerin para politikasını nasıl ileteceğini anlatıyor. OECD, eğilimle ilgili dönüm noktalarını işaretlemek için bir önceki göstergesi yayınlıyor; bir sonraki hareketin büyüklüğünü bildirmiyor."
+        },
+        {
+          "type": "heading",
+          "id": "comparacoes-e-revisoes",
+          "level": 2,
+          "text": "Başlık okuma okumadan önce veri penceresini okuyun"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sezon ayarları ile çeyrek karşılaştırma, en son hareketleri, partiler veya tatiller gibi tekrarlayan standartlarla karıştırmadan izlemeye yardımcı olur. önceki yılın aynı çeyreğine kıyasla karşılaştırma, başka bir soruya cevap verir: takvimdeki benzer bir noktadan ne kadar değişti. dört çeyrekte birikmiş olan kısa hareketleri yumuşatır, ancak yavaş yavaş bir döneme tepki verebilir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Basitleştirilmiş bir örnek: bir ayarlanmış bir göstergesi bir yıl önce 100'te, önceki çeyrekte 104'te ve şimdi 103'te ise, aynı açıklama, on iki ayda yüzde 3'lük bir artış ve önceki çeyrekte yüzde 1'lik bir düşüş gösteriyor. rakamlar çelişmiyor; karşılaştırma penceresi farklı. serinin nominal olması durumunda, değişimin bir kısmı hala fiyatlardan gelebilir, daha büyük bir üretim veya daha büyük bir satın alma gücü değil."
+        },
+        {
+          "type": "paragraph",
+          "text": "Karar verdiğiniz tarihten yayınlanan versiyonunu saklayın. Başlangıç tahminleri henüz eksik bilgiler içerir; incelemeler bir oranın yoğunluğunu veya hatta işaretini değiştirebilir. Eski bir karar analiz ederken, o günün bilinenini daha sonra incelenen veriyle karşılaştırın. Geçmişte, aylar sonra gelecek olan incelemeleri aldığınızda sadece işe yarayacak gibi görünüyor bir strateji, kullanım koşullarında gerçekten test edilmemiştir."
+        },
+        {
+          "type": "paragraph",
+          "text": "İş yerinde, işsizlik oranını işgücü katılımı ve gerçek gelir ile karşılaştırın. daha düşük bir oran işe alımlardan veya daha az iş arayan kişilerden gelebilir ve bu hikayeler farklı sonuçlara sahiptir. Ayrıca sektörün enflasyonu ile satış hacmi geçmek için uygun: daha fazla para birimi faturası, daha fazla birim satmakla aynı değildir."
+        },
+        {
+          "type": "heading",
+          "id": "choques",
+          "level": 2,
+          "text": "İhtiyaç şoku, teklif şoku ve finansal sıkıntıları ayırın"
+        },
+        {
+          "type": "paragraph",
+          "text": "İhtiyaç şoku, aile veya işletmeler daha az harcama geçirir ve üretim güç kaybedebilir. Teklif şoku, kısıtlama üretme veya teslim kapasitesinde doğar: daha pahalı enerji, daha az hasat veya kesilmiş bir lojistik yolu zayıf faaliyet ile bile maliyetleri yükseltmek olabilir. Çünkü finansal sıkıntı borçları yenilemek ve sorun nihai talep ortaya çıkmadan önce dönüş sermayesi tutmak zorluk yaratabilir."
+        },
+        {
+          "type": "paragraph",
+          "text": "İki aynı satışları olan mağaza düşünün. Birincisi yerel tedarikçilerden mal satın alır ve saatte satışların çoğunu alır; ikincisi ithal edilen ithalatlara bağlıdır ve sadece parça aldıktan sonra müşterilerden alır. Bir tedarik kesintisi veya bir döviz devalüasyonu, ikinci mağazanın maliyetini daha erken yükseltebilir, tüketim yavaşlaması ikisini de ulaşabilir. Çok kanalı ayırmak, hangi kutuyu ilk basılacağını belirlemesine yardımcı olur."
+        },
+        {
+          "type": "paragraph",
+          "text": "Diagnostikte, egemen olasılığı zayıflatacak ipuçlarını arayın. hacimli satışlar zayıflarsa, ancak fiyat basıncı enerji ve ulaşım üzerine odaklanırsa, belki de açıklama ısıtılmış talep değildir. temel oran düşerse, ancak zamanlamalar kısalır ve yeni kredi azalmaktadır, finansal koşulların yeniden finanse edilmesi gerekenler için iyileşmiş olduğunu sonucuna varmak için erken. Her olasılığı geçici bir okuma olarak ele alın, yeni verilere açıktır."
+        },
+        {
+          "type": "heading",
+          "id": "liquidez-comportamento",
+          "level": 2,
+          "text": "Kasa Test: Kararını Değiştiren Şok"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir ailenin aylık geliri R$ 6.000, taksitler dahil temel giderleri R$ 4.500 ve kullanılabilir birikimi R$ 9.000 olsun. Gelir %30 düşer, giderler R$ 300 artarsa R$ 4.200 gelire karşı R$ 4.800 gider kalır. Aylık R$ 600 açık, gelirin tümünü kaybetmekten farklıdır: hiç gelir olmazsa aynı giderler ayda R$ 4.800 birikim tüketir."
+        },
+        {
+          "type": "scene",
+          "kind": "flow",
+          "title": "3D senaryo: gelir, gider ve aylık bakiye",
+          "summary": "Aynı ailenin üç varsayımsal durumunu karşılaştırın. Yeni harcama, ek katkı veya rezerv getirisi hesaba katılmaz.",
+          "states": [
+            {
+              "label": "Olağan ay",
+              "description": "Gelir giderden yüksekse birikimi yeniden artırmak mümkündür.",
+              "items": [
+                {
+                  "label": "Aylık gelir",
+                  "value": "R$ 6.000"
+                },
+                {
+                  "label": "Aylık gider",
+                  "value": "R$ 4.500"
+                },
+                {
+                  "label": "Aylık bakiye",
+                  "value": "+R$ 1.500"
+                }
+              ]
+            },
+            {
+              "label": "Gelir azaldı",
+              "description": "Bu varsayımlarda aylık R$ 600 açık, R$ 9.000 birikimi 15 ayda tüketir.",
+              "items": [
+                {
+                  "label": "Aylık gelir",
+                  "value": "R$ 4.200"
+                },
+                {
+                  "label": "Aylık gider",
+                  "value": "R$ 4.800"
+                },
+                {
+                  "label": "Aylık bakiye",
+                  "value": "−R$ 600"
+                }
+              ]
+            },
+            {
+              "label": "Gelir kaybı",
+              "description": "Yeni gelir yoksa aynı birikim iki aydan az dayanır.",
+              "items": [
+                {
+                  "label": "Aylık gelir",
+                  "value": "R$ 0"
+                },
+                {
+                  "label": "Aylık gider",
+                  "value": "R$ 4.800"
+                },
+                {
+                  "label": "Aylık bakiye",
+                  "value": "−R$ 4.800"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "persona",
+          "persona": "formiga",
+          "title": "Formiga",
+          "text": "Temel harcamaları ve parcelleri kaydedin, sonra kısmi kayıp ve toplam gelir kaybını simüle edin. iki eksikliği gerekli süre içinde kurtarabileceğiniz rezervle karşılaştırın."
+        },
+        {
+          "type": "heading",
+          "id": "divida-e-liquidez",
+          "level": 2,
+          "text": "Borç, zaman ve rezerv: zayıflık nerede ortaya çıkar"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir rezerv sadece uygulamada gösterilen bilanço ile değerlendirilmemelidir. kurtarma süresi, ödeme süresi, olası fiyat kaybı ve işe yaramaz günlerde mevcutluk ne kadar hesabı ve ne zaman ulaştığını etkiler. bu bilgileri varlık değerinden ayırın: bir mülk net varlığın önemli bir kısmını koruyabilir ve yine de yarın ödenen hesapları ödemez."
+        },
+        {
+          "type": "paragraph",
+          "text": "Borçları ödeme tarihine ve sözleşme ücretine göre haritalayın. önceden belirlenmiş bir sözleşmede, piyasa faizleri yükseldiğinde zaten belirlenmiş pay otomatik olarak artmaz, ancak yenileme daha pahalı olabilir. Endeksli veya değişken bir sözleşmede, etkisi endeks, yeniden ayarlanma biçimi ve sözleşmede öngörülen tarihten bağlıdır. etkisi tahmin etmeden önce, temel oran değişimi tüm pay için uygulanmak yerine kuralı belirleyin."
+        },
+        {
+          "type": "paragraph",
+          "text": "Yukarıdaki nakit testi, şoktan sonra giderlerin sabit kaldığını ve birikimin getiri veya yeni ödeme almadığını varsayar. Gerçekte fiyat ayarlamaları, beklenmedik giderler ve düzensiz gelir sonucu değiştirir. R$ 9.000’lik birikimden tek seferlik varsayımsal R$ 2.400 gider düşün: kalan R$ 6.600, aylık R$ 600 açığı 15 ay yerine 11 ay karşılar. Aylık simülasyon, yıllık ortalaması aynı iki bütçenin neden farklı riskler taşıyabildiğini gösterir."
+        },
+        {
+          "type": "heading",
+          "id": "negocios",
+          "level": 2,
+          "text": "Marj ve kasayı okuyun, sadece satış artışı değil"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ekonomi yavaşlarken bir şirket satışlarını korusa bile kâr marjı daralabilir. Aylık satış R$ 100.000, değişken maliyet R$ 60.000 ve sabit faaliyet gideri R$ 30.000 olsun. Faiz ve vergiden önce R$ 10.000 kalır. Satış %10 azalır ve değişken maliyet gelirin %60’ı olarak kalırsa sonuç R$ 6.000’e, yani %40 düşer; sabit giderler satışla birlikte düşmez."
+        },
+        {
+          "type": "paragraph",
+          "text": "Nakit akışı başka bir hikaye anlatabilir. Satış düşüşünden önce satın alınan stok para alır; daha sonra ödeme yapan müşteriler alım süresini uzatır. Böylece, bir iş hesaplanabilir kâr kaydedebilir ve nakit eksikliği ile karşı karşıya kalabilir. basınç yolcu veya yapısal olup olmadığını öğrenmek için, stokları, müşteriler ve tedarikçilerle zamanlamaları, kısa vadeli borçları ve hacmi kaybetmeden maliyetleri geri ödemek için yeteneği gözlemleyin."
+        },
+        {
+          "type": "paragraph",
+          "text": "Hassasiyet iş yapısına bağlıdır. Geri dönüşümlü gelirler koruma sağlamaz; müşteriler iptal veya yeniden müzakere edebilir. Endeks göre yeniden ayarlanan fiyatlar nominal gelirleri koruyabilir, ancak ücretler, enerji veya finansal harcamalar daha hızlı yükselirse marjı gerekmez. Aynı sektörün iki şirketi farklı sözleşmeler, borçlar ve pazarları olduğu için ters tepki verebilir."
+        },
+        {
+          "type": "heading",
+          "id": "patrimonio-longo-prazo",
+          "level": 2,
+          "text": "Ekonomi’den Portföy’e"
+        },
+        {
+          "type": "paragraph",
+          "text": "Aynı şok, şirket gelirlerini azaltabilir, maaşları basabilir ve yeniden finanse edilebilir. bağımlılıklar aramak için, gelir kaynaklarını, kazanılan borçları ve portföy risklerini ilişkilendirin. Örneğin, aynı sektörde yoğunlaşan ücretler ve yatırımlar, çeşitli varlıklar olduğunda bile birlikte acı çekebilir."
+        },
+        {
+          "type": "persona",
+          "persona": "lobo",
+          "title": "Lobo",
+          "text": "İhtiyaç, zayıflatacak göstergesi ve bir sonraki inceleme tarihini yazın. Bir ayrı veri, portföyün anında bir değişikliğine gerek kalmadan yorumunu değiştirebilir."
+        },
+        {
+          "type": "persona",
+          "persona": "harpia",
+          "title": "Harpia",
+          "text": "Gelir, işletmeler ve yatırımlar aynı ekonomiye veya para birimine bağlı olduğu yerleri karşılaştırın. zorunlu satış olmadan kötü bir döngü geçebilecek olan bağlılıklar için rezervli kaynakları ayırın."
+        },
+        {
+          "type": "heading",
+          "id": "roteiro-de-acompanhamento",
+          "level": 2,
+          "text": "Her haber için tepki vermeden fırsatları test etme rutin"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Satışlar hızını kaybetti, çünkü tüketici kredisi daha sınırlı hale geldi.” dönemi ve kısaltmaları not edin. Sonra, onu güçlendirecek olanı zayıflatacak olanı ayırın: daha az sözleşme ve daha az finansmanlı mal satışları okuma güçlendirecek; genişleyen yeni kredi ve görünen ürünlere odaklanan zayıf satışlar başka bir açıklama isteyecektir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sonra hipotezi kendi kasası hakkında bir soru haline getirin. Hangi gelir önce çökecek? Ne zaman en yakın borç kazanacaksınız? Aynı hafta satılmak zorunda kalacak bir varlık? Cevabı gerçekten değiştiren birkaç değişken seçin. Yeni bir veri geldiğinde, farklı alanlarda gerçek, sonuç ve karar kaydedilir: bir yorumlama, aynı günde değiştirilmemesi gereken bir süre, rezerv veya maruz kalmadan değişebilir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Portföyün ne yaptığını analiz edin. Gelir, mülk ve hisse senetleri üç güvenlik kaynağı gibi görünebilir, ancak aynı şehir, aynı sektör veya aynı finansman maliyetine bağlıdır. Çeşitlendirme bazı bağımlılıkları azaltabilir, ancak para ve likidite kayıpları, maliyetleri veya riskleri ortadan kaldırmaz. Faydalı soru, iki kaynağın bir araya gelmesiyle hangi taahhütlerin kapalı kalacağıdır, geçmişteki fotoğraflarda hangi varlıkların yaygın olarak yükseldiği değil."
+        },
+        {
+          "type": "paragraph",
+          "text": "Aynı süreci iyi zamanlarda uygulayın. Bir promosyon, daha kolay bir kredi veya değer ayları kalıcı görünebilir, ancak ekstra gelir değişken olabilir ve sözleşmeli borç genellikle senaryo değişikliğinden sonra devam eder. paranın bugün neyi taahhüt ettiğini ve gelir geri çekildiğinde hangi marjı geride bırakacağını yeniden değerlendirin. Planı yeniden gözden geçirmek, bir sonraki hesap tarihinin kararını belirlediği zamanlardan daha kolaydır."
+        }
+      ],
+      "sources": [
+        {
+          "label": "IBGE: Göstergeler Paneli",
+          "url": "https://www.ibge.gov.br/indicadores.html"
+        },
+        {
+          "label": "Türkiye Merkez Bankası: Para Politikası",
+          "url": "https://www.bcb.gov.br/controleinflacao/transmissaopoliticamonetaria"
+        },
+        {
+          "label": "OECD: Kompozit geçmiş göstergesi",
+          "url": "https://www.oecd.org/en/data/indicators/composite-leading-indicator-cli.html"
+        }
+      ],
+      "faq": [
+        {
+          "question": "Yavaşlama resesyon anlamına mı gelir?",
+          "answer": "Hayır. Daha düşük hızla da olsa büyüme devam edebilir. Resesyon, birden çok göstergeye yayılan daha geniş bir faaliyet düşüşüdür; tarihleme yönteme bağlıdır."
+        },
+        {
+          "question": "Faiz indirimi toparlanmayı doğrular mı?",
+          "answer": "Hayır. Faiz, ekonomideki zayıflığa karşı da indirilebilir. Daha sonra kredi, faaliyet, istihdam ve enflasyona bakın."
+        },
+        {
+          "question": "Örnekteki rezerv süresini aynen kullanabilir miyim?",
+          "answer": "Örnekteki rakamlar farklı koşullarda rezervin ne kadar dayanacağını hesaplamayı gösterir. Gerekli süre gelirin istikrarına, giderlere ve paranın ne zaman çekilebildiğine bağlıdır."
+        }
+      ]
+    },
+    {
+      "slug": "dolar-juros-e-mercado-global",
+      "locale": "tr",
+      "translationKey": "dollar-global-markets",
+      "status": "published",
+      "featured": true,
+      "title": "Dolar küresel piyasa hakkında ne anlatır?",
+      "subtitle": "Faiz beklentileri, kredi ve kur varlık fiyatlarını nasıl etkiler?",
+      "description": "Dolar faiz beklentileri ve finansmanının bir portföyün döviz, kredi ve geri dönüşünü nasıl etkilediğini anlayın.",
+      "category": "monetary-policy",
+      "author": "Varejo Investidor Research",
+      "personaLead": "harpia",
+      "datePublished": "2026-02-10",
+      "dateModified": "2026-12-08",
+      "image": "/mercados/editorial/forex-v1.webp",
+      "imageAlt": "Yatırımcılar arasındaki değişim piyasası hakkında yayınlanan açıklama",
+      "imageCaption": "Değişim, para kararlarını kredi, ticaret ve cüzdanla bağlar.",
+      "tags": [
+        "Doları",
+        "Para politikası",
+        "likidite",
+        "Fed",
+        "Finansal Geopolitik"
+      ],
+      "relatedPosts": [
+        "forex-ouro-e-petroleo",
+        "ciclos-economicos-varejo",
+        "etfs-acoes-globais-patrimonio"
+      ],
+      "seoTitle": "Dolar küresel piyasa hakkında ne anlatır? | Varejo Investidor",
+      "seoDescription": "Tahmin edilen faizler, dolar finansmanı ve döviz kurları: Bu kanalların borç, fiyat ve geri dönüşü nasıl etkilediğini, bir portföy simülasyonu ile anlayın.",
+      "introduction": "Fed faiz indirdiği gün dolar yükselebilir. Piyasa daha büyük bir indirim bekliyorsa ya da yatırımcılar dolar likiditesine yöneliyorsa bu mümkündür. Hareketi anlamak için hangi beklentinin değiştiğine, kredi koşullarına ve hangi pozisyonların dolar geliri veya borcu taşıdığına bakın.",
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "liquidez-e-juros",
+          "level": 2,
+          "text": "Piyasa fiyatları ve piyasa beklediği fiyatlar"
+        },
+        {
+          "type": "paragraph",
+          "text": "ABD Merkez Bankası Federal Rezerv kısa vadeli temel faiz için bir aralığı belirler. Piyasa fiyatları önümüzdeki aylar ve yıllar için beklentileri içerir. ilan edilen kesme zaten fiyatlarda ise, dolar, faizlerin gelecekteki bildirimine ve yoluna, kesme kendisinden daha fazla tepki verebilir. Ayrıca, ABD faizleri karşılaştırmanın sadece bir tarafıdır: diğer ülkede beklenen faizlerle ne olacağını önemsiyor."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir borsa, bir piyasa gelirinin değişmesine karşı yaklaşık hassasiyetini ölçer. 6'nın değişen süresine sahip bir borsa, ilgili gelirin bir yüzde puan yükselmesi durumunda yaklaşık% 6'yı kaybedebilir. diğer değişiklikleri göz önünde bulundurmadan önce. Örnek bir yaklaşımdır: bu bir kayıp değildir ve aynı temel oran değişimi için geçerli değildir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Analizin düzenlenmesinin bir yolu, duyurmadan önce iki şeyi kaydetmektir: toplantı için neyin belirlenmiş gibi görünüyor ve piyasa bir sonraki toplantılardan ne bekliyor. Merkez bankasının iki farklı toplantıda yüzde 0,25 puan oranını keseceğini hayal edin. Birincisi, piyasa bu kesimle zaten hesaplıyor ve bir sonraki verilere bağlı olacağını gösteriyor. İkincisi, beklentinin bir kesim 0,50 puan olduğunu ve bildirim bir mola öneriyor. Gözlemlenen karar aynıdır; sürpriz ve yolculuk kombinasyonu değil. Reaksiyonlar çelişmeden farklı olabilir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ayrıca zamanlamaları karşılaştırın. İki yıllık bir tahvilin geliri genellikle kısa vadede para politikasının yolunu yeniden gözden geçirmek için daha hassas olur. On yıllık bir tahvil, diğer faktörler arasında, enflasyon beklentilerini ve zaman riskini üstlenmek için ek ücretleri içerir. İki ve on yıllık gelirler farklı yönlere gidebilir. Sadece temel oran kullanan bir açıklama, kuruşun nerede değiştiği hakkında tam olarak bilgi kaybeder."
+        },
+        {
+          "type": "paragraph",
+          "text": "Nominal faiz ile reel faizi ayırın. En basit yaklaşım, aynı dönemin beklenen enflasyonunu nominal orandan çıkarmaktır. Nominal faiz %4, beklenen enflasyon %2 ise tahmini reel faiz %2’dir. Nominal faiz değişmeden enflasyon beklentisi %3’e çıkarsa yaklaşık reel faiz %1’e iner. Beklenti gerçekleşmiş enflasyon değildir. Reel faiz değişimi, faiz ödemeyen varlıkları elde tutmanın fırsat maliyetini değiştirebilir; yine de bu varlıkların fiyatını tek başına açıklamaz."
+        },
+        {
+          "type": "heading",
+          "id": "indice-dolar",
+          "level": 2,
+          "text": "Büyük bir endeks ülkesinin tahmini değildir"
+        },
+        {
+          "type": "paragraph",
+          "text": "Federal Rezerv'in geniş endeksi, doların bir para birimi ile karşılaştırıldığında, ABD ticaretiyle ilgili ağırlıkları kullanarak. Ülkenizin para birimi dolar karşısında değerlendiğinde bile yükselebilir. belirli bir harcama ödeyecek olanlar için, bu borçun para birimi çiftinin oranı geçerlidir. Küresel bir değişim anlamak için, para birimi, faiz ve kredi göstergelerini karşılaştırmaya değer."
+        },
+        {
+          "type": "figure",
+          "src": "/banners/artes/corretora-forex-harpia-v1.webp",
+          "alt": "Yatırımcı Harp, para ve mal sembolleri ile çevrili",
+          "caption": "Doların geniş bir kasta fiyatı ve bireysel bir çiftin fiyatı farklı güçlere cevap verir."
+        },
+        {
+          "type": "heading",
+          "id": "par-e-cesta",
+          "level": 2,
+          "text": "Aynı yüksek farklı hikayeler anlatabilir"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir geniş endeks, uluslararası hareketin başka bir yerleşik hareketin ayrılması için yararlıdır. eğer dolar birçok para biriminin karşısında yükseliyorsa ve değişim ABD oranlarında bir sürprizle eşleşiyorsa, dış olasılık güç kazanıyor. eğer geniş endeks istikrarlı hale geliyorsa ve sadece bir para birimi yeterince düşüyorsa, beklenmedik enflasyon, merkez bankası tarafından bildirilen, önemli bir ihracatın fiyat değişikliği veya kamu hesaplarında fark edilen kötüleşme gibi yerel olayları araştırmaya değer."
+        },
+        {
+          "type": "paragraph",
+          "text": "Birim fiyatı yorumunu değiştirir. eğer USD/BRL çift 5,00'den 5,50'ye geçerse, bir dolar daha gerçek% 10'u satın alır. dolar olarak ölçülen gerçek% 0,20'den 0,1818'e kadar, yaklaşık% 9,09'a düşer. Yüzde oranları simetrik değildir çünkü dener değişir. grafikleri karşılaştırırken, öncelikle yerel para biriminde doların değerini veya yerel para biriminin değerini dolar olarak ölçüyorsanız belirleyin."
+        },
+        {
+          "type": "paragraph",
+          "text": "Fiyat seviyesi ve hareket hızı da farklı şeyler söylüyor. 5.50'de nispeten istikrarlı bir para birimi, o seviyeye ayarlanmış sözleşmelerle uyumlu olabilir. 5.00'den 5.50'ye kadar kısa bir süre içinde, dolar almayan veya stokları hızlı bir şekilde geri getirmek zorunda olan şirketlerde para eksikliği yaratabilir. Fiyatlara aktarıldığında, stokları, rekabet, teslim süresi, marj ve maliyetleri geri çekme yeteneğini göz önünde bulundur. Bir para birimi değişimi otomatik olarak mağaza fiyatında aynı değişimi görmez."
+        },
+        {
+          "type": "heading",
+          "id": "credito-em-dolar",
+          "level": 2,
+          "text": "Borç maliyeti, ana sabitle bile değişir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir şirket yerel para biriminde alır ve 100 bin dolar borçlu olur. eğer her dolar yerel para biriminin 5,00'den 5,50'ye geçerse, borç 500 bin'den 550 bin'e geçerse, faiz sayılmaz ve döviz koruması yoktur. dolar gelirleri bu etkiyi bir kısmını telafi edebilir, ancak koruma değerlere ve tarihlere bağlıdır: gelecek yıl gelir yarın kazanan borçları ödemez."
+        },
+        {
+          "type": "scene",
+          "kind": "flow",
+          "title": "3D senaryo: kurun nakde etkisi",
+          "summary": "Dolar borcunun değişmediği varsayımsal bir örnekte iki farklı kuru karşılaştırın.",
+          "states": [
+            {
+              "label": "Başlangıç kuru",
+              "description": "Kur 5,00 iken borç 500.000 yerel para birimine karşılık gelir.",
+              "items": [
+                {
+                  "label": "Borç anaparası",
+                  "value": "US$ 100.000"
+                },
+                {
+                  "label": "Döviz kuru",
+                  "value": "5,00 dolar başına"
+                },
+                {
+                  "label": "Yerel para karşılığı",
+                  "value": "500.000"
+                }
+              ]
+            },
+            {
+              "label": "Dolar pahalandı",
+              "description": "Dolar borcu aynı kalır. Faiz ve kur koruması hariç şirketin 50.000 yerel para birimine daha ihtiyacı vardır.",
+              "items": [
+                {
+                  "label": "Borç anaparası",
+                  "value": "US$ 100.000"
+                },
+                {
+                  "label": "Döviz kuru",
+                  "value": "5,50 dolar başına"
+                },
+                {
+                  "label": "Yerel para karşılığı",
+                  "value": "550.000 (+10%)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir ihracatçı, altı ay içinde 200 bin dolarlık gelir ve 30 gün içinde 100 bin dolarlık borç planlayabilir. toplamda, borçtan daha fazla gelir var, ancak para birimi ilk olarak ödemek zorunda kalır. ne kadar gelir sözleşmeli, ne kadar gecikme riski, hemen mevcut bir bilanço olup olmadığını ve dönemde borç yenileme maliyeti ne kadar. benzer net akışlar, ödeme sırasına bağlı olarak çok farklı riskler üretebilir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Görüntülenen değişim, finansman referans oranı ve bu referansla ilgili alıcı tarafından ödenen faiz farkı ayrı ayrı görmeye değer en az üç fiyat vardır. dolar borçunun ana değişmediği halde, yerel para birimindeki toplam maliyet, döviz devalüasyonu, referans oranının yüksekliği, kredi çekiminde kötüleşme veya üçün bir kombinasyonu ile yükselebilir. borçun zaten sabit bir oranı varsa, yeni referanslar sözleşmeli kuponunu değiştirmez, ancak kazanırken yeniden finanse etme maliyetini değiştirebilir."
+        },
+        {
+          "type": "paragraph",
+          "text": "BIS, küresel likidite göstergeleri aracılığıyla yayıncı yetkisi dışındaki alıcılar için yabancı para biriminde kredi eşlik eder. Bu ölçüm, fiyatı çok fazla harekete geçmeden satın alma veya satma olasılığı ile ilgili bir ticaretin likiditesinden farklıdır. Dolarda daha fazla kredi, her pazarın intradiary derinliğe sahip olduğu anlamına gelmez; belirli bir saatte az miktar da küresel finansman eksikliğine işaret etmez. Farklı ölçekler ve sorular vardır."
+        },
+        {
+          "type": "heading",
+          "id": "mercado-e-financiamento",
+          "level": 2,
+          "text": "Para talep faizlerden daha fazlasını açıklıyor"
+        },
+        {
+          "type": "paragraph",
+          "text": "Stres aşamasında, yatırımcılar ve işletmeler borçları çözmek, marjları kapatmak veya pozisyonları azaltmak için dolar taleplerini arttırabilir. Bu, ABD faiz beklentisi düştüğünde, örneğin yavaşlama korkusu nedeniyle gerçekleşebilir. Sadece faiz ve dolar arasındaki görünür çelişkiyi gözlemlemek borçların rolünü kaybeder: dolarda ödeme yapması gerekenler, ABD ekonomisi hakkında kendi görüşlerinden bağımsız olarak satın alabilir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Analiz dört gözlemle başlayabilir. Doların geniş bir şekilde veya sadece belirli çiftlerde güçlenip güçlenmediğini gör. Bir süre içinde kamu borçlarının gelirleri ile hareketini karşılaştırın. Özel kredi için gerekli ek ücretin genişlediğini gör. Son olarak, sinyaller aynı anda ortaya çıktığını veya karşılaştırma saatinin değişmediğini gör. Bir günün ilişkisi bir ipucu; şok olmadan ne olacağını tahmin etmez."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir uygulama, dolar endeksi için aynı yükseklik için iki olasılığı karşılaştırmaktır. Birincisi, beklenen faizler daha güçlü ABD verilerinden sonra yükselir ve özel kredi nispeten istikrarlı kalır. İkincisi, referans oranları düşer, ancak kredi spreads yükselir ve likidite talebi vardır. Birincisi, faiz revizyonu ile daha uyumlu; ikincisi, risk alçakgönüllülük artışı ile. Gerçek durumlarda, mekanizmalar birlikte olabilir. hangi gözlemlerin sonuçları destekleyeceğini ve hangi hala eksik olduğunu gösterin."
+        },
+        {
+          "type": "table",
+          "caption": "Araştırma fırsatları, tahmin kuralları değil",
+          "headers": [
+            "İhtiyaç",
+            "İzlenmesi gereken yollar",
+            "Tamamlanmadan önce ne kontrol etmeliyiz"
+          ],
+          "rows": [
+            [
+              "ABD'de faiz şaşkınlığı",
+              "Kısa vadeli gelirler yükseliyor ve dolar duyurulduktan sonra güçleniyor.",
+              "Hareket beklenenden daha fazlasını aşar ve birkaç çiftte ortaya çıkar mı?"
+            ],
+            [
+              "Kredi Stresi",
+              "Özel borç ve eşdeğer kamu borçları arasındaki gelir farkı daha yüksektir.",
+              "Para talep ve finansman zorlukları belirtileri var mı?"
+            ],
+            [
+              "Bir ülkenin özel faktörü",
+              "Yerel para birimi değerini kaybeder, geniş kasta ise az değişir.",
+              "Hareket yerel etkinlikle aynı mı? diğer benzer para birimleri aynı mı yaptı?"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "id": "implicacoes-patrimonio",
+          "level": 2,
+          "text": "Varlıkların geri dönüşü ve para biriminin etkisi"
+        },
+        {
+          "type": "paragraph",
+          "text": "Doların para birimi karşısında yüzde 10 yükseldiği sürece doların yüzde 8 düşen bir varlığı hayal edin. dönüştürülen geri dönüş faktörleri çoğaltarak hesaplanır: 0,92 × 1,10 − 1 = 1,2%, maliyet ve vergilere önceden. % 8 ve % 10'u özetlemek, % 2'yi verecek, yanlış bir sonuç verecektir. pozisyon para birimi koruması varsa, para birimi etkisi farklı olabilir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Portföydeki etki her pozisyonun başlangıçtaki ağırlığına bağlıdır. Portföyün %40’ını, kur dönüşümünden sonra %1,2 kazandıran yabancı varlıklar, %60’ını ise aynı dönemde %3 kaybeden yerel varlıklar oluştursun. Yeni katkı ve yeniden dengeleme yoksa yabancı grup +0,48 yüzde puanı, yerel grup −1,80 yüzde puanı katkı yapar. Toplam portföy getirisi −%1,32’dir. Örnek yalnızca katkının tekil getiriden farkını göstermek için her gruptaki varlıkları aynı getiride varsayar."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir para birimi dışarı çıkış göstermediği kadar para birimi maruz kalma vardır. yerel para biriminde ticaret yapan bir eylem, dolar gelirinin büyük bir kısmını veya ilgili dış borçlu bir şirket temsil edebilir. Öte yandan, başka bir para biriminde ticaret yapan bir pay satın almak, fonun sonucu hangi para birimlerini kendiliğinden belirlemez. Önemli olan varlık ve borçların, akışların para birimlerinin ve koruma varlığıdır. ticaret para birimi, referans para birimi ve ekonomik risk arasındaki farkı ayırt etmek, aynı maruz kalmayı iki kez saymaktan kaçınır."
+        },
+        {
+          "type": "paragraph",
+          "text": "Koruma ayrıca bir süre ve maliyet vardır ve kısmi olabilir. tahmini bir harcamanın% 50'sini kapatmak sözleşme koşullarında kapalı parça üzerindeki döviz etkilerini azaltır. kalan tarafın riski ortadan kaldırmaz ve kapalı değerin daha büyük, daha az veya gecikme olursa uygun kalmasını garanti etmez. bir ürünü incelemek için, koruma amacını, ayarların sıklığını ve hangi para birimlerinin kaplandığını açıklayan belgeyi okuyun. sonuç, kaynak varlığı eşit olduğunda bile koruma olmayan bir pozisyondan farklı olabilir."
+        },
+        {
+          "type": "heading",
+          "id": "despesas-e-horizontes",
+          "level": 2,
+          "text": "Para biriminin kullanımı ve para birimi vardır."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir aile gerçek gelir ve dolar üniversite aylık gelir, yıllarca yatırım yapanlardan farklı bir soru ile döviz bakmak gerekir. aile için, dolar değer ve harcama bilinir; ölçülen nokta, para birimi değişirse ne kadar gerekebilir. kim için uzun vadeli bir pozisyon, döviz dışında, varlık performansı, maliyet ve gerçek kullanım ufk ithal. iki ihtiyacı dolar yönünde tek bir bahis olarak ele almak, planlamayı zorlaştırır."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir tahmin tablosu değil, duyarlılık tablosu hazırlayın. Gelecekte US$ 2.000 harcama için 4,75, 5,00 ve 5,50 kurlarını deneyin. Brüt tutarlar sırasıyla R$ 9.500, R$ 10.000 ve R$ 11.000’dir. Real cinsinden gelir en pahalı senaryoyu karşılamıyorsa, bu yükümlülüğün kura duyarlılığını gösterir; kurun 5,50’ye ulaşacağı anlamına gelmez. Dönüşümün gerçek maliyetini ve paraya ihtiyaç duyulacak tarihi de karşılaştırın."
+        },
+        {
+          "type": "paragraph",
+          "text": "Risk analizinde, küçük bir fark önemlidir: dolar ve dolar bağımlılığı farklı durumlardır. bir kişi kısa vadede kaynakları kullanmak zorunda kalmadan maruz kalan portföyün bir kısmına sahip olabilir. yerel para birimi ödeme sayfası ve dolar borçlarının önemli bir kısmı ile bir şirket fiyat ve zaman arasındaki ilişkiye bağlı olabilir. bir geri dönüş projesi yapmadan önce sözleşmeleri listelenir. her bir para kaynağı ne harcamayı karşılaması gerektiğini bildiğinizde hangi risklerin takip edilmesi gerektiğini belirlemek daha kolaydır."
+        },
+        {
+          "type": "heading",
+          "id": "dados-e-limites",
+          "level": 2,
+          "text": "Nasıl bir okuma yapılır ve nasıl incelenebilir"
+        },
+        {
+          "type": "paragraph",
+          "text": "Tüm seriler için aynı gözlem penceresini kullanın. eğer dolar endeksi belirli bir saatte kapatma kullanırsa ve yerel çift başka bir referans kullanırsa, bu iki örnek arasındaki bir haber yapay bir farklılık yaratabilir. kaynağı, tarihi, saatini kaydedin ve verilerin kapatma, ortalama veya intradiary tahmini olup olmadığını kaydedin. bir piyasa serisi ile yayınlanan bir değeri karşılaştırırken, her gözlemin ne zaman ifade edildiğini açıkça belirtin."
+        },
+        {
+          "type": "paragraph",
+          "text": "Diagnostik bir hipotetik eylemden ayrılın. Diagnostik, doların maruz kalmasının bu sahnede yerel para biriminde bir düşüşün bir parçası olabileceği olabilir. Karar ayrıca likidite, maliyet, hedef ve kayıp toleransı ile bağlıdır ve bu teşhis otomatik olarak doğmaz. Hipotez değiştirecek olanı belirleyin: örneğin, kredi iyileşmesi ile birlikte piyasa oranlarının düşmesi, doların tepki vermesi için gecikmesine rağmen, bir stres hikayesini zayıflatabilir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Son olarak, analizi verilerle karşılaştırılabilecek üç cümleyle yazın: gözlemlenen gerçek, olasılık ve neyi reddedecek. Örnek: dolar kasada ve yerel çiftte yükseldi; ABD faizlerinin tahsil edilmesi katkıda bulunmaya geliyor; doların dönüşü olmadan kısa gelirlerin dönüşü, kredi veya yerel faktörlere bakmayı gerektirir. Bu kayıt, genel bir görüşü bir sonraki bilgi ile güncellenebilecek bir şey haline getirir."
+        },
+        {
+          "type": "heading",
+          "id": "roteiro-leitura",
+          "level": 2,
+          "text": "tamamlamadan önce ne yapmalıyız"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Merkez bankası reklamını piyasa beklediği ile karşılaştırın ve sadece önceki kararla değil.",
+            "Hareketin geniş endeksinde ve pozisyonunu etkileyen çiftte olup olmadığını kontrol edin.",
+            "Hangi para biriminde gelirler, borçlar ve nakit, ve zamanlamaları karşılaştırın.",
+            "Varlık fiyat değişikliğini dönüştürülmüş geri dönüşü ile değişim etkisi ile ayırın."
+          ]
+        },
+        {
+          "type": "persona",
+          "persona": "harpia",
+          "title": "Harpiye Okuma",
+          "text": "Dolar yükselirse ve kredi aynı anda daha pahalı olursa hangi pozisyonlar aynı faktöre bağlı olurdu?Bu soru, her varlığın adını sadece gözlemleyerek ortaya çıkan konsantrasyonları ortaya çıkar."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Federal Rezerv - Değişim ve Para Politikası",
+          "url": "https://www.federalreserve.gov/faqs/economy_12763.htm"
+        },
+        {
+          "label": "Federal Reserve of St. Louis — Doların Geniş Endeksi (FRED)",
+          "url": "https://fred.stlouisfed.org/series/DTWEXBGS"
+        },
+        {
+          "label": "BIS – Küresel likidite göstergeleri",
+          "url": "https://www.bis.org/statistics/gli.htm"
+        }
+      ],
+      "faq": [
+        {
+          "question": "Fed faizi artırınca dolar her zaman yükselir mi?",
+          "answer": "Hayır. Piyasada önceden fiyatlanana göre sürprizin büyüklüğü, diğer ülkelerin faiz beklentileri ve yatırımcının risk iştahı önemlidir."
+        },
+        {
+          "question": "Geniş dolar endeksiyle bir gideri hesaplayabilir miyim?",
+          "answer": "Doğrudan değil. Dönüşüm, giderin para birimleri arasındaki geçerli kura ve uygulanacak ücretlere bağlıdır."
+        },
+        {
+          "question": "Dolar cinsinden varlık alım gücünü her zaman korur mu?",
+          "answer": "Hayır. Varlığın fiyatı, kur, masraflar ve harcama para birimindeki enflasyon sonucu etkiler."
+        },
+        {
+          "question": "Kredi risk primi ile döviz alış–satış farkı arasındaki fark nedir?",
+          "answer": "Kredi risk primi, getirinin karşılaştırılabilir bir referansın ne kadar üzerinde olduğunu gösterir. Döviz alış–satış farkı iki işlem fiyatının mesafesidir. İkisi de stres döneminde büyüyebilir ama farklı şeyleri ölçer."
+        },
+        {
+          "question": "ABD tahvil getirileri düşerken dolar neden yükselebilir?",
+          "answer": "Dolar likiditesine talep ve risk azaltma, o anda faiz farkından ağır basabilir. Neden belirlemeden önce kredi koşullarını, döviz sepetini ve hareketin zamanını karşılaştırın."
+        }
+      ]
+    },
+    {
+      "slug": "etfs-acoes-globais-patrimonio",
+      "locale": "tr",
+      "translationKey": "etfs-global-wealth",
+      "status": "published",
+      "title": "Servet birikiminde ETF’ler ve küresel hisseler",
+      "subtitle": "Küresel çekirdek, tekil pozisyonlar ve döviz riskini bir araya getirmek",
+      "description": "Tekrarlanan varlıkları tanımayı, döviz etkilerini hesaplamayı ve uluslararası bir portföyün dengelenmesi için kuralları belirlemeyi öğrenin.",
+      "category": "wealth",
+      "author": "Varejo Investidor Research",
+      "personaLead": "formiga",
+      "datePublished": "2026-03-08",
+      "dateModified": "2026-12-08",
+      "image": "/mercados/editorial/etfs-v1.webp",
+      "imageAlt": "Xylogravura'da Harpia, iki küresel varlık kabuğunu gözlemliyor",
+      "imageCaption": "Kestilerin bileşimi, farklı risk kaynakları olup olmadığını veya aynı varlıklar için sadece iki araç olup olmadığını gösterir.",
+      "tags": [
+        "ETF’ler",
+        "Uluslararası eylemler",
+        "Çeşitlilik",
+        "Mirasçılık",
+        "para birimi"
+      ],
+      "relatedPosts": [
+        "dolar-juros-e-mercado-global",
+        "ciclos-economicos-varejo",
+        "forex-ouro-e-petroleo"
+      ],
+      "seoTitle": "Servet birikiminde ETF’ler ve küresel hisseler | Varejo Investidor",
+      "seoDescription": "ETF'leri ve küresel hisse senetlerini nasıl birleştirdiğinizi, aşırı mevduat ve döviz maruz kalmasını nasıl ölçeceğinizi ve portföyünüzü net kriterlerle nasıl dengeleyeceğinizi öğrenin.",
+      "introduction": "Bir portföy çok sayıda menkul kıymet içerse bile birkaç şirkete, tek bir sektöre veya para birimine bağımlı kalabilir. ETF ya da yabancı hisse seçmeden önce her pozisyonun rolünü ve portföyün tamamını nasıl etkilediğini belirleyin. Aşağıdaki sayılar yöntemi anlatan varsayımlardır.",
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "etfs-papel",
+          "level": 2,
+          "text": "1. ETF portföyünde ne için kullanılır?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir ETF, borsa ile işlem gören bir fon. Birçok kişi endeksleri takip eder, ancak endeks birkaç ülkeyi kapsayabilir veya tek bir sektörde odaklanabilir. Geniş bir ETF portföyün çekirdeğini oluşturabilir; bireysel bir eylem veya tematik bir ETF, bir ağırlık sınırına sahip olduğunda belirli bir maruz kalma ekleyebilir. Kısa vadeli harcamalar için likidite başka bir rol oynar."
+        },
+        {
+          "type": "persona",
+          "persona": "formiga",
+          "title": "Formik Okuma",
+          "text": "İlk katkıdan önce, para daha uzun süre yatırım yapabilen sermaye yakın harcamalarından ayırın."
+        },
+        {
+          "type": "paragraph",
+          "text": "Farklı zamanlarla üç kutuyu düşünün. altı ayda 18 bin R$'a ihtiyacı olan bir aile bu taahhütü 15 yıl içinde bir hedef gibi ele alamaz. erken kazananı ayırmak, düşen hisse senetlerini satmak zorunda kalma riskini azaltır. sadece düşen sermayeyi tahmin ettikten sonra, küresel çekirdek ne kadar olacağını ve ne kadar ikna pozisyonlarında kalacağını seçmek anlamlıdır. ailenin geliri de satın aldığı hisse senetlerinin aynı sektörüne bağlı ise, bu sektörün riski zaten portföyün dışında mevcuttur."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir endeks kuralların bir dizi: hangi şirketler girer, ağırlıklar nasıl belirlenir ve kompozisyon revize edildiğinde. piyasa değeri tarafından ağırlanan bir endekste, büyük şirketler daha fazla ağırlık çekme eğilimindedir. eşit ağırlık endeksi bu etkiyi oluşturucular arasında azaltır, ancak kural tutmak için daha fazla ticaret gerektirir. sadece gelişmiş pazarları kapsayan bir endeks, yeni gelişen pazarlara sadece küresel kelimeyi taşıdığı için maruz kalmaz. iki fonun aynı işlevi yerine getirmeden önce metodolojiyi okuyun."
+        },
+        {
+          "type": "table",
+          "caption": "Her pozisyonun çözmesi gerekenler",
+          "headers": [
+            "katman",
+            "fonksiyonu",
+            "Gözlemleme riski"
+          ],
+          "rows": [
+            [
+              "Likişli sözleşmeler için",
+              "Volatile varlıkları satmadan tahmin edilebilir harcamaları ödemek",
+              "Tarih ve para birimi arasındaki boşluk"
+            ],
+            [
+              "Küresel hisseler",
+              "İşletmelere ve pazarlara maruz kalma",
+              "Birkaç ülkede veya gruplarda endeks konsantrasyonu"
+            ],
+            [
+              "Satellite pozisyonları",
+              "Bir tez için kasıtlı maruz kalma artışı",
+              "Yüzey, özel kayıp ve bakım maliyeti"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "id": "sobreposicao",
+          "level": 2,
+          "text": "2. Portföyün gerçekten kaç farklı varlığı var?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Toplam ETF portföyün% 80'ini ve Alfa şirketinin% 5'ini işgal ederse, Alfa portföyün% 4'ünü temsil eder. geri kalan% 20'si Alfa'nın hisseleridirse, toplam maruz kalma% 24'tür."
+        },
+        {
+          "type": "scene",
+          "kind": "balance",
+          "title": "3D harita: şirketin gizli ağırlığı",
+          "summary": "Yalnızca küresel ETF içeren portföyü, bu ETF’ye Alfa hissesi ekleyen portföyle karşılaştırın.",
+          "states": [
+            {
+              "label": "Yalnızca küresel ETF",
+              "description": "Portföyün %100’ü ETF’de ise Alfa’nın portföydeki payı %5 olur.",
+              "items": [
+                {
+                  "label": "ETF üzerinden Alfa",
+                  "value": "5%",
+                  "weight": 5
+                },
+                {
+                  "label": "Diğer şirketler",
+                  "value": "95%",
+                  "weight": 95
+                }
+              ]
+            },
+            {
+              "label": "ETF ve Alfa hissesi",
+              "description": "Alfa’nın ETF içindeki payı %4, doğrudan hissedeki payı %20; toplamı %24’tür.",
+              "items": [
+                {
+                  "label": "ETF üzerinden Alfa",
+                  "value": "4%",
+                  "weight": 4
+                },
+                {
+                  "label": "Doğrudan Alfa hissesi",
+                  "value": "20%",
+                  "weight": 20
+                },
+                {
+                  "label": "Diğer şirketler",
+                  "value": "76%",
+                  "weight": 76
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Aynı düşünceyi sektör, ülke ve ekonomik grup için uygulayın. başka bir fantezi örneğinde, R$ 60 bin, teknoloji %25 ile bir ETF'de ve R$ 40 bin, tamamen teknolojik bir sektör tabanında. ilk araçta R$ 15 bin ve ikinci içinde R$ 40 bin veya portföyün %55'i. Ürünleri broker başına ayırmak bu hesabı değiştirmez. Ayrıca pozisyon dosyası tarihini kontrol edin: aylar önce kompozisyonla bugün ölçmek, endeks ve ağırlık değişikliklerini gizleyebilir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Birden fazla kez görünen bir şirket farklı borsalarda ticaret sınıfları veya gelirleri olabilir. konsantrasyonu değerlendirmek için yayıncı tarafından bu pozisyonları ekleyin. Sonra iki harita ayırın: şirketlerin ev ve gelirlerin ekonomik kaynağı, raporlar bu açılımı açıkladığında. Bir ABD listelenen şirket birçok ülkede satabilir; Birden fazla ülkeden bir şirket portföyü aynı yarı sürücü zinciri veya aynı nihai müşteriye bağlı olabilir. Bu haritalar hiçbiri diğerini değiştirmez."
+        },
+        {
+          "type": "heading",
+          "id": "acoes-globais",
+          "level": 2,
+          "text": "3. Değişim hareket ederken ne değişir?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir yatırım% 10 yükselir ve dolar% 8 düşerse, gerçekte brüt geri dönüş 1,10 × 0,92 − 1 = 1,2%. Bu, başlangıçta ve sonunda dönüşüm, maliyetler ve vergi olmadan göz önünde bulundurulur. bir hisse senedi ticareti için kullanılan para birimi, tek başına tüm döviz maruz kalmasını ortaya çıkarmaz: fonun varlıklarını ve varlığını inceleyin, hedge veya döviz koruması."
+        },
+        {
+          "type": "paragraph",
+          "text": "Tablo üzerinde üç sütun tutun: para birimi, kvota ticaret yapılır, fon raporu referans para birimi ve varlıkların portföyünü maruz kalan para birimi veya piyasalar. gerçek olarak ticaret edilen bir ETF, dövizü nötralize etmeden yabancı bir endeksle eşlik edebilir. dolar olarak ticaret edilen bir ETF, yen, euro veya diğer para birimlerinde ekonomik sonuçları olan hisse senetlerini tutabilir. kvota para birimini bilmek, harcamalarınızın para biriminde geri dönüşü hesaplamak için gereklidir, ancak riskin nereden geldiğini belirlemek için yeterli değildir."
+        },
+        {
+          "type": "paragraph",
+          "text": "R$ 10.000’i dolar başına R$ 5,00’dan çevirince başlangıçta US$ 2.000 elde edilir. Yatırım %10 yükselirse bakiye US$ 2.200 olur. Dolar R$ 4,60 ise geri dönüşüm R$ 10.120; dolar R$ 5,40 olsaydı R$ 11.880 ederdi. Her iki durumda da varlık ve dolar getirisi aynı. Değişimleri doğrudan toplamayın: ikinci değişim, ilkinin değiştirdiği tutar üzerinde gerçekleşir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir döviz koruması olan bir sınıf, politikaların kapsayacağı maruz kalmanın bir kısmını azaltabilir, ancak hisse senetlerinin düşmesine karşı koruyamaz. Hangi para birimini korumaya çalıştığını, korumanın tamamını veya kısmen olup olmadığını, ne sıklıkla ayarlandığını ve ne kadar maliyeti olduğunu araştırın. Bir gelecekteki harcamayı başka bir para biriminde ödemek istiyorsanız, maruz kalmayı bu yükümlülüğe kıyasla, yalnızca uygulamada gerçek olarak dönüştürülen bilanço ile değil."
+        },
+        {
+          "type": "heading",
+          "id": "custos-e-execucao",
+          "level": 2,
+          "text": "4. Fiyat, maliyet ve fiyat"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir hisse senedi değerinin her hisse senedi başına verilen net varlık payıdır. Borsadaki fiyat bu değerin üzerinde veya altında kalabilir. Ürünleri karşılaştırmadan önce, prosedürü okuyun ve geri dönüş oranını, satın alma ve satış arasındaki spread, döviz maliyetleri ve fon ve endeksi arasındaki geri dönüş farkı kontrol edin. Bireysel hisse senedi için, ayrıca bölge, marj ve borç gelirini de inceleyin."
+        },
+        {
+          "type": "figure",
+          "src": "/markets/card-art/etfs/07.webp",
+          "alt": "Bir kurt, bir bilanço içinde farklı varlık gruplarını ağırlar.",
+          "caption": "Yeniden dengelenme, her pozisyonu bir pazar tahminine bağlı olmadan belirlenen rolü geri getirir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Maliyetleri meydana geldikleri ana göre karşılaştırın. Fon ücreti düzenli olarak alınır ve zamanla payın değerini azaltır. Alış–satış farkı ise gerçekleşmeye açık en iyi alış ve satış fiyatları arasındaki farktır. Varsayımsal olarak alış R$ 99,90, satış R$ 100,10 ise fark R$ 0,20 veya R$ 100 orta fiyatın %0,20’sidir. Emirler değişmez ve miktar yeterliyse satış fiyatından alıp hemen alış fiyatından satmak, diğer masraflar öncesinde pay başına R$ 0,20 tutar. Daha büyük bir emir farklı fiyatlardan gerçekleşebilir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Indeksle ilgili geri dönüş farkı aynı dönemde, aynı para biriminde ve aynı pay işlemiyle ölçülmelidir. toplam geri dönüş endeksi yüzde 10,0 teslim edildiğinde ve aynı bazda yüzde 9,6 teslim edildiğinde, fark endeks için yüzde 0,4 puan oldu. Fiyatlar, para, örnekleme, gelir vergisi ve fon işlemleri katkıda bulunabilir. Çünkü takip hatası, geri dönüş farkı zamanla ne kadar değişir ölçülür. Bir fon maliyetleri nedeniyle endeksin altında sistematik olarak kalabilir ve hala davranışlarını düzenli olarak izleyebilir."
+        },
+        {
+          "type": "heading",
+          "id": "criacoes-resgates",
+          "level": 2,
+          "text": "5. Neden bir sermaye değeri sermaye değeri kaçabilir?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Retail yatırımcı genellikle borsada mevcut tahvilleri ticaret yapar. fonla işlemlerde büyük tahvillerin oluşturulması veya kurtarılması kendi kurallarına uymaktadır. Bu mekanizmalar çalışırken ve fiyat farkı maliyetleri telafi ederken, piyasa katılımcıları tahvilleri ve tahvil varlıklarını ticaret yapabilir, bu da varlıkların değerine pazar fiyatını yaklaştırmaya yardımcı olur. ayar otomatik değildir ve garanti edilmez: tahvil ticaret için pahalı olabilir, başka bir tahvilde kapatılır veya yeni olmayan fiyatlarla."
+        },
+        {
+          "type": "paragraph",
+          "text": "Eğer kvota R$ 102'de ve son açıklanan varlık değeri R$ 100 ise, görünen ödül% 2'dir. referans değeri henüz güncellenmemişken temel varlıklar zaten değerlendirilmişse, bir kısmı veya tüm sapma saatlik olabilir, aşırı fiyat değil. zamanlamaları, bilgilendirilmiş değer metodolojisi ve kitap derinliği inceleyin. Ekran üzerinde ticaret edilen hacim bir ipucu, tam bir likidite ölçümü değil: aynı zamanda kâğıt pazarlarını ve karşı tarafların mevcutluğunu ithal ederler."
+        },
+        {
+          "type": "heading",
+          "id": "selecao-veiculos",
+          "level": 2,
+          "text": "6. İki benzer ETF farklı sonuçlar verebilir"
+        },
+        {
+          "type": "paragraph",
+          "text": "Benzer bir endeksle birlikte iki araç arasında seçim yapmak için, pozisyon listesini ve replikasyon yöntemi karşılaştırın. bütün replikasyon tüm bileşenleri tutmaya çalışır; örnekleme endeks davranışını yeniden canlandırmak için bir set kullanır. prospektörün maruz kalma için türevleri öngördüğünde, karşı tarafı nasıl ele alacağını, geçerli garanti ve sınırları okuyun. ayrıca fonun gelirlerini dağıtıp biriktirdiğini, zamanlamayı ve yeniden yatırım olasılığını kontrol edin. Bu ayrıntılar ürünün adına küçük farklılıklar daha fazlasını getirir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Düzenli yatırdığınız tutara göre maliyeti hesaplayın. R$ 20 tutarında varsayımsal sabit ücret, alış–satış farkı ve kur masrafı öncesinde, R$ 500 yatırımın %4’ü ve R$ 5.000 yatırımın %0,4’üdür. Yatırımları birleştirmek komisyonun payını azaltabilir, ancak paranın bir kısmı daha uzun süre piyasa dışında kalır. İlk masrafı düzenli fon ücreti ve fiilen uygulanan saklama, havale ve yeniden yatırım masraflarıyla karşılaştırın. Farklı hesap türleri, fon veya yatırımcı yerleşimleri için aynı vergi kuralını varsaymayın."
+        },
+        {
+          "type": "paragraph",
+          "text": "Tekil bir hisse bilanço ve gelir tablolarını inceleyerek özgün bir yatırım görüşü oluşturmayı sağlar; geniş endeksin dağıttığı riskleri de yoğunlaştırır: tek gelir kalemine bağımlılık, borcun yeniden finansmanı, yönetişim ve değerleme. Gelir artışı bekliyorsanız marj ve nakit akışının tezi destekleyip desteklemediğine bakın. Diğer pozisyonlar sabitken portföyün %10’unu oluşturan bir pozisyonun %40 düşmesi, portföyün toplam değerini %4 azaltır."
+        },
+        {
+          "type": "heading",
+          "id": "rebalanceamento",
+          "level": 2,
+          "text": "7. Disiplin ve tahminleri karıştırmadan nasıl yeniden dengelenir"
+        },
+        {
+          "type": "paragraph",
+          "text": "R$ 100.000’lik portföyde R$ 77.000 çekirdekte, R$ 23.000 uydu pozisyonlarda olsun. Fiyatlar sabitken uydulara R$ 10.000 eklemek portföyü R$ 110.000’e çıkarır; çekirdek R$ 77.000, uydular R$ 33.000, yani tam %70 ve %30 olur. R$ 5.000’lik ekleme çekirdeği yaklaşık %73,3’e, hedef orana değil ama belirlenen aralığa getirir. İşlemden önce hedefe mi, yalnızca aralığa mı dönüleceğini belirleyin."
+        },
+        {
+          "type": "paragraph",
+          "text": "Nükleer için% 70 ve uydu için% 30 hedef hayal edin, çekirdek 65% ile% 75 aralığından çıktığında bir inceleme ile.% 77'ye ulaşırsa, kural bir inceleme işaret eder. Bazı durumlarda, uyduya yeni katkıları yönlendirmek satış olmadan sapmayı azaltır; eğer bu yeterli değilse, maliyetleri, vergileri ve portföyün aralıktan çıkma riskini karşılaştırın."
+        },
+        {
+          "type": "persona",
+          "persona": "harpia",
+          "title": "Harpiye Okuma",
+          "text": "Ağırlıklara bakmanın yanı sıra, fonun yetkisi, muhafız ve servetin finanse edilmesi gereken harcamaların para birimi kaydedilir."
+        },
+        {
+          "type": "heading",
+          "id": "teste-estresse",
+          "level": 2,
+          "text": "8. Stres testi ve portföy incelemesi"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir şoktan fazla model ve tahminleri kaydedin. Portföyün% 60'ının küresel hisse senedi ETF'de,% 20'sinin bireysel hisse senedi ve% 20'sinin nakit olarak, tüm ağırlıklar sahne başında ölçülür. ETF'nin% 15 düşmesi ve bireysel hisse senedi% 30 düşmesi durumunda, her ikisi de gerçek olarak, nakit sabit kalırken, portföyün% 15'i kaybeder: ETF'nin yüzde 9'u ve hisse senedi 6'sı. Bu geri dönüşler zaten gerçek olarak dönüştürülmüşse, doların düşüşünü yeniden uygulamak döviz etkisi iki katına çıkarır."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir borçla ikinci bir test yapın, sadece bir not ile değil. rezervasyon 20 bin R$ değerinde ise ve tahmini harcamalar 18 bin R$'a eşit ise, 2 bin R$'a eşittir. bir sonraki katkıdan önce 5 bin R$'a eşit ise, uzun vadeli dağıtım hala bandlar içinde olsa bile 3 bin R$ eksik. test likidite hassasiyetini ortaya çıkarır. kaynakların kullanımını düzenleyin ve acil kararlar zorlamadan önce inceleme tarihlerini işaretleyin."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir sayfada hedef, harcama para birimi, çekirdeği oluşturan varlıkları, her uydunun maksimum ağırlığı, yeniden dengelenme aralığı ve pozisyonları güncelleştirmek için kullanılan kaynağı kaydeder. Bu belgeyi, ufuk, gelir, borçlar veya fon yapısını değiştirdiğinizde yeniden kaydeder. Fiyat artışı, tek başına, bir tez daha sağlam hale gelmez; bir düşüş, tek başına, orijinal varsayımın değişmediğini göstermez."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CVM: ETF Nasıl Seçilir",
+          "url": "https://www.gov.br/investidor/pt-br/investir/tipos-de-investimentos/etfs/como-escolher-um-etf"
+        },
+        {
+          "label": "SEC: ETFlerin işleyişi, maliyeti ve ticareti",
+          "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-24"
+        },
+        {
+          "label": "SEC: Fonu ve ETF'lerin ücretleri ve harcamaları",
+          "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/mutual-fund-and-etf-fees-and-expenses-investor-bulletin"
+        }
+      ],
+      "faq": [
+        {
+          "question": "Kaç ETF yeterli?",
+          "answer": "Herkes için geçerli bir sayı yoktur. Yeni fon eklemeden önce her fonun varlıklarına, ağırlıklarına ve görevine bakın."
+        },
+        {
+          "question": "İki küresel ETF çeşitlendirmeyi her zaman artırır mı?",
+          "answer": "Hayır. İkisi aynı şirketleri benzer ağırlıklarda tutuyorsa portföyün son maruziyeti çok az değişebilir."
+        },
+        {
+          "question": "Brezilya realiyle işlem gören ETF kur riskini kaldırır mı?",
+          "answer": "Her zaman değil. İşlem para birimi borsada neyle ödeme yapıldığını gösterir. Kur riskini fonun varlıkları ve politikası belirler."
+        },
+        {
+          "question": "Düşük ücretli bir fon ne zaman daha pahalı olur?",
+          "answer": "Alış–satış farkı, platform veya kur masrafı, vergi ya da endeksi takip farkı ücret tasarrufunu aşarsa. Planladığınız işlem ve süreye göre kıyaslayın."
+        },
+        {
+          "question": "Net varlık değerinin altındaki fiyat neden mutlaka fırsat değildir?",
+          "answer": "Net varlık değeri başka bir saatte hesaplanmış olabilir. Fon sepetindeki işlemlerin de maliyet ve kısıtları vardır. İskonto yorumundan önce güncel ölçütleri karşılaştırın."
+        },
+        {
+          "question": "Yeni yatırımlarla portföyü yeniden dengeleyebilir miyim?",
+          "answer": "Evet. Hedef ağırlığının altındaki kısma yeni para ayırmak satış yapmadan sapmayı azaltır. Tutar portföye göre küçükse süreç daha yavaş olur."
+        }
+      ]
+    },
+    {
+      "slug": "forex-ouro-e-petroleo",
+      "locale": "tr",
+      "translationKey": "forex-gold-oil",
+      "status": "published",
+      "title": "Forex, altın ve petrol: piyasalar nasıl bağlantılı?",
+      "subtitle": "Arz şokunu, dolardaki hareketi ve talepteki değişimi birbirinden ayırmak",
+      "description": "Bir senaryo simülatörü ile para birimi, altın ve petrol arasındaki ilişkiyi ve dolar fiyatını gerçek maliyetten ayıran bir örnek anlayın.",
+      "category": "forex",
+      "author": "Varejo Investidor Research",
+      "personaLead": "lobo",
+      "datePublished": "2026-02-18",
+      "dateModified": "2026-12-08",
+      "image": "/mercados/editorial/forex-v1.webp",
+      "imageAlt": "Xylogravura'daki kurt, para birimi pillerinin yanında bir küresel ticaret yollarını gözlemliyor",
+      "imageCaption": "Kurt, paranın ve malların nereden geçtiğini, fiyatı yorumlamadan önce gözlemler.",
+      "tags": [
+        "Forex",
+        "Altın",
+        "Petrol",
+        "Ürünler",
+        "Değişken"
+      ],
+      "relatedPosts": [
+        "dolar-juros-e-mercado-global",
+        "bitcoin-liquidez-e-risco",
+        "ciclos-economicos-varejo"
+      ],
+      "seoTitle": "Forex, altın ve petrol: piyasalar nasıl bağlantılı? | Varejo Investidor",
+      "seoDescription": "Forex, altın ve petrol nasıl bir araya gelir, neden ilişkiler değişir ve uluslararası döviz ve fiyat kombinasyon etkisi nasıl hesaplanır.",
+      "introduction": "Brent yükseldi, altın düştü ve dolar değer kazandı. Her piyasanın dinamikleri farklı olduğu için bu üç haber birbiriyle çelişmez. Lobo önce neyin değiştiğine, şokun hangi kanaldan yayılabileceğine ve hangi verinin hipotezi zayıflatacağına bakar.",
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "eixo-dolar",
+          "level": 2,
+          "text": "1. Ülkenizdeki doların küresel dolarını ayırın"
+        },
+        {
+          "type": "paragraph",
+          "text": "Forex ilişkili fiyatları ticaret: USD/BRL'de, tahmini bir dolar satın almak için ne kadar gerçek olduğunu gösterir. Değişim beklenen faiz, sermaye akışları ve yerel faktörlere cevap verir. Bu nedenle, bir dolar karşısında bir kasayı ölçen bir endeks USD/BRL düşerken yükselebilir. bir harcamayı dolar dönüştürmek için, harcamaların ödeneceği para birimi çiftini kullanın."
+        },
+        {
+          "type": "paragraph",
+          "text": "Görüntüleme karşılaştırılabilir saatlerde yapılmalıdır. başlık Asya'daki doların açılışı, Avrupa'daki bir petrol geleceği ve New York'taki altın kapatma ayarlanabilir. Bu durumda, aynı anda görünen iki yüksek farklı kaynaklara sahip olabilir. Haberlerin yayılma saatini işaretleyin ve etkinlik öncesi ve sonrası tahsilatları kullanın, hangi pazarların açılışı olduğunu ve fiyatların bir cevap oluşturmak için yeterli ticaret olup olmadığını gözlemleyin."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ayrıca, gerçekten işe alınan maliyetin katkısı da ayrılır. Bir rafinerinin önceki sözleşmede bir değişim kısmını engellemiş olmasına rağmen, petrol referans fiyatı hala dalgalanmaya devam edebilir. USD/BRL değişimi, koruma olmadan yeni bir satın alma maliyetini hesaplamaya yardımcı olur, ancak para birimini zaten belirleyen kasayı otomatik olarak tanımlamaz. Bir şok etkisi çıkarmadan önce, hangi fiyatın açıldığını, ne zaman ödeneceğini ve işlemin nasıl işe alındığını öğrenin."
+        },
+        {
+          "type": "heading",
+          "id": "ouro",
+          "level": 2,
+          "text": "2. Altın: fırsat maliyetini gözlemleyin"
+        },
+        {
+          "type": "paragraph",
+          "text": "Fiziksel altın kupon ödemez. beklenen gerçek faizler yükseldiğinde, enflasyon korumalı tahvil metalin karşısında daha çekici hale gelebilir. yine de, koruma talebi veya merkez bankalarının satın alınması altın tutabilir. yüksek bir anlamak için, aynı dönemde gerçek faizleri, dolar ve stres işaretlerini karşılaştırın, her şeyi tek bir göstergede atıfta bulunmadan."
+        },
+        {
+          "type": "figure",
+          "src": "/mercados/editorial/ouro-v1.webp",
+          "alt": "Harpia altınla üç çubuklu çubuk çalışıyor",
+          "caption": "Altın yüksekliği, doların da yükseldiği zaman bile koruma talebini yansıtabilir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Gerçek piyasa bahisleri, ABD'nin temel oranından daha az değil, son inflasyon yayınlandı. Bir gözlemlenebilir yaklaşım, ABD Hazine'nin enflasyondan korunan bir sermaye gerçek geliridir, örneğin TIPS. Daha bilgilendirici bir karşılaştırma için, örneğin on yıl, bir kayıp seçin ve her zaman aynı şeyi takip edin. Bugünün kısa oranını uzun vadeli gerçek gelirle karşılaştırmak, ufukları karıştırır ve hangi beklentilerin gerçekten değiştiğini gizleyebilir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir fantezi senaryosu düşünün: 10 yıllık gerçek faiz oranı yüzde 1,5'den yüzde 2,0'a yükselirken altın yüzde 3'e düşer. Hareket, ücretli alternatifin çekiciliği kazandığı olasılığıyla uyumludur, ancak rakamlar nedenselliği kanıtlamaz ve kural olarak \"her 0.5 puan yüzde 3'e mal olur\" kullanmasına izin vermez. Başka bir bölümde aynı faiz artar ve altın da yükselirse, koruma, merkez bankalarının satın alınması, dolar değişikliği veya altın piyasasında belirli bir şok olup olmadığını araştırın."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir araç pozisyonu temsil ettiğini değiştirir. fiziksel çubuklar muhafaza ve ticaret maliyetleri vardır; bir fon yönetim ücreti ve kendi muhafaza yapısını kullanabilir; bir gelecek marj ve tükenme içerir. Bir madencinin eylemleri, bir şirketin çıkarma maliyetleri, borç, verimlilik ve kararları içerir. hangi fiyatın ürüne başvurmak için hizmet verdiğini ve sonuçların hangi kısmının altın olmayan faktörlerden geldiğini gör."
+        },
+        {
+          "type": "heading",
+          "id": "energia",
+          "level": 2,
+          "text": "3. Petrol: Aynı yükseklik iki hikaye anlatabilir"
+        },
+        {
+          "type": "paragraph",
+          "text": "Teklif kesintisinde, baril zayıf aktivite ile bile yükselebilir. Önemli olan ne kadar petrol piyasaya ulaşmayı bırakmıyor, ne kadar süre ve stoklar veya diğer üreticiler eksikliği karşılayabiliyor. İhtiyaç geri dönüşünde, yüksek endüstriyel tüketim ve ulaşım artışından gelebilir. Üretim, stoklar ve beklentiler iki hikayeyi ayırmaya yardımcı olur."
+        },
+        {
+          "type": "figure",
+          "src": "/mercados/editorial/petroleo-v1.webp",
+          "alt": "Petrol barillerinin yanında bir kurt, endüstri tesisleri ve bir tank gemisi",
+          "caption": "Kayadan alıcıya kadar, nakliye ve depolama, her bölgeye ulaşan fiyatı etkiler."
+        },
+        {
+          "type": "heading",
+          "id": "qualidade-e-entrega",
+          "level": 2,
+          "text": "4. Başlık barili, her rafine tarafından satın alınan baril değildir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Brent ve WTI farklı pazarların referansları, farklı sözleşmeler ve teslim noktaları ile. bir fiziksel yük referans endeksi ile karşılaştırıldığında bir ödül veya indirim ile ticaret edilebilir. kaynak, teslim yeri ve petrol özellikleri ağırlıyor. yoğunluk ve tuz içeriği hangi türevlerin üretilebilir ve ne kadar işleme gerekecek belirlemeye yardımcı olur. bir rafine fabrikası her zaman maliyet veya gelir değişikliği olmadan bir tür petrolü diğerine değiştiremez."
+        },
+        {
+          "type": "paragraph",
+          "text": "Varsayımsal örnek: Rafineriye uygun bir petrol kargosunun fiyatı Brent’in varil başına US$ 4 üstünde; navlun US$ 3 olsun. Brent US$ 80 iken teslim maliyeti vergi öncesi US$ 87’dir. Lojistik kısıtlamasından sonra Brent US$ 78’e düşer, fakat fiyat farkı US$ 7’ye ve navlun US$ 6’ya yükselir. Teslim maliyeti US$ 91 olur. Çelişki görünürdedir: endeks yerine teslim yerindeki gerçek maliyete bakın."
+        },
+        {
+          "type": "table",
+          "caption": "Fiksyon Örneği: Brent düşüşle teslim edilen maliyet nasıl yükselebilir",
+          "headers": [
+            "Barrel başına bileşen",
+            "Önceki",
+            "Sonra"
+          ],
+          "rows": [
+            [
+              "Uluslararası Referans",
+              "80 dolar",
+              "78 dolar"
+            ],
+            [
+              "Yük Ödülü",
+              "4 dolar",
+              "7 dolar"
+            ],
+            [
+              "Frete",
+              "3 USD Üç",
+              "6 dolar"
+            ],
+            [
+              "Tüm teslimat, vergi olmadan",
+              "87 dolar",
+              "91 dolar"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Bu nedenle “daha fazla dünya teklifi” başlıklı iş soruları hak ediyor: hangi tür petrol artmıştır, nerede, nasıl taşındı ve ne kadar sürede önceki yükü değiştirebilir? teklif edilen petrol ve alıcı rafine türü arasındaki bir yol veya bir boşluk, küresel hacim yeterli görünüyorsa bile bölgesel bir pazarı sıkılaştırabilir."
+        },
+        {
+          "type": "heading",
+          "id": "curva-e-estoques",
+          "level": 2,
+          "text": "5. Ödeme, anında teklif hakkında ne gösterir"
+        },
+        {
+          "type": "paragraph",
+          "text": "Her petrol kaybı kendi fiyatı vardır. eğrinin analiz edilen en uzak sözleşmeler gelecekten daha pahalı olduğunda ve tersi olduğunda backwardation içinde olduğu zaman kaybı vardır. şekil geçişler arasında değişebilir: ilk kaybı anında eksikliği ve en uzun, normalleşme beklentisi gösterebilir. finansman ve depolama maliyetleri ve bugün mevcut petrolün faydaları bu ilişkiyi etkiler."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir sonraki sözleşmenin 80 dolardan 88 dolara ve altı aylık sözleşmenin 80 dolardan 82 dolara geçeceğini varsayalım. İkisi arasındaki fark, en hızlı teslimat ile uyumlu olan 0 dolardan 6 dolara kadar çıkıyor. Bu, dünyadaki petrol eksikliğinin sonuçlanması için yeterli değil. Bölgenin stoklarında ve akışlarında bir onay arayın ve takvimini kontrol edin: Geçerlilik yakınındaki bir hareket, en çok işlem gören sözleşmenin teslimatı ve değişimi ile ilişkilendirilebilir."
+        },
+        {
+          "type": "paragraph",
+          "text": "stokları incelerken, sadece “düştü” ile “düştü” karşılaştırmayın. Bir düşüş daha küçük ithalat, daha büyük ihracat, daha yoğun rafine veya daha az üretimden gelebilir. Derivatif ve ham petrol stokları aynı yönde tepki vermemelidir. İşleme artan bir rafine petrol tüketmeye eğilimlidir ve satış ve nakliye hızına bağlı olarak benzin teklifini arttırabilir. Ayrıca, veri bir bölge veya ülkeyi kapsıyor mu kontrol edin."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir öğretici örnekte, operatörler 5 milyon barrel düşüş bekliyordu, ancak bu 2 milyon barrel düşüş kaydediyordu. stok düştü, ancak mevcutluk beklenenden 3 milyon barrel daha fazla kaldı. fiyat düşebilir ve bu stoklarda gözlemlenen düşüşe aykırı değildir."
+        },
+        {
+          "type": "heading",
+          "id": "simulacao-cambial",
+          "level": 2,
+          "text": "6. Yerel para biriminde barrel maliyetini simüle edin"
+        },
+        {
+          "type": "scene",
+          "kind": "flow",
+          "title": "Varilin dolar fiyatından real cinsinden maliyete",
+          "summary": "Üç varsayımsal senaryo Brent fiyatı ve döviz kurunun ayrı ayrı ve birlikte etkisini gösterir. Navlun ve vergi hariç R$ 400 referansıyla karşılaştırın.",
+          "states": [
+            {
+              "label": "Yalnızca dolar kuru yükseliyor",
+              "description": "Brent’in dolar fiyatı aynı kalır; her dolar için daha fazla real ödenir.",
+              "items": [
+                {
+                  "label": "Brent",
+                  "value": "US$ 80"
+                },
+                {
+                  "label": "USD/BRL",
+                  "value": "5,50"
+                },
+                {
+                  "label": "Varil başına maliyet",
+                  "value": "R$ 440 · +10%"
+                }
+              ]
+            },
+            {
+              "label": "Yalnızca varil fiyatı yükseliyor",
+              "description": "Kur değişmez. Real cinsinden artışın tamamı uluslararası fiyattan gelir.",
+              "items": [
+                {
+                  "label": "Brent",
+                  "value": "US$ 90"
+                },
+                {
+                  "label": "USD/BRL",
+                  "value": "5,00"
+                },
+                {
+                  "label": "Varil başına maliyet",
+                  "value": "R$ 450 · +12,5%"
+                }
+              ]
+            },
+            {
+              "label": "İkisi de yükseliyor",
+              "description": "Değişim katsayıları çarpılır: 1,125 × 1,10 = 1,2375.",
+              "items": [
+                {
+                  "label": "Brent",
+                  "value": "US$ 90"
+                },
+                {
+                  "label": "USD/BRL",
+                  "value": "5,50"
+                },
+                {
+                  "label": "Varil başına maliyet",
+                  "value": "R$ 495 · +23,75%"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Uluslararası fiyatı USD/BRL ile çoğaltın: USD 80 × R$ 5,00 = R$ 400; USD 90 × R$ 5,50 = R$ 495. Sonuç, dönüştürülen baril değeri değil, litre fiyatı. Derivatlar, rafine, stoklar, nakliye, vergi ve ticaret politikası, çarpışmanın ne kadar ve ne zaman tüketiciye ulaştığını etkiler."
+        },
+        {
+          "type": "heading",
+          "id": "rolagem-e-instrumentos",
+          "level": 2,
+          "text": "7. Neden bir baril ve bir gelecek fonu farklı gidebilir"
+        },
+        {
+          "type": "paragraph",
+          "text": "Gelecekteki sözleşmelerle petrol eşlik eden bir fon, tükenmeye yaklaşanları değiştirmek zorundadır. Bu değişim, kayıp adı alır. Fon politikası hangi kayıpları kullanır ve pozisyon değişikliği sırasında tanımlar. Performans, etkili bir şekilde tutulan sözleşmelerin hareketlerinden kaynaklanır ve nakit gelir veya garanti, maliyet ve yönetim oranını içerebilir. Fonun resmi belgesinde açıklanan endeksle karşılaştırın, sadece ilk gelecek grafikle değil."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir fonun 80 dolar yakın sözleşmede pozisyonunu kapatmasını ve bir sonraki ayda 83. Sadece değişimle 3 dolarlık anlık bir kayıp yoktur: yeni sözleşme farklı bir fiyata başlar ve serginin fonun kurallarına göre ayarlanabilir. Eğer 83 dolarlık sözleşme, ödeme yaklaştığında 80 dolar düşerse, sözleşmenin düşüşü, dönemde sabit bir fiyat olasılığına rağmen yaklaşık yüzde 3,61'dir. Bu hesap öğretici ve gerçek bir fonun geri dönüşünü öngörmez."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir üretici, bir rafinerinin ve dağıtım şirketlerinin hisseleri aynı maruz kalmayı temsil etmez. bir üretici, petrolü sabit bir fiyata önceden satabilir, anında bir yükseklik etkisi sınırlayabilir; bir rafinerinin petrolü satın alıp türevleri satabilir, hammadde maliyetleri ile nihai ürünlerin değeri arasındaki farkı yanıtlayabilir. bir krizde, türevleri aynı oranda değerlendirmeden, türevleri yükseltmeden, türev marjı basılabilir."
+        },
+        {
+          "type": "heading",
+          "id": "leitura-intermercado",
+          "level": 2,
+          "text": "8. Aynı hikayeyi anlatmaya zorlamadan üç pazarı geçin"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir enerji şoku, petrol yükselebilir ve altın da, eğer koruma talebi artıyorsa. dolar stresli zamanlarda talep kazanabilir, ancak her çiftin tepkisi diğer tarafta para biriminden ve ilgili tasarrufların maruz kalmasına bağlıdır. bir net petrol ihracatçısı daha yüksek fiyatlardan yararlanabilir; bu, aynı olayda yerel risk artıyorsa veya sermaye çıkışı varsa para biriminin güçlendirilmesini garanti etmez."
+        },
+        {
+          "type": "paragraph",
+          "text": "Tedarik krizleri olmadan ekonomik yavaşlamada, petrol daha düşük tüketim beklentisi ile düşebilir. likidite talebi doların yararına olabilir. altın koruma talebi alabilir, ancak yatırımcıların para yatırmak zorunda olduğunda satışları da geçebilir. Sessiz haftalar üzerinde hesaplanan bir ilişki, her varlığın bir şok ilk günlerinde nasıl davrandığını analiz etmeyi değiştirmez."
+        },
+        {
+          "type": "table",
+          "caption": "İnançları karşılaştırmak için yollar, tahminler değil",
+          "headers": [
+            "İhtiyaç",
+            "Önce ne vereceğiz",
+            "Okuma ile ilgili ne olurdu"
+          ],
+          "rows": [
+            [
+              "Petrol eksikliği",
+              "Yakın Kazançlar, stoklar ve teslimat yolları",
+              "Yakın fiyatlar fiziksel sıkıntı belirtileri olmadan yükseliyor; bölge, saatler ve verileri inceleyin"
+            ],
+            [
+              "Küresel talep daha güçlü",
+              "Tüketim, Endüstriyel Faaliyet ve Ulaşım",
+              "Yüksek konsantre bir koridorda veya bir yağ kalitesinde"
+            ],
+            [
+              "Altın fırsat maliyetinde değişiklik",
+              "Gerçek, dolar ve metal reaksiyonu aynı pencerede",
+              "Altın gerçek faiz artışına karşı çıkıyor; diğer alıcıları ve akışları araştırıyor"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Analizin kalitesinden eksiklik boyutunu ayrı tutun. tutarlı bir teşhis yanlış olabilir veya fiyatın içine yerleştirilmiş olabilir. toplamı değerlendirmek için, her pozisyonun enerji, döviz veya gerçek faizle ne kadar bağımlı olduğunu ve iki pozisyonun aynı riski paylaştığını yazın. bir dolarlık petrol fonu ve aynı zamanda petrol gelirine bağlı olan bir eylem, portföyün iki yatırım için farklı isimler vermesine rağmen aynı haberlere cevap verebilir."
+        },
+        {
+          "type": "heading",
+          "id": "caso-lobo",
+          "level": 2,
+          "text": "9. Örnek çalışması: başlık dünyayla mi karıştı yoksa bir yolla mi?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir fantezi sabah, Kurt on beş dakika içinde üç uyarı alır: en yakın teslim petrol yükselir, dolar şirket bütçesinde kullanılan para birimi karşısında ilerler ve altın yüksek ve düşük arasında dalgalanır. Hızlı bir özet tüm piyasaların enflasyon öngördüğünü söyleyecektir. Bunun yerine, Kurt bir zaman çizgisini kurar: bir nakliye kesintisi haberleri ilk çıktı; döviz ayarları yerel bir açıklama ile eşleşti; ve altın dalgalanması herhangi bir yük gecikmesi onayının ortaya çıkmadan önce gerçekleşti."
+        },
+        {
+          "type": "paragraph",
+          "text": "Birinci olasılık bölgesel sıkıntıdır: maliyet bu rota bağımlı olan alıcılar için artar, ancak diğer yerlerden ithal edebilen rafine şirketleri uyum sağlar. İkincisi kalıcı teklif şoku: diğer yollar kayıpları telafi etmez ve sıkıntı çeşitli petrol türlerine yayılır. Bu olasılıkları ayırt etmek için, Sığır, reklam öncesi ve sonrası yük ödülleri karşılaştırır, en uzak ödülleri kontrol eder ve kesintinin süresi hakkında verileri arar. başlıklara tepki hızı, önümüzdeki ayların maliyetlerini en iyi açıklayan olasılığı bildirmez."
+        },
+        {
+          "type": "paragraph",
+          "text": "Hesabı bütçede bitirin. Varil başına US$ 80’den 10.000 varil ve dolar başına R$ 5 kuruyla başlangıç maliyeti R$ 4 milyondur. Varil US$ 88’e, dolar R$ 5,25’e çıkarsa diğer masraflar öncesinde maliyet R$ 4,62 milyona yükselir. R$ 620.000 fark şirketin zararı değildir; alımın bir bölümü sabit fiyatlı olabilir ve maliyet satış fiyatına yansıyabilir. Bu varsayımlarda hesap, henüz korunmamış maruziyeti ölçer."
+        },
+        {
+          "type": "paragraph",
+          "text": "Şirket gelecekteki ödemenin yarısını dolar başına R$ 5’ten sabitlemiş, yarısını açık bırakmışsa korunma masrafı hariç ortalama kur R$ 5,125 olur. Varil fiyatı US$ 88 iken ödeme R$ 4,51 milyondur. Döviz koruması doların etkisini azaltır, petrol fiyatı artışını ortadan kaldırmaz. Aynı mantığı altına uygulamadan önce neyi korumak istediğinizi ayırın: alım gücü, kur riski ya da belli bir portföydeki değer kaybı."
+        },
+        {
+          "type": "heading",
+          "id": "criterios-leitura",
+          "level": 2,
+          "text": "10. Hareketleri bağlamadan önce, olasılığını test edin"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Aralık ve referansları ayarlayın: Brent'in beklentisi ve geleceği, örneğin, aynı seriye sahip değildir.",
+            "Değişim etkisi ayırmak için dolar ve yerel para biriminde varlıkları karşılaştırın.",
+            "İki rekabetçi açıklama yapın ve hangi verinin birbirinden farklı olacağını, örneğin stoklar veya gerçek faizler gibi belirtin.",
+            "Araçın maruz kalmasını inceleyin: bir fon, bir petrol eylemi ve fiziksel barrel, gelecekteki fonları kullanır ve aynı şekilde tepki vermez."
+          ]
+        },
+        {
+          "type": "persona",
+          "persona": "lobo",
+          "title": "Okumaya Kurt",
+          "text": "İhtiyaçları test edilebilecek bir cümleye yazın: “Eğer yükseklik teklif eksikliğinden kaynaklanır ve stoklar telafi edilmezse, yakın sözleşmeler uzak sözleşmelerden daha fazla yükselebilir.”"
+        }
+      ],
+      "sources": [
+        {
+          "label": "BIS: döviz piyasaları araştırması",
+          "url": "https://data.bis.org/topics/DER"
+        },
+        {
+          "label": "Dünya Altın Konseyi: Altın Fiyatını Etkileyen Faktörler",
+          "url": "https://www.gold.org/goldhub/research/gold-outlook-2026"
+        },
+        {
+          "label": "Etiketler: petrol fiyatlarını etkileyen faktörler",
+          "url": "https://www.eia.gov/finance/markets/crudeoil/"
+        },
+        {
+          "label": "Dünya Bankası: Tarihi mal serileri",
+          "url": "https://www.worldbank.org/en/research/commodity-markets"
+        },
+        {
+          "label": "ABD Hazine: Gerçek faiz günlük eğriliği",
+          "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_real_yield_curve"
+        },
+        {
+          "label": "ICE: Brent'in Geleceği Özellikleri",
+          "url": "https://www.ice.com/products/219"
+        },
+        {
+          "label": "EIA: stoklar ve teklif ve talep arasındaki denge",
+          "url": "https://www.eia.gov/finance/markets/crudeoil/balance.php"
+        }
+      ],
+      "faq": [
+        {
+          "question": "Altın ile dolar birlikte yükselebilir mi?",
+          "answer": "Evet. Riskten kaçışta hem dolar likiditesine hem altına talep gelebilir. Bağlantı, hareketin nedenine ve incelenen döneme bağlıdır."
+        },
+        {
+          "question": "Brent %10 yükselirse benzin de %10 yükselir mi?",
+          "answer": "Şart değil. Kur, rafinaj, dağıtım, vergiler, stoklar ve fiyatlandırma politikası geçişin boyutunu ve zamanını değiştirir."
+        },
+        {
+          "question": "Tarihsel korelasyon korunma garantisi verir mi?",
+          "answer": "Hayır. Piyasa rejimi değişince ilişkiler de değişir. Hangi kaybı azaltmak istediğinizi tanımlayıp korunmayı farklı senaryolarda sınayın."
+        },
+        {
+          "question": "Backwardation petrol kıtlığını kanıtlar mı?",
+          "answer": "Hayır. Yakın teslimata daha fazla değer verildiğiyle uyumlu olabilir, ancak stok, fiziksel erişim, teslim yeri ve vadelerle birlikte değerlendirilmelidir."
+        },
+        {
+          "question": "Ucuz vadeli kontratı daha pahalı olanla değiştirmek anında kayıp yaratır mı?",
+          "answer": "Kontrat fiyatları arasındaki fark tek başına aynı tutarda anlık kayıp değildir. Sonucu yeni pozisyonun fiyatı ve riski, her kontratın hareketi, nakit ve giderler belirler."
+        },
+        {
+          "question": "Brent ile WTI nasıl doğru karşılaştırılır?",
+          "answer": "Fiyatların tarih ve saatini eşleştirin. Vadeli kontratlarda denk vadeleri seçin ve her göstergeye özgü teslim koşulları ile petrol özelliklerini hesaba katın."
+        }
+      ]
+    }
+  ]
+}

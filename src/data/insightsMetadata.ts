@@ -58,8 +58,8 @@ export function createInsightsMetadata(locale: Locale): Metadata {
   };
 }
 
-export function createInsightPostMetadata(locale: Locale, slug: string): Metadata {
-  const post = getPost(locale, slug);
+export function createInsightPostMetadata(locale: Locale, slug: string, archival?: { post: NonNullable<ReturnType<typeof getPost>>; alternates: Record<string, string> }): Metadata {
+  const post = archival?.post ?? getPost(locale, slug);
 
   if (!post) {
     return {
@@ -70,7 +70,7 @@ export function createInsightPostMetadata(locale: Locale, slug: string): Metadat
   }
 
   const path = getInsightsPath(locale, slug);
-  const languages = postLanguageAlternates(post);
+  const languages = archival?.alternates ?? postLanguageAlternates(post);
 
   return {
     title: post.seoTitle,

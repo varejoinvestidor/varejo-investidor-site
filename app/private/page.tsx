@@ -557,10 +557,32 @@ export default function PrivatePage() {
           </div>
 
           <motion.div initial="hidden" animate="visible" variants={fadeUp} className="grid min-w-0 gap-4 md:grid-cols-3 lg:col-span-2">
-            {[minimumCard, ...copy.hero.cards].map(([label, value]) => (
-              <article key={label} className="relative overflow-hidden border border-gold/[0.24] bg-paper/[0.045] p-6 shadow-fine">
-                <p className="text-[10px] font-black uppercase tracking-[0.24em] text-paper/[0.52]">{label}</p>
-                <p className="mt-3 font-serif text-3xl leading-[1.02] tracking-[-0.04em] text-gold">{value}</p>
+            <article className="min-w-0 border border-gold/[0.24] bg-paper/[0.045] p-5 shadow-fine xl:p-6" data-private-hero-minimum>
+              <h2 className="text-[10px] font-black uppercase tracking-[0.2em] text-paper/[0.68]">{terms.minimum}</h2>
+              <div className="mt-4 space-y-2.5">
+                {terms.minimums.map(([label, value], index) => (
+                  <div key={label}>
+                    {index !== 0 ? (
+                      <div className="mb-2.5 flex items-center gap-2.5 text-[11px] font-semibold text-paper/[0.66]">
+                        <span aria-hidden="true" className="h-px flex-1 bg-gold/[0.25]" />
+                        <span>{terms.or}</span>
+                        <span aria-hidden="true" className="h-px flex-1 bg-gold/[0.25]" />
+                      </div>
+                    ) : null}
+                    <dl className="grid min-w-0 items-baseline gap-1 rounded-md border border-gold/[0.16] bg-gold/[0.055] px-3 py-2.5 min-[1180px]:grid-cols-[minmax(0,1fr)_auto] min-[1180px]:gap-2">
+                      <dt className="min-w-0 break-words text-xs font-semibold leading-snug text-paper/[0.77]">{label}</dt>
+                      <dd className="font-serif text-[clamp(1.125rem,1.7vw,1.55rem)] font-bold leading-none tracking-[-0.035em] text-gold [font-variant-numeric:tabular-nums]">
+                        <bdi dir="ltr" className="whitespace-nowrap">{value}</bdi>
+                      </dd>
+                    </dl>
+                  </div>
+                ))}
+              </div>
+            </article>
+            {copy.hero.cards.map(([label, value]) => (
+              <article key={label} className="min-w-0 border border-gold/[0.24] bg-paper/[0.045] p-5 shadow-fine xl:p-6">
+                <h2 className="text-[10px] font-black uppercase tracking-[0.2em] text-paper/[0.68]">{label}</h2>
+                <p className="mt-4 break-words font-serif text-[clamp(1.4rem,2.1vw,1.875rem)] leading-tight tracking-[-0.04em] text-gold">{value}</p>
               </article>
             ))}
           </motion.div>

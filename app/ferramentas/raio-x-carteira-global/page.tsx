@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { FinanceCardMark, FinanceCardScene, type FinanceMark } from "../../../src/components/FinanceCardVisual";
 import { EditorialCardIllustration, type CardIllustration } from "../../../src/components/EditorialCardIllustration";
 import { normalizePortfolio, parsePortfolioAmount } from "./portfolioMath";
 import { motion } from "framer-motion";
@@ -666,11 +667,13 @@ function ResultCard({
   value,
   description,
   tone = "default",
+  art,
 }: {
   label: string;
   value: string;
   description?: string;
   tone?: "default" | "green" | "gold" | "red";
+  art?: FinanceMark;
 }) {
   const border =
     tone === "green"
@@ -681,9 +684,12 @@ function ResultCard({
           ? "border-gold/35"
           : "border-white/10";
   return (
-    <div className={`border ${border} bg-white/[0.03] p-5 shadow-[0_0_40px_rgba(198,153,74,0.05)]`}>
-      <p className="text-[10px] font-black uppercase tracking-[0.24em] text-gold">{label}</p>
-      <p className="mt-3 text-2xl font-black text-paper md:text-3xl">{value}</p>
+    <div className={`min-w-0 rounded-md border ${border} bg-white/[0.03] p-4 shadow-[0_0_40px_rgba(198,153,74,0.05)] md:p-5`}>
+      <div className="flex min-w-0 items-center gap-2.5">
+        {art ? <FinanceCardMark kind={art} className="!size-8 [&>svg]:size-5" /> : null}
+        <p className="min-w-0 break-words text-[10px] font-black uppercase leading-snug tracking-[0.11em] text-gold">{label}</p>
+      </div>
+      <p className="mt-3 break-words text-[clamp(1.18rem,2vw,1.75rem)] font-black leading-tight text-paper">{value}</p>
       {description ? <p className="mt-3 text-sm leading-6 text-paper/62">{description}</p> : null}
     </div>
   );
@@ -1062,6 +1068,7 @@ export default function PortfolioXRayPage() {
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-paper/72 md:text-xl">{copy.subtitle}</p>
             <p className="mt-6 max-w-3xl text-base leading-8 text-paper/64">{copy.intro}</p>
+            <FinanceCardScene scene="portfolio" />
           </motion.div>
 
           <motion.div
@@ -1072,15 +1079,16 @@ export default function PortfolioXRayPage() {
           >
             <p className="text-xs font-black uppercase tracking-[0.26em] text-gold">{copy.resultsTitle}</p>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              <ResultCard label={copy.totalCapital} value={totalText} />
+              <ResultCard art="capital" label={copy.totalCapital} value={totalText} />
               <ResultCard
+                art="balance"
                 label={copy.diversificationLevel}
                 value={total > 0 ? `${diversificationScore}/100` : copy.noData}
-                description={copy.levelDescriptions[levelKey]}
-                tone={levelKey === "harpia" ? "green" : levelKey === "lobo" ? "gold" : "red"}
+                description={total > 0 ? copy.levelDescriptions[levelKey] : undefined}
+                tone={total <= 0 ? "default" : levelKey === "harpia" ? "green" : levelKey === "lobo" ? "gold" : "red"}
               />
-              <ResultCard label={copy.internationalShare} value={shareText(internationalShare)} />
-              <ResultCard label={copy.strongCurrencyShare} value={shareText(strongCurrencyShare)} />
+              <ResultCard art="world" label={copy.internationalShare} value={shareText(internationalShare)} />
+              <ResultCard art="liquidity" label={copy.strongCurrencyShare} value={shareText(strongCurrencyShare)} />
             </div>
           </motion.div>
         </div>

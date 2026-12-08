@@ -13,6 +13,14 @@ import {
 } from "../../src/components/SiteSections";
 import { isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
 
+const ecosystemSymbols = [
+  "M3 5h5a4 4 0 0 1 4 4v11a4 4 0 0 0-4-4H3z M21 5h-5a4 4 0 0 0-4 4v11a4 4 0 0 1 4-4h5z",
+  "M10.5 17a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z M16 16l4 4 M8 12l2-2 2 1 2-3",
+  "M6 3v4m0 7v6 M12 4v7m0 6v4 M18 3v3m0 7v7 M4 7h4v7H4z m6 4h4v6h-4z m6-5h4v7h-4z",
+  "M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z M9 12l2 2 4-4",
+  "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M3 12h18 M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z",
+] as const;
+
 const aboutCopy = {
   pt: {
     heroEyebrow: "Sobre o Varejo Investidor",
@@ -493,31 +501,38 @@ export default function SobrePage() {
             whileInView="visible"
             viewport={{ once: true, margin: "-80px" }}
             variants={fadeUp}
-            className="terminal-module relative overflow-hidden border border-gold/[0.22] bg-ink p-6 text-paper shadow-premium md:p-10"
+            data-about-positioning-card
+            className="terminal-module relative overflow-hidden border border-gold/[0.22] bg-ink p-5 text-paper shadow-premium sm:p-7 md:p-10"
           >
             <div className="absolute inset-0 terminal-grid opacity-25" />
             <div className="relative">
               <h2 className="font-serif text-4xl leading-[1.05] tracking-[-0.04em] md:text-6xl">{copy.notOnlyTitle}</h2>
-              <div className="mt-10 grid gap-5 lg:grid-cols-2">
-                <div className="border border-paper/[0.12] bg-paper/[0.035] p-6">
-                  <p className="text-xs font-bold uppercase tracking-[0.26em] text-fall">{copy.notOnlyLeftTitle}</p>
-                  <div className="mt-6 grid gap-3">
+              <div className="mt-7 grid min-w-0 gap-4 md:mt-9 md:grid-cols-[0.9fr_1.1fr]">
+                <div className="min-w-0 rounded-lg border border-paper/[0.13] bg-paper/[0.045] p-4 sm:p-6">
+                  <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-fall">{copy.notOnlyLeftTitle}</h3>
+                  <ul className="mt-4 divide-y divide-paper/[0.13]">
                     {copy.notOnlyLeft.map((item) => (
-                      <p key={item} className="border-l border-fall pl-4 text-sm uppercase tracking-[0.12em] text-paper/[0.72]">
-                        {item}
-                      </p>
+                      <li key={item} className="flex min-h-10 items-center gap-3 py-2 text-sm leading-snug text-paper/[0.76]">
+                        <span aria-hidden="true" className="shrink-0 text-fall">–</span>
+                        <span className="min-w-0 break-words">{item}</span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
-                <div className="border border-gold/[0.34] bg-gold/[0.07] p-6">
-                  <p className="text-xs font-bold uppercase tracking-[0.26em] text-gold">{copy.notOnlyRightTitle}</p>
-                  <div className="mt-6 grid gap-3">
-                    {copy.notOnlyRight.map((item) => (
-                      <p key={item} className="border-l border-gold pl-4 text-sm uppercase tracking-[0.12em] text-paper/[0.82]">
-                        {item}
-                      </p>
+                <div className="min-w-0 rounded-lg border border-gold/[0.34] bg-gold/[0.075] p-4 sm:p-6">
+                  <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-gold">{copy.notOnlyRightTitle}</h3>
+                  <ul className="mt-4 grid gap-2">
+                    {copy.notOnlyRight.map((item, index) => (
+                      <li key={item} className="flex min-h-10 items-center gap-3 text-sm font-semibold leading-snug text-paper/[0.9]">
+                        <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-md border border-gold/[0.35] bg-gold/[0.12] text-gold">
+                          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+                            <path d={ecosystemSymbols[index]} />
+                          </svg>
+                        </span>
+                        <span className="min-w-0 break-words">{item}</span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               </div>
             </div>

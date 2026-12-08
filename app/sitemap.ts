@@ -6,7 +6,7 @@ import { getPlatformPath, indexablePlatformLocales, platformSlugs } from "../src
 import { SUPPORTED_LOCALES } from "../src/i18n/locales";
 import { marketSearchLocales, resourceSearchLocales } from "../src/seo/localizedSearch";
 import { localizedPath } from "../src/i18n/routing";
-import { editorialPosts } from "../src/data/insights/registry";
+import { allArchivePosts } from "../src/data/insights/contingencyArchive";
 import { getPublisherSitemapEntries } from "../src/publisher/public/queries";
 
 const localizedPages = [
@@ -51,7 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const path of Object.values(insightsBasePath)) add(path);
 
   const today = new Date().toISOString().slice(0, 10);
-  for (const post of editorialPosts) {
+  for (const post of allArchivePosts()) {
     // This editorial archive remains public even when the Publisher cannot connect.
     if (post.date > today) continue; // The registry already filters publication status.
     add(getInsightsPath(post.locale, post.slug), post.dateModified || post.date);

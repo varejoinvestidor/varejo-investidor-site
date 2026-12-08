@@ -7,8 +7,9 @@ import { PublisherArtigosHub } from "../../components/publisher/PublisherArtigos
 import { PublisherArticleView } from "../../components/publisher/PublisherArticleView";
 import { InsightPostPage } from "../../components/InsightPostPage";
 import type { Locale } from "../../i18n";
-import { getPost, getPostsByLocale, getCategoryLabel } from "../../data/insightsContent";
-import { editorialPosts } from "../../data/insights/registry";
+import { getPost, getPostsByLocale, getInsightsPath, getCategoryLabel } from "../../data/insightsContent";
+import { archiveLabels, archivePosts } from "../../data/insights/contingencyArchive";
+import { localeToHtmlLang, SUPPORTED_LOCALES } from "../../i18n/locales";
 import { emptyArticleVideos } from "../types/video";
 import type { PublicArticleSummary } from "./types";
 import { createInsightPostMetadata } from "../../data/insightsMetadata";
@@ -36,7 +37,7 @@ const getRouteArticle = cache(async (language: string, slug: string) => {
 
 function publicArchive(pageLocale: Locale) {
   const today = new Date().toISOString().slice(0, 10);
-  return editorialPosts.filter((post) => post.locale === pageLocale && post.status === "published" && post.date <= today);
+  return archivePosts(pageLocale).filter((post) => post.status === "published" && post.date <= today);
 }
 
 function archivedSummaries(pageLocale: Locale): PublicArticleSummary[] {
@@ -51,6 +52,25 @@ function archivedSummaries(pageLocale: Locale): PublicArticleSummary[] {
 
 function archiveArticle(pageLocale: Locale, slug: string) {
   return publicArchive(pageLocale).find((post) => post.slug === slug);
+}
+
+function archiveAlternates(key: string) {
+  return Object.fromEntries(SUPPORTED_LOCALES.flatMap(locale => {
+    const post = publicArchive(locale).find(item => item.translationKey === key);
+    return post ? [[localeToHtmlLang(locale), getInsightsPath(locale, post.slug)]] : [];
+  }));
+}
+
+function relatedCard({ slug, title, description, image, imageAlt, category }: ReturnType<typeof publicArchive>[number]) {
+  return { slug, title, description, image, imageAlt, category };
+}
+
+function archiveArticleView(pageLocale: Locale, slug: string, contingencyArchive: boolean) {
+  const post = archiveArticle(pageLocale, slug);
+  if (!post) return null;
+  const articles = publicArchive(pageLocale);
+  const related = post.relatedPosts.flatMap(slug => articles.find(item => item.slug === slug) ?? []).map(relatedCard);
+  return <InsightPostPage pageLocale={pageLocale} post={post} related={related} archiveCopy={archiveLabels(pageLocale)} archiveLanguages={archiveAlternates(post.translationKey)} contingencyArchive={contingencyArchive} />;
 }
 
 export function createPublisherHubMetadata(language: string, pageLocale: Locale): Metadata {
@@ -104,7 +124,11 @@ export async function PublisherArticlesHubPage({
 export async function createPublisherSlugMetadata(language: string, pageLocale: Locale, slug: string): Promise<Metadata> {
   const { article, unavailable } = await getRouteArticle(language, slug);
   if (article) return publisherArticleMetadata(article);
-  if (unavailable && !archiveArticle(pageLocale, slug)) {
+  const archived = archiveArticle(pageLocale, slug);
+  if (archived) {
+    return createInsightPostMetadata(pageLocale, slug, { post: archived, alternates: archiveAlternates(archived.translationKey) });
+  }
+  if (unavailable) {
     return { title: getPublisherHubCopy(language).title, robots: { index: false, follow: true } };
   }
   if (getPost(pageLocale, slug)) return createInsightPostMetadata(pageLocale, slug);
@@ -140,11 +164,17 @@ export async function PublisherArticleSlugPage({
     );
   }
 
+  const archive = archiveArticleView(pageLocale, slug, unavailable);
+  if (archive) {
+    if (unavailable) unstable_noStore();
+    return archive;
+  }
   if (unavailable) {
     unstable_noStore();
-    if (archiveArticle(pageLocale, slug)) return <InsightPostPage pageLocale={pageLocale} slug={slug} contingencyArchive />;
     return <PublisherArtigosHub articles={[]} language={language} pageLocale={pageLocale} copy={getPublisherHubCopy(language)} notice={{ kind: "unavailable" }} />;
   }
-  if (!getPost(pageLocale, slug)) notFound();
-  return <InsightPostPage pageLocale={pageLocale} slug={slug} />;
+  const legacy = getPost(pageLocale, slug);
+  if (!legacy) notFound();
+  const related = getPostsByLocale(pageLocale).filter(item => item.slug !== slug).slice(0, 3).map(relatedCard);
+  return <InsightPostPage pageLocale={pageLocale} post={legacy} related={related} />;
 }

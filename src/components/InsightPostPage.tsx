@@ -6,6 +6,7 @@ import "./publisher/publisherPublicTheme.css";
 import { FaqEditorialHeading } from "./FaqEditorialArt";
 import { serializeJsonLd } from "../security/serializeJsonLd";
 import Image from "next/image";
+import { useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import {
   FreeChannelCTA,
@@ -18,18 +19,44 @@ import { BrokerAccessBlock } from "./BrokerAccessBlock";
 import { InsightArticleBody } from "./insights/InsightArticleBody";
 import { InsightShare } from "./insights/InsightShare";
 import type { Locale } from "../i18n";
+import { persistLanguageChoice } from "../i18n/languageCatalog";
+import { isSupportedLocale } from "../i18n/locales";
 import { isRtlLocale, localeToHtmlLang } from "../i18n/locales";
 import { absoluteSiteUrl } from "../config/site";
 import { getCategoryLabel } from "../data/insights/categories";
 import {
   getInsightsPath,
-  getPost,
-  getPostsByLocale,
   insightsHero,
   insightLabels,
   type InsightPost,
 } from "../data/insightsContent";
+import type { ArchiveLabels } from "../data/insights/archiveLabels";
 import type { InsightContentBlock } from "../data/insights/types";
+
+const archiveDarkCovers: Record<string, string> = {
+  "dollar-global-markets": "/mercados/editorial/forex-v1-dark.webp",
+  "forex-gold-oil": "/mercados/editorial/petroleo-v1-dark.webp",
+  "economic-cycles-retail": "/banners/artes/formiga-harpia-v2-dark.webp",
+  "bitcoin-liquidity-risk": "/mercados/editorial/cripto-v1-dark.webp",
+  "etfs-global-wealth": "/mercados/editorial/etfs-v1-dark.webp",
+};
+
+function subscribeTheme(update: () => void) {
+  const observer = new MutationObserver(update);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-site-theme"] });
+  return () => observer.disconnect();
+}
+const readDarkTheme = () => document.documentElement.dataset.siteTheme === "dark";
+const readServerTheme = () => false;
+
+function ArticleCover({ post, hasArchiveArt }: { post: InsightPost; hasArchiveArt: boolean }) {
+  const dark = useSyncExternalStore(subscribeTheme, readDarkTheme, readServerTheme);
+  const darkSrc = hasArchiveArt ? archiveDarkCovers[post.translationKey] : undefined;
+  const src = (dark && darkSrc) || post.image;
+  // Variants depict the same topic but may feature a different character or prop.
+  const alt = src === post.image ? post.imageAlt : post.title;
+  return <Image src={src} alt={alt} fill className="object-contain" sizes="(max-width: 1024px) 100vw, 1024px" priority />;
+}
 
 function tableOfContents(post: InsightPost) {
   return post.blocks.filter(
@@ -87,23 +114,14 @@ function SchemaScripts({ post, hubTitle }: { post: InsightPost; hubTitle: string
   );
 }
 
-export function InsightPostPage({ pageLocale, slug, contingencyArchive = false }: { pageLocale: Locale; slug: string; contingencyArchive?: boolean }) {
+export function InsightPostPage({ pageLocale, post, related, archiveCopy, contingencyArchive = false, archiveLanguages }: { pageLocale: Locale; post: InsightPost; related: Pick<InsightPost, "slug" | "title" | "description" | "image" | "imageAlt" | "category">[]; archiveCopy?: ArchiveLabels; contingencyArchive?: boolean; archiveLanguages?: Record<string, string> }) {
   const { locale, t, changeLocale } = useSiteLocale();
-  const post = getPost(pageLocale, slug);
   const labels = insightLabels[pageLocale] ?? insightLabels.en;
   const hub = insightsHero[pageLocale] ?? insightsHero.en;
 
-  if (!post) {
-    return null;
-  }
-
   const url = absoluteSiteUrl(getInsightsPath(pageLocale, post.slug));
   const toc = tableOfContents(post);
-  const relatedPosts = post.relatedPosts
-    .map((relatedSlug) => getPost(pageLocale, relatedSlug))
-    .filter(Boolean) as InsightPost[];
-  const allPosts = getPostsByLocale(pageLocale);
-  const fallbackRelated = relatedPosts.length ? relatedPosts : allPosts.filter((item) => item.slug !== post.slug).slice(0, 3);
+  const fallbackRelated = related;
 
   const levels = [
     { title: "Formiga", text: labels.formiga },
@@ -111,22 +129,29 @@ export function InsightPostPage({ pageLocale, slug, contingencyArchive = false }
     { title: "Harpia", text: labels.harpia },
   ];
 
+  function changeArticleLanguage(next: Locale) {
+    const translated = archiveLanguages?.[localeToHtmlLang(next)];
+    if (!translated || !isSupportedLocale(next)) return changeLocale(next);
+    persistLanguageChoice(next);
+    if (translated !== window.location.pathname) window.location.assign(translated);
+  }
+
   const legacyContent = post.introduction ? [post.introduction, ...post.content] : post.content;
 
   return (
     <>
-      <SiteChrome t={t} locale={locale} onLocaleChange={changeLocale} />
+      <SiteChrome t={t} locale={locale} onLocaleChange={changeArticleLanguage} />
       <SchemaScripts post={post} hubTitle={hub.title} />
       <main
         lang={localeToHtmlLang(pageLocale)}
         dir={isRtlLocale(pageLocale) ? "rtl" : "ltr"}
-        className="vi-public-articles vi-public-articles--post insight-article min-h-screen bg-ink text-paper"
+        className={`vi-public-articles vi-public-articles--post insight-article min-h-screen bg-ink text-paper${archiveCopy ? " vi-article-archive" : ""}`}
       >
         <article>
           <section className="vi-articles-post-intro relative overflow-hidden border-b border-gold/[0.14] px-5 pb-12 pt-28 md:px-8 md:pb-16 md:pt-36">
             <div className="absolute inset-0 terminal-grid opacity-45" />
             <motion.div variants={fadeUp} initial="hidden" animate="visible" transition={{ duration: 0.55 }} className="relative mx-auto max-w-5xl">
-              <nav aria-label="Breadcrumb" className="text-[10px] font-bold uppercase tracking-[0.16em] text-paper/[0.45]">
+              <nav aria-label={archiveCopy?.breadcrumbs ?? "Breadcrumb"} className="text-[10px] font-bold uppercase tracking-[0.16em] text-paper/[0.45]">
                 <a href="/" className="transition hover:text-gold">
                   Varejo Investidor
                 </a>
@@ -137,7 +162,7 @@ export function InsightPostPage({ pageLocale, slug, contingencyArchive = false }
               </nav>
               <p className="mt-6 text-xs font-bold uppercase tracking-[0.28em] text-gold">
                 {getCategoryLabel(pageLocale, post.category)} · <time dateTime={post.date}>{post.date}</time>
-                {post.dateModified && post.dateModified !== post.date ? <> · {labels.updated ?? "Updated"} <time dateTime={post.dateModified}>{post.dateModified}</time></> : null} · {post.readingTime}
+                {post.dateModified && post.dateModified !== post.date ? <> · {archiveCopy?.updated ?? labels.updated ?? "Updated"} <time dateTime={post.dateModified}>{post.dateModified}</time></> : null} · {post.readingTime}
               </p>
               <h1 className="mt-5 font-serif text-5xl leading-[0.96] tracking-[-0.05em] text-paper md:text-7xl">{post.title}</h1>
               {post.subtitle ? (
@@ -152,8 +177,8 @@ export function InsightPostPage({ pageLocale, slug, contingencyArchive = false }
           <section className="px-5 py-10 md:px-8">
             <div className="mx-auto max-w-5xl">
               <figure className="relative overflow-hidden border border-gold/[0.18] bg-ink">
-                <div className="relative aspect-[16/9] w-full">
-                  <Image src={post.image} alt={post.imageAlt} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 1024px" priority />
+                <div className="vi-archive-cover relative aspect-[16/9] w-full">
+                  <ArticleCover post={post} hasArchiveArt={Boolean(archiveCopy)} />
                 </div>
                 {contingencyArchive ? <PublisherCatalogNotice notice={{ kind: "archive" }} language={pageLocale} /> : null}
           {post.imageCaption ? (
@@ -165,15 +190,15 @@ export function InsightPostPage({ pageLocale, slug, contingencyArchive = false }
 
           <section className="px-5 pb-12 md:px-8 md:pb-16">
             <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,1fr)_240px]">
-              <div>
-                <p className="text-xl leading-[1.85] text-paper/[0.82] md:text-2xl">{post.introduction || post.description}</p>
+              <div className="min-w-0">
+                <p className="vi-archive-intro text-xl leading-[1.85] text-paper/[0.82] md:text-2xl">{post.introduction || post.description}</p>
                 <div className="mt-10">
-                  <InsightArticleBody blocks={post.blocks} fallback={legacyContent} />
+                  <InsightArticleBody blocks={post.blocks} fallback={legacyContent} locale={pageLocale} sceneCopy={archiveCopy} />
                 </div>
 
                 {post.sources && post.sources.length ? (
                   <div className="mt-14 border-t border-gold/[0.14] pt-10">
-                    <h2 className="font-serif text-3xl tracking-[-0.04em]">{labels.sources ?? "Sources"}</h2>
+                    <h2 className="font-serif text-3xl tracking-[-0.04em]">{archiveCopy?.sources ?? labels.sources ?? "Sources"}</h2>
                     <ul className="mt-5 space-y-3">
                       {post.sources.map((source) => (
                         <li key={source.url}>
@@ -205,8 +230,8 @@ export function InsightPostPage({ pageLocale, slug, contingencyArchive = false }
 
               <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
                 {toc.length ? (
-                  <nav className="insight-toc border border-gold/[0.18] bg-paper/[0.03] p-5" aria-label={labels.toc ?? "Table of contents"}>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">{labels.toc ?? "In this article"}</p>
+                  <nav className="insight-toc border border-gold/[0.18] bg-paper/[0.03] p-5" aria-label={archiveCopy?.toc ?? labels.toc ?? "Table of contents"}>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">{archiveCopy?.toc ?? labels.toc ?? "In this article"}</p>
                     <ul className="mt-4 space-y-2">
                       {toc.map((heading) => (
                         <li key={heading.id}>
@@ -222,7 +247,7 @@ export function InsightPostPage({ pageLocale, slug, contingencyArchive = false }
                   </nav>
                 ) : null}
                 <div className="border border-gold/[0.18] bg-paper/[0.03] p-5">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">Tags</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">{archiveCopy?.tags ?? "Tags"}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {post.tags.map((tag) => (
                       <span key={tag} className="border border-gold/[0.18] bg-ink px-3 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-paper/[0.64]">
@@ -231,7 +256,7 @@ export function InsightPostPage({ pageLocale, slug, contingencyArchive = false }
                     ))}
                   </div>
                 </div>
-                <InsightShare post={post} url={url} label={labels.share ?? "Share"} />
+                <InsightShare post={post} url={url} label={archiveCopy?.share ?? labels.share ?? "Share"} />
               </aside>
             </div>
           </section>
@@ -289,7 +314,7 @@ export function InsightPostPage({ pageLocale, slug, contingencyArchive = false }
             </div>
           </section>
         </article>
-        <SupportFooter t={t} locale={locale} onLocaleChange={changeLocale} />
+        <SupportFooter t={t} locale={locale} onLocaleChange={changeArticleLanguage} />
       </main>
     </>
   );

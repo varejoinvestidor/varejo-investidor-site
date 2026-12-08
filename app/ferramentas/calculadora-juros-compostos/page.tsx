@@ -8,6 +8,7 @@ import {
   fadeUp,
   useSiteLocale,
 } from "../../../src/components/SiteSections";
+import { FinanceCardMark, FinanceCardScene, type FinanceMark } from "../../../src/components/FinanceCardVisual";
 import { EditorialCardIllustration, type CardIllustration } from "../../../src/components/EditorialCardIllustration";
 import { annualRateLimits, calculateYear, clampFinite, inflationLimits, moneyLimit, monthlyFactors, realAnnualRate, retirementPlan, safeAnnualPercent, safeInflationPercent, yearsLimit, type ContributionTiming } from "./compoundMath";
 import { fxproButtonLabels, fxproLinks } from "../../../src/data/fxproLinks";
@@ -978,7 +979,7 @@ function EvolutionChart({
   const renderYearTick = (year: number, tickX: number) => {
     const projectedAge = birthYear ? year - birthYear : null;
     return (
-      <text key={`${year}-${projectedAge ?? "year"}`} x={tickX} y={height - 16} fill="rgba(255,255,255,0.42)" fontSize="11" textAnchor="middle">
+      <text key={`${year}-${projectedAge ?? "year"}`} x={tickX} y={height - 16} fill="currentColor" opacity=".77" fontSize="11" textAnchor="middle">
         <tspan x={tickX}>{year}</tspan>
         {projectedAge !== null ? <tspan x={tickX} dy="13">{ageLabel(projectedAge, labels)}</tspan> : null}
       </text>
@@ -1036,7 +1037,7 @@ function EvolutionChart({
           </linearGradient>
         </defs>
         {[0, 1, 2, 3].map((line) => (
-          <line key={line} x1={padding} x2={width - padding} y1={padding + line * 58} y2={padding + line * 58} stroke="rgba(255,255,255,0.06)" />
+          <line key={line} x1={padding} x2={width - padding} y1={padding + line * 58} y2={padding + line * 58} stroke="currentColor" opacity=".13" />
         ))}
         <line x1={padding} x2={width - padding} y1={y(0)} y2={y(0)} stroke="currentColor" opacity=".28" />
         {renderYearTick(startYear, padding)}
@@ -1053,7 +1054,7 @@ function EvolutionChart({
         })}
         {chartMode === "line" ? (
           <>
-            {visibleSeries.simple ? <path d={simplePath} fill="none" stroke="rgba(255,255,255,0.45)" strokeWidth="3" /> : null}
+            {visibleSeries.simple ? <path d={simplePath} fill="none" stroke="currentColor" opacity=".65" strokeWidth="3" /> : null}
             {visibleSeries.compound ? <path d={compoundPath} fill="none" stroke="url(#compoundGradient)" strokeWidth="4" /> : null}
             {visibleSeries.real ? <path d={realPath} fill="none" stroke="#28d084" strokeWidth="3" strokeDasharray="7 7" /> : null}
             {visibleSeries.compound && chartRows.map((row) => (
@@ -1067,15 +1068,15 @@ function EvolutionChart({
             const center = xForYear(row.year);
             return (
               <g key={row.year}>
-                {visibleSeries.simple ? <rect x={center - barWidth * 1.8} y={barY(row.simpleFinal)} width={barWidth} height={barHeight(row.simpleFinal)} fill="rgba(255,255,255,0.35)"><title>{tooltipForRow(row)}</title></rect> : null}
-                <rect x={center - barWidth * 0.6} y={barY(row.totalContributed)} width={barWidth} height={barHeight(row.totalContributed)} fill="rgba(255,255,255,0.18)"><title>{tooltipForRow(row)}</title></rect>
+                {visibleSeries.simple ? <rect x={center - barWidth * 1.8} y={barY(row.simpleFinal)} width={barWidth} height={barHeight(row.simpleFinal)} fill="currentColor" opacity=".52"><title>{tooltipForRow(row)}</title></rect> : null}
+                <rect x={center - barWidth * 0.6} y={barY(row.totalContributed)} width={barWidth} height={barHeight(row.totalContributed)} fill="currentColor" opacity=".24"><title>{tooltipForRow(row)}</title></rect>
                 {visibleSeries.compound ? <rect x={center + barWidth * 0.6} y={barY(row.compoundFinal)} width={barWidth} height={barHeight(row.compoundFinal)} fill="#c99b3e"><title>{tooltipForRow(row)}</title></rect> : null}
                 {visibleSeries.real ? <rect x={center + barWidth * 1.8} y={barY(row.realFinal)} width={barWidth} height={barHeight(row.realFinal)} fill="#28d084"><title>{tooltipForRow(row)}</title></rect> : null}
               </g>
             );
           })
         )}
-        <text x={width - padding} y={30} fill="rgba(255,255,255,0.86)" fontSize="13" textAnchor="end">
+        <text x={width - padding} y={30} fill="currentColor" fontSize="13" textAnchor="end">
           {final ? formatMoney(final.compoundFinal, currency, locale) : ""}
         </text>
       </svg>
@@ -1144,7 +1145,7 @@ function RetirementChart({
         </div>
         <svg viewBox={`0 0 ${width} ${height}`} className="mt-4 h-auto w-full" role="img" aria-label={labels.retirementProjection}>
           {[0, 1, 2, 3].map((line) => (
-            <line key={line} x1={padding} x2={width - padding} y1={padding + line * 50} y2={padding + line * 50} stroke="rgba(255,255,255,0.06)" />
+            <line key={line} x1={padding} x2={width - padding} y1={padding + line * 50} y2={padding + line * 50} stroke="currentColor" opacity=".13" />
           ))}
           {bars.map((bar, index) => {
             const x = padding + 70 + index * 210;
@@ -1155,8 +1156,8 @@ function RetirementChart({
                 <rect x={x} y={y} width={barWidth} height={barHeight} fill={bar.color} opacity="0.88">
                   <title>{`${periodLabel}\n${bar.label}: ${formatMoney(bar.value, currency, locale)}`}</title>
                 </rect>
-                <text x={x + barWidth / 2} y={height - 12} fill="rgba(255,255,255,0.62)" fontSize="11" textAnchor="middle">{bar.label}</text>
-                <text x={x + barWidth / 2} y={Math.max(18, y - 8)} fill="#fff" fontSize="12" fontWeight="700" textAnchor="middle">{formatMoney(bar.value, currency, locale)}</text>
+                <text x={x + barWidth / 2} y={height - 12} fill="currentColor" opacity=".82" fontSize="11" textAnchor="middle">{bar.label}</text>
+                <text x={x + barWidth / 2} y={Math.max(18, y - 8)} fill="currentColor" fontSize="12" fontWeight="700" textAnchor="middle">{formatMoney(bar.value, currency, locale)}</text>
               </g>
             );
           })}
@@ -1175,7 +1176,7 @@ function RetirementChart({
     const projectedYear = startYear + row.year;
     const projectedAge = birthYear ? projectedYear - birthYear : null;
     return (
-      <text key={row.year} x={x(row.year)} y={height - 18} fill="rgba(255,255,255,0.42)" fontSize="11" textAnchor="middle">
+      <text key={row.year} x={x(row.year)} y={height - 18} fill="currentColor" opacity=".77" fontSize="11" textAnchor="middle">
         <tspan x={x(row.year)}>{projectedYear}</tspan>
         {projectedAge !== null ? <tspan x={x(row.year)} dy="13">{ageLabel(projectedAge, labels)}</tspan> : null}
       </text>
@@ -1192,7 +1193,7 @@ function RetirementChart({
       </div>
       <svg viewBox={`0 0 ${width} ${height}`} className="mt-4 h-auto w-full" role="img" aria-label={labels.retirementProjection}>
         {[0, 1, 2, 3].map((line) => (
-          <line key={line} x1={padding} x2={width - padding} y1={padding + line * 50} y2={padding + line * 50} stroke="rgba(255,255,255,0.06)" />
+          <line key={line} x1={padding} x2={width - padding} y1={padding + line * 50} y2={padding + line * 50} stroke="currentColor" opacity=".13" />
         ))}
         <line x1={padding} x2={width - padding} y1={height - padding} y2={height - padding} stroke="rgba(255,255,255,0.16)" />
         <path d={path} fill="none" stroke={capitalEndsYear !== null ? "#ef4444" : "#28d084"} strokeWidth="4" />
@@ -1211,7 +1212,7 @@ function RetirementChart({
             {labels.capitalDoesNotEnd}
           </text>
         )}
-        <text x={padding} y={height - 8} fill="rgba(255,255,255,0.52)" fontSize="12">
+        <text x={padding} y={height - 8} fill="currentColor" opacity=".78" fontSize="12">
           {labels.remainingWealth}
         </text>
       </svg>
@@ -1378,6 +1379,7 @@ export default function CompoundInterestCalculatorPage() {
             <p className="mt-6 max-w-2xl text-lg leading-8 text-paper/[0.72] md:text-xl">
               {copy.subtitle}
             </p>
+            <FinanceCardScene scene="compound" />
           </motion.div>
 
           <motion.form
@@ -1530,15 +1532,18 @@ export default function CompoundInterestCalculatorPage() {
       <section className="px-5 py-10 md:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="mb-5 border border-gold/[0.24] bg-gold/[0.06] p-5 md:p-6">
-            <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,0.76fr)_minmax(0,1.24fr)] lg:items-center">
               <div>
-                <p className="text-xs font-black uppercase tracking-[0.22em] text-gold">{enhanced.projectedResult}</p>
+                <div className="flex items-center gap-3">
+                  <FinanceCardMark kind="growth" />
+                  <p className="text-xs font-black uppercase tracking-[0.16em] text-gold">{enhanced.projectedResult}</p>
+                </div>
                 <h2 className="mt-3 font-serif text-3xl tracking-[-0.04em] text-white md:text-5xl">{formatMoney(result.compoundFinal, currency, locale)}</h2>
                 <p className="mt-2 text-sm font-semibold text-paper/[0.64]">
                   {enhanced.simulationPeriod}: {currentYear} → {currentYear + rows.length} • {enhanced.finalYear}: {currentYear + rows.length}
                 </p>
               </div>
-              <div className="grid gap-3 sm:grid-cols-2 lg:min-w-[560px] lg:grid-cols-3">
+              <div className="grid min-w-0 gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {[
                   [enhanced.realFinal, formatMoney(result.realFinal, currency, locale)],
                   [copy.results.totalContributed, formatMoney(result.totalContributed, currency, locale)],
@@ -1550,10 +1555,13 @@ export default function CompoundInterestCalculatorPage() {
                   ] : [[enhanced.finalYear, `${finalProjectionYear}`]]),
                   [enhanced.nominalReturn, `${effectiveAnnual.toLocaleString(copy.lang, { maximumFractionDigits: 2 })}%`],
                   [enhanced.realReturn, `${realAnnualReturn.toLocaleString(copy.lang, { maximumFractionDigits: 2 })}%`],
-                ].map(([label, value]) => (
-                  <div key={label} className="border border-paper/[0.1] bg-ink/[0.42] p-3">
-                    <p className="text-[9px] font-black uppercase tracking-[0.14em] text-gold">{label}</p>
-                    <p className="mt-1 text-sm font-black text-white">{value}</p>
+                ].map(([label, value], index) => (
+                  <div key={label} className="flex min-w-0 items-start gap-2.5 rounded-md border border-gold/[0.18] bg-paper/[0.05] p-3">
+                    <FinanceCardMark kind={(["capital","lots","growth","balance","time","pips","growth"] as FinanceMark[])[index] ?? "growth"} className="!size-8 [&>svg]:size-5" />
+                    <div className="min-w-0">
+                      <p className="break-words text-[10px] font-black uppercase tracking-[0.08em] text-gold">{label}</p>
+                      <p className="mt-1 break-words text-sm font-black text-paper">{value}</p>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -1665,6 +1673,7 @@ export default function CompoundInterestCalculatorPage() {
               return (
                 <article key={key} className={`border ${tone} bg-paper/[0.04] p-6`}>
                   <h3 className="font-serif text-3xl text-gold">{item.name}</h3>
+                  <FinanceCardScene scene={key} compact />
                   <p className="mt-4 text-sm leading-7 text-paper/[0.7]">{item.text}</p>
                   <div className="mt-5 space-y-2">
                     {item.pillars.map((pillar) => (

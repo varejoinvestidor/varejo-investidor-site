@@ -4,82 +4,295 @@
   "translationKey": "bitcoin-liquidity-risk",
   "status": "published",
   "title": "Bitcoin, liquidez e risco: o que observar",
-  "subtitle": "Criptoativos exigem leitura de mercado, custódia e governança",
-  "description": "Cripto exige leitura de liquidez, segurança, ciclo e apetite por risco — sem romantizar ou demonizar o ativo.",
+  "subtitle": "Como medir o custo de sair, o impacto na carteira e o risco de custódia",
+  "description": "Entenda o livro de ofertas do Bitcoin, compare ordens e custódias e veja como uma queda pode afetar a carteira.",
   "category": "crypto",
   "author": "Varejo Investidor Research",
   "personaLead": "lobo",
   "datePublished": "2026-03-04",
-  "dateModified": "2026-03-08",
-  "image": "/insights/covers/bitcoin-liquidez-e-risco.svg",
-  "imageAlt": "Símbolo editorial de Bitcoin sobre fundo institucional escuro",
-  "imageCaption": "Arte editorial — liquidez e disciplina em criptoativos.",
-  "tags": ["Bitcoin", "Criptomoedas", "Liquidez", "Risco", "Custódia"],
-  "relatedPosts": ["forex-ouro-e-petroleo", "ciclos-economicos-varejo", "dolar-juros-e-mercado-global"],
+  "dateModified": "2026-12-08",
+  "image": "/markets/card-art/cripto/08.webp",
+  "imageAlt": "Lobo entre um cofre e um gráfico de preços, representando custódia e volatilidade",
+  "imageCaption": "A cotação mostra quanto o ativo vale na tela; a liquidez e a custódia determinam se você consegue negociá-lo e movimentá-lo.",
+  "tags": [
+    "Bitcoin",
+    "Criptomoedas",
+    "Liquidez",
+    "Risco",
+    "Custódia"
+  ],
+  "relatedPosts": [
+    "forex-ouro-e-petroleo",
+    "ciclos-economicos-varejo",
+    "dolar-juros-e-mercado-global"
+  ],
   "seoTitle": "Bitcoin, liquidez e risco: o que observar | Varejo Investidor",
-  "seoDescription": "Análise editorial sobre liquidez, risco e governança em Bitcoin e cripto — para investidores de varejo com método.",
-  "introduction": "Bitcoin consolidou-se como ativo negociado em mercados globais, com liquidez em diferentes horários e infraestrutura em constante evolução. Isso não elimina volatilidade nem risco operacional. Investir ou operar cripto sem definir custódia, tamanho de posição e liquidez de saída repete erros clássicos de mercados especulativos.",
+  "seoDescription": "Entenda spread, profundidade, slippage e custódia no Bitcoin com um cenário interativo e exemplos de risco para a carteira.",
+  "introduction": "Imagine que o Bitcoin esteja cotado a US$ 60 mil, mas só exista uma pequena ordem de compra nesse preço. Ao vender uma posição maior, parte sai a US$ 60 mil e o restante pode sair por menos. Essa diferença separa o preço de tela do resultado da operação. Para avaliar risco, o Lobo observa três coisas: quanto custa negociar, quanto a posição pode pesar na carteira e quem consegue liberar os ativos.",
   "blocks": [
     {
       "type": "heading",
       "id": "liquidez-24-7",
       "level": 2,
-      "text": "Liquidez e microestrutura"
+      "text": "1. Mercado aberto não significa liquidez constante"
     },
     {
       "type": "paragraph",
-      "text": "Mercados de cripto funcionam em grande parte do tempo, mas liquidez varia conforme horário, par negociado e ambiente regulatório. Spreads podem se alargar exatamente quando o investidor mais precisa executar ordem. Por isso, planejamento inclui testar rotas de saída e limites de slippage aceitável."
+      "text": "O livro de ofertas reúne intenções de compra e venda em determinado par e plataforma. A diferença entre a melhor compra e a melhor venda é o spread. A profundidade é a quantidade disponível em cada faixa de preço. Dois livros podem ter o mesmo spread, mas comportar ordens muito diferentes antes de o preço médio piorar. Compare plataformas usando o mesmo par, momento e tamanho de ordem. Volume histórico, sozinho, não diz quanto está disponível agora."
     },
     {
-      "type": "persona",
-      "persona": "lobo",
-      "title": "Leitura Lobo",
-      "text": "O Lobo dimensiona risco por perda máxima tolerada e não por narrativa de retorno potencial. Volatilidade alta exige posição menor — matemática simples, execução difícil."
+      "type": "figure",
+      "src": "/markets/card-art/cripto/09.webp",
+      "alt": "Harpia ao lado de camadas de blocos, representando níveis de oferta",
+      "caption": "Leia o livro por camadas: quantidade no melhor preço, quantidade nos níveis seguintes e preço médio para a ordem inteira."
+    },
+    {
+      "type": "paragraph",
+      "text": "Liquidez é local: se um par BTC/USD está movimentado em uma plataforma, isso não significa que BTC/BRL tenha profundidade comparável em outra. A moeda em que você pretende terminar a operação é parte do problema. Vender BTC por um token que acompanha o dólar e depois trocar esse token por reais são duas negociações, cada uma sujeita a spread, profundidade, taxas e prazos. A conversão adicional pode piorar o resultado mesmo quando a primeira ordem parece barata. Se o destino é uma conta em reais, compare o valor líquido que chega nela, não apenas o custo da primeira negociação."
+    },
+    {
+      "type": "paragraph",
+      "text": "Em vez de comparar o volume diário, observe quatro registros no mesmo momento: melhor compra, melhor venda, quantidade acumulada até o preço que você aceita e diferença entre o preço médio estimado e a referência. Repita em horários e dias distintos para descobrir se a saída normal depende de um período específico. Faça isso sem confundir ordens exibidas com compromisso firme: negociações de outros participantes e cancelamentos podem mudar o livro antes que a sua ordem chegue."
+    },
+    {
+      "type": "paragraph",
+      "text": "Imagine a melhor compra a US$ 59.950 e a melhor venda a US$ 60.050. O spread é de US$ 100, cerca de 0,17% do ponto médio de US$ 60.000. Uma compra imediata de 0,1 BTC custa US$ 6.005; vender a mesma quantidade logo depois renderia US$ 5.995, supondo ofertas intactas e profundidade suficiente. A diferença de US$ 10 aparece mesmo sem variação do ponto médio, sem slippage além das melhores ofertas e antes de taxas. No extrato, esse custo não aparece necessariamente como uma cobrança separada."
+    },
+    {
+      "type": "heading",
+      "id": "execucao",
+      "level": 2,
+      "text": "2. Da cotação ao preço que você recebe"
+    },
+    {
+      "type": "paragraph",
+      "text": "Uma ordem a mercado busca execução contra as ofertas disponíveis. Uma ordem limitada de venda define um preço mínimo, mas pode executar em parte ou nem executar. Slippage é a diferença entre o preço de referência e o preço obtido. Some separadamente as taxas da plataforma e, se for preciso sacar ou converter o resultado, considere o custo e o prazo dessa etapa."
+    },
+    {
+      "type": "scene",
+      "kind": "cards",
+      "title": "O mesmo Bitcoin, dois livros de ofertas",
+      "summary": "Simulação: venda a mercado de 1 BTC, com a melhor oferta de compra a US$ 60.000 nos dois casos. Valores antes de taxas; o desenho não está em escala.",
+      "states": [
+        {
+          "label": "Livro profundo",
+          "description": "Há compradores para todo o 1 BTC no melhor preço, se o livro não mudar antes da execução.",
+          "items": [
+            {
+              "label": "Quantidade na melhor compra",
+              "value": "1 BTC a US$ 60.000"
+            },
+            {
+              "label": "Preço médio obtido",
+              "value": "US$ 60.000 por BTC"
+            },
+            {
+              "label": "Diferença em relação à referência",
+              "value": "US$ 0"
+            }
+          ]
+        },
+        {
+          "label": "Livro raso",
+          "description": "Só 0,25 BTC encontra comprador a US$ 60.000. Os 0,75 BTC restantes saem a US$ 59.600, se essas ofertas ainda estiverem disponíveis.",
+          "items": [
+            {
+              "label": "Quantidade na melhor compra",
+              "value": "0,25 BTC a US$ 60.000"
+            },
+            {
+              "label": "Preço médio obtido",
+              "value": "US$ 59.700 por BTC"
+            },
+            {
+              "label": "Diferença em relação à referência",
+              "value": "US$ 300 a menos (0,5%)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "No cenário acima, US$ 300 é o custo adicional em relação à venda integral no melhor preço exibido. Se a plataforma cobrar uma taxa hipotética de 0,20% sobre os US$ 59.700 efetivamente negociados, mais US$ 119,40 sairão do total. O valor líquido cai para US$ 59.580,60, diferença de US$ 419,40 frente à referência inicial. Na prática, tabela de tarifas, forma de cobrança e faixas de volume variam. Compare o custo somado em uma única moeda antes de avaliar se uma alternativa é realmente mais barata."
+    },
+    {
+      "type": "table",
+      "caption": "O que cada tipo de ordem controla",
+      "headers": [
+        "Tipo de ordem",
+        "O que você consegue definir",
+        "O que continua incerto"
+      ],
+      "rows": [
+        [
+          "A mercado",
+          "Quantidade ou valor a negociar, conforme a plataforma",
+          "Preço médio se o livro mudar ou se a melhor oferta for pequena"
+        ],
+        [
+          "Limitada",
+          "Preço máximo de compra ou mínimo de venda",
+          "Se, quando e em que quantidade a ordem será executada"
+        ],
+        [
+          "Stop a mercado",
+          "Preço de disparo, quando disponível",
+          "Preço de execução depois do disparo"
+        ],
+        [
+          "Stop limitada",
+          "Disparo e preço-limite, quando disponível",
+          "Execução depois do disparo se o preço ultrapassar o limite"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "O gatilho de um stop não é o preço de saída. Se uma ordem stop a mercado de venda for disparada a US$ 58.000 e o melhor comprador disponível estiver a US$ 57.400, a execução pode começar nessa oferta ou em outra disponível. Um stop limitado pode impedir uma venda abaixo do limite, mas deixar o investidor com a posição durante uma queda. Vale conferir qual preço aciona o gatilho, o que acontece se a negociação for interrompida e se a ordem vale durante toda a sessão disponível na plataforma."
+    },
+    {
+      "type": "paragraph",
+      "text": "Dividir a ordem pode reduzir a quantidade que você exige de uma só vez, mas não garante preço melhor. Um mercado que cai durante a execução pode tornar a última parte mais cara de liquidar, e a plataforma pode aplicar tarifas mínimas ou diferentes condições por ordem. Se houver um horário em que o dinheiro precisa estar disponível, inclua o tempo de execução, conversão e saque no plano. O método mais barato com tempo ilimitado pode não servir para uma obrigação com vencimento amanhã."
     },
     {
       "type": "heading",
       "id": "custodia",
       "level": 2,
-      "text": "Custódia e segurança operacional"
+      "text": "3. Custódia: quem pode movimentar os ativos?"
     },
     {
       "type": "paragraph",
-      "text": "Chaves privadas, autenticação, phishing e falhas de corretora fazem parte do risco não financeiro. Materiais educativos de autoridades financeiras enfatizam due diligence em provedores e segregação do que é investimento do que é experimentação."
+      "text": "Na custódia terceirizada, o provedor controla as chaves: avalie regras de saque, segregação de ativos e o que acontece em caso de interrupção ou insolvência. Na autocustódia, o investidor controla as chaves e assume a responsabilidade pela recuperação e segurança. Nenhuma das opções elimina risco. Uma maneira de testar o processo é transferir uma quantia pequena, confirmar rede e endereço e conferir se a movimentação foi concluída. Nunca revele a chave privada ou a frase de recuperação."
     },
     {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "Separe capital de longo prazo de capital experimental.",
-        "Documente onde os ativos estão custodiados.",
-        "Evite concentração em uma única plataforma sem plano de contingência."
-      ]
+      "type": "figure",
+      "src": "/markets/card-art/cripto/02.webp",
+      "alt": "Formiga inspeciona com uma lupa os elos entre blocos",
+      "caption": "A transferência tem três pontos de verificação: endereço, rede e confirmação de recebimento."
+    },
+    {
+      "type": "paragraph",
+      "text": "Uma carteira guarda ou gerencia o acesso às chaves que permitem autorizar movimentações; o saldo é registrado na rede. A frase de recuperação de uma carteira compatível pode devolver acesso às chaves em caso de perda do aparelho, mas também pode permitir que outra pessoa controle os fundos se for exposta. O investimento e o dispositivo são coisas diferentes: comprar um equipamento não resolve, por si só, a guarda da recuperação nem a continuidade em caso de falha."
+    },
+    {
+      "type": "paragraph",
+      "text": "Distinguir titularidade, custódia e execução evita uma confusão comum. Uma corretora pode concentrar a negociação e manter os ativos com outro custodiante; uma carteira de autocustódia pode guardar as chaves, mas não fornecer mercado nem saque bancário. Pergunte quem opera cada etapa, quem responde por uma indisponibilidade e como você identifica que a movimentação foi concluída. A ideia de que dois serviços diferentes se substituem precisa ser demonstrada com esses fluxos, não presumida."
+    },
+    {
+      "type": "paragraph",
+      "text": "Ao comparar prestadores, procure nos termos a titularidade jurídica dos ativos, os limites de retirada, a possibilidade de uso dos ativos do cliente e o tratamento previsto em caso de insolvência. Uma declaração sobre reservas, isoladamente, não responde a todas essas perguntas: enxergar ativos não basta para conhecer todas as obrigações do provedor, suas garantias a terceiros ou os prazos de restituição. As proteções e os procedimentos podem variar conforme a jurisdição e o contrato."
+    },
+    {
+      "type": "paragraph",
+      "text": "Planeje também o caso em que a plataforma ainda exibe o saldo, mas bloqueia a transferência para revisão de segurança. Uma alternativa só é útil se já estiver acessível e se houver saldo movimentável nela; ter cadastro em outro lugar não transfere o patrimônio preso no primeiro. Guarde o registro de data, quantidade, taxas e identificador de cada transação, sem guardar senhas ou frases de recuperação nesse inventário. Confira previamente quais contatos de suporte são legítimos."
     },
     {
       "type": "heading",
       "id": "macro-cripto",
       "level": 2,
-      "text": "Macro e cripto no mesmo portfólio"
+      "text": "4. Como uma queda chega à sua carteira"
     },
     {
       "type": "paragraph",
-      "text": "Bitcoin reage a liquidez global, ao ciclo de risco e, em alguns períodos, correlações com tecnologia. Posicioná-lo como diversificador exige entender que correlações não são permanentes. A Harpia olha o regime macro; a Formiga garante que a exposição não comprometa metas essenciais."
+      "text": "Em uma carteira hipotética de R$ 100.000, com R$ 5.000 em Bitcoin, uma queda de 40% nessa posição retira R$ 2.000, ou 2% do total inicial, se todo o restante ficar estável. Se os outros R$ 95.000 também caírem 10%, a perda conjunta passa a R$ 11.500. Compare cenários combinados: correlações mudam, e o efeito do câmbio também pode alterar o retorno medido em reais. O exemplo não é uma projeção de preço nem uma sugestão de alocação."
     },
     {
-      "type": "persona",
-      "persona": "harpia",
-      "title": "Leitura Harpia",
-      "text": "A Harpia conecta fluxos globais, regulação e adoção institucional sem tratar cada manchete como mudança estrutural imediata."
+      "type": "paragraph",
+      "text": "Um exemplo cambial ajuda a separar o que aconteceu com o ativo do efeito da moeda. Se o BTC cai de US$ 60.000 para US$ 54.000, a variação em dólares é de −10%. Se, no mesmo período, o dólar sobe de R$ 5,00 para R$ 5,50, 1 BTC passa de R$ 300.000 para R$ 297.000 na conversão teórica, queda de 1%, sem taxas nem diferenças entre mercados. Os percentuais não se somam: multiplicam-se os fatores 0,90 e 1,10. Para acompanhar uma carteira, use como referência a moeda das metas e despesas, e registre à parte a exposição cambial."
+    },
+    {
+      "type": "paragraph",
+      "text": "Juros, condições de crédito e apetite por risco podem afetar simultaneamente Bitcoin, ações e câmbio. Se o BTC e um índice de tecnologia caíram na mesma semana, isso não revela, por si só, o motivo nem prova que sempre cairão juntos. A Harpia compara janelas diferentes e verifica se a relação reaparece em situações de estresse. Também separa um evento próprio da rede de uma mudança na infraestrutura de negociação: ambos podem mexer na cotação, mas afetam a capacidade de custódia ou de conversão por caminhos distintos."
+    },
+    {
+      "type": "paragraph",
+      "text": "Em vez de escolher um tamanho pela promessa de retorno, comece pela perda que o patrimônio pode absorver. Neste exercício, se o limite de perda atribuível à posição é 2% da carteira e o choque considerado é −40%, dividir 2% por 40% dá um peso inicial de 5%, sob a hipótese de que o restante fique estável. Esse resultado não é um limite de perda garantido: tarifas, preços piores, problemas de acesso e quedas maiores podem mudar o desfecho. A conta serve para avaliar exposição, não para escolher um percentual para outras pessoas."
+    },
+    {
+      "type": "heading",
+      "id": "formas-de-exposicao",
+      "level": 2,
+      "text": "5. Compare o veículo antes de comparar o retorno"
+    },
+    {
+      "type": "paragraph",
+      "text": "Comprar Bitcoin à vista, usar um produto negociado em bolsa que acompanha o preço e negociar um derivativo são maneiras diferentes de obter exposição. O primeiro caso exige decidir quem controla as chaves e por onde sair em dinheiro. Um produto listado pode transferir a custódia para uma estrutura profissional, mas acrescenta taxa de administração, regras de negociação e possíveis diferenças entre o preço do produto e o valor do ativo. A liquidez do produto depende também do seu próprio mercado e horário, não apenas das negociações do Bitcoin."
+    },
+    {
+      "type": "paragraph",
+      "text": "Em um derivativo com margem, o valor depositado como garantia não é necessariamente o valor exposto ao mercado. Se uma posição hipotética de US$ 5.000 usa US$ 1.000 de margem, uma queda de 10% gera perda de US$ 500, equivalente a metade da margem inicial, antes de custos. O contrato pode exigir mais garantias ou encerrar a posição antes de o investidor conseguir agir. Confira se o instrumento tem vencimento, pagamentos periódicos de financiamento ou mecanismos de liquidação: não são pontos equivalentes à simples compra do ativo."
+    },
+    {
+      "type": "paragraph",
+      "text": "Pense em uma tabela simples de comparação pessoal: ativo direto ou veículo, horário e destino da saída, quem custodia, custos permanentes, risco de liquidação e documentação disponível. Se uma diferença de preço não puder ser explicada pelo livro, confira se você comparou o mesmo ativo, moeda, horário e modalidade. Um contrato com vencimento, um produto listado e o BTC à vista podem apresentar preços distintos sem que um deles esteja necessariamente errado."
+    },
+    {
+      "type": "heading",
+      "id": "rotina",
+      "level": 2,
+      "text": "6. O que registrar antes de decidir"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Formiga: identifique se alguma conta próxima depende desse dinheiro, e separe reserva de emergência de investimento sujeito a oscilações.",
+        "Lobo: simule a saída com o tamanho real da posição e anote preço médio, taxas e o pior desvio que você consegue tolerar.",
+        "Harpia: mapeie dependências de plataforma, custódia, câmbio e prazo de saque; revise o plano quando uma delas mudar."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Ao encerrar a operação, registre a diferença entre o preço de referência, o preço médio executado e o valor líquido disponível para uso. Se faltar uma parte, descubra se ficou pendente no livro, em trânsito na rede ou retida na saída bancária. Compare a perda calculada no teste de carteira com o impacto que realmente ocorreu e anote quais hipóteses falharam. Isso dá à próxima decisão uma medida melhor do que “subiu ou caiu”: mostra em que estágio você conseguiu ou não transformar a posição em dinheiro."
     }
   ],
   "sources": [
-    { "label": "Banco Central do Brasil — educação financeira", "url": "https://www.bcb.gov.br/cidadaniafinanceira" },
-    { "label": "FCA (UK) — cryptoassets guidance", "url": "https://www.fca.org.uk/consumers/cryptoassets" }
+    {
+      "label": "Investor.gov (SEC): fundamentos da custódia de criptoativos",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/crypto-asset-custody-basics-retail-investors-investor-bulletin-0"
+    },
+    {
+      "label": "Coinbase: funcionamento do livro de ofertas",
+      "url": "https://www.coinbase.com/en-br/learn/advanced-trading/what-is-an-order-book"
+    },
+    {
+      "label": "Coinbase: diferença entre preço esperado e preço de execução",
+      "url": "https://help.coinbase.com/en/coinbase/trading-and-funding/advanced-trade/slippage"
+    },
+    {
+      "label": "Investor.gov (SEC): produtos negociados em bolsa com exposição a Bitcoin e Ether",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/ETPBulletinSeptember2024"
+    },
+    {
+      "label": "Coinbase: diferenças entre ordens a mercado, limitadas e stop limitadas",
+      "url": "https://www.coinbase.com/en-br/learn/advanced-trading/order-types"
+    }
   ],
   "faq": [
     {
-      "question": "Bitcoin substitui reserva em moeda forte?",
-      "answer": "São funções diferentes. Reserva prioriza liquidez e previsibilidade; cripto é classe de risco elevado e deve respeitar limites pessoais claros."
+      "question": "Mercado 24 horas significa que posso sacar a qualquer hora?",
+      "answer": "Não necessariamente. Negociação, transferências na rede, conversão e saque bancário são etapas distintas, sujeitas a prazos, limites e interrupções diferentes."
+    },
+    {
+      "question": "Uma ordem limitada elimina o risco de execução?",
+      "answer": "Ela limita o preço aceito, mas não garante que a quantidade pedida será negociada. Uma ordem pode ficar pendente ou ser executada apenas em parte."
+    },
+    {
+      "question": "Bitcoin substitui a reserva de emergência?",
+      "answer": "Cumpre uma função diferente: a reserva prioriza acesso rápido e estabilidade na moeda das despesas. A volatilidade, os custos e os prazos de saída do Bitcoin precisam ser avaliados separadamente."
+    },
+    {
+      "question": "Como diferenciar spread, slippage e taxa?",
+      "answer": "Spread é a distância entre melhor compra e melhor venda. Slippage compara o preço efetivo com uma referência escolhida antes da ordem. A taxa é a cobrança explícita da plataforma ou de outra etapa. Informe a referência para não somar o mesmo efeito duas vezes."
+    },
+    {
+      "question": "Por que BTC/BRL e BTC/USD podem contar histórias diferentes?",
+      "answer": "Porque o preço em reais depende tanto do Bitcoin em dólares quanto da taxa dólar/real. Além disso, cada par tem seu próprio livro de ofertas. Compare cotações no mesmo instante e separe efeito cambial, diferenças entre mercados e custos de conversão."
+    },
+    {
+      "question": "Quem responde pelo acesso se eu usar autocustódia?",
+      "answer": "Você responde pelo controle e pela recuperação das chaves. A segurança depende do procedimento de guarda, da disponibilidade da recuperação e de não compartilhar a frase com terceiros, inclusive quem se apresente como suporte."
     }
   ]
 }

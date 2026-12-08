@@ -4,78 +4,331 @@
   "translationKey": "economic-cycles-retail",
   "status": "published",
   "title": "Por que o varejo precisa entender ciclos econômicos",
-  "subtitle": "Liquidez, risco e oportunidade em perspectivas de médio prazo",
-  "description": "Ciclos explicam risco, oportunidade, liquidez e construção patrimonial. Aprenda a posicionar decisões sem repetir erros de fase.",
+  "subtitle": "Como atividade, crédito e inflação chegam ao orçamento e à carteira",
+  "description": "Aprenda a distinguir as fases de um ciclo econômico, interpretar atividade, inflação e crédito e testar a resistência do orçamento a um choque de renda.",
   "category": "risk",
   "author": "Varejo Investidor Research",
   "personaLead": "formiga",
   "datePublished": "2026-02-26",
-  "dateModified": "2026-03-08",
-  "image": "/insights/covers/ciclos-economicos-varejo.svg",
-  "imageAlt": "Curvas sobrepostas representando ciclos de liquidez",
-  "imageCaption": "Arte editorial — ciclos como mapa de risco, não como bola de cristal.",
-  "tags": ["Ciclos", "Liquidez", "Gestão de risco", "Macro", "Patrimônio"],
-  "relatedPosts": ["dolar-juros-e-mercado-global", "etfs-acoes-globais-patrimonio", "bitcoin-liquidez-e-risco"],
+  "dateModified": "2026-12-08",
+  "image": "/banners/artes/formiga-harpia-v2.webp",
+  "imageAlt": "Formiga anota suas contas diante de pilhas de moedas",
+  "imageCaption": "O ciclo chega ao cotidiano pelas despesas, pela renda e pelo custo do crédito.",
+  "tags": [
+    "Ciclos",
+    "Liquidez",
+    "Gestão de risco",
+    "Macro",
+    "Patrimônio"
+  ],
+  "relatedPosts": [
+    "dolar-juros-e-mercado-global",
+    "etfs-acoes-globais-patrimonio",
+    "bitcoin-liquidez-e-risco"
+  ],
   "seoTitle": "Por que o varejo precisa entender ciclos econômicos | Varejo Investidor",
-  "seoDescription": "Ciclos econômicos organizam risco, liquidez e construção patrimonial para o investidor de varejo — metodologia Formiga, Lobo e Harpia.",
-  "introduction": "Ciclos não são ferramenta de marketing. São a forma como economias alternam expansão, desaceleração e recuperação. O investidor que ignora o estágio do ciclo tende a comprar euforia e vender pânico — comportamento documentado em estudos comportamentais, mas evitável com processo.",
+  "seoDescription": "Entenda expansão, desaceleração, contração e recuperação com indicadores do Brasil, um teste de caixa e cenários interativos.",
+  "introduction": "Uma economia pode continuar crescendo enquanto o crédito aperta e as famílias já sentem o orçamento encolher. Reconhecer essas diferenças ajuda o investidor a testar sua margem de segurança antes de o cenário mudar. O objetivo não é adivinhar o próximo trimestre: é entender o que pode atingir a renda, as dívidas e a carteira ao mesmo tempo.",
   "blocks": [
     {
       "type": "heading",
       "id": "fases",
       "level": 2,
-      "text": "Fases que importam para o varejo"
+      "text": "Quatro fases, sem calendário fixo"
     },
     {
       "type": "paragraph",
-      "text": "Em fases de expansão, o crédito fica mais acessível e o mercado recompensa risco. Em desacelerações, fluxos migram para qualidade, liquidez e proteção. Nenhuma fase dura para sempre, e cronometrar o topo é improdutivo. O foco é adequar alavancagem, prazos e reservas."
+      "text": "Na expansão, produção e procura crescem. Na desaceleração, a economia ainda pode crescer, mas em ritmo menor. Na contração, cai o nível de atividade no recorte observado. Na recuperação, a atividade volta a avançar a partir de um ponto baixo, sem necessariamente recuperar o nível anterior. Por exemplo, passar de 100 para 103 e depois para 104 é desacelerar, não encolher."
     },
     {
-      "type": "persona",
-      "persona": "formiga",
-      "title": "Leitura Formiga",
-      "text": "A Formiga prioriza reserva de emergência, aportes programados e metas escritas. Ciclos mudam o humor do mercado, mas não mudam a necessidade de base patrimonial."
+      "type": "paragraph",
+      "text": "As fases não chegam juntas a todos os setores ou países. Um exportador pode ganhar fôlego com demanda externa enquanto lojas dependentes de financiamento sofrem com crédito caro. É a exposição concreta do negócio que liga o dado macroeconômico ao resultado."
+    },
+    {
+      "type": "figure",
+      "src": "/markets/card-art/acoes/04.webp",
+      "alt": "Formiga diante de quadros que representam diferentes atividades e setores da economia",
+      "caption": "Olhe o que move a receita de cada setor: consumo, crédito e demanda externa não evoluem necessariamente juntos."
+    },
+    {
+      "type": "heading",
+      "id": "ciclos-paralelos",
+      "level": 2,
+      "text": "Por que o ciclo de crédito e o ciclo da bolsa não andam juntos"
+    },
+    {
+      "type": "paragraph",
+      "text": "A atividade mede o que as pessoas e as empresas produzem e compram. O crédito responde tanto à disposição de emprestar quanto ao desejo de tomar dinheiro emprestado. Já o preço de um ativo reflete expectativas sobre resultados futuros, o custo de esperar por eles e o prêmio exigido para assumir risco. Por isso, a bolsa pode reagir antes da produção, e o crédito pode continuar caro mesmo quando um setor começa a se recuperar."
+    },
+    {
+      "type": "paragraph",
+      "text": "Pense em uma empresa que vende eletrodomésticos parcelados. O banco central pode reduzir a taxa básica, mas o banco pode manter o custo ao consumidor elevado se a inadimplência aumenta. A empresa pode vender pouco no presente enquanto suas ações sobem porque o mercado esperava um trimestre ainda pior. Comprar mais eletrodomésticos, ampliar crédito e revisar o preço de uma ação são decisões de agentes diferentes, com prazos e informações diferentes."
+    },
+    {
+      "type": "paragraph",
+      "text": "A comparação entre países também exige cuidado. Um país pode estar voltando a crescer após uma contração enquanto outro desacelera a partir de um nível elevado de produção. Uma moeda ou uma ação pode reagir à diferença entre a situação observada e a situação esperada, e não ao rótulo da fase. Antes de chamar um movimento de «global», especifique a economia, o setor, o período e o indicador usado."
+    },
+    {
+      "type": "heading",
+      "id": "indicadores",
+      "level": 2,
+      "text": "O que observar antes de formar uma hipótese"
+    },
+    {
+      "type": "table",
+      "caption": "Três sinais para comparar ao longo de várias divulgações",
+      "headers": [
+        "Sinal",
+        "Onde observar",
+        "Cuidado na interpretação"
+      ],
+      "rows": [
+        [
+          "Atividade",
+          "PIB real, produção e emprego",
+          "Compare períodos equivalentes; uma divulgação pode ser revisada."
+        ],
+        [
+          "Inflação",
+          "IPCA e seus componentes",
+          "Uma queda na taxa de inflação não significa que os preços caíram."
+        ],
+        [
+          "Crédito",
+          "Taxas ao tomador, concessões e inadimplência",
+          "A taxa básica não é a taxa final do empréstimo."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "O IBGE reúne indicadores brasileiros; o Banco Central descreve como juros, crédito, câmbio e expectativas transmitem a política monetária. A OCDE publica um indicador antecedente que procura sinalizar pontos de virada em relação à tendência; ele não informa o tamanho do próximo movimento."
+    },
+    {
+      "type": "heading",
+      "id": "comparacoes-e-revisoes",
+      "level": 2,
+      "text": "Leia a janela do dado antes de ler a manchete"
+    },
+    {
+      "type": "paragraph",
+      "text": "A comparação trimestral com ajuste sazonal ajuda a observar o movimento mais recente sem confundi-lo com padrões recorrentes, como festas ou férias. A comparação com o mesmo trimestre do ano anterior responde a outra pergunta: quanto mudou desde um ponto semelhante do calendário. Já o acumulado em quatro trimestres suaviza movimentos curtos, mas pode reagir devagar a uma virada."
+    },
+    {
+      "type": "paragraph",
+      "text": "Um exemplo simplificado: se um indicador ajustado estava em 100 há um ano, em 104 no trimestre anterior e agora em 103, a mesma divulgação mostra alta de 3% em doze meses e queda aproximada de 1% frente ao trimestre anterior. Os números não se contradizem; a janela de comparação é diferente. Se a série for nominal, parte da variação ainda pode vir de preços, e não de maior produção ou de maior poder de compra."
+    },
+    {
+      "type": "paragraph",
+      "text": "Guarde a versão divulgada na data em que tomou a decisão. Estimativas iniciais incorporam informações ainda incompletas; revisões podem mudar a intensidade ou até o sinal de uma taxa. Ao analisar uma decisão antiga, compare o que era conhecido naquele dia com o dado revisado posteriormente. Uma estratégia que só parece funcionar quando recebe, no passado, a revisão que chegaria meses depois não foi realmente testada em condições de uso."
+    },
+    {
+      "type": "paragraph",
+      "text": "No emprego, compare a taxa de desocupação com a participação na força de trabalho e com o rendimento real. Uma taxa menor pode vir de contratações ou de menos pessoas procurando trabalho, e essas histórias têm implicações distintas. Também convém cruzar volume de vendas com inflação do setor: faturar mais em moeda corrente não é o mesmo que ter vendido mais unidades."
+    },
+    {
+      "type": "heading",
+      "id": "choques",
+      "level": 2,
+      "text": "Separe choque de demanda, choque de oferta e aperto financeiro"
+    },
+    {
+      "type": "paragraph",
+      "text": "Em um choque de demanda, famílias ou empresas passam a gastar menos, e a produção pode perder força. Em um choque de oferta, a restrição nasce na capacidade de produzir ou entregar: energia mais cara, uma colheita menor ou uma rota logística interrompida podem elevar custos mesmo com atividade fraca. Já um aperto financeiro pode criar dificuldade para renovar dívidas e manter capital de giro antes que o problema apareça na demanda final."
+    },
+    {
+      "type": "paragraph",
+      "text": "Considere duas lojas com vendas iguais. A primeira compra mercadoria de fornecedores locais e recebe a maior parte das vendas na hora; a segunda depende de insumos importados e só recebe dos clientes depois de parcelar. Uma interrupção no fornecimento ou uma desvalorização cambial pode elevar mais cedo o custo da segunda loja, enquanto uma desaceleração do consumo pode atingir as duas. Separar o canal do choque ajuda a identificar qual caixa será pressionado primeiro."
+    },
+    {
+      "type": "paragraph",
+      "text": "No diagnóstico, procure pistas que enfraqueçam a hipótese dominante. Se as vendas em volume enfraquecem, mas a pressão de preços se concentra em energia e transporte, talvez a explicação não seja demanda aquecida. Se a taxa básica cai, mas os prazos encurtam e o crédito novo fica escasso, é cedo para concluir que as condições financeiras melhoraram para quem precisa se refinanciar. Trate cada hipótese como uma leitura provisória, aberta a novos dados."
     },
     {
       "type": "heading",
       "id": "liquidez-comportamento",
       "level": 2,
-      "text": "Liquidez e comportamento"
+      "text": "Teste de caixa: o choque que muda a decisão"
     },
     {
       "type": "paragraph",
-      "text": "Liquidez não é só dinheiro parado na conta. É capacidade de agir quando o mercado oferece preços diferentes do consenso. Sem liquidez, o investidor vira refém do calendário — vende quando deveria manter ou congela quando deveria rebalancear com método."
+      "text": "Imagine uma família com R$ 6.000 de renda mensal, R$ 4.500 em despesas essenciais, incluindo parcelas, e R$ 9.000 em reserva disponível. Se a renda cair 30% e as despesas subirem R$ 300, a renda passa a R$ 4.200 diante de R$ 4.800 de contas. O déficit de R$ 600 por mês é diferente de perder a renda inteira: sem nenhuma entrada, as mesmas contas consumiriam R$ 4.800 por mês."
+    },
+    {
+      "type": "scene",
+      "kind": "flow",
+      "title": "Cenário em 3D: renda, despesas e saldo",
+      "summary": "Compare três situações da mesma família. Valores fictícios, sem novos gastos, aportes ou rendimentos na reserva.",
+      "states": [
+        {
+          "label": "Rotina",
+          "description": "Com renda acima das despesas, há espaço para recompor a reserva.",
+          "items": [
+            {
+              "label": "Renda por mês",
+              "value": "R$ 6.000"
+            },
+            {
+              "label": "Despesas por mês",
+              "value": "R$ 4.500"
+            },
+            {
+              "label": "Saldo por mês",
+              "value": "+R$ 1.500"
+            }
+          ]
+        },
+        {
+          "label": "Renda menor",
+          "description": "Um déficit de R$ 600 por mês consumiria a reserva de R$ 9.000 em 15 meses, mantidas as hipóteses.",
+          "items": [
+            {
+              "label": "Renda por mês",
+              "value": "R$ 4.200"
+            },
+            {
+              "label": "Despesas por mês",
+              "value": "R$ 4.800"
+            },
+            {
+              "label": "Saldo por mês",
+              "value": "−R$ 600"
+            }
+          ]
+        },
+        {
+          "label": "Perda de renda",
+          "description": "Sem novas entradas, a mesma reserva cobriria menos de dois meses.",
+          "items": [
+            {
+              "label": "Renda por mês",
+              "value": "R$ 0"
+            },
+            {
+              "label": "Despesas por mês",
+              "value": "R$ 4.800"
+            },
+            {
+              "label": "Saldo por mês",
+              "value": "−R$ 4.800"
+            }
+          ]
+        }
+      ]
     },
     {
       "type": "persona",
-      "persona": "lobo",
-      "title": "Leitura Lobo",
-      "text": "O Lobo traduz o ciclo em cenários: base, adverso e otimista. Cada um exige tamanho de posição diferente e gatilhos de revisão explícitos."
+      "persona": "formiga",
+      "title": "Formiga",
+      "text": "Anote despesas essenciais e parcelas, depois simule uma perda parcial e uma perda total de renda. Compare os dois déficits com a reserva que pode resgatar no prazo necessário."
     },
     {
-      "type": "quote",
-      "text": "Processo protege quando a narrativa da mídia empurra decisões impulsivas.",
-      "cite": "Varejo Investidor"
+      "type": "heading",
+      "id": "divida-e-liquidez",
+      "level": 2,
+      "text": "Dívida, prazo e reserva: onde a fragilidade aparece"
+    },
+    {
+      "type": "paragraph",
+      "text": "Uma reserva não deve ser avaliada só pelo saldo exibido no aplicativo. Prazo de resgate, prazo de liquidação, possíveis perdas de preço e disponibilidade em dias não úteis afetam quanto chega à conta, e quando. Separe essa informação do valor de patrimônio: um imóvel pode sustentar parte importante do patrimônio líquido e ainda assim não pagar contas com vencimento amanhã."
+    },
+    {
+      "type": "paragraph",
+      "text": "Mapeie as dívidas pela data de vencimento e pela taxa contratada. Em um contrato prefixado, a parcela já definida não aumenta automaticamente quando sobem os juros de mercado, embora uma renovação possa custar mais. Em um contrato indexado ou com taxa variável, o efeito depende do índice, da forma de reajuste e da data prevista no contrato. Antes de estimar o impacto, identifique a regra em vez de aplicar a variação da taxa básica à parcela inteira."
+    },
+    {
+      "type": "paragraph",
+      "text": "O teste de caixa acima supõe despesas constantes após o choque e reserva sem rendimento ou novos aportes. Na prática, reajustes, despesas eventuais e receitas irregulares alteram a trajetória. Para medir a diferença, aplique uma despesa única fictícia de R$ 2.400 à reserva de R$ 9.000: sobram R$ 6.600, que sustentam 11 meses de déficit de R$ 600, contra 15 antes da despesa. Simular o calendário mês a mês revela por que dois orçamentos com a mesma média anual podem ter riscos diferentes."
+    },
+    {
+      "type": "heading",
+      "id": "negocios",
+      "level": 2,
+      "text": "Leia margem e caixa, não apenas o crescimento das vendas"
+    },
+    {
+      "type": "paragraph",
+      "text": "Um negócio pode manter as vendas apesar da desaceleração e ainda perder margem. Imagine uma empresa com vendas mensais de R$ 100.000, custos variáveis de R$ 60.000 e despesas operacionais fixas de R$ 30.000. Restam R$ 10.000 antes de juros e impostos. Se as vendas caírem 10% e os custos variáveis permanecerem em 60% da receita, o resultado cai para R$ 6.000: redução de 40%, porque as despesas fixas não acompanharam as vendas."
+    },
+    {
+      "type": "paragraph",
+      "text": "Fluxo de caixa pode contar uma história ainda diferente. Estoque comprado antes da queda nas vendas prende dinheiro; clientes que pagam mais tarde alongam o prazo de recebimento. Assim, um negócio pode registrar lucro contábil e enfrentar falta de caixa. Para saber se a pressão é passageira ou estrutural, observe estoques, prazos com clientes e fornecedores, dívida de curto prazo e capacidade de repassar custos sem perder volume."
+    },
+    {
+      "type": "paragraph",
+      "text": "A sensibilidade depende da estrutura do negócio. Receitas recorrentes não garantem proteção; clientes podem cancelar ou renegociar. Preços reajustados por índice podem proteger a receita nominal, mas não necessariamente a margem se salários, energia ou despesas financeiras sobem mais depressa. Duas empresas do mesmo setor podem reagir de modo oposto porque têm contratos, dívidas e mercados diferentes."
     },
     {
       "type": "heading",
       "id": "patrimonio-longo-prazo",
       "level": 2,
-      "text": "Patrimônio e horizonte"
+      "text": "Da economia para a carteira"
     },
     {
       "type": "paragraph",
-      "text": "Construir patrimônio atravessa múltiplos ciclos. Estratégias que funcionaram em um único período de queda de juros podem sofrer quando o regime muda. Por isso, artigos desta série enfatizam diversificação geográfica, moeda e classe de ativos — sempre alinhadas ao perfil real do investidor."
+      "text": "O mesmo choque pode reduzir receita de empresas, pressionar salários e encarecer refinanciamentos. Para procurar dependências, relacione as origens da renda, as dívidas que vencem e os riscos da carteira. Salário e investimentos concentrados no mesmo setor, por exemplo, podem sofrer juntos mesmo quando há vários ativos."
+    },
+    {
+      "type": "persona",
+      "persona": "lobo",
+      "title": "Lobo",
+      "text": "Escreva a hipótese, o indicador que a enfraqueceria e a data da próxima revisão. Um dado isolado pode mudar a interpretação sem justificar uma mudança imediata na carteira."
+    },
+    {
+      "type": "persona",
+      "persona": "harpia",
+      "title": "Harpia",
+      "text": "Compare onde renda, empresas e investimentos dependem da mesma economia ou moeda. Separe recursos reservados para compromissos próximos dos que podem atravessar um ciclo ruim sem venda forçada."
+    },
+    {
+      "type": "heading",
+      "id": "roteiro-de-acompanhamento",
+      "level": 2,
+      "text": "Uma rotina para testar hipóteses sem reagir a toda notícia"
+    },
+    {
+      "type": "paragraph",
+      "text": "Comece com uma frase que possa ser revista: «As vendas perderam ritmo porque o crédito ao consumidor ficou mais restrito». Anote o período e os recortes. Depois, separe o que a confirmaria do que a enfraqueceria: menos concessões e menos vendas de bens financiados reforçariam a leitura; crédito novo em expansão e vendas fracas concentradas em itens à vista pediriam outra explicação."
+    },
+    {
+      "type": "paragraph",
+      "text": "Em seguida, transforme a hipótese em uma pergunta sobre o seu próprio caixa. Qual receita encolheria primeiro? Quando vence a obrigação mais próxima? Algum ativo precisaria ser vendido nessa mesma semana? Escolha poucas variáveis que realmente mudem a resposta. Quando o dado novo chega, registre o fato, a inferência e a decisão em campos diferentes: uma interpretação pode mudar sem que prazo, reserva ou exposição precisem mudar no mesmo dia."
+    },
+    {
+      "type": "paragraph",
+      "text": "Analise a carteira pelo que suas posições fazem em conjunto. Renda, imóvel e ações podem parecer três fontes de segurança, embora dependam da mesma cidade, do mesmo setor ou do mesmo custo de financiamento. Diversificar pode reduzir algumas dependências, mas não elimina perdas, custos ou riscos de moeda e liquidez. A pergunta útil é quais compromissos continuariam cobertos se duas fontes falhassem juntas, não qual ativo costuma subir em fotografias do passado."
+    },
+    {
+      "type": "paragraph",
+      "text": "Aplique o mesmo processo nos bons momentos. Uma promoção, um crédito mais fácil ou meses de valorização podem parecer permanentes, mas a renda extra pode ser variável e a dívida contratada costuma continuar após a mudança de cenário. Reavalie o que a parcela compromete hoje e qual margem sobraria se a renda recuasse. É mais fácil revisar o plano quando ainda há opções do que quando a data da próxima conta já determina a decisão."
     }
   ],
   "sources": [
-    { "label": "IMF — World Economic Outlook", "url": "https://www.imf.org/en/Publications/WEO" },
-    { "label": "OECD — Economic outlook", "url": "https://www.oecd.org/economic-outlook/" }
+    {
+      "label": "IBGE: Painel de Indicadores",
+      "url": "https://www.ibge.gov.br/indicadores.html"
+    },
+    {
+      "label": "Banco Central do Brasil: transmissão da política monetária",
+      "url": "https://www.bcb.gov.br/controleinflacao/transmissaopoliticamonetaria"
+    },
+    {
+      "label": "OCDE: indicador antecedente composto",
+      "url": "https://www.oecd.org/en/data/indicators/composite-leading-indicator-cli.html"
+    }
   ],
   "faq": [
     {
-      "question": "É possível prever o próximo ciclo com exatidão?",
-      "answer": "Não com exatidão. O objetivo é reconhecer sinais de fase e ajustar risco — não acertar o dia do virada."
+      "question": "Desaceleração significa recessão?",
+      "answer": "Não. Crescer menos ainda é crescer. Uma recessão implica queda mais ampla da atividade, observada em mais de um indicador; sua datação depende da metodologia."
+    },
+    {
+      "question": "Uma redução dos juros confirma a recuperação?",
+      "answer": "Não. A redução pode ocorrer em resposta à fraqueza da economia. Observe como crédito, atividade, emprego e inflação se comportam depois."
+    },
+    {
+      "question": "Posso usar os mesmos meses de reserva do exemplo?",
+      "answer": "Os números mostram apenas como calcular a duração em cenários diferentes. A necessidade depende da estabilidade da renda, das despesas e dos prazos de resgate."
     }
   ]
 }

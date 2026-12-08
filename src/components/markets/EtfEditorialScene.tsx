@@ -85,7 +85,9 @@ export function EtfEditorialScene({ index, locale }: { index: number; locale: Lo
   return scene ? <MarketEditorialScene scene={scene} index={index} locale={locale} slug="etfs" /> : null;
 }
 
-export function MarketEditorialScene({ scene, index, locale, slug }: { scene: EtfScene; index: number; locale: Locale; slug: string }) {
+export type EditorialSceneCopy = { sceneLabel: string; choose: string; diagram: string };
+
+export function MarketEditorialScene({ scene, index, locale, slug, copy }: { scene: EtfScene; index: number; locale: Locale; slug: string; copy?: EditorialSceneCopy }) {
   const [chosen, setChosen] = useState(0);
   const id = useId();
   if (scene.states.length === 0) return null;
@@ -96,11 +98,11 @@ export function MarketEditorialScene({ scene, index, locale, slug }: { scene: Et
   return (
     <figure className={styles.scene} aria-labelledby={`${id}-title`} data-market-editorial-scene={scene.kind} data-market-scene-slug={slug} data-etf-editorial-scene={slug === "etfs" ? scene.kind : undefined}>
       <div className={styles.heading}>
-        <p className={styles.kicker}>{isPt ? "Cenário interativo" : "Interactive scene"} <span aria-hidden="true">/ {String(index + 1).padStart(2,"0")}</span></p>
+        <p className={styles.kicker}>{copy?.sceneLabel ?? (isPt ? "Cenário interativo" : "Interactive scene")} <span aria-hidden="true">/ {String(index + 1).padStart(2,"0")}</span></p>
         <h3 id={`${id}-title`}>{scene.title}</h3>
         <p>{scene.summary}</p>
       </div>
-      <div className={styles.modes} role="group" aria-label={isPt ? "Escolher a situação" : "Choose a scenario"}>
+      <div className={styles.modes} role="group" aria-label={copy?.choose ?? (isPt ? "Escolher a situação" : "Choose a scenario")}>
         {scene.states.map((state, i) => (
           <button type="button" key={state.label} onClick={() => setChosen(i)} aria-pressed={i === selected} aria-controls={`${id}-result`}>
             {state.label}
@@ -110,7 +112,7 @@ export function MarketEditorialScene({ scene, index, locale, slug }: { scene: Et
       <div className={styles.content} id={`${id}-result`} aria-live="polite" aria-atomic="true">
         <div className={styles.display}>
           <SceneDrawing kind={scene.kind} state={current} selected={selected} isEtf={slug === "etfs"} />
-          <small className={styles.diagramCaption}>{isPt ? "Esquema ilustrativo" : "Illustrative diagram"}</small>
+          <small className={styles.diagramCaption}>{copy?.diagram ?? (isPt ? "Esquema ilustrativo" : "Illustrative diagram")}</small>
           <p className={styles.headline}>{current.headline}</p>
         </div>
         <div className={styles.interpretation}>

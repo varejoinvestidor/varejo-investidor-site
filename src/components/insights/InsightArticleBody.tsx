@@ -1,6 +1,7 @@
+import { MarketEditorialScene, type EditorialSceneCopy } from "../markets/EtfEditorialScene";
 import type { InsightContentBlock } from "../../data/insights/types";
 
-export function InsightArticleBody({ blocks, fallback }: { blocks: InsightContentBlock[]; fallback: string[] }) {
+export function InsightArticleBody({ blocks, fallback, locale, sceneCopy }: { blocks: InsightContentBlock[]; fallback: string[]; locale: string; sceneCopy?: EditorialSceneCopy }) {
   if (!blocks.length) {
     return (
       <div className="insight-prose space-y-7">
@@ -16,6 +17,10 @@ export function InsightArticleBody({ blocks, fallback }: { blocks: InsightConten
   return (
     <div className="insight-prose space-y-8">
       {blocks.map((block, index) => {
+        if (block.type === "scene") {
+          const scene = { ...block, states: block.states.map(state => ({ ...state, headline: state.label, detail: state.description })) };
+          return <MarketEditorialScene key={`scene-${index}`} scene={scene} index={blocks.slice(0, index).filter(b => b.type === "scene").length} locale={locale} slug="archive" copy={sceneCopy} />;
+        }
         if (block.type === "heading") {
           const Tag = block.level === 2 ? "h2" : "h3";
           return (
@@ -65,7 +70,7 @@ export function InsightArticleBody({ blocks, fallback }: { blocks: InsightConten
         }
         if (block.type === "table") {
           return (
-            <figure key={`table-${index}`} className="overflow-x-auto border border-gold/[0.2] bg-paper/[0.03]">
+            <figure key={`table-${index}`} tabIndex={0} aria-label={block.caption} className="vi-archive-table max-w-full overflow-x-auto border border-gold/[0.2] bg-paper/[0.03]">
               {block.caption ? (
                 <figcaption className="border-b border-gold/[0.14] px-4 py-3 text-xs font-bold uppercase tracking-[0.16em] text-gold">
                   {block.caption}
@@ -98,9 +103,9 @@ export function InsightArticleBody({ blocks, fallback }: { blocks: InsightConten
         }
         if (block.type === "figure") {
           return (
-            <figure key={`fig-${index}`} className="border border-gold/[0.18] bg-ink">
+            <figure key={`fig-${index}`} className="vi-archive-figure border border-gold/[0.18] bg-ink">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={block.src} alt={block.alt} className="h-auto w-full object-cover" />
+              <img src={block.src} alt={block.alt} loading="lazy" decoding="async" className="h-auto w-full object-contain" />
               {block.caption ? (
                 <figcaption className="border-t border-gold/[0.14] px-4 py-3 text-sm text-paper/[0.58]">{block.caption}</figcaption>
               ) : null}

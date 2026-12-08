@@ -4,76 +4,398 @@
   "translationKey": "forex-gold-oil",
   "status": "published",
   "title": "Forex, ouro e petróleo: como os mercados se conectam",
-  "subtitle": "Moedas, energia e metais no mesmo mapa de liquidez global",
-  "description": "Moedas, energia e metais contam a mesma história por ângulos diferentes. Veja correlações operacionais sem confundir causa com consequência.",
+  "subtitle": "Como distinguir um choque de oferta, um movimento do dólar e uma mudança na demanda",
+  "description": "Entenda a relação entre moedas, ouro e petróleo com um simulador de cenários e um exemplo que separa o preço em dólar do custo em reais.",
   "category": "forex",
   "author": "Varejo Investidor Research",
   "personaLead": "lobo",
   "datePublished": "2026-02-18",
-  "dateModified": "2026-03-08",
-  "image": "/insights/covers/forex-ouro-e-petroleo.svg",
-  "imageAlt": "Três círculos editoriais representando câmbio, ouro e petróleo",
-  "imageCaption": "Arte editorial — corredores entre FX, metais e energia.",
-  "tags": ["Forex", "Ouro", "Petróleo", "Commodities", "Câmbio"],
-  "relatedPosts": ["dolar-juros-e-mercado-global", "bitcoin-liquidez-e-risco", "ciclos-economicos-varejo"],
+  "dateModified": "2026-12-08",
+  "image": "/mercados/editorial/forex-v1.webp",
+  "imageAlt": "Lobo em xilogravura observa rotas de comércio em um globo ao lado de pilhas de moedas",
+  "imageCaption": "O Lobo observa por onde passam o dinheiro e as mercadorias antes de interpretar o preço.",
+  "tags": [
+    "Forex",
+    "Ouro",
+    "Petróleo",
+    "Commodities",
+    "Câmbio"
+  ],
+  "relatedPosts": [
+    "dolar-juros-e-mercado-global",
+    "bitcoin-liquidez-e-risco",
+    "ciclos-economicos-varejo"
+  ],
   "seoTitle": "Forex, ouro e petróleo: como os mercados se conectam | Varejo Investidor",
-  "seoDescription": "Leitura editorial sobre a conexão entre câmbio, ouro e energia, útil para diversificação e gestão de risco do investidor de varejo.",
-  "introduction": "Forex não opera em vácuo. Paridades cambiais refletem diferenciais de juros, balanço comercial e fluxos financeiros. Ouro e petróleo frequentemente dialogam com o ciclo do dólar e com expectativas sobre crescimento e inflação — mas cada ativo mantém dinâmica própria.",
+  "seoDescription": "Veja como Forex, ouro e petróleo se conectam, por que as correlações mudam e como calcular o efeito combinado do câmbio e do preço internacional.",
+  "introduction": "O Brent subiu, o ouro caiu e o dólar avançou. Essas três manchetes podem coexistir sem contradição: cada mercado responde a forças próprias. Para ligar os pontos, o Lobo identifica o que mudou primeiro, por qual canal o choque pode se transmitir e qual dado poderia contrariar a hipótese.",
   "blocks": [
     {
       "type": "heading",
       "id": "eixo-dolar",
       "level": 2,
-      "text": "O eixo dólar–commodities"
+      "text": "1. Separe o dólar global do dólar no seu país"
     },
     {
       "type": "paragraph",
-      "text": "Grande parte das commodities estratégicas é cotada em dólar. Movimentos bruscos na moeda podem alterar o preço local de importação mesmo quando o mercado internacional parece estável. Para empresas e países importadores, isso afeta margens, inflação e decisões de hedge."
+      "text": "O Forex negocia preços relativos: no USD/BRL, a cotação indica quantos reais compram um dólar. O câmbio responde a juros esperados, fluxos de capital e fatores locais. Por isso, um índice que mede o dólar contra uma cesta pode subir enquanto o USD/BRL cai. Para converter uma despesa em dólar, use o par da moeda em que a despesa será paga."
     },
     {
-      "type": "persona",
-      "persona": "lobo",
-      "title": "Leitura Lobo",
-      "text": "O Lobo separa sinal de ruído: verifica se o movimento começa no câmbio, no ativo físico ou no fluxo de capital especulativo antes de ajustar exposição."
+      "type": "paragraph",
+      "text": "A observação precisa ser feita em relógios comparáveis. A manchete pode combinar a abertura do dólar na Ásia, o ajuste de um futuro de petróleo na Europa e o fechamento do ouro em Nova York. Nesse caso, duas altas que parecem simultâneas podem ter origens diferentes. Marque a hora de divulgação da notícia e use cotações antes e depois do evento, observando quais mercados estavam abertos e se havia negociação suficiente para os preços representarem uma resposta."
+    },
+    {
+      "type": "paragraph",
+      "text": "Separe também a cotação do custo realmente contratado. Uma refinaria pode ter travado parte do câmbio em um contrato anterior, ainda que o preço de referência do petróleo continue flutuando. A variação do USD/BRL ajuda a calcular o custo de uma compra nova sem proteção, mas não descreve automaticamente o caixa de quem já fixou a moeda. Antes de inferir o efeito de um choque, descubra qual preço está em aberto, quando será pago e como a operação foi contratada."
     },
     {
       "type": "heading",
       "id": "ouro",
       "level": 2,
-      "text": "Ouro: reserva, seguro ou ativo de trading?"
+      "text": "2. Ouro: observe o custo de oportunidade"
     },
     {
       "type": "paragraph",
-      "text": "Ouro ocupa papéis distintos na carteira. Alguns investidores usam como diversificador de longo prazo; outros operam ciclos mais curtos. O ponto central é definir o papel do metal no plano patrimonial, não apenas reagir a manchetes."
+      "text": "O ouro físico não paga cupom. Quando os juros reais esperados sobem, títulos protegidos da inflação podem ficar mais atraentes em relação ao metal. Ainda assim, a procura por proteção ou as compras de bancos centrais podem sustentar o ouro. Para entender uma alta, compare juros reais, dólar e sinais de estresse no mesmo período, sem atribuir tudo a um único indicador."
+    },
+    {
+      "type": "figure",
+      "src": "/mercados/editorial/ouro-v1.webp",
+      "alt": "Harpia estuda três barras empilhadas de ouro",
+      "caption": "Uma alta do ouro pode refletir procura por proteção mesmo quando o dólar também sobe."
+    },
+    {
+      "type": "paragraph",
+      "text": "Juro real de mercado não é a taxa básica americana menos a última inflação divulgada. Uma aproximação observável é o rendimento real de um título do Tesouro americano protegido da inflação, como os TIPS. Para uma comparação mais informativa, escolha um vencimento, por exemplo dez anos, e acompanhe sempre o mesmo. Comparar a taxa curta de hoje com o rendimento real de longo prazo mistura horizontes e pode esconder qual expectativa de fato mudou."
+    },
+    {
+      "type": "paragraph",
+      "text": "Considere um cenário fictício: o juro real de dez anos sobe de 1,5% para 2,0%, enquanto o ouro cai 3%. O movimento é compatível com a hipótese de que a alternativa remunerada ganhou atratividade, mas os números não provam causalidade nem permitem usar “cada 0,5 ponto custa 3%” como regra. Se, em outro episódio, o mesmo juro subir e o ouro também subir, investigue se houve demanda por proteção, compras de bancos centrais, mudança no dólar ou um choque específico no mercado de ouro."
+    },
+    {
+      "type": "paragraph",
+      "text": "O instrumento muda o que a posição representa. Barras físicas têm custos de guarda e negociação; um fundo pode cobrar taxa de administração e usar uma estrutura própria de custódia; um futuro envolve margem e vencimento. Já a ação de uma mineradora incorpora custos de extração, dívida, produtividade e decisões da empresa. Confira qual preço serve de referência ao produto e qual parte do resultado vem de fatores que não pertencem ao ouro."
     },
     {
       "type": "heading",
       "id": "energia",
       "level": 2,
-      "text": "Energia e cadeia de custos"
+      "text": "3. Petróleo: a mesma alta pode contar duas histórias"
     },
     {
       "type": "paragraph",
-      "text": "Petróleo permanece referência para custos energéticos e logística globais. Choques de oferta ou demanda propagam-se para transporte, fertilizantes e setores industriais. Leitura responsável combina dados publicados por organizações multilaterais com disciplina de tamanho de posição."
+      "text": "Numa interrupção de oferta, o barril pode subir mesmo com atividade fraca. O que importa é quanto petróleo deixa de chegar ao mercado, por quanto tempo e se estoques ou outros produtores conseguem cobrir a falta. Em uma recuperação da demanda, a alta pode vir do aumento do consumo industrial e dos transportes. Produção, estoques e expectativas ajudam a separar as duas histórias."
+    },
+    {
+      "type": "figure",
+      "src": "/mercados/editorial/petroleo-v1.webp",
+      "alt": "Lobo ao lado de barris de petróleo, instalações industriais e um navio-tanque",
+      "caption": "Do poço ao comprador, transporte e armazenagem influenciam o preço que chega a cada região."
+    },
+    {
+      "type": "heading",
+      "id": "qualidade-e-entrega",
+      "level": 2,
+      "text": "4. O barril da manchete não é o barril que toda refinaria compra"
+    },
+    {
+      "type": "paragraph",
+      "text": "Brent e WTI são referências de mercados diferentes, com contratos e pontos de entrega distintos. Uma carga física pode ser negociada com prêmio ou desconto em relação ao índice de referência. Pesam a origem, o local de entrega e as características do óleo. A densidade e o teor de enxofre ajudam a definir quais derivados podem ser produzidos e quanto processamento será necessário. Uma refinaria nem sempre consegue trocar um tipo de petróleo por outro sem alterar custos ou rendimento."
+    },
+    {
+      "type": "paragraph",
+      "text": "Exemplo fictício: uma carga compatível com a refinaria tem preço de Brent mais US$ 4 por barril e frete de US$ 3. Com Brent a US$ 80, o custo ilustrativo entregue é US$ 87, antes de tributos. Após uma restrição logística, o Brent cai para US$ 78, mas o prêmio passa a US$ 7 e o frete a US$ 6. O custo sobe para US$ 91. A aparente contradição desaparece quando se olha o preço efetivo no destino, não apenas o índice."
+    },
+    {
+      "type": "table",
+      "caption": "Exemplo fictício: como o custo entregue pode subir com o Brent em queda",
+      "headers": [
+        "Componente por barril",
+        "Antes",
+        "Depois"
+      ],
+      "rows": [
+        [
+          "Referência internacional",
+          "US$ 80",
+          "US$ 78"
+        ],
+        [
+          "Prêmio da carga",
+          "US$ 4",
+          "US$ 7"
+        ],
+        [
+          "Frete",
+          "US$ 3",
+          "US$ 6"
+        ],
+        [
+          "Total entregue, sem tributos",
+          "US$ 87",
+          "US$ 91"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "É por isso que manchetes sobre “mais oferta mundial” merecem perguntas operacionais: qual tipo de óleo aumentou, onde está, como será transportado e em quanto tempo pode substituir a carga anterior? Uma rota indisponível ou um descompasso entre o óleo ofertado e o tipo de refinaria compradora pode apertar um mercado regional mesmo quando o volume global parece suficiente."
+    },
+    {
+      "type": "heading",
+      "id": "curva-e-estoques",
+      "level": 2,
+      "text": "5. O que os vencimentos revelam sobre oferta imediata"
+    },
+    {
+      "type": "paragraph",
+      "text": "Cada vencimento de petróleo tem um preço próprio. A curva está em contango quando os contratos mais distantes analisados custam mais que os próximos, e em backwardation quando ocorre o contrário. A forma pode mudar por trechos: os primeiros vencimentos podem indicar escassez imediata e os mais longos, expectativa de normalização. Custos de financiamento e armazenagem e o benefício de ter petróleo disponível hoje influenciam essa relação."
+    },
+    {
+      "type": "paragraph",
+      "text": "Suponha que o contrato próximo passe de US$ 80 para US$ 88 e o de seis meses, de US$ 80 para US$ 82. A diferença entre ambos sai de zero para US$ 6 por barril, compatível com maior urgência de entrega. Isso não basta para concluir que faltará petróleo no mundo. Procure confirmação em estoques e fluxos da região e verifique o calendário: um movimento perto do vencimento pode ter relação com a entrega e com a troca do contrato mais negociado."
+    },
+    {
+      "type": "paragraph",
+      "text": "Ao analisar estoques, não compare simplesmente “subiu” com “caiu”. Uma queda pode vir de importações menores, exportações maiores, refino mais intenso ou menor produção. Estoques de derivados e de petróleo bruto não precisam reagir na mesma direção. Uma refinaria que aumenta o processamento tende a consumir petróleo e pode elevar a oferta de gasolina, dependendo do ritmo de vendas e de embarques. Verifique também se o dado cobre uma região ou o país inteiro."
+    },
+    {
+      "type": "paragraph",
+      "text": "A surpresa importa mais que a manchete bruta em muitos dias. Em um exemplo didático, os operadores esperavam queda de 5 milhões de barris, mas o dado registrou queda de 2 milhões. O estoque diminuiu, porém a disponibilidade ficou 3 milhões de barris acima do que se esperava. O preço pode cair, e isso não contradiz a queda observada nos estoques."
+    },
+    {
+      "type": "heading",
+      "id": "simulacao-cambial",
+      "level": 2,
+      "text": "6. Simule o custo do barril na moeda local"
+    },
+    {
+      "type": "scene",
+      "kind": "flow",
+      "title": "Do barril em dólar ao custo em reais",
+      "summary": "Três cenários fictícios isolam o efeito do preço do Brent, do câmbio e da combinação dos dois. Compare com a referência de R$ 400, sem frete ou impostos.",
+      "states": [
+        {
+          "label": "Só o câmbio sobe",
+          "description": "O Brent fica estável em dólar, mas cada dólar custa mais reais.",
+          "items": [
+            {
+              "label": "Brent",
+              "value": "US$ 80"
+            },
+            {
+              "label": "USD/BRL",
+              "value": "5,50"
+            },
+            {
+              "label": "Custo por barril",
+              "value": "R$ 440 · +10%"
+            }
+          ]
+        },
+        {
+          "label": "Só o barril sobe",
+          "description": "O câmbio não muda; a alta em reais vem toda do preço internacional.",
+          "items": [
+            {
+              "label": "Brent",
+              "value": "US$ 90"
+            },
+            {
+              "label": "USD/BRL",
+              "value": "5,00"
+            },
+            {
+              "label": "Custo por barril",
+              "value": "R$ 450 · +12,5%"
+            }
+          ]
+        },
+        {
+          "label": "Os dois sobem",
+          "description": "As variações se multiplicam: 1,125 × 1,10 = 1,2375.",
+          "items": [
+            {
+              "label": "Brent",
+              "value": "US$ 90"
+            },
+            {
+              "label": "USD/BRL",
+              "value": "5,50"
+            },
+            {
+              "label": "Custo por barril",
+              "value": "R$ 495 · +23,75%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Multiplique o preço internacional pela cotação USD/BRL: US$ 80 × R$ 5,00 = R$ 400; US$ 90 × R$ 5,50 = R$ 495. O resultado é o valor do barril convertido, não o preço do litro no posto. Derivados, refino, estoques, frete, tributos e política comercial afetam quanto e quando o choque chega ao consumidor."
+    },
+    {
+      "type": "heading",
+      "id": "rolagem-e-instrumentos",
+      "level": 2,
+      "text": "7. Por que o barril e um fundo de futuros podem andar diferente"
+    },
+    {
+      "type": "paragraph",
+      "text": "Um fundo que acompanha petróleo com contratos futuros precisa substituir aqueles que se aproximam do vencimento. Essa troca recebe o nome de rolagem. A política do fundo define quais vencimentos usa e quando troca de posição. O desempenho resulta dos movimentos dos contratos efetivamente mantidos e pode incorporar o rendimento do caixa ou garantias, custos e taxa de administração. Compare o fundo com o índice descrito no seu documento oficial, não apenas com o gráfico do primeiro futuro."
+    },
+    {
+      "type": "paragraph",
+      "text": "Imagine que um fundo encerra a posição no contrato próximo a US$ 80 e passa a carregar o mês seguinte, cotado a US$ 83. Não existe uma perda instantânea de US$ 3 só pela troca: o contrato novo começa com preço diferente e a exposição pode ser ajustada conforme as regras do fundo. Se, depois, o contrato de US$ 83 cair para US$ 80 à medida que o vencimento se aproxima, a queda daquele contrato é de cerca de 3,61%, mesmo com a hipótese de preço à vista estável no período. Essa conta é didática e não prevê o retorno de um fundo real."
+    },
+    {
+      "type": "paragraph",
+      "text": "Ações de produtoras, refinarias e empresas de distribuição tampouco representam a mesma exposição. Uma produtora pode vender petróleo antecipadamente a preço fixo, limitando o efeito de uma alta imediata; uma refinaria compra petróleo e vende derivados, reagindo à diferença entre o custo da matéria-prima e o valor dos produtos finais. Em uma crise que eleve o preço do bruto sem valorizar os derivados na mesma proporção, a margem de refino pode ser pressionada."
+    },
+    {
+      "type": "heading",
+      "id": "leitura-intermercado",
+      "level": 2,
+      "text": "8. Cruze os três mercados sem obrigá-los a contar a mesma história"
+    },
+    {
+      "type": "paragraph",
+      "text": "Em um choque de oferta de energia, o petróleo pode subir e o ouro também, se aumentar a procura por proteção. O dólar pode ganhar demanda em momentos de estresse, mas a reação de cada par depende da moeda do outro lado e da exposição das economias envolvidas. Um exportador líquido de petróleo pode se beneficiar de preços maiores; isso não garante fortalecimento da sua moeda se, no mesmo evento, o risco local crescer ou houver saída de capital."
+    },
+    {
+      "type": "paragraph",
+      "text": "Em uma desaceleração econômica sem crise de abastecimento, o petróleo pode cair com a perspectiva de consumo menor. A procura por liquidez pode favorecer o dólar. O ouro pode receber procura por proteção, mas também sofrer vendas quando investidores precisam levantar caixa. Uma correlação calculada sobre semanas calmas não substitui a análise de como cada ativo se comporta nos primeiros dias de um choque."
+    },
+    {
+      "type": "table",
+      "caption": "Pistas para comparar hipóteses, não previsões",
+      "headers": [
+        "Hipótese",
+        "O que conferir primeiro",
+        "O que contestaria a leitura"
+      ],
+      "rows": [
+        [
+          "Falta imediata de petróleo",
+          "Vencimentos próximos, estoques e rotas de entrega",
+          "Preços próximos sobem sem sinais de aperto físico; reveja região, horários e dados"
+        ],
+        [
+          "Demanda global mais forte",
+          "Consumo, atividade industrial e transporte",
+          "Alta concentrada num corredor ou numa qualidade de óleo"
+        ],
+        [
+          "Mudança no custo de oportunidade do ouro",
+          "Juro real, dólar e reação do metal na mesma janela",
+          "Ouro resiste à alta do juro real; investigue outros compradores e fluxos"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Mantenha o tamanho da exposição separado da qualidade da análise. Um diagnóstico coerente pode estar errado ou já estar embutido no preço. Para avaliar o conjunto, escreva quanto cada posição depende da energia, do câmbio ou do juro real e onde duas posições compartilham o mesmo risco. Um fundo de petróleo em dólar e uma ação cuja receita também depende do petróleo podem reagir à mesma notícia, ainda que a carteira dê nomes diferentes aos dois investimentos."
+    },
+    {
+      "type": "heading",
+      "id": "caso-lobo",
+      "level": 2,
+      "text": "9. Estudo de caso: a manchete mexeu com o mundo ou com uma rota?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Numa manhã fictícia, o Lobo recebe três alertas em quinze minutos: o petróleo de entrega mais próxima sobe, o dólar avança contra a moeda usada no orçamento da empresa, e o ouro oscila entre alta e baixa. Um resumo apressado diria que todos os mercados anteciparam inflação. Em vez disso, o Lobo monta uma linha do tempo: a notícia sobre uma interrupção de transporte saiu primeiro; o ajuste no câmbio coincidiu com uma divulgação local; e a oscilação no ouro aconteceu antes de aparecer qualquer confirmação de atraso de cargas. A ordem dos eventos enfraquece a ideia de uma causa única."
+    },
+    {
+      "type": "paragraph",
+      "text": "A primeira hipótese é de aperto regional: o custo aumenta para compradores dependentes daquela rota, mas refinarias capazes de importar de outros lugares se adaptam. A segunda é de choque de oferta duradouro: outras rotas não compensam a perda e o aperto se espalha para vários tipos de petróleo. Para distinguir essas hipóteses, o Lobo compara os prêmios das cargas antes e depois do anúncio, verifica os vencimentos mais distantes e procura dados sobre a duração da interrupção. A velocidade de reação às manchetes não informa, por si, qual hipótese explica melhor os custos dos próximos meses."
+    },
+    {
+      "type": "paragraph",
+      "text": "O exercício termina no orçamento, não no gráfico. Imagine uma compra de 10 mil barris a US$ 80, com o dólar a R$ 5. O custo de referência equivale a R$ 4 milhões. Se o barril vai a US$ 88 e o câmbio a R$ 5,25, a nova cotação indica R$ 4,62 milhões antes de outros custos. A diferença de R$ 620 mil não mede o prejuízo da empresa: parte da compra pode ter sido contratada a preço fixo, e a operação pode repercutir no preço de venda. O valor serve para calcular o tamanho da exposição ainda não travada sob as hipóteses apresentadas."
+    },
+    {
+      "type": "paragraph",
+      "text": "Se, no mesmo exemplo, a empresa já fixou o câmbio de metade do desembolso futuro a R$ 5 por dólar e deixou a outra metade aberta, o preço médio de conversão fica em R$ 5,125, sem considerar o custo da proteção. Aos US$ 88 por barril, o desembolso seria de R$ 4,51 milhões. A exposição ao barril permanece: a proteção cambial reduz o efeito do dólar, mas não elimina a alta da matéria-prima. Empregar a mesma lógica para o ouro exige identificar primeiro o que se pretende proteger: poder de compra, risco de moeda ou perda de valor em uma carteira específica."
+    },
+    {
+      "type": "heading",
+      "id": "criterios-leitura",
+      "level": 2,
+      "text": "10. Antes de ligar os movimentos, teste sua hipótese"
     },
     {
       "type": "list",
       "ordered": true,
       "items": [
-        "Identifique se sua exposição é direta (futuros, ETFs, ações) ou indireta (índices, setores).",
-        "Avalie sensibilidade cambial de cada ativo.",
-        "Registre o motivo da posição — tese macro, hedge ou trade táctico."
+        "Fixe o intervalo e as referências: Brent à vista e futuro, por exemplo, não são a mesma série.",
+        "Compare o ativo em dólar e na moeda local para separar o efeito cambial.",
+        "Monte duas explicações concorrentes e indique qual dado distinguiria uma da outra, como estoques ou juros reais.",
+        "Confira a exposição do instrumento: um fundo que usa futuros, uma ação de petroleira e o barril físico não reagem necessariamente da mesma forma."
       ]
+    },
+    {
+      "type": "persona",
+      "persona": "lobo",
+      "title": "Leitura Lobo",
+      "text": "Escreva a hipótese em uma frase que possa ser testada: “Se a alta vier de falta de oferta e os estoques não compensarem, os contratos mais próximos podem subir mais que os distantes.” Se isso não acontecer, revise a explicação antes de aumentar a exposição."
     }
   ],
   "sources": [
-    { "label": "Banco Mundial — commodities", "url": "https://www.worldbank.org/en/research/commodity-markets" },
-    { "label": "BIS — mercados de câmbio", "url": "https://www.bis.org/statistics/xrusd.htm" }
+    {
+      "label": "BIS: pesquisa sobre os mercados de câmbio",
+      "url": "https://data.bis.org/topics/DER"
+    },
+    {
+      "label": "World Gold Council: fatores que influenciam o preço do ouro",
+      "url": "https://www.gold.org/goldhub/research/gold-outlook-2026"
+    },
+    {
+      "label": "EIA: fatores que influenciam o preço do petróleo",
+      "url": "https://www.eia.gov/finance/markets/crudeoil/"
+    },
+    {
+      "label": "Banco Mundial: séries históricas de commodities",
+      "url": "https://www.worldbank.org/en/research/commodity-markets"
+    },
+    {
+      "label": "Tesouro dos EUA: curva diária de juros reais",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_real_yield_curve"
+    },
+    {
+      "label": "ICE: especificações do futuro de Brent",
+      "url": "https://www.ice.com/products/219"
+    },
+    {
+      "label": "EIA: estoques e equilíbrio entre oferta e demanda",
+      "url": "https://www.eia.gov/finance/markets/crudeoil/balance.php"
+    }
   ],
   "faq": [
     {
-      "question": "Correlação garante proteção?",
-      "answer": "Não. Correlações mudam em crises. Diversificação exige limites de risco e rebalanceamento definidos com antecedência."
+      "question": "Ouro e dólar podem subir juntos?",
+      "answer": "Sim. Em uma fase de aversão ao risco, pode haver demanda simultânea por liquidez em dólar e por ouro. A relação depende do motivo do movimento e do período analisado."
+    },
+    {
+      "question": "Se o Brent subir 10%, a gasolina sobe 10%?",
+      "answer": "Não necessariamente. Câmbio, refino, distribuição, tributos, estoques e política de preços podem mudar a intensidade e o momento do repasse."
+    },
+    {
+      "question": "Uma correlação histórica garante proteção?",
+      "answer": "Não. As relações mudam entre regimes de mercado. Para avaliar uma proteção, defina a perda que quer reduzir e teste como ela se comportaria em cenários diferentes."
+    },
+    {
+      "question": "Backwardation prova falta de petróleo?",
+      "answer": "Não. Ela é compatível com maior valor atribuído à entrega próxima, mas precisa ser lida junto de estoques, disponibilidade física, local de entrega e calendário."
+    },
+    {
+      "question": "Trocar um futuro barato por um mais caro gera perda imediata?",
+      "answer": "A diferença entre os preços dos dois contratos não é uma perda instantânea equivalente. O retorno depende do preço e da exposição após a troca, da evolução de cada contrato, do caixa e dos custos."
+    },
+    {
+      "question": "Como comparar corretamente o Brent com o WTI?",
+      "answer": "Alinhe a data e a hora das cotações, use vencimentos equivalentes quando comparar futuros e lembre que cada referência tem especificações e condições de entrega próprias."
     }
   ]
 }

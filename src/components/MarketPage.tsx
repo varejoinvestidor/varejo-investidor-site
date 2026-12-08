@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { CurrencyPairMark, FinanceCardMark, FinanceCardScene, type FinanceMark } from "./FinanceCardVisual";
 import type { MarketAtlasSlug } from "./markets/MarketWorldAtlas";
 import { FaqEditorialHeading } from "./FaqEditorialArt";
 import { serializeJsonLd } from "../security/serializeJsonLd";
@@ -258,6 +259,8 @@ function ForexLibrarySections({
   const sections = content.sections;
   const isRtl = isRtlLocale(locale);
   const ui = forexUiLabels[locale] ?? forexUiLabels.en;
+  const factsArt = ["world", "volume", "time", "liquidity"] as const;
+  const levelsArt = ["formiga", "lobo", "harpia"] as const;
 
   return (
     <>
@@ -279,6 +282,7 @@ function ForexLibrarySections({
                   <p key={text}>{text}</p>
                 ))}
               </div>
+              <FinanceCardScene scene="forex" compact />
             </div>
           </motion.article>
 
@@ -292,7 +296,10 @@ function ForexLibrarySections({
                 viewport={{ once: true }}
                 className="border border-gold/[0.18] bg-white p-6 shadow-fine"
               >
-                <p className="text-xs font-bold text-gold">{String(index + 1).padStart(2, "0")}</p>
+                <div className="flex items-start justify-between gap-3">
+                  <FinanceCardMark kind={factsArt[index] ?? "world"} />
+                  <span aria-hidden="true" className="pt-1 text-xs font-bold text-gold">{String(index + 1).padStart(2, "0")}</span>
+                </div>
                 <p className="mt-4 font-serif text-2xl tracking-[-0.04em] text-paper">{card}</p>
               </motion.div>
             ))}
@@ -325,7 +332,8 @@ function ForexLibrarySections({
           <div className="grid gap-4 sm:grid-cols-2">
             {sections.pairs.map((pair) => (
               <article key={pair.pair} className="border border-gold/[0.16] bg-white p-5 transition hover:-translate-y-1 hover:border-gold/[0.5]">
-                <h3 className="font-serif text-3xl tracking-[-0.04em] text-paper">{pair.pair}</h3>
+                <CurrencyPairMark pair={pair.pair} />
+                <h3 className="mt-3 font-serif text-3xl tracking-[-0.04em] text-paper" dir="ltr">{pair.pair}</h3>
                 <p className="mt-3 text-sm leading-6 text-paper/[0.66]">{pair.text}</p>
               </article>
             ))}
@@ -336,9 +344,9 @@ function ForexLibrarySections({
       <section className="px-5 py-14 md:px-8 md:py-20">
         <div className="mx-auto grid max-w-7xl gap-5 lg:grid-cols-3">
           {[
-            { title: sections.pipsTitle, text: sections.pipsText, marker: "1.1000 -> 1.1001" },
-            { title: sections.lotTitle, text: sections.lotText, marker: "0.01 / 0.10 / 1.00" },
-            { title: sections.leverageTitle, text: sections.leverageText, marker: "US$ 1,000 x 1:100" },
+            { title: sections.pipsTitle, text: sections.pipsText, marker: "1.1000 → 1.1001", art: "pips" as FinanceMark },
+            { title: sections.lotTitle, text: sections.lotText, marker: "0.01 / 0.10 / 1.00", art: "lots" as FinanceMark },
+            { title: sections.leverageTitle, text: sections.leverageText, marker: "US$ 1,000 × 1:100", art: "risk" as FinanceMark },
           ].map((item) => (
             <motion.article
               key={item.title}
@@ -350,7 +358,10 @@ function ForexLibrarySections({
             >
               <div className="absolute inset-0 terminal-grid opacity-30" />
               <div className="relative">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold">{item.marker}</p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <FinanceCardMark kind={item.art} />
+                  <p dir="ltr" className="text-xs font-bold tracking-[0.08em] text-gold">{item.marker}</p>
+                </div>
                 <h3 className="mt-4 font-serif text-3xl tracking-[-0.04em]">{item.title}</h3>
                 <p className="mt-4 text-sm leading-7 text-paper/[0.66]">{item.text}</p>
                 {item.title === sections.leverageTitle ? (
@@ -369,9 +380,14 @@ function ForexLibrarySections({
             <h2 className="mt-4 font-serif text-4xl leading-none tracking-[-0.04em] md:text-6xl">{sections.lotTitle}</h2>
             <p className="mt-6 text-base leading-8 text-paper/[0.68]">{sections.examplesText}</p>
             <div className="mt-8 grid gap-3">
-              {sections.lotRows.map((row) => (
+              {sections.lotRows.map((row, index) => (
                 <div key={row.value} className="flex items-center justify-between border border-paper/[0.1] bg-white px-5 py-4">
-                  <span className="font-mono text-lg font-bold text-gold">{row.value}</span>
+                  <span className="inline-flex items-center gap-3">
+                    <span aria-hidden="true" className="flex h-5 shrink-0 items-end gap-0.5">
+                      {Array.from({ length: index + 1 }, (_, n) => <span key={n} className="w-1.5 rounded-t bg-gold/70" style={{ height: 8 + 4 * n }} />)}
+                    </span>
+                    <span dir="ltr" className="font-mono text-lg font-bold text-gold">{row.value}</span>
+                  </span>
                   <span className="text-sm font-semibold text-paper/[0.72]">{row.label}</span>
                 </div>
               ))}
@@ -409,7 +425,10 @@ function ForexLibrarySections({
             <div className="mt-7 grid gap-3 sm:grid-cols-2">
               {sections.mainPairs.map((pair) => (
                 <div key={pair.pair} className="border border-gold/[0.16] bg-white p-5">
-                  <p className="font-mono text-xl font-bold text-paper">{pair.pair}</p>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <CurrencyPairMark pair={pair.pair} />
+                    <p dir="ltr" className="font-mono text-xl font-bold text-paper">{pair.pair}</p>
+                  </div>
                   <p className="mt-2 text-sm leading-6 text-paper/[0.62]">{pair.text}</p>
                 </div>
               ))}
@@ -421,9 +440,7 @@ function ForexLibrarySections({
             <div className="mt-7 grid gap-3">
               {sections.sessions.map((session, index) => (
                 <div key={session} className="flex items-center gap-4 border border-paper/[0.1] bg-white p-5">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/[0.35] text-xs font-bold text-gold">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+                  <FinanceCardMark kind={index === 2 ? "world" : "time"} />
                   <span className="font-serif text-2xl tracking-[-0.04em]">{session}</span>
                 </div>
               ))}
@@ -436,11 +453,12 @@ function ForexLibrarySections({
         <div className="mx-auto max-w-7xl">
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold">{sections.levelsTitle}</p>
           <div className="mt-8 grid gap-5 lg:grid-cols-3">
-            {sections.levels.map((level) => (
+            {sections.levels.map((level, index) => (
               <article key={level.title} className="terminal-module relative overflow-hidden border border-gold/[0.2] bg-white p-7 shadow-fine transition hover:-translate-y-1 hover:border-gold/[0.55] md:p-8">
                 <div className="absolute inset-0 terminal-grid opacity-35" />
                 <div className="relative">
                   <h3 className="font-serif text-3xl tracking-[-0.04em]">{level.title}</h3>
+                  <FinanceCardScene scene={levelsArt[index] ?? "forex"} compact />
                   <ul className="mt-6 space-y-3">
                     {level.items.map((item) => (
                       <li key={item} className="flex gap-3 text-sm leading-6 text-paper/[0.72]">
