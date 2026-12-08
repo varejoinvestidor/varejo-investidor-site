@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { EditorialCardIllustration } from "../../src/components/EditorialCardIllustration";
 import { AdaptiveEditorialImage } from "../../src/components/AdaptiveEditorialImage";
 import {
   FreeChannelCTA,
@@ -404,6 +405,9 @@ const localizedAboutCopy = {
   },
 };
 
+const pillarArt = ["study", "analysis", "institutions", "allocation"] as const;
+const levelArt = ["formiga", "lobo", "strategy", "select"] as const;
+
 function InfoCard({ title, text, index }: { title: string; text: string; index: number }) {
   return (
     <motion.article
@@ -416,6 +420,7 @@ function InfoCard({ title, text, index }: { title: string; text: string; index: 
     >
       <div className="absolute inset-0 luxury-grid opacity-25" />
       <div className="relative">
+        <EditorialCardIllustration name={pillarArt[index] ?? "study"} compact />
         <h3 className="font-serif text-3xl leading-[1.04] tracking-[-0.04em]">{title}</h3>
         <p className="mt-3 text-sm leading-7 text-ink/[0.66]">{text}</p>
       </div>
@@ -462,16 +467,17 @@ export default function SobrePage() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="about-hero-visual relative mx-auto flex min-h-[24rem] w-full items-center justify-center sm:min-h-[32rem] lg:min-h-[44rem]"
+            className="about-hero-visual relative mx-auto flex w-full min-w-0 items-center justify-center"
           >
             <AdaptiveEditorialImage
               src="/banners/artes/home-harpia-v2.webp"
               alt="Personagens Formiga, Lobo e Harpia representando a estrutura global do Varejo Investidor"
-              width={1536}
-              height={1024}
+              width={1080}
+              height={720}
               priority
+              unoptimized
               sizes="(min-width: 1280px) 50vw, (min-width: 1024px) 48vw, 94vw"
-              className="hero-about-image about-hero-image relative z-10 h-auto w-full rounded-lg border border-black/10 object-contain object-center"
+              className="hero-about-image about-hero-image relative z-10 h-auto w-full object-contain object-center"
             />
           </motion.div>
         </div>
@@ -488,6 +494,7 @@ export default function SobrePage() {
         >
           <div>
             <h2 className="font-serif text-4xl leading-[1.05] tracking-[-0.04em] md:text-6xl">{copy.whatTitle}</h2>
+            <EditorialCardIllustration name="conversation" />
           </div>
           <div className="grid gap-5 text-lg leading-9 text-ink/[0.68]">
             {copy.whatParagraphs.map((paragraph) => (
@@ -533,6 +540,7 @@ export default function SobrePage() {
               <article key={level} className="relative overflow-hidden border border-gold/[0.2] bg-paper/[0.04] p-6 shadow-fine">
                 <div className="absolute inset-0 luxury-grid opacity-20" />
                 <div className="relative">
+                  <EditorialCardIllustration name={levelArt[index] ?? "strategy"} compact />
                   <h3 className="font-serif text-4xl tracking-[-0.05em] text-paper">{level}</h3>
                   <p className="mt-4 text-sm font-bold uppercase tracking-[0.13em] text-paper/[0.68]">{text}</p>
                 </div>
@@ -600,6 +608,7 @@ export default function SobrePage() {
               >
                 <div className="absolute right-5 top-5 h-20 w-20 rounded-full bg-gold/[0.08] blur-2xl" />
                 <div className="relative">
+                  <EditorialCardIllustration name={levelArt[index] ?? "strategy"} compact />
                   <h3 className="font-serif text-5xl tracking-[-0.05em]">{name}</h3>
                   <p className="mt-5 text-lg font-bold text-gold">{title}</p>
                   <p className="mt-3 leading-8 text-ink/[0.68]">{text}</p>
@@ -622,6 +631,7 @@ export default function SobrePage() {
             <div className="absolute inset-0 luxury-grid opacity-25" />
             <div className="relative">
               <h2 className="font-serif text-4xl leading-[1.05] tracking-[-0.04em] md:text-5xl">{copy.visionTitle}</h2>
+              <EditorialCardIllustration name="allocation" compact />
               <div className="mt-7 grid gap-4 text-base leading-8 text-ink/[0.68] md:text-lg">
                 {copy.visionParagraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
@@ -641,6 +651,7 @@ export default function SobrePage() {
             <div className="absolute inset-0 terminal-grid opacity-20" />
             <div className="relative">
               <h2 className="font-serif text-4xl leading-[1.05] tracking-[-0.04em] md:text-5xl">{copy.futureTitle}</h2>
+              <EditorialCardIllustration name="institutions" compact />
               <p className="mt-7 text-base leading-8 text-ink/[0.68] md:text-lg">{copy.futureText}</p>
               <div className="mt-7 flex flex-wrap gap-2">
                 {copy.futureIndicators.map((item) => (
@@ -668,6 +679,7 @@ export default function SobrePage() {
             <h2 className="mx-auto max-w-4xl text-balance font-serif text-4xl leading-[1.05] tracking-[-0.045em] md:text-7xl">
               {copy.finalTitle}
             </h2>
+            <EditorialCardIllustration name="home-journey" />
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-paper/[0.72]">{copy.finalText}</p>
             <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
               <a

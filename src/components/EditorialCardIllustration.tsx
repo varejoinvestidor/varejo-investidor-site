@@ -3,6 +3,8 @@ import Image from "next/image";
 const cardArt = (name: string) => [`/banners/cards/${name}.webp`, 360, 240] as const;
 
 const illustrations = {
+  formiga: ["/banners/faq/formiga.webp", 288, 192],
+  lobo: ["/banners/faq/lobo.webp", 288, 192],
   allocation: cardArt("allocation"),
   institutions: cardArt("institutions"),
   analysis: cardArt("analysis"),
