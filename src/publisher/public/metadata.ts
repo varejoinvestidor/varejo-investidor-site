@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { Locale } from "../../i18n";
 import { absoluteSiteUrl, SITE_NAME } from "../../config/site";
+import { socialImage } from "../../seo/socialImage";
 import { getPublisherHubCopy } from "./hubCopy";
 import type { PublicArticleDetail, PublicArticleSummary } from "./types";
 import { getPublisherHubPath } from "./paths";
@@ -23,6 +24,7 @@ export function publisherHubMetadataForLocale(language: string, _pageLocale: Loc
       url,
       type: "website",
       siteName: SITE_NAME,
+      images: [socialImage()],
     },
   };
 }
@@ -31,7 +33,7 @@ export function publisherArticleMetadata(article: PublicArticleDetail): Metadata
   const title = article.seo_title || article.title;
   const description = article.seo_description || article.excerpt || article.subtitle;
   const url = publisherArticleUrl(article.slug, article.language);
-  const images = article.cover_image ? [{ url: article.cover_image, alt: article.title }] : undefined;
+  const images = article.cover_image ? [{ url: article.cover_image, alt: article.title }] : [socialImage()];
 
   return {
     title: `${title} | ${SITE_NAME}`,
@@ -49,10 +51,10 @@ export function publisherArticleMetadata(article: PublicArticleDetail): Metadata
       siteName: SITE_NAME,
     },
     twitter: {
-      card: article.cover_image ? "summary_large_image" : "summary",
+      card: "summary_large_image",
       title,
       description,
-      images: article.cover_image ? [article.cover_image] : undefined,
+      images: images.map(({ url }) => url),
     },
   };
 }

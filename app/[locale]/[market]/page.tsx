@@ -241,7 +241,7 @@ export function generateMetadata({ params }: { params: { locale: string; market:
   if (!locale) return {};
   const slug = getMarketSlug(locale, params.market);
   if (!slug) return {};
-  return createMarketMetadata(slug);
+  return createMarketMetadata(slug, locale);
 }
 
 export default function LocalizedMarketPage({ params }: { params: { locale: string; market: string } }) {
