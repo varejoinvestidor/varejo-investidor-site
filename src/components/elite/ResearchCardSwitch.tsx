@@ -13,7 +13,7 @@ export function ResearchCardSwitch({ name, title, labels, children }: {
   const id = useId();
   const [selected, setSelected] = useState(0);
   return (
-    <div className={styles.switcher} data-research-card-switch={name}>
+    <div className={styles.switcher} data-research-card-switch={name} data-columns={cards.length}>
       <div role="group" aria-label={title} className={styles.selector}>
         {labels.map((label, index) => (
           <button key={index} type="button" aria-pressed={selected === index}
