@@ -12,6 +12,7 @@ import { DEFAULT_PARTNERS_PUBLIC, type PartnersPublicSettings } from "../../part
 import { INSTITUTIONAL_CHARACTER_ART } from "../../data/institutionalCharacterArt";
 import { PartnersFeatureArt } from "./PartnersFeatureArt";
 import { PartnerEditorialVisuals } from "./PartnerEditorialVisuals";
+import mobile from "./PartnersMobileLayout.module.css";
 import { PartnerForm } from "./PartnerForm";
 import { CommercialDonut, CommercialSimulator, EquitySimulator, PartnerFaq, exampleRows } from "./CommercialTools";
 
@@ -32,6 +33,13 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
   const products = partnersCopyFor(locale).products;
   const formCopy = partnersCopyFor(locale);
   const rows = exampleRows(locale, settings.affiliate, settings.leader, settings.house);
+  const commercialHeaders = ["Receita elegível","Afiliado","Líder","Varejo Investidor"];
+  const roleHeaders = ["Modalidade","Objetivo","Participação","Estrutura","Atuação"];
+  const roles = [
+    ["Formiga · Afiliado","Desenvolver clientes",`${settings.affiliate}% comercial`,"Comercial","Distribuição"],
+    ["Lobo · Líder","Desenvolver mercados",`${settings.leader}% da operação liderada`,"Comercial","Liderança"],
+    ["Harpia · Sócio","Desenvolver a organização",`Indireta, pela sociedade de ${settings.equity}%`,"Societária","Construção empresarial"],
+  ];
   const rate = (key: "affiliate" | "leader" | "equity") => (key === "affiliate" ? settings.affiliate : key === "leader" ? settings.leader : settings.equity);
 
   return (
@@ -92,7 +100,7 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
         </section>
 
         <section id="afiliados" className="border-t border-white/10 px-5 py-16 md:px-8">
-          <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="mx-auto grid max-w-6xl min-w-0 gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
             <div>
               <h2 className="font-serif text-4xl">{copy.affiliateTitle}</h2>
               <p className="mt-4 text-paper/70">{copy.affiliateText}</p>
@@ -131,27 +139,28 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
           </div>
         </section>
 
-        <section className="border-t border-white/10 px-5 py-16 md:px-8">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[280px_1fr]">
+        <section id="divisao-comercial" aria-labelledby="partners-commercial-title" className="scroll-mt-28 border-t border-white/10 px-5 py-16 md:px-8">
+          <div className={`mx-auto grid max-w-6xl items-center gap-6 lg:gap-10 ${mobile.commercialGrid}`}>
             <CommercialDonut affiliate={settings.affiliate} leader={settings.leader} house={settings.house} />
-            <div>
-              <h2 className="font-serif text-4xl">{copy.splitTitle}</h2>
+            <div className={mobile.copy}>
+              <h2 id="partners-commercial-title" className="font-serif text-4xl">{copy.splitTitle}</h2>
               <p className="mt-4 text-paper/70">{copy.splitSub}</p>
               <ul className="mt-6 space-y-3 text-sm leading-7">
                 <li>Afiliado {settings.affiliate}%. Distribuição, audiência e aquisição de clientes.</li>
                 <li>Líder {settings.leader}%. Coordenação e expansão da operação.</li>
                 <li>Varejo Investidor {settings.house}%. {copy.houseRole}</li>
               </ul>
-              <div className="mt-6 overflow-x-auto">
-                <table className="w-full min-w-[520px] text-left text-sm">
-                  <thead className="text-paper/50"><tr><th className="py-2">Receita elegível</th><th>Afiliado</th><th>Líder</th><th>Varejo Investidor</th></tr></thead>
-                  <tbody>
-                    {rows.map((row) => (
-                      <tr key={row.gross} className="border-t border-white/10"><td className="py-2">{row.gross}</td><td>{row.affiliate}</td><td>{row.leader}</td><td>{row.house}</td></tr>
-                    ))}
-                  </tbody>
+              <div className={`mt-6 ${mobile.desktopTable}`}>
+                <table className="text-left text-sm" aria-label="Exemplos de divisão comercial">
+                  <thead className="text-paper/65"><tr>{commercialHeaders.map((header)=><th scope="col" className="py-2" key={header}>{header}</th>)}</tr></thead>
+                  <tbody>{rows.map((row)=><tr key={row.gross} className="border-t border-white/10"><th scope="row" className="py-2 font-semibold">{row.gross}</th><td>{row.affiliate}</td><td>{row.leader}</td><td>{row.house}</td></tr>)}</tbody>
                 </table>
               </div>
+              <ul className={mobile.mobileList} aria-label="Exemplos de divisão comercial" data-partner-mobile-list="commercial">
+                {rows.map(row=><li key={row.gross}><small>{commercialHeaders[0]}</small><strong>{row.gross}</strong><dl>
+                  {[row.affiliate,row.leader,row.house].map((value,k)=><div key={commercialHeaders[k+1]}><dt>{commercialHeaders[k+1]}</dt><dd>{value}</dd></div>)}
+                </dl></li>)}
+              </ul>
             </div>
           </div>
           <div className="mx-auto max-w-6xl">
@@ -190,16 +199,18 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
         ) : null}
 
         <section className="border-t border-white/10 px-5 py-16 md:px-8">
-          <div className="mx-auto max-w-6xl overflow-x-auto">
-            <table className="w-full min-w-[680px] text-left text-sm">
-              <thead className="text-paper/50"><tr><th className="py-2">Modalidade</th><th>Objetivo</th><th>Participação</th><th>Estrutura</th><th>Atuação</th></tr></thead>
-              <tbody>
-                <tr className="border-t border-white/10"><td className="py-3">Formiga · Afiliado</td><td>Desenvolver clientes</td><td>{settings.affiliate}% comercial</td><td>Comercial</td><td>Distribuição</td></tr>
-                <tr className="border-t border-white/10"><td className="py-3">Lobo · Líder</td><td>Desenvolver mercados</td><td>{settings.leader}% da operação liderada</td><td>Comercial</td><td>Liderança</td></tr>
-                <tr className="border-t border-white/10"><td className="py-3">Harpia · Sócio</td><td>Desenvolver a organização</td><td>Indireta, pela sociedade de {settings.equity}%</td><td>Societária</td><td>Construção empresarial</td></tr>
-              </tbody>
-            </table>
-            <p className="mt-4 text-sm text-paper/60">{copy.compareLine}</p>
+          <div className={`mx-auto max-w-6xl ${mobile.wrap}`}>
+            <div className={mobile.desktopTable}>
+              <table className="text-left text-sm" aria-label="Modalidades no programa de parceiros">
+                <thead className="text-paper/65"><tr>{roleHeaders.map((header)=><th scope="col" className="py-2" key={header}>{header}</th>)}</tr></thead>
+                <tbody>{roles.map(([name,...details])=><tr key={name} className="border-t border-white/10"><th scope="row" className="py-3 font-semibold">{name}</th>{details.map((value,k)=><td key={roleHeaders[k+1]}>{value}</td>)}</tr>)}</tbody>
+              </table>
+            </div>
+            <ul className={mobile.mobileList} aria-label="Modalidades no programa de parceiros" data-partner-mobile-list="roles">
+              {roles.map(([name,...details])=><li key={name}><strong>{name}</strong><dl>
+                {details.map((value,k)=><div key={roleHeaders[k+1]}><dt>{roleHeaders[k+1]}</dt><dd>{value}</dd></div>)}
+              </dl></li>)}
+            </ul>            <p className="mt-4 text-sm text-paper/60">{copy.compareLine}</p>
           </div>
         </section>
 
