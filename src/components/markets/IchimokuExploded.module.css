@@ -1,0 +1,46 @@
+.section { --x-surface:#171e2b; --x-chart:#0f1724; --x-plane:#1f2a3e; --x-line:#4c5c75; --x-ink:#f5f6fc; --x-muted:#c7d3ed; --x-red:#ff8b9a; --x-blue:#83b8ff; --x-yellow:#f7d467; --x-up:#9edbb3; --x-down:#e4a298; background:var(--x-surface); border:1px solid var(--x-line); border-radius:.8rem; color:var(--x-ink); padding:clamp(.8rem,2.5vw,1.35rem); margin-block:1.1rem; min-width:0; }
+:global(html[data-site-theme="light"]) .section { --x-surface:#f8faff; --x-chart:#eef3fb; --x-plane:#e0eafa; --x-line:#91a5c1; --x-ink:#14213a; --x-muted:#394965; --x-red:#a51c39; --x-blue:#1c53ae; --x-yellow:#865800; --x-up:#245c3e; --x-down:#9e3f3b; }
+.header { display:flex; flex-wrap:wrap; gap:.6rem 1rem; align-items:end; justify-content:space-between; }
+.header h2 { color:var(--x-ink) !important; margin:.2rem 0 0; font-size:clamp(1.25rem,2.5vw,1.65rem); }
+.kicker { color:var(--x-blue) !important; font-weight:800; font-size:.74rem; letter-spacing:.09em; margin:0; }
+.section > p { color:var(--x-muted) !important; line-height:1.55; margin:.55rem 0 1rem; }
+.layout { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(12rem,1fr); align-items:start; gap:1rem; }
+.chart { margin:0; min-width:0; background:var(--x-chart); border:1px solid var(--x-line); border-radius:.55rem; padding:.25rem .45rem .65rem; }
+.diagram { display:block; width:100%; height:auto; max-width:36rem; margin-inline:auto; }
+.chart figcaption, .explain p { color:var(--x-muted); font-size:.83rem; line-height:1.5; margin:.25rem .25rem 0; }
+.plane { fill:var(--x-plane); stroke:var(--x-line); }
+.grid { fill:none; stroke:var(--x-line); stroke-width:.65; opacity:.58; }
+.now { fill:none; stroke:var(--x-muted); stroke-width:1; opacity:.65; stroke-dasharray:4 4; }
+.curve { fill:none; stroke:var(--layer); stroke-width:2.25; stroke-linecap:round; stroke-linejoin:round; }
+.dim { opacity:.32; }
+.tenkan,.spanA { --layer:var(--x-red); }
+.kijun,.spanB { --layer:var(--x-blue); }
+.chikou { --layer:var(--x-yellow); }
+.spanB .curve { stroke-dasharray:3.5 2; }
+.buy { fill:var(--x-red); opacity:.35; }
+.sell { fill:var(--x-blue); opacity:.35; }
+.cloudVeil { pointer-events:none; fill:var(--x-plane); opacity:.24; }
+.wick,.body { fill:none; stroke:var(--candle); stroke-linecap:round; }
+.wick { stroke-width:1; }
+.body { stroke-width:3.1; }
+.up { --candle:var(--x-up); }
+.down { --candle:var(--x-down); }
+.arrow { stroke:var(--x-muted); stroke-width:1.5; fill:none; }
+.arrowHead,.annotation { fill:var(--x-muted); }
+.annotation { font-size:11px; font-weight:780; }
+.number circle { fill:var(--x-chart); stroke:var(--layer); stroke-width:1.1; }
+.number text { fill:var(--x-ink); font-size:10px; font-weight:800; }
+.legend { display:grid; grid-template-columns:1fr; gap:.42rem; }
+.legend button,.toggle { border:1px solid var(--x-line); border-radius:.45rem; color:var(--x-ink); background:var(--x-chart); min-height:2.75rem; cursor:pointer; font:inherit; font-weight:700; }
+.legend button { display:grid; grid-template-columns:1.35rem minmax(0,1fr) auto; gap:.45rem; align-items:center; text-align:start; padding:.35rem .55rem; font-size:.88rem; }
+.toggle { padding:.35rem .7rem; font-size:.86rem; }
+.legend button[aria-pressed="true"] { border-color:var(--layer); box-shadow:inset 3px 0 var(--layer); }
+.toggle[aria-pressed="true"] { border-color:var(--x-blue); }
+.legend b { display:grid; place-items:center; border:1px solid var(--layer); color:var(--layer); border-radius:50%; inline-size:1.3rem; block-size:1.3rem; font-size:.74rem; }
+.legend small { color:var(--x-muted); font-variant-numeric:tabular-nums; }
+.legend button:focus-visible,.toggle:focus-visible { outline:2px solid var(--x-yellow); outline-offset:2px; }
+.explain { margin-top:.75rem; padding:.65rem .7rem; border-inline-start:3px solid var(--x-blue); background:var(--x-chart); }
+.explain strong { color:var(--x-ink) !important; }
+.explain p { margin-inline:0; }
+@media (max-width:650px) { .layout { grid-template-columns:1fr; } .legend { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:365px) { .legend { grid-template-columns:1fr; } }

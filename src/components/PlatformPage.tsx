@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { FreeChannelCTA, SiteChrome, SupportFooter } from "./SiteSections";
 import { getMarketLabel, type MarketSlug } from "../data/marketContent";
 import {
@@ -49,6 +50,9 @@ export function PlatformPage({ pageLocale, slug }: { pageLocale: Locale; slug: s
           <div className={s.wrap + " " + s.heroGrid}>
             <div>
               <a className={s.link} href={platformHubPath(locale)}>‹ {labels.eyebrow}</a>
+              <div className={s.platformLogo} data-platform-brand={platform}>
+                <Image src={`/brands/platforms/${platform}.png`} alt="" width={360} height={112} unoptimized />
+              </div>
               <h1 className={s.headline}>{content.label}</h1>
               <p className={s.lead} lang={isMt5 ? localeToHtmlLang(detailLocale) : editorLang}>
                 {isMt5 ? content.subtitle : editorial.use}
@@ -58,13 +62,19 @@ export function PlatformPage({ pageLocale, slug }: { pageLocale: Locale; slug: s
                 <a className={s.secondary} href="#roteiro" lang={editorLang}>{copy.demo}</a>
               </div>
             </div>
-            <aside className={s.callout} lang={editorLang} dir={copyDir}>
-              <p className={s.kicker}>{editorial.focus}</p>
-              <dl className={s.facts}>
-                <div><dt>{copy.best}</dt><dd>{editorial.use}</dd></div>
-                <div><dt>{copy.limits}</dt><dd>{editorial.caveat}</dd></div>
-              </dl>
-            </aside>
+            <div className={s.platformMedia}>
+              <figure className={s.platformScene} data-platform-illustration={platform}>
+                <Image src={`/banners/platforms/${platform}.webp`} alt="" width={690} height={460}
+                  sizes="(min-width: 1000px) 480px, (min-width: 780px) 42vw, 94vw" unoptimized />
+              </figure>
+              <aside className={s.callout} lang={editorLang} dir={copyDir}>
+                <p className={s.kicker}>{editorial.focus}</p>
+                <dl className={s.facts}>
+                  <div><dt>{copy.best}</dt><dd>{editorial.use}</dd></div>
+                  <div><dt>{copy.limits}</dt><dd>{editorial.caveat}</dd></div>
+                </dl>
+              </aside>
+            </div>
           </div>
         </section>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { IchimokuExploded } from "../../../src/components/markets/IchimokuExploded";
 import { EditorialCardIllustration, type CardIllustration } from "../../../src/components/EditorialCardIllustration";
 import { FaqEditorialHeading } from "../../../src/components/FaqEditorialArt";
 import { IchimokuCrossExample } from "../../../src/components/markets/IchimokuCrossExample";
@@ -61,7 +62,8 @@ export function IchimokuGuidePage() {
               <h1>{pt ? "Ichimoku: como ler a nuvem" : "Ichimoku: how to read the cloud"}</h1>
               <p className="vi-tools-intro">{pt ? "Aprenda a relacionar preço, tendência e equilíbrio sem transformar uma cor em uma ordem. Compare cenários e veja onde o indicador entra na metodologia do Varejo Investidor." : "Connect price, trend and equilibrium without treating a color as an order. Compare scenarios and see where the indicator fits in Varejo Investidor’s methodology."}</p>
               <nav className="vi-tools-actions" aria-label={pt ? "Nesta página" : "On this page"}>
-                <a className="vi-tools-button vi-tools-primary" href="#cenarios">{pt ? "Testar cenários 3D" : "Explore the 3D scenarios"}</a>
+                <a className="vi-tools-button vi-tools-primary" href="#arquitetura-ichimoku">{pt ? "Ver arquitetura 3D" : "See the 3D architecture"}</a>
+                <a className="vi-tools-button" href="#cenarios">{pt ? "Testar cenários 3D" : "Explore the 3D scenarios"}</a>
                 <a className="vi-tools-button" href="#cruzamentos">{pt ? "Entender os cruzamentos" : "Understand the crossovers"}</a>
                 <a className="vi-tools-button" href="#mercados">{pt ? "Comparar mercados" : "Compare markets"}</a>
                 <a className="vi-tools-button" href="#metodologia">{pt ? "Ver aplicação no Varejo" : "See how Varejo applies it"}</a>
@@ -96,6 +98,9 @@ export function IchimokuGuidePage() {
           <p className="vi-tools-kicker">9 · 26 · 52 · 26</p>
           <h2>{pt ? "As cinco partes do Ichimoku" : "The five parts of Ichimoku"}</h2>
           <p className="ichimoku-section-intro">{pt ? "Os números representam candles, não necessariamente dias. Num gráfico de 4 horas, 26 períodos são 26 candles de 4 horas." : "The numbers refer to candles, not necessarily days. On a four-hour chart, 26 periods means 26 four-hour candles."}</p>
+          <div id="arquitetura-ichimoku" className="scroll-mt-24">
+            <IchimokuExploded lang={lang} />
+          </div>
           <div className="vi-tools-grid ichimoku-grid">
             {data.components.map(({title,text},i) => <article className="vi-tools-panel vi-tools-card" key={title}><span className="vi-tools-icon" aria-hidden="true">{i+1}</span><h3>{title}</h3><p>{text}</p></article>)}
           </div>
