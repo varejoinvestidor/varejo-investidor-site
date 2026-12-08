@@ -2,8 +2,8 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { InstitutionLogoCard } from "../private/InstitutionLogoCard";
-import { brazilInstitutionBrands, globalInstitutionBrands } from "../../data/institutionBrands";
+import { InstitutionBrandGrid } from "./InstitutionBrandGrid";
+import { privateFaqChrome } from "../../private/faq/chrome";
 import { INSTITUTIONAL_CHARACTER_ART } from "../../data/institutionalCharacterArt";
 import { fadeUp } from "../SiteSections";
 
@@ -11,12 +11,11 @@ type Props = {
   eyebrow: string;
   title: string;
   text: string;
-  brazilLabel: string;
-  globalLabel: string;
+  locale: string;
 };
 
-/** Mesmo layout de instituições da página Private (BR + mundo). */
-export function InstitutionPartnersSection({ eyebrow, title, text, brazilLabel, globalLabel }: Props) {
+/** Use the same locale-specific catalog as Private. */
+export function InstitutionPartnersSection({ eyebrow, title, text, locale }: Props) {
   return (
     <section className="relative overflow-hidden border-b border-gold/[0.12] bg-ink px-5 py-16 text-paper md:px-8 md:py-20 lg:px-12 xl:px-16">
       <motion.div
@@ -40,23 +39,9 @@ export function InstitutionPartnersSection({ eyebrow, title, text, brazilLabel, 
           />
         </div>
 
-        <div className="mt-12 grid gap-8">
-          <div>
-            <p className="text-[10px] font-black uppercase tracking-[0.26em] text-paper/[0.5]">{brazilLabel}</p>
-            <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-5">
-              {brazilInstitutionBrands.map((brand) => (
-                <InstitutionLogoCard key={brand.name} brand={brand} />
-              ))}
-            </div>
-          </div>
-          <div>
-            <p className="text-[10px] font-black uppercase tracking-[0.26em] text-paper/[0.5]">{globalLabel}</p>
-            <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-6">
-              {globalInstitutionBrands.map((brand) => (
-                <InstitutionLogoCard key={brand.name} brand={brand} />
-              ))}
-            </div>
-          </div>
+        <div className="mt-12">
+          <InstitutionBrandGrid locale={locale} />
+          <p className="mt-6 text-xs leading-6 text-paper/70">{privateFaqChrome(locale).institutionNote}</p>
         </div>
       </motion.div>
     </section>

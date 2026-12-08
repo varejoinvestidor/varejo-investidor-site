@@ -5,10 +5,12 @@ import { SiteChrome, SupportFooter, useSiteLocale } from "../../../src/component
 import { GlobalCountryGlobe } from "../../../src/components/atlas/GlobalCountryGlobe";
 import { globalPanelIndicators, type GlobalPanelCountry, type GlobalPanelMetric, type GlobalPanelSnapshot } from "../../../src/data/globalCountryPanelTypes";
 import { localizedPath } from "../../../src/i18n/routing";
+import { GlobalPanelHistory } from "./GlobalPanelHistory";
+import { GlobalFiscalScale, GlobalPanelContext, GlobalPanelRanking } from "./GlobalPanelContext";
 import "./global-country-panel.css";
 
 type Lang = "pt" | "en";
-type Tab = "economy" | "fiscal" | "compare" | "sources";
+type Tab = "economy" | "people" | "fiscal" | "exterior" | "history" | "compare" | "ranking" | "sources";
 
 const sectionMetrics: Record<"economy" | "fiscal", GlobalPanelMetric[]> = {
   economy: ["gdp", "gdpGrowth", "population", "inflation", "unemployment"],
@@ -55,6 +57,7 @@ export function GlobalCountryPanel({ snapshot, initialCountry, initialLanguage }
   const pt = lang === "pt";
   const [selected, setSelected] = useState(initialCountry?.toUpperCase() || "BRA");
   const [peer, setPeer] = useState("USA");
+  const [historyCompare, setHistoryCompare] = useState(false);
   const [tab, setTab] = useState<Tab>("economy");
   const names = useMemo(() => new Intl.DisplayNames([lang], { type: "region" }), [lang]);
   const countries = useMemo(() => snapshot.countries.slice().sort((a, b) => nameOf(a, lang, names).localeCompare(nameOf(b, lang, names), lang)), [snapshot.countries, lang, names]);
@@ -70,8 +73,8 @@ export function GlobalCountryPanel({ snapshot, initialCountry, initialLanguage }
   const absent = pt ? "Sem dado na fonte" : "Not reported by source";
   const name = country ? nameOf(country, lang, names) : "";
   const tabs: [Tab,string][] = pt
-    ? [["economy","Economia"],["fiscal","Contas públicas"],["compare","Comparar"],["sources","Fontes"]]
-    : [["economy","Economy"],["fiscal","Public finances"],["compare","Compare"],["sources","Sources"]];
+    ? [["economy","Economia"],["people","Pessoas e serviços"],["fiscal","Contas públicas"],["exterior","Exterior"],["history","Histórico e gráficos"],["compare","Comparar"],["ranking","Ranking"],["sources","Fontes"]]
+    : [["economy","Economy"],["people","People and services"],["fiscal","Public finances"],["exterior","External trade"],["history","History and charts"],["compare","Compare"],["ranking","Ranking"],["sources","Sources"]];
 
   function choose(code: string) {
     if (!countries.some(c => c.code === code)) return;
@@ -110,6 +113,7 @@ export function GlobalCountryPanel({ snapshot, initialCountry, initialLanguage }
               </div>}
               <div className="vi-tools-actions">
                 <a className="vi-tools-button vi-tools-primary" href="#agora">{pt ? "Ver dados do país" : "View country data"}</a>
+                <a className="vi-tools-button" href="#agora" onClick={() => setTab("history")}>{pt ? "Explorar gráficos" : "Explore charts"}</a>
                 <a className="vi-tools-button" href="#agora" onClick={() => setTab("compare")}>{pt ? "Comparar países" : "Compare countries"}</a>
               </div>
             </div>
@@ -143,6 +147,23 @@ export function GlobalCountryPanel({ snapshot, initialCountry, initialLanguage }
               ))}
             </div>
             <div id="global-panel-detail">
+              {tab === "people" && <GlobalPanelContext country={country} lang={lang} mode="people" />}
+              {tab === "exterior" && <GlobalPanelContext country={country} lang={lang} mode="exterior" />}
+              {tab === "fiscal" && <GlobalFiscalScale country={country} lang={lang} />}
+              {tab === "ranking" && <GlobalPanelRanking countries={countries} selected={country.code} name={c=>nameOf(c,lang,names)} lang={lang} onSelect={choose} />}
+              {tab === "history" && <>
+                {comparator && <div className="vi-tools-panel global-panel-context-controls mb-4">
+                  <label className="global-panel-history-toggle"><input type="checkbox" checked={historyCompare} onChange={e=>setHistoryCompare(e.target.checked)} />{pt ? "Comparar a evolução com outro país" : "Compare trends with another country"}</label>
+                  {historyCompare && <div className="global-panel-country-pick">
+                    <label htmlFor="global-history-peer">{pt ? "País de comparação" : "Comparison country"}</label>
+                    <select id="global-history-peer" value={comparator.code} onChange={e=>setPeer(e.target.value)}>
+                      {options.filter(o=>o.code!==country.code).map(({code,name:option})=><option key={code} value={code}>{option}</option>)}
+                    </select>
+                  </div>}
+                </div>}
+                <GlobalPanelHistory country={{code:country.code,name}} peer={historyCompare&&comparator ? {code:comparator.code,name:nameOf(comparator,lang,names)} : undefined} lang={lang} />
+              </>}
+
               {(tab === "economy" || tab === "fiscal") && <div className="vi-tools-grid">
                 {sectionMetrics[tab].map(key => {
                   const obs = country.metrics[key];
@@ -183,7 +204,7 @@ export function GlobalCountryPanel({ snapshot, initialCountry, initialLanguage }
               </div>}
               {tab === "sources" && <div className="vi-tools-panel">
                 <h3>{pt ? "Fontes e metodologia" : "Sources and methodology"}</h3>
-                <p className="mt-3">{pt ? "Usamos o último valor disponível de cada série no Banco Mundial. As séries anuais são verificadas diariamente, mas só mudam quando a fonte publica ou revisa os números. A receita e os juros fiscais dependem do perímetro publicado. Não generalize para todo o setor público." : "We use the latest World Bank observation for each series. Annual series are checked daily but only change when the source publishes or revises a release. Fiscal coverage varies by country."}</p>
+                <p className="mt-3">{pt ? "Usamos o último valor disponível de cada série no Banco Mundial. As séries anuais são verificadas diariamente, mas só mudam quando a fonte publica ou revisa os números. A receita e os juros fiscais dependem do perímetro publicado. Não generalize para todo o setor público. Os gráficos históricos mostram dados anuais do Banco Mundial desde 2000, quando disponíveis. As abas de serviços e exterior mostram a última observação da série, sem imputar números nem inferir parceiros comerciais." : "We use the latest World Bank observation for each series. Annual series are checked daily but only change when the source publishes or revises a release. Fiscal coverage varies by country. Historical charts use World Bank annual series from 2000 where available. The services and external tabs use the latest observation without imputing missing values or identifying trade partners."}</p>
                 <div className="vi-tools-actions">
                   <a className="vi-tools-button" href="https://data.worldbank.org/" target="_blank" rel="noopener noreferrer">{pt ? "Banco Mundial ↗" : "World Bank ↗"}</a>
                   <a className="vi-tools-button" href={localizedPath("/ferramentas/calendario-economico", locale)}>{pt ? "Calendário econômico" : "Economic calendar"}</a>

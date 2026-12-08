@@ -13,6 +13,7 @@ import { isRtlLocale, isSupportedLocale, localeToHtmlLang, translations, type Lo
 import { persistLanguageChoice } from "../i18n/languageCatalog";
 import { localizedPath } from "../i18n/routing";
 import { getPlatformEditorial, platformHubPath, platformSources } from "./platforms/platformEditorial";
+import { CTraderDownloads } from "./platforms/CTraderDownloads";
 import s from "./platforms/platformEditorial.module.css";
 
 const relatedMarkets: MarketSlug[] = ["forex", "ouro", "petroleo", "commodities"];
@@ -53,7 +54,7 @@ export function PlatformPage({ pageLocale, slug }: { pageLocale: Locale; slug: s
                 {isMt5 ? content.subtitle : editorial.use}
               </p>
               <div className={s.actions}>
-                <a className={s.button} href={platformSources[content.slug]} target="_blank" rel="noopener noreferrer" lang={editorLang}>{copy.sources} ↗</a>
+                {content.slug === "ctrader" ? <a className={s.button} href="#downloads-ctrader" lang={locale === "pt" || locale === "es" ? locale : "en"}>{locale === "pt" ? "Baixar cTrader" : locale === "es" ? "Descargar cTrader" : "Download cTrader"}</a> : <a className={s.button} href={platformSources[content.slug]} target="_blank" rel="noopener noreferrer" lang={editorLang}>{copy.sources} ↗</a>}
                 <a className={s.secondary} href="#roteiro" lang={editorLang}>{copy.demo}</a>
               </div>
             </div>
@@ -66,6 +67,8 @@ export function PlatformPage({ pageLocale, slug }: { pageLocale: Locale; slug: s
             </aside>
           </div>
         </section>
+
+        {content.slug === "ctrader" && <CTraderDownloads locale={locale} />}
 
         <section id="roteiro" aria-labelledby="plataforma-roteiro" className={[s.wrap, s.section, s.anchor].join(" ")} lang={editorLang} dir={copyDir}>
           <h2 id="plataforma-roteiro" className={s.heading}>{copy.demo}</h2>

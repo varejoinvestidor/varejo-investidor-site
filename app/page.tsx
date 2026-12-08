@@ -2079,8 +2079,7 @@ export default function Home() {
         eyebrow={institutions.eyebrow}
         title={institutions.title}
         text={institutions.text}
-        brazilLabel={institutions.brazil}
-        globalLabel={institutions.global}
+        locale={locale}
       />
 
       <section className="home-global-account px-5 py-16 md:px-8 md:py-20 lg:px-12 xl:px-16">
