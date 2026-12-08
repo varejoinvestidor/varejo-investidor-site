@@ -1,5 +1,6 @@
 "use client";
 
+import { FaqEditorialHeading } from "./FaqEditorialArt";
 import { serializeJsonLd } from "../security/serializeJsonLd";
 import { motion } from "framer-motion";
 import { SiteChrome, SupportFooter, fadeUp, useSiteLocale } from "./SiteSections";
@@ -637,7 +638,9 @@ export function MarketPage({ slug }: { slug: MarketSlug }) {
 
         <section id={isFii ? "fii-perguntas" : undefined} className="market-fii-content scroll-mt-28 px-5 py-14 md:px-8 md:py-20">
           <div className="mx-auto max-w-7xl">
-            <h2 className="text-xs font-bold uppercase tracking-[0.3em] text-gold">{labels.faq}</h2>
+            <FaqEditorialHeading art="lobo">
+              <h2 className="text-xs font-bold uppercase tracking-[0.3em] text-gold">{labels.faq}</h2>
+            </FaqEditorialHeading>
             <div className="mt-8 grid gap-4 lg:grid-cols-3">
               {content.faqs.map((faq) => (
                 <article key={faq.question} className="border border-gold/[0.18] bg-white p-6">

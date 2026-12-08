@@ -1,5 +1,6 @@
 "use client";
 
+import { FaqEditorialHeading } from "../../FaqEditorialArt";
 import { useEffect, useState } from "react";
 import items from "./pt.json";
 import "./research-faq.css";
@@ -58,9 +59,11 @@ export function ResearchEliteFaq({ freeUrl, reportUrl }: { freeUrl: string; repo
   return (
     <section id="elite-faq" aria-labelledby="research-faq-title" lang="pt-BR" dir="ltr" className="research-faq">
       <div className="research-faq-wrap">
-        <p className="research-faq-label">Varejo Investidor · Research Elite</p>
-        <h2 id="research-faq-title">Perguntas frequentes</h2>
-        <p>Entenda o que o canal oferece, como os sinais funcionam e quais riscos considerar antes de tomar uma decisão.</p>
+        <FaqEditorialHeading art="elite">
+          <p className="research-faq-label">Varejo Investidor · Research Elite</p>
+          <h2 id="research-faq-title">Perguntas frequentes</h2>
+          <p>Entenda o que o canal oferece, como os sinais funcionam e quais riscos considerar antes de tomar uma decisão.</p>
+        </FaqEditorialHeading>
         <div className="research-faq-controls">
           <label htmlFor="research-faq-search">Buscar perguntas</label>
           <input id="research-faq-search" type="search" maxLength={120} value={search}

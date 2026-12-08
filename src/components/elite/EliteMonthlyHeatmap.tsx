@@ -1,5 +1,6 @@
 "use client";
 
+import styles from "./EliteReportCharts.module.css";
 import type { Locale } from "../../i18n";
 
 type HeatmapCell = {
@@ -41,7 +42,10 @@ export function EliteMonthlyHeatmap({
 
   function renderMonth(year: number, month: Date, monthIndex: number, compact: boolean) {
     const row = getCell(year, monthIndex);
-    const name = `${long.format(month)} ${year}: ${row ? `${number.format(row.signals)} ${signals}` : unavailable}`;
+    const tone = !row ? "missing" : row.pips > 0 ? "positive" : row.pips < 0 ? "negative" : "neutral";
+    const sign = row ? row.pips > 0 ? "+" : row.pips < 0 ? "−" : "" : "";
+    const trend = sign ? ` (${sign} pips)` : "";
+    const name = `${long.format(month)} ${year}: ${row ? `${number.format(row.signals)} ${signals}${trend}` : unavailable}`;
     const selected = year === selectedYear && monthIndex === selectedMonthIndex;
     const shared = compact
       ? "flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 px-0.5 py-1.5"
@@ -49,25 +53,20 @@ export function EliteMonthlyHeatmap({
     const value = row ? number.format(row.signals) : "—";
     const content = (
       <>
-        {compact ? <span className="max-w-full break-words text-[11px] font-bold leading-tight text-paper/70">{short.format(month)}</span> : null}
-        <span className="font-mono text-xs font-black tabular-nums">{value}</span>
+        {compact ? <span className="max-w-full break-words text-[11px] font-bold leading-tight text-[color:var(--chart-muted)]">{short.format(month)}</span> : null}
+        <span className="font-mono text-xs font-black tabular-nums">{sign ? <span aria-hidden="true">{sign} </span> : null}{value}</span>
       </>
     );
 
     if (!row) {
       return (
-        <span key={monthIndex} title={name} className={`${shared} rounded border border-paper/10 bg-paper/[0.02] text-paper/45`}>
+        <span key={monthIndex} title={name} className={`${shared} ${styles.monthCell}`} data-result-tone={tone}>
           {content}
           <span className="sr-only">{name}</span>
         </span>
       );
     }
 
-    const tone = row.pips > 0
-      ? "border-rise/35 bg-rise/14 text-rise"
-      : row.pips < 0
-        ? "border-fall/35 bg-fall/12 text-fall"
-        : "border-gold/25 bg-gold/10 text-gold";
     return (
       <button
         key={monthIndex}
@@ -76,7 +75,8 @@ export function EliteMonthlyHeatmap({
         aria-pressed={selected}
         title={name}
         onClick={() => onSelect(row)}
-        className={`${shared} rounded border text-center transition hover:brightness-110 aria-pressed:outline aria-pressed:outline-2 aria-pressed:outline-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold ${tone}`}
+        className={`${shared} ${styles.monthCell}`}
+        data-result-tone={tone}
       >
         {content}
       </button>
@@ -86,12 +86,12 @@ export function EliteMonthlyHeatmap({
   return (
     <div data-report-chart="monthly" className="min-w-0">
       <div className="min-w-0 2xl:hidden">
-        <label className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 text-xs font-bold text-paper/75">
+        <label className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 text-xs font-bold text-[color:var(--chart-text)]">
           {yearLabel}
           <select
             value={displayedYear}
             onChange={(event) => onYearSelect(Number(event.target.value))}
-            className="min-h-11 max-w-full rounded border border-gold/30 bg-ink px-3 py-2 font-mono text-sm font-black text-paper"
+            className={styles.yearSelect}
           >
             {years.map((year) => <option key={year} value={year}>{year}</option>)}
           </select>
@@ -104,13 +104,13 @@ export function EliteMonthlyHeatmap({
         <div className="grid grid-cols-[3.1rem_repeat(12,minmax(0,1fr))] gap-1">
           <span />
           {months.map((m, index) => (
-            <span key={index} title={long.format(m)} className="truncate text-center text-[9px] font-bold uppercase text-paper/65">
+            <span key={index} title={long.format(m)} className="truncate text-center text-[9px] font-bold uppercase text-[color:var(--chart-muted)]">
               {short.format(m)}
             </span>
           ))}
           {years.map((year) => (
             <div key={year} className="contents">
-              <span className="self-center font-mono text-xs font-black text-gold">{year}</span>
+              <span className="self-center font-mono text-xs font-black text-[color:var(--chart-text)]">{year}</span>
               {months.map((month, index) => renderMonth(year, month, index, false))}
             </div>
           ))}

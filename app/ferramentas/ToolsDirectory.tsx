@@ -1,5 +1,6 @@
 "use client";
 
+import { FaqEditorialHeading } from "../../src/components/FaqEditorialArt";
 import { SiteChrome, SupportFooter, useSiteLocale } from "../../src/components/SiteSections";
 import { isRtlLocale, localeToHtmlLang } from "../../src/i18n";
 import { localizedPath } from "../../src/i18n/routing";
@@ -52,7 +53,9 @@ export function ToolsDirectory() {
         </section>
         <section className="vi-tools-wrap vi-tools-section vi-tools-bottom" aria-labelledby="vi-tool-questions">
           <div>
-            <h2 id="vi-tool-questions">{c.faqTitle}</h2>
+            <FaqEditorialHeading art="lobo">
+              <h2 id="vi-tool-questions">{c.faqTitle}</h2>
+            </FaqEditorialHeading>
             {c.faq.map(([q, a]) => <details key={q} className="vi-tools-panel"><summary>{q}</summary><p>{a}</p></details>)}
           </div>
           <aside className="vi-tools-panel vi-tools-note"><h3>{c.events}</h3><p>{c.eventsText}</p><a className="vi-tools-button" href={path("/eventos")}>{c.events} <span aria-hidden="true">→</span></a></aside>

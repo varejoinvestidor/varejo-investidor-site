@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { EditorialCardIllustration } from "./EditorialCardIllustration";
 import type { Locale } from "../i18n";
 import { isRtlLocale } from "../i18n/locales";
 import { fxproButtonLabels, fxproLinks } from "../data/fxproLinks";
@@ -232,17 +233,10 @@ export function BrokerAccessBlock({ locale }: { locale: Locale }) {
             >
               <div className={card.tone === "forex" ? "absolute inset-0 luxury-grid opacity-40" : "absolute inset-0 signal-grid opacity-45"} />
               <div className="relative flex h-full flex-col">
-                <div
-                  className={`mb-6 grid h-14 w-14 place-items-center border font-mono text-2xl font-bold ${
-                    card.tone === "forex" ? "border-rise/[0.35] text-rise" : "border-gold/[0.45] text-gold"
-                  }`}
-                  aria-hidden="true"
-                >
-                  {card.symbol}
-                </div>
                 <p className={`text-xs font-bold uppercase tracking-[0.26em] ${card.tone === "forex" ? "text-rise" : "text-gold"}`}>
                   {card.label}
                 </p>
+                <EditorialCardIllustration name={card.tone === "forex" ? "broker-forex" : "broker-cripto"} />
                 <h3 className="mt-5 font-serif text-3xl leading-[1.04] tracking-[-0.04em] text-paper md:text-4xl">{card.title}</h3>
                 <p className="mt-5 flex-1 leading-8 text-paper/[0.66]">{card.text}</p>
                 <a

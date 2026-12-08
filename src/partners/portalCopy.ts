@@ -17,6 +17,9 @@ export type PortalCopy = {
   levelsNote: string;
   affiliateTitle: string;
   affiliateText: string;
+  affiliateAction: string;
+  affiliateRoles: { title: string; text: string }[];
+  affiliateExample: { title: string; text: string };
   leaderTitle: string;
   leaderText: string;
   leaderNote: string;
@@ -39,6 +42,7 @@ export type PortalCopy = {
   globalText: string;
   noPresence: string;
   stepsTitle: string;
+  steps: { title: string; text: string }[];
   finalTitle: string;
   finalText: string;
   finalLine: string;
@@ -63,7 +67,14 @@ const pt: PortalCopy = {
   pathsSub: "Escolha como deseja participar da construção do Varejo Investidor. Desenvolva sua operação comercial, lidere mercados ou contribua para a construção patrimonial da organização.",
   levelsNote: "Os personagens representam modalidades do Partners. Eles não alteram os níveis da formação educacional.",
   affiliateTitle: "Transforme sua capacidade de comunicação em uma operação comercial.",
-  affiliateText: "O afiliado conecta produtos e serviços a novos clientes. O Varejo Investidor desenvolve a infraestrutura. Você desenvolve a distribuição. A comissão é de 40% sobre vendas elegíveis atribuídas à sua operação.",
+  affiliateText: "O afiliado conduz o próprio marketing, constrói sua audiência, conquista novos clientes e faz a abordagem comercial. O Varejo Investidor fornece a estrutura para que essa operação funcione, sem exigir que o afiliado desenvolva produtos ou tecnologia do zero.",
+  affiliateAction: "Quero iniciar minha operação",
+  affiliateRoles: [
+    { title: "Você desenvolve o público", text: "Escolhe como atrair e engajar sua audiência, produz conteúdo e conversa com quem demonstra interesse nas ofertas aprovadas." },
+    { title: "O Varejo Investidor dá suporte à operação", text: "Fornece os produtos elegíveis, a infraestrutura comercial e formas aprovadas de rastrear vendas, além de materiais e orientação conforme disponibilidade." },
+    { title: "Vocês definem como expandir", text: "Conforme o acordo e as regras da marca, você pode adaptar o modelo dos canais gratuitos ao seu público e contribuir para a expansão em idiomas ou mercados aprovados." },
+  ],
+  affiliateExample: { title: "Exemplo: do conteúdo à venda", text: "Você pode publicar conteúdo sobre finanças, convidar sua audiência para um canal gratuito e, quando fizer sentido, apresentar uma oferta aprovada usando seu link. Criar o canal ou atrair inscritos não gera comissão por si só: só contam as vendas elegíveis atribuídas à sua operação, conforme o contrato." },
   leaderTitle: "Não desenvolva apenas uma audiência. Desenvolva um mercado.",
   leaderText: "O líder coordena equipes e uma operação comercial em um país, idioma, região ou mercado aprovado. A participação é de 20% sobre as vendas elegíveis da operação liderada.",
   leaderNote: "A liderança não é participação societária. A remuneração depende da atividade comercial efetiva, não do simples recrutamento.",
@@ -85,7 +96,14 @@ const pt: PortalCopy = {
   globalTitle: "Nossa tecnologia é global. Nossa distribuição é regional. Nossa ambição é compartilhada.",
   globalText: "Os idiomas abaixo são os idiomas do site. Um idioma disponível não significa operação comercial ativa naquele país.",
   noPresence: "Nenhum país está marcado como operação comercial ativa até o administrador habilitar o mercado.",
-  stepsTitle: "Sua participação começa com uma decisão.",
+  stepsTitle: "Como começar no Partners",
+  steps: [
+    { title: "Escolha sua modalidade", text: "Comece como afiliado se o seu foco é construir audiência e adquirir clientes." },
+    { title: "Apresente seu perfil", text: "Envie o formulário com sua experiência, canais, público e proposta de atuação." },
+    { title: "Passe pela avaliação", text: "O Varejo Investidor analisa o perfil, o mercado e o que faz sentido para a parceria." },
+    { title: "Formalize o acordo", text: "Se aprovado, alinhe os produtos, as regras de marca, a atribuição e as condições comerciais." },
+    { title: "Comece a operar", text: "Organize seu calendário, ative seus canais e acompanhe as vendas atribuídas pelo meio combinado." },
+  ],
   finalTitle: "O futuro não será construído por uma única pessoa.",
   finalText: "Será construído por pessoas capazes de conectar conhecimento, tecnologia, mercados e oportunidades. Você não precisa construir tudo sozinho.",
   finalLine: "Construa conosco.",
@@ -95,7 +113,7 @@ const pt: PortalCopy = {
     { q: "O que é o Varejo Investidor Partners?", a: "Uma infraestrutura de desenvolvimento comercial, liderança, expansão e, em trilha separada, participação societária." },
     { q: "Como funciona a comissão do afiliado?", a: "40% sobre vendas elegíveis atribuídas à operação do afiliado, conforme contrato e regras vigentes." },
     { q: "Como funciona a participação comercial do líder?", a: "20% sobre as vendas elegíveis da operação liderada. Não é participação societária." },
-    { q: "Qual é a diferença entre afiliado e líder?", a: "O afiliado desenvolve clientes. O líder desenvolve operações." },
+    { q: "Qual é a diferença entre afiliado e líder?", a: "O afiliado faz o marketing e a aquisição de clientes; o líder coordena equipes e desenvolve a operação comercial em um mercado aprovado." },
     { q: "Posso atuar em diferentes países?", a: "Somente nos mercados e condições aprovados." },
     { q: "Preciso possuir experiência no mercado financeiro?", a: "Não é um requisito universal. A avaliação considera a modalidade escolhida." },
     { q: "Como são atribuídas as vendas?", a: "Pela identificação comercial aprovada, como o link individual. Entrar em um canal não atribui uma venda." },
@@ -108,6 +126,8 @@ const pt: PortalCopy = {
     { q: "Qual é a diferença entre comissão e participação societária?", a: "A comissão remunera venda elegível. A participação societária é uma relação de propriedade indireta, sujeita a instrumento jurídico." },
     { q: "Como posso apresentar um projeto de escritório?", a: "Pelo formulário de expansão. A aprovação não cria um escritório existente." },
     { q: "Como funciona o programa de recompensas?", a: "Reconhecimento condicionado a metas, disponibilidade, elegibilidade e regulamento. Não é benefício garantido." },
+    { q: "O Partners fornece listas de contatos ou clientes prontos?", a: "Não. O afiliado constrói a própria audiência e é responsável por atrair e abordar seus potenciais clientes. A parceria oferece a estrutura para divulgar ofertas autorizadas e atribuir vendas elegíveis." },
+    { q: "Posso adaptar o modelo dos canais gratuitos?", a: "Sim, quando previsto no acordo. A adaptação ao público, idioma ou mercado deve respeitar as condições comerciais e as diretrizes de uso da marca." },
   ],
 };
 
@@ -115,7 +135,7 @@ const enFaq = [
   { q: "What is Varejo Investidor Partners?", a: "An infrastructure for commercial development, leadership, expansion, and, on a separate path, equity participation." },
   { q: "How does the affiliate commission work?", a: "40% of eligible sales attributed to the affiliate operation, under the contract and the current rules." },
   { q: "How does the leader’s commercial share work?", a: "20% of eligible sales from the operation led. It is not equity." },
-  { q: "What is the difference between affiliate and leader?", a: "The affiliate develops clients. The leader develops operations." },
+  { q: "What is the difference between affiliate and leader?", a: "The affiliate owns marketing and customer acquisition; the leader coordinates teams and develops the commercial operation in an approved market." },
   { q: "Can I work in different countries?", a: "Only in markets and conditions that are approved." },
   { q: "Do I need financial-market experience?", a: "It is not a universal requirement. Review depends on the path you choose." },
   { q: "How are sales attributed?", a: "By the approved commercial identification, such as an individual link. Joining a channel does not attribute a sale." },
@@ -128,6 +148,8 @@ const enFaq = [
   { q: "What is the difference between commission and equity?", a: "Commission pays eligible sales. Equity is an indirect ownership relation, subject to a legal instrument." },
   { q: "How can I propose an office?", a: "Through the expansion form. Approval does not create an existing office." },
   { q: "How does the rewards program work?", a: "Recognition depends on targets, availability, eligibility, and regulation. It is not a guaranteed benefit." },
+  { q: "Does Partners provide contact lists or ready-to-buy customers?", a: "No. Affiliates build their own audience and are responsible for attracting and contacting prospects. The partnership provides the infrastructure to promote approved offers and attribute eligible sales." },
+  { q: "Can I adapt the free-channel model?", a: "Yes, when allowed under the agreement. Any adaptation for a particular audience, language, or market must follow the commercial terms and brand guidelines." },
 ];
 
 const en: PortalCopy = {
@@ -147,7 +169,14 @@ const en: PortalCopy = {
   pathsSub: "Choose how you want to take part. Build a commercial operation, lead markets, or contribute to the organization’s equity construction.",
   levelsNote: "The characters represent Partners paths. They do not change the levels of the education program.",
   affiliateTitle: "Turn your ability to communicate into a commercial operation.",
-  affiliateText: "The affiliate connects products and services to new clients. Varejo Investidor builds the infrastructure. You build distribution. The commission is 40% of eligible sales attributed to your operation.",
+  affiliateText: "Affiliates run their own marketing, build their audience, acquire customers, and handle sales outreach. Varejo Investidor provides the infrastructure, so affiliates do not have to build products and technology from scratch.",
+  affiliateAction: "Start my affiliate application",
+  affiliateRoles: [
+    { title: "You build the audience", text: "Decide how to attract and engage your audience, create content, and follow up with people who show interest in approved offers." },
+    { title: "Varejo Investidor supports the operation", text: "Access eligible products, commercial infrastructure, and approved sales tracking, with materials and guidance when available." },
+    { title: "Agree on how to expand", text: "Subject to your agreement and brand rules, you may adapt the free-channel model for your audience and help expand the brand in approved languages or markets." },
+  ],
+  affiliateExample: { title: "Example: from content to sales", text: "Publish financial content, invite your audience to a free channel, and share an approved offer through your link when relevant. Starting a channel or attracting subscribers does not generate commission by itself; only eligible sales attributed to your operation count under your agreement." },
   leaderTitle: "Do not develop only an audience. Develop a market.",
   leaderText: "A leader coordinates teams and a commercial operation in an approved country, language, region, or market. The share is 20% of eligible sales from the operation led.",
   leaderNote: "Leadership is not equity. Compensation depends on real commercial activity, not on merely recruiting people.",
@@ -169,7 +198,14 @@ const en: PortalCopy = {
   globalTitle: "Our technology is global. Our distribution is regional. Our ambition is shared.",
   globalText: "The languages below are the site languages. A language on the site does not mean an active commercial operation in that country.",
   noPresence: "No country is marked as an active commercial operation until an administrator enables that market.",
-  stepsTitle: "Your participation starts with a decision.",
+  stepsTitle: "How to get started with Partners",
+  steps: [
+    { title: "Choose your path", text: "Start as an affiliate if you want to build an audience and acquire customers." },
+    { title: "Introduce yourself", text: "Apply with your experience, channels, audience, and proposal." },
+    { title: "Go through review", text: "Varejo Investidor reviews your profile, market, and proposed partnership." },
+    { title: "Formalize the agreement", text: "If approved, agree on products, brand rules, attribution, and commercial terms." },
+    { title: "Launch your operation", text: "Plan your content, activate your channels, and track sales attributed through the agreed method." },
+  ],
   finalTitle: "The future will not be built by one person.",
   finalText: "It will be built by people who can connect knowledge, technology, markets, and opportunity. You do not have to build everything alone.",
   finalLine: "Build with us.",
@@ -192,7 +228,7 @@ const es: PortalCopy = {
   ambitionText: "Nuestra ambición para 2040 es contribuir a que US$ 1 billón de patrimonio de clientes esté conectado al ecosistema, mediante seguimiento, orientación o gestión debidamente autorizados. Es una ambición institucional de largo plazo. No es patrimonio administrado hoy ni una garantía de resultados.",
   pathsTitle: "Responsabilidades distintas. Una visión compartida.",
   affiliateTitle: "Convierta su capacidad de comunicación en una operación comercial.",
-  affiliateText: "El afiliado conecta productos y servicios con nuevos clientes. La comisión es del 40% sobre ventas elegibles atribuidas a su operación.",
+  affiliateText: "El afiliado gestiona su propio marketing, construye su audiencia y se encarga de captar y contactar a los clientes, mientras Varejo Investidor aporta la infraestructura.",
   leaderTitle: "No desarrolle solo una audiencia. Desarrolle un mercado.",
   leaderText: "El líder coordina equipos y una operación comercial aprobada. La participación es del 20% sobre las ventas elegibles de la operación liderada.",
   leaderNote: "El liderazgo no es participación societaria. La remuneración depende de la actividad comercial efectiva, no del simple reclutamiento.",

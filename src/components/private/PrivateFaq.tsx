@@ -1,5 +1,6 @@
 "use client";
 
+import { FaqEditorialHeading } from "../FaqEditorialArt";
 import { serializeJsonLd } from "../../security/serializeJsonLd";
 import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { PRIVATE_FAQ_CATEGORIES, type PrivateFaqCategoryId, type PrivateFaqItem } from "../../private/faq/catalog";
@@ -128,10 +129,12 @@ export function PrivateFaq({ locale, contactUrl }: { locale: string; contactUrl:
     <section id="perguntas-frequentes" className="private-faq border-y border-white/10 bg-[#070807] px-5 py-16 text-[#f4f1ea] md:px-8 md:py-24">
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-14">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <p className="private-faq-accent text-[11px] font-bold uppercase tracking-[0.22em] text-[#3dce8a]">{chrome.kicker}</p>
-          <h2 className="mt-4 font-serif text-4xl leading-[1.05] tracking-[-0.03em] md:text-5xl">{chrome.title}</h2>
-          <p className="mt-4 font-serif text-2xl leading-snug text-white/80">{chrome.subtitle}</p>
-          <p className="mt-4 max-w-xl text-sm leading-7 text-white/65">{chrome.description}</p>
+          <FaqEditorialHeading art="private">
+            <p className="private-faq-accent text-[11px] font-bold uppercase tracking-[0.22em] text-[#3dce8a]">{chrome.kicker}</p>
+            <h2 className="mt-4 font-serif text-4xl leading-[1.05] tracking-[-0.03em] md:text-5xl">{chrome.title}</h2>
+            <p className="mt-4 font-serif text-2xl leading-snug text-white/80">{chrome.subtitle}</p>
+            <p className="mt-4 max-w-xl text-sm leading-7 text-white/65">{chrome.description}</p>
+          </FaqEditorialHeading>
           <ul className="mt-8 space-y-2 text-sm text-white/75">
             {chrome.indicators.map((item) => (
               <li key={item} className="border border-white/10 px-3 py-2">{item}</li>

@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { AdaptiveEditorialImage } from "../src/components/AdaptiveEditorialImage";
 import Image from "next/image";
+import { EditorialCardIllustration } from "../src/components/EditorialCardIllustration";
 import { FormigaChannelBanner } from "../src/components/banners/FormigaChannelBanner";
 import { InstitutionPartnersSection } from "../src/components/institutions/InstitutionPartnersSection";
 import { INSTITUTIONAL_CHARACTER_ART } from "../src/data/institutionalCharacterArt";
@@ -1834,6 +1835,9 @@ export default function Home() {
             <h2 className="mt-5 text-balance font-serif text-4xl leading-[1.04] tracking-[-0.04em] md:text-6xl">
               {copy.intro.title}
             </h2>
+            <div data-home-editorial="intro">
+              <EditorialCardIllustration name="study" />
+            </div>
             <div className="home-stats mt-9 grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
               {introStats.map((stat) => (
                 <div key={stat} className="strategic-stat border-l-2 border-gold/[0.68] bg-paper px-4 py-4 shadow-fine">
@@ -1855,10 +1859,15 @@ export default function Home() {
 
       <section className="border-b border-gold/[0.12] bg-paper px-5 py-16 md:px-8 md:py-20 lg:px-12 xl:px-16">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }} variants={fadeUp} className="mx-auto max-w-[1280px]">
-          <div className="max-w-4xl">
-            <p className="text-xs font-black uppercase tracking-[0.34em] text-gold">{authority.eyebrow}</p>
-            <h2 className="mt-4 font-serif text-4xl leading-[1.04] tracking-[-0.04em] md:text-6xl">{authority.title}</h2>
-            <p className="mt-5 max-w-3xl text-base leading-8 text-ink/[0.68] md:text-lg">{authority.text}</p>
+          <div className="grid items-center gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.45fr)]">
+            <div>
+              <p className="text-xs font-black uppercase tracking-[0.34em] text-gold">{authority.eyebrow}</p>
+              <h2 className="mt-4 font-serif text-4xl leading-[1.04] tracking-[-0.04em] md:text-6xl">{authority.title}</h2>
+              <p className="mt-5 max-w-3xl text-base leading-8 text-ink/[0.68] md:text-lg">{authority.text}</p>
+            </div>
+            <div data-home-editorial="authority">
+              <EditorialCardIllustration name="institutions" />
+            </div>
           </div>
           <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
             {authority.cards.map((card) => (
@@ -2093,16 +2102,7 @@ export default function Home() {
                 <div className="mb-4">
                   <p className="text-xs font-bold uppercase tracking-[0.28em] text-gold">{account.fxproLabel}</p>
                 </div>
-                <Image
-                  src="/banners/artes/corretora-forex-harpia-v1.webp"
-                  data-broker-art="forex"
-                  alt=""
-                  width={600}
-                  height={400}
-                  unoptimized
-                  loading="lazy"
-                  className="mx-auto mb-5 block h-auto max-h-44 w-full max-w-[26rem] object-contain md:max-h-52"
-                />
+                <EditorialCardIllustration name="broker-forex" />
                 <div className="flex flex-1 flex-col">
                   <h3 className="font-serif text-3xl leading-[1.05] tracking-[-0.035em] md:text-4xl">{account.fxproTitle}</h3>
                   <p className="mt-5 max-w-xl flex-1 leading-8 text-ink/[0.64]">{account.fxproText}</p>
@@ -2119,16 +2119,7 @@ export default function Home() {
                 <div className="mb-4">
                   <p className="text-xs font-bold uppercase tracking-[0.28em] text-gold">{account.binanceLabel}</p>
                 </div>
-                <Image
-                  src="/banners/artes/corretora-cripto-harpia-v1.webp"
-                  data-broker-art="cripto"
-                  alt=""
-                  width={600}
-                  height={400}
-                  unoptimized
-                  loading="lazy"
-                  className="mx-auto mb-5 block h-auto max-h-44 w-full max-w-[26rem] object-contain md:max-h-52"
-                />
+                <EditorialCardIllustration name="broker-cripto" />
                 <div className="flex flex-1 flex-col">
                   <h3 className="font-serif text-3xl leading-[1.05] tracking-[-0.035em] md:text-4xl">{account.binanceTitle}</h3>
                   <p className="mt-5 max-w-xl flex-1 leading-8 text-ink/[0.64]">{account.binanceText}</p>
@@ -2182,6 +2173,7 @@ export default function Home() {
           <div className="absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-gold/[0.1] blur-3xl" />
           <div className="relative">
             <p className="text-xs font-bold uppercase tracking-[0.38em] text-gold">Varejo Investidor</p>
+            <EditorialCardIllustration name="home-journey" />
             <h2 className="mx-auto mt-6 max-w-4xl text-balance font-serif text-4xl leading-[1.05] tracking-[-0.045em] md:text-7xl">
               {copy.final.title}
             </h2>

@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { AdaptiveEditorialImage } from "../AdaptiveEditorialImage";
 import { SiteChrome, SupportFooter, useSiteLocale } from "../SiteSections";
 import { LANGUAGE_CATALOG } from "../../i18n/languageCatalog";
 import { isRtlLocale } from "../../i18n/locales";
@@ -10,6 +9,7 @@ import { partnersCopyFor } from "../../partners/copy";
 import { portalCopy } from "../../partners/portalCopy";
 import { DEFAULT_PARTNERS_PUBLIC, type PartnersPublicSettings } from "../../partners/publicSettings";
 import { INSTITUTIONAL_CHARACTER_ART } from "../../data/institutionalCharacterArt";
+import { PartnerEditorialVisuals } from "./PartnerEditorialVisuals";
 import { PartnerForm } from "./PartnerForm";
 import { CommercialDonut, CommercialSimulator, EquitySimulator, PartnerFaq, exampleRows } from "./CommercialTools";
 
@@ -51,15 +51,7 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
                 <li>{copy.markets}</li>
               </ul>
             </div>
-            <div className="partners-visual-card min-w-0">
-              <AdaptiveEditorialImage
-                {...INSTITUTIONAL_CHARACTER_ART.study}
-                alt="Formiga, Lobo e Harpia em uma reunião"
-                priority
-                unoptimized
-                className="mx-auto h-auto w-auto max-w-full object-contain object-center"
-              />
-            </div>
+            <PartnerEditorialVisuals locale={locale} area="hero" />
           </div>
         </section>
 
@@ -97,11 +89,25 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
             <div>
               <h2 className="font-serif text-4xl">{copy.affiliateTitle}</h2>
               <p className="mt-4 text-paper/70">{copy.affiliateText}</p>
-              <a href="#form-afiliado" className={`${btn} mt-8`}>Quero iniciar minha operação</a>
+              <a href="#form-afiliado" className={`${btn} mt-8`}>{copy.affiliateAction}</a>
             </div>
-            <ul className="space-y-2 text-sm leading-7 text-paper/75">
-              {["Comissão sobre vendas elegíveis.", "Links individuais.", "Materiais e campanhas disponíveis.", "Orientação comercial e suporte da liderança.", "Acompanhamento e reconhecimento, conforme regulamento."].map((item) => <li key={item}>{item}</li>)}
-            </ul>
+            <div>
+              <ul className="space-y-5 text-sm leading-7 text-paper/75">
+                {copy.affiliateRoles.map((item) => (
+                  <li key={item.title}>
+                    <p className="font-bold text-paper">{item.title}</p>
+                    <p>{item.text}</p>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6 border border-white/10 p-5">
+                <h3 className="font-serif text-xl">{copy.affiliateExample.title}</h3>
+                <p className="mt-2 text-sm leading-7 text-paper/75">{copy.affiliateExample.text}</p>
+              </div>
+            </div>
+          </div>
+          <div className="mx-auto mt-8 max-w-6xl">
+            <PartnerEditorialVisuals locale={locale} area="affiliate" />
           </div>
         </section>
 
@@ -182,6 +188,7 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
               {products.map((product) => (
                 <article key={product.title} className="border border-white/10 p-5">
                   <h3 className="font-serif text-2xl">{product.title}</h3>
+                  <PartnerEditorialVisuals locale={locale} area="product" productHref={product.href} />
                   <p className="mt-3 text-sm leading-7 text-paper/70">{product.text}</p>
                   <p className="mt-3 text-sm text-paper">{product.price}</p>
                   <a href={localizedPath(product.href, locale)} className="mt-4 inline-flex text-xs font-bold uppercase tracking-[0.14em] text-[#3dce8a]">{product.cta}</a>
@@ -213,6 +220,9 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
           <div className="mx-auto max-w-6xl">
             <h2 className="font-serif text-4xl">{copy.globalTitle}</h2>
             <p className="mt-4 max-w-3xl text-paper/70">{copy.globalText}</p>
+            <div className="mt-8">
+              <PartnerEditorialVisuals locale={locale} area="expansion" />
+            </div>
             <ul className="mt-6 flex flex-wrap gap-2">
               {LANGUAGE_CATALOG.map((lang) => (
                 <li key={lang.locale} className="border border-white/10 px-3 py-2 text-xs">{lang.nativeName}</li>
@@ -229,13 +239,17 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
         </section>
 
         <section className="border-t border-white/10 px-5 py-16 md:px-8">
-          <div className="mx-auto grid max-w-6xl gap-4 md:grid-cols-5">
-            {["Escolha sua modalidade", "Apresente seu perfil", "Avaliação", "Formalização", "Desenvolvimento"].map((step, index) => (
-              <article key={step} className="border border-white/10 p-4">
-                <p className="text-[11px] text-[#3dce8a]">0{index + 1}</p>
-                <h3 className="mt-2 font-serif text-xl">{step}</h3>
-              </article>
-            ))}
+          <div className="mx-auto max-w-6xl">
+            <h2 className="font-serif text-4xl">{copy.stepsTitle}</h2>
+            <ol className="mt-8 grid gap-4 md:grid-cols-5">
+              {copy.steps.map((step, index) => (
+                <li key={step.title} className="border border-white/10 p-4">
+                  <p className="text-[11px] text-[#3dce8a]">0{index + 1}</p>
+                  <h3 className="mt-2 font-serif text-xl">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-paper/70">{step.text}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
