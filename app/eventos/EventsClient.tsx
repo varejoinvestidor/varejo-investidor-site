@@ -9,6 +9,7 @@ import {
   useSiteLocale,
 } from "../../src/components/SiteSections";
 import { type Locale } from "../../src/i18n";
+import eventLight from "./eventsLight.module.css";
 import { EditorialCardIllustration, type CardIllustration } from "../../src/components/EditorialCardIllustration";
 
 type EventCopy = {
@@ -768,7 +769,7 @@ export default function EventsClient() {
             <div data-event-art="hero"><EditorialCardIllustration name="home-journey" /></div>
             <div className="mt-5 grid gap-3">
               {copy.sideItems.map((item, index) => (
-                <div key={item} className="flex items-center gap-3 border border-gold/10 bg-ink/70 px-4 py-3">
+                <div key={item} data-event-side-topic="" className={`${eventLight.sideRow} flex items-center gap-3 border border-gold/10 bg-ink/70 px-4 py-3`}>
                   <span className="text-xs font-black text-gold">{String(index + 1).padStart(2, "0")}</span>
                   <span className="text-sm font-bold text-paper/78">{item}</span>
                 </div>
@@ -805,7 +806,7 @@ export default function EventsClient() {
                 <div data-event-art="track"><EditorialCardIllustration name={trackArt[index] ?? "home-journey"} compact /></div>
                 <p className="mt-4 text-sm leading-7 text-paper/68">{track.text}</p>
                 <div className="mt-5 flex flex-wrap gap-2">
-                  {track.pillars.map((pillar) => <span key={pillar} className="border border-gold/14 bg-ink/70 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-paper/62">{pillar}</span>)}
+                  {track.pillars.map((pillar) => <span key={pillar} data-track={["formiga","lobo","harpia"][index]} className={`${eventLight.trackPill} border border-gold/14 bg-ink/70 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-paper/62`}>{pillar}</span>)}
                 </div>
               </div>
             ))}

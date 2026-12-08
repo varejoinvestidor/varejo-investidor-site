@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import { SiteChrome, SupportFooter, useSiteLocale } from "../../../src/components/SiteSections";
 import { GlobalCountryGlobe } from "../../../src/components/atlas/GlobalCountryGlobe";
 import { globalPanelIndicators, type GlobalPanelCountry, type GlobalPanelMetric, type GlobalPanelSnapshot } from "../../../src/data/globalCountryPanelTypes";
@@ -59,6 +59,27 @@ export function GlobalCountryPanel({ snapshot, initialCountry, initialLanguage }
   const [peer, setPeer] = useState("USA");
   const [historyCompare, setHistoryCompare] = useState(false);
   const [tab, setTab] = useState<Tab>("economy");
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const compact = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setWide(compact.matches);
+    const reflectHash = () => {
+      const key = window.location.hash.replace(/^#global-/, "");
+      if (["economy","people","fiscal","exterior","history","compare","ranking","sources"].includes(key)) setTab(key as Tab);
+    };
+    sync();
+    reflectHash();
+    compact.addEventListener("change", sync);
+    window.addEventListener("hashchange", reflectHash);
+    return () => { compact.removeEventListener("change", sync); window.removeEventListener("hashchange", reflectHash); };
+  }, []);
+  function jumpPanel(event: MouseEvent<HTMLAnchorElement>, panel: Tab) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    setTab(panel);
+    window.history.replaceState(window.history.state, "", `#global-${panel}`);
+    requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(`global-${panel}`)?.scrollIntoView({block:"start"})));
+  }
   const names = useMemo(() => new Intl.DisplayNames([lang], { type: "region" }), [lang]);
   const countries = useMemo(() => snapshot.countries.slice().sort((a, b) => nameOf(a, lang, names).localeCompare(nameOf(b, lang, names), lang)), [snapshot.countries, lang, names]);
   const options = useMemo(() => countries.map((c) => ({ code: c.code, name: nameOf(c, lang, names) })), [countries, lang, names]);
@@ -89,9 +110,9 @@ export function GlobalCountryPanel({ snapshot, initialCountry, initialLanguage }
   const interest = country?.metrics.interestLocal;
   const taxesSameYear = gdp && tax && gdp.year === tax.year;
   const averages = country ? [
-    { label: pt ? "Produção por dia" : "Output per day", value: gdp ? amount(gdp.value / 365, "usd", country, lang) : absent, year: gdp?.year, href: indicatorUrl("gdp", country.code) },
-    { label: pt ? "Tributos por dia" : "Tax revenue per day", value: taxesSameYear ? amount(gdp.value * tax.value / 100 / 365, "usd", country, lang) : absent, year: taxesSameYear ? tax.year : undefined, href: indicatorUrl("taxShare", country.code) },
-    { label: pt ? "Juros públicos por dia" : "Public interest per day", value: interest ? amount(interest.value / 365, "local", country, lang) : absent, year: interest?.year, href: indicatorUrl("interestLocal", country.code) },
+    { label: pt ? "Produção por dia" : "Output per day", value: gdp ? amount(gdp.value / 365, "usd", country, lang) : absent, year: gdp?.year, href: indicatorUrl("gdp", country.code), daily: true },
+    { label: taxesSameYear ? (pt ? "Tributos por dia" : "Tax revenue per day") : (pt ? "Receita tributária (% do PIB)" : "Tax revenue (% of GDP)"), value: taxesSameYear ? amount(gdp.value * tax.value / 100 / 365, "usd", country, lang) : tax ? amount(tax.value, "pct", country, lang) : absent, year: tax?.year, href: indicatorUrl("taxShare", country.code), daily: !!taxesSameYear },
+    { label: pt ? "Juros públicos por dia" : "Public interest per day", value: interest ? amount(interest.value / 365, "local", country, lang) : absent, year: interest?.year, href: indicatorUrl("interestLocal", country.code), daily: true },
   ] : [];
 
   return (
@@ -113,8 +134,8 @@ export function GlobalCountryPanel({ snapshot, initialCountry, initialLanguage }
               </div>}
               <div className="vi-tools-actions">
                 <a className="vi-tools-button vi-tools-primary" href="#agora">{pt ? "Ver dados do país" : "View country data"}</a>
-                <a className="vi-tools-button" href="#agora" onClick={() => setTab("history")}>{pt ? "Explorar gráficos" : "Explore charts"}</a>
-                <a className="vi-tools-button" href="#agora" onClick={() => setTab("compare")}>{pt ? "Comparar países" : "Compare countries"}</a>
+                <a className="vi-tools-button" href="#global-history" onClick={e=>jumpPanel(e,"history")}>{pt ? "Explorar gráficos" : "Explore charts"}</a>
+                <a className="vi-tools-button" href="#global-compare" onClick={e=>jumpPanel(e,"compare")}>{pt ? "Comparar países" : "Compare countries"}</a>
               </div>
             </div>
             <GlobalCountryGlobe country={country?.code ?? "BRA"} availableCodes={codes} onCountryChange={choose} lang={lang} />
@@ -134,24 +155,32 @@ export function GlobalCountryPanel({ snapshot, initialCountry, initialLanguage }
           </div>
           {country ? <>
             <div className="vi-tools-grid global-panel-averages">
-              {averages.map(({label,value,year,href}) => <article className="vi-tools-panel vi-tools-card" key={label}>
+              {averages.map(({label,value,year,href,daily}) => <article className="vi-tools-panel vi-tools-card" key={label}>
                 <h3>{label}</h3><strong className="global-panel-value">{value}</strong>
-                <p>{year ? `${pt ? "Média estimada" : "Estimated average"} · ${year}` : (pt ? "Séries compatíveis não disponíveis." : "Compatible series are unavailable.")}</p>
+                <p>{year ? `${daily ? (pt ? "Média estimada" : "Estimated average") : (pt ? "Referência" : "Reference year")} · ${year}` : (pt ? "Série sem observação disponível." : "No observation available for this series.")}</p>
                 <a href={href} className="global-panel-source" target="_blank" rel="noopener noreferrer">{pt ? "Fonte ↗" : "Source ↗"}</a>
               </article>)}
             </div>
             <p className="global-panel-note">{pt ? "As médias dividem o valor anual por 365. Não são contadores ao vivo nem medições do dia. A estimativa de tributos exige PIB e percentual do mesmo ano." : "Averages divide annual values by 365. They are not live counters or daily observations. The tax estimate requires GDP and the tax share from the same year."}</p>
+            <nav className="global-desk-nav" aria-label={pt ? "Nesta página" : "On this page"}>
+              {tabs.map(([id,title])=><a href={`#global-${id}`} key={id} onClick={e=>jumpPanel(e,id)}>{title}</a>)}
+            </nav>
             <div role="group" aria-label={pt ? "Painéis de dados" : "Data panels"} className="global-panel-tabs">
               {tabs.map(([id, title]) => (
                 <button type="button" key={id} aria-pressed={tab === id} aria-controls="global-panel-detail" onClick={() => setTab(id)}>{title}</button>
               ))}
             </div>
-            <div id="global-panel-detail">
-              {tab === "people" && <GlobalPanelContext country={country} lang={lang} mode="people" />}
-              {tab === "exterior" && <GlobalPanelContext country={country} lang={lang} mode="exterior" />}
-              {tab === "fiscal" && <GlobalFiscalScale country={country} lang={lang} />}
-              {tab === "ranking" && <GlobalPanelRanking countries={countries} selected={country.code} name={c=>nameOf(c,lang,names)} lang={lang} onSelect={choose} />}
-              {tab === "history" && <>
+            <div id="global-panel-detail" className="global-details-grid">
+              {(["history","economy","fiscal","people","exterior","compare","ranking","sources"] as Tab[]).map((panel, index) => <section id={`global-${panel}`} className="global-detail-section" key={panel} data-panel={panel} data-active={tab === panel} aria-labelledby={`global-${panel}-title`}>
+                <header className="global-detail-head">
+                  <p className="vi-tools-kicker">{String(index+1).padStart(2,"0")} · {pt ? "Painel por país" : "Country dashboard"}</p>
+                  <h2 id={`global-${panel}-title`}>{tabs.find(([id])=>id===panel)?.[1]}</h2>
+                </header>
+              {panel === "people" && <GlobalPanelContext country={country} lang={lang} mode="people" />}
+              {panel === "exterior" && <GlobalPanelContext country={country} lang={lang} mode="exterior" />}
+              {panel === "fiscal" && <GlobalFiscalScale country={country} lang={lang} />}
+              {panel === "ranking" && <GlobalPanelRanking countries={countries} selected={country.code} name={c=>nameOf(c,lang,names)} lang={lang} onSelect={choose} />}
+              {panel === "history" && (wide || tab === "history") && <>
                 {comparator && <div className="vi-tools-panel global-panel-context-controls mb-4">
                   <label className="global-panel-history-toggle"><input type="checkbox" checked={historyCompare} onChange={e=>setHistoryCompare(e.target.checked)} />{pt ? "Comparar a evolução com outro país" : "Compare trends with another country"}</label>
                   {historyCompare && <div className="global-panel-country-pick">
@@ -164,8 +193,8 @@ export function GlobalCountryPanel({ snapshot, initialCountry, initialLanguage }
                 <GlobalPanelHistory country={{code:country.code,name}} peer={historyCompare&&comparator ? {code:comparator.code,name:nameOf(comparator,lang,names)} : undefined} lang={lang} />
               </>}
 
-              {(tab === "economy" || tab === "fiscal") && <div className="vi-tools-grid">
-                {sectionMetrics[tab].map(key => {
+              {(panel === "economy" || panel === "fiscal") && <div className="vi-tools-grid">
+                {sectionMetrics[panel].map(key => {
                   const obs = country.metrics[key];
                   return <article className="vi-tools-panel vi-tools-card" key={key}>
                     <h3>{metrics[key][pt ? 0 : 1]}</h3>
@@ -174,14 +203,14 @@ export function GlobalCountryPanel({ snapshot, initialCountry, initialLanguage }
                     <a href={indicatorUrl(key, country.code)} className="global-panel-source" target="_blank" rel="noopener noreferrer">{pt ? "Banco Mundial ↗" : "World Bank ↗"}</a>
                   </article>;
                 })}
-                {tab === "economy" && country.exchangeRate ? <article className="vi-tools-panel vi-tools-card">
+                {panel === "economy" && country.exchangeRate ? <article className="vi-tools-panel vi-tools-card">
                   <h3>{pt ? "Câmbio de referência do euro" : "Euro reference exchange rate"}</h3>
                   <strong className="global-panel-value">€ 1 = {new Intl.NumberFormat(pt ? "pt-BR" : "en-US", { maximumFractionDigits: 4 }).format(country.exchangeRate.unitsPerEuro)} {country.currency}</strong>
                   <p>{country.exchangeRate.referenceDate}</p>
                   <a className="global-panel-source" href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener noreferrer">BCE / ECB ↗</a>
                 </article> : null}
               </div>}
-              {tab === "compare" && comparator && <div className="vi-tools-panel global-panel-compare">
+              {panel === "compare" && comparator && <div className="vi-tools-panel global-panel-compare">
                 <div className="global-panel-country-pick">
                   <label htmlFor="global-peer-select">{pt ? "Comparar com" : "Compare with"}</label>
                   <select id="global-peer-select" value={comparator.code} onChange={e => setPeer(e.target.value)}>
@@ -202,14 +231,15 @@ export function GlobalCountryPanel({ snapshot, initialCountry, initialLanguage }
                   })}
                 </dl>
               </div>}
-              {tab === "sources" && <div className="vi-tools-panel">
-                <h3>{pt ? "Fontes e metodologia" : "Sources and methodology"}</h3>
+              {panel === "sources" && <div className="vi-tools-panel">
+                <h3>{pt ? "Como os dados são verificados" : "How data is verified"}</h3>
                 <p className="mt-3">{pt ? "Usamos o último valor disponível de cada série no Banco Mundial. As séries anuais são verificadas diariamente, mas só mudam quando a fonte publica ou revisa os números. A receita e os juros fiscais dependem do perímetro publicado. Não generalize para todo o setor público. Os gráficos históricos mostram dados anuais do Banco Mundial desde 2000, quando disponíveis. As abas de serviços e exterior mostram a última observação da série, sem imputar números nem inferir parceiros comerciais." : "We use the latest World Bank observation for each series. Annual series are checked daily but only change when the source publishes or revises a release. Fiscal coverage varies by country. Historical charts use World Bank annual series from 2000 where available. The services and external tabs use the latest observation without imputing missing values or identifying trade partners."}</p>
                 <div className="vi-tools-actions">
                   <a className="vi-tools-button" href="https://data.worldbank.org/" target="_blank" rel="noopener noreferrer">{pt ? "Banco Mundial ↗" : "World Bank ↗"}</a>
                   <a className="vi-tools-button" href={localizedPath("/ferramentas/calendario-economico", locale)}>{pt ? "Calendário econômico" : "Economic calendar"}</a>
                 </div>
               </div>}
+              </section>)}
             </div>
           </> : <div className="vi-tools-panel">
             <p>{pt ? "Não foi possível verificar os dados agora. Nenhum valor indisponível é exibido como zero." : "The latest data could not be verified. Unavailable values are not shown as zero."}</p>

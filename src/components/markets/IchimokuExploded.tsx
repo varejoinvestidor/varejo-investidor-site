@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState, type PointerEvent } from "react";
 import s from "./IchimokuExploded.module.css";
 
 type Lang = "pt" | "en";
@@ -31,20 +31,54 @@ const layers = [
   { key: "chikou", name: "Chikou Span", pt: "Fechamento atual desenhado 26 períodos para trás, para comparar com o contexto passado.", en: "Current close plotted 26 periods back to compare against earlier conditions.", z: 258, shift: -26 },
 ] as const;
 const byKey = (key: Layer) => layers.find(l => l.key === key)!;
-const project = (time: number, val: number, height: number): Point => {
-  const t = (time - first) / (end - first);
-  const depth = Math.max(0, Math.min(1, (val - 92) / 23));
-  return [41 + t * 283 + depth * 60, 393 - t * 24 - depth * 37 - height];
-};
+const angleBounds = { heading: [-38, 38], tilt: [14, 52] } as const;
+const defaultAngle = { heading: 24, tilt: 28 };
+type Angle = typeof defaultAngle;
+const clamp = (v: number, [low, high]: readonly [number, number]) => Math.max(low, Math.min(high, v));
+
 const coords = ([x,y]: Point) => `${x.toFixed(2)},${y.toFixed(2)}`;
 const asPath = (points: Point[], close = false) => `${points.map((p, i) => `${i ? "L" : "M"}${coords(p)}`).join(" ")}${close ? " Z" : ""}`;
 const offset = (key: Layer, exploded: boolean) => exploded ? byKey(key).z : 0;
-const plane = (z: number) => asPath([project(first,92,z),project(end,92,z),project(end,115,z),project(first,115,z)], true);
 
 export function IchimokuExploded({lang}: {lang: Lang}) {
   const [exploded, setExploded] = useState(true);
   const [selected, setSelected] = useState<Layer | null>(null);
+  const [angle, setAngle] = useState<Angle>(defaultAngle);
+  const [dragEnabled, setDragEnabled] = useState(false);
+  const drag = useRef<{ id: number; x: number; y: number; angle: Angle } | null>(null);
   const id = useId();
+  const heading = angle.heading * Math.PI / 180;
+  const tilt = angle.tilt * Math.PI / 180;
+  const run = 282 * Math.cos(heading);
+  const depthWidth = 52 + 54 * Math.sin(heading);
+  const rise = 76 * Math.sin(tilt);
+  const skew = 83 * Math.sin(heading) * Math.sin(tilt);
+  const xStart = 211 - (run + depthWidth) / 2;
+  const lift = .8 + .22 * Math.cos(tilt);
+  function project(time: number, value: number, height: number): Point {
+    const t = (time - first) / (end - first);
+    const depth = Math.max(0, Math.min(1, (value - 92) / 23));
+    return [xStart + t * run + depth * depthWidth, 390 - (t - .5) * skew - depth * rise - height * lift];
+  }
+  function plane(z: number) {
+    return asPath([project(first,92,z),project(end,92,z),project(end,115,z),project(first,115,z)], true);
+  }
+  function startDrag(event: PointerEvent<SVGSVGElement>) {
+    if (!dragEnabled || drag.current || !event.isPrimary || event.button !== 0) return;
+    drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY, angle };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+  function moveDrag(event: PointerEvent<SVGSVGElement>) {
+    const origin = drag.current;
+    if (!origin || origin.id !== event.pointerId) return;
+    setAngle({
+      heading: clamp(Math.round(origin.angle.heading + (event.clientX - origin.x) / 3), angleBounds.heading),
+      tilt: clamp(Math.round(origin.angle.tilt - (event.clientY - origin.y) / 3), angleBounds.tilt),
+    });
+  }
+  function endDrag(event: PointerEvent<SVGSVGElement>) {
+    if (drag.current?.id === event.pointerId) drag.current = null;
+  }
   const pt = lang === "pt";
   const focus = selected ? byKey(selected) : null;
   const title = pt ? "Ichimoku em perspectiva 3D" : "Ichimoku in 3D perspective";
@@ -81,9 +115,23 @@ export function IchimokuExploded({lang}: {lang: Lang}) {
       <button type="button" className={s.toggle} aria-pressed={exploded} onClick={() => setExploded(v => !v)}>{pt ? (exploded ? "Separado em camadas" : "Mostrar camadas") : (exploded ? "Exploded view" : "Show layers")}</button>
     </div>
     <p>{pt ? "Selecione um componente para ver seu cálculo e o sentido do deslocamento no eixo do tempo." : "Select a component to see how it is calculated and which way it shifts on the time axis."}</p>
+    <div className={s.viewControls} role="group" aria-label={pt ? "Controles da perspectiva" : "Perspective controls"}>
+      <label htmlFor={`${id}-heading`}><span>{pt ? "Rotação lateral" : "Side rotation"} <output htmlFor={`${id}-heading`}>{angle.heading}°</output></span>
+        <input id={`${id}-heading`} type="range" min={angleBounds.heading[0]} max={angleBounds.heading[1]} value={angle.heading} aria-valuetext={`${angle.heading}°`} onChange={e => setAngle(a => ({...a, heading: Number(e.target.value)}))} />
+      </label>
+      <label htmlFor={`${id}-tilt`}><span>{pt ? "Inclinação" : "Tilt"} <output htmlFor={`${id}-tilt`}>{angle.tilt}°</output></span>
+        <input id={`${id}-tilt`} type="range" min={angleBounds.tilt[0]} max={angleBounds.tilt[1]} value={angle.tilt} aria-valuetext={`${angle.tilt}°`} onChange={e => setAngle(a => ({...a, tilt: Number(e.target.value)}))} />
+      </label>
+      <div className={s.viewButtons}>
+        <button type="button" className={s.toggle} aria-pressed={dragEnabled} onClick={() => setDragEnabled(v => !v)}>{pt ? "Girar ao arrastar" : "Drag to rotate"}</button>
+        <button type="button" className={s.toggle} onClick={() => setAngle(defaultAngle)}>{pt ? "Restaurar ângulo" : "Reset angle"}</button>
+      </div>
+    </div>
+    {dragEnabled && <p className={s.dragHelp} role="status">{pt ? "Arraste na figura para girar e inclinar. Desative “Girar ao arrastar” para voltar a rolar sobre a figura." : "Drag on the diagram to rotate and tilt. Turn off Drag to rotate to restore scrolling over the diagram."}</p>}
     <div className={s.layout}>
       <figure className={s.chart}>
-        <svg className={s.diagram} viewBox={exploded ? "0 0 415 449" : "0 271 415 178"} role="img" aria-labelledby={`${id}-svg-title ${id}-svg-desc`}>
+        <svg className={`${s.diagram} ${dragEnabled ? s.dragSurface : ""}`} viewBox={exploded ? "0 0 415 449" : "0 271 415 178"} role="img" aria-labelledby={`${id}-svg-title ${id}-svg-desc`}
+          onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
           <title id={`${id}-svg-title`}>{title}</title>
           <desc id={`${id}-svg-desc`}>{pt ? "Velas na base; Tenkan e Kijun no tempo atual, A e B avançados 26 períodos, Chikou recuado 26 períodos." : "Candles at the base; Tenkan and Kijun unshifted, A and B shifted 26 forward, Chikou shifted 26 back."}</desc>
           <defs><marker id={marker} markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 6,3 0,6Z" className={s.arrowHead} /></marker></defs>
@@ -103,7 +151,7 @@ export function IchimokuExploded({lang}: {lang: Lang}) {
           })}
           {layers.map(({key},i) => <g key={key} className={`${s[key]} ${selected && selected !== key ? s.dim : ""}`}>
             <path className={s.curve} d={curve(key)} />
-            {exploded && <g transform={`translate(${key === "spanB" ? 49 : 24} ${365 - byKey(key).z})`} className={s.number}><circle r="9.5" /><text textAnchor="middle" dominantBaseline="central">{i + 1}</text></g>}
+            {exploded && <g transform={`translate(${key === "spanB" ? 49 : 24} ${project(first,92,byKey(key).z)[1] - 25})`} className={s.number}><circle r="9.5" /><text textAnchor="middle" dominantBaseline="central">{i + 1}</text></g>}
           </g>)}
           {selected && !activeCloud && <path className={s.cloudVeil} d={plane(cloudZ)} />}
           {(exploded || focus?.shift === 26) && <g className={focus?.shift === -26 ? s.dim : undefined}>
@@ -117,7 +165,7 @@ export function IchimokuExploded({lang}: {lang: Lang}) {
           <path className={s.arrow} d={asPath([[43,418],[370,418]])} markerEnd={`url(#${marker})`} />
           <text x="43" y="438" className={s.annotation}>{pt ? "Passado" : "Past"}</text>
           <text x={current[0] - 13} y="438" className={s.annotation}>{pt ? "Atual" : "Now"}</text>
-          <text x="306" y="438" className={s.annotation}>{pt ? "À frente" : "Forward"}</text>
+          <text x={Math.min(342,project(end,92,0)[0] - 15)} y="438" className={s.annotation}>{pt ? "À frente" : "Forward"}</text>
         </svg>
         <figcaption>{pt ? "Velas fictícias na base. Vermelho: nuvem de compra (A ≥ B). Azul: nuvem de venda (A < B). O deslocamento é gráfico, não previsão de preço." : "Fictional candles at the base. Red: bullish cloud (A ≥ B). Blue: bearish cloud (A < B). The shift is a plotting technique, not a price forecast."}</figcaption>
       </figure>

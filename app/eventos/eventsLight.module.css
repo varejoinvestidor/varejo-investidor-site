@@ -1,0 +1,34 @@
+.sideRow,
+.trackPill { border-radius: .4rem; }
+
+:global(html[data-site-theme="light"]) .sideRow {
+  background: #e9f3ed !important;
+  border: 1px solid #a8c5b8 !important;
+  color: #1b392e !important;
+}
+:global(html[data-site-theme="light"]) .sideRow > span {
+  color: #1b392e !important;
+}
+:global(html[data-site-theme="light"]) .sideRow > span:first-child {
+  background: #cee5d9 !important;
+  color: #143729 !important;
+  display: grid;
+  place-items: center;
+  flex: 0 0 1.9rem;
+  height: 1.9rem;
+  border-radius: .3rem;
+}
+:global(html[data-site-theme="light"]) .trackPill {
+  background: var(--event-pill-bg,#f6edd9) !important;
+  border: 1px solid var(--event-pill-edge,#c9ae77) !important;
+  color: var(--event-pill-ink,#513a19) !important;
+}
+:global(html[data-site-theme="light"]) .trackPill[data-track="formiga"] {
+  --event-pill-bg: #fae7e0; --event-pill-edge: #d9a99b; --event-pill-ink: #662d26;
+}
+:global(html[data-site-theme="light"]) .trackPill[data-track="lobo"] {
+  --event-pill-bg: #f8ebcd; --event-pill-edge: #cbb074; --event-pill-ink: #503612;
+}
+:global(html[data-site-theme="light"]) .trackPill[data-track="harpia"] {
+  --event-pill-bg: #e5ecf6; --event-pill-edge: #adbfd6; --event-pill-ink: #223f61;
+}

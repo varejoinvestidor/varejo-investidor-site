@@ -1,5 +1,6 @@
 "use client";
 
+import { PatrimonyArchitecture } from "../../src/components/formation/PatrimonyArchitecture";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -63,6 +64,7 @@ export function FormigaFormation({ locale: initialLocale }: { locale: SupportedL
               <p className={styles.lead} lang={characterLanguage} dir="auto">{custom?.intro ?? copy.heroSubtitle}</p>
               <div className={styles.actions}>
                 <a className={styles.primary} href={channelHref} target="_blank" rel="noopener noreferrer"><WhatsAppMark />{ctaLabel}</a>
+                <a className={styles.secondary} href="#arquitetura-patrimonial" lang={locale === "pt" || locale === "es" ? locale : "en"}>{locale === "pt" ? "Arquitetura patrimonial" : locale === "es" ? "Arquitectura patrimonial" : "Wealth architecture"}</a>
                 <a className={styles.secondary} href="#trilha-formiga">{locale === "pt" ? "Ver as cinco etapas" : custom ? copy.secondaryCta : ui.formationTitle}</a>
               </div>
             </div>
@@ -102,6 +104,7 @@ export function FormigaFormation({ locale: initialLocale }: { locale: SupportedL
       </section>
 
       <FormigaRealLife locale={locale} />
+      <PatrimonyArchitecture level="formiga" locale={locale} />
 
       <section id="trilha-formiga" className={`${styles.content} ${styles.curriculum}`} aria-labelledby="formiga-roadmap">
         <div className={styles.wrap}>
