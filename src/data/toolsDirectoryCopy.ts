@@ -21,7 +21,6 @@ export const toolsDirectoryCopy: Record<"pt" | "en" | "es", Copy> = {
     catalog: "Ferramentas por objetivo", check: "Antes de usar:", open: "Abrir",
     cards: [
       ["Operações · Forex", "Calculadora Forex", "Use quando precisar reunir valor por pip, risco, lote, conversões e metas em uma mesma análise.", "Confira o par, a moeda da conta e o tamanho do contrato."],
-      ["Operações · Dimensionamento", "Calculadora de lote Forex", "Compare o tamanho da posição com o capital disponível e a distância do stop.", "Use o volume mínimo e o incremento permitidos pela corretora."],
       ["Mercado · Agenda", "Calendário econômico", "Identifique divulgações que podem mexer com as moedas e ativos que você acompanha.", "Verifique o fuso do calendário e confirme o horário na fonte da divulgação."],
       ["Patrimônio · Planejamento", "Calculadora de juros compostos", "Projete o efeito dos aportes, do prazo, do retorno estimado e da inflação sobre o patrimônio.", "Teste taxas diferentes e separe valores nominais de poder de compra."],
       ["Patrimônio · Diagnóstico", "Raio-X da Carteira Global", "Mapeie a concentração da sua carteira por moeda, mercado e classe de ativo.", "Use valores da mesma data e não confunda moeda de negociação com exposição econômica."],
@@ -46,7 +45,6 @@ export const toolsDirectoryCopy: Record<"pt" | "en" | "es", Copy> = {
     catalog: "Tools by objective", check: "Before using:", open: "Open",
     cards: [
       ["Trading · Forex", "Forex calculator", "Estimate pip value, position size, risk, conversions and targets.", "Check the pair, account currency and contract size."],
-      ["Trading · Sizing", "Forex position size calculator", "Compare position size with account equity and the stop distance.", "Check the broker’s minimum size and lot increment."],
       ["Markets · Calendar", "Economic calendar", "Find releases that may affect the markets you follow.", "Check the time zone and confirm the release time at the source."],
       ["Wealth · Planning", "Compound interest calculator", "Project the effect of contributions, time, assumed returns and inflation.", "Try multiple rates and distinguish nominal values from purchasing power."],
       ["Wealth · Portfolio review", "Global Portfolio X-Ray", "Review portfolio concentration by currency, market and asset class.", "Use a single valuation date and distinguish trading currency from economic exposure."],
@@ -71,7 +69,6 @@ export const toolsDirectoryCopy: Record<"pt" | "en" | "es", Copy> = {
     catalog: "Herramientas por objetivo", check: "Antes de usarla:", open: "Abrir",
     cards: [
       ["Operaciones · Forex", "Calculadora Forex", "Estima el valor por pip, el riesgo, el lote, las conversiones y los objetivos.", "Confirma el par, la moneda de la cuenta y el tamaño del contrato."],
-      ["Operaciones · Tamaño", "Calculadora de lotes Forex", "Compara el tamaño de la posición con el capital y la distancia del stop.", "Revisa el volumen mínimo y el incremento de lote del bróker."],
       ["Mercados · Agenda", "Calendario económico", "Encuentra publicaciones relevantes para los mercados que sigues.", "Comprueba el huso horario y confirma la hora con la fuente."],
       ["Patrimonio · Planificación", "Calculadora de interés compuesto", "Proyecta el efecto de los aportes, el plazo, el rendimiento supuesto y la inflación.", "Prueba distintas tasas y separa el valor nominal del poder adquisitivo."],
       ["Patrimonio · Diagnóstico", "Radiografía de la cartera global", "Analiza la concentración por moneda, mercado y clase de activo.", "Usa la misma fecha de valoración y distingue moneda de negociación de exposición económica."],

@@ -556,3 +556,98 @@
     font-size: 0.72rem;
   }
 }
+
+/* The protected shell and workspace use the same compact navigation on each screen. */
+.admin-shell {
+  --admin-ws-bg-soft: #15171c;
+  --admin-ws-border: #31343b;
+  --admin-ws-muted: #bdc2cd;
+  --admin-ws-accent: #e4ca8e;
+  --admin-ws-on-accent: #231a08;
+}
+.admin-shell[data-admin-theme="light"] {
+  --admin-ws-bg-soft: #f4f0e9;
+  --admin-ws-border: #d7cec0;
+  --admin-ws-muted: #514a41;
+  --admin-ws-accent: #78551d;
+  --admin-ws-on-accent: #fffaf0;
+}
+
+.admin-workspace-sidebar { position: sticky; top: 0; height: 100dvh; }
+.admin-header-action { display: inline-flex; align-items: center; min-height: 44px; }
+.admin-workspace-nav { display: grid; gap: .23rem; }
+.admin-workspace-nav-group { border-block-start: 1px solid var(--admin-ws-border); }
+.admin-workspace-nav-group summary,
+.admin-workspace-card summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.admin-workspace-nav-group summary::-webkit-details-marker,
+.admin-workspace-card summary::-webkit-details-marker { display: none; }
+.admin-workspace-nav-group summary::after,
+.admin-workspace-card summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  color: var(--admin-ws-accent);
+  font-size: 1rem;
+}
+.admin-workspace-nav-group[open] summary::after,
+.admin-workspace-card[open] summary::after { content: "−"; }
+.admin-workspace-nav-group summary { min-height: 43px; padding: .55rem .72rem; font-size: .87rem; font-weight: 675; }
+.admin-workspace-nav-group summary:hover { background: var(--admin-ws-bg-soft); }
+.admin-workspace-nav-group ul { display: grid; gap: .15rem; padding: 0 0 .45rem .25rem; }
+.admin-workspace-nav-group ul a { padding-block: .43rem; }
+.admin-workspace-nav-group[open] summary { color: var(--admin-ws-accent); }
+
+.admin-workspace-drawer {
+  padding: 0;
+  margin: 0 auto 0 0;
+  inset: 0;
+  width: min(100vw, 21.5rem);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  color: inherit;
+  color-scheme: inherit;
+}
+.admin-workspace-drawer::backdrop { background: rgba(0,0,0,.68); }
+@media (max-width: 1023px) {
+  .admin-workspace-drawer .admin-nav-link, .admin-workspace-drawer summary { min-height: 44px; }
+}
+
+.admin-workspace-intro { padding: clamp(1rem, 3vw, 1.8rem); display: grid; gap: 1.5rem; }
+.admin-workspace-tasks { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; }
+.admin-workspace-tasks a,
+.admin-workspace-card li a {
+  display: flex;
+  min-width: 0;
+  min-height: 44px;
+  align-items: center;
+  overflow-wrap: anywhere;
+  font-size: .85rem;
+  padding: .55rem .75rem;
+  border-radius: .4rem;
+}
+.admin-workspace-tasks a { border: 1px solid var(--admin-ws-border); background: var(--admin-ws-bg-soft); }
+.admin-workspace-tasks a:hover,
+.admin-workspace-card li a:hover { color: var(--admin-ws-accent); text-decoration: underline; text-underline-offset: .2rem; }
+.admin-workspace-tasks .admin-workspace-primary { border-color: transparent; color: var(--admin-ws-on-accent) !important; background: var(--admin-ws-accent); font-weight: 700; }
+.admin-workspace-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: .75rem; }
+.admin-workspace-card { min-width: 0; }
+.admin-workspace-card summary { min-height: 5.5rem; padding: .75rem 1rem; }
+.admin-workspace-card summary strong { display: block; font-size: .94rem; }
+.admin-workspace-description { display: block; margin-top: .25rem; color: var(--admin-ws-muted); font-size: .83rem; line-height: 1.45; }
+.admin-workspace-card ul { border-top: 1px solid var(--admin-ws-border); padding: .45rem; }
+.admin-workspace-card li a:hover { background: var(--admin-ws-bg-soft); }
+.admin-workspace-nav :is(summary,a):focus-visible,
+.admin-workspace-overview :is(summary,a):focus-visible,
+.admin-workspace-drawer button:focus-visible { outline: 2px solid var(--admin-ws-accent); outline-offset: 2px; }
+
+@media (min-width: 960px) { .admin-workspace-intro { grid-template-columns: minmax(0,1.08fr) minmax(0,1fr); align-items: center; } }
+@media (max-width: 620px) { .admin-workspace-grid { grid-template-columns: minmax(0,1fr); } }

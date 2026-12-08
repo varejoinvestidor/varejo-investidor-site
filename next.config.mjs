@@ -69,6 +69,14 @@ const nextConfig = {
         source: "/(.*)",
         headers: securityHeaders,
       },
+      // Public editorial artwork only. Never cache API, document, or admin responses.
+      ...["/banners/artes/:name.webp", "/mercados/editorial/:name.webp"].map((source) => ({
+        source,
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=3600" },
+          { key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=86400" },
+        ],
+      })),
       {
         source: "/admin/:path*",
         headers: [

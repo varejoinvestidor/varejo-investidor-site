@@ -4,17 +4,20 @@ import { useEffect, useState } from "react";
 import { GLOBAL_MARKET_TICKER_SOURCES, type MarketTapeItem } from "../market/globalMarketTape";
 
 const REFRESH_MS = 45_000;
+// Keep this aligned with the mobile header rule in app/institutional.css.
+const VISIBLE_TICKER = "(min-width: 768px)";
 
 export function GlobalMarketTicker({ label }: { label: string }) {
   const [items, setItems] = useState<MarketTapeItem[]>([]);
 
   useEffect(() => {
     const controller = new AbortController();
+    const visibleLayout = window.matchMedia(VISIBLE_TICKER);
     let running = false;
     let lastRequest = -Infinity;
 
     async function refresh() {
-      if (document.hidden || running || performance.now() - lastRequest < REFRESH_MS) return;
+      if (!visibleLayout.matches || document.hidden || running || performance.now() - lastRequest < REFRESH_MS) return;
       running = true;
       lastRequest = performance.now();
       try {
@@ -31,10 +34,12 @@ export function GlobalMarketTicker({ label }: { label: string }) {
 
     void refresh();
     const interval = window.setInterval(() => void refresh(), REFRESH_MS);
+    visibleLayout.addEventListener("change", refresh);
     document.addEventListener("visibilitychange", refresh);
     return () => {
       controller.abort();
       window.clearInterval(interval);
+      visibleLayout.removeEventListener("change", refresh);
       document.removeEventListener("visibilitychange", refresh);
     };
   }, []);

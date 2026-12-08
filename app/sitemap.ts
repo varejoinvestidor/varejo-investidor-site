@@ -35,7 +35,6 @@ const portugueseOnlyPages = [
   "/fundos-imobiliarios",
   "/plataformas",
   "/ferramentas",
-  "/ferramentas/lote-correto-forex",
   "/ferramentas/calculadora-forex",
   "/ferramentas/calculadora-juros-compostos",
   "/ferramentas/raio-x-carteira-global",
