@@ -199,18 +199,19 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
         ) : null}
 
         <section className="border-t border-white/10 px-5 py-16 md:px-8">
-          <div className={`mx-auto max-w-6xl ${mobile.wrap}`}>
+          <div className={mobile.roleComparison} data-partner-comparison>
             <div className={mobile.desktopTable}>
-              <table className="text-left text-sm" aria-label="Modalidades no programa de parceiros">
+              <table className={mobile.roleTable} aria-label="Modalidades no programa de parceiros" aria-describedby="partner-comparison-note">
                 <thead className="text-paper/65"><tr>{roleHeaders.map((header)=><th scope="col" className="py-2" key={header}>{header}</th>)}</tr></thead>
                 <tbody>{roles.map(([name,...details])=><tr key={name} className="border-t border-white/10"><th scope="row" className="py-3 font-semibold">{name}</th>{details.map((value,k)=><td key={roleHeaders[k+1]}>{value}</td>)}</tr>)}</tbody>
               </table>
             </div>
-            <ul className={mobile.mobileList} aria-label="Modalidades no programa de parceiros" data-partner-mobile-list="roles">
+            <ul className={mobile.mobileList} aria-label="Modalidades no programa de parceiros" aria-describedby="partner-comparison-note" data-partner-mobile-list="roles">
               {roles.map(([name,...details])=><li key={name}><strong>{name}</strong><dl>
                 {details.map((value,k)=><div key={roleHeaders[k+1]}><dt>{roleHeaders[k+1]}</dt><dd>{value}</dd></div>)}
               </dl></li>)}
-            </ul>            <p className="mt-4 text-sm text-paper/60">{copy.compareLine}</p>
+            </ul>
+            <p id="partner-comparison-note" className={mobile.roleComparisonNote}>{copy.compareLine}</p>
           </div>
         </section>
 

@@ -11,35 +11,8 @@ import {
   type ReactNode,
 } from "react";
 import type { Locale } from "../i18n";
+import { getSiteSearchCopy } from "../i18n/siteSearchCopy";
 import type { SiteSearchResult } from "../search/types";
-
-const COPY: Record<string, { placeholder: string; title: string; empty: string; hint: string; loading: string }> = {
-  pt: {
-    placeholder: "Buscar temas, artigos, mercados…",
-    title: "Pesquisar no site",
-    empty: "Nenhum resultado. Tente forex, elite, educação ou um ativo.",
-    hint: "Mínimo 2 caracteres",
-    loading: "Buscando…",
-  },
-  en: {
-    placeholder: "Search topics, articles, markets…",
-    title: "Search the site",
-    empty: "No results. Try forex, elite, education, or an asset.",
-    hint: "At least 2 characters",
-    loading: "Searching…",
-  },
-  es: {
-    placeholder: "Buscar temas, artículos, mercados…",
-    title: "Buscar en el sitio",
-    empty: "Sin resultados.",
-    hint: "Mínimo 2 caracteres",
-    loading: "Buscando…",
-  },
-};
-
-function labels(locale: Locale) {
-  return COPY[locale] ?? COPY.en;
-}
 
 function SearchIcon({ className }: { className?: string }) {
   return (
@@ -55,7 +28,7 @@ type SearchContextValue = { open: () => void; openState: boolean; dialogId: stri
 const SearchContext = createContext<SearchContextValue | null>(null);
 
 export function SiteSearchProvider({ locale, children }: { locale: Locale; children: ReactNode }) {
-  const copy = labels(locale);
+  const copy = getSiteSearchCopy(locale);
   const dialogId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const [open, setOpen] = useState(false);
@@ -129,7 +102,7 @@ export function SiteSearchProvider({ locale, children }: { locale: Locale; child
       {children}
       {open ? (
         <div className="site-search-layer" role="presentation">
-          <button type="button" className="site-search-backdrop" aria-label={locale === "pt" ? "Fechar" : "Close"} onClick={close} />
+          <button type="button" className="site-search-backdrop" aria-label={copy.close} onClick={close} />
           <div className="site-search-dialog" id={dialogId} role="dialog" aria-modal="true" aria-label={copy.title}>
             <div className="site-search-dialog-head">
               <span>{copy.title}</span>
@@ -185,8 +158,7 @@ export function SiteSearchTrigger({
   const ctx = useContext(SearchContext);
   if (!ctx) return null;
 
-  const ariaSearch =
-    locale === "pt" ? "Pesquisar no site" : locale === "es" ? "Buscar en el sitio" : "Search the site";
+  const ariaSearch = getSiteSearchCopy(locale).title;
 
   return (
     <button

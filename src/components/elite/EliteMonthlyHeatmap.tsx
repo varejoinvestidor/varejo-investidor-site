@@ -16,6 +16,9 @@ export function EliteMonthlyHeatmap({
   selectedYear,
   selectedMonthIndex,
   yearLabel,
+  signalLabel,
+  noReportLabel,
+  pipLabel = "pips",
   getCell,
   onYearSelect,
   onSelect,
@@ -25,16 +28,19 @@ export function EliteMonthlyHeatmap({
   selectedYear: number;
   selectedMonthIndex: number | undefined;
   yearLabel: string;
+  signalLabel?: string;
+  noReportLabel?: string;
+  pipLabel?: string;
   getCell: (year: number, monthIndex: number) => HeatmapCell | null;
   onYearSelect: (year: number) => void;
   onSelect: (cell: HeatmapCell) => void;
 }) {
   const number = new Intl.NumberFormat(locale === "pt" ? "pt-BR" : locale);
-  const short = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
-  const long = new Intl.DateTimeFormat(locale, { month: "long", timeZone: "UTC" });
+  const short = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC", calendar: "gregory" });
+  const long = new Intl.DateTimeFormat(locale, { month: "long", timeZone: "UTC", calendar: "gregory" });
   const months = Array.from({ length: 12 }, (_, index) => new Date(Date.UTC(2020, index, 1)));
-  const unavailable = locale === "pt" ? "Sem relatório" : locale === "es" ? "Sin informe" : "No report";
-  const signals = locale === "pt" ? "sinais" : locale === "es" ? "señales" : "signals";
+  const unavailable = noReportLabel ?? (locale === "pt" ? "Sem relatório" : locale === "es" ? "Sin informe" : "No report");
+  const signals = signalLabel ?? (locale === "pt" ? "sinais" : locale === "es" ? "señales" : "signals");
 
   if (!years.length) return <p className="text-sm text-paper/60">{unavailable}</p>;
 
@@ -44,7 +50,7 @@ export function EliteMonthlyHeatmap({
     const row = getCell(year, monthIndex);
     const tone = !row ? "missing" : row.pips > 0 ? "positive" : row.pips < 0 ? "negative" : "neutral";
     const sign = row ? row.pips > 0 ? "+" : row.pips < 0 ? "−" : "" : "";
-    const trend = sign ? ` (${sign} pips)` : "";
+    const trend = sign ? ` (${sign} ${pipLabel.toLocaleLowerCase(locale)})` : "";
     const name = `${long.format(month)} ${year}: ${row ? `${number.format(row.signals)} ${signals}${trend}` : unavailable}`;
     const selected = year === selectedYear && monthIndex === selectedMonthIndex;
     const shared = compact

@@ -8,8 +8,8 @@ function formatNumber(value: number, locale: Locale) {
   return new Intl.NumberFormat(locale === "pt" ? "pt-BR" : locale).format(value);
 }
 
-function formatPips(value: number, locale: Locale) {
-  return `${value > 0 ? "+" : ""}${formatNumber(value, locale)} pips`;
+function formatPips(value: number, locale: Locale, unit = "pips") {
+  return `${value > 0 ? "+" : ""}${formatNumber(value, locale)} ${unit.toLocaleLowerCase(locale)}`;
 }
 
 type BarItem = { year: number; signals: number; assets: string[] };
@@ -31,6 +31,7 @@ export function PremiumAnnualBarChart({
   locale,
   onSelect,
   selectedYear,
+  signalLabel,
   title,
   footer,
 }: {
@@ -38,6 +39,7 @@ export function PremiumAnnualBarChart({
   locale: Locale;
   onSelect: (year: number) => void;
   selectedYear: number;
+  signalLabel?: string;
   title: string;
   footer?: string;
 }) {
@@ -48,7 +50,7 @@ export function PremiumAnnualBarChart({
       <div data-report-chart="annual" className={styles.annual}>
         {data.map((item) => {
           const ratio = item.signals / max;
-          const detail = `${item.year}: ${formatNumber(item.signals, locale)} ${locale === "pt" ? "sinais" : locale === "es" ? "señales" : "signals"}${item.assets.length ? ` | ${item.assets.join(", ")}` : ""}`;
+          const detail = `${item.year}: ${formatNumber(item.signals, locale)} ${signalLabel ?? (locale === "pt" ? "sinais" : locale === "es" ? "señales" : "signals")}${item.assets.length ? ` | ${item.assets.join(", ")}` : ""}`;
           return (
             <button
               key={item.year}
@@ -93,10 +95,12 @@ export function PremiumCumulativeAreaChart({
   data,
   locale,
   title,
+  pipLabel,
 }: {
   data: AreaItem[];
   locale: Locale;
   title: string;
+  pipLabel?: string;
 }) {
   const gradientId = useId();
   const width = 100;
@@ -118,7 +122,7 @@ export function PremiumCumulativeAreaChart({
   return (
     <InstitutionalChartFrame title={title}>
       <svg viewBox={`0 0 ${width} ${height}`} data-report-chart="cumulative" className="block h-auto max-h-52 w-full min-w-0" role="img" aria-label={title}>
-        <desc>{data.map((item) => `${item.year}: ${formatPips(item.value, locale)}`).join("; ")}</desc>
+        <desc>{data.map((item) => `${item.year}: ${formatPips(item.value, locale, pipLabel)}`).join("; ")}</desc>
         <defs>
           <linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
             <stop offset="0%" stopColor="var(--chart-accent)" stopOpacity="0.22" />
@@ -141,7 +145,7 @@ export function PremiumCumulativeAreaChart({
         <path d={linePath} fill="none" stroke="var(--chart-accent)" strokeWidth="0.85" strokeLinecap="round" strokeLinejoin="round" />
         {points.map((p) => (
           <circle key={p.year} cx={p.x} cy={p.y} r="1.15" fill={p.value > 0 ? "var(--chart-positive)" : p.value < 0 ? "var(--chart-negative)" : "var(--chart-muted)"} stroke="var(--chart-surface)" strokeWidth="0.35">
-            <title>{`${p.year}: ${formatPips(p.value, locale)}`}</title>
+            <title>{`${p.year}: ${formatPips(p.value, locale, pipLabel)}`}</title>
           </circle>
         ))}
       </svg>
@@ -149,7 +153,7 @@ export function PremiumCumulativeAreaChart({
         {data.map((item) => (
           <div key={item.year} className={styles.resultRow}>
             <dt>{item.year}</dt>
-            <dd data-result-tone={item.value > 0 ? "positive" : item.value < 0 ? "negative" : "neutral"}>{formatPips(item.value, locale)}</dd>
+            <dd data-result-tone={item.value > 0 ? "positive" : item.value < 0 ? "negative" : "neutral"}>{formatPips(item.value, locale, pipLabel)}</dd>
           </div>
         ))}
       </dl>
@@ -161,13 +165,15 @@ export function PremiumDonutChart({
   data,
   title,
   locale = "pt",
+  signalLabel,
 }: {
   data: Array<{ label: string; value: number; color: string }>;
   title: string;
   locale?: Locale;
+  signalLabel?: string;
 }) {
   const total = data.reduce((sum, item) => sum + item.value, 0);
-  const countLabel = locale === "pt" ? "sinais" : locale === "es" ? "señales" : "signals";
+  const countLabel = signalLabel ?? (locale === "pt" ? "sinais" : locale === "es" ? "señales" : "signals");
   const radius = 58;
   const stroke = 11;
   const circumference = 2 * Math.PI * radius;

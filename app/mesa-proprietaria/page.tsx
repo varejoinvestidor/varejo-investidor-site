@@ -1,0 +1,103 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { headers } from "next/headers";
+import Link from "next/link";
+import { absoluteSiteUrl, SITE_NAME } from "../../src/config/site";
+import { SUPPORTED_LOCALES, isSupportedLocale, isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
+import { localizedPath } from "../../src/i18n/routing";
+import { pt, type DeskCopy } from "./copy";
+import { europe } from "./copy-europe";
+import { asia } from "./copy-asia";
+import { other } from "./copy-other";
+import { DeskLayoutShell } from "./layout-shell";
+import styles from "./prop-desk.module.css";
+
+const route = "/mesa-proprietaria";
+const copy: Record<(typeof SUPPORTED_LOCALES)[number], DeskCopy> = { pt, ...europe, ...asia, ...other };
+const art = "/markets/card-art/forex/08.webp";
+
+function requestLocale() {
+  const raw = headers().get("x-varejo-locale");
+  return isSupportedLocale(raw) ? raw : "pt";
+}
+
+export function generateMetadata(): Metadata {
+  const locale = requestLocale();
+  const c = copy[locale];
+  const canonical = absoluteSiteUrl(localizedPath(route, locale));
+  const title = `${c.title} | ${SITE_NAME}`;
+  const description = c.intro;
+  return {
+    title, description,
+    alternates: {
+      canonical,
+      languages: {
+        "x-default": absoluteSiteUrl(localizedPath(route, "en")),
+        ...Object.fromEntries(SUPPORTED_LOCALES.map((language) => [language === "tl" ? "fil" : localeToHtmlLang(language), absoluteSiteUrl(localizedPath(route, language))])),
+      },
+    },
+    openGraph: { title, description, url: canonical, siteName: SITE_NAME, type: "website", images: [absoluteSiteUrl(art)] },
+    twitter: { card: "summary_large_image", title, description, images: [absoluteSiteUrl(art)] },
+  };
+}
+
+const navigation = [[1, "modelos"], [2, "etapas"], [3, "risco"], [5, "elite"], [6, "perguntas"]] as const;
+const refs = [
+  [3, "https://ftmo.com/en/trading-objectives/"],
+  [5, "https://ftmo.com/en/forbidden-trading-practices/"],
+] as const;
+
+export default function PropDeskPage() {
+  const locale = requestLocale();
+  const c = copy[locale];
+  return (
+    <DeskLayoutShell initialLocale={locale}>
+      <main className={styles.page} lang={localeToHtmlLang(locale)} dir={isRtlLocale(locale) ? "rtl" : "ltr"}>
+        <div className={styles.wrap}>
+          <header className={styles.hero}>
+            <div>
+              <Link className={styles.eyebrow} href={localizedPath("/forex", locale)}>{c.labels[0]}</Link>
+              <h1>{c.title}</h1>
+              <p>{c.intro}</p>
+              <a className={styles.button} href="#elite">{c.labels[5]}</a>
+            </div>
+            <div className={styles.art}>
+              <Image src={art} alt="" fill sizes="(max-width: 760px) 100vw, 500px" priority />
+            </div>
+          </header>
+          <nav className={styles.jump} aria-label={c.title}>
+            {navigation.map(([i, href]) => <a key={href} href={`#${href}`}>{c.labels[i]}</a>)}
+          </nav>
+          <section id="modelos" className={styles.section}>
+            <h2>{c.labels[1]}</h2>
+            <div className={styles.grid}>{c.model.map(([title, body]) => <article key={title} className={styles.card}><h3>{title}</h3><p>{body}</p></article>)}</div>
+          </section>
+          <section id="etapas" className={styles.section}>
+            <h2>{c.labels[2]}</h2>
+            <ol className={styles.steps}>{c.phases.map(([title, body], i) => <li key={title} className={styles.card}><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{body}</p></li>)}</ol>
+          </section>
+          <section id="risco" className={styles.section}>
+            <h2>{c.labels[3]}</h2>
+            <div className={styles.grid}>{c.risks.map(([title, body]) => <article key={title} className={styles.card}><h3>{title}</h3><p>{body}</p></article>)}</div>
+            <aside className={styles.example}><h3>{c.labels[4]}</h3><p>{c.example}</p></aside>
+          </section>
+          <section id="elite" className={`${styles.section} ${styles.elite}`}>
+            <h2>{c.labels[5]}</h2>
+            <p>{c.elite}</p>
+            <ul>{c.checklist.map((item) => <li key={item}>{item}</li>)}</ul>
+            <Link className={styles.button} href={localizedPath("/sinais", locale)}>{c.labels[7]}</Link>
+          </section>
+          <section id="perguntas" className={styles.section}>
+            <h2>{c.labels[6]}</h2>
+            {c.faq.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
+          </section>
+          <aside className={styles.refs}>
+            <h2>{c.labels[8]}</h2>
+            <ul>{refs.map(([i, href]) => <li key={href}><a href={href} hrefLang="en" target="_blank" rel="noopener noreferrer">FTMO · {c.labels[i]}</a></li>)}</ul>
+            <p>{c.note}</p>
+          </aside>
+        </div>
+      </main>
+    </DeskLayoutShell>
+  );
+}

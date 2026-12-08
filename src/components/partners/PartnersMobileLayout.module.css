@@ -1,4 +1,8 @@
-.wrap { min-inline-size:0; max-inline-size:100%; }
+/* Match the surrounding max-w-6xl sections; cap the logical dimension itself. */
+.roleComparison { inline-size:100%; max-inline-size:72rem; min-inline-size:0; margin-inline:auto; }
+.roleComparisonNote { max-inline-size:72ch; margin-block:1rem 0; color:#cbbca5; font-size:.875rem; line-height:1.6; }
+:global(html[data-site-theme="light"]) .roleComparisonNote { color:#554938; }
+.roleTable { text-align:start; font-size:.875rem; line-height:1.5; }
 .commercialGrid { grid-template-columns:minmax(0,1fr); min-inline-size:0; }
 .copy { min-inline-size:0; overflow-wrap:anywhere; }
 .desktopTable { display:none; min-inline-size:0; max-inline-size:100%; }
@@ -22,6 +26,12 @@
   .desktopTable { display:block; }
   .desktopTable table { width:100%; table-layout:fixed; }
   .desktopTable :is(td,th) { overflow-wrap:anywhere; padding-inline:.35rem; }
+  .desktopTable .roleTable :is(td,th) { padding:.8rem clamp(.65rem, 1.4vw, 1.15rem); vertical-align:top; }
+  .roleTable th:nth-child(1), .roleTable th:nth-child(2), .roleTable th:nth-child(5) { inline-size:20%; }
+  .roleTable th:nth-child(3) { inline-size:26%; }
+  .roleTable th:nth-child(4) { inline-size:14%; }
+  .desktopTable .roleTable :is(th,td):first-child { padding-inline-start:0; }
+  .desktopTable .roleTable :is(th,td):last-child { padding-inline-end:0; }
 }
 @media(min-width:1024px) { .commercialGrid { grid-template-columns:minmax(0,15rem) minmax(0,1fr); } }
 @media(max-width:390px) { .mobileList dl > div { grid-template-columns:minmax(0,1fr); } .mobileList dd { text-align:start; } }
