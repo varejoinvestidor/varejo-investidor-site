@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { useMemo, useState } from "react";
-import { EditorialCardIllustration } from "../../../src/components/EditorialCardIllustration";
+import { CurrencyPairMark, FinanceCardMark, FinanceCardScene, type FinanceMark } from "../../../src/components/FinanceCardVisual";
 import { forexPairs, modeledLot, pipPerLot, positive, type ForexPair } from "./forexMath";
 import { motion } from "framer-motion";
 import {
@@ -563,15 +563,15 @@ export default function ForexCalculatorPage() {
   }
 
   const resultCards = [
-    { label: copy.results.pipValue, value: `${formatMoney(calculations.pipValue, accountCurrency, locale)} / pip` },
-    { label: copy.results.operationRisk, value: formatMoney(calculations.operationRisk, accountCurrency, locale) },
-    { label: copy.results.riskPercent, value: `${formatNumber(calculations.operationRiskPercent, locale)}%` },
-    { label: copy.results.resultBase, value: formatMoney(calculations.resultBase, accountCurrency, locale) },
-    { label: copy.results.impact, value: `${formatNumber(calculations.impactBase, locale)}%` },
-    { label: copy.results.pipsToDouble, value: `${formatNumber(calculations.pipsToDouble, locale, 0)} pips` },
-    { label: copy.results.pipsToZero, value: `${formatNumber(calculations.pipsToZero, locale, 0)} pips` },
-    { label: copy.results.wrongToZero, value: formatNumber(calculations.wrongTradesToZero, locale, 1) },
-    { label: copy.results.wrongToDrawdown, value: formatNumber(calculations.wrongTradesToDrawdown, locale, 1) },
+    { art: "pips" as const, label: copy.results.pipValue, value: `${formatMoney(calculations.pipValue, accountCurrency, locale)} / pip` },
+    { art: "risk" as const, label: copy.results.operationRisk, value: formatMoney(calculations.operationRisk, accountCurrency, locale) },
+    { art: "balance" as const, label: copy.results.riskPercent, value: `${formatNumber(calculations.operationRiskPercent, locale)}%` },
+    { art: "capital" as const, label: copy.results.resultBase, value: formatMoney(calculations.resultBase, accountCurrency, locale) },
+    { art: "growth" as const, label: copy.results.impact, value: `${formatNumber(calculations.impactBase, locale)}%` },
+    { art: "growth" as const, label: copy.results.pipsToDouble, value: `${formatNumber(calculations.pipsToDouble, locale, 0)} pips` },
+    { art: "risk" as const, label: copy.results.pipsToZero, value: `${formatNumber(calculations.pipsToZero, locale, 0)} pips` },
+    { art: "lots" as const, label: copy.results.wrongToZero, value: formatNumber(calculations.wrongTradesToZero, locale, 1) },
+    { art: "risk" as const, label: copy.results.wrongToDrawdown, value: formatNumber(calculations.wrongTradesToDrawdown, locale, 1) },
   ];
   const activeLevel = copy.levels[calculations.riskLevel];
   const recoveryRows = [10, 20, 30, 40, 50, 60, 70, 80, 90].map((lossPercent) => {
@@ -596,8 +596,8 @@ export default function ForexCalculatorPage() {
       <section className="relative overflow-hidden px-5 pb-14 pt-32 md:px-8 md:pb-20 md:pt-40">
         <div className="absolute inset-0 bg-grid opacity-[0.08]" />
         <div className="absolute left-1/2 top-16 h-96 w-96 -translate-x-1/2 rounded-full bg-gold/[0.05] blur-3xl" />
-        <div className="relative mx-auto max-w-7xl">
-          <motion.div variants={fadeUp} initial="hidden" animate="visible">
+        <div className="relative mx-auto grid max-w-7xl min-w-0 gap-7 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
+          <motion.div variants={fadeUp} initial="hidden" animate="visible" className="min-w-0">
             <p className="text-xs font-black uppercase tracking-[0.32em] text-gold">{copy.eyebrow}</p>
             <h1 className="mt-5 max-w-3xl font-serif text-5xl tracking-[-0.06em] text-paper md:text-7xl">
               {copy.h1}
@@ -621,7 +621,7 @@ export default function ForexCalculatorPage() {
               </a>
             </div>
           </motion.div>
-
+          <FinanceCardScene scene="forex" />
         </div>
       </section>
 
@@ -638,8 +638,11 @@ export default function ForexCalculatorPage() {
         <div className="mx-auto mt-8 grid max-w-7xl gap-5 lg:grid-cols-3">
           {copy.cards.map((card, index) => (
             <div key={card.title} className="border border-gold/16 bg-paper/[0.025] p-5">
-              <EditorialCardIllustration name={(["formiga", "lobo", "analysis"] as const)[index % 3]} compact />
-              <span className="text-xs font-black text-gold">0{index + 1}</span>
+              <div className="flex items-center justify-between gap-3">
+                <FinanceCardMark kind={(["capital", "lots", "pips"] as const)[index % 3]} />
+                <span aria-hidden="true" className="text-xs font-black text-gold">{String(index + 1).padStart(2, "0")}</span>
+              </div>
+              <FinanceCardScene scene={(["formiga", "lobo", "harpia"] as const)[index % 3]} compact />
               <h3 className="mt-4 font-serif text-2xl tracking-[-0.04em] text-paper">{card.title}</h3>
               <p className="mt-3 text-sm leading-6 text-paper/62">{card.text}</p>
             </div>
@@ -653,17 +656,17 @@ export default function ForexCalculatorPage() {
           <p className="mt-4 max-w-4xl text-sm leading-7 text-paper/62">
             Esse fluxo mostra por que o lote não pode ser escolhido apenas pelo possível lucro. O mesmo lote pode ser moderado para uma conta grande e agressivo para uma conta pequena.
           </p>
-          <div className="mt-8 grid gap-3 md:grid-cols-7 md:items-center">
+          <ol className="mt-8 grid list-none gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7" data-forex-risk-flow>
             {["Capital depositado", "Lote escolhido", "Valor por pip", "Stop loss", "Risco financeiro", "Resultado possível", "Sobrevivência da conta"].map((item, index) => (
-              <div key={item} className="flex items-center gap-3 md:block">
-                <div className="border border-gold/18 bg-ink p-4 text-center text-xs font-black uppercase tracking-[0.12em] text-paper/82">
-                  <span className="mb-2 block text-gold">{String(index + 1).padStart(2, "0")}</span>
-                  {item}
+              <li key={item} className="relative flex min-w-0 items-center gap-3 rounded-md border border-gold/20 bg-paper/[0.04] p-3 xl:flex-col xl:items-start">
+                <FinanceCardMark kind={(["capital", "lots", "pips", "risk", "balance", "growth", "risk"] as const)[index]} className="!size-9 [&>svg]:size-6" />
+                <div className="min-w-0">
+                  <span aria-hidden="true" className="block text-[10px] font-black text-gold">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="mt-1 block break-words text-xs font-bold leading-snug text-paper/82">{item}</span>
                 </div>
-                {index < 6 ? <span className="text-gold md:hidden">↓</span> : null}
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
@@ -680,7 +683,8 @@ export default function ForexCalculatorPage() {
                 A base de 100 pips não é promessa de ganho nem indicação fixa de stop. É apenas uma referência educacional para comparar lote, risco e impacto financeiro.
               </p>
             </div>
-            <div className="border border-gold/45 bg-ink px-7 py-6 text-center">
+            <div className="rounded-md border border-gold/45 bg-paper/[0.045] px-7 py-6 text-center">
+              <FinanceCardMark kind="pips" className="mx-auto mb-3" />
               <p className="text-[10px] font-black uppercase tracking-[0.22em] text-paper/56">Base padrão</p>
               <p className="mt-2 text-4xl font-black text-gold">100 pips</p>
             </div>
@@ -691,7 +695,13 @@ export default function ForexCalculatorPage() {
       <section className="px-5 py-12 md:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="border border-gold/18 bg-paper/[0.035] p-5 shadow-[0_0_80px_rgba(198,153,74,0.06)] md:p-7">
-            <p className="text-xs font-black uppercase tracking-[0.26em] text-gold">Calcule o risco da sua operação</p>
+            <div className="flex flex-wrap items-center justify-between gap-3" data-forex-calculator-header>
+              <div className="flex min-w-0 items-center gap-3">
+                <FinanceCardMark kind="risk" />
+                <p className="text-xs font-black uppercase tracking-[0.13em] text-gold">Calcule o risco da sua operação</p>
+              </div>
+              <CurrencyPairMark pair={pair} />
+            </div>
             <div className="mt-5 grid gap-4 md:grid-cols-2">
               <Field label={copy.labels.accountCapital} help={copy.helps.capital}>
                 <MoneyInput
@@ -803,10 +813,13 @@ export default function ForexCalculatorPage() {
           <p className="text-xs font-black uppercase tracking-[0.3em] text-gold">Resultado da operação</p>
           <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {resultCards.map((card) => (
-              <ResultCard key={card.label} label={card.label} value={card.value} />
+              <ResultCard key={card.label} art={card.art} label={card.label} value={card.value} />
             ))}
-            <div className={`border bg-paper/[0.035] p-5 ${resultTone(calculations.riskLevel)}`}>
-              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-gold">{copy.results.classification}</p>
+            <div className={`min-w-0 rounded-md border bg-paper/[0.035] p-5 ${resultTone(calculations.riskLevel)}`}>
+              <div className="flex items-center gap-2.5">
+                <FinanceCardMark kind="risk" className="!size-9 [&>svg]:size-5" />
+                <p className="min-w-0 break-words text-[10px] font-black uppercase tracking-[0.13em] text-gold">{copy.results.classification}</p>
+              </div>
               <p className="mt-3 text-3xl font-black text-paper">{Number.isFinite(calculations.operationRiskPercent) ? activeLevel.label : "—"}</p>
               <p className="mt-3 text-sm leading-6 text-paper/64">{Number.isFinite(calculations.operationRiskPercent) ? activeLevel.text : "Preencha o capital, o lote, o stop e a conversão, quando necessária."}</p>
             </div>
@@ -1289,11 +1302,14 @@ function ReadOnlyBox({ label, value }: { label: string; value: string }) {
   );
 }
 
-function ResultCard({ label, value, description }: { label: string; value: string; description?: string }) {
+function ResultCard({ label, value, description, art }: { label: string; value: string; description?: string; art?: FinanceMark }) {
   return (
-    <div className="border border-gold/15 bg-paper/[0.035] p-5">
-      <p className="text-[10px] font-black uppercase tracking-[0.22em] text-gold">{label}</p>
-      <p className="mt-3 break-words text-xl font-black text-white [text-shadow:0_0_8px_rgba(255,255,255,0.15)] md:text-2xl">{value}</p>
+    <div className="min-w-0 rounded-md border border-gold/15 bg-paper/[0.035] p-5" data-forex-result-art={art}>
+      <div className="flex items-center gap-2.5">
+        {art ? <FinanceCardMark kind={art} className="!size-9 [&>svg]:size-5" /> : null}
+        <p className="min-w-0 break-words text-[10px] font-black uppercase tracking-[0.13em] text-gold">{label}</p>
+      </div>
+      <p className="mt-3 break-words text-xl font-black text-paper md:text-2xl">{value}</p>
       {description ? <p className="mt-3 text-xs leading-5 text-paper/58">{description}</p> : null}
     </div>
   );

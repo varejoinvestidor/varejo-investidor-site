@@ -10,11 +10,14 @@ import { europe } from "./copy-europe";
 import { asia } from "./copy-asia";
 import { other } from "./copy-other";
 import { businessCopy, DeskBusinessModels, DeskBusinessExamples } from "./BusinessSections";
+import { FinanceCardMark, type FinanceMark } from "../../src/components/FinanceCardVisual";
 import { DeskLayoutShell } from "./layout-shell";
 import styles from "./prop-desk.module.css";
 
 const route = "/mesa-proprietaria";
 const copy: Record<(typeof SUPPORTED_LOCALES)[number], DeskCopy> = { pt, ...europe, ...asia, ...other };
+const modelMarks: FinanceMark[] = ["reserve", "research"];
+const riskMarks: FinanceMark[] = ["risk", "balance", "time", "capital"];
 const art = "/markets/card-art/forex/08.webp";
 
 function requestLocale() {
@@ -74,7 +77,7 @@ export default function PropDeskPage() {
           </nav>
           <section id="modelos" className={styles.section}>
             <h2>{c.labels[1]}</h2>
-            <div className={styles.grid}>{c.model.map(([title, body]) => <article key={title} className={styles.card}><h3>{title}</h3><p>{body}</p></article>)}</div>
+            <div className={styles.grid}>{c.model.map(([title, body], index) => <article key={title} className={styles.card}><FinanceCardMark kind={modelMarks[index] ?? "reserve"} /><h3>{title}</h3><p>{body}</p></article>)}</div>
           </section>
           <DeskBusinessModels locale={locale} />
           <section id="etapas" className={styles.section}>
@@ -83,7 +86,7 @@ export default function PropDeskPage() {
           </section>
           <section id="risco" className={styles.section}>
             <h2>{c.labels[3]}</h2>
-            <div className={styles.grid}>{c.risks.map(([title, body]) => <article key={title} className={styles.card}><h3>{title}</h3><p>{body}</p></article>)}</div>
+            <div className={styles.grid}>{c.risks.map(([title, body], index) => <article key={title} className={styles.card}><FinanceCardMark kind={riskMarks[index] ?? "risk"} /><h3>{title}</h3><p>{body}</p></article>)}</div>
             <aside className={styles.example}><h3>{c.labels[4]}</h3><p>{c.example}</p></aside>
           </section>
           <DeskBusinessExamples locale={locale} />

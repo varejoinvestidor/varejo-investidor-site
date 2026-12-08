@@ -2,6 +2,8 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { AdaptiveEditorialImage } from "./AdaptiveEditorialImage";
+import { FinanceCardMark } from "./FinanceCardVisual";
+import { formationTrackMarks } from "./education/formationTrackMarks";
 import {
   FORMATION_CHARACTER_PACKAGES,
   FORMATION_COMPLETE_OFFER,
@@ -194,7 +196,10 @@ export function FormationPricingSection({
                   viewport={{ once: true }}
                   className="flex h-full flex-col border border-gold/[0.2] bg-paper/[0.04] p-5 shadow-fine transition duration-300 hover:-translate-y-1 hover:border-gold/[0.5]"
                 >
-                  <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">{copy.levelsCount}</p>
+                  <div className="flex items-center gap-3">
+                    <FinanceCardMark kind={formationTrackMarks[pack.id]} className="!size-9 [&>svg]:size-5" />
+                    <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">{copy.levelsCount}</p>
+                  </div>
                   <h3 className="mt-3 font-serif text-3xl tracking-[-0.035em] text-paper">{pack.name}</h3>
                   <p className="mt-4 text-xs uppercase tracking-[0.16em] text-paper/[0.5]">
                     {copy.individual}: <span className="line-through">{formatPrice(pack.individualTotalCents)}</span>

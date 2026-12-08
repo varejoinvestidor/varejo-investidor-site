@@ -3,7 +3,7 @@ import { searchSite } from "../../../src/search/siteSearchIndex";
 import { isSupportedLocale, type Locale } from "../../../src/i18n/locales";
 
 export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+// Reading request.url keeps this handler dynamic without bypassing the shared article index cache.
 
 export async function GET(request: Request) {
   const url = new URL(request.url);

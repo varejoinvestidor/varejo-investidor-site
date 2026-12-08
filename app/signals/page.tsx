@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { AdaptiveEditorialImage } from "../../src/components/AdaptiveEditorialImage";
 import Image from "next/image";
+import { FinanceCardMark } from "../../src/components/FinanceCardVisual";
 import { EditorialCardIllustration } from "../../src/components/EditorialCardIllustration";
 import {
   BrokerBanners,
@@ -38,6 +39,8 @@ const howItWorks = [
   "Entrada, alvo e stop definidos",
   "Análises de mercado",
 ];
+
+const signalFeatureMarks = ["time", "liquidity", "risk", "research"] as const;
 
 const ichimokuPoints = [
   "leitura da nuvem",
@@ -1634,7 +1637,10 @@ export default function SignalsPage() {
                 className="terminal-module relative overflow-hidden border border-rise/[0.18] bg-white p-6 shadow-fine"
               >
                 <div className="absolute inset-0 terminal-grid opacity-25" />
-                <h3 className="relative font-serif text-3xl leading-[1.03] tracking-[-0.04em]">{item}</h3>
+                <div className="relative">
+                  {signalFeatureMarks[index] ? <FinanceCardMark kind={signalFeatureMarks[index]} className="mb-4" /> : null}
+                  <h3 className="font-serif text-3xl leading-[1.03] tracking-[-0.04em]">{item}</h3>
+                </div>
               </motion.article>
             ))}
           </div>

@@ -16,7 +16,7 @@ import { createInsightPostMetadata } from "../../data/insightsMetadata";
 import { getPublisherHubCopy } from "./hubCopy";
 import {
   getPublishedArticleBySlug,
-  getPublishedArticles,
+  getPublishedArticleIndex,
   getPublicArticleCatalog,
   getRelatedPublishedArticles,
   incrementArticleViews,
@@ -65,12 +65,12 @@ function relatedCard({ slug, title, description, image, imageAlt, category }: Re
   return { slug, title, description, image, imageAlt, category };
 }
 
-function archiveArticleView(pageLocale: Locale, slug: string, contingencyArchive: boolean) {
+function archiveArticleView(pageLocale: Locale, slug: string) {
   const post = archiveArticle(pageLocale, slug);
   if (!post) return null;
   const articles = publicArchive(pageLocale);
   const related = post.relatedPosts.flatMap(slug => articles.find(item => item.slug === slug) ?? []).map(relatedCard);
-  return <InsightPostPage pageLocale={pageLocale} post={post} related={related} archiveCopy={archiveLabels(pageLocale)} archiveLanguages={archiveAlternates(post.translationKey)} contingencyArchive={contingencyArchive} />;
+  return <InsightPostPage pageLocale={pageLocale} post={post} related={related} archiveCopy={archiveLabels(pageLocale)} archiveLanguages={archiveAlternates(post.translationKey)} />;
 }
 
 export function createPublisherHubMetadata(language: string, pageLocale: Locale): Metadata {
@@ -90,7 +90,7 @@ export async function PublisherArticlesHubPage({
   const articles = catalog.status === "unavailable" ? archivedSummaries(pageLocale) : catalog.articles;
   const notice = catalog.status === "current" ? undefined
     : catalog.status === "snapshot" ? { kind: "snapshot" as const, capturedAt: catalog.capturedAt }
-    : { kind: articles.length ? "archive" as const : "unavailable" as const };
+    : articles.length ? undefined : { kind: "unavailable" as const };
   const visibleVideos = surface?.videos ?? [];
   const jsonLd = publisherHubJsonLd(articles, language);
   const copy = getPublisherHubCopy(language);
@@ -136,7 +136,7 @@ export async function createPublisherSlugMetadata(language: string, pageLocale: 
 }
 
 export async function staticParamsForPublisherAndLegacy(language: string, pageLocale: Locale) {
-  const [publisher, legacy] = await Promise.all([getPublishedArticles(language, 500), Promise.resolve(getPostsByLocale(pageLocale))]);
+  const [publisher, legacy] = await Promise.all([getPublishedArticleIndex(language), Promise.resolve(getPostsByLocale(pageLocale))]);
   const slugs = new Set<string>([...publisher.map((a) => a.slug), ...legacy.map((p) => p.slug)]);
   return Array.from(slugs).map((slug) => ({ slug }));
 }
@@ -164,7 +164,7 @@ export async function PublisherArticleSlugPage({
     );
   }
 
-  const archive = archiveArticleView(pageLocale, slug, unavailable);
+  const archive = archiveArticleView(pageLocale, slug);
   if (archive) {
     if (unavailable) unstable_noStore();
     return archive;

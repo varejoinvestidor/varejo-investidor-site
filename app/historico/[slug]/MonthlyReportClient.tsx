@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { FinanceCardMark, type FinanceMark } from "../../../src/components/FinanceCardVisual";
 import { SectionHeader, SiteChrome, SupportFooter, fadeUp, useSiteLocale } from "../../../src/components/SiteSections";
 import { isRtlLocale, localeToHtmlLang } from "../../../src/i18n/locales";
 import { eliteReportPaths } from "../../../src/data/eliteReportPaths";
@@ -164,12 +165,15 @@ function formatLevel(value: number | null | undefined, locale: string) {
   return new Intl.NumberFormat(locale === "pt" ? "pt-BR" : locale, { maximumFractionDigits: 5 }).format(value);
 }
 
-function Info({ label, value, highlight }: { label: string; value: string; highlight?: boolean }) {
+function Info({ label, value, highlight, mark }: { label: string; value: string; highlight?: boolean; mark?: FinanceMark }) {
   return (
     <div
       className={`month-stat border p-4 ${highlight ? "border-gold/35 bg-gold/[0.08] shadow-[0_0_24px_rgba(201,155,62,0.08)]" : "border-white/10 bg-black/30"}`}
     >
-      <p className="text-[10px] font-black uppercase tracking-[0.18em] text-paper/46">{label}</p>
+      <div className="flex min-w-0 items-center gap-2">
+        {mark ? <FinanceCardMark kind={mark} className="!size-8 [&>svg]:size-[18px]" /> : null}
+        <p className="min-w-0 break-words text-[10px] font-black uppercase tracking-[0.18em] text-paper/46">{label}</p>
+      </div>
       <p className={`mt-2 font-mono text-sm font-black ${highlight ? "text-gold" : "text-paper"}`}>{value}</p>
     </div>
   );
@@ -311,10 +315,10 @@ export default function MonthlyReportClient({ payload }: { payload: MonthReportP
             transition={{ duration: 0.55, delay: 0.06 }}
             className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
           >
-            <Info highlight label={c.stats.signals} value={String(summary.signals)} />
-            <Info highlight label={c.stats.pips} value={summary.totalPipsLabel} />
-            <Info highlight label={c.stats.winRate} value={summary.winRate} />
-            <Info highlight label={c.stats.closed} value={String(summary.closed)} />
+            <Info highlight mark="volume" label={c.stats.signals} value={String(summary.signals)} />
+            <Info highlight mark="pips" label={c.stats.pips} value={summary.totalPipsLabel} />
+            <Info highlight mark="balance" label={c.stats.winRate} value={summary.winRate} />
+            <Info highlight mark="research" label={c.stats.closed} value={String(summary.closed)} />
             <Info label={c.stats.wins} value={String(summary.wins)} />
             <Info label={c.stats.losses} value={String(summary.losses)} />
             <Info label={c.stats.active} value={liveCountConfirmed ? String(summary.active) : "—"} />

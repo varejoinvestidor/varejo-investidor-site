@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { FinanceCardMark, type FinanceMark } from "../FinanceCardVisual";
 import { EditorialCardIllustration, type CardIllustration } from "../EditorialCardIllustration";
 import { SiteChrome, SupportFooter, useSiteLocale } from "../SiteSections";
 import { LANGUAGE_CATALOG } from "../../i18n/languageCatalog";
@@ -24,6 +25,8 @@ const stages = [
 
 const btn = "inline-flex min-h-12 items-center justify-center bg-[#0f8f56] px-5 text-xs font-bold uppercase tracking-[0.14em] text-white";
 const ghost = "inline-flex min-h-12 items-center justify-center border border-white/20 px-5 text-xs font-bold uppercase tracking-[0.14em]";
+
+const affiliateRoleMarks = ["growth", "reserve", "world"] as const satisfies readonly FinanceMark[];
 
 const onboardingArt: readonly CardIllustration[] = ["formiga", "conversation", "analysis", "institutions", "strategy"];
 
@@ -108,10 +111,13 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
             </div>
             <div>
               <ul className="space-y-5 text-sm leading-7 text-paper/75">
-                {copy.affiliateRoles.map((item) => (
-                  <li key={item.title}>
-                    <p className="font-bold text-paper">{item.title}</p>
-                    <p>{item.text}</p>
+                {copy.affiliateRoles.map((item, index) => (
+                  <li key={item.title} className="flex items-start gap-3">
+                    <FinanceCardMark kind={affiliateRoleMarks[index] ?? "research"} />
+                    <div className="min-w-0">
+                      <p className="font-bold text-paper">{item.title}</p>
+                      <p>{item.text}</p>
+                    </div>
                   </li>
                 ))}
               </ul>

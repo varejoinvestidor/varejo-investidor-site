@@ -39,3 +39,40 @@
 .vi-ichimoku-guide [data-ichimoku-color="kijun"] { --key: #174fb2; }
 .vi-ichimoku-guide [data-ichimoku-color="tenkan"] { --key: #bf2431; }
 .ichimoku-free-card { align-items: start; }
+
+.vi-ichimoku-guide .ichimoku-card-heading,
+.vi-ichimoku-guide .ichimoku-formula-label,
+.vi-ichimoku-guide .ichimoku-faq-question {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  min-inline-size: 0;
+}
+.vi-ichimoku-guide .ichimoku-card-heading :is(h2,h3) {
+  margin-block: 0;
+  text-wrap: pretty;
+}
+.vi-ichimoku-guide .ichimoku-card-mark {
+  inline-size: 2.7rem;
+  block-size: 2.7rem;
+  color: var(--tool-accent) !important;
+  background: var(--tool-soft);
+  border-color: var(--tool-line);
+}
+.vi-ichimoku-guide .ichimoku-card-number {
+  color: var(--tool-accent);
+  font: 750 .8rem/1 ui-monospace, monospace;
+}
+.vi-ichimoku-guide :is(.ichimoku-formula-label,.ichimoku-faq-question) .ichimoku-card-mark {
+  inline-size: 1.95rem;
+  block-size: 1.95rem;
+}
+.vi-ichimoku-guide :is(.ichimoku-formula-label,.ichimoku-faq-question) .ichimoku-card-mark > svg {
+  inline-size: 1.2rem;
+  block-size: 1.2rem;
+}
+.vi-ichimoku-guide .ichimoku-faq-question {
+  display: inline-flex;
+  vertical-align: middle;
+  max-inline-size: calc(100% - 1.1rem);
+}

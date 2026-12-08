@@ -12,7 +12,7 @@ export function InstitutionBrandGrid({ locale }: { locale: string }) {
       <div data-institution-group="local">
         <h3 className="text-sm font-bold tracking-wide text-paper">{local.label}</h3>
         <p className="mt-1 text-xs text-paper/75" data-institution-markets>{local.markets}</p>
-        <ul className="mt-4 grid list-none grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-5">
+        <ul className="mt-4 grid list-none grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {local.brands.map((brand) => <li className="min-w-0" key={brand.domain}><InstitutionLogoCard brand={brand} /></li>)}
         </ul>
       </div>

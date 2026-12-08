@@ -153,8 +153,55 @@ async function fetchPublishedArticles(language: string, limit: number, strict = 
   }
   return hydrateSummaries(data as ArticleRow[], strict ? supabase : undefined);
 }
-export function getPublishedArticles(language = "pt", limit = 48): Promise<PublicArticleSummary[]> {
-  return fetchPublishedArticles(language, limit);
+type ArticleIndexEntry = Pick<ArticleRow, "slug" | "published_at" | "updated_at">;
+
+const readPublishedArticleIndex = unstable_cache(async (language: string): Promise<ArticleIndexEntry[]> => {
+  const db = createPublisherPublicClient({ sourceRead: true });
+  if (!db) throw new Error("Publisher index source unavailable");
+  const { data, error } = await db.from("articles")
+    .select("slug, published_at, updated_at")
+    .eq("language", language)
+    .eq("status", "published")
+    .lte("published_at", new Date().toISOString())
+    .order("published_at", { ascending: false })
+    .limit(500);
+  if (error || !data) throw new Error("Publisher index source unavailable");
+  return data;
+}, ["publisher-public-route-index-v1"], { revalidate: 900, tags: [PUBLISHER_CATALOG_TAG] });
+
+export async function getPublishedArticleIndex(language: string): Promise<ArticleIndexEntry[]> {
+  try {
+    return await readPublishedArticleIndex(language);
+  } catch {
+    // Existing bundled archive routes are still available when the origin cannot answer.
+    return [];
+  }
+}
+
+const searchArticleColumns = "id, slug, language, title, subtitle, excerpt, published_at, author_id, category_id";
+const readPublisherArticleSearch = unstable_cache(async (language: string) => {
+  const db = createPublisherPublicClient({ sourceRead: true });
+  if (!db) throw new Error("Publisher search source unavailable");
+  const { data, error } = await db.from("articles")
+    .select(searchArticleColumns)
+    .eq("language", language)
+    .eq("status", "published")
+    .lte("published_at", new Date().toISOString())
+    .order("published_at", { ascending: false })
+    .limit(400);
+  if (error || !data) throw new Error("Publisher search source unavailable");
+  const rows = await hydrateSummaries(data as ArticleRow[], db);
+  return rows.map(({ id, slug, language, title, subtitle, excerpt, category_name, author_name }) => ({
+    id, slug, language, title, subtitle, excerpt, category_name, author_name,
+  }));
+}, ["publisher-public-search-index-v1"], { revalidate: 600, tags: [PUBLISHER_CATALOG_TAG] });
+
+export async function getPublisherArticleSearchIndex(language: string) {
+  try {
+    return await readPublisherArticleSearch(language);
+  } catch {
+    return [];
+  }
 }
 
 const getCachedCatalog = unstable_cache(async (language: string) => {
@@ -276,7 +323,7 @@ export async function getPublisherSitemapEntries(): Promise<{ url: string; lastM
   const { SUPPORTED_LOCALES } = await import("../../i18n/locales");
   const { getPublisherHubPath } = await import("./paths");
 
-  const byLocale = await Promise.all(SUPPORTED_LOCALES.map((lang) => getPublishedArticles(lang, 500)));
+  const byLocale = await Promise.all(SUPPORTED_LOCALES.map((lang) => getPublishedArticleIndex(lang)));
   const hubSeen = new Set<string>();
   const entries: { url: string; lastModified?: Date }[] = [];
 
@@ -290,7 +337,7 @@ export async function getPublisherSitemapEntries(): Promise<{ url: string; lastM
     }
     for (const a of articles) {
       entries.push({
-        url: publisherArticleUrl(a.slug, a.language),
+        url: publisherArticleUrl(a.slug, lang),
         lastModified: new Date(a.updated_at || a.published_at),
       });
     }

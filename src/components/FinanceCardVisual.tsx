@@ -12,6 +12,11 @@ const marks = {
   capital: "M12 15a12 5 0 1 0 24 0 12 5 0 1 0-24 0 M12 15v17c0 7 24 7 24 0V15 M12 23c0 7 24 7 24 0",
   balance: "M24 8v28 M13 39h22 M11 16h26 M15 16L8 29h14l-7-13Z M33 16l-7 13h14l-7-13Z",
   growth: "M9 39h31 M12 33l9-11 7 3 11-14 M32 11h7v7 M30 32h8 M18 34h6",
+  bullion: "M8 33l6-13h20l6 13H8Z M15 20l6-8h14l-1 8 M14 28h20 M19 12l-5 8",
+  basket: "M8 21h32l-4 17H12l-4-17Z M15 21l6-10 M33 21l-6-10 M17 27v5 M24 27v5 M31 27v5",
+  reserve: "M8 17l16-9 16 9H8Z M12 36h24 M8 40h32 M15 18v18 M24 18v18 M33 18v18",
+  research: "M12 7h17l7 7v14 M29 7v8h7 M13 7v31h11 M17 18h11 M17 24h9 M17 30h5 M32 37a6 6 0 1 1 0-12 6 6 0 0 1 0 12z M36 36l5 5",
+  factory: "M8 39V23l9 5v-8l9 5v-8l7 5V10h6v29H8Z M14 33h4 M22 33h4 M30 33h4",
 } as const;
 
 export type FinanceMark = keyof typeof marks;

@@ -332,6 +332,12 @@ html[data-site-theme="light"] a.market-explore-card {
   text-align: start;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
+a.market-explore-card.market-explore-card--marked,
+html[data-site-theme="light"] a.market-explore-card.market-explore-card--marked {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: .7rem;
+}
 a.market-explore-card .market-explore-eyebrow {
   display: block;
   font-size: .72rem;

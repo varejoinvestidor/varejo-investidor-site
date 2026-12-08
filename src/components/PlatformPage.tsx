@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { FinanceCardMark } from "./FinanceCardVisual";
 import { FreeChannelCTA, SiteChrome, SupportFooter } from "./SiteSections";
 import { getMarketLabel, type MarketSlug } from "../data/marketContent";
 import {
@@ -82,7 +83,7 @@ export function PlatformPage({ pageLocale, slug }: { pageLocale: Locale; slug: s
         {content.slug === "ctrader" && <CTraderDownloads locale={locale} />}
 
         <section id="roteiro" aria-labelledby="plataforma-roteiro" className={[s.wrap, s.section, s.anchor].join(" ")} lang={editorLang} dir={copyDir}>
-          <h2 id="plataforma-roteiro" className={s.heading}>{copy.demo}</h2>
+          <h2 id="plataforma-roteiro" className={`${s.heading} ${s.markedTitle}`}><FinanceCardMark kind="lots" className={s.financeMark} /><span>{copy.demo}</span></h2>
           <ol role="list" className={s.grid + " " + s.steps}>
             {editorial.steps.map((step) => <li className={s.callout} key={step}>{step}</li>)}
           </ol>
@@ -93,9 +94,9 @@ export function PlatformPage({ pageLocale, slug }: { pageLocale: Locale; slug: s
           <section aria-label={content.label} className={[s.wrap, s.section, s.rule].join(" ")} lang={localeToHtmlLang(detailLocale)} dir={isRtlLocale(detailLocale) ? "rtl" : "ltr"}>
             <p className={s.copy + " " + s.blockIntro}>{content.intro}</p>
             <div className={s.grid}>
-              {content.sections.map((section) => (
+              {content.sections.map((section, index) => (
                 <article key={section.title} className={s.card}>
-                  <h2 className={s.cardTitle}>{section.title}</h2>
+                  <h2 className={`${s.cardTitle} ${s.markedTitle}`}><FinanceCardMark kind={(["volume", "liquidity", "risk"] as const)[index] ?? "world"} className={s.financeMark} /><span>{section.title}</span></h2>
                   <p className={s.copy}>{section.text}</p>
                   <ul className={s.tags}>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
                 </article>
@@ -105,7 +106,7 @@ export function PlatformPage({ pageLocale, slug }: { pageLocale: Locale; slug: s
         )}
 
         <section aria-labelledby="plataforma-proximos" className={[s.wrap, s.section, s.rule].join(" ")}>
-          <h2 id="plataforma-proximos" className={s.heading}>{labels.related}</h2>
+          <h2 id="plataforma-proximos" className={`${s.heading} ${s.markedTitle}`}><FinanceCardMark kind="world" className={s.financeMark} /><span>{labels.related}</span></h2>
           <div className={s.links}>
             {relatedMarkets.map((market) => (
               <a key={market} href={localizedPath("/" + market, locale)} className={s.secondary}>{getMarketLabel(market, locale)}</a>

@@ -3,6 +3,7 @@
 import { SELECT_MANAGEMENT_FEE, SELECT_REFERENCE_RATE, SELECT_PERFORMANCE_RATE } from "../../src/select/fees";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { FinanceCardMark, type FinanceMark } from "../../src/components/FinanceCardVisual";
 import type { ReactNode } from "react";
 import { useMemo, useState } from "react";
 import {
@@ -26,6 +27,9 @@ import {
   selectPageCopyHi,
   selectSimulatorNotesHi,
 } from "../../src/data/copy/selectPageCopyHi";
+
+const operationMarks = ["reserve", "capital", "liquidity", "lots", "risk", "research"] as const satisfies readonly FinanceMark[];
+const profileMarks = ["capital", "time", "balance", "world", "growth", "world", "liquidity", "research"] as const satisfies readonly FinanceMark[];
 
 const SELECT_CONTACT_URL =
   "https://wa.me/5519983393147?text=Ol%C3%A1%2C%20quero%20solicitar%20uma%20apresenta%C3%A7%C3%A3o%20do%20Varejo%20Investidor%20Select.";
@@ -773,7 +777,9 @@ export default function SelectPage() {
             <div className="absolute left-[8%] right-[8%] top-12 hidden h-px bg-gradient-to-r from-transparent via-gold/[0.45] to-transparent xl:block" />
             {copy.operations.steps.map(([step, title, text], index) => (
               <PremiumCard key={step} className="p-5">
-                <div className="relative mx-auto flex h-14 w-14 items-center justify-center border border-gold/[0.45] bg-ink font-mono text-sm font-black text-gold shadow-[0_0_24px_rgba(201,155,62,0.18)]">{index + 1}</div>
+                <div className="relative flex justify-center">
+                  <FinanceCardMark kind={operationMarks[index] ?? "research"} />
+                </div>
                 <p className="mt-5 text-center font-mono text-xs font-black text-gold">{step}</p>
                 <h3 className="mt-3 text-center text-sm font-black uppercase tracking-[0.14em] text-paper">{title}</h3>
                 <p className="mt-4 text-center text-sm leading-7 text-paper/[0.58]">{text}</p>
@@ -928,9 +934,7 @@ export default function SelectPage() {
               >
                 <div className="absolute inset-0 terminal-grid opacity-5" />
                 <div className="relative">
-                  <div className="flex h-10 w-10 items-center justify-center border border-gold/[0.34] bg-ink font-mono text-sm font-black text-gold shadow-[0_0_18px_rgba(201,155,62,0.12)]">
-                    ✓
-                  </div>
+                  <FinanceCardMark kind={profileMarks[index] ?? "research"} />
                   <p className="mt-6 text-sm font-black uppercase leading-6 tracking-[0.12em] text-paper">{item}</p>
                 </div>
               </motion.article>

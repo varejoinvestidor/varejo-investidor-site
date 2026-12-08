@@ -1,5 +1,7 @@
 "use client";
 
+import { FinanceCardMark } from "../../src/components/FinanceCardVisual";
+import { formationTrackMarks } from "../../src/components/education/formationTrackMarks";
 import { PatrimonyArchitecture } from "../../src/components/formation/PatrimonyArchitecture";
 import Image from "next/image";
 import Link from "next/link";
@@ -164,7 +166,7 @@ export function AdvancedFormation({ level, locale: initialLocale }: { level: Adv
           </ol>
           {fullTrack && (
             <div className={styles.package}>
-              <div><p className={styles.eyebrow}>{pricing.area2}</p><p>{levelLabel} · {pricing.levelsCount}</p></div>
+              <div className="flex min-w-0 items-center gap-3"><FinanceCardMark kind={formationTrackMarks[level]} className="!size-9 [&>svg]:size-5" /><div><p className={styles.eyebrow}>{pricing.area2}</p><p>{levelLabel} · {pricing.levelsCount}</p></div></div>
               <strong>{money(fullTrack.priceCents, fullTrack.priceUsdCents)}</strong>
               {fullTrack.checkoutUrl ? (
                 <a className={styles.secondary} href={fullTrack.checkoutUrl} target="_blank" rel="noopener noreferrer">{pricing.buyPackage}</a>

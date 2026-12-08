@@ -91,3 +91,16 @@
 .platformMedia { min-inline-size:0; display:grid; gap:.85rem; align-content:start; }
 .platformScene { margin:0; border:1px solid var(--p-edge); border-radius:.7rem; overflow:hidden; background:var(--p-card); }
 .platformScene img { display:block; inline-size:100%; block-size:auto; object-fit:contain; }
+
+.catalogLogo { inline-size: min(100%, 10.5rem); min-block-size: 2.65rem; }
+.catalogLogo img { height: 1.8rem; }
+.markedTitle { display: flex; align-items: center; gap: .62rem; }
+.markedTitle > span:last-child { min-inline-size: 0; }
+.page .financeMark {
+  inline-size: 2.1rem;
+  block-size: 2.1rem;
+  color: var(--p-accent);
+  border-color: var(--p-edge);
+  background: var(--p-card);
+}
+.page .financeMark > svg { inline-size: 1.3rem; block-size: 1.3rem; }

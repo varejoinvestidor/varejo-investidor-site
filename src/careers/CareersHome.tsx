@@ -1,5 +1,7 @@
 "use client";
 
+import { FinanceCardMark } from "../components/FinanceCardVisual";
+
 import { useMemo, useState } from "react";
 import { DEPARTMENT_SLUGS, EMPLOYMENT_TYPES, SENIORITY_LEVELS, WORK_MODES } from "./catalog";
 import { careersCopy } from "./copy";
@@ -134,13 +136,14 @@ export function CareersHome({
 
       <section className="mx-auto grid max-w-6xl gap-4 px-5 py-16 md:grid-cols-3">
         <h2 className="md:col-span-3 font-serif text-3xl text-white">{copy.cultureTitle}</h2>
-        {[
-          [copy.antTitle, copy.antText],
-          [copy.wolfTitle, copy.wolfText],
-          [copy.harpyTitle, copy.harpyText],
-        ].map(([title, text]) => (
+        {([
+          [copy.antTitle, copy.antText, "time"],
+          [copy.wolfTitle, copy.wolfText, "research"],
+          [copy.harpyTitle, copy.harpyText, "world"],
+        ] as const).map(([title, text, mark]) => (
           <article key={title} className="border border-white/10 bg-white/[0.03] p-6">
-            <h3 className="font-serif text-2xl text-white">{title}</h3>
+            <FinanceCardMark kind={mark} />
+            <h3 className="mt-3 font-serif text-2xl text-white">{title}</h3>
             <p className="mt-3 text-sm leading-7 text-white/70">{text}</p>
           </article>
         ))}

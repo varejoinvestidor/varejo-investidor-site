@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { FinanceCardMark } from "../FinanceCardVisual";
 import { SiteChrome, SupportFooter, useSiteLocale } from "../SiteSections";
 import { getPlatformContent, getPlatformLabels, getPlatformPath, platformSlugs } from "../../data/platformContent";
 import { isRtlLocale, localeToHtmlLang } from "../../i18n";
@@ -39,6 +40,9 @@ export function PlatformHub() {
               return (
                 <article key={slug} className={s.card}>
                   <p className={s.kicker}>{String(i + 1).padStart(2, "0")} · {item.focus}</p>
+                  <div className={`${s.platformLogo} ${s.catalogLogo}`} data-platform-brand={slug}>
+                    <Image src={`/brands/platforms/${slug}.png`} alt="" width={360} height={112} unoptimized />
+                  </div>
                   <h3 className={s.cardTitle}>{content.label}</h3>
                   <dl className={s.facts}>
                     <div><dt>{copy.best}</dt><dd>{item.use}</dd></div>
@@ -52,7 +56,7 @@ export function PlatformHub() {
         </section>
         <section className={s.wrap + " " + s.section} lang={localeToHtmlLang(copyLocale)} dir="ltr">
           <div className={s.callout}>
-            <h2 className={s.heading}>{copy.tools}</h2>
+            <h2 className={`${s.heading} ${s.markedTitle}`}><FinanceCardMark kind="lots" className={s.financeMark} /><span>{copy.tools}</span></h2>
             <p className={s.copy}>{copy.toolIntro}</p>
             <a href={toolsPath} className={s.link}>{copy.tools} →</a>
           </div>

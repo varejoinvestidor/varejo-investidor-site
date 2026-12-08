@@ -1,6 +1,5 @@
 "use client";
 
-import { PublisherCatalogNotice } from "./publisher/PublisherCatalogNotice";
 import "./publisher/publisherPublicTheme.css";
 
 import { FaqEditorialHeading } from "./FaqEditorialArt";
@@ -114,7 +113,7 @@ function SchemaScripts({ post, hubTitle }: { post: InsightPost; hubTitle: string
   );
 }
 
-export function InsightPostPage({ pageLocale, post, related, archiveCopy, contingencyArchive = false, archiveLanguages }: { pageLocale: Locale; post: InsightPost; related: Pick<InsightPost, "slug" | "title" | "description" | "image" | "imageAlt" | "category">[]; archiveCopy?: ArchiveLabels; contingencyArchive?: boolean; archiveLanguages?: Record<string, string> }) {
+export function InsightPostPage({ pageLocale, post, related, archiveCopy, archiveLanguages }: { pageLocale: Locale; post: InsightPost; related: Pick<InsightPost, "slug" | "title" | "description" | "image" | "imageAlt" | "category">[]; archiveCopy?: ArchiveLabels; archiveLanguages?: Record<string, string> }) {
   const { locale, t, changeLocale } = useSiteLocale();
   const labels = insightLabels[pageLocale] ?? insightLabels.en;
   const hub = insightsHero[pageLocale] ?? insightsHero.en;
@@ -180,7 +179,6 @@ export function InsightPostPage({ pageLocale, post, related, archiveCopy, contin
                 <div className="vi-archive-cover relative aspect-[16/9] w-full">
                   <ArticleCover post={post} hasArchiveArt={Boolean(archiveCopy)} />
                 </div>
-                {contingencyArchive ? <PublisherCatalogNotice notice={{ kind: "archive" }} language={pageLocale} /> : null}
           {post.imageCaption ? (
                   <figcaption className="border-t border-gold/[0.14] bg-paper/[0.03] px-5 py-3 text-sm text-paper/[0.58]">{post.imageCaption}</figcaption>
                 ) : null}

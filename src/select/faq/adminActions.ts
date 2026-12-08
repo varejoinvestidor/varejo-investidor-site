@@ -1,6 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { SELECT_PUBLIC_FAQ_TAG } from "../../faq/public-cache-policy";
 import { requireStaffPage } from "../../publisher/admin/requireAdminPage";
 import { createPublisherServiceClient } from "../../publisher/supabase/service";
 import { SELECT_FAQ_PRODUCT } from "./catalog";
@@ -49,6 +50,7 @@ export async function saveSelectFaqQuestion(formData: FormData) {
   if (changed) await db.from("institutional_faq_question_translations").update({ needs_review: true }).eq("question_id", id).neq("language", "pt");
   await db.from("institutional_faq_history").insert({ question_id: id, language: "pt", actor: profile.email, snapshot: { question, answer, status, editorial } });
   await db.from("institutional_faq_audit_logs").insert({ product: SELECT_FAQ_PRODUCT, action: "save_question", actor: profile.email, detail: { id, status } });
+  revalidateTag(SELECT_PUBLIC_FAQ_TAG);
   revalidatePath("/admin/select/perguntas");
   revalidatePath("/select");
 }

@@ -6,11 +6,24 @@ import { GlobalCountryGlobe } from "../../../src/components/atlas/GlobalCountryG
 import { globalPanelIndicators, type GlobalPanelCountry, type GlobalPanelMetric, type GlobalPanelSnapshot } from "../../../src/data/globalCountryPanelTypes";
 import { localizedPath } from "../../../src/i18n/routing";
 import { GlobalPanelHistory } from "./GlobalPanelHistory";
+import { GlobalPanelMark, indicatorMarks } from "./GlobalPanelMarks";
+import type { FinanceMark } from "../../../src/components/FinanceCardVisual";
 import { GlobalFiscalScale, GlobalPanelContext, GlobalPanelRanking } from "./GlobalPanelContext";
 import "./global-country-panel.css";
 
 type Lang = "pt" | "en";
 type Tab = "economy" | "people" | "fiscal" | "exterior" | "history" | "compare" | "ranking" | "sources";
+
+const panelMarks = {
+  economy: "growth",
+  people: "world",
+  fiscal: "balance",
+  exterior: "liquidity",
+  history: "time",
+  compare: "lots",
+  ranking: "volume",
+  sources: "world",
+} satisfies Record<Tab, FinanceMark>;
 
 const sectionMetrics: Record<"economy" | "fiscal", GlobalPanelMetric[]> = {
   economy: ["gdp", "gdpGrowth", "population", "inflation", "unemployment"],
@@ -110,9 +123,9 @@ export function GlobalCountryPanel({ snapshot, initialCountry, initialLanguage }
   const interest = country?.metrics.interestLocal;
   const taxesSameYear = gdp && tax && gdp.year === tax.year;
   const averages = country ? [
-    { label: pt ? "Produção por dia" : "Output per day", value: gdp ? amount(gdp.value / 365, "usd", country, lang) : absent, year: gdp?.year, href: indicatorUrl("gdp", country.code), daily: true },
-    { label: taxesSameYear ? (pt ? "Tributos por dia" : "Tax revenue per day") : (pt ? "Receita tributária (% do PIB)" : "Tax revenue (% of GDP)"), value: taxesSameYear ? amount(gdp.value * tax.value / 100 / 365, "usd", country, lang) : tax ? amount(tax.value, "pct", country, lang) : absent, year: tax?.year, href: indicatorUrl("taxShare", country.code), daily: !!taxesSameYear },
-    { label: pt ? "Juros públicos por dia" : "Public interest per day", value: interest ? amount(interest.value / 365, "local", country, lang) : absent, year: interest?.year, href: indicatorUrl("interestLocal", country.code), daily: true },
+    { mark: indicatorMarks.gdp, label: pt ? "Produção por dia" : "Output per day", value: gdp ? amount(gdp.value / 365, "usd", country, lang) : absent, year: gdp?.year, href: indicatorUrl("gdp", country.code), daily: true },
+    { mark: indicatorMarks.taxShare, label: taxesSameYear ? (pt ? "Tributos por dia" : "Tax revenue per day") : (pt ? "Receita tributária (% do PIB)" : "Tax revenue (% of GDP)"), value: taxesSameYear ? amount(gdp.value * tax.value / 100 / 365, "usd", country, lang) : tax ? amount(tax.value, "pct", country, lang) : absent, year: tax?.year, href: indicatorUrl("taxShare", country.code), daily: !!taxesSameYear },
+    { mark: indicatorMarks.interestLocal, label: pt ? "Juros públicos por dia" : "Public interest per day", value: interest ? amount(interest.value / 365, "local", country, lang) : absent, year: interest?.year, href: indicatorUrl("interestLocal", country.code), daily: true },
   ] : [];
 
   return (
@@ -155,8 +168,8 @@ export function GlobalCountryPanel({ snapshot, initialCountry, initialLanguage }
           </div>
           {country ? <>
             <div className="vi-tools-grid global-panel-averages">
-              {averages.map(({label,value,year,href,daily}) => <article className="vi-tools-panel vi-tools-card" key={label}>
-                <h3>{label}</h3><strong className="global-panel-value">{value}</strong>
+              {averages.map(({label,value,year,href,daily,mark}) => <article className="vi-tools-panel vi-tools-card" key={label}>
+                <h3 className="global-panel-mark-title"><GlobalPanelMark kind={mark} compact /><span>{label}</span></h3><strong className="global-panel-value">{value}</strong>
                 <p>{year ? `${daily ? (pt ? "Média estimada" : "Estimated average") : (pt ? "Referência" : "Reference year")} · ${year}` : (pt ? "Série sem observação disponível." : "No observation available for this series.")}</p>
                 <a href={href} className="global-panel-source" target="_blank" rel="noopener noreferrer">{pt ? "Fonte ↗" : "Source ↗"}</a>
               </article>)}
@@ -174,7 +187,7 @@ export function GlobalCountryPanel({ snapshot, initialCountry, initialLanguage }
               {(["history","economy","fiscal","people","exterior","compare","ranking","sources"] as Tab[]).map((panel, index) => <section id={`global-${panel}`} className="global-detail-section" key={panel} data-panel={panel} data-active={tab === panel} aria-labelledby={`global-${panel}-title`}>
                 <header className="global-detail-head">
                   <p className="vi-tools-kicker">{String(index+1).padStart(2,"0")} · {pt ? "Painel por país" : "Country dashboard"}</p>
-                  <h2 id={`global-${panel}-title`}>{tabs.find(([id])=>id===panel)?.[1]}</h2>
+                  <h2 id={`global-${panel}-title`} className="global-panel-mark-title"><GlobalPanelMark kind={panelMarks[panel]} /><span>{tabs.find(([id])=>id===panel)?.[1]}</span></h2>
                 </header>
               {panel === "people" && <GlobalPanelContext country={country} lang={lang} mode="people" />}
               {panel === "exterior" && <GlobalPanelContext country={country} lang={lang} mode="exterior" />}
@@ -197,14 +210,14 @@ export function GlobalCountryPanel({ snapshot, initialCountry, initialLanguage }
                 {sectionMetrics[panel].map(key => {
                   const obs = country.metrics[key];
                   return <article className="vi-tools-panel vi-tools-card" key={key}>
-                    <h3>{metrics[key][pt ? 0 : 1]}</h3>
+                    <h3 className="global-panel-mark-title"><GlobalPanelMark kind={indicatorMarks[key]} compact /><span>{metrics[key][pt ? 0 : 1]}</span></h3>
                     <strong className="global-panel-value">{obs ? amount(obs.value, metrics[key][2], country, lang) : absent}</strong>
                     <p>{obs ? `${pt ? "Referência" : "Period"}: ${obs.year}` : (pt ? "A ausência não significa zero." : "Missing data does not mean zero.")}</p>
                     <a href={indicatorUrl(key, country.code)} className="global-panel-source" target="_blank" rel="noopener noreferrer">{pt ? "Banco Mundial ↗" : "World Bank ↗"}</a>
                   </article>;
                 })}
                 {panel === "economy" && country.exchangeRate ? <article className="vi-tools-panel vi-tools-card">
-                  <h3>{pt ? "Câmbio de referência do euro" : "Euro reference exchange rate"}</h3>
+                  <h3 className="global-panel-mark-title"><GlobalPanelMark kind="liquidity" compact /><span>{pt ? "Câmbio de referência do euro" : "Euro reference exchange rate"}</span></h3>
                   <strong className="global-panel-value">€ 1 = {new Intl.NumberFormat(pt ? "pt-BR" : "en-US", { maximumFractionDigits: 4 }).format(country.exchangeRate.unitsPerEuro)} {country.currency}</strong>
                   <p>{country.exchangeRate.referenceDate}</p>
                   <a className="global-panel-source" href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener noreferrer">BCE / ECB ↗</a>
@@ -222,7 +235,7 @@ export function GlobalCountryPanel({ snapshot, initialCountry, initialLanguage }
                   {[...sectionMetrics.economy,"taxShare","centralDebt"].map((key) => {
                     const metric = key as GlobalPanelMetric;
                     return <div className="global-panel-compare-row" key={metric}>
-                      <dt><a href={indicatorUrl(metric)} target="_blank" rel="noopener noreferrer">{metrics[metric][pt ? 0 : 1]}</a></dt>
+                      <dt className="global-panel-mark-title"><GlobalPanelMark kind={indicatorMarks[metric]} compact /><a href={indicatorUrl(metric)} target="_blank" rel="noopener noreferrer">{metrics[metric][pt ? 0 : 1]}</a></dt>
                       {[country, comparator].map(c => {
                         const v=c.metrics[metric];
                         return <dd key={c.code}><span>{nameOf(c,lang,names)}</span><strong>{v ? amount(v.value,metrics[metric][2],c,lang) : absent}</strong>{v && <small>{v.year}</small>}</dd>;

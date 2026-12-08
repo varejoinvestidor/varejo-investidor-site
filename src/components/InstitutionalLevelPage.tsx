@@ -11,6 +11,8 @@ import {
   useSiteLocale,
 } from "./SiteSections";
 import { FormationPricingSection } from "./FormationPricingSection";
+import { FinanceCardMark } from "./FinanceCardVisual";
+import { formationTrackMarks } from "./education/formationTrackMarks";
 import { getEducationTrack } from "../data/educationTracks";
 import { FORMATION_LEVEL_PRODUCTS, formatFormationBRL, type FormationTrackId } from "../data/formationPricing";
 import {
@@ -271,7 +273,10 @@ export function InstitutionalLevelPage({ level }: { level: LevelId }) {
                       : "border-gold/[0.22] bg-paper/[0.04] hover:border-gold/[0.45]"
                   }`}
                 >
-                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.26em] text-gold">{String(index + 1).padStart(2, "0")}</p>
+                  <div className="flex items-center gap-3">
+                    <FinanceCardMark kind={formationTrackMarks[step.id]} className="!size-9 [&>svg]:size-5" />
+                    <p className="font-mono text-[10px] font-bold uppercase tracking-[0.26em] text-gold">{String(index + 1).padStart(2, "0")}</p>
+                  </div>
                   <h3 className="mt-5 font-serif text-3xl tracking-[-0.04em]">{step.name}</h3>
                   <p className="mt-3 text-sm font-semibold uppercase tracking-[0.12em] text-gold/[0.9]">{step.tagline}</p>
                   <p className="mt-4 flex-1 text-sm leading-7 text-paper/[0.68]">{step.summary}</p>

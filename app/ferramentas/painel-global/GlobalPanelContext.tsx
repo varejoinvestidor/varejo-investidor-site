@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { GlobalPanelMark, contextMarks } from "./GlobalPanelMarks";
 import { globalPanelContextIndicators, globalPanelIndicators, type GlobalPanelContextMetric, type GlobalPanelCountry, type GlobalPanelMetric } from "../../../src/data/globalCountryPanelTypes";
 
 type Lang = "pt" | "en";
@@ -45,7 +46,7 @@ export function GlobalPanelContext({ country, lang, mode }: { country: GlobalPan
           const max = unit === "years" ? 100 : unitAxis;
           const visual = value && unit !== "usd" ? Math.min(100,Math.max(0,value.value / max * 100)) : null;
           return <li key={key}>
-            <div className="global-context-label"><strong>{pt ? ptText : enText}</strong><span>{text}{value && <small> · {value.year}</small>}</span></div>
+            <div className="global-context-label"><strong className="global-panel-mark-title"><GlobalPanelMark kind={contextMarks[key]} compact /><span>{pt ? ptText : enText}</span></strong><span>{text}{value && <small> · {value.year}</small>}</span></div>
             {visual != null && <div className="global-context-bar" aria-hidden="true"><i style={{width:`${visual}%`}} /></div>}
             <a className="global-panel-source" href={ctxSource(key,country)} target="_blank" rel="noopener noreferrer">{pt ? "Fonte ↗" : "Source ↗"}</a>
           </li>;
@@ -61,14 +62,14 @@ export function GlobalFiscalScale({ country, lang }: {country:GlobalPanelCountry
   const gdp = country.metrics.gdpLocal, interest = country.metrics.interestLocal, tax = country.metrics.taxShare;
   const same = gdp && interest && gdp.year === interest.year && gdp.value > 0 ? interest.value / gdp.value * 100 : null;
   const bars = [
-    [pt ? "Receita tributária" : "Tax revenue", tax?.value, tax?.year],
-    [pt ? "Juros do governo" : "Government interest", same ?? undefined, same != null ? gdp?.year : undefined],
+    [pt ? "Receita tributária" : "Tax revenue", tax?.value, tax?.year, "capital"],
+    [pt ? "Juros do governo" : "Government interest", same ?? undefined, same != null ? gdp?.year : undefined, "time"],
   ] as const;
   return <div className="vi-tools-panel global-context mb-4">
     <h3>{pt ? "O governo em relação ao PIB" : "Government figures relative to GDP"}</h3>
     <p className="global-panel-note">{pt ? "São medidas separadas, não parcelas de uma mesma conta: receita tributária não é a receita pública total, e juros não são o gasto total. Só comparamos juros e PIB quando os dois dados têm o mesmo ano." : "These are separate measures, not slices of the same total. Tax revenue is not all public revenue and interest is not total spending. We compare interest with GDP only when both refer to the same year."}</p>
     <ul className="global-context-list">
-      {bars.map(([label,value,year]) => <li key={label}><div className="global-context-label"><strong>{label}</strong><span>{value === undefined ? (pt ? "Sem dado comparável" : "Not comparable") : `${percent(value,lang)} · ${year}`}</span></div>{value !== undefined && <div className="global-context-bar" aria-hidden="true"><i style={{width:`${Math.max(0,Math.min(100,value))}%`}} /></div>}</li>)}
+      {bars.map(([label,value,year,mark]) => <li key={label}><div className="global-context-label"><strong className="global-panel-mark-title"><GlobalPanelMark kind={mark} compact /><span>{label}</span></strong><span>{value === undefined ? (pt ? "Sem dado comparável" : "Not comparable") : `${percent(value,lang)} · ${year}`}</span></div>{value !== undefined && <div className="global-context-bar" aria-hidden="true"><i style={{width:`${Math.max(0,Math.min(100,value))}%`}} /></div>}</li>)}
     </ul>
   </div>;
 }

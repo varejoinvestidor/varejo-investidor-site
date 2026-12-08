@@ -5,7 +5,7 @@ import { getPlatformPath, platformSlugs, type PlatformSlug } from "../data/platf
 import type { Locale } from "../i18n";
 import { localizedPath } from "../i18n/routing";
 import { isSupportedLocale } from "../i18n/locales";
-import { getPublishedArticles } from "../publisher/public/queries";
+import { getPublisherArticleSearchIndex } from "../publisher/public/queries";
 import { getPublisherArticlePath } from "../publisher/public/paths";
 import type { SiteSearchDocument, SiteSearchResult } from "./types";
 
@@ -156,16 +156,9 @@ function insightDocuments(): SiteSearchDocument[] {
     }));
 }
 
-let cachedArticles: SiteSearchDocument[] | null = null;
-let articlesCachedAt = 0;
-const ARTICLE_CACHE_MS = 5 * 60 * 1000;
-
 async function articleDocuments(): Promise<SiteSearchDocument[]> {
-  const now = Date.now();
-  if (cachedArticles && now - articlesCachedAt < ARTICLE_CACHE_MS) return cachedArticles;
-
   const langs = ["pt", "en", "es"] as const;
-  const rows = await Promise.all(langs.map((lang) => getPublishedArticles(lang, 400)));
+  const rows = await Promise.all(langs.map((lang) => getPublisherArticleSearchIndex(lang)));
   const docs: SiteSearchDocument[] = [];
   for (let i = 0; i < langs.length; i++) {
     const lang = langs[i];
@@ -181,8 +174,6 @@ async function articleDocuments(): Promise<SiteSearchDocument[]> {
       });
     }
   }
-  cachedArticles = docs;
-  articlesCachedAt = now;
   return docs;
 }
 

@@ -8,6 +8,7 @@ import { INSTITUTIONAL_CHARACTER_ART } from "../../src/data/institutionalCharact
 import { ElitePaymentCards } from "../../src/components/ElitePaymentCards";
 import { ServicesFaq } from "../../src/components/services/ServicesFaq";
 import { EditorialCardIllustration } from "../../src/components/EditorialCardIllustration";
+import { FinanceCardMark } from "../../src/components/FinanceCardVisual";
 import { InstitutionalServiceCard } from "../../src/components/InstitutionalServiceCard";
 import {
   BrokerBanners,
@@ -1049,7 +1050,10 @@ export default function ServicesPage() {
                 >
                   <div className="absolute right-6 top-6 h-20 w-20 rounded-full bg-gold/[0.12] blur-2xl" />
                   <div className="relative">
-                    <p className="font-serif text-5xl leading-none tracking-[-0.05em] text-gold md:text-6xl">40</p>
+                    <div className="flex items-center gap-4">
+                      <FinanceCardMark kind="time" />
+                      <p className="font-serif text-5xl leading-none tracking-[-0.05em] text-gold md:text-6xl">40</p>
+                    </div>
                     <p className="mt-4 text-xs font-black uppercase tracking-[0.22em] text-paper/[0.62]">{limit.replace("40 ", "")}</p>
                     <h3 className="mt-6 text-lg font-black uppercase tracking-[0.14em] text-paper">{name}</h3>
                   </div>

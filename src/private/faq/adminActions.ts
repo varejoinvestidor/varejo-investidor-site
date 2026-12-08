@@ -1,6 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { PRIVATE_PUBLIC_FAQ_TAG } from "../../faq/public-cache-policy";
 import { requireStaffPage } from "../../publisher/admin/requireAdminPage";
 import { createPublisherServiceClient } from "../../publisher/supabase/service";
 import { PRIVATE_FAQ_PRODUCT } from "./catalog";
@@ -63,6 +64,7 @@ export async function savePrivateFaqQuestion(formData: FormData) {
     snapshot: { question, answer, status, editorial },
   });
   await audit("save_question", profile.email, { id, language, status });
+  revalidateTag(PRIVATE_PUBLIC_FAQ_TAG);
   revalidatePath("/admin/private/perguntas");
   revalidatePath("/private");
 }
@@ -83,6 +85,7 @@ export async function setPrivateFaqStatus(formData: FormData) {
   }).eq("id", id).eq("product", PRIVATE_FAQ_PRODUCT);
   await db.from("institutional_faq_question_translations").update({ status }).eq("question_id", id);
   await audit("set_status", profile.email, { id, status });
+  revalidateTag(PRIVATE_PUBLIC_FAQ_TAG);
   revalidatePath("/admin/private/perguntas");
 }
 

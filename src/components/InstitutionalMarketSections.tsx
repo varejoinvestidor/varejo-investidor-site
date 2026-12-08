@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { AdaptiveEditorialImage } from "./AdaptiveEditorialImage";
+import { FinanceCardMark, type FinanceMark } from "./FinanceCardVisual";
 import Image from "next/image";
 import type { Locale } from "../i18n";
 import type { InstitutionalMarketPage } from "../data/institutionalMarketPages/types";
@@ -193,6 +194,15 @@ export function MarketInstitutionalHero({ page, locale }: { page: InstitutionalM
   );
 }
 
+const chapterMarks: Partial<Record<MarketSlug, readonly FinanceMark[]>> = {
+  etfs: ["basket", "liquidity", "lots", "balance", "pips", "growth", "balance", "risk", "basket", "research"],
+  ouro: ["reserve", "bullion", "world", "balance", "pips", "growth", "risk", "lots", "capital", "research"],
+};
+
+const etfFamilies = ["world", "lots", "bullion", "reserve"] as const;
+const etfGrid = ["world", "growth", "bullion", "capital", "world", "reserve"] as const;
+const goldGrid = ["bullion", "basket", "time", "factory", "reserve"] as const;
+
 export function InstitutionalMarketSections({
   page,
   locale,
@@ -211,6 +221,7 @@ export function InstitutionalMarketSections({
     <>
       {page.sections.map((section, index) => {
         const phase = sectionPhase(index, section.title, locale);
+        const mark = chapterMarks[currentSlug]?.[index];
         const [leigo, ...restParagraphs] = section.paragraphs;
         const bridge = phase.depth === "intro" || phase.depth === "core" ? restParagraphs.slice(0, 1) : [];
         const after3d =
@@ -235,7 +246,10 @@ export function InstitutionalMarketSections({
                 {section.eyebrow ? (
                   <p className="mt-2 text-xs font-black uppercase tracking-[0.28em] text-gold">{section.eyebrow}</p>
                 ) : null}
-                <h2 className="mt-3 font-serif text-3xl leading-[1.05] tracking-[-0.04em] md:text-5xl">{section.title}</h2>
+                <div className="mt-3 flex min-w-0 items-start gap-3 sm:items-center sm:gap-4" data-market-symbols={mark ? section.id : undefined}>
+                  {mark ? <FinanceCardMark kind={mark} className="mt-0.5 !size-10 sm:!size-12" /> : null}
+                  <h2 className="min-w-0 break-words font-serif text-3xl leading-[1.05] tracking-[-0.04em] md:text-5xl">{section.title}</h2>
+                </div>
                 {leigo ? (
                   <div className="market-editorial-intro mt-5 rounded-sm border border-rise/35 bg-rise/[0.06] p-5">
                     <p className="text-[10px] font-black uppercase tracking-[0.2em] text-rise">{phase.leigoHint}</p>
@@ -290,9 +304,12 @@ export function InstitutionalMarketSections({
                 ) : null}
                 {section.cards?.length ? (
                   <div className="mt-6 grid gap-4 md:grid-cols-2">
-                    {section.cards.map((card) => (
-                      <div key={card.title} className="border border-gold/[0.18] bg-paper/[0.04] p-5">
-                        <h3 className="font-serif text-2xl tracking-[-0.04em] text-paper">{card.title}</h3>
+                    {section.cards.map((card, cardIndex) => (
+                      <div key={card.title} className="min-w-0 border border-gold/[0.18] bg-paper/[0.04] p-5">
+                        <div className="flex items-center gap-3">
+                          {mark ? <FinanceCardMark kind={currentSlug === "etfs" && index === 2 ? etfFamilies[cardIndex] ?? mark : mark} className="!size-9 [&>svg]:size-5" /> : null}
+                          <h3 className="min-w-0 break-words font-serif text-2xl tracking-[-0.04em] text-paper">{card.title}</h3>
+                        </div>
                         <p className="mt-3 text-sm leading-7 text-paper/[0.66]">{card.text}</p>
                       </div>
                     ))}
@@ -311,7 +328,10 @@ export function InstitutionalMarketSections({
                         style={{ transformStyle: "preserve-3d" }}
                         className="border border-gold/[0.22] bg-ink p-4 text-paper shadow-fine"
                       >
-                        <p className="text-xs font-black uppercase tracking-[0.16em] text-gold">{item.label}</p>
+                        <div className="flex items-center gap-2.5">
+                          {mark ? <FinanceCardMark kind={(currentSlug === "etfs" ? etfGrid[vIndex] : goldGrid[vIndex]) ?? mark} className="!size-9 [&>svg]:size-5" /> : null}
+                          <p className="min-w-0 break-words text-xs font-black uppercase tracking-[0.11em] text-gold">{item.label}</p>
+                        </div>
                         {item.detail ? <p className="mt-2 text-sm leading-6 text-paper/[0.68]">{item.detail}</p> : null}
                       </motion.div>
                     ))}

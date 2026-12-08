@@ -2,6 +2,7 @@
 
 import { IchimokuExploded } from "../../../src/components/markets/IchimokuExploded";
 import { EditorialCardIllustration, type CardIllustration } from "../../../src/components/EditorialCardIllustration";
+import { FinanceCardMark, type FinanceMark } from "../../../src/components/FinanceCardVisual";
 import { FaqEditorialHeading } from "../../../src/components/FaqEditorialArt";
 import { IchimokuCrossExample } from "../../../src/components/markets/IchimokuCrossExample";
 import { IchimokuScenes } from "../../../src/components/markets/IchimokuScenes";
@@ -26,6 +27,23 @@ const methodArt: Record<string, CardIllustration> = {
   "/private": "legacy",
   "/servicos": "conversation",
 };
+
+const marketMarks: Record<string, FinanceMark> = {
+  "/acoes": "volume", "/forex": "liquidity", "/cripto": "time", "/commodities": "lots",
+};
+
+const methodMarks: Record<string, FinanceMark> = {
+  "/nivel-formiga": "pips", "/nivel-lobo": "risk", "/nivel-harpia": "world",
+  "/sinais": "volume", "/select": "growth", "/private": "capital", "/servicos": "balance",
+};
+
+const componentMarks = ["growth", "balance", "liquidity", "lots", "time"] as const satisfies readonly FinanceMark[];
+const workflowMarks = ["pips", "lots", "balance", "risk"] as const satisfies readonly FinanceMark[];
+const faqMarks = ["lots", "growth", "time", "balance", "balance", "lots", "time", "time", "risk", "time", "time", "pips"] as const satisfies readonly FinanceMark[];
+
+function GuideMark({ kind }: { kind: FinanceMark }) {
+  return <FinanceCardMark kind={kind} className="ichimoku-card-mark" />;
+}
 
 const formulas = [
   ["9", "(116 + 100) ÷ 2 = 108"],
@@ -86,7 +104,7 @@ export function IchimokuGuidePage() {
 
         <section className="vi-tools-wrap vi-tools-section" id="resposta-rapida" aria-labelledby="ichimoku-answer-title">
           <div className="vi-tools-panel vi-tools-card">
-            <h2 id="ichimoku-answer-title">{pt ? "A nuvem do Ichimoku prevê o preço?" : "Does the Ichimoku cloud predict the price?"}</h2>
+            <div className="ichimoku-card-heading"><GuideMark kind="time" /><h2 id="ichimoku-answer-title">{pt ? "A nuvem do Ichimoku prevê o preço?" : "Does the Ichimoku cloud predict the price?"}</h2></div>
             <p>{pt
               ? "Não. As duas linhas da nuvem são calculadas com dados disponíveis hoje e desenhadas à frente no gráfico. Uma nuvem à direita do último candle não contém cotações futuras."
               : "No. The cloud’s two lines are calculated from data already available and plotted ahead. A cloud drawn to the right of the latest candle does not contain future prices."}</p>
@@ -101,7 +119,7 @@ export function IchimokuGuidePage() {
         <section className="vi-tools-wrap vi-tools-section" id="como-adicionar" aria-labelledby="ichimoku-free-title">
           <article className="vi-tools-panel vi-tools-card ichimoku-free-card">
             <p className="vi-tools-kicker">{pt ? "Indicador nativo · Sem compra separada" : "Built-in indicator · No separate purchase"}</p>
-            <h2 id="ichimoku-free-title">{pt ? "O Ichimoku é gratuito" : "Ichimoku is free"}</h2>
+            <div className="ichimoku-card-heading"><GuideMark kind="capital" /><h2 id="ichimoku-free-title">{pt ? "O Ichimoku é gratuito" : "Ichimoku is free"}</h2></div>
             <p>{pt ? "Na sua plataforma de negociação, abra um gráfico, vá em Indicadores e procure por Ichimoku. Ele também pode aparecer como Ichimoku Cloud, Nuvem de Ichimoku ou Ichimoku Kinko Hyo. Se a sua plataforma oferece a versão nativa, não é preciso comprar o indicador nem baixar um pacote externo." : "Open a chart in your trading platform, go to Indicators and search for Ichimoku. It may be listed as Ichimoku Cloud or Ichimoku Kinko Hyo. If your platform offers the built-in version, you do not need to buy the indicator or download a separate package."}</p>
             <p>{pt ? "Exemplos: TradingView e MetaTrader 5. O indicador não tem cobrança separada; a plataforma ou o pacote de cotações pode ter custos próprios." : "Examples: TradingView and MetaTrader 5. There is no separate indicator fee; platform plans or market data may have their own costs."}</p>
             <a className="vi-tools-button" href="https://www.metatrader5.com/en/terminal/help/indicators/trend_indicators/ikh" target="_blank" rel="noopener noreferrer">{pt ? "Ver no manual do MetaTrader 5" : "See the MetaTrader 5 manual"}<span aria-hidden="true">↗</span></a>
@@ -116,7 +134,12 @@ export function IchimokuGuidePage() {
             <IchimokuExploded lang={lang} />
           </div>
           <div className="vi-tools-grid ichimoku-grid">
-            {data.components.map(({title,text},i) => <article className="vi-tools-panel vi-tools-card" key={title}><span className="vi-tools-icon" aria-hidden="true">{i+1}</span><h3>{title}</h3><p>{text}</p></article>)}
+            {data.components.map(({ title, text }, i) => (
+              <article className="vi-tools-panel vi-tools-card" key={title}>
+                <div className="ichimoku-card-heading"><GuideMark kind={componentMarks[i] ?? "balance"} /><span className="ichimoku-card-number" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span></div>
+                <h3>{title}</h3><p>{text}</p>
+              </article>
+            ))}
           </div>
         </section>
 
@@ -141,13 +164,13 @@ export function IchimokuGuidePage() {
             <div className="vi-tools-panel">
               <dl className="ichimoku-formulas">
                 {formulas.map(([index,result],i) => (
-                  <div key={index}><dt>{formulaLabels[i]}</dt><dd>{result}</dd></div>
+                  <div key={index}><dt className="ichimoku-formula-label"><GuideMark kind={componentMarks[i] ?? "balance"} />{formulaLabels[i]}</dt><dd>{result}</dd></div>
                 ))}
               </dl>
               <p className="ichimoku-muted">{pt ? "Para o Span B, 128 e 80 são os extremos de 52 candles. Para o Chikou, 109 é o fechamento do candle atual." : "For Span B, 128 and 80 are the extremes over 52 candles. For Chikou, 109 is the current candle’s close."}</p>
             </div>
             <aside className="vi-tools-panel">
-              <h3>{pt ? "O que esse exemplo mostra?" : "What does this example show?"}</h3>
+              <div className="ichimoku-card-heading"><GuideMark kind="pips" /><h3>{pt ? "O que esse exemplo mostra?" : "What does this example show?"}</h3></div>
               <p className="mt-3">{pt ? "O Span A (106) fica acima do Span B (104) na região projetada. Essa região é desenhada à frente, mas calculada com dados já conhecidos. O fechamento 109, mostrado pela linha amarela, fica 26 candles para trás." : "Span A (106) lies above Span B (104) in the forward-plotted area, which uses data already known. The yellow line plots the current close of 109 back by 26 candles."}</p>
               <p className="mt-3">{pt ? "Não compare 109 diretamente à nuvem projetada como se estivessem no mesmo candle. Para interpretar a posição do preço, use a nuvem no mesmo ponto do eixo do tempo." : "Do not compare 109 with the projected cloud as though they were on the same candle. To evaluate the position of price, use the cloud at the same point on the time axis."}</p>
             </aside>
@@ -157,7 +180,12 @@ export function IchimokuGuidePage() {
         <section className="vi-tools-wrap vi-tools-section ichimoku-rule" id="leitura">
           <h2>{pt ? "Um roteiro para ler o gráfico" : "A workflow for reading the chart"}</h2>
           <ol className="ichimoku-workflow">
-            {data.workflow.map(({title,text}) => <li className="vi-tools-panel" key={title}><h3>{title}</h3><p className="mt-2">{text}</p></li>)}
+            {data.workflow.map(({ title, text }, i) => (
+              <li className="vi-tools-panel" key={title}>
+                <div className="ichimoku-card-heading"><GuideMark kind={workflowMarks[i] ?? "pips"} /><h3>{title}</h3></div>
+                <p className="mt-2">{text}</p>
+              </li>
+            ))}
           </ol>
         </section>
 
@@ -168,7 +196,7 @@ export function IchimokuGuidePage() {
           <div className="vi-tools-grid ichimoku-grid ichimoku-market-grid">
             {data.markets.map(({title,text,href}) => (
               <article className="vi-tools-panel vi-tools-card ichimoku-illustrated-card" key={href}>
-                <h3>{title}</h3>
+                <div className="ichimoku-card-heading"><GuideMark kind={marketMarks[href] ?? "world"} /><h3>{title}</h3></div>
                 <EditorialCardIllustration name={marketArt[href] ?? "analysis"} compact />
                 <p>{text}</p>
                 <a className="vi-tools-button" href={nav(href)}>{pt ? "Conhecer o mercado" : "Explore the market"}<span aria-hidden="true">→</span></a>
@@ -189,7 +217,7 @@ export function IchimokuGuidePage() {
           <div className="vi-tools-grid ichimoku-grid">
             {data.uses.map(({title,text,href}) => (
               <article className="vi-tools-panel vi-tools-card ichimoku-illustrated-card" key={href}>
-                <h3>{title}</h3>
+                <div className="ichimoku-card-heading"><GuideMark kind={methodMarks[href] ?? "world"} /><h3>{title}</h3></div>
                 <EditorialCardIllustration name={methodArt[href] ?? "study"} compact />
                 <p>{text}</p>
                 <a className="vi-tools-button" href={nav(href)}>{pt ? "Conhecer" : "Learn more"}<span aria-hidden="true">→</span></a>
@@ -201,10 +229,15 @@ export function IchimokuGuidePage() {
         <section className="vi-tools-wrap vi-tools-section vi-tools-bottom" id="duvidas">
           <div>
             <FaqEditorialHeading art="lobo"><h2>{pt ? "Perguntas frequentes" : "Frequently asked questions"}</h2></FaqEditorialHeading>
-            {data.faq.map(({q,a}) => <details className="vi-tools-panel" key={q}><summary>{q}</summary><p>{a}</p></details>)}
+            {data.faq.map(({ q, a }, i) => (
+              <details className="vi-tools-panel" key={q}>
+                <summary><span className="ichimoku-faq-question"><GuideMark kind={faqMarks[i] ?? "balance"} /><span>{q}</span></span></summary>
+                <p>{a}</p>
+              </details>
+            ))}
           </div>
           <aside className="vi-tools-panel vi-tools-note">
-            <h3>{pt ? "Limites do indicador" : "Limits of the indicator"}</h3>
+            <div className="ichimoku-card-heading"><GuideMark kind="risk" /><h3>{pt ? "Limites do indicador" : "Limits of the indicator"}</h3></div>
             <ul className="ichimoku-limits">{data.limits.map(text => <li key={text}>{text}</li>)}</ul>
             <a className="vi-tools-button" href={ichimokuFormulaSource} target="_blank" rel="noopener noreferrer">{pt ? "Fonte técnica: TradingView" : "Technical source: TradingView"}<span aria-hidden="true">↗</span></a>
           </aside>

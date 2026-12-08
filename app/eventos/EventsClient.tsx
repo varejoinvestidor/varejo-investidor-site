@@ -10,6 +10,7 @@ import {
 } from "../../src/components/SiteSections";
 import { type Locale } from "../../src/i18n";
 import eventLight from "./eventsLight.module.css";
+import { FinanceCardMark, type FinanceMark } from "../../src/components/FinanceCardVisual";
 import { EditorialCardIllustration, type CardIllustration } from "../../src/components/EditorialCardIllustration";
 
 type EventCopy = {
@@ -69,6 +70,8 @@ const tracks: EventCopy["tracks"] = [
   { title: "Lobo", text: "Estruturação patrimonial, gestão de risco, mercados financeiros e planejamento.", pillars: ["estratégia", "risco", "mercados", "processo", "expansão"] },
   { title: "Harpia", text: "Macroeconomia, geopolítica, posicionamento global e visão estratégica de longo prazo.", pillars: ["patrimônio", "proteção", "visão global", "moedas fortes", "longo prazo"] },
 ];
+
+const agendaMarks = ["time", "world", "liquidity", "risk", "growth", "research"] as const satisfies readonly FinanceMark[];
 
 const steps: EventCopy["steps"] = [
   { step: "Passo 1", title: "Recepção e networking", text: "Abertura do encontro, conexão entre participantes e alinhamento da proposta do dia." },
@@ -818,9 +821,12 @@ export default function EventsClient() {
         <div className="mx-auto max-w-7xl">
           <SectionTitle eyebrow="Agenda" title={copy.stepsTitle} />
           <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {copy.steps.map((step) => (
+            {copy.steps.map((step, index) => (
               <div key={step.step} className="border border-gold/14 bg-paper/[0.03] p-5">
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gold">{step.step}</p>
+                <div className="flex items-center gap-3">
+                  <FinanceCardMark kind={agendaMarks[index] ?? "research"} />
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gold">{step.step}</p>
+                </div>
                 <h3 className="mt-3 text-lg font-black uppercase text-paper">{step.title}</h3>
                 <p className="mt-3 text-sm leading-6 text-paper/62">{step.text}</p>
               </div>

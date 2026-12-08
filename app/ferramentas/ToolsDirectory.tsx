@@ -1,5 +1,6 @@
 "use client";
 
+import { FinanceCardMark, type FinanceMark } from "../../src/components/FinanceCardVisual";
 import { FaqEditorialHeading } from "../../src/components/FaqEditorialArt";
 import { SiteChrome, SupportFooter, useSiteLocale } from "../../src/components/SiteSections";
 import { isRtlLocale, localeToHtmlLang } from "../../src/i18n";
@@ -7,7 +8,14 @@ import { localizedPath } from "../../src/i18n/routing";
 import { toolsDirectoryCopy } from "../../src/data/toolsDirectoryCopy";
 
 const routes = ["calculadora-forex", "calendario-economico", "calculadora-juros-compostos", "raio-x-carteira-global", "ichimoku", "painel-global"] as const;
-const icons = ["↗", "◷", "∑", "◎", "≋", "⊕"] as const;
+const toolMarks = {
+  "calculadora-forex": "pips",
+  "calendario-economico": "time",
+  "calculadora-juros-compostos": "growth",
+  "raio-x-carteira-global": "balance",
+  ichimoku: "volume",
+  "painel-global": "world",
+} satisfies Record<(typeof routes)[number], FinanceMark>;
 
 export function ToolsDirectory() {
   const { locale, t, changeLocale } = useSiteLocale();
@@ -41,7 +49,7 @@ export function ToolsDirectory() {
           <div className="vi-tools-grid">
             {c.cards.map(([group, title, use, caution], index) => (
               <article className="vi-tools-panel vi-tools-card" key={routes[index]}>
-                <span className="vi-tools-icon" aria-hidden="true">{icons[index]}</span>
+                <FinanceCardMark kind={toolMarks[routes[index]] ?? "world"} className="vi-tools-icon" />
                 <p className="vi-tools-kicker">{group}</p>
                 <h3>{title}</h3>
                 <p>{use}</p>
@@ -58,7 +66,7 @@ export function ToolsDirectory() {
             </FaqEditorialHeading>
             {c.faq.map(([q, a]) => <details key={q} className="vi-tools-panel"><summary>{q}</summary><p>{a}</p></details>)}
           </div>
-          <aside className="vi-tools-panel vi-tools-note"><h3>{c.events}</h3><p>{c.eventsText}</p><a className="vi-tools-button" href={path("/eventos")}>{c.events} <span aria-hidden="true">→</span></a></aside>
+          <aside className="vi-tools-panel vi-tools-note"><FinanceCardMark kind="time" className="vi-tools-icon mb-3" /><h3>{c.events}</h3><p>{c.eventsText}</p><a className="vi-tools-button" href={path("/eventos")}>{c.events} <span aria-hidden="true">→</span></a></aside>
         </section>
       </main>
       <div dir={isRtlLocale(locale) ? "rtl" : "ltr"}><SupportFooter locale={locale} t={t} onLocaleChange={changeLocale} /></div>

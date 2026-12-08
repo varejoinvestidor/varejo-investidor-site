@@ -175,3 +175,32 @@
   .vi-global-panel .global-detail-section[data-panel="ranking"] .global-panel-ranking { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .vi-global-panel .global-detail-section .global-panel-compare-row { gap: .35rem .65rem; }
 }
+
+/* Share the finance glyph system while using this dashboard's theme tokens. */
+.vi-global-panel .global-panel-mark-title {
+  display: flex;
+  align-items: center;
+  gap: .52rem;
+  min-inline-size: 0;
+}
+.vi-global-panel .global-panel-mark-title > :last-child { min-inline-size: 0; }
+.vi-global-panel .global-panel-mark {
+  inline-size: 2rem;
+  block-size: 2rem;
+  background: var(--tool-soft);
+  border-color: var(--tool-line);
+  color: var(--tool-accent);
+}
+.vi-global-panel .global-panel-mark > svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+.vi-global-panel .global-panel-mark-compact {
+  inline-size: 1.6rem;
+  block-size: 1.6rem;
+  border-radius: .35rem;
+}
+.vi-global-panel .global-panel-mark-compact > svg {
+  inline-size: 1.02rem;
+  block-size: 1.02rem;
+}

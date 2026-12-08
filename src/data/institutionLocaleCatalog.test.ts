@@ -20,6 +20,18 @@ test("each supported locale has separate, nonempty local and global groups", () 
   assert.equal(getInstitutionLocaleCatalog("unsupported").lang, "en");
 });
 
+test("the international local shelf is one complete five-card row", () => {
+  const target = ["es", "fr", "de", "it", "ar", "fa", "hi", "ur", "bn", "tr", "ru", "id", "vi", "th", "tl", "zh", "ja", "ko", "pl", "he"];
+  for (const locale of target) {
+    const { local } = getInstitutionLocaleCatalog(locale);
+    assert.equal(local.brands.length, 5, locale);
+    assert.equal(new Set(local.brands.map(brand => brand.icon)).size, 5, locale);
+    assert.equal(new Set(local.brands.map(brand => brand.name)).size, 5, locale);
+  }
+  assert.equal(getInstitutionLocaleCatalog("de").local.markets, "Deutschland");
+  assert.ok(getInstitutionLocaleCatalog("pt").local.brands.length > 5);
+});
+
 test("all rendered locale marks are real local png assets, not external requests", () => {
   for (const locale of SUPPORTED_LOCALES) {
     const { local, global } = getInstitutionLocaleCatalog(locale);

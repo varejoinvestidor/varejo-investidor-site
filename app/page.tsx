@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { AdaptiveEditorialImage } from "../src/components/AdaptiveEditorialImage";
 import Image from "next/image";
 import { EditorialCardIllustration } from "../src/components/EditorialCardIllustration";
+import { FinanceCardMark, type FinanceMark } from "../src/components/FinanceCardVisual";
 import { FormigaChannelBanner } from "../src/components/banners/FormigaChannelBanner";
 import { InstitutionPartnersSection } from "../src/components/institutions/InstitutionPartnersSection";
 import { INSTITUTIONAL_CHARACTER_ART } from "../src/data/institutionalCharacterArt";
@@ -1678,6 +1679,17 @@ const homeFlowCopy: Record<Locale, {
   },
 };
 
+// Matches the stable product hrefs across locale-specific copy.
+const journeyMarks: Readonly<Partial<Record<string, FinanceMark>>> = {
+  formiga: "research",
+  elite: "pips",
+  select: "basket",
+  private: "reserve",
+};
+// Mirrors the stable feature order of the localized authority/Elite blocks.
+const authorityMarks: readonly FinanceMark[] = ["time", "world", "basket", "research", "reserve"];
+const eliteMarks: readonly FinanceMark[] = ["pips", "liquidity", "risk", "research", "lots", "world"];
+
 export default function Home() {
   const { locale, t, changeLocale } = useSiteLocale();
   const copy = isSupportedLocale(locale) ? getHomeLiteCopy(locale) : getHomeLiteCopy("en");
@@ -1811,10 +1823,12 @@ export default function Home() {
               {journey.cards.map((step) => {
                 const href = step.href === "formiga" ? t.freeChannel.link : step.href === "elite" ? localizedPage("/sinais") : localizedPage(`/${step.href}`);
                 const external = step.href === "formiga";
+                const mark = journeyMarks[step.href];
                 return (
                 <a key={step.title} href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} onClick={() => trackVarejoClick(`home_journey_${step.href}_click`, { locale })} className="level-card group relative block overflow-hidden [overflow-wrap:anywhere] border border-gold/[0.16] bg-paper p-5 shadow-fine transition duration-300 hover:-translate-y-1 hover:border-gold/[0.48] hover:shadow-premium">
                   <div className="absolute inset-0 luxury-grid opacity-25" />
                   <div className="relative">
+                    {mark ? <FinanceCardMark kind={mark} className="mb-4 !size-9 [&>svg]:size-5" /> : null}
                     <h3 className="font-serif text-3xl leading-[1.04] tracking-[-0.035em]">{step.title}</h3>
                     <p className="mt-4 text-xs font-black uppercase tracking-[0.2em] text-gold">{step.wealth}</p>
                     <p className="mt-3 text-sm leading-7 text-ink/[0.64]">{step.goal}</p>
@@ -1870,10 +1884,13 @@ export default function Home() {
             </div>
           </div>
           <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
-            {authority.cards.map((card) => (
+            {authority.cards.map((card, index) => (
               <article key={card.title} className="relative overflow-hidden [overflow-wrap:anywhere] border border-gold/[0.16] bg-white/[0.035] p-5 shadow-fine transition duration-300 hover:-translate-y-1 hover:border-gold/[0.45]">
                 <div className="absolute inset-0 luxury-grid opacity-20" />
                 <div className="relative">
+                  {authorityMarks[index] ? (
+                    <FinanceCardMark kind={authorityMarks[index]} className="mb-4 !size-9 [&>svg]:size-5" />
+                  ) : null}
                   <h3 className="font-serif text-2xl leading-[1.08] tracking-[-0.035em] text-ink">{card.title}</h3>
                   <p className="mt-4 text-sm leading-7 text-ink/[0.62]">{card.text}</p>
                 </div>
@@ -1939,12 +1956,12 @@ export default function Home() {
               className="mx-auto block h-auto w-full max-w-[680px] object-contain"
             />
           <div className="grid gap-4 sm:grid-cols-2">
-            {eliteHome.cards.map((item) => (
+            {eliteHome.cards.map((item, index) => (
               <article key={item} className="relative overflow-hidden border border-gold/[0.18] bg-white/[0.035] p-5 shadow-fine transition duration-300 hover:-translate-y-1 hover:border-gold/[0.5] hover:shadow-premium md:p-6">
                 <div className="absolute inset-0 luxury-grid opacity-20" />
-                <div className="relative flex items-start gap-3">
-                  <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-gold shadow-[0_0_18px_rgba(201,155,62,0.55)]" />
-                  <p className="font-serif text-2xl leading-[1.08] tracking-[-0.035em] text-ink">{item}</p>
+                <div className="relative flex min-w-0 items-start gap-3">
+                  {eliteMarks[index] ? <FinanceCardMark kind={eliteMarks[index]} className="!size-8 [&>svg]:size-5" /> : null}
+                  <p className="min-w-0 font-serif text-2xl leading-[1.08] tracking-[-0.035em] text-ink [overflow-wrap:anywhere]">{item}</p>
                 </div>
               </article>
             ))}

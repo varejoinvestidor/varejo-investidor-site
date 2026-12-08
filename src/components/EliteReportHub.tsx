@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { FinanceCardMark, type FinanceMark } from "./FinanceCardVisual";
 import { EditorialCardIllustration } from "./EditorialCardIllustration";
 import { AdaptiveEditorialImage } from "./AdaptiveEditorialImage";
 import { useRouter } from "next/navigation";
@@ -922,7 +923,10 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
 
           <div className="mt-4 grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2">
             <article data-report-selected-year className={chartStyles.panel}>
-              <p className={chartStyles.heading}>{historyCopy.year}</p>
+              <div className="flex min-w-0 items-center gap-3">
+                <FinanceCardMark kind="time" className="!size-9 [&>svg]:size-5" />
+                <p className={chartStyles.heading}>{historyCopy.year}</p>
+              </div>
               <h3 className="mt-3 font-mono text-4xl font-black text-[color:var(--chart-text)]">{selectedYear}</h3>
               <dl className="mt-4 grid grid-cols-2 gap-2">
                 <HistoryMetric label={historyCopy.signals} value={formatNumber(selectedYearSummary.signals, locale)} />
@@ -932,7 +936,10 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
               </dl>
             </article>
             <article data-report-selected-month className={chartStyles.panel}>
-              <p className={chartStyles.heading}>{historyCopy.month}</p>
+              <div className="flex min-w-0 items-center gap-3">
+                <FinanceCardMark kind="research" className="!size-9 [&>svg]:size-5" />
+                <p className={chartStyles.heading}>{historyCopy.month}</p>
+              </div>
               {selectedMonth ? <>
               <h3 className="mt-3 break-words font-serif text-3xl tracking-[-0.04em] text-[color:var(--chart-text)] md:text-4xl">{reportMonthLabel(selectedMonth, locale)}</h3>
               <dl className="mt-4 grid grid-cols-2 gap-2">
@@ -1053,9 +1060,9 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
         <div className="mx-auto max-w-7xl">
           <SectionHeader eyebrow="Elite" title={copy.activeTitle} text={copy.activeText} />
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            <OperationsStat label={operationsStats.live} value={hasLiveOperationsResponse ? formatNumber(sortedActiveOperations.length, locale) : "—"} tone="rise" />
-            <OperationsStat label={operationsStats.finished} value={displayedData ? formatNumber(completedOperationsData.length, locale) : "—"} tone="gold" />
-            <OperationsStat label={operationsStats.totalPublic} value={hasLiveOperationsResponse ? formatNumber(sortedActiveOperations.length + completedOperationsData.length, locale) : "—"} />
+            <OperationsStat mark="liquidity" label={operationsStats.live} value={hasLiveOperationsResponse ? formatNumber(sortedActiveOperations.length, locale) : "—"} tone="rise" />
+            <OperationsStat mark="research" label={operationsStats.finished} value={displayedData ? formatNumber(completedOperationsData.length, locale) : "—"} tone="gold" />
+            <OperationsStat mark="volume" label={operationsStats.totalPublic} value={hasLiveOperationsResponse ? formatNumber(sortedActiveOperations.length + completedOperationsData.length, locale) : "—"} />
           </div>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {activePagination.slice.map((operation, index) => (
@@ -1378,12 +1385,15 @@ function Info({ label, value }: { label: string; value: string }) {
   );
 }
 
-function OperationsStat({ label, value, tone = "default" }: { label: string; value: string; tone?: "default" | "gold" | "rise" }) {
+function OperationsStat({ label, value, mark, tone = "default" }: { label: string; value: string; mark: FinanceMark; tone?: "default" | "gold" | "rise" }) {
   const border = tone === "gold" ? "border-gold/25" : tone === "rise" ? "border-rise/25" : "border-white/10";
   return (
-    <div className={`rounded border ${border} bg-black/35 px-4 py-3`}>
-      <p className="text-[10px] font-black uppercase tracking-[0.18em] text-paper/45">{label}</p>
-      <p className="mt-1 font-mono text-2xl font-black text-paper">{value}</p>
+    <div className={`flex min-w-0 items-center gap-3 rounded border ${border} bg-black/35 px-4 py-3`}>
+      <FinanceCardMark kind={mark} className="!size-9 [&>svg]:size-5" />
+      <div className="min-w-0">
+        <p className="break-words text-[10px] font-black uppercase tracking-[0.18em] text-paper/45">{label}</p>
+        <p className="mt-1 break-words font-mono text-2xl font-black text-paper">{value}</p>
+      </div>
     </div>
   );
 }

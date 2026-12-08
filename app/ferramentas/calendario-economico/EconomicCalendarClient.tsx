@@ -5,7 +5,10 @@ import {
   SupportFooter,
   useSiteLocale,
 } from "../../../src/components/SiteSections";
+import { FinanceCardMark } from "../../../src/components/FinanceCardVisual";
 import { isRtlLocale, localeToHtmlLang } from "../../../src/i18n/locales";
+
+const focusMarks = ["capital", "pips", "world", "volume"] as const;
 
 const INVESTING_CALENDAR_URL = "https://br.investing.com/economic-calendar/";
 
@@ -86,9 +89,10 @@ export default function EconomicCalendarClient() {
                   </a>
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2">
-                  {copy.focus.map((item) => (
-                    <div key={item} className="border-l-2 border-gold bg-ink/[.44] px-5 py-6">
-                      <p className="font-serif text-2xl leading-tight text-paper">{item}</p>
+                  {copy.focus.map((item, index) => (
+                    <div key={item} className="flex min-w-0 items-center gap-3 border-s-2 border-gold bg-ink/[.44] px-5 py-6">
+                      <FinanceCardMark kind={focusMarks[index] ?? "time"} className="!size-9 [&>svg]:size-5" />
+                      <p className="min-w-0 break-words font-serif text-2xl leading-tight text-paper">{item}</p>
                     </div>
                   ))}
                 </div>

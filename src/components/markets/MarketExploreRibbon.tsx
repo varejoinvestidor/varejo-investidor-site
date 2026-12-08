@@ -4,12 +4,18 @@ import { motion } from "framer-motion";
 import type { Locale } from "../../i18n";
 import { localizedPath } from "../../i18n/routing";
 import { getMarketLabel, publicMarketSlugs, type MarketSlug } from "../../data/marketContent";
+import { FinanceCardMark, type FinanceMark } from "../FinanceCardVisual";
 import { fadeUp } from "../SiteSections";
 
 const ribbonCopy: Record<"pt" | "en" | "es", { eyebrow: string; title: string; chip: string }> = {
   pt: { eyebrow: "Biblioteca Varejo Investidor", title: "Explore todos os mercados", chip: "Mercado" },
   en: { eyebrow: "Varejo Investidor library", title: "Explore every market", chip: "Market" },
   es: { eyebrow: "Biblioteca Varejo Investidor", title: "Explora todos los mercados", chip: "Mercado" },
+};
+
+const marketMarks: Record<MarketSlug, FinanceMark> = {
+  forex: "liquidity", acoes: "growth", cripto: "capital", etfs: "basket",
+  ouro: "bullion", petroleo: "factory", commodities: "volume", "fundos-imobiliarios": "reserve",
 };
 
 function ribbonUi(locale: Locale) {
@@ -38,11 +44,12 @@ export function MarketExploreRibbon({ locale, currentSlug }: { locale: Locale; c
                 <a
                   key={slug}
                   href={href}
-                  className="market-explore-card group border border-gold/[0.22] bg-paper/[0.04] transition hover:border-gold/50 hover:bg-gold/[0.08]"
+                  className="market-explore-card market-explore-card--marked group border border-gold/[0.22] bg-paper/[0.04] transition hover:border-gold/50 hover:bg-gold/[0.08]"
                 >
-                  <span className="market-explore-eyebrow">{ui.chip}</span>
-                  <span className="market-explore-title">
-                    {getMarketLabel(slug, locale)}
+                  <FinanceCardMark kind={marketMarks[slug]} />
+                  <span className="min-w-0">
+                    <span className="market-explore-eyebrow">{ui.chip}</span>
+                    <span className="market-explore-title">{getMarketLabel(slug, locale)}</span>
                   </span>
                 </a>
               );
