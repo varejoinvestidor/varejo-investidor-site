@@ -21,6 +21,7 @@ import { ForexBrokerBannerWide } from "../../src/components/ForexBrokerBannerWid
 import { eliteReportPaths } from "../../src/data/eliteReportPaths";
 import { INSTITUTIONAL_CHARACTER_ART } from "../../src/data/institutionalCharacterArt";
 import { EliteHistoryPanel } from "../../src/components/EliteHistoryPanel";
+import { ResearchPrintGallery } from "../../src/components/elite/ResearchPrintGallery";
 import { ResearchEliteFaq } from "../../src/components/elite/research-faq/ResearchEliteFaq";
 import { isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
 import { ElitePaymentCards } from "../../src/components/ElitePaymentCards";
@@ -1369,19 +1370,6 @@ const signalCopyByLocale = {
   },
 } as const;
 
-const whatsappPrintsByLocale: Record<string, { label: string; src: string }[]> = {
-  hi: [
-    { label: "WhatsApp स्क्रीनशॉट 01", src: "/signals/whatsapp-print-01.jpg" },
-    { label: "WhatsApp स्क्रीनशॉट 02", src: "/signals/whatsapp-print-02.jpg" },
-    { label: "WhatsApp स्क्रीनशॉट 03", src: "/signals/whatsapp-print-03.jpg" },
-  ],
-};
-const whatsappPrintsDefault = [
-  { label: "WhatsApp print 01", src: "/signals/whatsapp-print-01.jpg" },
-  { label: "WhatsApp print 02", src: "/signals/whatsapp-print-02.jpg" },
-  { label: "WhatsApp print 03", src: "/signals/whatsapp-print-03.jpg" },
-];
-
 const reportCtaLabels = {
   pt: "VER RELATÓRIOS E RESULTADOS",
   en: "VIEW REPORTS AND RESULTS",
@@ -1425,7 +1413,6 @@ export default function SignalsPage() {
   const isHi = locale === "hi";
   const signalPageCopy: any =
     signalCopyByLocale[locale as keyof typeof signalCopyByLocale] ?? signalCopyByLocale.en;
-  const whatsappPrints = whatsappPrintsByLocale[locale] ?? whatsappPrintsDefault;
   const howItems: string[] = signalPageCopy?.howItems ?? howItWorks;
   const ichimokuItems: string[] = signalPageCopy?.ichimokuItems ?? ichimokuPoints;
   const freeItems: string[] = signalPageCopy?.formigaItems ?? formigaBullets;
@@ -1733,41 +1720,14 @@ export default function SignalsPage() {
 
       <EliteHistoryPanel locale={locale} />
 
-      <section className="border-y border-ink/[0.08] bg-white px-5 py-16 md:px-8 md:py-20">
+      <section id="estrutura-de-envio" className="border-y border-ink/[0.08] bg-white px-5 py-16 md:px-8 md:py-20">
         <div className="mx-auto max-w-7xl">
           <SectionHeader
             eyebrow={signalPageCopy?.docsEyebrow ?? "Documental"}
             title={signalPageCopy?.docsTitle ?? "Estrutura real de envio"}
             text={signalPageCopy?.docsText ?? "Sinais enviados ao vivo diretamente no WhatsApp desde 2018."}
           />
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {whatsappPrints.map((print, index) => (
-              <motion.article
-                key={print.src}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: index * 0.06 }}
-                variants={fadeUp}
-                className="terminal-module whatsapp-print-card group relative min-h-[560px] overflow-hidden border border-rise/[0.16] bg-paper p-4"
-              >
-                <div className="absolute inset-0 terminal-grid opacity-30" />
-                <div className="relative flex items-center justify-between border-b border-ink/[0.08] pb-4">
-                  <p className="font-mono text-xs uppercase tracking-[0.22em] text-rise">{print.label}</p>
-                  <span className="h-2 w-2 rounded-full bg-rise" />
-                </div>
-                <div className="whatsapp-print-frame relative mt-5 h-[500px] overflow-hidden rounded-[6px] border border-rise/[0.18] bg-ink md:h-[570px]">
-                  <Image
-                    src={print.src}
-                    alt={`${print.label} do Canal Elite Varejo Investidor`}
-                    fill
-                    sizes="(min-width: 768px) 31vw, 92vw"
-                    className="whatsapp-print-image object-contain object-top transition duration-500 group-hover:scale-[1.025]"
-                  />
-                </div>
-              </motion.article>
-            ))}
-          </div>
+          <ResearchPrintGallery locale={locale} />
         </div>
       </section>
 
