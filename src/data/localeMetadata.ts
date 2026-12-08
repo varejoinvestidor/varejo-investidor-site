@@ -9,6 +9,7 @@ import {
   type SupportedLocale,
 } from "../i18n/locales";
 import { pageSeoCopy } from "../seo/pageSeo";
+import { socialImage } from "../seo/socialImage";
 import { eliteReportPaths, getEliteReportLocale } from "./eliteReportPaths";
 import { getPlatformPath, indexablePlatformLocales, platformSlugs, type PlatformSlug } from "./platformContent";
 import { localizedPath } from "../i18n/routing";
@@ -112,11 +113,13 @@ export function buildPageMetadata(pathname: string, locale: Locale, overrides?: 
       locale: ogLocale,
       siteName: SITE_NAME,
       url: absoluteSiteUrl(canonicalPath),
+      images: [socialImage()],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: [socialImage().url],
     },
     ...overrides,
   };

@@ -3,6 +3,18 @@ import { localizedPath } from "../i18n/routing";
 type SeoCopy = { title: string; description: string };
 
 const pt = {
+  "/canais-whatsapp": {
+    title: "Canais oficiais no WhatsApp | Varejo Investidor",
+    description: "Escolha seu idioma e conheça os canais Formiga e Lobo do Varejo Investidor no WhatsApp.",
+  },
+  "/ferramentas": {
+    title: "Ferramentas para investidores | Varejo Investidor",
+    description: "Explore as calculadoras Forex e de juros compostos, o Raio-X da Carteira Global e o calendário econômico.",
+  },
+  "/plataformas": {
+    title: "Plataformas de negociação | Varejo Investidor",
+    description: "Compare MetaTrader 5, cTrader e TradingView e conheça os primeiros passos de cada plataforma.",
+  },
   "/": {
     title: "Varejo Investidor | Educação, mercados e patrimônio",
     description:
@@ -79,6 +91,18 @@ const pt = {
 } satisfies Record<string, SeoCopy>;
 
 const en: Record<keyof typeof pt, SeoCopy> = {
+  "/canais-whatsapp": {
+    title: "Official WhatsApp channels | Varejo Investidor",
+    description: "Choose your language and find the Ant and Wolf channels on WhatsApp.",
+  },
+  "/ferramentas": {
+    title: "Investor tools | Varejo Investidor",
+    description: "Explore Forex and compound interest calculators, a Global Portfolio X-Ray and the economic calendar.",
+  },
+  "/plataformas": {
+    title: "Trading platforms | Varejo Investidor",
+    description: "Compare MetaTrader 5, cTrader and TradingView and learn how to get started with each.",
+  },
   "/": {
     title: "Varejo Investidor | Education, markets and wealth",
     description: "An international ecosystem for financial education, investor training, market intelligence and long-term wealth building.",
@@ -150,6 +174,18 @@ const en: Record<keyof typeof pt, SeoCopy> = {
 };
 
 const es: Record<keyof typeof pt, SeoCopy> = {
+  "/canais-whatsapp": {
+    title: "Canales oficiales en WhatsApp | Varejo Investidor",
+    description: "Elige tu idioma y conoce los canales Formiga y Lobo de Varejo Investidor en WhatsApp.",
+  },
+  "/ferramentas": {
+    title: "Herramientas para inversores | Varejo Investidor",
+    description: "Explora las calculadoras Forex y de interés compuesto, la radiografía de cartera y el calendario económico.",
+  },
+  "/plataformas": {
+    title: "Plataformas de trading | Varejo Investidor",
+    description: "Compara MetaTrader 5, cTrader y TradingView y conoce los primeros pasos de cada plataforma.",
+  },
   "/": {
     title: "Varejo Investidor | Educación, mercados y patrimonio",
     description: "Ecosistema internacional de educación financiera, formación de inversores, inteligencia de mercado y construcción patrimonial.",

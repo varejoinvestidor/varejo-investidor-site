@@ -57,7 +57,9 @@ function isPublisherPath(pathname: string) {
 
 function isSearchBot(userAgent: string | null) {
   if (!userAgent) return false;
-  return /googlebot|bingbot|slurp|duckduckbot|baiduspider|yandex|facebookexternalhit|twitterbot|linkedinbot|lighthouse|bot|crawler|spider|preview/i.test(
+  // WhatsApp has a dedicated user agent that may not contain 'bot' or 'crawler'.
+  // This only skips the public language picker; protected layouts still enforce auth.
+  return /^WhatsApp(?:[/ ]|$)/i.test(userAgent) || /googlebot|bingbot|slurp|duckduckbot|baiduspider|yandex|facebookexternalhit|twitterbot|linkedinbot|lighthouse|bot|crawler|spider|preview/i.test(
     userAgent,
   );
 }

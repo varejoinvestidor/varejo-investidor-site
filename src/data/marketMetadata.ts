@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
+import type { Locale } from "../i18n";
+import { localizedPath } from "../i18n/routing";
+import { socialImage } from "../seo/socialImage";
 import { absoluteSiteUrl } from "../config/site";
 import { buildHreflangMap } from "./localeMetadata";
 import { getForexLibraryContent } from "./forexLibraryContent";
 import { getMarketContent, type MarketSlug } from "./marketContent";
 import { getInstitutionalMarketPage } from "./institutionalMarketPages";
 
-export function createMarketMetadata(slug: MarketSlug): Metadata {
-  const institutional = getInstitutionalMarketPage(slug, "pt");
+export function createMarketMetadata(slug: MarketSlug, locale: Locale = "pt"): Metadata {
+  const institutional = locale === "pt" || locale === "en" ? getInstitutionalMarketPage(slug, locale) : null;
   const content = institutional
     ? { metaTitle: institutional.metaTitle, metaDescription: institutional.metaDescription }
     : slug === "forex"
-      ? getForexLibraryContent("pt")
-      : getMarketContent(slug, "pt");
+      ? getForexLibraryContent(locale)
+      : getMarketContent(slug, locale);
   const path = `/${slug}`;
-  const url = absoluteSiteUrl(path);
+  const url = absoluteSiteUrl(localizedPath(path, locale));
+  const preview = socialImage(slug === "forex" ? "forex" : "site");
 
   return {
     title: content.metaTitle,
@@ -28,12 +32,14 @@ export function createMarketMetadata(slug: MarketSlug): Metadata {
       url,
       siteName: "Varejo Investidor",
       type: "article",
-      locale: "pt_BR",
+      locale: locale === "pt" ? "pt_BR" : locale,
+      images: [preview],
     },
     twitter: {
       card: "summary_large_image",
       title: content.metaTitle,
       description: content.metaDescription,
+      images: [preview.url],
     },
   };
 }
