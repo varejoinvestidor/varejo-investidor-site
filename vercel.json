@@ -1,1 +1,16 @@
-{}
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "**": false,
+      "main": true,
+      "staging": true,
+      "preview/**": true,
+      "chore/next-active-lts": true
+    }
+  },
+  "github": {
+    "autoJobCancelation": true
+  },
+  "installCommand": "npm install --prefer-offline --no-fund"
+}

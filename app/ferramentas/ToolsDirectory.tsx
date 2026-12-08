@@ -5,8 +5,8 @@ import { isRtlLocale, localeToHtmlLang } from "../../src/i18n";
 import { localizedPath } from "../../src/i18n/routing";
 import { toolsDirectoryCopy } from "../../src/data/toolsDirectoryCopy";
 
-const routes = ["calculadora-forex", "lote-correto-forex", "calendario-economico", "calculadora-juros-compostos", "raio-x-carteira-global"] as const;
-const icons = ["↗", "±", "◷", "∑", "◎"] as const;
+const routes = ["calculadora-forex", "calendario-economico", "calculadora-juros-compostos", "raio-x-carteira-global"] as const;
+const icons = ["↗", "◷", "∑", "◎"] as const;
 
 export function ToolsDirectory() {
   const { locale, t, changeLocale } = useSiteLocale();
