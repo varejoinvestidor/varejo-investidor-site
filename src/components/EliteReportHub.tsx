@@ -14,6 +14,7 @@ import {
   fadeUp,
 } from "./SiteSections";
 import { translations, type Locale } from "../i18n";
+import { archiveCopyFor, archiveListCopyFor } from "../elite/archiveCopy";
 import { isRtlLocale, localeToHtmlLang } from "../i18n/locales";
 import { INSTITUTIONAL_CHARACTER_ART } from "../data/institutionalCharacterArt";
 import { ForexBrokerBannerWide } from "./ForexBrokerBannerWide";
@@ -580,10 +581,7 @@ function formatMonthlyAssetsPreview(assets: string[], locale: Locale): string {
   if (!assets.length) return "—";
   const max = 4;
   if (assets.length <= max) return assets.join(" · ");
-  const rest = assets.length - max;
-  if (locale === "en") return `${assets.slice(0, max).join(" · ")} +${rest} more`;
-  if (locale === "es") return `${assets.slice(0, max).join(" · ")} +${rest} más`;
-  return `${assets.slice(0, max).join(" · ")} +${rest} ativos`;
+  return `${assets.slice(0, max).join(" · ")} · +${formatNumber(assets.length - max, locale)}`;
 }
 
 function formatNumber(value: number, locale: Locale) {
@@ -611,6 +609,7 @@ function getYearSummary(year: number, reportSource: MonthlyReport[], completed: 
   return {
     reports: yearReports,
     signals,
+    pips,
     result: pips ? formatPips(pips, "pt") : percentReports.map((report) => report.result).join(" / "),
     assets,
   };
@@ -631,24 +630,21 @@ function SelectField({ label, value, options, onChange }: { label: string; value
   );
 }
 
-function sourceLabel(source: EliteSourceStatus, locale: Locale) {
-  const labels = locale === "pt" ? {
-    current: "Última consulta confirmada",
-    snapshot: "Histórico da última consulta confirmada (não está ao vivo)",
-    archive: "Acervo histórico integrado ao site. Os meses exibidos são os documentados; lacunas não significam zero sinais. Não inclui operações ao vivo.",
-    unavailable: "Não foi possível consultar a fonte. Não há histórico recente confirmado disponível.",
-  } : locale === "es" ? {
-    current: "Última consulta confirmada",
-    snapshot: "Historial de la última consulta confirmada (no está en directo)",
-    archive: "Archivo histórico integrado en el sitio. Solo se muestran los meses documentados; una laguna no equivale a cero señales. No incluye operaciones en directo.",
-    unavailable: "No se pudo consultar la fuente. No hay un historial reciente confirmado disponible.",
-  } : {
-    current: "Last confirmed source check",
-    snapshot: "History from the last confirmed source check (not live)",
-    archive: "The site includes the documented historical archive. Missing months do not mean zero signals. Live operations are not included.",
-    unavailable: "The source could not be reached. No recent confirmed history is available.",
-  };
-  return labels[source.state];
+function reportMonthLabel(report: MonthlyReport, locale: Locale) {
+  return new Intl.DateTimeFormat(localeToHtmlLang(locale), {
+    month: "long", year: "numeric", timeZone: "UTC", calendar: "gregory",
+  }).format(new Date(Date.UTC(report.year, report.monthIndex, 1)));
+}
+
+function localizedPipResult(result: string, pips: number, locale: Locale, unit: string) {
+  if (!Number.isFinite(pips) || !/pips?$/i.test(result.trim())) return result;
+  // Keep the original report if a legacy row has a nonzero text result but no numeric data.
+  if (pips === 0 && !/^[+−-]?0(?:[.,]0+)?\s*pips?$/i.test(result.trim())) return result;
+  return `${pips >= 0 ? "+" : ""}${formatNumber(pips, locale)} ${unit.toLocaleLowerCase(localeToHtmlLang(locale))}`;
+}
+
+function localizedReportStatus(report: MonthlyReport, copy: ReturnType<typeof archiveCopyFor>) {
+  return /^(finalizado|finalized|completed|closed)$/i.test(report.status.trim()) ? copy.published : report.status;
 }
 
 export default function EliteReportHub({ initialLocale, hubData, historyOnly = false }: { initialLocale: Locale; hubData?: ElitePublicData; historyOnly?: boolean }) {
@@ -716,6 +712,8 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
 
   const t = translations[locale] ?? translations.en;
   const copy = copyByLocale[locale] ?? copyByLocale.en;
+  const historyCopy = useMemo(() => archiveCopyFor(locale), [locale]);
+  const archiveList = archiveListCopyFor(locale);
   const ctaHref = locale === "pt" ? ELITE_LASTLINK_URL : ELITE_STRIPE_LINKS[3];
   const selectedYearSummary = getYearSummary(selectedYear, reportsData, completedOperationsData);
   const selectedMonth =
@@ -729,17 +727,14 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
   const archiveOnly = source.state === "archive" || historyOnly;
   const firstArchiveYear = availableYears[0], lastArchiveYear = availableYears.at(-1);
   const archiveRange = firstArchiveYear === lastArchiveYear ? String(firstArchiveYear ?? "") : `${firstArchiveYear}–${lastArchiveYear}`;
-  const archiveScope = `${reportsData.length} ${locale === "pt" ? "meses documentados" : locale === "es" ? "meses documentados" : "documented months"} · ${archiveRange}`;
+  const archiveScope = `${formatNumber(reportsData.length, locale)} ${historyCopy.months} · ${archiveRange}`;
   const heroStats =
     displayedData?.stats && displayedData.stats.closedCount > 0
       ? [
-          archiveOnly ? archiveScope : "Desde agosto de 2018",
-          `${(archiveOnly ? displayedData.stats.closedCount : publicSignalsHighlight).toLocaleString(locale === "pt" ? "pt-BR" : "en-US")} ${archiveOnly ?
-            (locale === "pt" ? "operações históricas encerradas" : locale === "es" ? "operaciones históricas cerradas" : "closed historical operations") :
-            (locale === "es" ? "señales enviadas" : locale === "en" ? "signals sent" : "sinais enviados")
-          }`,
-          `${displayedData.stats.totalPips >= 0 ? "+" : ""}${displayedData.stats.totalPips.toLocaleString("pt-BR")} pips públicos`,
-          `Taxa de acerto (amostra): ${displayedData.stats.winRate}`,
+          archiveOnly ? archiveScope : historyCopy.since,
+          `${formatNumber(archiveOnly ? displayedData.stats.closedCount : publicSignalsHighlight, locale)} ${archiveOnly ? historyCopy.closed : historyCopy.sent}`,
+          `${displayedData.stats.totalPips >= 0 ? "+" : ""}${formatNumber(displayedData.stats.totalPips, locale)} ${historyCopy.publicPips}`,
+          `${historyCopy.winRate}: ${displayedData.stats.winRate}`,
         ]
       : copy.heroStats.filter((_, index) => source.state === "current" || index !== 1);
 
@@ -773,10 +768,10 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
     for (const op of completedOperationsData) counts.set(op.asset, (counts.get(op.asset) ?? 0) + 1);
     const sorted = Array.from(counts.entries()).sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0]));
     const list = sorted.length > 8
-      ? [...sorted.slice(0,7), [locale === "pt" ? "Outros ativos" : locale === "es" ? "Otros activos" : "Other assets", sorted.slice(7).reduce((sum,[,n])=>sum+n,0)] as [string,number]]
+      ? [...sorted.slice(0,7), [historyCopy.otherAssets, sorted.slice(7).reduce((sum,[,n])=>sum+n,0)] as [string,number]]
       : sorted;
     return list.map(([label,value],index)=>({label,value,color:colors[index]}));
-  }, [completedOperationsData,locale]);
+  }, [completedOperationsData, historyCopy.otherAssets]);
 
   const sortedActiveOperations = useMemo(
     () => sortOperationsByRecency(activeOperationsData),
@@ -867,10 +862,10 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
       <section id="historico-resultados" className={`${chartStyles.dashboard} px-4 py-14 md:px-8 md:py-18`}>
         <div className="mx-auto max-w-7xl">
           <div className={chartStyles.intro}>
-            <SectionHeader eyebrow="Dashboard" title={copy.dashboardTitle} text={copy.dashboardText} />
+            <SectionHeader eyebrow={historyCopy.dashboard} title={historyCopy.title} text={historyCopy.intro} />
           </div>
           <p role="status" data-elite-source={source.state} className={`${chartStyles.panel} mt-4 text-sm leading-relaxed`}>
-            {sourceLabel(source, locale)}
+            {historyCopy[source.state]}
             {source.state === "archive" && reportsData.length > 0 && <strong className="mt-2 block">{archiveScope}</strong>}
             {source.confirmedAt ? <>: <time dateTime={source.confirmedAt}>{new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "long", timeZone: "UTC" }).format(new Date(source.confirmedAt))}</time></> : null}
           </p>
@@ -881,26 +876,24 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
               locale={locale}
               onSelect={setSelectedYear}
               selectedYear={selectedYear}
-              title={copy.chartSignals}
+              title={historyCopy.signalsByYear}
+              signalLabel={historyCopy.signals}
             />
-            <PremiumCumulativeAreaChart data={performanceData} locale={locale} title={copy.chartPerformance} />
-            <PremiumDonutChart data={assetDistribution} title={copy.chartAssets} locale={locale} />
+            <PremiumCumulativeAreaChart data={performanceData} locale={locale} title={historyCopy.performance} pipLabel={archiveList.pips} />
+            <PremiumDonutChart data={assetDistribution} title={historyCopy.assetDistribution} locale={locale} signalLabel={historyCopy.signals} />
             <InstitutionalChartFrame
-              title={copy.chartHeatmap}
-              footer={
-                locale === "pt"
-                  ? "Números = sinais do mês. +/− indica pips positivos/negativos."
-                  : locale === "es"
-                    ? "Valor = señales del mes. +/− indica pips positivos/negativos."
-                    : "Values are monthly signal counts. +/− indicates positive/negative pips."
-              }
+              title={historyCopy.monthlyHistory}
+              footer={historyCopy.heatmapNote}
             >
               <EliteMonthlyHeatmap
                 years={annualData.map(({ year }) => year)}
                 locale={locale}
                 selectedYear={selectedYear}
                 selectedMonthIndex={selectedMonth?.monthIndex}
-                yearLabel={copy.selectedYear}
+                yearLabel={historyCopy.year}
+                signalLabel={historyCopy.signals}
+                noReportLabel={historyCopy.noReport}
+                pipLabel={archiveList.pips}
                 onYearSelect={setSelectedYear}
                 getCell={(year, monthIndex) => {
                   const report = reportsData.find((entry) => entry.year === year && entry.monthIndex === monthIndex);
@@ -929,27 +922,27 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
 
           <div className="mt-4 grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2">
             <article data-report-selected-year className={chartStyles.panel}>
-              <p className={chartStyles.heading}>{copy.selectedYear}</p>
+              <p className={chartStyles.heading}>{historyCopy.year}</p>
               <h3 className="mt-3 font-mono text-4xl font-black text-[color:var(--chart-text)]">{selectedYear}</h3>
               <dl className="mt-4 grid grid-cols-2 gap-2">
-                <HistoryMetric label={copy.totalSignals} value={formatNumber(selectedYearSummary.signals, locale)} />
-                <HistoryMetric signed label={copy.consolidatedResult} value={selectedYearSummary.result || copy.available} />
-                <HistoryMetric label={copy.availableMonths} value={String(selectedYearSummary.reports.length)} />
-                <HistoryMetric label={copy.mainAssets} value={selectedYearSummary.assets.join(", ") || "—"} />
+                <HistoryMetric label={historyCopy.signals} value={formatNumber(selectedYearSummary.signals, locale)} />
+                <HistoryMetric signed label={historyCopy.result} value={localizedPipResult(selectedYearSummary.result || "—", selectedYearSummary.pips, locale, archiveList.pips)} />
+                <HistoryMetric label={historyCopy.availableMonths} value={formatNumber(selectedYearSummary.reports.length, locale)} />
+                <HistoryMetric label={historyCopy.assets} value={selectedYearSummary.assets.join(", ") || "—"} />
               </dl>
             </article>
             <article data-report-selected-month className={chartStyles.panel}>
-              <p className={chartStyles.heading}>{copy.selectedMonth}</p>
+              <p className={chartStyles.heading}>{historyCopy.month}</p>
               {selectedMonth ? <>
-              <h3 className="mt-3 break-words font-serif text-3xl tracking-[-0.04em] text-[color:var(--chart-text)] md:text-4xl">{selectedMonth.month}/{selectedMonth.year}</h3>
+              <h3 className="mt-3 break-words font-serif text-3xl tracking-[-0.04em] text-[color:var(--chart-text)] md:text-4xl">{reportMonthLabel(selectedMonth, locale)}</h3>
               <dl className="mt-4 grid grid-cols-2 gap-2">
-                <HistoryMetric label={copy.totalSignals} value={formatNumber(selectedMonth.signals, locale)} />
-                <HistoryMetric signed label={copy.consolidatedResult} value={selectedMonth.result} />
-                <HistoryMetric label={copy.mainAssets} value={selectedMonth.assets.join(", ")} />
-                <HistoryMetric label={copy.status} value={selectedMonth.status} />
+                <HistoryMetric label={historyCopy.signals} value={formatNumber(selectedMonth.signals, locale)} />
+                <HistoryMetric signed label={historyCopy.result} value={localizedPipResult(selectedMonth.result, selectedMonth.pips, locale, archiveList.pips)} />
+                <HistoryMetric label={historyCopy.assets} value={selectedMonth.assets.join(", ")} />
+                <HistoryMetric label={historyCopy.status} value={localizedReportStatus(selectedMonth, historyCopy)} />
               </dl>
-              <a href={monthlyCardHref(selectedMonth)} className={chartStyles.summaryLink}>{copy.viewReport}</a>
-              </> : <p className="mt-3 text-sm text-[color:var(--chart-muted)]">{locale === "pt" ? "Sem relatório para este ano." : locale === "es" ? "Sin informe para este año." : "No report for this year."}</p>}
+              <a href={monthlyCardHref(selectedMonth)} className={chartStyles.summaryLink}>{historyCopy.viewReport}</a>
+              </> : <p className="mt-3 text-sm text-[color:var(--chart-muted)]">{historyCopy.noYearReport}</p>}
             </article>
           </div>
           </> : null}
@@ -1156,20 +1149,18 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
 
       {displayedData ? <section className="px-5 py-14 md:px-8 md:py-18">
         <div className="mx-auto max-w-7xl">
-          <SectionHeader eyebrow="Elite" title={copy.monthlyTitle} text={copy.monthlyText} />
+          <SectionHeader eyebrow="Elite" title={archiveList.title} text={archiveList.intro} />
           <div className="mt-6 rounded-xl border border-gold/18 bg-black/30 px-4 py-4 md:flex md:items-center md:justify-between md:gap-6">
             {displayedData.stats ? <p className="font-serif text-2xl tracking-tight text-paper md:text-3xl">
               {formatNumber(publicSignalsHighlight, locale)}{" "}
               <span className="text-lg text-paper/70">
-                {locale === "en" ? "signals sent" : locale === "es" ? "señales enviadas" : "sinais enviados"}
+                {historyCopy.sent}
               </span>
             </p> : null}
             <p className="mt-2 max-w-md text-sm leading-6 text-paper/55 md:mt-0">
-              {locale === "en"
-                ? `Historic WhatsApp track record. Showing ${Math.min(monthlyReportsVisible, monthlyReportsNewestFirst.length)} of ${monthlyReportsNewestFirst.length} monthly reports.`
-                : locale === "es"
-                  ? `Historial en WhatsApp. Mostrando ${Math.min(monthlyReportsVisible, monthlyReportsNewestFirst.length)} de ${monthlyReportsNewestFirst.length} reportes mensuales.`
-                  : `Histórico no WhatsApp desde 2018. Exibindo ${Math.min(monthlyReportsVisible, monthlyReportsNewestFirst.length)} de ${monthlyReportsNewestFirst.length} relatórios mensais.`}
+              {archiveList.showing
+                .replace("{shown}", formatNumber(Math.min(monthlyReportsVisible, monthlyReportsNewestFirst.length), locale))
+                .replace("{total}", formatNumber(monthlyReportsNewestFirst.length, locale))}
             </p>
           </div>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
@@ -1178,15 +1169,15 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
                 key={`${report.year}-${report.month}`}
                 className="elite-monthly-card rounded-xl border border-gold/18 bg-black/30 p-4 transition hover:border-gold/30 md:p-5"
               >
-                <p className="text-xs font-black uppercase tracking-[0.22em] text-gold">{report.status}</p>
+                <p className="text-xs font-black uppercase tracking-[0.22em] text-gold">{localizedReportStatus(report, historyCopy)}</p>
                 <h3 className="mt-3 font-serif text-2xl tracking-[-0.04em] text-paper md:text-3xl">
-                  {report.month}/{report.year}
+                  {reportMonthLabel(report, locale)}
                 </h3>
                 <div className="mt-5 grid gap-2.5">
-                  <Info label={copy.monthlyCardSignals} value={formatNumber(report.signals, locale)} />
-                  <Info label={copy.monthlyCardPips} value={report.result} />
+                  <Info label={historyCopy.signals} value={formatNumber(report.signals, locale)} />
+                  <Info label={archiveList.pips} value={localizedPipResult(report.result, report.pips, locale, archiveList.pips)} />
                   <Info
-                    label={copy.monthlyCardAssets}
+                    label={historyCopy.assets}
                     value={formatMonthlyAssetsPreview(report.assets, locale)}
                   />
                 </div>
@@ -1194,7 +1185,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
                   href={monthlyCardHref(report)}
                   className="mt-5 flex w-full min-h-[var(--vi-touch-min,3rem)] items-center justify-center border border-gold/28 px-4 py-3 text-center text-xs font-bold uppercase tracking-[0.16em] text-paper transition hover:border-gold hover:bg-gold hover:text-ink"
                 >
-                  {copy.viewReport}
+                  {historyCopy.viewReport}
                 </a>
               </article>
             ))}
@@ -1206,12 +1197,10 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
               className="mt-6 w-full rounded-lg border border-dashed border-gold/35 bg-black/30 px-5 py-4 text-center transition hover:border-gold hover:bg-gold/[0.08]"
             >
               <span className="block text-xs font-black uppercase tracking-[0.18em] text-gold">
-                {locale === "en" ? "View more months" : locale === "es" ? "Ver más meses" : "Ver mais relatórios mensais"}
+                {archiveList.more}
               </span>
               <span className="mt-1 block text-[11px] text-paper/45">
-                +{Math.min(ELITE_MONTHLY_LOAD_MORE, monthlyReportsNewestFirst.length - monthlyReportsVisible)}{" "}
-                {locale === "en" ? "at a time" : "por vez"} · {monthlyReportsNewestFirst.length - monthlyReportsVisible}{" "}
-                {locale === "en" ? "remaining" : "restantes"}
+                {archiveList.remaining.replace("{remaining}", formatNumber(monthlyReportsNewestFirst.length - monthlyReportsVisible, locale))}
               </span>
             </button>
           ) : null}

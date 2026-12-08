@@ -1,4 +1,4 @@
-import type { Locale } from "../i18n";
+import { isSupportedLocale, type Locale, type SupportedLocale } from "../i18n/locales";
 
 export type MarketSlug =
   | "forex"
@@ -276,89 +276,35 @@ export function getMarketContent(slug: MarketSlug, locale: Locale): MarketConten
   return content[locale] ?? content.en ?? content.pt!;
 }
 
-export function getMarketLabel(slug: MarketSlug, locale: Locale): string {
-  const labels: Record<Locale, Record<MarketSlug, string>> = {
-    pt: {
-      forex: "Forex",
-      acoes: "Ações",
-      cripto: "Criptomoedas",
-      etfs: "ETFs",
-      ouro: "Ouro",
-      petroleo: "Petróleo",
-      commodities: "Commodities",
-      "fundos-imobiliarios": "Fundos Imobiliários",
-    },
-    en: {
-      forex: "Forex",
-      acoes: "Stocks",
-      cripto: "Crypto",
-      etfs: "ETFs",
-      ouro: "Gold",
-      petroleo: "Oil",
-      commodities: "Commodities",
-      "fundos-imobiliarios": "Real Estate Funds",
-    },
-    es: {
-      forex: "Forex",
-      acoes: "Acciones",
-      cripto: "Criptomonedas",
-      etfs: "ETFs",
-      ouro: "Oro",
-      petroleo: "Petróleo",
-      commodities: "Commodities",
-      "fundos-imobiliarios": "Fondos Inmobiliarios",
-    },
-    hi: {
-      forex: "Forex",
-      acoes: "शेयर",
-      cripto: "क्रिप्टो",
-      etfs: "ETFs",
-      ouro: "सोना",
-      petroleo: "तेल",
-      commodities: "कमोडिटी",
-      "fundos-imobiliarios": "रियल एस्टेट फंड",
-    },
-    ar: {
-      forex: "الفوركس",
-      acoes: "الأسهم",
-      cripto: "الكريبتو",
-      etfs: "ETF",
-      ouro: "الذهب",
-      petroleo: "النفط",
-      commodities: "السلع",
-      "fundos-imobiliarios": "صناديق عقارية",
-    },
-    tr: {
-      forex: "Forex",
-      acoes: "Hisseler",
-      cripto: "Kripto",
-      etfs: "ETF'ler",
-      ouro: "Altın",
-      petroleo: "Petrol",
-      commodities: "Emtialar",
-      "fundos-imobiliarios": "Gayrimenkul Fonları",
-    },
-    id: {
-      forex: "Forex",
-      acoes: "Saham",
-      cripto: "Kripto",
-      etfs: "ETF",
-      ouro: "Emas",
-      petroleo: "Minyak",
-      commodities: "Komoditas",
-      "fundos-imobiliarios": "Dana Properti",
-    },
-    vi: {
-      forex: "Forex",
-      acoes: "C? Phi?u",
-      cripto: "Ti?n ?i?n T?",
-      etfs: "ETF",
-      ouro: "V?ng",
-      petroleo: "D?u M?",
-      commodities: "H?ng H?a",
-      "fundos-imobiliarios": "Qu? B?t ??ng S?n",
-    },
-  };
+function marketNames(forex: string, acoes: string, cripto: string, etfs: string, ouro: string, petroleo: string, commodities: string, funds: string): Record<MarketSlug, string> {
+  return { forex, acoes, cripto, etfs, ouro, petroleo, commodities, "fundos-imobiliarios": funds };
+}
 
-  return labels[locale]?.[slug] ?? labels.en[slug];
+const marketNamesByLocale = {
+  pt: marketNames("Forex", "Ações", "Criptomoedas", "ETFs", "Ouro", "Petróleo", "Commodities", "Fundos Imobiliários"),
+  en: marketNames("Forex", "Stocks", "Crypto", "ETFs", "Gold", "Oil", "Commodities", "Real Estate Funds"),
+  es: marketNames("Divisas", "Acciones", "Criptomonedas", "ETF", "Oro", "Petróleo", "Materias primas", "Fondos inmobiliarios"),
+  fr: marketNames("Devises", "Actions", "Cryptoactifs", "ETF", "Or", "Pétrole", "Matières premières", "Fonds immobiliers"),
+  de: marketNames("Devisen", "Aktien", "Kryptowerte", "ETFs", "Gold", "Erdöl", "Rohstoffe", "Immobilienfonds"),
+  it: marketNames("Valute", "Azioni", "Criptoattività", "ETF", "Oro", "Petrolio", "Materie prime", "Fondi immobiliari"),
+  ar: marketNames("الفوركس", "الأسهم", "الأصول المشفرة", "الصناديق المتداولة", "الذهب", "النفط", "السلع", "الصناديق العقارية"),
+  fa: marketNames("فارکس", "سهام", "رمزارزها", "صندوق‌های بورسی", "طلا", "نفت", "کالاها", "صندوق‌های املاک"),
+  hi: marketNames("विदेशी मुद्रा", "शेयर", "क्रिप्टो परिसंपत्तियाँ", "ईटीएफ़", "सोना", "कच्चा तेल", "जिंस", "रियल एस्टेट फ़ंड"),
+  ur: marketNames("زرِ مبادلہ", "حصص", "کرپٹو اثاثے", "ای ٹی ایف", "سونا", "خام تیل", "اجناس", "جائیداد کے فنڈز"),
+  bn: marketNames("বৈদেশিক মুদ্রা", "শেয়ার", "ক্রিপ্টো সম্পদ", "ইটিএফ", "সোনা", "অপরিশোধিত তেল", "পণ্য", "আবাসন তহবিল"),
+  tr: marketNames("Döviz", "Hisseler", "Kripto varlıklar", "Borsa yatırım fonları", "Altın", "Petrol", "Emtialar", "Gayrimenkul fonları"),
+  ru: marketNames("Валюты", "Акции", "Криптоактивы", "Биржевые фонды", "Золото", "Нефть", "Сырьевые товары", "Фонды недвижимости"),
+  id: marketNames("Valuta asing", "Saham", "Aset kripto", "ETF", "Emas", "Minyak bumi", "Komoditas", "Dana properti"),
+  vi: marketNames("Ngoại hối", "Cổ phiếu", "Tài sản mã hóa", "Quỹ ETF", "Vàng", "Dầu mỏ", "Hàng hóa", "Quỹ bất động sản"),
+  th: marketNames("เงินตราต่างประเทศ", "หุ้น", "สินทรัพย์คริปโต", "กองทุน ETF", "ทองคำ", "น้ำมันดิบ", "สินค้าโภคภัณฑ์", "กองทุนอสังหาริมทรัพย์"),
+  tl: marketNames("Palitan ng pera", "Mga sapi", "Mga kriptoasset", "Mga ETF", "Ginto", "Langis", "Mga komodidad", "Mga pondong pang-ari-arian"),
+  zh: marketNames("外汇", "股票", "加密资产", "交易型开放式基金", "黄金", "原油", "大宗商品", "房地产基金"),
+  ja: marketNames("外国為替", "株式", "暗号資産", "上場投資信託", "金", "原油", "商品", "不動産ファンド"),
+  ko: marketNames("외환", "주식", "암호화폐", "상장지수펀드", "금", "원유", "원자재", "부동산 펀드"),
+  pl: marketNames("Waluty", "Akcje", "Kryptoaktywa", "ETF-y", "Złoto", "Ropa naftowa", "Surowce", "Fundusze nieruchomości"),
+  he: marketNames("מט״ח", "מניות", "נכסי קריפטו", "קרנות סל", "זהב", "נפט", "סחורות", "קרנות נדל״ן"),
+} satisfies Record<SupportedLocale, Record<MarketSlug, string>>;
+
+export function getMarketLabel(slug: MarketSlug, locale: Locale): string {
+  return marketNamesByLocale[isSupportedLocale(locale) ? locale : "en"][slug];
 }

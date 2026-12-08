@@ -1,10 +1,13 @@
 "use client";
 
+import { propDeskNames } from "../i18n/propDeskNames";
 import { motion } from "framer-motion";
 import { EditorialCardIllustration } from "./EditorialCardIllustration";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { SUPPORTED_LOCALES, isRtlLocale, isSupportedLocale, localeToHtmlLang, translations, type Locale, type SupportedLocale } from "../i18n";
+import { footerEditorialCopy, getSharedNavigationCopy, localizedHomeLabel, researchNavLabel } from "../i18n/sharedNavigationCopy";
+import { useRequestLocale } from "../i18n/RequestLocale";
 import { localeFromPublicPath, localeToUrlSegment, localizedPath } from "../i18n/routing";
 import { fxproButtonLabels, fxproLinks } from "../data/fxproLinks";
 import { getMarketLabel, publicMarketSlugs, type MarketSlug } from "../data/marketContent";
@@ -61,7 +64,7 @@ const brandTaglineByLocale: Record<SupportedLocale, string> = {
   id: "Pasar Global untuk Investor Ritel",
   vi: "Thị trường toàn cầu cho nhà đầu tư cá nhân",
   th: "ตลาดโลกสำหรับนักลงทุนรายย่อย",
-  tl: "Pandaigdigang Merkado para sa Retail Investors",
+  tl: "Mga Pandaigdigang Pamilihan para sa Maliliit na Mamumuhunan",
   zh: "面向散户投资者的全球市场",
   ja: "個人投資家のためのグローバル市場",
   ko: "개인 투자자를 위한 글로벌 시장",
@@ -123,7 +126,8 @@ function applyDocumentLocale(nextLocale: Locale) {
 
 export function useSiteLocale() {
   const pathname = usePathname();
-  const [locale, setLocale] = useState<Locale>("en");
+  const requestLocale = useRequestLocale("en");
+  const [locale, setLocale] = useState<Locale>(requestLocale);
   const t = translations[locale];
 
   useEffect(() => {
@@ -310,16 +314,8 @@ export function SiteChrome({
   const safeT = t ?? translations.en;
   const insightNavLabel = insightLabels[locale]?.nav ?? insightLabels.en.nav;
 
-  const menuA11y =
-    locale === "he"
-      ? { open: "פתיחת תפריט", close: "סגירת תפריט" }
-      : locale === "ar"
-        ? { open: "فتح القائمة", close: "إغلاق القائمة" }
-        : locale === "pt"
-          ? { open: "Abrir menu", close: "Fechar menu" }
-          : locale === "es"
-            ? { open: "Abrir menú", close: "Cerrar menú" }
-            : { open: "Open menu", close: "Close menu" };
+  const navCopy = getSharedNavigationCopy(locale);
+  const navLocale = isSupportedLocale(locale) ? locale : "en";
   const [mobileLanguageOpen, setMobileLanguageOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -430,9 +426,9 @@ export function SiteChrome({
   };
   const firstNavItems = useMemo(
     () => [
-      { label: safeT.nav.home, href: localizedHref("home"), activePaths: ["/", ...SUPPORTED_LOCALES.map((item) => `/${item}`)] },
+      { label: localizedHomeLabel[navLocale] ?? safeT.nav.home, href: localizedHref("home"), activePaths: ["/", ...SUPPORTED_LOCALES.map((item) => `/${item}`)] },
       {
-        label: locale === "pt" ? "Canais WhatsApp" : locale === "fr" ? "Canaux WhatsApp" : locale === "es" ? "Canales de WhatsApp" : "WhatsApp",
+        label: navCopy.channels,
         href: "/canais-whatsapp",
         activePaths: ["/canais-whatsapp"],
       },
@@ -441,18 +437,18 @@ export function SiteChrome({
         href: getPublisherHubPath(locale),
         activePaths: publisherHubActivePaths(locale),
       },
-      { label: safeT.nav.signals, href: localizedHref("signals"), activePaths: ["/sinais", "/signals", `/${locale}/signals`] },
+      { label: researchNavLabel[navLocale], href: localizedHref("signals"), activePaths: ["/sinais", "/signals", `/${locale}/signals`] },
       { label: safeT.nav.education, href: localizedHref("education"), activePaths: ["/educacao", `/${locale}/education`] },
       { label: "Select", href: localizedPage("/select"), activePaths: ["/select", ...(localePrefix ? [`/${localePrefix}/select`] : []), "/servicos/select"] },
       { label: "Private", href: localizedPage("/private"), activePaths: ["/private", ...(localePrefix ? [`/${localePrefix}/private`] : [])] },
       { label: safeT.nav.services, href: localizedHref("services"), activePaths: ["/servicos", "/services", `/${locale}/services`] },
       {
-        label: "Partners",
+        label: navCopy.partners,
         href: localizedPage("/partners"),
         activePaths: ["/partners", ...(localePrefix ? [`/${localePrefix}/partners`] : [])],
       },
     ],
-    [locale, safeT, insightNavLabel],
+    [locale, safeT, insightNavLabel, navCopy, navLocale],
   );
   const isActivePath = (paths: string[]) => paths.some((path) => pathname === path || pathname?.startsWith(`${path}/`));
   const mobilePrimaryItems = [
@@ -461,16 +457,16 @@ export function SiteChrome({
   ];
   return (
     <div className="site-chrome fixed left-0 right-0 top-0 z-50">
-      <GlobalMarketTicker label={safeT.tickerLabel} />
+      <GlobalMarketTicker label={locale === "tl" ? "Talaan ng mga pandaigdigang pamilihan" : safeT.tickerLabel} />
 
       <header className="site-header border-b border-ink/[0.08] bg-paper/[0.84] shadow-glass backdrop-blur-2xl">
-        <nav className="site-header-nav mx-auto flex max-w-[1440px] items-center gap-3 px-4 py-3 md:px-6 md:py-3.5" aria-label="Main">
+        <nav className="site-header-nav mx-auto flex max-w-[1440px] items-center gap-3 px-4 py-3 md:px-6 md:py-3.5" aria-label={navCopy.site}>
           <button
             type="button"
             className="mobile-menu-button xl:hidden"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation-drawer"
-            aria-label={mobileMenuOpen ? menuA11y.close : menuA11y.open}
+            aria-label={mobileMenuOpen ? navCopy.close : navCopy.open}
             onClick={() => setMobileMenuOpen((open) => !open)}
           >
             <span className="mobile-menu-icon" aria-hidden="true">
@@ -510,7 +506,7 @@ export function SiteChrome({
                 setMobileLanguageOpen(true);
               }}
               className="mobile-language-compact xl:hidden"
-              aria-label={`${resolveLanguageMeta(locale).name}. Change language`}
+              aria-label={`${resolveLanguageMeta(locale).name}. ${navCopy.changeLanguage}`}
             >
               <span>{resolveLanguageMeta(locale).code}</span>
             </button>
@@ -522,23 +518,23 @@ export function SiteChrome({
         <button
           type="button"
           className="mobile-drawer-overlay"
-          aria-label={menuA11y.close}
+          aria-label={navCopy.close}
           tabIndex={mobileMenuOpen ? 0 : -1}
           onClick={() => setMobileMenuOpen(false)}
         />
-        <aside id="mobile-navigation-drawer" className="mobile-navigation-drawer" role="dialog" aria-modal="true" aria-label="Site navigation">
+        <aside id="mobile-navigation-drawer" className="mobile-navigation-drawer" role="dialog" aria-modal="true" aria-label={navCopy.site}>
           <div className="mobile-drawer-header">
             <a href={localizedHref("home")} className="mobile-drawer-brand" onClick={() => setMobileMenuOpen(false)}>
               <span>VI</span>
               <strong>Varejo Investidor</strong>
             </a>
-            <button type="button" className="mobile-drawer-close" onClick={() => setMobileMenuOpen(false)} aria-label={menuA11y.close}>
+            <button type="button" className="mobile-drawer-close" onClick={() => setMobileMenuOpen(false)} aria-label={navCopy.close}>
               <span aria-hidden="true" />
               <span aria-hidden="true" />
             </button>
           </div>
 
-          <nav className="mobile-drawer-nav" aria-label="Mobile navigation">
+          <nav className="mobile-drawer-nav" aria-label={navCopy.mobile}>
             {mobilePrimaryItems.slice(0, 7).map((item) => (
               <a key={`${item.href}-${item.label}`} href={item.href} className={isActivePath(item.activePaths) ? "is-active" : ""}>
                 <span>{item.label}</span>
@@ -554,7 +550,7 @@ export function SiteChrome({
 
           <div className="mobile-drawer-language">
             <button type="button" onClick={() => setMobileLanguageOpen((open) => !open)} aria-expanded={mobileLanguageOpen}>
-              <span>{locale === "pt" ? "Idioma" : "Language"}</span>
+              <span>{navCopy.language}</span>
               <span>{resolveLanguageMeta(locale).name} <span aria-hidden="true">›</span></span>
             </button>
             {mobileLanguageOpen ? <LanguageSwitcher locale={locale} onChange={handleMobileLocaleChange} variant="mobile" /> : null}
@@ -853,118 +849,9 @@ export function SupportFooter({
   onLocaleChange: (locale: Locale) => void;
 }) {
   const brandTagline = isSupportedLocale(locale) ? brandTaglineByLocale[locale] : brandTaglineByLocale.pt;
-  const footerLabels: {
-    social: string;
-    levels: string;
-    markets: string;
-    content: string;
-    platforms: string;
-    tools: string;
-    language: string;
-    marketLine: string;
-    levelLinks: [string, string, string];
-    forexCalculator: string;
-    compoundInterestTool: string;
-    portfolioXrayTool?: string;
-  } =
-    locale === "hi"
-      ? {
-          social: "\u0938\u094B\u0936\u0932",
-          levels: "\u0938\u094D\u0924\u0930",
-          markets: "\u092C\u093E\u091C\u093E\u0930",
-          content: "\u092C\u093E\u091C\u093E\u0930",
-          platforms: "\u092A\u094D\u0932\u0947\u091F\u092B\u093C\u0949\u0930\u094D\u092E",
-          tools: "\u091F\u0942\u0932\u094D\u0938",
-          language: "\u092D\u093E\u0937\u093E",
-          marketLine: "Forex | क्रिप्टो | कमोडिटी | वैश्विक बाजार",
-          levelLinks: ["\u091A\u0940\u0902\u091F\u0940 \u0938\u094D\u0924\u0930", "\u092D\u0947\u0921\u093C\u093F\u092F\u093E \u0938\u094D\u0924\u0930", "\u0917\u0930\u0941\u0921\u093C \u0938\u094D\u0924\u0930"],
-          forexCalculator: "Forex कैलकुलेटर",
-          compoundInterestTool: "\u0915\u0902\u092A\u093E\u0909\u0902\u0921 \u0907\u0902\u091F\u0930\u0947\u0938\u094D\u091F \u0915\u0948\u0932\u0915\u0941\u0932\u0947\u091F\u0930",
-        }
-      : locale === "es"
-        ? {
-            social: "Redes",
-            levels: "Niveles",
-            markets: "Mercados",
-            content: "Mercados",
-            platforms: "Plataformas",
-            tools: "Herramientas",
-            language: "Idioma",
-            marketLine: "Forex | Cripto | Commodities | Mercados Globales",
-            levelLinks: ["Nivel Formiga", "Nivel Lobo", "Nivel Harpia"],
-            forexCalculator: "Calculadora Forex",
-            compoundInterestTool: "Calculadora de inter\u00E9s compuesto",
-          }
-        : locale === "pt"
-          ? {
-              social: "Redes",
-              levels: "N\u00EDveis",
-              markets: "Mercados",
-              content: "Mercados",
-              platforms: "Plataformas",
-              tools: "Ferramentas",
-              language: "Idioma",
-              marketLine: "Forex | Cripto | Commodities | Mercados Globais",
-              levelLinks: ["N\u00EDvel Formiga", "N\u00EDvel Lobo", "N\u00EDvel Harpia"],
-              forexCalculator: "Calculadora Forex",
-              compoundInterestTool: "Calculadora de Juros Compostos",
-              portfolioXrayTool: "Raio-X da Carteira Global",
-            }
-          : locale === "ar"
-            ? {
-                social: "\u0627\u0644\u0634\u0628\u0643\u0627\u062A",
-                levels: "\u0627\u0644\u0645\u0633\u062A\u0648\u064A\u0627\u062A",
-                markets: "\u0627\u0644\u0623\u0633\u0648\u0627\u0642",
-                content: "\u0627\u0644\u0623\u0633\u0648\u0627\u0642",
-                platforms: "\u0627\u0644\u0645\u0646\u0635\u0627\u062A",
-                tools: "\u0627\u0644\u0623\u062F\u0648\u0627\u062A",
-                language: "\u0627\u0644\u0644\u063A\u0629",
-                marketLine: "Forex | Crypto | Commodities | Global Markets",
-                levelLinks: ["\u0645\u0633\u062A\u0648\u0649 Formiga", "\u0645\u0633\u062A\u0648\u0649 Lobo", "\u0645\u0633\u062A\u0648\u0649 Harpia"],
-                forexCalculator: "\u062D\u0627\u0633\u0628\u0629 Forex",
-                compoundInterestTool: "\u062D\u0627\u0633\u0628\u0629 \u0627\u0644\u0641\u0627\u0626\u062F\u0629 \u0627\u0644\u0645\u0631\u0643\u0628\u0629",
-              }
-            : locale === "he"
-              ? {
-                  social: "רשתות",
-                  levels: "רמות",
-                  markets: "שווקים",
-                  content: "שווקים",
-                  platforms: "פלטפורמות",
-                  tools: "כלים",
-                  language: "שפה",
-                  marketLine: "Forex | Crypto | Commodities | Global Markets",
-                  levelLinks: ["רמת Formiga", "רמת Lobo", "רמת Harpia"],
-                  forexCalculator: "מחשבון Forex",
-                  compoundInterestTool: "מחשבון ריבית דריבית",
-                }
-            : locale === "tr"
-              ? {
-                  social: "Sosyal",
-                  levels: "Seviyeler",
-                  markets: "Piyasalar",
-                  content: "Piyasalar",
-                  platforms: "Platformlar",
-                  tools: "Ara\u00E7lar",
-                  language: "Dil",
-                  marketLine: "Forex | Kripto | Emtialar | K\u00FCresel Piyasalar",
-                  levelLinks: ["Formiga Seviyesi", "Lobo Seviyesi", "Harpia Seviyesi"],
-                  forexCalculator: "Forex Hesaplay\u0131c\u0131",
-                  compoundInterestTool: "Bile\u015Fik Faiz Hesaplay\u0131c\u0131",
-                }
-              : {
-                  social: "Social",
-                  levels: "Levels",
-                  markets: "Markets",
-                  content: "Markets",
-                  platforms: locale === "id" ? "Platform" : locale === "vi" ? "N\u1EC1n t\u1EA3ng" : "Platforms",
-                  tools: locale === "id" ? "Alat" : locale === "vi" ? "C\u00F4ng c\u1EE5" : "Tools",
-                  language: "Language",
-                  marketLine: "Forex | Crypto | Commodities | Global Markets",
-                  levelLinks: ["Formiga Level", "Lobo Level", "Harpia Level"],
-                  forexCalculator: locale === "id" ? "Kalkulator Forex" : locale === "vi" ? "M\u00E1y T\u00EDnh Forex" : locale === "th" ? "\u0E40\u0E04\u0E23\u0E37\u0E48\u0E2D\u0E07\u0E04\u0E33\u0E19\u0E27\u0E13 Forex" : locale === "ru" ? "\u041A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440 Forex" : locale === "ja" ? "Forex\u8A08\u7B97\u6A5F" : locale === "ko" ? "Forex \uACC4\uC0B0\uAE30" : locale === "fr" ? "Calculateur Forex" : "Forex Calculator",
-                  compoundInterestTool: locale === "id" ? "Kalkulator Bunga Majemuk" : locale === "vi" ? "M\u00E1y T\u00EDnh L\u00E3i K\u00E9p" : locale === "th" ? "\u0E40\u0E04\u0E23\u0E37\u0E48\u0E2D\u0E07\u0E04\u0E33\u0E19\u0E27\u0E13\u0E14\u0E2D\u0E01\u0E40\u0E1A\u0E35\u0E49\u0E22\u0E17\u0E1A\u0E15\u0E49\u0E19" : locale === "ru" ? "\u041A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440 \u0441\u043B\u043E\u0436\u043D\u044B\u0445 \u043F\u0440\u043E\u0446\u0435\u043D\u0442\u043E\u0432" : locale === "ur" ? "\u06A9\u0645\u067E\u0627\u0624\u0646\u0688 \u0627\u0646\u0679\u0631\u0633\u0679 \u06A9\u06CC\u0644\u06A9\u0648\u0644\u06CC\u0679\u0631" : locale === "bn" ? "\u099A\u0995\u09CD\u09B0\u09AC\u09C3\u09A6\u09CD\u09A7\u09BF \u09B8\u09C1\u09A6 \u0995\u09CD\u09AF\u09BE\u09B2\u0995\u09C1\u09B2\u09C7\u099F\u09B0" : locale === "ja" ? "\u8907\u5229\u8A08\u7B97\u6A5F" : locale === "ko" ? "\uBCF5\uB9AC \uACC4\uC0B0\uAE30" : locale === "fr" ? "Calculateur d'int\u00E9r\u00EAts compos\u00E9s" : "Compound Interest Calculator",
-                };
+  const footerLabels = getSharedNavigationCopy(locale);
+  const footerLocale = isSupportedLocale(locale) ? locale : "en";
+  const footerEditorial = footerEditorialCopy[footerLocale];
   const marketFooterSlugs: MarketSlug[] =
     locale === "pt" ? [...publicMarketSlugs, "fundos-imobiliarios"] : publicMarketSlugs;
   const footerLocalePrefix = localeToUrlSegment(locale);
@@ -1007,6 +894,9 @@ export function SupportFooter({
     href: locale === "pt" ? `/${ptMarketAliases[slug] ?? slug}` : `/${footerLocalePrefix}/${localeMarketAliases[slug] ?? slug}`,
     label: getMarketLabel(slug, locale),
   }));
+  marketFooterLinks.push({
+    href: localizedFooterPage("/mesa-proprietaria"), label: propDeskNames[isSupportedLocale(locale) ? locale : "en"],
+  });
   const platformFooterLinks = platformSlugs.map((slug) => ({
     href: getPlatformPath(locale, slug),
     label: slug === "metatrader-5" ? "MetaTrader 5" : slug === "ctrader" ? "cTrader" : "TradingView",
@@ -1081,25 +971,17 @@ export function SupportFooter({
   ];
   const insightNavLabel = insightLabels[locale]?.nav ?? insightLabels.en.nav;
   const mainFooterLinks = [
-    { href: localizedFooterHref("home"), label: t.nav.home },
+    { href: localizedFooterHref("home"), label: localizedHomeLabel[footerLocale] ?? t.nav.home },
     { href: getPublisherHubPath(locale), label: insightNavLabel },
-    { href: localizedFooterHref("signals"), label: t.nav.signals },
+    { href: localizedFooterHref("signals"), label: researchNavLabel[footerLocale] },
     { href: localizedFooterHref("education"), label: t.nav.education },
     { href: localizedFooterPage("/select"), label: "Select" },
     { href: localizedFooterPage("/private"), label: "Private" },
     { href: localizedFooterHref("services"), label: t.nav.services },
-    { href: marketFooterLinks[0]?.href ?? "/forex", label: footerLabels.content },
+    { href: marketFooterLinks[0]?.href ?? "/forex", label: footerLabels.markets },
     { href: localizedFooterPage("/ferramentas"), label: footerLabels.tools },
     { href: localizedFooterHref("about"), label: t.nav.about },
   ];
-  const structureFooterTitle = locale === "pt" ? "Estrutura Patrimonial" : locale === "es" ? "Estructura Patrimonial" : "Wealth Structure";
-  const companyFooterTitle = locale === "pt" ? "Empresa" : locale === "es" ? "Empresa" : "Company";
-  const platformsToolsTitle =
-    locale === "pt"
-      ? "Plataformas e Ferramentas"
-      : locale === "es"
-        ? "Plataformas y Herramientas"
-        : `${footerLabels.platforms} & ${footerLabels.tools}`;
   const structureFooterLinks = [
     { href: localizedFooterPage("/sinais"), label: "Elite" },
     { href: localizedFooterPage("/select"), label: "Select" },
@@ -1109,13 +991,13 @@ export function SupportFooter({
     { href: localizedFooterHref("about"), label: t.nav.about },
     {
       href: getPublisherHubPath(locale),
-      label: locale === "pt" ? "Artigos" : locale === "es" ? "Artículos" : "Articles",
+      label: insightNavLabel,
     },
-    { href: marketFooterLinks[0]?.href ?? "/forex", label: footerLabels.content },
-    { href: "/eventos", label: locale === "pt" ? "Eventos" : locale === "es" ? "Eventos" : "Events" },
-    { href: localizedFooterPage("/partners"), label: "Partners" },
+    { href: marketFooterLinks[0]?.href ?? "/forex", label: footerLabels.markets },
+    { href: localizedFooterPage("/eventos"), label: footerLabels.events },
+    { href: localizedFooterPage("/partners"), label: footerLabels.partners },
     { href: localizedPath("/careers", locale), label: careersCopy(locale).footer },
-    { href: t.support.link, label: locale === "pt" ? "Contato" : locale === "es" ? "Contacto" : "Contact" },
+    { href: t.support.link, label: footerLabels.contact },
   ];
   const platformsAndToolsFooterLinks = [
     { href: localizedFooterPage("/plataformas"), label: footerLabels.platforms },
@@ -1123,27 +1005,27 @@ export function SupportFooter({
     ...platformFooterLinks,
     { href: localizedFooterPage("/ferramentas/calculadora-forex"), label: footerLabels.forexCalculator },
     { href: localizedFooterPage("/ferramentas/calculadora-juros-compostos"), label: footerLabels.compoundInterestTool },
-    { href: localizedFooterPage("/ferramentas/raio-x-carteira-global"), label: footerLabels.portfolioXrayTool ?? "Global Portfolio X-Ray" },
-    { href: localizedFooterPage("/ferramentas/ichimoku"), label: locale === "pt" ? "Guia Ichimoku" : locale === "es" ? "Guía Ichimoku" : "Ichimoku guide" },
-    { href: localizedFooterPage("/ferramentas/painel-global"), label: locale === "pt" ? "Painel Global" : locale === "es" ? "Panel Global" : "Global Dashboard" },
-    { href: localizedFooterPage("/eventos"), label: "Eventos Presenciais" },
+    { href: localizedFooterPage("/ferramentas/raio-x-carteira-global"), label: footerLabels.portfolioXrayTool },
+    { href: localizedFooterPage("/ferramentas/ichimoku"), label: footerLabels.ichimokuGuide },
+    { href: localizedFooterPage("/ferramentas/painel-global"), label: footerLabels.globalDashboard },
+    { href: localizedFooterPage("/eventos"), label: footerLabels.inPersonEvents },
   ];
   const footerNavigationGroups = [
-    { title: "Menu", links: mainFooterLinks },
-    { title: structureFooterTitle, links: structureFooterLinks },
-    { title: companyFooterTitle, links: companyFooterLinks },
+    { title: footerLabels.menu, links: mainFooterLinks },
+    { title: footerLabels.wealth, links: structureFooterLinks },
+    { title: footerLabels.company, links: companyFooterLinks },
     { title: footerLabels.levels, links: levelFooterLinks },
-    { title: footerLabels.content, links: marketFooterLinks },
-    { title: platformsToolsTitle, links: platformsAndToolsFooterLinks },
+    { title: footerLabels.markets, links: marketFooterLinks },
+    { title: footerLabels.platformsAndTools, links: platformsAndToolsFooterLinks },
   ];
 
   return (
     <>
       <section className="border-t border-ink/[0.08] bg-paper px-5 py-6 md:px-8 md:py-7">
         <div className="mx-auto max-w-7xl border border-ink/[0.1] bg-white p-4 shadow-fine md:p-5">
-          <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-gold">{t.disclaimer.title}</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-gold">{footerEditorial?.disclaimer?.[0] ?? t.disclaimer.title}</p>
           <p className="mt-3 max-w-6xl text-xs leading-6 text-ink/[0.62] md:text-sm md:leading-7">
-            {t.disclaimer.text}
+            {footerEditorial?.disclaimer?.[1] ?? t.disclaimer.text}
           </p>
         </div>
       </section>
@@ -1163,7 +1045,7 @@ export function SupportFooter({
                   </span>
                 </span>
               </a>
-              <p className="mt-5 max-w-sm text-sm leading-7 text-paper/[0.62]">{t.footer}</p>
+              <p className="mt-5 max-w-sm text-sm leading-7 text-paper/[0.62]">{footerEditorial?.description ?? t.footer}</p>
               <div className="mt-6">
                 <p className="footer-heading">{footerLabels.social}</p>
                 <div className="mt-3 flex gap-2">
@@ -1206,7 +1088,7 @@ export function SupportFooter({
           <div className="footer-utility-row">
             <div className="footer-support-block">
               <div>
-                <p className="footer-heading">{t.support.title}</p>
+                <p className="footer-heading">{footerEditorial?.support?.[0] ?? t.support.title}</p>
                 <a
                   href={t.support.link}
                   target="_blank"
@@ -1222,7 +1104,7 @@ export function SupportFooter({
                 rel="noopener noreferrer"
                 className="footer-support-button inline-flex min-h-12 items-center justify-center border border-gold bg-gold px-6 py-3 text-center text-xs font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5 hover:bg-[#d3ad5b]"
               >
-                {t.support.button}
+                {footerEditorial?.support?.[1] ?? t.support.button}
               </a>
             </div>
 
@@ -1232,10 +1114,10 @@ export function SupportFooter({
                 <LanguageSwitcher locale={locale} onChange={onLocaleChange} variant="footer" />
               </div>
               <a
-                href="/idioma"
+                href={localizedFooterPage("/idioma")}
                 className="mt-3 inline-block text-[11px] font-bold uppercase tracking-[0.14em] text-paper/[0.45] transition hover:text-gold"
               >
-                {locale === "pt" ? "Tela completa de idiomas" : "Full language screen"}
+                {footerLabels.allLanguages}
               </a>
               <div className="mt-6">
                 <SiteSearchTrigger locale={locale} variant="footer" />

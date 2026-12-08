@@ -20,6 +20,7 @@ const localizedPages = [
   "/nivel-formiga",
   "/nivel-lobo",
   "/nivel-harpia",
+  "/mesa-proprietaria",
   "/eventos",
 ];
 
