@@ -44,3 +44,15 @@
 .explain p { margin-inline:0; }
 @media (max-width:650px) { .layout { grid-template-columns:1fr; } .legend { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:365px) { .legend { grid-template-columns:1fr; } }
+.viewControls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) auto; align-items:center; gap:.55rem .9rem; border:1px solid var(--x-line); border-radius:.55rem; background:var(--x-chart); padding:.6rem .7rem; margin-block:.6rem .85rem; }
+.viewControls label { display:grid; min-width:0; gap:.15rem; color:var(--x-ink); font-size:.85rem; font-weight:700; }
+.viewControls label span { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.08rem .35rem; }
+.viewControls output { color:var(--x-muted); font-variant-numeric:tabular-nums; }
+.viewControls input[type="range"] { min-width:0; width:100%; height:2rem; margin:0; accent-color:var(--x-blue); cursor:pointer; }
+.viewControls input[type="range"]:focus-visible { outline:2px solid var(--x-yellow); outline-offset:2px; }
+.viewButtons { display:flex; flex-wrap:wrap; gap:.35rem; }
+.viewButtons .toggle { min-height:2.75rem; }
+.dragSurface { touch-action:none; cursor:grab; user-select:none; }
+.dragSurface:active { cursor:grabbing; }
+.section > .dragHelp { font-size:.81rem; margin-block:-.35rem .6rem; }
+@media (max-width:850px) { .viewControls { grid-template-columns:repeat(2,minmax(0,1fr)); } .viewButtons { grid-column:1/-1; } }

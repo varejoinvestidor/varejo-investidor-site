@@ -386,9 +386,20 @@ html[data-site-theme="light"] .market-learning-path a.market-learning-quick-link
 }
 .market-card-original-art img {
   display: block;
-  width: min(100%, 54rem);
+  width: 100%;
   height: auto;
-  max-height: min(65vw, 32rem);
+  max-height: none;
   object-fit: contain;
 }
-@media(max-width:600px) { .market-card-original-art img { max-height: none; } }
+html[data-site-theme="dark"] .market-card-original-art {
+  border-color: #435264;
+  background: #151e2a;
+}
+html[data-site-theme="dark"] .market-card-original-art img {
+  /* Tonal adjustment only: preserve every source pixel and the full framing. */
+  filter: brightness(.87) saturate(.94);
+}
+html[data-site-theme="light"] .market-card-original-art {
+  border-color: #cfc8bb;
+  background: #f3eee6;
+}

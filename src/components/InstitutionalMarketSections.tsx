@@ -254,7 +254,7 @@ export function InstitutionalMarketSections({
                     src={`/markets/card-art/${currentSlug}/${String(index + 1).padStart(2, "0")}.webp`}
                     width={768}
                     height={512}
-                    sizes="(max-width: 700px) 92vw, (max-width: 1200px) 78vw, 864px"
+                    sizes="(max-width: 780px) 91vw, (max-width: 1320px) 90vw, 1170px"
                     loading="lazy"
                     alt=""
                     unoptimized

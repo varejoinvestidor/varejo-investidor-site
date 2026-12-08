@@ -1,5 +1,6 @@
 "use client";
 
+import { PatrimonyArchitecture } from "../../src/components/formation/PatrimonyArchitecture";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -77,6 +78,7 @@ export function AdvancedFormation({ level, locale: initialLocale }: { level: Adv
                 {primaryLabel}
               </a>
               <a className={styles.secondary} href="#vida-real" lang={realityLanguage}>{realityLabels[2]}</a>
+              <a className={styles.secondary} href="#arquitetura-patrimonial" lang={realityLanguage}>{realityLanguage === "pt" ? "Arquitetura patrimonial" : realityLanguage === "es" ? "Arquitectura patrimonial" : "Wealth architecture"}</a>
               <a className={styles.secondary} href="#trilha">{ui.formationTitle}</a>
             </div>
           </div>
@@ -129,6 +131,8 @@ export function AdvancedFormation({ level, locale: initialLocale }: { level: Adv
           </aside>
         </div>
       </section>
+
+      <PatrimonyArchitecture level={level} locale={locale} />
 
       <section id="trilha" className={`${styles.section} ${styles.curriculum}`} aria-labelledby={level + "-roadmap"}>
         <div className={styles.wrap}>
