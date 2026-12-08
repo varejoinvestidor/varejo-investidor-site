@@ -25,8 +25,8 @@ function money(value: number, currency: string, locale: string) {
 export function CommercialDonut({ affiliate, leader, house }: { affiliate: number; leader: number; house: number }) {
   const gradient = `conic-gradient(#0f8f56 0 ${affiliate}%, #d7ddd8 ${affiliate}% ${affiliate + leader}%, #1c1c1c ${affiliate + leader}% 100%)`;
   return (
-    <div className="mx-auto grid h-52 w-52 place-items-center rounded-full" style={{ background: gradient }} aria-hidden>
-      <div className="grid h-28 w-28 place-items-center rounded-full bg-ink text-center text-xs text-paper">100%</div>
+    <div data-partner-donut="" className="mx-auto grid aspect-square w-[min(100%,13rem)] place-items-center rounded-full" style={{ background: gradient }} aria-hidden>
+      <div className="grid aspect-square w-[54%] place-items-center rounded-full bg-ink text-center text-xs text-paper">100%</div>
     </div>
   );
 }
@@ -56,22 +56,22 @@ export function CommercialSimulator({
   const result = useMemo(() => splitCommercial(gross, { affiliate, leader, house }), [gross, affiliate, leader, house]);
   const show = (value: number) => money(value, currency, locale);
   return (
-    <div className="mt-8 grid gap-6 border border-white/10 p-5 lg:grid-cols-2">
-      <form className="grid gap-3" onSubmit={(event) => event.preventDefault()}>
+    <div className="mt-8 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 border border-white/10 p-4 sm:p-5 lg:grid-cols-2">
+      <form className="grid min-w-0 gap-3" onSubmit={(event) => event.preventDefault()}>
         <h3 className="font-serif text-2xl">{title}</h3>
-        <select value={currency} onChange={(event) => setCurrency(event.target.value)} className="border border-white/15 bg-transparent px-3 py-2" aria-label="Moeda">
+        <select value={currency} onChange={(event) => setCurrency(event.target.value)} className="min-h-11 w-full min-w-0 border border-white/15 bg-transparent px-3 py-2" aria-label="Moeda">
           {CURRENCIES.map((code) => <option key={code} value={code}>{code}</option>)}
         </select>
-        <select value={mode} onChange={(event) => setMode(event.target.value as "total" | "clients")} className="border border-white/15 bg-transparent px-3 py-2">
+        <select value={mode} onChange={(event) => setMode(event.target.value as "total" | "clients")} className="min-h-11 w-full min-w-0 border border-white/15 bg-transparent px-3 py-2">
           <option value="total">Receita total</option>
           <option value="clients">Clientes × valor médio</option>
         </select>
         {mode === "total" ? (
-          <input type="number" min={0} value={revenue} onChange={(event) => setRevenue(Number(event.target.value))} className="border border-white/15 bg-transparent px-3 py-2" aria-label="Receita mensal elegível" />
+          <input type="number" min={0} value={revenue} onChange={(event) => setRevenue(Number(event.target.value))} className="min-h-11 w-full min-w-0 border border-white/15 bg-transparent px-3 py-2" aria-label="Receita mensal elegível" />
         ) : (
           <div className="grid grid-cols-2 gap-2">
-            <input type="number" min={0} value={clients} onChange={(event) => setClients(Number(event.target.value))} className="border border-white/15 bg-transparent px-3 py-2" aria-label="Clientes" />
-            <input type="number" min={0} value={average} onChange={(event) => setAverage(Number(event.target.value))} className="border border-white/15 bg-transparent px-3 py-2" aria-label="Valor médio" />
+            <input type="number" min={0} value={clients} onChange={(event) => setClients(Number(event.target.value))} className="min-h-11 w-full min-w-0 border border-white/15 bg-transparent px-3 py-2" aria-label="Clientes" />
+            <input type="number" min={0} value={average} onChange={(event) => setAverage(Number(event.target.value))} className="min-h-11 w-full min-w-0 border border-white/15 bg-transparent px-3 py-2" aria-label="Valor médio" />
           </div>
         )}
       </form>
@@ -100,11 +100,11 @@ export function EquitySimulator({ locale, equity, enabled }: { locale: string; e
       <h3 className="font-serif text-2xl">Compreenda a arquitetura da participação societária.</h3>
       <p className="mt-2 text-xs leading-6 text-paper/50">Valores hipotéticos. Não são avaliação atual, preço de aquisição, retorno ou liquidez.</p>
       <div className="mt-4 grid gap-3 md:grid-cols-3">
-        <select value={currency} onChange={(event) => setCurrency(event.target.value)} className="border border-white/15 bg-transparent px-3 py-2" aria-label="Moeda">
+        <select value={currency} onChange={(event) => setCurrency(event.target.value)} className="min-h-11 w-full min-w-0 border border-white/15 bg-transparent px-3 py-2" aria-label="Moeda">
           {CURRENCIES.map((code) => <option key={code} value={code}>{code}</option>)}
         </select>
-        <input type="number" min={0} value={valuation} onChange={(event) => setValuation(Number(event.target.value))} className="border border-white/15 bg-transparent px-3 py-2" aria-label="Valuation hipotético" />
-        <input type="number" min={0} max={100} value={individual} onChange={(event) => setIndividual(Number(event.target.value))} className="border border-white/15 bg-transparent px-3 py-2" aria-label="Participação individual hipotética" />
+        <input type="number" min={0} value={valuation} onChange={(event) => setValuation(Number(event.target.value))} className="min-h-11 w-full min-w-0 border border-white/15 bg-transparent px-3 py-2" aria-label="Valuation hipotético" />
+        <input type="number" min={0} max={100} value={individual} onChange={(event) => setIndividual(Number(event.target.value))} className="min-h-11 w-full min-w-0 border border-white/15 bg-transparent px-3 py-2" aria-label="Participação individual hipotética" />
       </div>
       <dl className="mt-4 grid gap-2 text-sm">
         <Row label={`Sociedade independente ${equity}%`} value={show(result.companyValue)} />
@@ -137,7 +137,7 @@ export function PartnerFaq({ title, items }: { title: string; items: { q: string
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-center justify-between gap-4 border-b border-white/10 py-2">
+    <div className="flex min-w-0 flex-wrap items-start justify-between gap-x-4 gap-y-1 border-b border-white/10 py-2 [overflow-wrap:anywhere]">
       <dt className="text-paper/60">{label}</dt>
       <dd>{value}</dd>
     </div>
