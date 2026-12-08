@@ -1,5 +1,7 @@
 "use client";
 
+import dynamic from "next/dynamic";
+import type { MarketAtlasSlug } from "./markets/MarketWorldAtlas";
 import { FaqEditorialHeading } from "./FaqEditorialArt";
 import { serializeJsonLd } from "../security/serializeJsonLd";
 import { motion } from "framer-motion";
@@ -491,6 +493,11 @@ function ForexLibrarySections({
   );
 }
 
+const ForexSessionAtlas = dynamic(() => import("./forex/ForexSessionAtlas").then(m => m.ForexSessionAtlas));
+const MarketWorldAtlas = dynamic(() => import("./markets/MarketWorldAtlas"));
+const marketAtlasSlugs = new Set<string>(["etfs", "cripto", "petroleo", "commodities", "fundos-imobiliarios"]);
+function hasMarketWorldAtlas(slug: string): slug is MarketAtlasSlug { return marketAtlasSlugs.has(slug); }
+
 export function MarketPage({ slug }: { slug: MarketSlug }) {
   const { locale, t, changeLocale } = useSiteLocale();
   const isFii = slug === "fundos-imobiliarios";
@@ -502,6 +509,7 @@ export function MarketPage({ slug }: { slug: MarketSlug }) {
   const forexContent = slug === "forex" ? getForexLibraryContent(pageLocale) : null;
   const labels = pageLabels[pageLocale] ?? pageLabels.en;
   const direction = isRtlLocale(pageLocale) ? "rtl" : "ltr";
+  const atlasLinks = slug === "forex" ? [{ href: "#sessoes-forex", label: pageLocale === "pt" ? "Mapa das sessões" : "Session map" }, { href: "#forex-perguntas", label: pageLocale === "pt" ? "Perguntas sobre Forex" : "Forex FAQ" }] : hasMarketWorldAtlas(slug) ? [{ href: "#atlas-do-mercado", label: pageLocale === "pt" ? "Mapa interativo" : "Interactive map" }, { href: "#atlas-perguntas", label: pageLocale === "pt" ? "Perguntas frequentes" : "Frequently asked questions" }] : [];
   const relatedMarkets = content.related.filter((market) => market !== "fundos-imobiliarios" || pageLocale === "pt");
 
   const levelCards: {
@@ -523,7 +531,8 @@ export function MarketPage({ slug }: { slug: MarketSlug }) {
         {institutionalPage ? (
           <>
             <MarketInstitutionalHero page={institutionalPage} locale={pageLocale} />
-            <MarketLearningPath sections={institutionalPage.sections} locale={pageLocale} hasInteractiveScenes />
+            <MarketLearningPath sections={institutionalPage.sections} locale={pageLocale} hasInteractiveScenes extraLinks={atlasLinks} />
+            {slug === "forex" && <ForexSessionAtlas lang={pageLocale === "pt" ? "pt" : "en"} />}
             {readingCase ? <CommodityReadingPanel content={readingCase} /> : null}
             <InstitutionalMarketSections page={institutionalPage} locale={pageLocale} currentSlug={slug} />
             <MarketLevelsUtilizationSection locale={pageLocale} levelsTitle={labels.levelsTitle} levelCards={levelCards} />
@@ -538,7 +547,7 @@ export function MarketPage({ slug }: { slug: MarketSlug }) {
         {isFii ? (
           <>
             <EditorialMarketHero slug="fundos-imobiliarios" locale={pageLocale} title={content.title} subtitle={content.subtitle} startId="fii-basicos" />
-            <MarketLearningPath locale={pageLocale} hasInteractiveScenes sections={[
+            <MarketLearningPath locale={pageLocale} hasInteractiveScenes extraLinks={atlasLinks} sections={[
               { id: "fii-basicos", title: "O que é um FII e como funciona" },
               { id: "fii-arquitetura-titulo", title: "A arquitetura de um FII" },
               { id: "market-worked-case", title: "Vacância e resultado por cota" },
@@ -674,6 +683,7 @@ export function MarketPage({ slug }: { slug: MarketSlug }) {
           </>
         )}
 
+        {hasMarketWorldAtlas(slug) && <MarketWorldAtlas key={slug} slug={slug} lang={pageLocale === "pt" ? "pt" : "en"} />}
         <MarketPageClosing locale={pageLocale} slug={slug} />
 
         <SupportFooter t={t} locale={locale} onLocaleChange={changeLocale} />

@@ -25,6 +25,7 @@ export const toolsDirectoryCopy: Record<"pt" | "en" | "es", Copy> = {
       ["Patrimônio · Planejamento", "Calculadora de juros compostos", "Projete o efeito dos aportes, do prazo, do retorno estimado e da inflação sobre o patrimônio.", "Teste taxas diferentes e separe valores nominais de poder de compra."],
       ["Patrimônio · Diagnóstico", "Raio-X da Carteira Global", "Mapeie a concentração da sua carteira por moeda, mercado e classe de ativo.", "Use valores da mesma data e não confunda moeda de negociação com exposição econômica."],
       ["Análise técnica · Indicadores", "Guia Ichimoku", "Entenda a nuvem, o Chikou e a leitura do Varejo Investidor com exemplos e cenários 3D.", "A cor da nuvem contextualiza a leitura, mas não é uma ordem."],
+      ["Mercados · Países", "Painel Global", "Explore países no mapa, compare indicadores econômicos e fiscais e confira as fontes.", "A data de consulta não substitui o ano de referência de cada série."],
     ],
     faqTitle: "Dúvidas de uso",
     faq: [
@@ -50,6 +51,7 @@ export const toolsDirectoryCopy: Record<"pt" | "en" | "es", Copy> = {
       ["Wealth · Planning", "Compound interest calculator", "Project the effect of contributions, time, assumed returns and inflation.", "Try multiple rates and distinguish nominal values from purchasing power."],
       ["Wealth · Portfolio review", "Global Portfolio X-Ray", "Review portfolio concentration by currency, market and asset class.", "Use a single valuation date and distinguish trading currency from economic exposure."],
       ["Technical analysis · Indicators", "Ichimoku guide", "Explore the cloud, Chikou and Varejo Investidor’s reading conventions with 3D scenarios and examples.", "A cloud color describes context; it is not an order."],
+      ["Markets · Countries", "Global Dashboard", "Explore countries, compare economic and fiscal indicators and inspect sources.", "The data check date is distinct from the observation period."],
     ],
     faqTitle: "Usage questions",
     faq: [
@@ -75,6 +77,7 @@ export const toolsDirectoryCopy: Record<"pt" | "en" | "es", Copy> = {
       ["Patrimonio · Planificación", "Calculadora de interés compuesto", "Proyecta el efecto de los aportes, el plazo, el rendimiento supuesto y la inflación.", "Prueba distintas tasas y separa el valor nominal del poder adquisitivo."],
       ["Patrimonio · Diagnóstico", "Radiografía de la cartera global", "Analiza la concentración por moneda, mercado y clase de activo.", "Usa la misma fecha de valoración y distingue moneda de negociación de exposición económica."],
       ["Análisis técnico · Indicadores", "Guía Ichimoku", "Conoce la nube, el Chikou y la lectura de Varejo Investidor con ejemplos y escenarios 3D.", "El color de la nube indica contexto, no una orden."],
+      ["Mercados · Países", "Panel Global", "Explora países, compara indicadores económicos y fiscales y consulta las fuentes.", "La fecha de consulta no sustituye al período de referencia."],
     ],
     faqTitle: "Preguntas de uso",
     faq: [

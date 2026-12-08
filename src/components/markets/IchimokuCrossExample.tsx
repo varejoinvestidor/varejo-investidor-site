@@ -5,9 +5,9 @@ type Language = "pt" | "en";
 const copy = {
   pt: {
     kicker: "Exemplo didático · Venda",
-    title: "Tenkan vermelha cruza a Kijun de cima para baixo",
+    title: "Tenkan vermelha cruza a Kijun azul de cima para baixo",
     intro: "Nesse cenário fictício, o cruzamento acontece abaixo da nuvem azul. A Tenkan passa de acima para abaixo da Kijun; o exemplo aguarda o fechamento para considerar a hipótese, sem tratar o cruzamento como ordem.",
-    lines: ["Tenkan (vermelha)", "Kijun (turquesa)", "Preço de fechamento", "Nuvem de venda (azul)", "Chikou (amarela)"],
+    lines: ["Tenkan (vermelha)", "Kijun (azul)", "Preço de fechamento", "Nuvem de venda (azul)", "Chikou (amarela)"],
     crossing: "Cruzamento",
     caption: "Desenho esquemático, sem cotação real nem escala temporal. A Chikou repete fechamentos em posições anteriores; o deslocamento foi reduzido apenas para visualização.",
     levels: [
@@ -20,9 +20,9 @@ const copy = {
   },
   en: {
     kicker: "Educational example · Sell",
-    title: "Red Tenkan crosses below Kijun",
+    title: "Red Tenkan crosses below the blue Kijun",
     intro: "In this fictional setup, the crossover occurs below the blue cloud. Tenkan moves from above to below Kijun; the example waits for the close before considering the setup, rather than treating the crossover as an order.",
-    lines: ["Tenkan (red)", "Kijun (teal)", "Closing price", "Sell cloud (blue)", "Chikou (yellow)"],
+    lines: ["Tenkan (red)", "Kijun (blue)", "Closing price", "Sell cloud (blue)", "Chikou (yellow)"],
     crossing: "Crossover",
     caption: "Schematic drawing, not a real quote or time scale. Chikou plots past-positioned closes; the shift is reduced here for visual clarity.",
     levels: [

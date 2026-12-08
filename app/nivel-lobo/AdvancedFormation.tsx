@@ -14,6 +14,8 @@ import { getLoboChannelButtonLabel, getLoboChannelUrlWithFallback } from "../../
 import { isRtlLocale, localeToHtmlLang, translations, type SupportedLocale } from "../../src/i18n";
 import { localeFromPublicPath, localizedPath } from "../../src/i18n/routing";
 import { getAdvancedEditorial, type AdvancedTrack } from "./editorialCopy";
+import { loboRealLife } from "./loboRealLife";
+import { harpiaRealLife } from "./harpiaRealLife";
 import styles from "./advancedFormation.module.css";
 
 const trackLocales = new Set<SupportedLocale>(["pt", "en", "es", "he"]);
@@ -50,6 +52,9 @@ export function AdvancedFormation({ level, locale: initialLocale }: { level: Adv
   const fullTrack = FORMATION_CHARACTER_PACKAGES.find(({ id }) => id === level);
   const money = (brl: number, usd: number) => formatFormationPrice(locale === "pt" ? brl : usd, locale);
   const isWolf = level === "lobo";
+  const realityLanguage = locale === "pt" || locale === "es" ? locale : "en";
+  const reality = (isWolf ? loboRealLife : harpiaRealLife)[realityLanguage];
+  const realityLabels = realityLanguage === "pt" ? ["O que fazer na prática", "Como perceber a evolução", "A realidade do nível"] : realityLanguage === "es" ? ["Qué hacer en la práctica", "Cómo reconocer el progreso", "La realidad del nivel"] : ["What to do in practice", "What progress looks like", "What this level is really like"];
   const levelLabel = isWolf ? ui.levelLobo : ui.levelHarpia;
   const mascot = art[level];
   const educationHref = localizedPath("/educacao", locale);
@@ -71,6 +76,7 @@ export function AdvancedFormation({ level, locale: initialLocale }: { level: Adv
               <a className={styles.primary} href={primaryHref} target={isWolf ? "_blank" : undefined} rel={isWolf ? "noopener noreferrer" : undefined}>
                 {primaryLabel}
               </a>
+              <a className={styles.secondary} href="#vida-real" lang={realityLanguage}>{realityLabels[2]}</a>
               <a className={styles.secondary} href="#trilha">{ui.formationTitle}</a>
             </div>
           </div>
@@ -96,6 +102,30 @@ export function AdvancedFormation({ level, locale: initialLocale }: { level: Adv
           <aside className={styles.principle}>
             <p className={styles.eyebrow}>{ui.coreMessageLabel}</p>
             <blockquote lang={characterLanguage} dir="auto">{copy.coreMessage}</blockquote>
+          </aside>
+        </div>
+      </section>
+
+      <section id="vida-real" className={`${styles.section} ${styles.reality}`} aria-labelledby={`${level}-reality-title`} lang={realityLanguage === "pt" ? "pt-BR" : realityLanguage} dir="ltr">
+        <div className={styles.wrap}>
+          <header className={styles.sectionHeading}>
+            <p className={styles.eyebrow}>{reality.kicker}</p>
+            <h2 id={`${level}-reality-title`}>{reality.title}</h2>
+            <p>{reality.intro}</p>
+          </header>
+          <ol className={styles.realityGrid}>
+            {reality.cases.map((item, index) => (
+              <li className={styles.realityCard} key={item.title}>
+                <span className={styles.realityIndex} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{item.title}</h3>
+                <p>{item.challenge}</p>
+                <div className={styles.realityAction}><strong>{realityLabels[0]}</strong><p>{item.action}</p></div>
+              </li>
+            ))}
+          </ol>
+          <aside className={`${styles.principle} ${styles.realityProgress}`}>
+            <h3>{realityLabels[1]}</h3>
+            <p>{reality.progress}</p>
           </aside>
         </div>
       </section>

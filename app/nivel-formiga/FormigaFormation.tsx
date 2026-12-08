@@ -13,6 +13,7 @@ import { getFormigaChannelUrl } from "../../src/data/whatsappChannels";
 import { isRtlLocale, localeToHtmlLang, translations, type SupportedLocale } from "../../src/i18n";
 import { localeFromPublicPath, localizedPath } from "../../src/i18n/routing";
 import { formigaCopy } from "./formigaCopy";
+import { FormigaRealLife } from "./FormigaRealLife";
 import styles from "./formiga.module.css";
 
 const trackLocales = new Set<SupportedLocale>(["pt", "en", "es", "he"]);
@@ -99,6 +100,8 @@ export function FormigaFormation({ locale: initialLocale }: { locale: SupportedL
           </aside>
         </div>
       </section>
+
+      <FormigaRealLife locale={locale} />
 
       <section id="trilha-formiga" className={`${styles.content} ${styles.curriculum}`} aria-labelledby="formiga-roadmap">
         <div className={styles.wrap}>

@@ -369,3 +369,78 @@
   .package { grid-template-columns: minmax(0, 1fr) auto; }
   .package a { grid-column: 1 / -1; }
 }
+
+.realLife { scroll-margin-block-start: 8.5rem; }
+
+.realLifeIntro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, .38fr);
+  align-items: center;
+  gap: clamp(1.4rem, 4vw, 3rem);
+}
+
+.realLifeCases,
+.realLifeDays {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem;
+  margin: 1.65rem 0 0;
+  padding: 0;
+}
+
+.realLifeCase,
+.realLifeDays li,
+.realLifeProgress {
+  min-width: 0;
+  background: var(--surface) !important;
+  border: 1px solid var(--edge) !important;
+  padding: clamp(1rem, 2.4vw, 1.55rem);
+}
+
+.page .realLifeCase h3,
+.page .realLifeProgress h3 {
+  font-size: clamp(1.22rem, 2vw, 1.55rem);
+  line-height: 1.25;
+  margin: 0 0 .5rem;
+}
+
+.page .content .realLifeAction {
+  border-inline-start: 2px solid var(--edge);
+  color: var(--ink) !important;
+  margin-top: .75rem;
+  padding-inline-start: .75rem;
+}
+
+.realLifeWeek { margin-top: clamp(2.4rem, 5vw, 4rem); }
+.page .realLifeWeek > h3 {
+  margin-top: .65rem;
+  font-size: clamp(1.6rem, 3vw, 2.55rem);
+  line-height: 1.1;
+}
+
+.realLifeDays {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+}
+
+.page .realLifeDays h4 {
+  margin: .55rem 0 .4rem;
+  color: var(--ink) !important;
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-size: 1.24rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.realLifeProgress {
+  margin-top: .85rem;
+  border-inline-start: 3px solid var(--accent) !important;
+  background: var(--tint) !important;
+}
+
+@media (max-width: 740px) {
+  .realLifeIntro { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
+  .realLifeIntro > img { max-height: 8rem; }
+  .realLifeCases,
+  .realLifeDays { grid-template-columns: minmax(0, 1fr); }
+}

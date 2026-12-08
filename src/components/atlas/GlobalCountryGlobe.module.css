@@ -1,0 +1,158 @@
+.globe {
+  --globe-panel: #111b21;
+  --globe-sky: #223235;
+  --globe-text: #f4f4eb;
+  --globe-secondary: #c0ccc8;
+  --globe-border: #536966;
+  --globe-water-lit: #284c52;
+  --globe-water-mid: #19363d;
+  --globe-water-edge: #0b242c;
+  --globe-land-lit: #a5b69c;
+  --globe-land-edge: #4f7169;
+  --globe-coast: #284340;
+  --globe-atmosphere: #7e9d94;
+  --globe-accent: #f0c77a;
+  --globe-fill-selected: #ebc27b;
+  --globe-pin: #e0fff2;
+  --globe-pin-edge: #14352c;
+  --globe-button: #192a2d;
+  --globe-button-selected: #4a3c28;
+  min-width: 0;
+  margin: 0;
+  box-sizing: border-box;
+  padding: clamp(0.75rem, 2.2vw, 1.5rem);
+  border-radius: 1.25rem;
+  border: 1px solid var(--globe-border);
+  background: radial-gradient(ellipse at 50% 42%, var(--globe-sky) 0, var(--globe-panel) 70%);
+  color: var(--globe-text);
+}
+
+:global(html[data-site-theme="light"]) .globe {
+  --globe-panel: #f5f8f5;
+  --globe-sky: #e6efeb;
+  --globe-text: #19362f;
+  --globe-secondary: #455e56;
+  --globe-border: #aabeb6;
+  --globe-water-lit: #d3e8e6;
+  --globe-water-mid: #9cc9c8;
+  --globe-water-edge: #6a9fa4;
+  --globe-land-lit: #adc39e;
+  --globe-land-edge: #628978;
+  --globe-coast: #3f6859;
+  --globe-atmosphere: #47776a;
+  --globe-accent: #775218;
+  --globe-fill-selected: #e7bb64;
+  --globe-pin: #f8fffb;
+  --globe-pin-edge: #285448;
+  --globe-button: #fff;
+  --globe-button-selected: #f3e6cd;
+}
+
+.controls {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .375rem 1rem;
+  font-size: .8125rem;
+  line-height: 1.35;
+  color: var(--globe-secondary);
+}
+
+.controls > div, .legend ul {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: .375rem;
+}
+
+.globe button {
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: .375rem .625rem;
+  border: 1px solid var(--globe-border);
+  border-radius: .625rem;
+  background: var(--globe-button);
+  color: var(--globe-text);
+  font-size: .8125rem;
+  font-weight: 700;
+  line-height: 1.28;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.globe button:is(:hover, [aria-pressed="true"]):not(:disabled) {
+  border-color: var(--globe-accent);
+  background: var(--globe-button-selected);
+}
+
+.globe button:focus-visible {
+  outline: 2px solid var(--globe-accent);
+  outline-offset: 2px;
+}
+
+.globe button:disabled { opacity: .63; cursor: default; }
+.stage {
+  width: min(100%, 36rem);
+  margin-inline: auto;
+  min-width: 0;
+}
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+.svg[data-globe-dragging="true"],
+.svg[data-globe-dragging="true"] [data-globe-target] { cursor: grabbing; }
+.svg [data-globe-target] { cursor: pointer; }
+
+.atmosphere, .outerAtmosphere {
+  fill: none;
+  stroke: var(--globe-atmosphere);
+  opacity: .38;
+}
+.atmosphere { stroke-dasharray: 1 6; }
+.outerAtmosphere { opacity: .19; }
+.rim {
+  fill: none;
+  stroke: var(--globe-atmosphere);
+  stroke-width: 2.2;
+  pointer-events: none;
+}
+.graticule {
+  fill: none;
+  stroke: var(--globe-atmosphere);
+  stroke-width: 0.72;
+  opacity: .42;
+  pointer-events: none;
+}
+.country {
+  stroke: var(--globe-coast);
+  stroke-width: 0.82;
+  stroke-linejoin: round;
+}
+.country[data-globe-target]:hover { stroke: var(--globe-accent); stroke-width: 1.25; }
+.country[data-globe-selected] { fill: var(--globe-fill-selected); stroke: var(--globe-accent); stroke-width: 1.8; }
+.selection { pointer-events: none; }
+.markerHalo { fill: var(--globe-pin); fill-opacity: .18; }
+.markerCore { fill: var(--globe-pin); stroke: var(--globe-pin-edge); stroke-width: 1.75; }
+.selectedHalo { fill: var(--globe-pin-edge); fill-opacity: .34; }
+.selectedCore { fill: var(--globe-pin); stroke: var(--globe-pin-edge); stroke-width: 2.4; }
+
+.legend { display: grid; justify-items: center; gap: .75rem; }
+.legend ul { list-style: none; padding: 0; margin: 0; justify-content: center; }
+.legend :is(small, p) { color: var(--globe-secondary); font-size: .75rem; text-align: center; }
+.legend p { margin: 0; }
+
+@media (max-width: 479px) {
+  .controls { justify-content: center; text-align: center; }
+  .controls > div { justify-content: center; }
+  .legend ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .legend button { width: 100%; }
+}

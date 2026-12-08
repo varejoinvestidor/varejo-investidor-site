@@ -1125,6 +1125,7 @@ export function SupportFooter({
     { href: localizedFooterPage("/ferramentas/calculadora-juros-compostos"), label: footerLabels.compoundInterestTool },
     { href: localizedFooterPage("/ferramentas/raio-x-carteira-global"), label: footerLabels.portfolioXrayTool ?? "Global Portfolio X-Ray" },
     { href: localizedFooterPage("/ferramentas/ichimoku"), label: locale === "pt" ? "Guia Ichimoku" : locale === "es" ? "Guía Ichimoku" : "Ichimoku guide" },
+    { href: localizedFooterPage("/ferramentas/painel-global"), label: locale === "pt" ? "Painel Global" : locale === "es" ? "Panel Global" : "Global Dashboard" },
     { href: localizedFooterPage("/eventos"), label: "Eventos Presenciais" },
   ];
   const footerNavigationGroups = [

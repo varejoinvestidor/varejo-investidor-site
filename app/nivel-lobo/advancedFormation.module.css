@@ -267,3 +267,30 @@
   .stepCode { min-height: 2.4rem; }
   .stagePrice { grid-column: 2; justify-items: start; }
 }
+
+.reality { scroll-margin-block-start: 7rem; }
+.realityGrid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2rem 0 1rem;
+  padding: 0;
+}
+.realityCard {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: .6rem;
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+  padding: clamp(1.1rem, 3vw, 2rem);
+  min-width: 0;
+}
+.realityIndex { color: var(--accent); font-weight: 800; font-size: .8rem; letter-spacing: .08em; }
+.realityCard h3, .realityProgress h3 { font: 600 clamp(1.25rem, 2.4vw, 1.65rem) / 1.2 Georgia, serif; color: var(--ink) !important; overflow-wrap: anywhere; }
+.realityCard p, .realityProgress p { color: var(--muted) !important; line-height: 1.6; }
+.realityAction { margin-top: auto; padding-top: .7rem; border-top: 1px solid var(--edge); }
+.realityAction strong { color: var(--accent); font-size: .82rem; }
+.realityProgress p { margin-top: .6rem; }
+@media (max-width: 640px) { .realityGrid { grid-template-columns: minmax(0, 1fr); } }

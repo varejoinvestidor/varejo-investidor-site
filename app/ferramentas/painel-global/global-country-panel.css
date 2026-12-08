@@ -1,0 +1,37 @@
+.vi-global-panel { overflow-wrap: anywhere; }
+.vi-global-panel .global-panel-back { color: var(--tool-accent); font-weight: 700; font-size: .9rem; }
+.vi-global-panel .global-panel-back:hover, .vi-global-panel .global-panel-source:hover { text-decoration: underline; }
+.vi-global-panel .global-panel-country-pick { display: grid; gap: .4rem; margin-block-start: 1.35rem; max-inline-size: 28rem; }
+.vi-global-panel .global-panel-country-pick label { color: var(--tool-text); font-size: .9rem; font-weight: 720; }
+.vi-global-panel .global-panel-country-pick select {
+  min-block-size: 2.8rem; inline-size: 100%; min-inline-size: 0; border: 1px solid var(--tool-line); border-radius: .35rem;
+  background: var(--tool-panel); color: var(--tool-text); padding: .6rem .75rem; font-size: 1rem;
+}
+.vi-global-panel .global-panel-heading { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); align-items: end; gap: 1.1rem; margin-block-end: 1.4rem; }
+.vi-global-panel .global-panel-heading h2 { margin: .25rem 0 .5rem; }
+.vi-global-panel .global-panel-update { border-inline-start: 3px solid var(--tool-accent); padding-inline-start: .8rem; font-size: .9rem; }
+.vi-global-panel .global-panel-update strong { color: var(--tool-text); font-weight: 750; }
+.vi-global-panel .global-panel-update p { margin-block-start: .2rem; }
+.vi-global-panel .global-panel-averages { margin-block-end: .85rem; }
+.vi-global-panel .global-panel-value { color: var(--tool-text); font-variant-numeric: tabular-nums; font-size: clamp(1.05rem,2vw,1.55rem); }
+.vi-global-panel .global-panel-note { font-size: .89rem; max-inline-size: 68rem; margin-block: .7rem 1rem; }
+.vi-global-panel .global-panel-source { color: var(--tool-accent); font-size: .89rem; font-weight: 680; margin-block-start: auto; }
+.vi-global-panel .global-panel-tabs { display: flex; gap: .45rem; flex-wrap: wrap; margin-block: 1.25rem; }
+.vi-global-panel .global-panel-tabs button {
+  min-block-size: 2.75rem; padding: .55rem .85rem; border: 1px solid var(--tool-line); background: var(--tool-panel);
+  color: var(--tool-text); font-weight: 735;
+}
+.vi-global-panel .global-panel-tabs button[aria-pressed="true"] { background: var(--tool-cta); color: #211a0d; border-color: var(--tool-accent); }
+.vi-global-panel .global-panel-compare .global-panel-country-pick { margin-block-start: 0; }
+.vi-global-panel .global-panel-compare-row {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-block-start: 1px solid var(--tool-line);
+  gap: .85rem; padding-block: .85rem; min-inline-size: 0;
+}
+.vi-global-panel .global-panel-compare-row dt { color: var(--tool-accent); font-weight: 720; }
+.vi-global-panel .global-panel-compare-row dd { display: flex; flex-direction: column; gap: .15rem; color: var(--tool-text); }
+.vi-global-panel .global-panel-compare-row dd span,.vi-global-panel .global-panel-compare-row dd small { color: var(--tool-muted); font-size: .82rem; }
+@media (max-width: 650px) {
+  .vi-global-panel .global-panel-heading { grid-template-columns: minmax(0,1fr); }
+  .vi-global-panel .global-panel-compare-row { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45rem .85rem; }
+  .vi-global-panel .global-panel-compare-row dt { grid-column: 1 / -1; }
+}
