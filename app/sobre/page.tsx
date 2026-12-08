@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { EditorialCardIllustration } from "../../src/components/EditorialCardIllustration";
 import Image from "next/image";
+import { EcosystemSection } from "./EcosystemSection";
 import {
   FreeChannelCTA,
   SiteChrome,
@@ -16,9 +17,9 @@ const aboutCopy = {
   pt: {
     heroEyebrow: "Sobre o Varejo Investidor",
     heroTitle:
-      "Tudo o que o investidor comum precisa para entender, operar e construir patrimônio no mercado global.",
+      "Formação, mercados globais e construção de patrimônio para o investidor de varejo.",
     heroText:
-      "Do básico ao avançado. Educação, sinais ao vivo, leitura de mercado e construção financeira em camadas.",
+      "Desde 2018, reunimos educação financeira, leitura de mercado e serviços patrimoniais. O ponto de partida depende do seu objetivo, não de quanto você já sabe ou investe.",
     indicators: ["Desde 2018", "+4.500 sinais ao vivo", "Forex • Ouro • Índices • Cripto", "Conteúdo em múltiplos idiomas"],
     pillars: [
       ["Leitura de mercado", "Entender movimentos globais"],
@@ -405,28 +406,7 @@ const localizedAboutCopy = {
   },
 };
 
-const pillarArt = ["study", "analysis", "institutions", "allocation"] as const;
-const levelArt = ["formiga", "lobo", "strategy", "select"] as const;
-
-function InfoCard({ title, text, index }: { title: string; text: string; index: number }) {
-  return (
-    <motion.article
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.45, delay: index * 0.035 }}
-      variants={fadeUp}
-      className="terminal-module relative overflow-hidden border border-ink/[0.1] bg-white p-5 shadow-fine"
-    >
-      <div className="absolute inset-0 luxury-grid opacity-25" />
-      <div className="relative">
-        <EditorialCardIllustration name={pillarArt[index] ?? "study"} compact />
-        <h3 className="font-serif text-3xl leading-[1.04] tracking-[-0.04em]">{title}</h3>
-        <p className="mt-3 text-sm leading-7 text-ink/[0.66]">{text}</p>
-      </div>
-    </motion.article>
-  );
-}
+const levelArt = ["formiga", "lobo", "strategy"] as const;
 
 export default function SobrePage() {
   const { locale, t, changeLocale } = useSiteLocale();
@@ -471,7 +451,7 @@ export default function SobrePage() {
           >
             <Image
               src="/banners/artes/home-harpia-v2-dark.webp"
-              alt="Personagens Formiga, Lobo e Harpia representando a estrutura global do Varejo Investidor"
+              alt=""
               width={960}
               height={640}
               priority
@@ -504,51 +484,7 @@ export default function SobrePage() {
         </motion.div>
       </section>
 
-      <section className="border-y border-ink/[0.08] bg-white px-5 py-16 md:px-8 md:py-24">
-        <div className="mx-auto max-w-7xl">
-          <div className="max-w-3xl">
-            <h2 className="font-serif text-4xl leading-[1.05] tracking-[-0.04em] md:text-6xl">{copy.foundTitle}</h2>
-          </div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {copy.found.map((item, index) => (
-              <InfoCard key={item} title={item} text={copy.pillars[index % copy.pillars.length][1]} index={index} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="relative overflow-hidden border-y border-gold/[0.12] bg-ink px-5 py-16 text-paper md:px-8 md:py-24">
-        <div className="absolute inset-0 terminal-grid opacity-20" />
-        <div className="absolute right-10 top-10 h-72 w-72 rounded-full bg-gold/[0.08] blur-3xl" />
-        <div className="relative mx-auto max-w-7xl">
-          <div className="max-w-4xl">
-            <p className="text-xs font-bold uppercase tracking-[0.32em] text-gold">Evolu\u00E7\u00E3o do ecossistema</p>
-            <h2 className="mt-4 font-serif text-4xl leading-[1.05] tracking-[-0.04em] md:text-6xl">
-              Formiga, Lobo, Harpia e Select.
-            </h2>
-            <p className="mt-6 text-lg leading-8 text-paper/[0.72]">
-              O Select representa a camada mais avançada do ecossistema Varejo Investidor, destinada a investidores que já construíram patrimônio relevante e buscam uma estrutura internacional de diversificação, proteção e crescimento de longo prazo.
-            </p>
-          </div>
-          <div className="mt-10 grid gap-4 lg:grid-cols-4">
-            {[
-              ["Formiga", "Primeiros passos financeiros"],
-              ["Lobo", "Estrutura operacional"],
-              ["Harpia", "Vis\u00E3o global"],
-              ["Select", "Estrutura patrimonial avan\u00E7ada"],
-            ].map(([level, text], index) => (
-              <article key={level} className="relative overflow-hidden border border-gold/[0.2] bg-paper/[0.04] p-6 shadow-fine">
-                <div className="absolute inset-0 luxury-grid opacity-20" />
-                <div className="relative">
-                  <EditorialCardIllustration name={levelArt[index] ?? "strategy"} compact />
-                  <h3 className="font-serif text-4xl tracking-[-0.05em] text-paper">{level}</h3>
-                  <p className="mt-4 text-sm font-bold uppercase tracking-[0.13em] text-paper/[0.68]">{text}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <EcosystemSection locale={locale} />
 
       <section className="px-5 py-16 md:px-8 md:py-24">
         <div className="mx-auto max-w-7xl">

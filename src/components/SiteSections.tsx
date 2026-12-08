@@ -447,14 +447,16 @@ export function SiteChrome({
         href: localizedPage("/partners"),
         activePaths: ["/partners", ...(localePrefix ? [`/${localePrefix}/partners`] : [])],
       },
+      {
+        label: safeT.nav.about,
+        href: localizedHref("about"),
+        activePaths: ["/sobre", "/about", ...(localePrefix ? [`/${localePrefix}/sobre`, `/${localePrefix}/about`] : [])],
+      },
     ],
     [locale, safeT, insightNavLabel, navCopy, navLocale],
   );
   const isActivePath = (paths: string[]) => paths.some((path) => pathname === path || pathname?.startsWith(`${path}/`));
-  const mobilePrimaryItems = [
-    ...firstNavItems,
-    { label: safeT.nav.about, href: localizedHref("about"), activePaths: ["/sobre", "/about", `/${locale}/about`] },
-  ];
+  const mobilePrimaryItems = firstNavItems;
   return (
     <div className="site-chrome fixed left-0 right-0 top-0 z-50">
       <GlobalMarketTicker label={locale === "tl" ? "Talaan ng mga pandaigdigang pamilihan" : safeT.tickerLabel} />
@@ -487,7 +489,7 @@ export function SiteChrome({
             {firstNavItems.map((item) => {
               const isActive = isActivePath(item.activePaths);
               return (
-                <a key={item.label} href={item.href} className={`nav-link whitespace-nowrap px-2 py-2 text-ink xl:px-2.5 ${isActive ? "active" : ""}`}>
+                <a key={item.label} href={item.href} className={`nav-link px-2 py-2 text-ink xl:px-2.5 ${isActive ? "active" : ""}`} aria-current={isActive ? "page" : undefined}>
                   {item.label}
                 </a>
               );
@@ -1020,16 +1022,6 @@ export function SupportFooter({
   ];
 
   return (
-    <>
-      <section className="border-t border-ink/[0.08] bg-paper px-5 py-6 md:px-8 md:py-7">
-        <div className="mx-auto max-w-7xl border border-ink/[0.1] bg-white p-4 shadow-fine md:p-5">
-          <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-gold">{footerEditorial?.disclaimer?.[0] ?? t.disclaimer.title}</p>
-          <p className="mt-3 max-w-6xl text-xs leading-6 text-ink/[0.62] md:text-sm md:leading-7">
-            {footerEditorial?.disclaimer?.[1] ?? t.disclaimer.text}
-          </p>
-        </div>
-      </section>
-
       <footer className="institutional-footer border-t border-paper/[0.1] bg-ink px-5 py-10 text-paper md:px-8 md:py-12">
         <div className="footer-shell mx-auto max-w-[1440px]">
           <div className="footer-primary-grid">
@@ -1132,9 +1124,14 @@ export function SupportFooter({
             <p>© {new Date().getFullYear()} Varejo Investidor</p>
             <p>{footerLabels.marketLine}</p>
           </div>
+          <section aria-label={footerEditorial?.disclaimer?.[0] ?? t.disclaimer.title} data-site-disclaimer className="mt-6 border-t border-paper/15 pt-5">
+            <h2 className="footer-heading">{footerEditorial?.disclaimer?.[0] ?? t.disclaimer.title}</h2>
+            <p className="mt-2 text-sm leading-7 text-paper/[0.74]">
+              {footerEditorial?.disclaimer?.[1] ?? t.disclaimer.text}
+            </p>
+          </section>
         </div>
       </footer>
-    </>
   );
 }
 
