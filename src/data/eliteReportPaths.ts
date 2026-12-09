@@ -1,4 +1,4 @@
-import { SUPPORTED_LOCALES, type Locale } from "../i18n/locales";
+import { SUPPORTED_LOCALES, type SupportedLocale, type Locale } from "../i18n/locales";
 
 /** Rotas canônicas do relatório Elite por idioma (evita importar o hub inteiro). */
 export const eliteReportPaths: Record<Locale, string> = {
@@ -26,7 +26,7 @@ export const eliteReportPaths: Record<Locale, string> = {
   he: "/he/elite-report",
 };
 
-export function getEliteReportLocale(pathname: string): Locale | undefined {
+export function getEliteReportLocale(pathname: string): SupportedLocale | undefined {
   return SUPPORTED_LOCALES.find((locale) => eliteReportPaths[locale] === pathname)
     ?? (pathname === "/fil/elite-report" ? "tl" : undefined);
 }

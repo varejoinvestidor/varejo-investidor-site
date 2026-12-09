@@ -9,6 +9,7 @@ import {
 } from "../i18n/locales";
 import { languageTag, resourceSearchLocales, searchAlternates } from "../seo/localizedSearch";
 import { pageSeoCopy } from "../seo/pageSeo";
+import { wealthPageSeo } from "../seo/wealthPageSeo";
 import { socialImage } from "../seo/socialImage";
 import { resourcePageSeo } from "../seo/resourcePageSeo";
 import { eliteReportPaths, getEliteReportLocale } from "./eliteReportPaths";
@@ -114,7 +115,7 @@ export function buildPageMetadata(pathname: string, locale: Locale, overrides?: 
   const platform = platformSlug ? getPlatformContent(safeLocale, platformSlug) : null;
   const copy = platform
     ? { title: `${platform.label} | Varejo Investidor`, description: platform.slug === "metatrader-5" ? platform.metaDescription : getPlatformEditorial(safeLocale).copy.cards[platform.slug].use }
-    : resourcePageSeo(publicPath, safeLocale) ?? pageSeoCopy(pathname, safeLocale);
+    : wealthPageSeo(publicPath, safeLocale) ?? resourcePageSeo(publicPath, safeLocale) ?? pageSeoCopy(pathname, safeLocale);
   const title = (typeof overrides?.title === "string" ? overrides.title : copy?.title) ?? `${SITE_NAME} | Research, Formação e Mercado Global`;
   const description = overrides?.description ?? copy?.description ?? SITE_DESCRIPTION;
 
