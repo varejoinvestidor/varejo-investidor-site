@@ -26,13 +26,16 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const locale = currentLocale();
   const found = await getJobBySlug(params.slug);
   if (!found || !(jobPostingEligible({ status: found.job.status, publishAt: found.job.publish_at, closeAt: found.job.close_at }) || found.job.status === "paused")) {
-    return { title: "Careers | Varejo Investidor", robots: { index: false } };
+    return { title: `${careersCopy(locale).heroTitle} | Varejo Investidor`, robots: { index: false } };
   }
   const translation = pickTranslation(found.translations, locale, found.job.original_locale);
   const path = localizedPath(`/careers/${found.job.slug}`, locale);
-  const description = translation?.summary?.trim() || translation?.about?.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 190) || translation?.title || found.job.code;
+  const copy = careersCopy(locale);
+  const native = translation?.locale === locale ? translation : null;
+  const description = native?.summary?.trim() || native?.about?.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 190) || copy.heroText;
+  const title = native?.title || `${copy.heroTitle} · ${found.job.code}`;
   return {
-    ...shareSummary(path, `${translation?.title ?? found.job.code} | Varejo Investidor`, description),
+    ...shareSummary(path, `${title} | Varejo Investidor`, description, locale),
     ...(found.job.status === "paused" ? { robots: { index: false, follow: true } } : {}),
     alternates: { canonical: path },
   };

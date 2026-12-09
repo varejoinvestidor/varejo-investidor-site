@@ -1,3 +1,4 @@
+import { shareLocale } from "./shareLocale";
 import { absoluteSiteUrl, SITE_NAME } from "../config/site";
 
 export function socialImage(kind: "site" | "forex" = "site") {
@@ -12,7 +13,7 @@ export function socialImage(kind: "site" | "forex" = "site") {
 
 
 /** Keep OG and Twitter identical to the route's own public summary. */
-export function shareSummary(path: string, title: string, description: string) {
+export function shareSummary(path: string, title: string, description: string, locale = "pt") {
   const image = socialImage();
   return {
     title, description,
@@ -21,6 +22,7 @@ export function shareSummary(path: string, title: string, description: string) {
       url: absoluteSiteUrl(path),
       siteName: SITE_NAME,
       type: "website" as const,
+      locale: shareLocale(locale),
       images: [image],
     },
     twitter: {

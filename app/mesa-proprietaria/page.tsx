@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { headers } from "next/headers";
 import Link from "next/link";
+import { shareLocale } from "../../src/seo/shareLocale";
 import { absoluteSiteUrl, SITE_NAME } from "../../src/config/site";
 import { SUPPORTED_LOCALES, isSupportedLocale, isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
 import { localizedPath } from "../../src/i18n/routing";
@@ -40,7 +41,7 @@ export function generateMetadata(): Metadata {
         ...Object.fromEntries(SUPPORTED_LOCALES.map((language) => [language === "tl" ? "fil" : localeToHtmlLang(language), absoluteSiteUrl(localizedPath(route, language))])),
       },
     },
-    openGraph: { title, description, url: canonical, siteName: SITE_NAME, type: "website", images: [absoluteSiteUrl(art)] },
+    openGraph: { title, description, url: canonical, siteName: SITE_NAME, type: "website", locale: shareLocale(locale), images: [absoluteSiteUrl(art)] },
     twitter: { card: "summary_large_image", title, description, images: [absoluteSiteUrl(art)] },
   };
 }

@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { localeFromPublicPath, normalizeUrlLocaleSegment } from "./src/i18n/routing";
 import { isSupportedLocale } from "./src/i18n/locales";
 import { localeFromAcceptLanguage } from "./src/i18n/suggestLocale";
-import { getEliteReportLocale } from "./src/data/eliteReportPaths";
+import { eliteReportPaths, getEliteReportLocale } from "./src/data/eliteReportPaths";
 import { refreshPublisherSession } from "./src/publisher/supabase/middleware";
 
 function canonicalPublicRedirect(pathname: string) {
@@ -37,7 +37,18 @@ function canonicalPublicRedirect(pathname: string) {
   if (!parts.length) return null;
   const locale = normalizeUrlLocaleSegment(parts[0]);
   const pageIndex = locale ? 1 : 0;
-  const alias = aliases[parts[pageIndex]?.toLowerCase() ?? ""];
+  const segment = parts[pageIndex]?.toLowerCase() ?? "";
+  if (locale && parts.length === 2 && ["relatorio-elite", "elite-report", "reporte-elite", "elite-report-hi"].includes(segment)) {
+    const target = eliteReportPaths[locale];
+    return target === pathname ? null : target;
+  }
+  if (locale && parts.length === 2 && segment === "tools") return `/${parts[0]}/ferramentas`;
+  if (locale && locale !== "pt" && parts.length === 3 && segment === "plataformas") return `/${parts[0]}/platforms/${parts[2]}`;
+  if (locale && ["calculadora-de-risco", "ferramentas"].includes(segment)) {
+    const tool = segment === "calculadora-de-risco" ? segment : parts[pageIndex + 1];
+    if (tool === "calculadora-de-risco" || tool === "lote-correto-forex") return `/${parts[0]}/ferramentas/calculadora-forex`;
+  }
+  const alias = aliases[segment];
   if (alias === undefined) return null;
   const next = [...parts];
   if (alias) next[pageIndex] = alias;
@@ -60,8 +71,8 @@ function getLocaleFromRequest(request: NextRequest) {
   const publicPathLocale = localeFromPublicPath(request.nextUrl.pathname);
   if (publicPathLocale) return publicPathLocale;
 
-  // Keep the existing locale preference on private surfaces and the explicit picker.
-  if (isPublisherPath(request.nextUrl.pathname) || request.nextUrl.pathname === "/idioma") {
+  // Private surfaces may use a saved language. Public metadata follows the URL.
+  if (isPublisherPath(request.nextUrl.pathname)) {
     const saved = request.cookies.get("varejo_language")?.value ??
       request.cookies.get("language")?.value ?? request.cookies.get("varejo-investidor-locale")?.value;
     return isSupportedLocale(saved) ? saved : localeFromAcceptLanguage(request.headers.get("accept-language"));
@@ -120,10 +131,6 @@ export async function middleware(request: NextRequest) {
       "nivel-formiga",
       "nivel-lobo",
       "nivel-harpia",
-      "relatorio-elite",
-      "elite-report",
-      "reporte-elite",
-      "elite-report-hi",
       "idioma",
       "banners-preview",
       "admin",

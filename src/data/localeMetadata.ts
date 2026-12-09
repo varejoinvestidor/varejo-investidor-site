@@ -9,6 +9,10 @@ import {
 } from "../i18n/locales";
 import { languageTag, resourceSearchLocales, searchAlternates } from "../seo/localizedSearch";
 import { pageSeoCopy } from "../seo/pageSeo";
+import { publicPreviewCopy } from "../seo/publicPreviewCopy";
+import { platformPreviewDescription } from "../seo/platformPreview";
+import { shareLocale } from "../seo/shareLocale";
+import { sharedNavigationCopy } from "../i18n/sharedNavigationCopy";
 import { wealthPageSeo } from "../seo/wealthPageSeo";
 import { socialImage } from "../seo/socialImage";
 import { resourcePageSeo } from "../seo/resourcePageSeo";
@@ -108,15 +112,24 @@ export function buildPageMetadata(pathname: string, locale: Locale, overrides?: 
   const safeLocale = getEliteReportLocale(pathname) ?? (isSupportedLocale(locale) ? locale : DEFAULT_LOCALE);
   const alternates = explicitAlternates(pathname, safeLocale);
   const canonicalPath = alternates?.canonical ?? localizedPath(pathname === "/home" ? "/" : pathname, safeLocale);
-  const ogLocale = safeLocale === "pt" ? "pt_BR" : safeLocale === "he" ? "he_IL" : safeLocale;
+  const publicUrl = getEliteReportLocale(pathname) ? eliteReportPaths[safeLocale] : localizedPath(pathname, safeLocale);
 
-  const publicPath = localizedPath(pathname, "pt");
+  const publicPath = getEliteReportLocale(pathname) ? "/relatorio-elite" : localizedPath(pathname, "pt");
   const platformSlug = publicPath.match(/^\/(?:plataformas|platforms)\/([^/]+)$/)?.[1];
   const platform = platformSlug ? getPlatformContent(safeLocale, platformSlug) : null;
-  const copy = platform
-    ? { title: `${platform.label} | Varejo Investidor`, description: platform.slug === "metatrader-5" ? platform.metaDescription : getPlatformEditorial(safeLocale).copy.cards[platform.slug].use }
-    : wealthPageSeo(publicPath, safeLocale) ?? resourcePageSeo(publicPath, safeLocale) ?? pageSeoCopy(pathname, safeLocale);
-  const title = (typeof overrides?.title === "string" ? overrides.title : copy?.title) ?? `${SITE_NAME} | Research, Formação e Mercado Global`;
+  const gate = publicPath === "/idioma" ? sharedNavigationCopy[safeLocale] : null;
+  const editorial = platform ? getPlatformEditorial(safeLocale) : null;
+  const copy = platform && editorial
+    ? { title: `${platform.label} | Varejo Investidor`, description:
+      platform.slug === "metatrader-5" && indexablePlatformLocales.includes(safeLocale)
+        ? platform.metaDescription
+        : editorial.copyLocale === safeLocale
+          ? editorial.copy.cards[platform.slug].use
+          : `${platform.label}: ${platformPreviewDescription(platform.slug, safeLocale)}` }
+    : gate ? { title: `${gate.changeLanguage} | ${SITE_NAME}`, description: gate.allLanguages }
+    : wealthPageSeo(publicPath, safeLocale) ?? publicPreviewCopy(publicPath, safeLocale) ??
+      resourcePageSeo(publicPath, safeLocale) ?? pageSeoCopy(pathname, safeLocale) ?? publicPreviewCopy("/", safeLocale);
+  const title = (typeof overrides?.title === "string" ? overrides.title : copy?.title) ?? SITE_NAME;
   const description = overrides?.description ?? copy?.description ?? SITE_DESCRIPTION;
 
   return {
@@ -128,9 +141,9 @@ export function buildPageMetadata(pathname: string, locale: Locale, overrides?: 
       title,
       description,
       type: "website",
-      locale: ogLocale,
+      locale: shareLocale(safeLocale),
       siteName: SITE_NAME,
-      url: absoluteSiteUrl(canonicalPath),
+      url: absoluteSiteUrl(publicUrl),
       images: [socialImage()],
     },
     twitter: {

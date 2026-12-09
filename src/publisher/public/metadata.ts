@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { Locale } from "../../i18n";
 import { absoluteSiteUrl, SITE_NAME } from "../../config/site";
+import { shareLocale } from "../../seo/shareLocale";
 import { socialImage } from "../../seo/socialImage";
 import { searchAlternates } from "../../seo/localizedSearch";
 import { SUPPORTED_LOCALES } from "../../i18n/locales";
@@ -13,7 +14,7 @@ export function publisherHubMetadata(): Metadata {
   return publisherHubMetadataForLocale("pt", "pt", "/artigos");
 }
 
-export function publisherHubMetadataForLocale(language: string, _pageLocale: Locale, hubPath?: string): Metadata {
+export function publisherHubMetadataForLocale(language: string, pageLocale: Locale, hubPath?: string): Metadata {
   const copy = getPublisherHubCopy(language);
   const url = absoluteSiteUrl(hubPath ?? getPublisherHubPath(language));
   return {
@@ -25,6 +26,7 @@ export function publisherHubMetadataForLocale(language: string, _pageLocale: Loc
       description: copy.subtitle,
       url,
       type: "website",
+      locale: shareLocale(pageLocale),
       siteName: SITE_NAME,
       images: [socialImage()],
     },
@@ -67,6 +69,7 @@ export function publisherArticleMetadata(article: PublicArticleDetail): Metadata
       description,
       url,
       type: "article",
+      locale: shareLocale(article.language),
       publishedTime: article.published_at,
       modifiedTime: article.updated_at,
       authors: [article.author_name ?? SITE_NAME],

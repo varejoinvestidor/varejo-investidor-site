@@ -1,9 +1,9 @@
 import { serializeJsonLd } from "../../src/security/serializeJsonLd";
 import type { Metadata } from "next";
-import { socialImage } from "../../src/seo/socialImage";
 import { headers } from "next/headers";
 import PartnersPage from "../../src/components/partners/PartnersPage";
 import { loadPartnersPublicSettings } from "../../src/partners/publicSettings";
+import { localizedPath } from "../../src/i18n/routing";
 import { absoluteSiteUrl } from "../../src/config/site";
 import { buildPageMetadata } from "../../src/data/localeMetadata";
 import { isSupportedLocale, type Locale } from "../../src/i18n";
@@ -16,20 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata("/partners", locale, {
     title: copy.metaTitle,
     description: copy.metaDescription,
-    openGraph: {
-      title: copy.metaTitle,
-      description: copy.metaDescription,
-      type: "website",
-      images: [socialImage()],
-      url: absoluteSiteUrl("/partners"),
-      siteName: "Varejo Investidor",
-    },
-    twitter: {
-      card: "summary_large_image",
-      images: [socialImage().url],
-      title: copy.metaTitle,
-      description: copy.metaDescription,
-    },
+
   });
 }
 
@@ -41,8 +28,8 @@ export default async function Page() {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: "Varejo Investidor Partners",
-    url: absoluteSiteUrl("/partners"),
-    description: partnersCopyFor("pt").metaDescription,
+    url: absoluteSiteUrl(localizedPath("/partners", locale)),
+    description: partnersCopyFor(locale).metaDescription,
     isPartOf: { "@type": "WebSite", name: "Varejo Investidor", url: "https://www.varejoinvestidor.com" },
   };
 

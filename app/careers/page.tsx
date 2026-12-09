@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = currentLocale();
   const copy = careersCopy(locale);
   return {
-    ...shareSummary(localizedPath("/careers", locale), `${copy.heroTitle} | Varejo Investidor`, copy.heroText),
+    ...shareSummary(localizedPath("/careers", locale), `${copy.heroTitle} | Varejo Investidor`, copy.heroText, locale),
     alternates: { canonical: "/careers" },
   };
 }

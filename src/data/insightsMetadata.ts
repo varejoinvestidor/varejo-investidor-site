@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { Locale } from "../i18n";
 import { absoluteSiteUrl } from "../config/site";
+import { shareLocale } from "../seo/shareLocale";
 import { socialImage } from "../seo/socialImage";
 import { getTranslationAlternates } from "./insights/registry";
 import { getInsightsPath, getPost, getPostsByLocale, insightsBasePath, insightsHero } from "./insightsContent";
@@ -46,7 +47,7 @@ export function createInsightsMetadata(locale: Locale): Metadata {
       siteName: "Varejo Investidor",
       type: "website",
       images: [socialImage()],
-      locale: locale === "pt" ? "pt_BR" : locale,
+      locale: shareLocale(locale),
     },
     twitter: {
       card: "summary_large_image",
@@ -85,7 +86,7 @@ export function createInsightPostMetadata(locale: Locale, slug: string, archival
       url: absoluteSiteUrl(path),
       siteName: "Varejo Investidor",
       type: "article",
-      locale: locale === "pt" ? "pt_BR" : locale,
+      locale: shareLocale(locale),
       publishedTime: post.date,
       modifiedTime: post.dateModified,
       authors: [post.author],
