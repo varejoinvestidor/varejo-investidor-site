@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useAdminWorkspaceSession } from "../../../src/publisher/admin/AdminShell";
 import { adminWorkspaces, ADMIN_QUICK_TASKS } from "../../../src/publisher/admin/workspace";
 import { searchAdminDestinations } from "../../../src/publisher/admin/workspaceSearch";
+import { AdminIcon, adminAreaIcon, adminRouteIcon } from "../../../src/publisher/admin/AdminIcon";
 import { ADMIN_FUNCTION_LABEL } from "../../../src/publisher/admin/access";
 
 export default function AdminOverviewPage() {
@@ -50,7 +51,7 @@ export default function AdminOverviewPage() {
             <h2 className="mb-2 text-sm font-semibold text-paper">Acesso rápido</h2>
             <ul className="admin-workspace-tasks">
               {tasks.map(({ href, label }, index) => (
-                <li key={href}><Link href={href} prefetch={false} className={index === 0 && href.endsWith("/novo") ? "admin-workspace-primary" : ""}>{label}</Link></li>
+                <li key={href}><Link href={href} prefetch={false} className={index === 0 && href.endsWith("/novo") ? "admin-workspace-primary" : ""}><AdminIcon name={adminRouteIcon(href)} /><span>{label}</span></Link></li>
               ))}
             </ul>
           </div>
@@ -60,7 +61,7 @@ export default function AdminOverviewPage() {
       <section className="admin-panel admin-overview-finder" aria-labelledby="admin-finder-heading">
         <div className="admin-overview-finder-head">
           <div>
-            <h2 id="admin-finder-heading" className="font-serif text-2xl text-paper">Encontre uma função</h2>
+            <h2 id="admin-finder-heading" className="admin-icon-label font-serif text-2xl text-paper"><AdminIcon name="search" /><span>Encontre uma função</span></h2>
             <p id="admin-finder-help" className="mt-1 text-sm text-paper/70">
               Busque por nome ou filtre por área. Só aparecem funções disponíveis no seu perfil.
             </p>
@@ -91,7 +92,7 @@ export default function AdminOverviewPage() {
           {results.length ? (
             <ul className="admin-overview-results">
               {results.map(({ href, label, group }) => (
-                <li key={href}><Link href={href} prefetch={false}><strong>{label}</strong><span>{group}</span></Link></li>
+                <li key={href}><Link href={href} prefetch={false}><AdminIcon name={adminRouteIcon(href)} /><span className="admin-overview-result-text"><strong>{label}</strong><small>{group}</small></span></Link></li>
               ))}
             </ul>
           ) : <p className="admin-overview-empty">Nenhuma função corresponde aos filtros. Tente outro nome ou selecione todas as áreas.</p>}
@@ -105,10 +106,10 @@ export default function AdminOverviewPage() {
           {workspaces.map(({ id, label, description, items }) => (
             <details key={id} className="admin-panel admin-workspace-card">
               <summary>
-                <span><strong>{label}</strong><span className="admin-workspace-description">{description}</span><span className="admin-overview-area-count">{items.length} {items.length === 1 ? "função" : "funções"}</span></span>
+                <span className="admin-icon-label"><AdminIcon name={adminAreaIcon(id)} /><span><strong>{label}</strong><span className="admin-workspace-description">{description}</span><span className="admin-overview-area-count">{items.length} {items.length === 1 ? "função" : "funções"}</span></span></span>
               </summary>
               <ul>
-                {items.map((item) => <li key={item.href}><Link href={item.href} prefetch={false}>{item.label}</Link></li>)}
+                {items.map((item) => <li key={item.href}><Link href={item.href} prefetch={false}><AdminIcon name={adminRouteIcon(item.href)} /><span>{item.label}</span></Link></li>)}
               </ul>
             </details>
           ))}

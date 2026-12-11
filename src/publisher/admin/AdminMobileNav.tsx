@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { AdminIcon } from "./AdminIcon";
 import { AdminThemeToggle } from "./AdminThemeToggle";
 import { AdminFunctionSwitch } from "./AdminFunctionSwitch";
 import { AdminWorkspaceNav } from "./AdminWorkspaceNav";
@@ -47,11 +48,7 @@ export function AdminMobileNav({ theme, onThemeChange, view, role }: {
         aria-expanded={open}
         aria-controls="admin-mobile-drawer"
       >
-        <span className="grid gap-1" aria-hidden>
-          <span className="block h-0.5 w-4 bg-gold" />
-          <span className="block h-0.5 w-4 bg-gold" />
-          <span className="block h-0.5 w-4 bg-gold" />
-        </span>
+        <AdminIcon name="menu" />
         Menu
       </button>
 
@@ -73,10 +70,10 @@ export function AdminMobileNav({ theme, onThemeChange, view, role }: {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="min-h-[44px] min-w-[44px] rounded border border-line/20 text-paper/70"
+                className="grid min-h-[44px] min-w-[44px] place-items-center rounded border border-line/20 text-paper/70"
                 aria-label="Fechar menu"
               >
-                ✕
+                <AdminIcon name="close" />
               </button>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto px-3 py-3">

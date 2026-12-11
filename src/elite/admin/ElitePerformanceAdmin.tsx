@@ -47,7 +47,7 @@ export function ElitePerformanceAdmin({ operations, monthly, totalOperations, lo
   const lotRows = useMemo(() => lotTableRows(lotAsset, lotPips), [lotAsset, lotPips]);
 
   return (
-    <div className="mx-auto max-w-6xl space-y-10">
+    <div className="w-full min-w-0 space-y-8">
       {loadError ? <EliteSchemaAlert message={loadError} /> : null}
 
       {loadIncomplete ? (

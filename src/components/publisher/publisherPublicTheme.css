@@ -140,18 +140,19 @@ html[data-site-theme] .vi-public-articles .lobo-portal-banner .lobo-portal-cta {
   .vi-article-archive .insight-prose > h2 { font-size: 1.65rem; }
 }
 
-/* The desktop shell must not split menu labels in narrower languages/viewports. */
-@media (min-width: 1280px) {
-  body:has(.vi-article-archive) .site-header-menu {
-    justify-content: safe center;
-    overflow-x: auto;
-    scrollbar-width: thin;
-  }
-  body:has(.vi-article-archive) .site-header-menu > a.nav-link {
-    flex: 0 0 auto;
-    white-space: nowrap;
-    overflow-wrap: normal;
-    padding-inline: .45rem !important;
-    font-size: .78rem;
-  }
+/* A landscape player fills its editorial card above the title, instead of a
+   narrow side column. The iframe retains its 16:9 ratio and native controls. */
+.vi-public-articles.insights-portal .editorial-card--span-2.editorial-card--video-landscape {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  min-width: 0;
+}
+.vi-public-articles .editorial-video-landscape-stage {
+  width: 100%;
+  min-width: 0;
+  background: #000;
+}
+.vi-public-articles .editorial-card--video-landscape .line-clamp-4:empty {
+  display: none;
 }

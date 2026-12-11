@@ -6,6 +6,7 @@ import { ROLE_LABELS } from "../permissions";
 import { ADMIN_FUNCTION_LABEL, type AdminFunction } from "./access";
 import type { PublisherProfile } from "../types";
 import { createPublisherBrowserClient } from "../supabase/browser";
+import { AdminIcon } from "./AdminIcon";
 import { AdminBrand } from "./AdminBrand";
 import { AdminFunctionSwitch } from "./AdminFunctionSwitch";
 import { AdminMobileNav } from "./AdminMobileNav";
@@ -73,14 +74,14 @@ function AdminShellInner({ children }: { children: ReactNode }) {
             <p className="hidden text-sm font-semibold text-paper/70 lg:block">Administração</p>
             <div className="ml-auto flex min-w-0 items-center justify-end gap-3 text-sm text-paper/70">
               <a href="/" className="admin-header-action transition hover:text-gold" target="_blank" rel="noopener noreferrer">
-                Ver site
+                <AdminIcon name="external" /><span>Ver site</span>
               </a>
               <button
                 type="button"
                 onClick={() => void signOut()}
                 className="admin-header-action rounded border border-line/20 px-3 text-xs uppercase tracking-wider transition hover:border-gold/40 hover:text-paper"
               >
-                Sair
+                <AdminIcon name="logout" /><span>Sair</span>
               </button>
             </div>
           </header>

@@ -15,7 +15,7 @@ import type { PublicArticleSummary } from "./types";
 import { createInsightPostMetadata } from "../../data/insightsMetadata";
 import { getPublisherHubCopy } from "./hubCopy";
 import {
-  getPublishedArticleBySlug,
+  getCachedPublishedArticle,
   getPublishedArticleIndex,
   getPublicArticleCatalog,
   getRelatedPublishedArticles,
@@ -29,7 +29,7 @@ import { videoObjectJsonLd } from "../portal/playback";
 
 const getRouteArticle = cache(async (language: string, slug: string) => {
   try {
-    return { article: await getPublishedArticleBySlug(slug, language, true), unavailable: false };
+    return { article: await getCachedPublishedArticle(slug, language), unavailable: false };
   } catch {
     return { article: null, unavailable: true };
   }

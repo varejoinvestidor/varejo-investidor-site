@@ -1,6 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { PUBLISHER_PORTAL_TAG } from "./queries";
 import { SUPPORTED_LOCALES } from "../../i18n/locales";
 import { requirePublisherManagerPage } from "../admin/requireAdminPage";
 import { getPublisherHubPath } from "../public/paths";
@@ -39,6 +40,7 @@ async function history(entity: string, entityId: string, action: string, snapsho
 }
 
 function refreshHubs() {
+  revalidateTag(PUBLISHER_PORTAL_TAG);
   for (const locale of SUPPORTED_LOCALES) revalidatePath(getPublisherHubPath(locale));
 }
 

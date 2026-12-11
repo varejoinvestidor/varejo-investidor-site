@@ -4,11 +4,13 @@ import type { EliteOperationRow } from "./types";
 import type { HubMonthlyReport, HubOperation } from "./mapToHub";
 import type { PeriodPerformance, PeriodTrendPoint } from "./traderPerformance";
 
+export const ELITE_PUBLIC_CACHE_TAG = "elite-public-history";
 export const ELITE_SOURCE_REFRESH_SECONDS = 60;
 export const ELITE_LIVE_MAX_AGE_MS = ELITE_SOURCE_REFRESH_SECONDS * 1000;
 export const ELITE_SNAPSHOT_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 
 export type EliteHistoryData = {
+  archivedAt?: string;
   monthly: HubMonthlyReport[];
   completedOperations: HubOperation[];
   stats?: { totalSignals: number; totalPips: number; winRate: string; closedCount: number };
@@ -20,6 +22,8 @@ export type EliteSourceStatus =
 
 export type ElitePublicData = EliteHistoryData & {
   source: EliteSourceStatus;
+  historyYearSeries?: { year: number; value: number; signals: number; yearPips: number }[];
+  assetCounts?: Record<string, number>;
   activeOperations?: HubOperation[];
   traderPerformance?: PeriodPerformance[];
   trend?: Record<"week" | "month", PeriodTrendPoint[]>;
@@ -79,6 +83,6 @@ export function publishEliteSnapshot(
 
 /** History API never returns active positions or rolling performance. */
 export function eliteHistoryPayload(data: ElitePublicData): ElitePublicData {
-  const { monthly, completedOperations, stats, source } = data;
-  return { monthly, completedOperations, stats, source };
+  const { monthly, completedOperations, stats, source, archivedAt } = data;
+  return { monthly, completedOperations, stats, source, archivedAt };
 }

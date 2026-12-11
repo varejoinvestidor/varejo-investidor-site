@@ -16,7 +16,7 @@ import { dateLocaleForArticles } from "../../publisher/public/hubCopy";
 import type { PublicArticleSummary } from "../../publisher/public/types";
 import { getPublisherArticlePath } from "../../publisher/public/paths";
 import { ArticleVideoThumb } from "./ArticleHeroVideo";
-import { hasArticleVideo } from "../../publisher/types/video";
+import { articleUsesVerticalLayout, hasArticleVideo } from "../../publisher/types/video";
 import { FeaturedVideos } from "../../publisher/portal/FeaturedVideos";
 import { LoboPortalBanner } from "../../publisher/portal/LoboPortalBanner";
 import { DEFAULT_PORTAL_BLOCKS, type PortalBlock } from "../../publisher/portal/copy";
@@ -55,7 +55,7 @@ export function PublisherArtigosHub({
   const onFeaturedLeave = useCallback(() => setFeaturedHover(false), []);
 
   const featured = articles.find((a) => a.featured) ?? articles[0];
-  const featuredVertical = Boolean(featured?.videos?.vertical);
+  const featuredVertical = Boolean(featured && hasArticleVideo(featured.videos) && articleUsesVerticalLayout(featured.videos));
 
   const categories = useMemo(() => {
     const set = new Set<string>();
@@ -228,21 +228,23 @@ export function PublisherArtigosHub({
 
             <div className="editorial-magazine-grid">
               {visiblePosts.map((post, index) => {
-                const verticalCard = Boolean(post.videos?.vertical);
+                const hasVideo = hasArticleVideo(post.videos);
+                const verticalCard = hasVideo && articleUsesVerticalLayout(post.videos);
+                const landscapeCard = hasVideo && !verticalCard;
                 return (
                   <Link
                     key={post.id}
                     href={getPublisherArticlePath(language, post.slug)}
                     className={`insight-editorial-card group overflow-hidden border border-gold/[0.14] bg-paper/[0.02] transition hover:border-gold/35 ${
-                      index % 7 === 0 ? "editorial-card--span-2" : ""
-                    } ${verticalCard ? "editorial-card--vertical-split flex flex-col md:grid md:grid-cols-[minmax(150px,200px)_1fr] md:items-stretch" : "flex flex-col"}`}
+                      landscapeCard || index % 7 === 0 ? "editorial-card--span-2" : ""
+                    } ${verticalCard ? "editorial-card--vertical-split flex flex-col md:grid md:grid-cols-[minmax(150px,200px)_1fr] md:items-stretch" : landscapeCard ? "editorial-card--video-landscape flex flex-col" : "flex flex-col"}`}
                   >
-                    {hasArticleVideo(post.videos) ? (
+                    {hasVideo ? (
                       <div
                         className={
                           verticalCard
                             ? "flex items-center justify-center border-b border-gold/[0.12] bg-black/80 p-3 md:border-b-0 md:border-r"
-                            : ""
+                            : "editorial-video-landscape-stage"
                         }
                       >
                         <ArticleVideoThumb

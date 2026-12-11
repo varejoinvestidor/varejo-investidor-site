@@ -21,6 +21,7 @@ import {
 import { ForexBrokerBannerWide } from "../../src/components/ForexBrokerBannerWide";
 import { eliteReportPaths } from "../../src/data/eliteReportPaths";
 import { INSTITUTIONAL_CHARACTER_ART } from "../../src/data/institutionalCharacterArt";
+import { getBundledEliteDashboard } from "../../src/elite/elitePublishedHistory";
 import { EliteHistoryPanel } from "../../src/components/EliteHistoryPanel";
 import { ResearchCardSwitch } from "../../src/components/elite/ResearchCardSwitch";
 import { SelectEditorialArt } from "../../src/components/select/SelectEditorialArt";
@@ -1726,7 +1727,7 @@ export default function SignalsPage() {
         </div>
       </section>
 
-      <EliteHistoryPanel locale={locale} />
+      <EliteHistoryPanel locale={locale} initialData={getBundledEliteDashboard()} />
 
       <section id="estrutura-de-envio" className="border-y border-ink/[0.08] bg-white px-5 py-16 md:px-8 md:py-20">
         <div className="mx-auto max-w-7xl">

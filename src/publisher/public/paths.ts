@@ -7,7 +7,7 @@ export function getPublisherHubPath(locale: Locale | string) {
 }
 
 export function getPublisherArticlePath(locale: string, slug: string) {
-  return `${getPublisherHubPath(locale)}/${slug}`;
+  return `${getPublisherHubPath(locale)}/${encodeURIComponent(slug)}`;
 }
 
 export function publisherHubActivePaths(locale: Locale | string) {

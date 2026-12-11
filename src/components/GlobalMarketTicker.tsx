@@ -57,8 +57,9 @@ export function GlobalMarketTicker({ label }: { label: string }) {
             ●
           </span>
         ) : null}
-        <div className="ticker-track flex min-w-max gap-6">
-          {tape.map((label, index) => {
+        <div className="global-ticker-viewport" dir="ltr">
+          <div className="ticker-track flex min-w-max gap-6">
+            {tape.map((label, index) => {
             const item = byLabel.get(label);
             return (
               <span key={`${label}-${index}`} className="ticker-item flex items-center gap-2">
@@ -68,7 +69,8 @@ export function GlobalMarketTicker({ label }: { label: string }) {
                 </span>
               </span>
             );
-          })}
+            })}
+          </div>
         </div>
       </div>
     </div>

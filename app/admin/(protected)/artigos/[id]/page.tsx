@@ -30,3 +30,5 @@ export default async function AdminEditArticlePage({ params }: Props) {
 
   return <ArticleEditorWorkspace initial={data} categories={categories} tags={tags} profile={session.profile} />;
 }
+
+export const maxDuration = 60;

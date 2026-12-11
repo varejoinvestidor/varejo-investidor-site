@@ -21,13 +21,9 @@ export function aggregateSignalsByYear(completed: OpLike[], monthly: MonthLike[]
     if (y == null) continue;
     map.set(y, (map.get(y) ?? 0) + 1);
   }
-  for (const m of monthly) {
-    if (m.status === "Finalizado" && m.pips > 0) {
-      map.set(m.year, Math.max(map.get(m.year) ?? 0, m.signals));
-    } else if ((map.get(m.year) ?? 0) === 0) {
-      map.set(m.year, (map.get(m.year) ?? 0) + m.signals);
-    }
-  }
+  const monthlyTotals = new Map<number, number>();
+  for (const m of monthly) monthlyTotals.set(m.year, (monthlyTotals.get(m.year) ?? 0) + m.signals);
+  for (const [year, signals] of monthlyTotals) map.set(year, Math.max(map.get(year) ?? 0, signals));
   return map;
 }
 

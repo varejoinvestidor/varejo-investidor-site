@@ -1,7 +1,7 @@
 import { normalizedEliteReports } from "../data/eliteReports";
 import { getEmbeddedEliteArchive, loadEliteMonthSource } from "./loadPublicEliteHub";
 import type { HubMonthlyReport, HubOperation } from "./mapToHub";
-import { monthSlug, parseMonthSlug, formatReportMonth } from "./reportMonth";
+import { monthSlug, parseMonthSlug, parseReportMonth, formatReportMonth } from "./reportMonth";
 import { summarizeMonthOperations } from "./monthReportSummaries";
 import type { EliteSourceStatus } from "./publicEliteSnapshot";
 import { resolveOperationPips } from "./resolveOperationPips";
@@ -64,7 +64,11 @@ export function composeMonthReportPage(
   };
   const archiveMonth = archive.monthly.find((m) => m.year === parsed.year && m.monthIndex === parsed.month_index);
   const remoteMonth = snapshot?.rawMonthRows.find((m) => m.year === parsed.year && m.month_index === parsed.month_index);
-  const remoteRows = snapshot?.rawOperationRows.filter((o) => o.show_public && o.report_month === reportMonth) ?? [];
+  const remoteRows = snapshot?.rawOperationRows.flatMap(o => {
+    const month = parseReportMonth(o.report_month);
+    return o.show_public && month?.year === parsed.year && month.month_index === parsed.month_index &&
+      (source.state === "current" || o.status === "closed") ? [{ ...o, report_month: reportMonth }] : [];
+  }) ?? [];
 
   const useArchive = Boolean(archiveMonth && !remoteMonth && !remoteRows.length);
   const monthly = useArchive && archiveMonth ? archiveMonthRow(archiveMonth) : remoteMonth ?? null;

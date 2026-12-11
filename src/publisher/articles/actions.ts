@@ -29,6 +29,7 @@ import {
 import { getPublisherSession } from "../supabase/server";
 import { getPublisherArticlePath, getPublisherHubPath } from "../public/paths";
 import type { ArticleStatus } from "../types";
+import { ARTICLE_PAGE_SIZE } from "./admin-list-filters";
 import { emptyTipTapDocument, slugifyTitle } from "./slug";
 
 export type ArticleListItem = {
@@ -262,13 +263,14 @@ async function logActivity(
   });
 }
 
-import { fetchStaffEliteData } from "../../elite/queries";
+import { fetchPublicEliteData } from "../../elite/queries";
+import { buildSignalArticle, signalArticleBounds } from "../../elite/signalArticle";
 import { requirePublisherManagerPage } from "../admin/requireAdminPage";
 export async function createDraftArticle(language = "pt"): Promise<ActionResult<{ id: string }>> {
   return insertDraft(language, "Sem título", emptyTipTapDocument());
 }
 
-async function insertDraft(language: string, title: string, content: Record<string, unknown>): Promise<ActionResult<{ id: string }>> {
+async function insertDraft(language: string, title: string, content: Record<string, unknown>, meta?: { subtitle: string; excerpt: string }): Promise<ActionResult<{ id: string }>> {
   const ctx = await requireStaff();
   if ("error" in ctx) return { ok: false, error: ctx.error ?? "Sessão inválida." };
 
@@ -287,8 +289,8 @@ async function insertDraft(language: string, title: string, content: Record<stri
       status: "draft",
       author_id: user.id,
       content,
-      excerpt: "",
-      subtitle: "",
+      excerpt: meta?.excerpt ?? "",
+      subtitle: meta?.subtitle ?? "",
     })
     .select("id")
     .single();
@@ -309,33 +311,13 @@ async function insertDraft(language: string, title: string, content: Record<stri
 
 export async function generateSignalArticle(period: string, date: string): Promise<ActionResult<{ id: string }>> {
   await requirePublisherManagerPage();
-  const periods: Record<string, number> = { semanal: 0, mensal: 1, trimestral: 3, semestral: 6, anual: 12 };
-  const months = periods[period];
-  const start = new Date(date + "T00:00:00Z");
-  if (typeof months !== "number" || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(start.getTime()) || start.toISOString().slice(0, 10) !== date)
-    return { ok: false, error: "Selecione um período e uma data válidos." };
-  if (months) start.setUTCMonth(Math.floor(start.getUTCMonth() / months) * months, 1);
-  else start.setUTCDate(start.getUTCDate() - (start.getUTCDay() + 6) % 7);
-  const end = new Date(start);
-  if (months) end.setUTCMonth(end.getUTCMonth() + months);
-  else end.setUTCDate(end.getUTCDate() + 7);
-  const data = await fetchStaffEliteData();
-  if (data.error) return { ok: false, error: data.error };
-  const from = start.toISOString().slice(0, 10);
-  const until = end.toISOString().slice(0, 10);
-  const rows = data.operations.filter(row => row.traded_on && row.traded_on >= from && row.traded_on < until);
-  if (!rows.length) return { ok: false, error: "Nenhuma operação registrada neste período." };
-  const closed = rows.filter(row => row.status === "closed");
-  const total = closed.reduce((sum, row) => sum + Number(row.result_pips), 0);
-  end.setUTCDate(end.getUTCDate() - 1);
-  const format = (d: Date) => d.toLocaleDateString("pt-BR", { timeZone: "UTC" });
-  const title = `Relatório ${period} dos sinais de ${format(start)} a ${format(end)}`;
-  const paragraphs = [
-    `Dos ${rows.length} sinais registrados no período, ${closed.length} estão encerrados e ${rows.length - closed.length} seguem em andamento.`,
-    ...(closed.length ? [`As operações encerradas somam ${total.toLocaleString("pt-BR")} pips. Dessas, ${closed.filter(row => row.result_pips > 0).length} tiveram resultado positivo, ${closed.filter(row => row.result_pips < 0).length} negativo e ${closed.filter(row => Number(row.result_pips) === 0).length} ficaram no zero.`] : []),
-    `Ativos acompanhados: ${[...new Set(rows.map(row => row.asset))].join(", ")}.`,
-  ];
-  return insertDraft("pt", title, { type: "doc", content: paragraphs.map(text => ({ type: "paragraph", content: [{ type: "text", text }] })) });
+  const bounds = signalArticleBounds(period, date);
+  if (!bounds) return { ok: false, error: "Selecione um período e uma data válidos." };
+  const source = await fetchPublicEliteData({ sourceRead: true });
+  if (!source) return { ok: false, error: "Não foi possível consultar o histórico público. Nenhum rascunho foi criado." };
+  const draft = buildSignalArticle(period, bounds, source.operations);
+  if (!draft) return { ok: false, error: "Nenhum sinal público com data ou mês verificável neste período." };
+  return insertDraft("pt", draft.title, draft.content, draft);
 }
 
 export type QuickVideoArticleInput = {
@@ -405,7 +387,10 @@ export async function listArticles(filters?: {
   language?: string;
   category_id?: string;
   author_id?: string;
-  sort?: "updated" | "views" | "published";
+  sort?: "updated" | "views" | "views-asc" | "published";
+  video?: "none" | "horizontal" | "vertical";
+  minViews?: number;
+  page?: number;
 }): Promise<ActionResult<ArticleListItem[]>> {
   const ctx = await requireStaff();
   if ("error" in ctx) return { ok: false, error: ctx.error ?? "Sessão inválida." };
@@ -416,9 +401,9 @@ export async function listArticles(filters?: {
     "id, title, slug, language, status, updated_at, published_at, scheduled_at, category_id, author_id, view_count";
   const selectWithVideo = `${selectBase}, youtube_horizontal, youtube_vertical`;
 
-  function applyListFilters(select: string) {
+  function applyListFilters(select: string, supportsVideo = true) {
     let query = supabase.from("articles").select(select);
-    if (sort === "views") query = query.order("view_count", { ascending: false });
+    if (sort === "views" || sort === "views-asc") query = query.order("view_count", { ascending: sort === "views-asc", nullsFirst: sort === "views-asc" });
     else if (sort === "published") query = query.order("published_at", { ascending: false, nullsFirst: false });
     else query = query.order("updated_at", { ascending: false });
     if (filters?.status) query = query.eq("status", filters.status);
@@ -432,14 +417,26 @@ export async function listArticles(filters?: {
         query = query.or(`title.ilike.${term},slug.ilike.${term}`);
       }
     }
+    if (Number.isInteger(filters?.minViews) && (filters?.minViews ?? 0) > 0) query = query.gte("view_count", filters!.minViews!);
+    if (supportsVideo && filters?.video === "horizontal") query = query.not("youtube_horizontal", "is", null).neq("youtube_horizontal", "");
+    if (supportsVideo && filters?.video === "vertical") query = query.not("youtube_vertical", "is", null).neq("youtube_vertical", "");
+    if (supportsVideo && filters?.video === "none") {
+      query = query.or("youtube_horizontal.is.null,youtube_horizontal.eq.").or("youtube_vertical.is.null,youtube_vertical.eq.");
+    }
+    query = query.order("id", { ascending: true });
+    if (Number.isInteger(filters?.page) && (filters?.page ?? 0) > 0 && filters!.page! <= 10000) {
+      const start = (filters!.page! - 1) * ARTICLE_PAGE_SIZE;
+      query = query.range(start, start + ARTICLE_PAGE_SIZE);
+    }
     return query;
   }
 
   let includeVideoColumns = true;
   let { data, error } = await applyListFilters(selectWithVideo);
   if (error && isArticleVideoSchemaError(error.message)) {
+    if (filters?.video === "horizontal" || filters?.video === "vertical") return { ok: true, data: [] };
     includeVideoColumns = false;
-    ({ data, error } = await applyListFilters(selectBase));
+    ({ data, error } = await applyListFilters(selectBase, false));
   }
 
   if (error) return { ok: false, error: error.message };
@@ -676,7 +673,15 @@ export async function saveArticle(
 
   void logActivity(supabase, user.id, "article.saved", input.id);
   if (options?.revalidate !== false) {
-    revalidateArticlePaths(data.slug, input.language);
+    if (row.status === "published") {
+      revalidateArticlePaths(data.slug, input.language);
+      if (data.slug !== row.slug || input.language !== row.language) {
+        revalidatePath(getPublisherArticlePath(row.language, row.slug));
+        if (input.language !== row.language) revalidatePath(getPublisherHubPath(row.language));
+      }
+    } else {
+      revalidatePath("/admin/artigos");
+    }
   }
 
   return { ok: true, data: { updated_at: data.updated_at, slug: data.slug } };

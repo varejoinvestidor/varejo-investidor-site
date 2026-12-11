@@ -77,17 +77,17 @@ export function AnalyticsShareBar({
   max: number;
   hint?: string;
 }) {
-  const pct = max > 0 ? (value / max) * 100 : 0;
+  const pct = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
   return (
-    <div className="grid gap-2">
-      <div className="flex items-center justify-between gap-3 text-sm">
+    <div className="grid min-w-0 gap-2">
+      <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-3 text-sm">
         <div className="min-w-0">
-          <span className="truncate font-medium text-paper/85">{label}</span>
-          {hint ? <p className="truncate text-[11px] text-paper/40">{hint}</p> : null}
+          <span title={label} className="line-clamp-3 font-medium text-paper/85 [overflow-wrap:anywhere]">{label}</span>
+          {hint ? <p title={hint} className="line-clamp-2 text-[11px] text-paper/40 [overflow-wrap:anywhere]">{hint}</p> : null}
         </div>
         <span className="shrink-0 font-mono text-xs font-bold tabular-nums text-gold">{value.toLocaleString("pt-BR")}</span>
       </div>
-      <div className="h-1.5 overflow-hidden rounded-full border border-line/15 bg-line/10">
+      <div className="h-1.5 min-w-0 w-full overflow-hidden rounded-full border border-line/15 bg-line/10">
         <div className="h-full rounded-full bg-gradient-to-r from-gold to-rise/90" style={{ width: `${pct}%` }} />
       </div>
     </div>

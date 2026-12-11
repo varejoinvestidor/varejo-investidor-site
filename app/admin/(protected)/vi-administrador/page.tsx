@@ -49,7 +49,7 @@ export default async function ViAdministradorOverviewPage({ searchParams }: Prop
         />
       </section>
 
-      <section className="rounded-xl border border-line/12 bg-paper/[0.02] p-6">
+      <section className="min-w-0 rounded-xl border border-line/12 bg-paper/[0.02] p-4 sm:p-6">
         <h3 className="text-sm font-bold uppercase tracking-wider text-paper/70">Acessos no período</h3>
         {dashboard ? (
           <div className="mt-5">
@@ -60,7 +60,7 @@ export default async function ViAdministradorOverviewPage({ searchParams }: Prop
         )}
       </section>
 
-      <section className="rounded-xl border border-line/12 bg-paper/[0.02] p-6">
+      <section className="min-w-0 rounded-xl border border-line/12 bg-paper/[0.02] p-4 sm:p-6">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <h3 className="text-sm font-bold uppercase tracking-wider text-paper/70">Acessos por região</h3>
           <a href="/admin/vi-administrador/regioes" className="text-xs font-bold uppercase tracking-wider text-gold hover:underline">
@@ -87,8 +87,8 @@ export default async function ViAdministradorOverviewPage({ searchParams }: Prop
         </div>
       </section>
 
-      <section className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-line/12 bg-paper/[0.02] p-6">
+      <section className="grid gap-4 xl:grid-cols-2">
+        <div className="min-w-0 rounded-xl border border-line/12 bg-paper/[0.02] p-4 sm:p-6">
           <h3 className="text-sm font-bold uppercase tracking-wider text-paper/70">Top páginas</h3>
           {dashboard?.usingPublisherPaths ? (
             <p className="mt-2 text-xs text-paper/45">
@@ -106,7 +106,7 @@ export default async function ViAdministradorOverviewPage({ searchParams }: Prop
             )}
           </div>
         </div>
-        <div className="rounded-xl border border-line/12 bg-paper/[0.02] p-6">
+        <div className="min-w-0 rounded-xl border border-line/12 bg-paper/[0.02] p-4 sm:p-6">
           <h3 className="text-sm font-bold uppercase tracking-wider text-paper/70">Top cliques / CTAs</h3>
           <div className="mt-5 grid gap-4">
             {dashboard?.topClicks.length ? (

@@ -653,9 +653,9 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
   const reduceMotion = useReducedMotion();
   const revealTransition = reduceMotion ? { duration: 0 } : { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const };
   const [locale, setLocale] = useState<Locale>(initialLocale);
-  const [requestedYear, setSelectedYear] = useState(2026);
+  const [requestedYear, setSelectedYear] = useState<number | null>(null);
   const [checkedAt, setCheckedAt] = useState<number | null>(null);
-  const [selectedMonthKey, setSelectedMonthKey] = useState("2026-4");
+  const [selectedMonthKey, setSelectedMonthKey] = useState("");
   const [selectedTimelineYear, setSelectedTimelineYear] = useState("2026");
   const [filters, setFilters] = useState({ year: "Todos", month: "Todos", asset: "Todos", direction: "Todos", status: "Todos" });
   const [activeOpsPage, setActiveOpsPage] = useState(1);
@@ -709,7 +709,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
     }
     return [...years].sort((a, b) => a - b);
   }, [reportsData, completedOperationsData]);
-  const selectedYear = availableYears.includes(requestedYear) ? requestedYear : availableYears.at(-1) ?? requestedYear;
+  const selectedYear = requestedYear !== null && availableYears.includes(requestedYear) ? requestedYear : availableYears.at(-1) ?? requestedYear ?? new Date().getFullYear();
 
   const t = translations[locale] ?? translations.en;
   const copy = copyByLocale[locale] ?? copyByLocale.en;
@@ -743,8 +743,9 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
   const selectedTimelineEvent = timelineEvents.find((event) => event.year === selectedTimelineYear) ?? timelineEvents[timelineEvents.length - 1];
 
   const yearlyPerformance = useMemo(
-    () => buildCumulativePerformanceByYear(completedOperationsData, reportsData, availableYears),
-    [completedOperationsData, reportsData, availableYears],
+    () => displayedData?.historyYearSeries?.filter((row) => availableYears.includes(row.year)) ??
+      buildCumulativePerformanceByYear(completedOperationsData, reportsData, availableYears),
+    [completedOperationsData, reportsData, availableYears, displayedData?.historyYearSeries],
   );
 
   const annualData = useMemo(() => {
@@ -765,14 +766,14 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
 
   const assetDistribution = useMemo(() => {
     const colors = ["#c6994a", "#16a34a", "#3b82f6", "#ef4444", "#8b5cf6", "#f97316", "#14b8a6", "#94a3b8"];
-    const counts = new Map<string, number>();
+    const counts = new Map<string, number>(Object.entries(displayedData?.assetCounts ?? {}));
     for (const op of completedOperationsData) counts.set(op.asset, (counts.get(op.asset) ?? 0) + 1);
     const sorted = Array.from(counts.entries()).sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0]));
     const list = sorted.length > 8
       ? [...sorted.slice(0,7), [historyCopy.otherAssets, sorted.slice(7).reduce((sum,[,n])=>sum+n,0)] as [string,number]]
       : sorted;
     return list.map(([label,value],index)=>({label,value,color:colors[index]}));
-  }, [completedOperationsData, historyCopy.otherAssets]);
+  }, [completedOperationsData, displayedData?.assetCounts, historyCopy.otherAssets]);
 
   const sortedActiveOperations = useMemo(
     () => sortOperationsByRecency(activeOperationsData),
@@ -860,18 +861,18 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
   const setFilter = (key: keyof typeof filters, value: string) => setFilters((current) => ({ ...current, [key]: value }));
 
   const historyPanel = (
-      <section id="historico-resultados" className={`${chartStyles.dashboard} px-4 py-14 md:px-8 md:py-18`}>
-        <div className="mx-auto max-w-7xl">
+      <section id="historico-resultados" className={`${chartStyles.dashboard} border-y border-[color:var(--chart-line)] bg-[color:var(--chart-inset)] px-4 py-12 sm:px-6 lg:px-10 lg:py-16`}>
+        <div className="mx-auto w-full max-w-[96rem]">
           <div className={chartStyles.intro}>
             <SectionHeader eyebrow={historyCopy.dashboard} title={historyCopy.title} text={historyCopy.intro} />
           </div>
           <p role="status" data-elite-source={source.state} className={`${chartStyles.panel} mt-4 text-sm leading-relaxed`}>
             {historyCopy[source.state]}
-            {source.state === "archive" && reportsData.length > 0 && <strong className="mt-2 block">{archiveScope}</strong>}
-            {source.confirmedAt ? <>: <time dateTime={source.confirmedAt}>{new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "long", timeZone: "UTC" }).format(new Date(source.confirmedAt))}</time></> : null}
+            {reportsData.length > 0 && <strong className="mt-2 block">{archiveScope}</strong>}
+            {(source.confirmedAt ?? displayedData?.archivedAt) && <time className="mt-1 block text-xs text-[color:var(--chart-muted)]" dateTime={source.confirmedAt ?? displayedData?.archivedAt}>{new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }).format(new Date((source.confirmedAt ?? displayedData?.archivedAt)!))} UTC</time>}
           </p>
           {annualData.length > 0 ? <>
-          <div className="elite-report-dashboard-grid mt-8 grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-2">
+          <div className="elite-report-dashboard-grid mt-6 grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2">
             <PremiumAnnualBarChart
               data={annualData}
               locale={locale}
@@ -928,7 +929,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
                 <p className={chartStyles.heading}>{historyCopy.year}</p>
               </div>
               <h3 className="mt-3 font-mono text-4xl font-black text-[color:var(--chart-text)]">{selectedYear}</h3>
-              <dl className="mt-4 grid grid-cols-2 gap-2">
+              <dl className="mt-4 grid min-w-0 grid-cols-[repeat(2,minmax(0,1fr))] gap-2">
                 <HistoryMetric label={historyCopy.signals} value={formatNumber(selectedYearSummary.signals, locale)} />
                 <HistoryMetric signed label={historyCopy.result} value={localizedPipResult(selectedYearSummary.result || "—", selectedYearSummary.pips, locale, archiveList.pips)} />
                 <HistoryMetric label={historyCopy.availableMonths} value={formatNumber(selectedYearSummary.reports.length, locale)} />
@@ -942,7 +943,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
               </div>
               {selectedMonth ? <>
               <h3 className="mt-3 break-words font-serif text-3xl tracking-[-0.04em] text-[color:var(--chart-text)] md:text-4xl">{reportMonthLabel(selectedMonth, locale)}</h3>
-              <dl className="mt-4 grid grid-cols-2 gap-2">
+              <dl className="mt-4 grid min-w-0 grid-cols-[repeat(2,minmax(0,1fr))] gap-2">
                 <HistoryMetric label={historyCopy.signals} value={formatNumber(selectedMonth.signals, locale)} />
                 <HistoryMetric signed label={historyCopy.result} value={localizedPipResult(selectedMonth.result, selectedMonth.pips, locale, archiveList.pips)} />
                 <HistoryMetric label={historyCopy.assets} value={selectedMonth.assets.join(", ")} />

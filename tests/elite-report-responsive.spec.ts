@@ -26,7 +26,10 @@ const variants = [
   { path: "/relatorio-elite", width: 1600, theme: "dark", lang: "pt-BR" },
   { path: "/elite-report", width: 390, theme: "dark", lang: "en" },
   { path: "/ar/elite-report", width: 390, theme: "light", lang: "ar" },
+  { path: "/sinais", width: 320, theme: "light", lang: "pt-BR" },
   { path: "/sinais", width: 390, theme: "light", lang: "pt-BR" },
+  { path: "/sinais", width: 430, theme: "dark", lang: "pt-BR" },
+  { path: "/sinais", width: 1600, theme: "dark", lang: "pt-BR" },
 ] as const;
 
 for (const { path, width, theme, lang } of variants) {
@@ -79,7 +82,7 @@ for (const { path, width, theme, lang } of variants) {
     await page.keyboard.press("Enter");
     await expect(august).toHaveAttribute("aria-pressed", "true");
     const selected = report.locator("[data-report-selected-month]");
-    await expect(selected.locator("h3")).toContainText("/2018");
+    await expect(selected.locator("h3")).toContainText("2018");
     await expect(selected.getByRole("link")).toHaveAttribute("href", /historico|relatorio-elite/);
     await checkBounds(page);
     if (path === "/relatorio-elite" && (width === 390 || width === 1600)) {

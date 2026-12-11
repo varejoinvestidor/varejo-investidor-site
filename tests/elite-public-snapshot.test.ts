@@ -129,3 +129,36 @@ test("public snapshot strips reserved levels before caching and keeps resolved p
   assert.ok(packed.length < 900_000);
   assert.deepEqual(unpackPublicEliteCache(packed), sample);
 });
+
+import { embeddedEliteHistory, getBundledEliteDashboard } from "../src/elite/elitePublishedHistory";
+
+test("cold and expired live caches retain finalized admin results without any prices", () => {
+  const fallback = publishEliteSnapshot(fixture, embeddedEliteHistory, timestamp + ELITE_SNAPSHOT_MAX_AGE_MS);
+  assert.equal(fallback.source.state, "archive");
+  assert.ok(fallback.archivedAt);
+  assert.ok(fallback.monthly.length > 56);
+  const november = composeMonthReportPage("novembro-2026", { source: fallback.source, snapshot: undefined, archive: embeddedEliteHistory });
+  assert.ok(november?.summary);
+  assert.equal(november.summary.active, 0);
+  assert.equal(november.operations.length, november.summary.signals);
+  assert.ok(november.operations.every(row => row.status === "closed" && row.entry_price === null && row.take_price === null && row.stop_price === null));
+  assert.equal("activeOperations" in fallback, false);
+  assert.equal("trend" in fallback, false);
+  const overview = getBundledEliteDashboard();
+  assert.equal(overview.completedOperations.length, 0);
+  assert.ok(Buffer.byteLength(JSON.stringify(overview)) < 24_000);
+  assert.equal(Object.values(overview.assetCounts).reduce((sum, count) => sum + count, 0), fallback.completedOperations.length);
+});
+
+test("equivalent numeric and named admin months are displayed together", () => {
+  const base = { ...fixture, rawMonthRows: [], rawOperationRows: [] as EliteOperationRow[] };
+  base.rawOperationRows.push({
+    id: "db-row", asset: "XAU/USD", direction: "Compra", status: "closed", signal_tier: "elite",
+    result_pips: 35, result_label: "+35 pips", report_month: "11/2026", traded_on: null, updated_label: "",
+    sort_order: 0, show_public: true, signal_number: 123, entry_price: null, take_price: null, stop_price: null,
+    close_outcome: "manual",
+  });
+  const month = composeMonthReportPage("novembro-2026", { source: { state: "current", confirmedAt }, snapshot: base, archive });
+  assert.equal(month?.operations.length, 1);
+  assert.equal(month?.summary?.totalPips, 35);
+});

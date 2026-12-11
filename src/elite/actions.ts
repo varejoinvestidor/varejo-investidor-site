@@ -1,7 +1,8 @@
 "use server";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { revalidatePath } from "next/cache";
+import { ELITE_PUBLIC_CACHE_TAG } from "./publicEliteSnapshot";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { getPublisherSession } from "../publisher/supabase/server";
 import { normalizeEliteAsset } from "./assets";
 import { computeSignalPips, formatPipsLabel } from "./pips";
@@ -76,6 +77,8 @@ function buildOperationRow(input: EliteOperationInput) {
 
 async function afterOperationMutation(supabase: SupabaseClient, reportMonth: string) {
   await syncEliteMonthlyForReportMonth(supabase, reportMonth);
+  revalidateTag(ELITE_PUBLIC_CACHE_TAG);
+  revalidatePath("/api/elite/history");
   revalidatePath("/relatorio-elite");
   revalidatePath("/elite-report");
   revalidatePath("/admin/relatorio-elite");
@@ -120,6 +123,8 @@ export async function upsertEliteOperation(input: EliteOperationInput) {
     return { ok: false as const, error: eliteSaveErrorMessage(sync.error ?? "Falha ao consolidar mês.") };
   }
 
+  revalidateTag(ELITE_PUBLIC_CACHE_TAG);
+  revalidatePath("/api/elite/history");
   revalidatePath("/relatorio-elite");
   revalidatePath("/elite-report");
   revalidatePath("/admin/relatorio-elite");
@@ -179,6 +184,8 @@ export async function deleteEliteOperation(id: string) {
 
   if (existing?.report_month) await afterOperationMutation(ctx.supabase, existing.report_month);
   else {
+    revalidateTag(ELITE_PUBLIC_CACHE_TAG);
+    revalidatePath("/api/elite/history");
     revalidatePath("/relatorio-elite");
     revalidatePath("/admin/relatorio-elite");
     revalidatePath("/admin/relatorio-elite/desempenho");
@@ -210,6 +217,8 @@ export async function upsertEliteMonthly(input: EliteMonthlyInput) {
     if (error) return { ok: false as const, error: error.message };
   }
 
+  revalidateTag(ELITE_PUBLIC_CACHE_TAG);
+  revalidatePath("/api/elite/history");
   revalidatePath("/relatorio-elite");
   revalidatePath("/admin/relatorio-elite");
   return { ok: true as const };

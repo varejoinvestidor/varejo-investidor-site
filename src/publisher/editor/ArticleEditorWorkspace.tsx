@@ -400,13 +400,18 @@ export function ArticleEditorWorkspace({ initial, categories, tags, profile }: P
     }
     setTranslating(true);
     setSaveError(null);
-    const result = await applyAutoTranslateToArticle(article.id, source, target);
-    setTranslating(false);
-    if (!result.ok) {
-      setSaveError(result.error);
-      return;
+    try {
+      const result = await applyAutoTranslateToArticle(article.id, source, target);
+      if (!result.ok) {
+        setSaveError(result.error);
+        return;
+      }
+      window.location.reload();
+    } catch {
+      setSaveError("O servidor não concluiu a tradução. Abra novamente o artigo para confirmar o estado antes de tentar outra vez.");
+    } finally {
+      setTranslating(false);
     }
-    window.location.reload();
   }
 
   async function onTranslateAll() {
@@ -418,14 +423,22 @@ export function ArticleEditorWorkspace({ initial, categories, tags, profile }: P
     setTranslating(true);
     setSaveError(null);
     const failures: string[] = [];
-    for (let index = 0; index < targets.length; index += 1) {
-      const target = targets[index];
-      setTranslateProgress(`${index + 1}/${targets.length} · ${target.toUpperCase()}`);
-      const result = await translateFromSourceToLanguage(article.id, translateSource, target);
-      if (!result.ok) failures.push(`${target.toUpperCase()}: ${result.error}`);
+    try {
+      for (let index = 0; index < targets.length; index += 1) {
+        const target = targets[index];
+        setTranslateProgress(`${index + 1}/${targets.length} · ${target.toUpperCase()}`);
+        const result = await translateFromSourceToLanguage(article.id, translateSource, target);
+        if (!result.ok) {
+          failures.push(`${target.toUpperCase()}: ${result.error}`);
+          if (/serviço|tradutor|cota|indisponível/i.test(result.error)) break;
+        }
+      }
+    } catch {
+      failures.push("O servidor interrompeu o lote. As traduções concluídas foram preservadas.");
+    } finally {
+      setTranslating(false);
+      setTranslateProgress(null);
     }
-    setTranslating(false);
-    setTranslateProgress(null);
     if (failures.length) {
       setSaveError(`Alguns idiomas não foram traduzidos. ${failures.join(" ")}`);
       return;
@@ -721,7 +734,7 @@ export function ArticleEditorWorkspace({ initial, categories, tags, profile }: P
               {translateProgress ? `Traduzindo ${translateProgress}` : "Traduzir para todos os idiomas"}
             </button>
             <p className="mt-2 text-[10px] leading-5 text-paper/40">
-              Cria ou atualiza as outras versões a partir do idioma de origem salvo. Vídeos do YouTube permanecem como estão.
+              Traduz versões pendentes a partir da origem salva. Preserva versões já editadas, publicadas e os vídeos.
             </p>
             <div className="mt-4">
               <p className="text-[10px] font-bold uppercase tracking-wider text-paper/45">Versões vinculadas (21 idiomas)</p>

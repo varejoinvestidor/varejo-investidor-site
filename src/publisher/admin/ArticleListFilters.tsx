@@ -1,126 +1,58 @@
-"use client";
-
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { FormEvent } from "react";
-import type { ArticleStatus } from "../types";
-
-const STATUS_OPTIONS: { value: ArticleStatus | ""; label: string }[] = [
-  { value: "", label: "Todos" },
-  { value: "draft", label: "Rascunho" },
-  { value: "review", label: "Revisão" },
-  { value: "scheduled", label: "Agendado" },
-  { value: "published", label: "Publicado" },
-  { value: "archived", label: "Arquivado" },
-];
-
-type CategoryOption = { id: string; name_pt: string };
+import { LANGUAGE_CATALOG } from "../../i18n/languageCatalog";
+import type { parseAdminArticleFilters } from "../articles/admin-list-filters";
 
 type Props = {
-  categories?: CategoryOption[];
+  categories: { id: string; name_pt: string }[];
+  filters: ReturnType<typeof parseAdminArticleFilters>;
 };
 
-export function ArticleListFilters({ categories = [] }: Props) {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const status = searchParams?.get("status") ?? "";
-  const q = searchParams?.get("q") ?? "";
-  const language = searchParams?.get("language") ?? "";
-  const category = searchParams?.get("category") ?? "";
-  const sort = searchParams?.get("sort") ?? "updated";
+const fieldClass = "admin-control mt-1 block min-h-10 w-full min-w-0 rounded border border-line/20 px-3 py-2 text-sm normal-case tracking-normal";
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const params = new URLSearchParams();
-    const nextStatus = String(form.get("status") ?? "");
-    const nextQ = String(form.get("q") ?? "").trim();
-    const nextLanguage = String(form.get("language") ?? "");
-    const nextCategory = String(form.get("category") ?? "");
-    const nextSort = String(form.get("sort") ?? "updated");
-    if (nextStatus) params.set("status", nextStatus);
-    if (nextQ) params.set("q", nextQ);
-    if (nextLanguage) params.set("language", nextLanguage);
-    if (nextCategory) params.set("category", nextCategory);
-    if (nextSort && nextSort !== "updated") params.set("sort", nextSort);
-    router.push(`/admin/artigos${params.toString() ? `?${params}` : ""}`);
-  }
-
+export function ArticleListFilters({ categories, filters }: Props) {
   return (
-    <form onSubmit={onSubmit} className="flex flex-wrap items-end gap-3">
-      <div>
-        <label className="text-xs uppercase tracking-wider text-paper/45">Status</label>
-        <select
-          name="status"
-          defaultValue={status}
-          className="admin-control mt-1 block min-h-[40px] rounded border border-line/20 px-3 py-2 text-sm"
-        >
-          {STATUS_OPTIONS.map((opt) => (
-            <option key={opt.label} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
+    <form action="/admin/artigos" method="get" className="grid min-w-0 grid-cols-1 gap-3 rounded-xl border border-line/15 p-4 text-xs uppercase tracking-wide text-paper/65 sm:grid-cols-2 lg:grid-cols-4">
+      <label>Status
+        <select name="status" defaultValue={filters.status ?? ""} className={fieldClass}>
+          <option value="">Todos</option><option value="draft">Rascunho</option><option value="review">Revisão</option>
+          <option value="scheduled">Agendado</option><option value="published">Publicado</option><option value="archived">Arquivado</option>
         </select>
-      </div>
-      <div>
-        <label className="text-xs uppercase tracking-wider text-paper/45">Idioma</label>
-        <select
-          name="language"
-          defaultValue={language}
-          className="admin-control mt-1 block min-h-[40px] rounded border border-line/20 px-3 py-2 text-sm"
-        >
-          <option value="">Todos</option>
-          <option value="pt">PT</option>
-          <option value="en">EN</option>
+      </label>
+      <label>Idioma
+        <select name="language" defaultValue={filters.language ?? ""} className={fieldClass}>
+          <option value="">Todos os idiomas</option>
+          {LANGUAGE_CATALOG.map(({ locale, nativeName, code }) => <option key={locale} value={locale}>{nativeName} ({code})</option>)}
         </select>
-      </div>
-      {categories.length ? (
-        <div>
-          <label className="text-xs uppercase tracking-wider text-paper/45">Categoria</label>
-          <select
-            name="category"
-            defaultValue={category}
-            className="admin-control mt-1 block min-h-[40px] max-w-[180px] rounded border border-line/20 px-3 py-2 text-sm"
-          >
-            <option value="">Todas</option>
-            {categories.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name_pt}
-              </option>
-            ))}
-          </select>
-        </div>
-      ) : null}
-      <div>
-        <label className="text-xs uppercase tracking-wider text-paper/45">Ordenar</label>
-        <select
-          name="sort"
-          defaultValue={sort}
-          className="admin-control mt-1 block min-h-[40px] rounded border border-line/20 px-3 py-2 text-sm"
-        >
-          <option value="updated">Última edição</option>
-          <option value="published">Publicação</option>
-          <option value="views">Visualizações</option>
+      </label>
+      <label>Categoria
+        <select name="category" defaultValue={filters.category_id ?? ""} className={fieldClass}>
+          <option value="">Todas</option>
+          {categories.map(({ id, name_pt }) => <option key={id} value={id}>{name_pt}</option>)}
         </select>
+      </label>
+      <label>Vídeo de capa
+        <select name="video" defaultValue={filters.video ?? ""} className={fieldClass}>
+          <option value="">Todos os formatos</option><option value="none">Sem vídeo de capa</option>
+          <option value="horizontal">Horizontal (16:9)</option><option value="vertical">Vertical (9:16)</option>
+        </select>
+      </label>
+      <label>Ordenar
+        <select name="sort" defaultValue={filters.sort} className={fieldClass}>
+          <option value="updated">Última edição</option><option value="published">Publicados mais recentes</option>
+          <option value="views">Mais visualizados</option><option value="views-asc">Menos visualizados</option>
+        </select>
+      </label>
+      <label>Mínimo de visualizações
+        <input type="number" name="minViews" min="0" max="2147483647" step="1" inputMode="numeric" defaultValue={filters.minViews} placeholder="Sem mínimo" className={fieldClass} />
+      </label>
+      <label className="sm:col-span-2">Busca
+        <input name="q" defaultValue={filters.q} maxLength={80} placeholder="Título ou slug" className={fieldClass} />
+      </label>
+      <div className="flex flex-wrap items-center gap-3 sm:col-span-2 lg:col-span-4">
+        <button type="submit" className="min-h-10 rounded bg-gold px-4 font-bold text-ink">Aplicar filtros</button>
+        <Link href="/admin/artigos" className="inline-flex min-h-10 items-center px-2 hover:text-gold">Limpar filtros</Link>
+        <Link href="/admin/artigos/novo" className="inline-flex min-h-10 items-center rounded border border-gold/35 px-4 font-bold text-gold hover:bg-gold/10 sm:ml-auto">Novo artigo</Link>
       </div>
-      <div className="min-w-[200px] flex-1">
-        <label className="text-xs uppercase tracking-wider text-paper/45">Busca</label>
-        <input
-          name="q"
-          defaultValue={q}
-          placeholder="Título ou slug"
-          className="admin-control mt-1 w-full min-h-[40px] rounded border border-line/20 px-3 py-2 text-sm"
-        />
-      </div>
-      <button type="submit" className="rounded bg-gold px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-ink">
-        Filtrar
-      </button>
-      <Link
-        href="/admin/artigos/novo"
-        className="rounded border border-gold/35 bg-white px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-gold transition hover:border-gold hover:bg-gold/10"
-      >
-        Novo artigo
-      </Link>
     </form>
   );
 }

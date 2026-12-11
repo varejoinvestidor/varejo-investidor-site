@@ -2,10 +2,11 @@ import { unstable_cache } from "next/cache";
 import { packPublicEliteCache, unpackPublicEliteCache } from "./publicEliteCacheCodec";
 import { aggregateStats, mapMonthly, mapOperations } from "./mapToHub";
 import { mergeStaticEliteMonthsIntoHub } from "./mergeStaticEliteMonths";
-import { loadVerifiedEliteArchive } from "./elitePublicArchive";
+import { baseEliteArchive, embeddedEliteHistory } from "./elitePublishedHistory";
 import { mergeStableEliteHistory } from "./mergeStableEliteHistory";
 import {
   ELITE_SOURCE_REFRESH_SECONDS,
+  ELITE_PUBLIC_CACHE_TAG,
   publishEliteSnapshot,
   prepareEliteArchiveRow,
   protectElitePublicOperation,
@@ -17,7 +18,7 @@ import { reconcileMonthlyFromOperations } from "./reconcileMonthly";
 import { buildPeriodDailyTrend, computeTraderPerformance } from "./traderPerformance";
 import type { EliteMonthlyReportRow, EliteOperationRow } from "./types";
 
-const archive = loadVerifiedEliteArchive();
+const archive = baseEliteArchive;
 export function getEmbeddedEliteArchive() { return archive; }
 
 type ServerSnapshot = ConfirmedEliteSnapshot & { rawMonthRows: EliteMonthlyReportRow[]; rawOperationRows: EliteOperationRow[] };
@@ -26,7 +27,7 @@ async function readPublicEliteHub(): Promise<ServerSnapshot> {
   const remote = await fetchPublicEliteData({ sourceRead: true });
   // A failed revalidation must reject. A successful empty/error placeholder
   // would overwrite the last good Data Cache value.
-  if (!remote) throw new Error("Elite public source unavailable");
+  if (!remote || (!remote.monthly.length && !remote.operations.length)) throw new Error("Elite public source unavailable");
 
   const confirmedAt = new Date().toISOString();
   const { active, closed } = mapOperations(remote.operations);
@@ -53,6 +54,7 @@ async function readPublicEliteHub(): Promise<ServerSnapshot> {
 /** Reuse one upstream fetch across routes and locales, with SWR on the data only. */
 const readCachedEliteHub = unstable_cache(async () => packPublicEliteCache(await readPublicEliteHub()), ["elite-public-hub-snapshot-v3"], {
   revalidate: ELITE_SOURCE_REFRESH_SECONDS,
+  tags: [ELITE_PUBLIC_CACHE_TAG],
 });
 
 async function readEliteSourceSnapshot() {
@@ -67,7 +69,7 @@ async function readEliteSourceSnapshot() {
 
 export async function loadPublicEliteHub() {
   const { snapshot, archive, now } = await readEliteSourceSnapshot();
-  const publicView = publishEliteSnapshot(snapshot, archive, now);
+  const publicView = publishEliteSnapshot(snapshot, embeddedEliteHistory, now);
   if (publicView.source.state === "archive" || publicView.source.state === "unavailable") return publicView;
   // Merge only after unpacking live data; the fixed archive never enters the live cache.
   return { ...publicView, ...mergeStableEliteHistory(archive, publicView) };
@@ -77,5 +79,5 @@ export async function loadPublicEliteHub() {
 export async function loadEliteMonthSource() {
   const { snapshot, archive, now } = await readEliteSourceSnapshot();
   const source = eliteSourceAt(snapshot?.confirmedAt ?? null, now);
-  return { source, snapshot: source.state === "archive" ? undefined : snapshot, archive };
+  return { source, snapshot: source.state === "archive" ? undefined : snapshot, archive: source.state === "archive" ? embeddedEliteHistory : archive };
 }

@@ -249,70 +249,80 @@ export async function getPublishedArticleBySlug(slug: string, language = "pt", s
   const client = supabase;
   const now = new Date().toISOString();
 
-  async function fetchRow(columns: string, publishedFilter: "lte" | "null") {
-    let query = client
+  async function fetchRow(columns: string) {
+    return client
       .from("articles")
       .select(columns)
       .eq("language", language)
       .eq("slug", slug)
-      .eq("status", "published");
-    query = publishedFilter === "lte" ? query.lte("published_at", now) : query.is("published_at", null);
-    return query.maybeSingle();
+      .eq("status", "published")
+      .or(`published_at.lte.${now},published_at.is.null`)
+      .maybeSingle();
   }
 
-  let row: ArticleRow | null = null;
-  let verifiedEmpty = false;
-  for (const columns of [detailColumns, detailColumnsLegacy]) {
-    for (const publishedFilter of ["lte", "null"] as const) {
-      const { data, error } = await fetchRow(columns, publishedFilter);
-      if (strict && error && !/unknown column|column .+ does not exist|could not find .+ column/i.test(error.message)) {
-        throw new Error("Publisher article source unavailable");
-      }
-      if (!error && !data) verifiedEmpty = true;
-      if (!error && data && typeof data === "object" && "id" in data) {
-        row = data as ArticleRow;
-        break;
-      }
-    }
-    if (row) break;
+  let result = await fetchRow(detailColumns);
+  const missingColumn = /unknown column|column .+ does not exist|could not find .+ column/i;
+  if (result.error && missingColumn.test(result.error.message)) {
+    result = await fetchRow(detailColumnsLegacy);
   }
-
-  if (!row) {
-    if (strict && !verifiedEmpty) throw new Error("Publisher article source unavailable");
+  if (result.error) {
+    if (strict) throw new Error("Publisher article source unavailable");
     return null;
   }
+  if (!result.data) return null;
 
-  if (!row.banners && row.id) {
-    const { data: bannerOnly } = await client.from("articles").select("banners").eq("id", row.id).eq("status", "published").maybeSingle();
-    if (bannerOnly && typeof bannerOnly === "object" && "banners" in bannerOnly) {
-      row = { ...row, banners: bannerOnly.banners };
-    }
-  }
-
-  const [summary] = await hydrateSummaries([row]);
+  const row = result.data as unknown as ArticleRow;
+  const [summary] = await hydrateSummaries([row], strict ? client : undefined);
   return mapDetail(row, summary);
 }
 
-export async function getRelatedPublishedArticles(article: PublicArticleDetail, limit = 3): Promise<PublicArticleSummary[]> {
-  const supabase = createPublisherPublicClient();
-  if (!supabase) return [];
+class PublishedArticleNotFound extends Error {}
 
-  let query = supabase
-    .from("articles")
-    .select(listColumns)
-    .eq("language", article.language)
+/** Cache verified public rows, not origin failures or arbitrary missing paths. */
+const readCachedPublishedArticle = unstable_cache(async (slug: string, language: string) => {
+  const article = await getPublishedArticleBySlug(slug, language, true);
+  if (!article) throw new PublishedArticleNotFound();
+  return article;
+}, ["publisher-public-article-detail-v1"], {
+  revalidate: PUBLISHER_CATALOG_TTL_SECONDS,
+  tags: [PUBLISHER_CATALOG_TAG],
+});
+
+export async function getCachedPublishedArticle(slug: string, language: string) {
+  try {
+    return await readCachedPublishedArticle(slug, language);
+  } catch (error) {
+    if (error instanceof PublishedArticleNotFound) return null;
+    throw error;
+  }
+}
+
+const readRelatedPool = unstable_cache(async (language: string, category: string | null, count: number) => {
+  const supabase = createPublisherPublicClient({ sourceRead: true });
+  if (!supabase) throw new Error("Publisher related source unavailable");
+  let query = supabase.from("articles").select(listColumns)
+    .eq("language", language)
     .eq("status", "published")
-    .neq("id", article.id)
     .lte("published_at", new Date().toISOString())
     .order("published_at", { ascending: false })
-    .limit(limit);
+    .order("id", { ascending: false })
+    .limit(count);
+  if (category) query = query.eq("category_id", category);
+  const { data, error } = await query;
+  if (error || !data) throw new Error("Publisher related source unavailable");
+  return hydrateSummaries(data as ArticleRow[], supabase);
+}, ["publisher-public-related-by-category-v1"], {
+  revalidate: PUBLISHER_CATALOG_TTL_SECONDS,
+  tags: [PUBLISHER_CATALOG_TAG],
+});
 
-  if (article.category_id) {
-    query = query.eq("category_id", article.category_id);
+export async function getRelatedPublishedArticles(article: PublicArticleDetail, limit = 3): Promise<PublicArticleSummary[]> {
+  try {
+    const items = await readRelatedPool(article.language, article.category_id, limit + 1);
+    return items.filter((item) => item.id !== article.id).slice(0, limit);
+  } catch {
+    return [];
   }
-
-  const { data } = await query;
-  return hydrateSummaries((data as ArticleRow[]) ?? []);
 }
 
 export function publisherArticleUrl(slug: string, language = "pt") {

@@ -1,3 +1,5 @@
+import { unstable_cache } from "next/cache";
+import { publicSourceFetch } from "../supabase/public";
 import { whatsappChannels, siteLocaleToWhatsAppLocale } from "../../data/whatsappChannels";
 import { createPublisherServiceClient } from "../supabase/service";
 import { DEFAULT_PORTAL_BLOCKS, type PortalBlock } from "./copy";
@@ -28,9 +30,7 @@ export function dedicatedLoboChannel(locale: string): string | null {
   return lobo;
 }
 
-function db() {
-  return createPublisherServiceClient();
-}
+export const PUBLISHER_PORTAL_TAG = "publisher-public-portal-surface";
 
 function activeWindow(row: { starts_at?: string | null; ends_at?: string | null }, now = Date.now()) {
   if (row.starts_at && new Date(row.starts_at).getTime() > now) return false;
@@ -38,16 +38,12 @@ function activeWindow(row: { starts_at?: string | null; ends_at?: string | null 
   return true;
 }
 
-export async function loadPortalSurface(language: string) {
-  const client = db();
-  const empty = {
-    videos: [] as PortalVideo[],
-    banner: null as PortalBanner | null,
-    bannerOff: false,
-    blocks: [...DEFAULT_PORTAL_BLOCKS] as PortalBlock[],
-    ready: false,
-  };
-  if (!client) return empty;
+type WindowedBanner = PortalBanner & { starts_at?: string | null; ends_at?: string | null; status?: string };
+type WindowedVideo = PortalVideo & { starts_at?: string | null; ends_at?: string | null };
+
+const readPortalSurface = unstable_cache(async (language: string) => {
+  const client = createPublisherServiceClient({ fetch: publicSourceFetch });
+  if (!client) throw new Error("Publisher portal source unavailable");
   const [videosRes, bannersRes, settingsRes] = await Promise.all([
     client
       .from("article_featured_videos")
@@ -55,19 +51,42 @@ export async function loadPortalSurface(language: string) {
       .eq("language", language)
       .eq("status", "published")
       .eq("pinned", true),
-    client.from("article_portal_banners").select("*").eq("language", language).eq("position", "lobo"),
+    client.from("article_portal_banners").select("id, language, title, subtitle, extra, cta, href, image_desktop, image_mobile, background, open_new_tab, character_image, status, starts_at, ends_at").eq("language", language).eq("position", "lobo"),
     client.from("article_page_settings").select("blocks, status").eq("language", language).maybeSingle(),
   ]);
-  if (videosRes.error && /article_featured_videos|schema cache|does not exist/i.test(videosRes.error.message)) return empty;
-  const videos = ((videosRes.data ?? []) as PortalVideo[]).filter((row) => activeWindow(row as PortalVideo & { starts_at?: string | null; ends_at?: string | null }));
-  const bannerRows = (bannersRes.data ?? []) as (PortalBanner & { starts_at?: string | null; ends_at?: string | null; status?: string })[];
-  const published = bannerRows.find((row) => row.status === "published" && activeWindow(row));
-  const banner = published ?? null;
-  const bannerOff = !published && bannerRows.length > 0;
+  if (videosRes.error || bannersRes.error || settingsRes.error) throw new Error("Publisher portal source unavailable");
+  const allBanners = (bannersRes.data ?? []) as WindowedBanner[];
   const settings = settingsRes.data as { blocks?: { key: PortalBlock; enabled: boolean }[]; status?: string } | null;
-  const blocks =
-    settings?.status === "published" && Array.isArray(settings.blocks) && settings.blocks.length
+  return {
+    videos: (videosRes.data ?? []) as WindowedVideo[],
+    banners: allBanners.filter((row) => row.status === "published"),
+    hasBannerRows: allBanners.length > 0,
+    blocks: settings?.status === "published" && Array.isArray(settings.blocks) && settings.blocks.length
       ? settings.blocks.filter((block) => block.enabled).map((block) => block.key)
-      : [...DEFAULT_PORTAL_BLOCKS];
-  return { videos, banner, bannerOff, blocks, ready: true };
+      : [...DEFAULT_PORTAL_BLOCKS],
+  };
+}, ["publisher-public-portal-v1"], { revalidate: 300, tags: [PUBLISHER_PORTAL_TAG] });
+
+export async function loadPortalSurface(language: string) {
+  try {
+    const surface = await readPortalSurface(language);
+    // Activation/expiry must follow the clock even when the rows came from cache.
+    const now = Date.now();
+    const banner = surface.banners.find((row) => activeWindow(row, now)) ?? null;
+    return {
+      videos: surface.videos.filter((row) => activeWindow(row, now)),
+      banner,
+      bannerOff: !banner && surface.hasBannerRows,
+      blocks: surface.blocks,
+      ready: true,
+    };
+  } catch {
+    return {
+      videos: [] as PortalVideo[],
+      banner: null as PortalBanner | null,
+      bannerOff: false,
+      blocks: [...DEFAULT_PORTAL_BLOCKS] as PortalBlock[],
+      ready: false,
+    };
+  }
 }

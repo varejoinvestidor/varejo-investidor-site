@@ -19,7 +19,7 @@ export default async function ViAdministradorLayout({ children }: { children: Re
   const schema = await probeAnalyticsSchema();
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8">
+    <div className="mx-auto w-full min-w-0 max-w-[100rem] space-y-6 sm:space-y-8">
       <header className="space-y-4">
         <AdminBrand subtitle="VI Administrador" href="/admin/vi-administrador" />
         <h2 className="font-serif text-3xl tracking-tight text-paper">Dados do site</h2>

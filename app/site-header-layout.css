@@ -1,12 +1,19 @@
-/* Header numa linha: marca | menu | lupa + idioma */
+/* Keep the shared navigation readable in every locale without increasing header height. */
 
 .site-header-actions {
   position: relative;
   z-index: 2;
 }
 
-.site-header-menu {
-  flex-wrap: nowrap;
+.global-ticker-viewport {
+  flex: 1 1 0%;
+  min-inline-size: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .global-ticker .ticker-track { animation: none !important; }
 }
 
 @media (min-width: 1280px) {
@@ -28,13 +35,21 @@
     margin-top: 0.2rem;
   }
 
-  .site-header-menu > .nav-link {
+  .site-header .site-header-menu {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+  }
+
+  .site-header .site-header-menu > .nav-link {
     min-inline-size: 0;
-    padding-inline: clamp(.26rem, calc(.2rem + .4vw), .58rem) !important;
+    padding: .28rem .35rem !important;
     text-align: center;
     white-space: normal;
     text-wrap: balance;
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
+    word-break: normal;
+    font-size: .8125rem;
     line-height: 1.2;
   }
 

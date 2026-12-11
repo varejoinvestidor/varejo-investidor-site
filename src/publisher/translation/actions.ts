@@ -1,13 +1,14 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { getPublisherArticlePath, getPublisherHubPath } from "../public/paths";
+import { PUBLISHER_CATALOG_TAG } from "../public/catalog-cache-policy";
 import { randomUUID } from "crypto";
 import { getArticle, type ActionResult } from "../articles/actions";
 import { emptyTipTapDocument, slugifyTitle } from "../articles/slug";
 import { getPublisherSession } from "../supabase/server";
 import { canEditArticle } from "../permissions";
-import { translateText, langPairForTarget } from "./mymemory";
-import { translateTipTapDocument } from "./tiptapTranslate";
+import { translateArticleBatch } from "./tiptapTranslate";
 
 export async function listLinkedTranslations(articleId: string) {
   const ctx = await getPublisherSession();
@@ -116,17 +117,16 @@ export async function autoTranslateArticle(
     return { ok: false, error: "Escolha um idioma diferente na lista ou altere o idioma do artigo." };
   }
 
-  const langpair = langPairForTarget(lang, sourceLang);
 
   try {
-    const [title, subtitle, excerpt, seoTitle, seoDescription, content] = await Promise.all([
-      translateText(row.title, langpair),
-      translateText(row.subtitle ?? "", langpair),
-      translateText(row.excerpt ?? "", langpair),
-      row.seo_title ? translateText(row.seo_title, langpair) : Promise.resolve(null),
-      row.seo_description ? translateText(row.seo_description, langpair) : Promise.resolve(null),
-      translateTipTapDocument((row.content as Record<string, unknown>) ?? emptyTipTapDocument(), sourceLang, lang),
-    ]);
+    const { title, subtitle, excerpt, seo_title: seoTitle, seo_description: seoDescription, content } = await translateArticleBatch({
+      title: String(row.title ?? ""),
+      subtitle: String(row.subtitle ?? ""),
+      excerpt: String(row.excerpt ?? ""),
+      seo_title: row.seo_title as string | null,
+      seo_description: row.seo_description as string | null,
+      content: (row.content as Record<string, unknown>) ?? emptyTipTapDocument(),
+    }, sourceLang, lang);
 
     return {
       ok: true,
@@ -159,19 +159,31 @@ export async function applyAutoTranslateToArticle(
     return { ok: false, error: "Sem permissão." };
   }
 
-  const langpair = langPairForTarget(targetLanguage, sourceLanguage);
 
+  if (sourceLanguage === targetLanguage || targetLanguage !== row.language) {
+    return { ok: false, error: "Selecione um idioma de origem diferente do destino salvo." };
+  }
+  const { data: source, error: sourceError } = await ctx.supabase.from("articles")
+    .select("title, subtitle, excerpt, seo_title, seo_description, content, author_id")
+    .eq("translation_group_id", row.translation_group_id)
+    .eq("language", sourceLanguage)
+    .maybeSingle();
+  if (sourceError) return { ok: false, error: "Não consegui ler a versão de origem." };
+  if (source && !canEditArticle(ctx.profile.role, source.author_id, ctx.user.id)) {
+    return { ok: false, error: "Sem permissão na versão de origem." };
+  }
+  const original = source ?? row;
   try {
-    const [title, subtitle, excerpt, seoTitle, seoDescription, content] = await Promise.all([
-      translateText(row.title, langpair),
-      translateText(row.subtitle ?? "", langpair),
-      translateText(row.excerpt ?? "", langpair),
-      row.seo_title ? translateText(row.seo_title, langpair) : Promise.resolve(null),
-      row.seo_description ? translateText(row.seo_description, langpair) : Promise.resolve(null),
-      translateTipTapDocument((row.content as Record<string, unknown>) ?? emptyTipTapDocument(), sourceLanguage, targetLanguage),
-    ]);
+    const { title, subtitle, excerpt, seo_title: seoTitle, seo_description: seoDescription, content } = await translateArticleBatch({
+      title: String(original.title ?? ""),
+      subtitle: String(original.subtitle ?? ""),
+      excerpt: String(original.excerpt ?? ""),
+      seo_title: original.seo_title as string | null,
+      seo_description: original.seo_description as string | null,
+      content: (original.content as Record<string, unknown>) ?? emptyTipTapDocument(),
+    }, sourceLanguage, targetLanguage);
 
-    const slug = slugifyTitle(title) || `${row.slug}-${targetLanguage}`;
+    const slug = row.status === "published" ? row.slug : slugifyTitle(title) || `${row.slug}-${targetLanguage}`;
 
     const { error } = await ctx.supabase
       .from("articles")
@@ -190,6 +202,11 @@ export async function applyAutoTranslateToArticle(
     if (error) return { ok: false, error: error.message };
     revalidatePath("/admin/artigos");
     revalidatePath(`/admin/artigos/${articleId}`);
+    if (row.status === "published") {
+      revalidateTag(PUBLISHER_CATALOG_TAG);
+      revalidatePath(getPublisherHubPath(targetLanguage));
+      revalidatePath(getPublisherArticlePath(targetLanguage, slug));
+    }
     return { ok: true };
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : "Tradução falhou." };
@@ -221,23 +238,39 @@ export async function translateFromSourceToLanguage(
     return { ok: false, error: "Sem permissão." };
   }
 
-  const created = await createTranslationDraft(String(sourceRow.id), targetLanguage);
-  if (!created.ok || !created.data) return { ok: false, error: created.ok ? "Falha ao preparar o idioma." : created.error };
+  const { data: existing, error: targetError } = await ctx.supabase.from("articles")
+    .select("id, title, excerpt, status, updated_at")
+    .eq("translation_group_id", sourceRow.translation_group_id)
+    .eq("language", targetLanguage)
+    .maybeSingle();
+  if (targetError) return { ok: false, error: "Não consegui conferir a versão de destino." };
+  if (existing && (
+    existing.status !== "draft" ||
+    (existing.excerpt?.trim() && existing.excerpt.trim() !== (sourceRow.excerpt ?? "").trim()) ||
+    (existing.title?.trim() && existing.title.trim() !== (sourceRow.title ?? "").trim())
+  )) return { ok: true, data: { id: existing.id } };
 
-  const langpair = langPairForTarget(targetLanguage, sourceLanguage);
   try {
-    const [title, subtitle, excerpt, seoTitle, seoDescription, content] = await Promise.all([
-      translateText(String(sourceRow.title ?? ""), langpair),
-      translateText(String(sourceRow.subtitle ?? ""), langpair),
-      translateText(String(sourceRow.excerpt ?? ""), langpair),
-      sourceRow.seo_title ? translateText(String(sourceRow.seo_title), langpair) : Promise.resolve(null),
-      sourceRow.seo_description ? translateText(String(sourceRow.seo_description), langpair) : Promise.resolve(null),
-      translateTipTapDocument((sourceRow.content as Record<string, unknown>) ?? emptyTipTapDocument(), sourceLanguage, targetLanguage),
-    ]);
+    const { title, subtitle, excerpt, seo_title: seoTitle, seo_description: seoDescription, content } = await translateArticleBatch({
+      title: String(sourceRow.title ?? ""),
+      subtitle: String(sourceRow.subtitle ?? ""),
+      excerpt: String(sourceRow.excerpt ?? ""),
+      seo_title: sourceRow.seo_title as string | null,
+      seo_description: sourceRow.seo_description as string | null,
+      content: (sourceRow.content as Record<string, unknown>) ?? emptyTipTapDocument(),
+    }, sourceLanguage, targetLanguage);
 
-    const { data: current } = await ctx.supabase.from("articles").select("slug, status").eq("id", created.data.id).maybeSingle();
-    const slug = current?.status === "published" ? current.slug : slugifyTitle(title) || `${sourceRow.slug}-${targetLanguage}`;
-    const { error } = await ctx.supabase
+    // Create only after the provider returned a complete translation.
+    const created = existing ? { ok: true as const, data: { id: existing.id } }
+      : await createTranslationDraft(String(sourceRow.id), targetLanguage);
+    if (!created.ok || !created.data) return { ok: false, error: created.ok ? "Falha ao preparar o idioma." : created.error };
+    const { data: current } = await ctx.supabase.from("articles")
+      .select("status, updated_at, title, excerpt").eq("id", created.data.id).maybeSingle();
+    const changed = existing ? current?.updated_at !== existing.updated_at
+      : current?.title !== sourceRow.title || current?.excerpt !== sourceRow.excerpt;
+    if (!current || current.status !== "draft" || changed) return { ok: true, data: { id: created.data.id } };
+    const slug = slugifyTitle(title) || `${sourceRow.slug}-${targetLanguage}`;
+    const { data: written, error } = await ctx.supabase
       .from("articles")
       .update({
         title,
@@ -250,10 +283,13 @@ export async function translateFromSourceToLanguage(
         slug,
         cover_image: sourceRow.cover_image,
       })
-      .eq("id", created.data.id);
+      .eq("id", created.data.id).eq("status", "draft").eq("updated_at", current.updated_at)
+      .select("id").maybeSingle();
     if (error) return { ok: false, error: error.message };
-    revalidatePath("/admin/artigos");
-    revalidatePath(`/admin/artigos/${created.data.id}`);
+    if (written) {
+      revalidatePath("/admin/artigos");
+      revalidatePath(`/admin/artigos/${created.data.id}`);
+    }
     return { ok: true, data: { id: created.data.id } };
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : "Tradução falhou." };
