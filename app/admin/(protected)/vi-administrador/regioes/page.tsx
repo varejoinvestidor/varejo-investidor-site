@@ -35,7 +35,20 @@ export default async function ViAdministradorRegioesPage({ searchParams }: Props
         </p>
       </section>
 
-      <ViAnalyticsGeoGlobe countries={report?.byCountry ?? []} totalViews={totalViews} period={report?.range.label ?? "Período selecionado"} />
+      <section className="rounded-xl border border-line/12 bg-paper/[0.02] p-4 sm:p-6" aria-labelledby="analytics-engagement-heading">
+        <h3 id="analytics-engagement-heading" className="text-sm font-bold uppercase tracking-wider text-paper/70">Tempo médio ativo por sessão</h3>
+        <p className="mt-2 text-2xl font-semibold tabular-nums text-paper">Sem dados</p>
+        <p className="mt-1 text-sm text-paper/65">Coleta desativada · {report?.range.label ?? "Período selecionado"}</p>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-paper/60">
+          O histórico registra visitas e cliques, mas não a duração. O painel não estima tempo médio nem trata a ausência de dados como zero.
+        </p>
+      </section>
+
+      <ViAnalyticsGeoGlobe
+        countries={report?.byCountry ?? []}
+        totalViews={totalViews}
+        period={report?.range.label ?? "Período selecionado"}
+      />
 
       <section className="grid gap-4 lg:grid-cols-2">
         <GeoPanel title="Macro-regiões" subtitle={`${report?.range.label ?? "—"} · ${totalViews.toLocaleString("pt-BR")} views`}>
@@ -85,6 +98,7 @@ export default async function ViAdministradorRegioesPage({ searchParams }: Props
                 <th className="px-3 py-2 text-right">Sessões</th>
                 <th className="px-3 py-2 text-right">Cliques</th>
                 <th className="px-3 py-2 text-right">%</th>
+                <th className="px-3 py-2 text-right">Tempo médio ativo</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line/10 text-paper/80">
@@ -105,12 +119,15 @@ export default async function ViAdministradorRegioesPage({ searchParams }: Props
                       <td className="px-3 py-2 text-right tabular-nums">{row.unique_sessions.toLocaleString("pt-BR")}</td>
                       <td className="px-3 py-2 text-right tabular-nums">{row.clicks.toLocaleString("pt-BR")}</td>
                       <td className="px-3 py-2 text-right tabular-nums text-paper/55">{pct.toFixed(1)}%</td>
+                      <td className="whitespace-nowrap px-3 py-2 text-right tabular-nums">
+                        <span className="block text-paper/60">Sem dados</span>
+                      </td>
                     </tr>
                   );
                 })
               ) : (
                 <tr>
-                  <td colSpan={7} className="px-3 py-8 text-center text-paper/50">
+                  <td colSpan={8} className="px-3 py-8 text-center text-paper/50">
                     Sem dados de país no período.
                   </td>
                 </tr>

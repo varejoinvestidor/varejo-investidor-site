@@ -62,6 +62,11 @@ export function ViAnalyticsGeoGlobe({ countries, totalViews, period }: {
                   <div><dt className="text-paper/60">Sessões</dt><dd className="font-semibold tabular-nums text-paper">{format.format(selected.unique_sessions)}</dd></div>
                   <div><dt className="text-paper/60">Cliques</dt><dd className="font-semibold tabular-nums text-paper">{format.format(selected.clicks)}</dd></div>
                   <div><dt className="text-paper/60">Do total</dt><dd className="font-semibold tabular-nums text-paper">{share === null ? "—" : share.toLocaleString("pt-BR", { style: "percent", maximumFractionDigits: 1 })}</dd></div>
+                  <div className="col-span-2">
+                    <dt className="text-paper/60">Tempo médio ativo</dt>
+                    <dd className="font-semibold tabular-nums text-paper">Sem dados</dd>
+                    <dd className="text-xs text-paper/60">Coleta desativada</dd>
+                  </div>
                 </dl>
               </div>
               <a className="w-fit text-sm font-semibold text-gold underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold" href={`#analytics-country-${selected.country_code.toLowerCase()}`}>
