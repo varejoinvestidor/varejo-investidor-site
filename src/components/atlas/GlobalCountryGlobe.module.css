@@ -27,7 +27,8 @@
   color: var(--globe-text);
 }
 
-:global(html[data-site-theme="light"]) .globe {
+:global(html[data-site-theme="light"]) .globe:not([data-globe-variant="analytics"]),
+:global([data-admin-theme="light"]) .globe[data-globe-variant="analytics"] {
   --globe-panel: #f5f8f5;
   --globe-sky: #e6efeb;
   --globe-text: #19362f;
@@ -156,3 +157,9 @@
   .legend ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
   .legend button { width: 100%; }
 }
+
+.globe[data-globe-variant="analytics"] .stage { width: min(100%, 29rem); }
+.globe[data-globe-variant="analytics"] .country[data-globe-target]:not([data-globe-selected]) {
+  fill: var(--globe-atmosphere);
+}
+.globe[data-globe-variant="analytics"] .country[data-globe-target]:hover { fill: var(--globe-fill-selected); }

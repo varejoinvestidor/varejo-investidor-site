@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { AnalyticsShareBar } from "../../../../../src/analytics/admin/ViAnalyticsCharts";
+import { ViAnalyticsGeoGlobe } from "../../../../../src/analytics/admin/ViAnalyticsGeoGlobe";
 import { ViAnalyticsPeriodNav } from "../../../../../src/analytics/admin/ViAnalyticsPeriodNav";
 import { analyticsSchemaHasRegions } from "../../../../../src/analytics/admin/schemaState";
 import { loadAnalyticsGeoReport, probeAnalyticsSchema } from "../../../../../src/analytics/admin/queries";
@@ -33,6 +34,8 @@ export default async function ViAdministradorRegioesPage({ searchParams }: Props
           países e macro-regiões completos.
         </p>
       </section>
+
+      <ViAnalyticsGeoGlobe countries={report?.byCountry ?? []} totalViews={totalViews} period={report?.range.label ?? "Período selecionado"} />
 
       <section className="grid gap-4 lg:grid-cols-2">
         <GeoPanel title="Macro-regiões" subtitle={`${report?.range.label ?? "—"} · ${totalViews.toLocaleString("pt-BR")} views`}>
@@ -89,7 +92,7 @@ export default async function ViAdministradorRegioesPage({ searchParams }: Props
                 report.byCountry.map((row, index) => {
                   const pct = totalViews > 0 ? (row.page_views / totalViews) * 100 : 0;
                   return (
-                    <tr key={row.country_code}>
+                    <tr key={row.country_code} id={`analytics-country-${row.country_code.toLowerCase()}`} className="scroll-mt-6 target:bg-gold/10">
                       <td className="px-3 py-2 font-mono text-xs text-paper/45">{index + 1}</td>
                       <td className="px-3 py-2">
                         <span className="font-medium text-paper">{countryDisplayName(row.country_code)}</span>

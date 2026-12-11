@@ -6,6 +6,7 @@ import { feature } from "topojson-client";
 import type { Topology } from "topojson-specification";
 import atlas from "world-atlas/countries-110m.json";
 import { useEffect, useId, useMemo, useRef, useState, type PointerEvent } from "react";
+import { globeCodeByNumeric } from "./globeCountryCodes";
 import styles from "./GlobalCountryGlobe.module.css";
 
 const SIZE = 600;
@@ -13,30 +14,12 @@ const CENTER = SIZE / 2;
 const RADIUS = 264;
 const FIRST_ROTATION: Rotation = [32, -15, 0];
 
-// ISO 3166-1 alpha-3/numeric pairs for the features present in Natural Earth 110m.
-const ISO_PAIRS =
-  "AFG004 AGO024 ALB008 ARE784 ARG032 ARM051 ATA010 ATF260 AUS036 AUT040 AZE031 BDI108 BEL056 " +
-  "BEN204 BFA854 BGD050 BGR100 BHS044 BIH070 BLR112 BLZ084 BOL068 BRA076 BRN096 BTN064 BWA072 " +
-  "CAF140 CAN124 CHE756 CHL152 CHN156 CIV384 CMR120 COD180 COG178 COL170 CRI188 CUB192 CYP196 " +
-  "CZE203 DEU276 DJI262 DNK208 DOM214 DZA012 ECU218 EGY818 ERI232 ESH732 ESP724 EST233 ETH231 " +
-  "FIN246 FJI242 FLK238 FRA250 GAB266 GBR826 GEO268 GHA288 GIN324 GMB270 GNB624 GNQ226 GRC300 " +
-  "GRL304 GTM320 GUY328 HND340 HRV191 HTI332 HUN348 IDN360 IND356 IRL372 IRN364 IRQ368 ISL352 " +
-  "ISR376 ITA380 JAM388 JOR400 JPN392 KAZ398 KEN404 KGZ417 KHM116 KOR410 KWT414 LAO418 LBN422 " +
-  "LBR430 LBY434 LKA144 LSO426 LTU440 LUX442 LVA428 MAR504 MDA498 MDG450 MEX484 MKD807 MLI466 " +
-  "MMR104 MNE499 MNG496 MOZ508 MRT478 MWI454 MYS458 NAM516 NCL540 NER562 NGA566 NIC558 NLD528 " +
-  "NOR578 NPL524 NZL554 OMN512 PAK586 PAN591 PER604 PHL608 PNG598 POL616 PRI630 PRK408 PRT620 " +
-  "PRY600 PSE275 QAT634 ROU642 RUS643 RWA646 SAU682 SDN729 SEN686 SLB090 SLE694 SLV222 SOM706 " +
-  "SRB688 SSD728 SUR740 SVK703 SVN705 SWE752 SWZ748 SYR760 TCD148 TGO768 THA764 TJK762 TKM795 " +
-  "TLS626 TTO780 TUN788 TUR792 TWN158 TZA834 UGA800 UKR804 URY858 USA840 UZB860 VEN862 VNM704 " +
-  "VUT548 YEM887 ZAF710 ZMB894 ZWE716";
-
 type Rotation = [number, number, number];
 type LonLat = [number, number];
-const codeByNumeric = new Map(ISO_PAIRS.split(" ").map((pair) => [pair.slice(3), pair.slice(0, 3)]));
 const topology = atlas as unknown as Topology;
 const countries = feature(topology, topology.objects.countries) as FeatureCollection<Geometry, GeoJsonProperties>;
 const byCode = new Map(countries.features.flatMap((shape) => {
-  const code = codeByNumeric.get(String(shape.id ?? ""));
+  const code = globeCodeByNumeric.get(String(shape.id ?? ""));
   return code ? [[code, shape] as const] : [];
 }));
 const graticule = geoGraticule().step([20, 20])();
@@ -78,12 +61,14 @@ export function GlobalCountryGlobe({
   availableCodes,
   lang = "pt",
   points = focusMarkets,
+  variant = "market",
 }: {
   country: string;
   onCountryChange: (country: string) => void;
   availableCodes: string[];
   lang?: "pt" | "en";
   points?: readonly GlobePoint[];
+  variant?: "market" | "analytics";
 }) {
   const id = useId().replace(/[^\w-]/g, "");
   const chosen = country.toUpperCase();
@@ -102,7 +87,7 @@ export function GlobalCountryGlobe({
 
   const text = lang === "pt" ? {
     visual: "Globo geográfico interativo",
-    guide: "Arraste o globo ou selecione um país.",
+    guide: supported.size ? "Arraste o globo ou selecione um país." : "Arraste o globo para explorar.",
     markets: "Mercados em destaque",
     restore: "Centralizar país",
     go: "Girar",
@@ -111,7 +96,7 @@ export function GlobalCountryGlobe({
     unavailable: "A geografia selecionada não está disponível nesta escala do mapa.",
   } : {
     visual: "Interactive geographic globe",
-    guide: "Drag the globe or select a country.",
+    guide: supported.size ? "Drag the globe or select a country." : "Drag the globe to explore.",
     markets: "Featured markets",
     restore: "Center country",
     go: "Rotate",
@@ -172,7 +157,7 @@ export function GlobalCountryGlobe({
       grid: path(graticule) ?? "",
       countries: countries.features.flatMap((shape, index) => {
         const d = path(shape);
-        return d ? [{ d, key: `${shape.id ?? "unassigned"}-${index}`, code: codeByNumeric.get(String(shape.id ?? "")) }] : [];
+        return d ? [{ d, key: `${shape.id ?? "unassigned"}-${index}`, code: globeCodeByNumeric.get(String(shape.id ?? "")) }] : [];
       }),
       selection,
       markers: points.flatMap((market) => {
@@ -236,7 +221,7 @@ export function GlobalCountryGlobe({
   }
 
   return (
-    <figure className={styles.globe} data-global-country-globe>
+    <figure className={styles.globe} data-globe-variant={variant} data-global-country-globe>
       <div className={styles.controls}>
         <span>{text.guide}</span>
         <div>
@@ -309,8 +294,8 @@ export function GlobalCountryGlobe({
         </svg>
       </div>
       <figcaption className={styles.legend}>
-        {!selectedCenter && <p>{text.unavailable}</p>}
-        <ul aria-label={text.markets}>
+        {chosen && !selectedCenter && <p>{text.unavailable}</p>}
+        {points.length > 0 && <ul aria-label={text.markets}>
           {points.filter((market) => supported.has(market.code)).map((market) => (
             <li key={market.code}>
               <button type="button" aria-pressed={chosen === market.code} onClick={() => select(market.code)}>
@@ -318,7 +303,7 @@ export function GlobalCountryGlobe({
               </button>
             </li>
           ))}
-        </ul>
+        </ul>}
         <small>Natural Earth · 1:110m</small>
       </figcaption>
     </figure>
