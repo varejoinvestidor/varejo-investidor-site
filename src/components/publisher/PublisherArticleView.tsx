@@ -260,11 +260,11 @@ function RelatedArticleList({
 
   return (
     <div className="mt-8 grid gap-4">
-      <Link href={hrefFor(featured.slug)} className="vi-articles-related grid overflow-hidden border border-gold/[0.22] hover:border-gold/50 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+      <Link prefetch={false} href={hrefFor(featured.slug)} className="vi-articles-related grid overflow-hidden border border-gold/[0.22] hover:border-gold/50 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
         {media ? (
           <span className="relative block min-h-[14rem] bg-black">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={media.src} alt="" className="h-full min-h-[14rem] w-full object-cover" />
+            <img src={media.src} alt="" loading="lazy" decoding="async" className="h-full min-h-[14rem] w-full object-cover" />
             {media.video ? (
               <span className="absolute bottom-3 left-3 bg-black/70 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-paper">
                 {watchLabel}
@@ -281,7 +281,7 @@ function RelatedArticleList({
         <ul className="grid gap-4 md:grid-cols-2">
           {rest.map((item) => (
             <li key={item.id}>
-              <Link href={hrefFor(item.slug)} className="vi-articles-related block border border-gold/[0.14] p-5 hover:border-gold/40">
+              <Link prefetch={false} href={hrefFor(item.slug)} className="vi-articles-related block border border-gold/[0.14] p-5 hover:border-gold/40">
                 <p className="font-serif text-xl text-paper">{item.title}</p>
                 {item.excerpt ? <p className="mt-2 text-sm leading-6 text-paper/55">{item.excerpt.slice(0, 120)}</p> : null}
               </Link>

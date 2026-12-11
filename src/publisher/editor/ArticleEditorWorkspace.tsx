@@ -23,6 +23,7 @@ import {
   applyAutoTranslateToArticle,
   createTranslationDraft,
   listLinkedTranslations,
+  readLinkedSourceForLocalTranslation,
   translateFromSourceToLanguage,
 } from "../translation/actions";
 import { ChannelBannerByPreset } from "../../components/banners/ChannelBannerByPreset";
@@ -40,6 +41,7 @@ import { ArticleBannerPreviewStrip } from "./ArticleBannerPreview";
 import { suggestArticleSeo } from "./suggestArticleSeo";
 import { ArticleVideoFields } from "./ArticleVideoFields";
 import { emptyArticleVideos } from "../types/video";
+import { getLocalTranslationApi, translateDraftLocally } from "../translation/browserTranslate";
 
 type PendingAction =
   | { type: "status"; status: ArticleRecord["status"] }
@@ -414,6 +416,51 @@ export function ArticleEditorWorkspace({ initial, categories, tags, profile }: P
     }
   }
 
+  async function onLocalTranslate() {
+    const api = getLocalTranslationApi();
+    const source = translateSource, target = article.language;
+    if (!api) {
+      setSaveError("Este navegador não oferece tradução local. Tente no Chrome de computador atualizado.");
+      return;
+    }
+    if (source === target || article.status !== "draft" || isDirtyRef.current) return;
+    if (!window.confirm("Substituir o texto deste rascunho pela tradução local da versão vinculada? O artigo não será publicado.")) return;
+    setTranslating(true); setSaveError(null); setTranslateProgress("preparando o idioma no Chrome");
+    const signal = AbortSignal.timeout(240_000);
+    let translator: Awaited<ReturnType<typeof api.create>> | undefined;
+    try {
+      // Start from the click before awaiting anything: first-time model downloads require activation.
+      translator = await api.create({
+        sourceLanguage: source, targetLanguage: target, signal,
+        monitor(monitor) {
+          monitor.addEventListener("downloadprogress", (event) => {
+            const loaded = (event as ProgressEvent).loaded;
+            if (Number.isFinite(loaded)) setTranslateProgress(`baixando idioma: ${Math.round(loaded * 100)}%`);
+          });
+        },
+      });
+      const result = await readLinkedSourceForLocalTranslation(article.id, source, target);
+      if (!result.ok || !result.data) throw new Error(result.ok ? "Não encontrei o artigo de origem vinculado." : result.error);
+      const translated = await translateDraftLocally(result.data, translator, {
+        signal,
+        progress(done, total) { setTranslateProgress(`no Chrome · ${done}/${total} trechos`); },
+      });
+      if (isDirtyRef.current) throw new Error("O rascunho foi editado durante a tradução. Suas alterações foram preservadas.");
+      patchArticle((prev) => ({
+        ...prev, ...translated, slug: slugifyTitle(translated.title) || prev.slug,
+        content: embedBannersInContent(translated.content, prev.banners),
+      }));
+    } catch (failure) {
+      const name = failure instanceof Error ? failure.name : "";
+      setSaveError(name === "NotSupportedError" || name === "NotAllowedError"
+        ? "O Chrome não disponibilizou esse par de idiomas neste computador. Nenhum texto foi substituído."
+        : failure instanceof Error ? failure.message : "A tradução local não foi concluída.");
+    } finally {
+      translator?.destroy();
+      setTranslating(false); setTranslateProgress(null);
+    }
+  }
+
   async function onTranslateAll() {
     if (article.language === translateSource && isDirty) {
       const saved = await persist(payload, true, true);
@@ -733,6 +780,21 @@ export function ArticleEditorWorkspace({ initial, categories, tags, profile }: P
             >
               {translateProgress ? `Traduzindo ${translateProgress}` : "Traduzir para todos os idiomas"}
             </button>
+            {article.status === "draft" && (
+              <button
+                type="button"
+                disabled={preview || translating || isDirty || translateSource === article.language}
+                onClick={() => void onLocalTranslate()}
+                className="mt-2 w-full rounded border border-line/30 px-3 py-2 text-xs font-semibold text-paper disabled:opacity-50"
+              >
+                Traduzir neste computador (Chrome)
+              </button>
+            )}
+            {article.status === "draft" && (
+              <p className="mt-2 text-[10px] leading-5 text-paper/50">
+                Sem chave de API. Depende dos idiomas disponíveis no Chrome; a primeira vez pode baixar um pacote. Revise o rascunho antes de publicar.
+              </p>
+            )}
             <p className="mt-2 text-[10px] leading-5 text-paper/40">
               Traduz versões pendentes a partir da origem salva. Preserva versões já editadas, publicadas e os vídeos.
             </p>

@@ -4,6 +4,7 @@ import { serializeJsonLd } from "../../security/serializeJsonLd";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PublisherArtigosHub } from "../../components/publisher/PublisherArtigosHub";
+import { PublisherArticleViewCounter } from "../../components/publisher/PublisherArticleViewCounter";
 import { PublisherArticleView } from "../../components/publisher/PublisherArticleView";
 import { InsightPostPage } from "../../components/InsightPostPage";
 import type { Locale } from "../../i18n";
@@ -19,7 +20,6 @@ import {
   getPublishedArticleIndex,
   getPublicArticleCatalog,
   getRelatedPublishedArticles,
-  incrementArticleViews,
 } from "./queries";
 import { getPublisherHubPath } from "./paths";
 import { publisherArticleJsonLd, publisherArticleMetadata, publisherBreadcrumbJsonLd, publisherHubJsonLd, publisherHubMetadataForLocale } from "./metadata";
@@ -152,13 +152,13 @@ export async function PublisherArticleSlugPage({
 }) {
   const { article, unavailable } = await getRouteArticle(language, slug);
   if (article) {
-    void incrementArticleViews(article.id);
     const related = await getRelatedPublishedArticles(article);
     const jsonLd = publisherArticleJsonLd(article);
     return (
       <>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(publisherBreadcrumbJsonLd(article)) }} />
+        <PublisherArticleViewCounter id={article.id} />
         <PublisherArticleView article={article} related={related} />
       </>
     );

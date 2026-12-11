@@ -9,6 +9,7 @@ import { emptyTipTapDocument, slugifyTitle } from "../articles/slug";
 import { getPublisherSession } from "../supabase/server";
 import { canEditArticle } from "../permissions";
 import { translateArticleBatch } from "./tiptapTranslate";
+import { isSupportedLocale } from "../../i18n/locales";
 
 export async function listLinkedTranslations(articleId: string) {
   const ctx = await getPublisherSession();
@@ -142,6 +143,34 @@ export async function autoTranslateArticle(
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : "Tradução falhou." };
   }
+}
+
+/** The authenticated editor calls this to translate on-device without process credentials. */
+export async function readLinkedSourceForLocalTranslation(articleId: string, sourceLanguage: string, targetLanguage: string): Promise<ActionResult<{
+  title: string; subtitle: string; excerpt: string; seo_title: string | null; seo_description: string | null;
+  content: Record<string, unknown>;
+}>> {
+  if (!isSupportedLocale(sourceLanguage) || !isSupportedLocale(targetLanguage) || sourceLanguage === targetLanguage) {
+    return { ok: false, error: "Selecione idiomas de origem e destino diferentes." };
+  }
+  const ctx = await getPublisherSession();
+  if (!ctx.supabase || !ctx.user || !ctx.profile) return { ok: false, error: "Sessão inválida." };
+  const { data: draft, error } = await ctx.supabase.from("articles")
+    .select("author_id, status, language, translation_group_id").eq("id", articleId).maybeSingle();
+  if (error || !draft || draft.status !== "draft" || draft.language !== targetLanguage || !canEditArticle(ctx.profile.role, draft.author_id, ctx.user.id)) {
+    return { ok: false, error: "A tradução local só pode preencher um rascunho no idioma já salvo." };
+  }
+  const { data: source, error: sourceError } = await ctx.supabase.from("articles")
+    .select("author_id, title, subtitle, excerpt, seo_title, seo_description, content")
+    .eq("translation_group_id", draft.translation_group_id).eq("language", sourceLanguage).maybeSingle();
+  if (sourceError || !source || !canEditArticle(ctx.profile.role, source.author_id, ctx.user.id)) {
+    return { ok: false, error: "Não encontrei uma origem autorizada e vinculada a este rascunho." };
+  }
+  return { ok: true, data: {
+    title: String(source.title ?? ""), subtitle: String(source.subtitle ?? ""), excerpt: String(source.excerpt ?? ""),
+    seo_title: source.seo_title ?? null, seo_description: source.seo_description ?? null,
+    content: (source.content as Record<string, unknown> | null) ?? emptyTipTapDocument(),
+  } };
 }
 
 export async function applyAutoTranslateToArticle(

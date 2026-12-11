@@ -23,6 +23,7 @@ type ArticleRow = {
   seo_title: string | null;
   seo_description: string | null;
   content?: Record<string, unknown>;
+  publisher_videos?: unknown;
   references_text: string | null;
   sources: unknown;
   banners?: unknown;
@@ -74,7 +75,7 @@ function mapSummary(
     title: row.title === row.title.toLocaleUpperCase(row.language)
       ? row.title.toLocaleLowerCase(row.language).replace(/\p{L}/u, (first) => first.toLocaleUpperCase(row.language))
       : row.title,
-    readingMinutes: estimateReadingTimeMinutes(row.content ?? {}),
+    readingMinutes: row.content ? estimateReadingTimeMinutes(row.content) : 0,
     subtitle: row.subtitle ?? "",
     excerpt: row.excerpt ?? "",
     cover_image: row.cover_image,
@@ -91,7 +92,7 @@ function mapSummary(
       youtube_horizontal: row.youtube_horizontal,
       youtube_vertical: row.youtube_vertical,
       video_primary: row.video_primary,
-      content: row.content ?? {},
+      content: row.content ?? { publisher_videos: row.publisher_videos },
     }),
   };
 }
@@ -110,14 +111,15 @@ function mapDetail(row: ArticleRow, summary: PublicArticleSummary): PublicArticl
   };
 }
 
-const listColumns =
-  "id, slug, language, title, subtitle, excerpt, cover_image, published_at, updated_at, featured, seo_title, seo_description, author_id, category_id, youtube_horizontal, youtube_vertical, video_primary, content";
-
-const listColumnsLegacy =
-  "id, slug, language, title, subtitle, excerpt, cover_image, published_at, updated_at, featured, seo_title, seo_description, author_id, category_id, content";
-
-const detailColumns = `${listColumns}, references_text, sources, banners`;
-const detailColumnsLegacy = `${listColumnsLegacy}, references_text, sources`;
+const commonColumns =
+  "id, slug, language, title, subtitle, excerpt, cover_image, published_at, updated_at, featured, seo_title, seo_description, author_id, category_id";
+const videoColumns = "youtube_horizontal, youtube_vertical, video_primary";
+// PostgREST projects the one legacy metadata key instead of transferring the entire article document.
+const listColumnsLegacy = `${commonColumns}, publisher_videos:content->publisher_videos`;
+const listColumns = `${listColumnsLegacy}, ${videoColumns}`;
+const detailColumnsLegacy = `${commonColumns}, content, references_text, sources`;
+const detailColumns = `${detailColumnsLegacy}, ${videoColumns}, banners`;
+const catalogOrder = "published_at";
 
 async function fetchPublishedArticles(language: string, limit: number, strict = false): Promise<PublicArticleSummary[]> {
   const supabase = createPublisherPublicClient(strict ? { sourceRead: true } : undefined);
@@ -217,7 +219,7 @@ const getCachedCatalog = unstable_cache(async (language: string) => {
       cover_image: publicCatalogImage(article.cover_image, siteOrigin, storageOrigin),
     })),
   };
-}, ["publisher-catalog-v2"], { revalidate: PUBLISHER_CATALOG_TTL_SECONDS, tags: [PUBLISHER_CATALOG_TAG] });
+}, ["publisher-catalog-v3-summaries"], { revalidate: PUBLISHER_CATALOG_TTL_SECONDS, tags: [PUBLISHER_CATALOG_TAG] });
 
 type PublicCatalogResult =
   | { status: "current" | "snapshot"; capturedAt: string; articles: PublicArticleSummary[] }
@@ -300,18 +302,22 @@ export async function getCachedPublishedArticle(slug: string, language: string) 
 const readRelatedPool = unstable_cache(async (language: string, category: string | null, count: number) => {
   const supabase = createPublisherPublicClient({ sourceRead: true });
   if (!supabase) throw new Error("Publisher related source unavailable");
-  let query = supabase.from("articles").select(listColumns)
-    .eq("language", language)
-    .eq("status", "published")
-    .lte("published_at", new Date().toISOString())
-    .order("published_at", { ascending: false })
-    .order("id", { ascending: false })
-    .limit(count);
-  if (category) query = query.eq("category_id", category);
-  const { data, error } = await query;
+  function read(columns: string) {
+    let query = supabase!.from("articles").select(columns)
+      .eq("language", language)
+      .eq("status", "published")
+      .lte("published_at", new Date().toISOString())
+      .order(catalogOrder, { ascending: false })
+      .order("id", { ascending: false })
+      .limit(count);
+    if (category) query = query.eq("category_id", category);
+    return query;
+  }
+  let { data, error } = await read(listColumns);
+  if (error && /youtube_|video_primary|column/i.test(error.message)) ({ data, error } = await read(listColumnsLegacy));
   if (error || !data) throw new Error("Publisher related source unavailable");
-  return hydrateSummaries(data as ArticleRow[], supabase);
-}, ["publisher-public-related-by-category-v1"], {
+  return hydrateSummaries(data as unknown as ArticleRow[], supabase);
+}, ["publisher-public-related-by-category-v2-summaries"], {
   revalidate: PUBLISHER_CATALOG_TTL_SECONDS,
   tags: [PUBLISHER_CATALOG_TAG],
 });
@@ -356,9 +362,4 @@ export async function getPublisherSitemapEntries(): Promise<{ url: string; lastM
   return entries;
 }
 
-export async function incrementArticleViews(id: string) {
-  const supabase = createPublisherPublicClient();
-  if (!supabase) return;
-  await supabase.rpc("increment_article_views", { article_id: id });
-}
 import { estimateReadingTimeMinutes } from "./tiptapPlainText";

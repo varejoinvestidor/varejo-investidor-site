@@ -211,7 +211,7 @@ export function PublisherArtigosHub({
                   <p className="mt-4 max-w-xl text-base leading-relaxed text-paper/65 md:text-lg">{featured.excerpt}</p>
                   <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.2em] text-paper/40">
                     {featured.category_name ?? "Editorial"} ·{" "}
-                    {new Date(featured.published_at).toLocaleDateString(dateLocale)} · {featured.readingMinutes} {language === "pt" ? "min de leitura" : "min"}
+                    {new Date(featured.published_at).toLocaleDateString(dateLocale)}{featured.readingMinutes > 0 && ` · ${featured.readingMinutes} ${language === "pt" ? "min de leitura" : "min"}`}
                   </p>
                 </div>
               </Link>
@@ -234,6 +234,7 @@ export function PublisherArtigosHub({
                 return (
                   <Link
                     key={post.id}
+                    prefetch={false}
                     href={getPublisherArticlePath(language, post.slug)}
                     className={`insight-editorial-card group overflow-hidden border border-gold/[0.14] bg-paper/[0.02] transition hover:border-gold/35 ${
                       landscapeCard || index % 7 === 0 ? "editorial-card--span-2" : ""
@@ -262,7 +263,7 @@ export function PublisherArtigosHub({
                     ) : null}
                     <div className="flex flex-1 flex-col p-5 md:p-6">
                       <p className="text-[10px] font-bold uppercase tracking-widest text-gold/80">
-                        {post.category_name ?? "Editorial"} · {new Date(post.published_at).toLocaleDateString(dateLocale)} · {post.readingMinutes} {language === "pt" ? "min de leitura" : "min"}
+                        {post.category_name ?? "Editorial"} · {new Date(post.published_at).toLocaleDateString(dateLocale)}{post.readingMinutes > 0 && ` · ${post.readingMinutes} ${language === "pt" ? "min de leitura" : "min"}`}
                       </p>
                       <h3 className="mt-2 font-serif text-2xl tracking-tight group-hover:text-gold">{post.title}</h3>
                       <p className="mt-3 flex-1 text-sm leading-relaxed text-paper/60 line-clamp-4">{post.excerpt}</p>
