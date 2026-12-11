@@ -1762,7 +1762,7 @@ export default function Home() {
               {getHomeHeroSubtext(locale)}
             </motion.p>
             <motion.div variants={fadeUp} className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <a href={formigaHref} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("home_formiga_click", { locale })} className="premium-button-gold border border-gold bg-gold px-7 py-4 text-center text-sm font-bold uppercase tracking-[0.18em] text-ink shadow-premium transition hover:-translate-y-0.5">
+              <a href={formigaHref} target="_blank" rel="noopener noreferrer" data-vi-no-track="" onClick={() => trackVarejoClick("home_formiga_click", { locale })} className="premium-button-gold border border-gold bg-gold px-7 py-4 text-center text-sm font-bold uppercase tracking-[0.18em] text-ink shadow-premium transition hover:-translate-y-0.5">
                 {copy.hero.free}
               </a>
               {loboHref ? (
@@ -1770,6 +1770,7 @@ export default function Home() {
                   href={loboHref}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-vi-no-track=""
                   onClick={() => trackVarejoClick("home_lobo_click", { locale })}
                   className={loboButtonClass}
                 >
@@ -1825,7 +1826,7 @@ export default function Home() {
                 const external = step.href === "formiga";
                 const mark = journeyMarks[step.href];
                 return (
-                <a key={step.title} href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} onClick={() => trackVarejoClick(`home_journey_${step.href}_click`, { locale })} className="level-card group relative block overflow-hidden [overflow-wrap:anywhere] border border-gold/[0.16] bg-paper p-5 shadow-fine transition duration-300 hover:-translate-y-1 hover:border-gold/[0.48] hover:shadow-premium">
+                <a key={step.title} href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} data-vi-no-track={external ? "" : undefined} onClick={() => trackVarejoClick(`home_journey_${step.href}_click`, { locale })} className="level-card group relative block overflow-hidden [overflow-wrap:anywhere] border border-gold/[0.16] bg-paper p-5 shadow-fine transition duration-300 hover:-translate-y-1 hover:border-gold/[0.48] hover:shadow-premium">
                   <div className="absolute inset-0 luxury-grid opacity-25" />
                   <div className="relative">
                     {mark ? <FinanceCardMark kind={mark} className="mb-4 !size-9 [&>svg]:size-5" /> : null}
@@ -2199,7 +2200,7 @@ export default function Home() {
               </p>
             ) : null}
             <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
-              <a href={t.freeChannel.link} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("home_final_formiga_click", { locale })} className="premium-button-gold border border-gold bg-gold px-7 py-4 text-sm font-bold uppercase tracking-[0.16em] text-ink transition">
+              <a href={t.freeChannel.link} target="_blank" rel="noopener noreferrer" data-vi-no-track="" onClick={() => trackVarejoClick("home_final_formiga_click", { locale })} className="premium-button-gold border border-gold bg-gold px-7 py-4 text-sm font-bold uppercase tracking-[0.16em] text-ink transition">
                 {copy.final.free}
               </a>
               <a href={educationHref} onClick={() => trackVarejoClick("home_final_education_click", { locale })} className="premium-button-ghost border border-paper/[0.25] bg-paper/[0.04] px-7 py-4 text-sm font-bold uppercase tracking-[0.16em] text-paper transition">

@@ -105,13 +105,18 @@ export function ViSiteAnalytics() {
       const elementKey = trackId ?? (href ? `link:${href}` : null) ?? elementLabel;
       if (!elementKey && !elementLabel) return;
 
-      const dedupe = `${pathname}|${elementKey}`;
-      try {
-        const last = sessionStorage.getItem(LAST_CLICK_KEY);
-        if (last === dedupe) return;
-        sessionStorage.setItem(LAST_CLICK_KEY, dedupe);
-      } catch {
-        /* ignore */
+      // An explicit WhatsApp CTA represents one outbound attempt per activation,
+      // even when the visitor opens the same channel twice from the same page.
+      const whatsappLocale = trackId ? el.getAttribute("data-vi-whatsapp-locale") : null;
+      if (!whatsappLocale) {
+        const dedupe = `${pathname}|${elementKey}`;
+        try {
+          const last = sessionStorage.getItem(LAST_CLICK_KEY);
+          if (last === dedupe) return;
+          sessionStorage.setItem(LAST_CLICK_KEY, dedupe);
+        } catch {
+          /* ignore */
+        }
       }
 
       sendEvent({
@@ -119,7 +124,7 @@ export function ViSiteAnalytics() {
         path: pathname ?? "/",
         elementKey,
         elementLabel,
-        locale: pageLocale(pathname ?? "/"),
+        locale: whatsappLocale ?? pageLocale(pathname ?? "/"),
         sessionId: analyticsSessionId(),
         timezone: visitorTimezone(),
       });

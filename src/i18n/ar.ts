@@ -1,3 +1,5 @@
+import { arabicWhatsAppChannels } from "../data/whatsappChannels";
+
 export const ar = {
   locale: "AR",
   nav: {
@@ -28,7 +30,7 @@ export const ar = {
     title: "قناة فورميغا المجانية",
     text: "استقبل إشارات مجانية وتحليلات للسوق وقراءة عالمية ومحتوى مالي يومي مباشرة عبر واتساب.",
     button: "ادخل القناة المجانية",
-    link: "https://whatsapp.com/channel/0029VbBtwwfCXC3HTPFmzo0q",
+    link: arabicWhatsAppChannels.formiga,
     eyebrow: "دخول مجاني",
   },
   signalBlock: {

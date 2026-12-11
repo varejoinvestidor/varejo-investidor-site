@@ -121,6 +121,8 @@ function ChannelCard({
             rel="noopener noreferrer"
             onClick={handleClick}
             data-channel-level={level}
+            data-vi-track={`picker_${level}_click`}
+            data-vi-whatsapp-locale={locale}
             className={`whatsapp-channel-card-cta mt-5 flex min-h-[3.25rem] max-w-sm items-center justify-center px-5 py-3.5 text-center text-xs font-black uppercase tracking-[0.16em] text-white transition ${
               isLobo ? "bg-[#c6994a] text-black hover:bg-[#d8ad52]" : "bg-[#0f8f56] hover:bg-[#16a767]"
             }`}

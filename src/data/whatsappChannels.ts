@@ -55,6 +55,11 @@ export const whatsappLandingLocales: Array<{
   { locale: "he", label: "עברית", short: "HE", rtl: true },
 ];
 
+export const arabicWhatsAppChannels = {
+  formiga: "https://whatsapp.com/channel/0029VbCvKci7IUYSbfKjGz0b",
+  lobo: "https://whatsapp.com/channel/0029VbDYtpI23n3g1vVJHp0v",
+} as const;
+
 export const whatsappChannels: Partial<Record<WhatsAppLandingLocale, Partial<Record<WhatsAppChannelLevel, string>>>> = {
   pt: {
     formiga: "https://whatsapp.com/channel/0029Va9J7SAAO7R8cN76Ib13",
@@ -76,10 +81,7 @@ export const whatsappChannels: Partial<Record<WhatsAppLandingLocale, Partial<Rec
     formiga: "https://whatsapp.com/channel/0029Vb8TMuBKGGG9v5mtfg1H",
     lobo: "https://whatsapp.com/channel/0029VbCwhq4LY6cyIiRGJF3S",
   },
-  ar: {
-    formiga: "https://whatsapp.com/channel/0029VbCvKci7IUYSbfKjGz0b",
-    lobo: "https://whatsapp.com/channel/0029VbCvKci7IUYSbfKjGz0b",
-  },
+  ar: arabicWhatsAppChannels,
   he: {
     formiga: "https://whatsapp.com/channel/0029VbBtwwfCXC3HTPFmzo0q",
     lobo: "https://whatsapp.com/channel/0029Vb8JDbELo4hcxcQaOG2Z",

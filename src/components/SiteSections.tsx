@@ -553,8 +553,8 @@ export function SiteChrome({
           </div>
 
           <div className="mobile-drawer-actions">
-            <a href={safeT.freeChannel.link} target="_blank" rel="noopener noreferrer" className="is-primary">{safeT.freeChannel.button}</a>
-            <a href={mobileLoboHref} target="_blank" rel="noopener noreferrer" className="is-channel" data-mobile-channel="lobo">
+            <a href={safeT.freeChannel.link} target="_blank" rel="noopener noreferrer" className="is-primary" data-vi-track="nav_formiga_click" data-vi-whatsapp-locale={locale}>{safeT.freeChannel.button}</a>
+            <a href={mobileLoboHref} target="_blank" rel="noopener noreferrer" className="is-channel" data-mobile-channel="lobo" data-vi-track="nav_lobo_click" data-vi-whatsapp-locale={locale}>
               {getLoboChannelButtonLabel(locale)}{mobileLoboUsesEnglish ? " (EN)" : ""}
             </a>
             <a href={localizedPage("/select")}>Select</a>
