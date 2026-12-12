@@ -88,21 +88,21 @@ function renderText(node: TipTapNode, key: string): ReactNode {
   return <>{el}</>;
 }
 
-function renderNode(node: TipTapNode, index: number): ReactNode {
+function renderNode(node: TipTapNode, index: number, language: string): ReactNode {
   const key = `${node.type}-${index}`;
 
   if (node.type === "text") return <span key={key}>{renderText(node, key)}</span>;
 
-  const children = node.content?.map((child, i) => renderNode(child, i));
+  const children = node.content?.map((child, i) => renderNode(child, i, language));
 
   switch (node.type) {
     case CHART_NODE: {
       const chart = validateChart(node.attrs?.data);
-      return chart ? <EditorialChart key={key} data={chart} /> : null;
+      return chart ? <EditorialChart key={key} data={chart} language={language} /> : null;
     }
     case INLINE_BANNER_NODE: {
       const banner = validateInlineBanner(node.attrs?.data);
-      return banner ? <InlineArticleBanner key={key} data={banner} /> : null;
+      return banner ? <InlineArticleBanner key={key} data={banner} language={language} /> : null;
     }
     case "doc":
       return (
@@ -227,15 +227,15 @@ function renderNode(node: TipTapNode, index: number): ReactNode {
 
 type InlineSlot = { position: number; node: ReactNode };
 
-function insertInlineSlots(nodes: TipTapNode[], slots: InlineSlot[]): ReactNode[] {
-  if (!slots.length) return nodes.map((node, index) => renderNode(node, index));
+function insertInlineSlots(nodes: TipTapNode[], slots: InlineSlot[], language: string): ReactNode[] {
+  if (!slots.length) return nodes.map((node, index) => renderNode(node, index, language));
 
   const sorted = [...slots].sort((a, b) => a.position - b.position);
   const output: ReactNode[] = [];
   let slotIndex = 0;
 
   for (let i = 0; i < nodes.length; i++) {
-    output.push(renderNode(nodes[i], i));
+    output.push(renderNode(nodes[i], i, language));
     const progress = ((i + 1) / nodes.length) * 100;
     while (slotIndex < sorted.length && progress >= sorted[slotIndex].position) {
       output.push(
@@ -263,8 +263,10 @@ export function TipTapArticleBody({
   document,
   inlineSlot,
   inlineSlots,
+  language = "pt",
 }: {
   document: Record<string, unknown>;
+  language?: string;
   /** @deprecated Use `inlineSlots` com posição 0–100. */
   inlineSlot?: ReactNode;
   /** Banners no meio do texto; `position` = % do corpo (ex.: 35, 50, 72). */
@@ -284,10 +286,10 @@ export function TipTapArticleBody({
   if (!slots.length) {
     return (
       <div className={PROSE_STACK_CLASS}>
-        {nodes.map((node, index) => renderNode(node, index))}
+        {nodes.map((node, index) => renderNode(node, index, language))}
       </div>
     );
   }
 
-  return <div className={PROSE_STACK_CLASS}>{insertInlineSlots(nodes, slots)}</div>;
+  return <div className={PROSE_STACK_CLASS}>{insertInlineSlots(nodes, slots, language)}</div>;
 }

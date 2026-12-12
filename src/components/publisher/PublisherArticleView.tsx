@@ -7,6 +7,8 @@ import { motion } from "framer-motion";
 import { SiteChrome, SupportFooter, fadeUp, useSiteLocale } from "../SiteSections";
 import { ArticleChannelFooterBanner } from "./ArticleChannelFooterBanner";
 import { LoboChannelArticleBanner } from "./LoboChannelArticleBanner";
+import { inlineBannerPresetsInContent, isInlineBannerPreset } from "../../publisher/blocks/editorialBlocks";
+import { inferChannelBannerPreset } from "../../publisher/types/banner";
 import { TipTapArticleBody } from "../../publisher/public/TipTapArticleBody";
 import { estimateReadingTimeMinutes } from "../../publisher/public/tiptapPlainText";
 import type { PublicArticleDetail, PublicArticleSummary } from "../../publisher/public/types";
@@ -44,16 +46,23 @@ export function PublisherArticleView({
   const siteSocials = getSiteSocialLinksForLanguage(lang);
   const verticalAside = hasArticleVideo(article.videos) && Boolean(article.videos.vertical);
 
+  const nativeBannerPresets = inlineBannerPresetsInContent(article.content);
+  const legacyBanners = article.banners.filter((banner) => {
+    const preset = banner.preset ?? inferChannelBannerPreset(banner);
+    return !isInlineBannerPreset(preset) || !nativeBannerPresets.has(preset);
+  });
+  // Banners explicitly placed within the text take precedence over duplicate legacy or fallback banners.
   const articleMain = (
     <>
-      <PublisherArticleBanners banners={article.banners} placement="top" language={lang} />
+      <PublisherArticleBanners banners={legacyBanners} placement="top" language={lang} />
       {article.excerpt ? (
         <p className="border-b border-gold/[0.12] pb-8 text-xl leading-[1.85] text-paper/[0.82]">{article.excerpt}</p>
       ) : null}
       <div className={article.excerpt ? "mt-8" : "mt-10"}>
         <TipTapArticleBody
           document={article.content}
-          inlineSlots={article.banners
+          language={lang}
+          inlineSlots={legacyBanners
             .filter((b) => b.placement === "inline")
             .map((b) => ({
               position: b.inline_position ?? 50,
@@ -82,8 +91,8 @@ export function PublisherArticleView({
           {article.references_text}
         </div>
       ) : null}
-      <PublisherArticleBanners banners={article.banners} placement="bottom" language={lang} />
-      <LoboChannelArticleBanner slug={article.slug} language={lang} banners={article.banners} />
+      <PublisherArticleBanners banners={legacyBanners} placement="bottom" language={lang} />
+      {!nativeBannerPresets.has("lobo") && <LoboChannelArticleBanner slug={article.slug} language={lang} banners={legacyBanners} />}
       <div className="insight-share mt-12">
         <div className="grid gap-8 md:grid-cols-2">
           <div>
@@ -226,7 +235,7 @@ export function PublisherArticleView({
           ) : null}
         </article>
 
-        <ArticleChannelFooterBanner slug={article.slug} language={lang} banners={article.banners} />
+        {!nativeBannerPresets.has("formiga") && <ArticleChannelFooterBanner slug={article.slug} language={lang} banners={legacyBanners} />}
         <SupportFooter t={t} locale={locale} onLocaleChange={changeLocale} />
       </main>
     </>

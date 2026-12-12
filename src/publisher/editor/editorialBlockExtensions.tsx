@@ -2,14 +2,16 @@
 
 import { Node } from "@tiptap/core";
 import { NodeViewWrapper, ReactNodeViewRenderer, type NodeViewProps } from "@tiptap/react";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { CHART_NODE, INLINE_BANNER_NODE, parseBlockAttribute, validateChart, validateInlineBanner } from "../blocks/editorialBlocks";
 import { EditorialChart } from "../blocks/EditorialChart";
 import { InlineArticleBanner } from "../blocks/InlineArticleBanner";
+import { InlineBannerEditorContext } from "./InlineBannerEditorContext";
 import { EditorialBlockForm } from "./EditorialBlockForm";
 
 function BlockNodeView({ node, editor, updateAttributes, deleteNode }: NodeViewProps) {
   const [editing, setEditing] = useState(false);
+  const { language } = useContext(InlineBannerEditorContext);
   const isChart = node.type.name === CHART_NODE;
   const kind = isChart ? CHART_NODE : INLINE_BANNER_NODE;
   const chart = isChart ? validateChart(node.attrs.data) : null;
@@ -17,12 +19,12 @@ function BlockNodeView({ node, editor, updateAttributes, deleteNode }: NodeViewP
   const name = isChart ? "Gráfico 3D" : "Banner no texto";
   return (
     <NodeViewWrapper contentEditable={false} className="my-3 block max-w-full">
-      {chart && <EditorialChart data={chart} />}
-      {banner && <InlineArticleBanner data={banner} />}
+      {chart && <EditorialChart data={chart} language={language} />}
+      {banner && <InlineArticleBanner data={banner} language={language} preview={editor.isEditable} />}
       {editor.isEditable && !editing && (
         <div className="mt-1 flex flex-wrap gap-2">
-          <button type="button" className="min-h-[40px] rounded border border-line/20 px-2 text-xs font-semibold text-paper" onClick={() => setEditing(true)}>Editar {name}</button>
-          <button type="button" className="min-h-[40px] rounded border border-line/20 px-2 text-xs text-paper" onClick={() => deleteNode()}>Remover {name}</button>
+          <button type="button" className="min-h-[44px] rounded border border-line/20 px-2 text-xs font-semibold text-paper" onClick={() => setEditing(true)}>Editar {name}</button>
+          <button type="button" className="min-h-[44px] rounded border border-line/20 px-2 text-xs text-paper" onClick={() => deleteNode()}>Remover {name}</button>
         </div>
       )}
       {editor.isEditable && editing && <EditorialBlockForm kind={kind} initial={chart ?? banner} onCancel={() => setEditing(false)} onSave={(data) => { updateAttributes({ data }); setEditing(false); }} />}

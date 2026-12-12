@@ -8,7 +8,27 @@ const row = (input: unknown): Record<string, unknown> => input && typeof input =
 
 export type ChartPoint = { label: string; value: number };
 export type ChartData = { title: string; unit: string; points: ChartPoint[] };
-export type InlineBannerData = { image: string; alt: string; href: string };
+export const INLINE_BANNER_PRESETS = ["formiga", "lobo", "elite", "educacao", "select", "private"] as const;
+export type InlineBannerPreset = (typeof INLINE_BANNER_PRESETS)[number];
+export type InlineBannerData = { image: string; alt: string; href: string; preset?: InlineBannerPreset; scale?: 75 | 100 };
+export function isInlineBannerPreset(value: unknown): value is InlineBannerPreset {
+  return typeof value === "string" && (INLINE_BANNER_PRESETS as readonly string[]).includes(value);
+}
+
+export function inlineBannerPresetsInContent(content: unknown): Set<InlineBannerPreset> {
+  const presets = new Set<InlineBannerPreset>();
+  function visit(input: unknown, depth: number) {
+    if (depth > 14) return;
+    const node = row(input);
+    if (node.type === INLINE_BANNER_NODE) {
+      const data = validateInlineBanner(row(node.attrs).data);
+      if (data?.preset) presets.add(data.preset);
+    }
+    if (Array.isArray(node.content)) node.content.forEach((child) => visit(child, depth + 1));
+  }
+  visit(content, 0);
+  return presets;
+}
 
 export function validateChart(input: unknown): ChartData | null {
   const data = row(input);
@@ -66,7 +86,11 @@ export function validateInlineBanner(input: unknown): InlineBannerData | null {
   const href = data.href == null || data.href === "" ? "" : safeHttpUrl(data.href);
   const alt = safeText(data.alt, 170);
   if (!image || !alt || (data.href && !href)) return null;
-  return { image, alt, href };
+  return {
+    image, alt, href,
+    ...(isInlineBannerPreset(data.preset) ? { preset: data.preset } : {}),
+    ...(data.scale === 75 ? { scale: 75 as const } : {}),
+  };
 }
 
 export function parseBlockAttribute(value: string | null): unknown {

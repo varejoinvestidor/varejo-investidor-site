@@ -1,12 +1,9 @@
 import { chartScale, type ChartData } from "./editorialBlocks";
+import { articleChartLocale } from "./chartLocale";
 import styles from "./EditorialChart.module.css";
 
-const number = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 8 });
-function show(value: number, ticks = false) {
-  return value !== 0 && Math.abs(value) < 1e-8 || ticks && Math.abs(value) >= 1e8 ? value.toExponential().replace(".", ",") : number.format(value);
-}
-
-export function EditorialChart({ data }: { data: ChartData }) {
+export function EditorialChart({ data, language = "pt" }: { data: ChartData; language?: string }) {
+  const { unit, scroll, values, lang, dir, show } = articleChartLocale(language);
   const scale = chartScale(data.points);
   const count = data.points.length;
   const width = Math.max(440, count * 85 + 72);
@@ -20,12 +17,12 @@ export function EditorialChart({ data }: { data: ChartData }) {
   const zero = yOf(0);
 
   return (
-    <figure className={styles.frame} data-publisher-chart>
+    <figure className={styles.frame} data-publisher-chart lang={lang} dir={dir}>
       <figcaption>
         <strong>{data.title}</strong>
-        {data.unit && <span>Unidade: {data.unit}</span>}
+        {data.unit && <span>{unit}: <bdi>{data.unit}</bdi></span>}
       </figcaption>
-      <div className={styles.scroller} tabIndex={count > 5 ? 0 : undefined} aria-label={count > 5 ? "Gráfico com rolagem horizontal" : undefined}>
+      <div className={styles.scroller} tabIndex={count > 5 ? 0 : undefined} role={count > 5 ? "region" : undefined} aria-label={count > 5 ? scroll : undefined} dir="ltr">
         <div className={styles.canvas} style={count > 5 ? { minWidth: count * 66 } : undefined} dir="ltr">
           <svg viewBox={`0 0 ${width} 220`} aria-hidden="true" focusable="false">
             {scale.ticks.filter((tick) => tick !== 0).map((tick) => {
@@ -45,11 +42,11 @@ export function EditorialChart({ data }: { data: ChartData }) {
               </g>;
             })}
             <line x1={left} x2={right} y1={zero} y2={zero} className={styles.zero} data-chart-baseline />
-            <text className={styles.zeroTick} x={left - 7} y={zero + 4} textAnchor="end">0</text>
+            <text className={styles.zeroTick} x={left - 7} y={zero + 4} textAnchor="end">{show(0)}</text>
           </svg>
-          <ol className={styles.labels} aria-label="Categorias e valores" style={{ gridTemplateColumns: `repeat(${count},minmax(0,1fr))`, paddingInlineStart: `${left / width * 100}%`, paddingInlineEnd: `${(width-right)/width * 100}%` }}>
+          <ol className={styles.labels} aria-label={values} style={{ gridTemplateColumns: `repeat(${count},minmax(0,1fr))`, paddingInlineStart: `${left / width * 100}%`, paddingInlineEnd: `${(width-right)/width * 100}%` }}>
             {data.points.map(({ label, value }, i) => <li key={i} dir="auto" data-negative={value < 0 || undefined}>
-              <strong>{show(value)}</strong><span>{label}</span>
+              <strong><bdi>{show(value)}</bdi></strong><span>{label}</span>
             </li>)}
           </ol>
         </div>

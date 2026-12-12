@@ -28,7 +28,8 @@ import {
 } from "../translation/actions";
 import { ChannelBannerByPreset } from "../../components/banners/ChannelBannerByPreset";
 import { ARTICLE_BANNER_PRESETS, bannerFromPreset, resolveArticleBanner } from "../data/articleBannerPresets";
-import { isChannelBannerPreset } from "../types/banner";
+import { inlineBannerPresetsInContent, isInlineBannerPreset } from "../blocks/editorialBlocks";
+import { inferChannelBannerPreset, isChannelBannerPreset } from "../types/banner";
 import { PUBLISHER_LANGUAGE_OPTIONS } from "../locales";
 import {
   bannersFromArticleContent,
@@ -350,7 +351,14 @@ export function ArticleEditorWorkspace({ initial, categories, tags, profile }: P
     setPendingAction(null);
   }
 
+  const nativeBannerPresets = inlineBannerPresetsInContent(article.content);
+  const legacyBannerPresets = article.banners.map((banner) => banner.preset ?? inferChannelBannerPreset(banner));
+  function hasBannerPreset(preset: ArticleBannerPreset) {
+    return legacyBannerPresets.includes(preset) || (isInlineBannerPreset(preset) && nativeBannerPresets.has(preset));
+  }
+
   function addBannerPreset(preset: ArticleBannerPreset) {
+    if (hasBannerPreset(preset)) return;
     const banner = bannerFromPreset(preset, "inline");
     patchArticle((prev) => ({
       ...prev,
@@ -691,6 +699,8 @@ export function ArticleEditorWorkspace({ initial, categories, tags, profile }: P
           <PublisherRichTextEditor
             content={article.content}
             editable={!preview}
+            language={article.language}
+            legacyBannerPresets={legacyBannerPresets.filter(isInlineBannerPreset)}
             onChange={(json) =>
               patchArticle((prev) => ({
                 ...prev,
@@ -914,12 +924,12 @@ export function ArticleEditorWorkspace({ initial, categories, tags, profile }: P
                 <button
                   key={preset.id}
                   type="button"
-                  disabled={preview}
+                  disabled={preview || hasBannerPreset(preset.id)}
                   onClick={() => addBannerPreset(preset.id)}
-                  className="rounded border border-line/15 px-2 py-2 text-left text-[11px] transition hover:border-gold/40"
+                  className="rounded border border-line/15 px-2 py-2 text-left text-[11px] transition hover:border-gold/40 disabled:opacity-50"
                 >
                   <span className="font-semibold text-gold">{preset.label}</span>
-                  <span className="mt-0.5 block text-paper/45">{preset.description}</span>
+                  <span className="mt-0.5 block text-paper/45">{hasBannerPreset(preset.id) ? "Já usado neste artigo" : preset.description}</span>
                 </button>
               ))}
             </div>

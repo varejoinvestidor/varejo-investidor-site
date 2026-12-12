@@ -1,10 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useContext, useState } from "react";
 import {
   CHART_NODE, INLINE_BANNER_NODE, EXAMPLE_LIQUIDITY_CHART, MAX_CHART_ROWS, parseChartValue,
-  validateChart, validateInlineBanner, type ChartData, type InlineBannerData,
+  INLINE_BANNER_PRESETS, validateChart, validateInlineBanner, type ChartData, type InlineBannerData, type InlineBannerPreset,
 } from "../blocks/editorialBlocks";
+import { InlineArticleBanner } from "../blocks/InlineArticleBanner";
+import { INLINE_BANNER_NAMES, inlineBannerPresetInfo } from "../data/inlineBannerPresets";
+import { InlineBannerEditorContext } from "./InlineBannerEditorContext";
 
 type Props = {
   kind: typeof CHART_NODE | typeof INLINE_BANNER_NODE;
@@ -22,15 +25,31 @@ export function EditorialBlockForm({ kind, initial, onSave, onCancel }: Props) {
   const [unit, setUnit] = useState(chart?.unit ?? "");
   const [points, setPoints] = useState((chart?.points ?? [{label:"",value:0},{label:"",value:0}]).map(p => ({ label: p.label, value: chart ? String(p.value).replace(".", ",") : "" })));
   const [image, setImage] = useState(banner?.image ?? "");
+  const { language, existing } = useContext(InlineBannerEditorContext);
+  const [preset, setPreset] = useState<InlineBannerPreset | undefined>(banner?.preset);
+  const [scale, setScale] = useState<75 | 100>(banner?.scale ?? 100);
+  const presetInfo = preset ? inlineBannerPresetInfo(preset, language) : null;
+  const [imageFailed, setImageFailed] = useState(false);
   const [alt, setAlt] = useState(banner?.alt ?? "");
   const [href, setHref] = useState(banner?.href ?? "");
   const [error, setError] = useState("");
+  const bannerInput = { image: presetInfo?.image ?? image, alt, href: presetInfo?.href ?? href, ...(preset ? { preset } : {}), scale };
+  const validBanner = kind === INLINE_BANNER_NODE ? validateInlineBanner(bannerInput) : null;
+
+  function choosePreset(next: InlineBannerPreset) {
+    const info = inlineBannerPresetInfo(next, language);
+    setPreset(next); setImage(info.image); setHref(info.href); setAlt(info.alt); setImageFailed(false); setError("");
+  }
   const updatePoint = (index: number, key: "label" | "value", value: string) => setPoints(previous => previous.map((point, i) => i === index ? { ...point, [key]: value } : point));
 
   function submit() {
     const result = kind === CHART_NODE
       ? validateChart({ title, unit, points: points.map(p => ({ label: p.label, value: parseChartValue(p.value) })) })
-      : validateInlineBanner({ image, alt, href });
+      : validBanner;
+    if (kind === INLINE_BANNER_NODE && preset && preset !== banner?.preset && existing.has(preset)) {
+      setError("Esse modelo já está no artigo. Edite ou remova o existente primeiro.");
+      return;
+    }
     if (!result) {
       setError(kind === CHART_NODE
         ? "Informe título, categoria e valor em cada linha. Use números em formato simples, por exemplo −20 ou 12,5; não use separador de milhar."
@@ -65,9 +84,41 @@ export function EditorialBlockForm({ kind, initial, onSave, onCancel }: Props) {
         </>
       ) : (
         <>
-          <label className="block text-xs">URL da imagem<input autoFocus className={control} type="text" inputMode="url" maxLength={1600} value={image} placeholder="https://… ou /banners/…" onChange={e=>setImage(e.target.value)} /></label>
-          <label className="block text-xs">Texto alternativo<input className={control} maxLength={170} value={alt} onChange={e=>setAlt(e.target.value)} /></label>
-          <label className="block text-xs">Link ao clicar (opcional)<input className={control} type="text" inputMode="url" maxLength={1600} value={href} onChange={e=>setHref(e.target.value)} /></label>
+          <p className="text-xs text-paper/70">Escolha um modelo ou informe sua própria imagem. Nada é inserido até confirmar.</p>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3" role="group" aria-label="Modelos oficiais de banner">
+            {INLINE_BANNER_PRESETS.map((candidate) => {
+              const info = inlineBannerPresetInfo(candidate, language);
+              const taken = candidate !== banner?.preset && existing.has(candidate);
+              return (
+                <button key={candidate} title={taken ? "Já presente no artigo" : undefined} type="button" className={secondary + " min-w-0 !px-1" + (preset === candidate ? " border-gold bg-gold/10" : "")} aria-pressed={preset === candidate} disabled={taken} onClick={() => choosePreset(candidate)}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={info.image} alt="" width={1080} height={720} loading="lazy" className="!m-0 mx-auto block h-10 w-full object-contain" />
+                  <span className="block [overflow-wrap:anywhere]">{INLINE_BANNER_NAMES[candidate]}{taken ? " · já usado" : ""}</span>
+                </button>
+              );
+            })}
+          </div>
+          {presetInfo ? (
+            <div className="space-y-1 text-xs">
+              <p><strong>Destino no idioma do artigo ({language}):</strong> <span className="break-all">{presetInfo.href}</span></p>
+              {presetInfo.channelDestination ? <p>Sem canal próprio neste idioma: o link abre o canal em inglês.</p> : null}
+              <button type="button" className={secondary} onClick={() => {
+                setImage(presetInfo.image); setHref(presetInfo.href); setPreset(undefined); setError("");
+              }}>Tornar personalizado</button>
+            </div>
+          ) : (
+            <label className="block text-xs">URL da imagem<input className={control} type="text" inputMode="url" maxLength={1600} value={image} placeholder="https://… ou /banners/…" onChange={e=>{setImage(e.target.value);setImageFailed(false);}} /></label>
+          )}
+          <label className="block text-xs">Texto alternativo<input className={control} maxLength={170} value={alt} placeholder="Descreva a imagem e seu objetivo" onChange={e=>setAlt(e.target.value)} /></label>
+          {!presetInfo && <label className="block text-xs">Link ao clicar (opcional)<input className={control} type="text" inputMode="url" maxLength={1600} value={href} onChange={e=>setHref(e.target.value)} /></label>}
+          <label className="block text-xs">Largura no computador<select className={control} value={scale} onChange={e=>setScale(e.target.value === "75" ? 75 : 100)}><option value={100}>Largura completa</option><option value={75}>75%, centralizado</option></select></label>
+          <p className="text-xs text-paper/70">No celular, o banner ocupa a largura disponível e a imagem não é cortada.</p>
+          {validBanner && <div className="max-w-sm space-y-1">
+            <p className="text-xs font-semibold">Prévia do artigo</p>
+            {imageFailed ? <p role="status" className="text-xs">A imagem não carregou. Confira o endereço antes de salvar.</p> : (
+              <div onErrorCapture={() => setImageFailed(true)}><InlineArticleBanner data={validBanner} language={language} preview /></div>
+            )}
+          </div>}
         </>
       )}
       {error && <p role="alert" className="text-sm text-paper">{error}</p>}

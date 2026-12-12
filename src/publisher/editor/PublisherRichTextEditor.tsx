@@ -15,7 +15,8 @@ import Underline from "@tiptap/extension-underline";
 import { useEffect, useRef, useState } from "react";
 import { parseYouTubeVideoId, sanitizeTipTapForSave, youtubeEmbedSrc } from "./youtubeEmbed";
 import { PublisherImage } from "./publisherImageExtension";
-import { CHART_NODE, INLINE_BANNER_NODE } from "../blocks/editorialBlocks";
+import { CHART_NODE, INLINE_BANNER_NODE, inlineBannerPresetsInContent, type InlineBannerPreset } from "../blocks/editorialBlocks";
+import { InlineBannerEditorContext } from "./InlineBannerEditorContext";
 import { EditorialBlockForm } from "./EditorialBlockForm";
 import { PublisherChart3d, PublisherInlineBanner } from "./editorialBlockExtensions";
 import { ARTICLE_INTERNAL_PAGES } from "./articleInternalPages";
@@ -24,6 +25,8 @@ type Props = {
   content: Record<string, unknown>;
   onChange: (json: Record<string, unknown>) => void;
   editable?: boolean;
+  language?: string;
+  legacyBannerPresets?: InlineBannerPreset[];
 };
 
 function ToolbarButton({
@@ -51,7 +54,7 @@ function ToolbarButton({
   );
 }
 
-export function PublisherRichTextEditor({ content, onChange, editable = true }: Props) {
+export function PublisherRichTextEditor({ content, onChange, editable = true, language = "pt", legacyBannerPresets = [] }: Props) {
   const syncingRef = useRef(false);
   const [pagesOpen, setPagesOpen] = useState(false);
   const [block, setBlock] = useState<typeof CHART_NODE | typeof INLINE_BANNER_NODE | null>(null);
@@ -116,7 +119,8 @@ export function PublisherRichTextEditor({ content, onChange, editable = true }: 
   const imageActive = editor.isActive("image");
 
   return (
-    <div className="overflow-hidden rounded-lg border border-line/15 bg-[#0a0a0a]">
+    <InlineBannerEditorContext.Provider value={{ language, existing: new Set([...legacyBannerPresets, ...inlineBannerPresetsInContent(content)]) }}>
+    <div className="min-w-0 overflow-hidden rounded-lg border border-line/15 bg-ink">
       {editable ? (
         <div className="space-y-2 border-b border-line/10 px-2 py-2">
           <div className="flex flex-wrap gap-1">
@@ -269,6 +273,7 @@ export function PublisherRichTextEditor({ content, onChange, editable = true }: 
         </p>
       ) : null}
     </div>
+    </InlineBannerEditorContext.Provider>
   );
 }
 
