@@ -15,8 +15,11 @@ import {
   getFormigaChannelUrl,
   getLoboChannelButtonLabel,
   getLoboChannelUrl,
+  siteLocaleToWhatsAppLocale,
+  whatsappLandingCopy,
 } from "../src/data/whatsappChannels";
 import type { Locale } from "../src/i18n";
+import { whatsappJourneyCopy } from "../src/data/whatsappJourney";
 import { isSupportedLocale, type SupportedLocale } from "../src/i18n/locales";
 import { localeToUrlSegment, localizedPath } from "../src/i18n/routing";
 import { getHomeHeroSubtext, homeHeroSubtext } from "../src/data/homeHeroSubtext";
@@ -1682,6 +1685,7 @@ const homeFlowCopy: Record<Locale, {
 // Matches the stable product hrefs across locale-specific copy.
 const journeyMarks: Readonly<Partial<Record<string, FinanceMark>>> = {
   formiga: "research",
+  lobo: "pips",
   elite: "pips",
   select: "basket",
   private: "reserve",
@@ -1720,6 +1724,13 @@ export default function Home() {
   const formigaHref = getFormigaChannelUrl(locale, t.freeChannel.link);
   const loboHref = getLoboChannelUrl(locale);
   const loboLabel = getLoboChannelButtonLabel(locale);
+  const whatsappLocale = siteLocaleToWhatsAppLocale(locale);
+  const loboCopy = whatsappLandingCopy[whatsappLocale ?? "en"].lobo;
+  const journeyCards = [
+    journey.cards[0],
+    { title: "Lobo", wealth: whatsappJourneyCopy(whatsappLocale).copy.free, goal: loboCopy.description, cta: loboLabel, href: "lobo" },
+    ...journey.cards.slice(1),
+  ];
   const loboButtonClass =
     "premium-button-ghost border border-ink/[0.18] bg-paper/[0.03] px-7 py-4 text-center text-sm font-bold uppercase tracking-[0.18em] text-ink transition hover:-translate-y-0.5";
 
@@ -1811,18 +1822,17 @@ export default function Home() {
         >
           <div className="absolute inset-0 terminal-grid opacity-20" />
           <div className="absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-gold/[0.07] blur-3xl" />
-          <div className="relative grid gap-8 lg:grid-cols-[0.42fr_1fr] lg:items-center">
+          <div className="relative grid gap-8">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.34em] text-gold">{journey.eyebrow}</p>
               <h2 className="mt-4 font-serif text-4xl leading-[1.04] tracking-[-0.04em] md:text-5xl">
-                {journey.title}
+                {journey.eyebrow}
               </h2>
               <p className="mt-5 text-base leading-8 text-ink/[0.68]">{journey.text}</p>
             </div>
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-              {journey.cards.map((step) => {
-                const href = step.href === "formiga" ? t.freeChannel.link : step.href === "elite" ? localizedPage("/sinais") : localizedPage(`/${step.href}`);
-                const external = step.href === "formiga";
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+              {journeyCards.map((step) => {
+                const href = step.href === "formiga" ? formigaHref : step.href === "lobo" ? loboHref ?? localizedPage("/canais-whatsapp") : step.href === "elite" ? localizedPage("/sinais") : localizedPage(`/${step.href}`);
+                const external = step.href === "formiga" || (step.href === "lobo" && Boolean(loboHref));
                 const mark = journeyMarks[step.href];
                 return (
                 <a key={step.title} href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} onClick={() => trackVarejoClick(`home_journey_${step.href}_click`, { locale })} className="level-card group relative block overflow-hidden [overflow-wrap:anywhere] border border-gold/[0.16] bg-paper p-5 shadow-fine transition duration-300 hover:-translate-y-1 hover:border-gold/[0.48] hover:shadow-premium">
@@ -1916,6 +1926,13 @@ export default function Home() {
               <a href={educationHref} onClick={() => trackVarejoClick("home_education_base_click", { locale })} className="premium-button-gold mt-8 inline-flex border border-gold bg-gold px-7 py-4 text-xs font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5">
                 {educationBase.cta}
               </a>
+              <div className="mt-5 flex flex-wrap gap-3" data-investor-profile-links>
+                {(["formiga", "lobo", "harpia"] as const).map((level) => (
+                  <a key={level} href={localizedPage(`/nivel-${level}`)} onClick={() => trackVarejoClick(`home_profile_${level}_click`, { locale })} className="inline-flex min-h-11 items-center border border-gold/30 px-4 py-2 text-sm font-semibold capitalize text-ink transition hover:border-gold">
+                    {level}
+                  </a>
+                ))}
+              </div>
             </div>
           </motion.div>
         </div>
