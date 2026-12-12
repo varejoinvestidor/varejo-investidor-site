@@ -12,7 +12,7 @@ const ITEMS = [
   ["/admin/artigos/relatorios", "Relatórios"],
 ] as const;
 
-export function ArticlesPortalNav() {
+function ArticleToolLinks() {
   return (
     <nav aria-label="Ferramentas dos artigos" className="admin-article-nav flex flex-wrap gap-2 text-xs">
       {ITEMS.map(([href, label]) => (
@@ -21,5 +21,17 @@ export function ArticlesPortalNav() {
         </Link>
       ))}
     </nav>
+  );
+}
+
+export function ArticlesPortalNav() {
+  return (
+    <>
+      <div className="admin-article-tools-desktop"><ArticleToolLinks /></div>
+      <details className="admin-article-tools-mobile">
+        <summary>Ferramentas dos artigos</summary>
+        <ArticleToolLinks />
+      </details>
+    </>
   );
 }
