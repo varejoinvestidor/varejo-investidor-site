@@ -479,7 +479,18 @@ export function SiteChrome({
             </span>
           </a>
 
-          <div className="desktop-main-menu site-header-menu hidden min-w-0 flex-1 items-center justify-center gap-0.5 border border-ink/[0.08] bg-white p-1 text-sm text-ink/[0.66] shadow-fine xl:flex">
+          <div
+            className="desktop-main-menu site-header-menu hidden min-w-0 flex-1 items-center justify-center gap-0.5 border border-ink/[0.08] bg-white p-1 text-sm text-ink/[0.66] shadow-fine xl:flex"
+            onFocusCapture={(event) => {
+              const menu = event.currentTarget;
+              if (menu.scrollWidth <= menu.clientWidth) return;
+              const link = event.target.getBoundingClientRect();
+              const viewport = menu.getBoundingClientRect();
+              const inset = 4;
+              if (link.left < viewport.left + inset) menu.scrollLeft += link.left - viewport.left - inset;
+              else if (link.right > viewport.right - inset) menu.scrollLeft += link.right - viewport.right + inset;
+            }}
+          >
             {firstNavItems.map((item) => {
               const isActive = isActivePath(item.activePaths);
               return (
