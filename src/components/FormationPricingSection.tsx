@@ -16,7 +16,7 @@ import {
   formationSavingsCents,
   productsByTrack,
 } from "../data/formationPricing";
-import type { Locale } from "../i18n";
+import { translations, type Locale } from "../i18n";
 import { getEducationTrack } from "../data/educationTracks";
 import { getFormationPricingUi } from "../data/formationPricingUi";
 import { fadeUp } from "./SiteSections";
@@ -59,7 +59,7 @@ function BuyAction({
   }
 
   return (
-    <span className="formation-pending inline-flex w-full cursor-not-allowed items-center justify-center border border-gold/[0.35] bg-gold/[0.12] px-5 py-4 text-xs font-black uppercase tracking-[0.16em] text-gold/80">
+    <span className="formation-pending inline-flex w-full  items-center justify-center border border-gold/[0.35] bg-gold/[0.12] px-5 py-4 text-xs font-black uppercase tracking-[0.08em] text-gold/80">
       {pendingLabel}
     </span>
   );
@@ -118,6 +118,8 @@ export function FormationPricingSection({
   const visiblePackages = trackFilter
     ? packages.filter((pack) => pack.id === trackFilter)
     : packages;
+  const support = (translations[locale] ?? translations.en).support;
+  const hasUnavailableCheckout = FORMATION_LEVEL_PRODUCTS.some((product) => visibleTracks.includes(product.track) && !product.checkoutUrl) || visiblePackages.some((pack) => !pack.checkoutUrl) || (showCompleteOffer && !complete.checkoutUrl);
   const completeSavings = formationSavingsCents(complete.referencePriceCents, complete.promoPriceCents);
   const completeDiscount = formationDiscountPercent(complete.referencePriceCents, complete.promoPriceCents);
 
@@ -129,6 +131,11 @@ export function FormationPricingSection({
           <p className="text-xs font-black uppercase tracking-[0.3em] text-gold">{copy.eyebrow}</p>
           <h2 className="mt-4 font-serif text-4xl tracking-[-0.05em] text-gold md:text-6xl">{copy.title}</h2>
           <p className="mx-auto mt-4 max-w-3xl text-base leading-8 text-paper/[0.72] md:text-lg">{copy.intro}</p>
+          {hasUnavailableCheckout ? (
+            <a href={support.link} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-11 items-center justify-center border border-gold/40 px-5 py-3 text-sm font-semibold text-gold transition hover:border-gold">
+              {support.button}
+            </a>
+          ) : null}
         </div>
 
         <div className="relative mt-10 border-t border-gold/[0.16] pt-10">

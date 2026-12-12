@@ -1,26 +1,18 @@
 "use client";
 
 import styles from "./ElitePaymentCards.module.css";
-import {
-  ELITE_LASTLINK_URL,
-  ELITE_STRIPE_LINKS,
-} from "./SiteSections";
-import { ELITE_LASTLINK_HERO_MONTHLY_PT, ELITE_LASTLINK_PLANS_PT } from "../data/eliteLastlinkPricingPt";
-
-const INTERNATIONAL_ELITE_PRICES = [
-  ["Monthly", "Mensal", "US$ 30"],
-  ["3 Months", "Trimestral", "US$ 80"],
-  ["6 Months", "Semestral", "US$ 145"],
-  ["Annual", "Anual", "US$ 240"],
-] as const;
+import { translations, type Locale } from "../i18n";
+import { ELITE_LASTLINK_URL, ELITE_LASTLINK_HERO_MONTHLY_PT, ELITE_LASTLINK_PLANS_PT, ELITE_OFFERS } from "../data/eliteLastlinkPricingPt";
 
 type ElitePaymentCardsProps = {
   isPt: boolean;
+  locale?: Locale;
   internationalSubscribeLabel?: string;
 };
 
-export function ElitePaymentCards({ isPt, internationalSubscribeLabel }: ElitePaymentCardsProps) {
-  const subscribeLabel = internationalSubscribeLabel ?? (isPt ? "Assinar" : "Subscribe");
+export function ElitePaymentCards({ isPt, locale = isPt ? "pt" : "en", internationalSubscribeLabel }: ElitePaymentCardsProps) {
+  const planCopy = (translations[locale] ?? translations.en).pricing;
+  const subscribeLabel = internationalSubscribeLabel ?? (isPt ? "Assinar" : planCopy.cta);
 
   return (
     <div className={`grid gap-5 ${isPt ? "lg:grid-cols-[0.92fr_1.08fr]" : "mx-auto max-w-3xl"}`}>
@@ -97,17 +89,17 @@ export function ElitePaymentCards({ isPt, internationalSubscribeLabel }: ElitePa
               : "Subscribe to the Elite Channel in dollars through Stripe for international clients."}
           </p>
           <div className="mt-6 grid flex-1 gap-3">
-            {INTERNATIONAL_ELITE_PRICES.map(([period, periodPt, price], index) => (
-              <div key={period} className="grid gap-3 border border-[#31547a]/70 bg-paper/[0.035] p-4 sm:grid-cols-[1fr_auto_auto] sm:items-center">
+            {ELITE_OFFERS.map((offer, index) => (
+              <div key={offer.months} className="grid gap-3 border border-[#31547a]/70 bg-paper/[0.035] p-4 sm:grid-cols-[1fr_auto_auto] sm:items-center">
                 <div>
-                  <p className="text-sm font-bold uppercase tracking-[0.12em] text-paper/[0.72]">{isPt ? periodPt : period}</p>
+                  <p className="text-sm font-bold uppercase tracking-[0.12em] text-paper/[0.72]">{planCopy.plans[index].period}</p>
                   {index === 3 ? (
-                    <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.14em] text-gold">{isPt ? "Maior economia" : "Best value"}</p>
+                    <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.14em] text-gold">{planCopy.badge}</p>
                   ) : null}
                 </div>
-                <p className="font-mono text-xl font-bold text-paper">{price}</p>
+                <p className="font-mono text-xl font-bold text-paper">{offer.usd}</p>
                 <a
-                  href={ELITE_STRIPE_LINKS[index]}
+                  href={offer.stripeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="border border-gold bg-gold px-4 py-3 text-center text-[11px] font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5 hover:bg-paper"

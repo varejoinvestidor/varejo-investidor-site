@@ -1,3 +1,5 @@
+import { getFormigaChannelUrl } from "../data/whatsappChannels";
+import { ELITE_OFFERS } from "../data/eliteLastlinkPricingPt";
 import { ar } from "./ar";
 import { en } from "./en";
 import { es } from "./es";
@@ -59,4 +61,21 @@ const translationMap = {
   he,
 } satisfies Record<SupportedLocale, TranslationSchema>;
 
-export const translations: Record<string, TranslationSchema> = translationMap;
+// Locale files own the wording; the catalog owns channel destinations and prices.
+export const translations: Record<string, TranslationSchema> = Object.fromEntries(
+  Object.entries(translationMap).map(([locale, copy]) => [
+    locale,
+    {
+      ...copy,
+      freeChannel: { ...copy.freeChannel, link: getFormigaChannelUrl(locale, copy.freeChannel.link) },
+      pricing: {
+        ...copy.pricing,
+        plans: copy.pricing.plans.map((plan, index) => ({
+          ...plan,
+          brl: ELITE_OFFERS[index].total,
+          usd: ELITE_OFFERS[index].usd,
+        })),
+      },
+    },
+  ]),
+);

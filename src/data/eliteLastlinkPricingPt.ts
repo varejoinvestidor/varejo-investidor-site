@@ -37,4 +37,23 @@ export const ELITE_LASTLINK_PLANS_PT: EliteLastlinkPlanPt[] = [
   },
 ];
 
-export const ELITE_LASTLINK_HERO_MONTHLY_PT = "R$ 105,00/mês";
+export const ELITE_LASTLINK_HERO_MONTHLY_PT = ELITE_LASTLINK_PLANS_PT[3].monthlyEquivalent;
+
+/** Prices displayed by the site. The actual checkout remains authoritative. */
+export const ELITE_LASTLINK_URL = "https://lastlink.com/p/CE761BB8E/checkout-payment/";
+
+export const ELITE_STRIPE_LINKS = [
+  "https://buy.stripe.com/28E3cuccK1dEaub26QdfG01",
+  "https://buy.stripe.com/aFa5kC7Wu6xY1XF9zidfG02",
+  "https://buy.stripe.com/fZubJ00u28G631J26QdfG03",
+  "https://buy.stripe.com/3cI4gy2Ca1dE59Rh1KdfG04",
+] as const;
+
+const usdTotals = [30, 80, 145, 240] as const;
+
+export const ELITE_OFFERS = ELITE_LASTLINK_PLANS_PT.map((plan, index) => ({
+  ...plan,
+  usd: `US$ ${usdTotals[index]}`,
+  stripeUrl: ELITE_STRIPE_LINKS[index],
+  months: [1, 3, 6, 12][index],
+}));
