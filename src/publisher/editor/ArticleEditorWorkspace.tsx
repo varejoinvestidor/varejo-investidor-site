@@ -41,6 +41,7 @@ import { ArticleBannerPreviewStrip } from "./ArticleBannerPreview";
 import { suggestArticleSeo } from "./suggestArticleSeo";
 import { ArticleVideoFields } from "./ArticleVideoFields";
 import { emptyArticleVideos } from "../types/video";
+import { exportOfflineTranslation, importOfflineTranslation } from "../translation/offlineActions";
 import { getLocalTranslationApi, translateDraftLocally } from "../translation/browserTranslate";
 
 type PendingAction =
@@ -80,6 +81,7 @@ export function ArticleEditorWorkspace({ initial, categories, tags, profile }: P
     initial.language === "pt" ? "en" : "pt",
   );
   const [translating, setTranslating] = useState(false);
+  const [offlineInfo, setOfflineInfo] = useState<string | null>(null);
   const [translateProgress, setTranslateProgress] = useState<string | null>(null);
   const [linkedVersions, setLinkedVersions] = useState<{ id: string; language: string; slug: string }[]>([]);
   const [selectedBannerId, setSelectedBannerId] = useState<string | null>(null);
@@ -461,6 +463,46 @@ export function ArticleEditorWorkspace({ initial, categories, tags, profile }: P
     }
   }
 
+  async function onOfflineFile(file?: File) {
+    if (article.status !== "draft" || article.language !== "es" || !canPublish(profile.role) || isDirtyRef.current || savingRef.current) return;
+    setTranslating(true);
+    setSaveError(null);
+    setOfflineInfo(null);
+    try {
+      if (!file) {
+        const result = await exportOfflineTranslation(article.id, article.language, article.updated_at);
+        if (!result.ok || !result.data) throw new Error(result.ok ? "Exportação vazia." : result.error);
+        const url = URL.createObjectURL(new Blob([JSON.stringify(result.data, null, 2)], { type: "application/json" }));
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `vi-${article.language}-${article.id}.json`;
+        link.click();
+        window.setTimeout(() => URL.revokeObjectURL(url), 5000);
+        setOfflineInfo("Textos exportados. Processe o arquivo localmente e importe o resultado.");
+        return;
+      }
+      if (file.size > 850_000) throw new Error("O arquivo excede 850 KB. Divida o lote em arquivos menores.");
+      const bundle: unknown = JSON.parse(await file.text());
+      if (isDirtyRef.current || savingRef.current) throw new Error("Aguarde salvar as alterações antes de importar.");
+      if (!window.confirm("Importar a tradução e salvar este rascunho? Nada será publicado.")) return;
+      const result = await importOfflineTranslation(article.id, article.language, article.updated_at, bundle);
+      if (!result.ok || !result.data) throw new Error(result.ok ? "Importação vazia." : result.error);
+      const { translated, slug, updated_at } = result.data;
+      if (isDirtyRef.current || savingRef.current) {
+        throw new Error("A tradução foi salva, mas o editor tem alterações locais. Recarregue para ver o rascunho salvo antes de continuar.");
+      }
+      slugRef.current = slug;
+      setArticle(prev => ({ ...prev, ...translated, title: translated.title ?? "", subtitle: translated.subtitle ?? "",
+        excerpt: translated.excerpt ?? "", slug, updated_at }));
+      setSaveState("saved");
+      setOfflineInfo("Tradução salva no rascunho. Revise o texto antes de publicar.");
+    } catch (error) {
+      setSaveError(error instanceof Error ? error.message : "Falha na tradução offline.");
+    } finally {
+      setTranslating(false);
+    }
+  }
+
   async function onTranslateAll() {
     if (article.language === translateSource && isDirty) {
       const saved = await persist(payload, true, true);
@@ -794,6 +836,27 @@ export function ArticleEditorWorkspace({ initial, categories, tags, profile }: P
               <p className="mt-2 text-[10px] leading-5 text-paper/50">
                 Sem chave de API. Depende dos idiomas disponíveis no Chrome; a primeira vez pode baixar um pacote. Revise o rascunho antes de publicar.
               </p>
+            )}
+            {article.status === "draft" && article.language === "es" && canPublish(profile.role) && (
+              <div className="mt-3 space-y-2 rounded border border-line/30 p-2">
+                <p className="text-xs font-semibold text-paper">Tradução offline do português</p>
+                <button type="button" disabled={preview || translating || isDirty}
+                  onClick={() => void onOfflineFile()}
+                  className="rounded border border-line/30 px-2 py-1 text-xs text-paper disabled:opacity-50">
+                  Exportar textos (JSON)
+                </button>
+                <label className="block text-xs text-paper">
+                  Importar tradução (JSON)
+                  <input type="file" accept=".json,application/json" disabled={preview || translating || isDirty}
+                    className="mt-1 block w-full text-xs"
+                    onChange={event => {
+                      const file = event.currentTarget.files?.[0];
+                      event.currentTarget.value = "";
+                      if (file) void onOfflineFile(file);
+                    }} />
+                </label>
+                {offlineInfo && <p role="status" className="text-xs text-paper">{offlineInfo}</p>}
+              </div>
             )}
             <p className="mt-2 text-[10px] leading-5 text-paper/40">
               Traduz versões pendentes a partir da origem salva. Preserva versões já editadas, publicadas e os vídeos.
