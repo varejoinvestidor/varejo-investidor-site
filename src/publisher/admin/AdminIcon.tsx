@@ -25,6 +25,7 @@ const strokes = {
   search: "M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm5 11 4 4",
   external: "M12 5H5v14h14v-7m-7 0 8-8m-5 0h5v5",
   logout: "M11 5H5v14h6m0-7h10m-4-4 4 4-4 4",
+  app: "M8 3h8l1 1v16l-1 1H8l-1-1V4l1-1Zm2 3h4m-3 12h2",
   menu: "M4 6h16M4 12h16M4 18h16",
   close: "m6 6 12 12M18 6 6 18",
 } as const;
@@ -46,7 +47,7 @@ const routeIcons: Record<string, IconName> = {
   regioes: "globe", paises: "globe", rewards: "star", conteudo: "editorial", comissoes: "commerce",
   lastlink: "external", corretoras: "partners", societaria: "partners", governanca: "commerce",
   select: "products", private: "products", recrutamento: "hiring", vagas: "hiring", departamentos: "hiring",
-  categorias: "tags", traducoes: "translate", historico: "history", configuracoes: "settings",
+  categorias: "tags", aplicativo: "app", traducoes: "translate", historico: "history", configuracoes: "settings",
 };
 
 export function adminAreaIcon(id: string): IconName {

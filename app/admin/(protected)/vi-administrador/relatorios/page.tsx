@@ -1,168 +1,133 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { AnalyticsAccessChart } from "../../../../../src/analytics/admin/ViAnalyticsCharts";
-import { ViAnalyticsPeriodNav } from "../../../../../src/analytics/admin/ViAnalyticsPeriodNav";
 import { AnalyticsShareBar } from "../../../../../src/analytics/admin/ViAnalyticsCharts";
+import { ViAnalyticsPeriodNav } from "../../../../../src/analytics/admin/ViAnalyticsPeriodNav";
+import { ViAnalyticsReportSeries } from "../../../../../src/analytics/admin/ViAnalyticsReportSeries";
 import {
-  fetchAnalyticsTimeseries,
+  fetchAnalyticsByRegionResult,
   fetchAnalyticsSummary,
-  loadAnalyticsGeoReport,
+  fetchAnalyticsTimeseriesResult,
   probeAnalyticsSchema,
 } from "../../../../../src/analytics/admin/queries";
+import { buildReportWindows, compareReportValue, formatReportWindow, REPORT_GRAINS, reportGrain } from "../../../../../src/analytics/admin/reportModel";
 import { analyticsSchemaHasEvents, analyticsSchemaHasRegions } from "../../../../../src/analytics/admin/schemaState";
 import { regionLabel } from "../../../../../src/analytics/regions";
-import { resolveAnalyticsRange } from "../../../../../src/analytics/periods";
-import type { AnalyticsPeriodKey } from "../../../../../src/analytics/types";
 
-type Props = { searchParams?: { period?: string } };
+type Props = { searchParams?: { period?: string; grain?: string } };
+const number = new Intl.NumberFormat("pt-BR");
+const card = "min-w-0 rounded-xl border border-line/12 bg-paper/[0.02] p-4 sm:p-6";
 
 export default async function ViAdministradorRelatoriosPage({ searchParams }: Props) {
-  const period = (searchParams?.period ?? "30d") as AnalyticsPeriodKey;
-  const range = resolveAnalyticsRange(period);
+  const { range, currentThrough, previousFrom, previousThrough } = buildReportWindows(searchParams?.period);
+  const grain = reportGrain(searchParams?.grain, range.grain);
   const schema = await probeAnalyticsSchema();
+  const hasEvents = analyticsSchemaHasEvents(schema);
+  const hasRegions = analyticsSchemaHasRegions(schema);
 
-  const geo = analyticsSchemaHasRegions(schema) ? await loadAnalyticsGeoReport(period) : null;
+  const [summary, previous, series, regions] = hasEvents
+    ? await Promise.all([
+        fetchAnalyticsSummary(range.from, currentThrough),
+        fetchAnalyticsSummary(previousFrom, previousThrough),
+        fetchAnalyticsTimeseriesResult(range.from, currentThrough, grain),
+        hasRegions ? fetchAnalyticsByRegionResult(range.from, currentThrough, 8) : null,
+      ])
+    : [null, null, null, null] as const;
 
-  const [daily, weekly, monthly] =
-    analyticsSchemaHasEvents(schema)
-      ? await Promise.all([
-          fetchAnalyticsTimeseries(range.from, range.to, "day"),
-          fetchAnalyticsTimeseries(range.from, range.to, "week"),
-          fetchAnalyticsTimeseries(range.from, range.to, "month"),
-        ])
-      : [[], [], []];
-
-  const [summaryToday, summary7, summary30] =
-    analyticsSchemaHasEvents(schema)
-      ? await Promise.all([
-          fetchAnalyticsSummary(resolveAnalyticsRange("today").from, resolveAnalyticsRange("today").to),
-          fetchAnalyticsSummary(resolveAnalyticsRange("7d").from, resolveAnalyticsRange("7d").to),
-          fetchAnalyticsSummary(resolveAnalyticsRange("30d").from, resolveAnalyticsRange("30d").to),
-        ])
-      : [null, null, null];
+  const maxRegion = regions ? Math.max(1, ...regions.map(({ page_views }) => page_views)) : 1;
 
   return (
-    <div className="space-y-10">
-      <Suspense fallback={null}>
-        <ViAnalyticsPeriodNav />
-      </Suspense>
-
-      <section className="grid gap-4 sm:grid-cols-3">
-        <SummaryCard title="Relatório diário (hoje)" summary={summaryToday} />
-        <SummaryCard title="Relatório semanal (7d)" summary={summary7} />
-        <SummaryCard title="Relatório mensal (30d)" summary={summary30} />
+    <div className="min-w-0 space-y-6 sm:space-y-8">
+      <section className={card} aria-labelledby="reports-title">
+        <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
+          <div className="min-w-0">
+            <h3 id="reports-title" className="font-serif text-2xl tracking-tight text-paper">Relatório de acessos</h3>
+            <p className="mt-1 text-sm text-paper/65">Veja o alcance do site, compare períodos ou baixe os dados agregados.</p>
+          </div>
+          <Suspense fallback={null}><ViAnalyticsPeriodNav preserve={["grain"]} /></Suspense>
+        </div>
+        <dl className="mt-4 grid min-w-0 gap-x-6 gap-y-2 border-t border-line/15 pt-4 text-xs leading-relaxed sm:grid-cols-2">
+          <div><dt className="font-semibold text-paper">Período selecionado (Brasília)</dt><dd className="text-paper/65">{formatReportWindow(range.from, currentThrough)}</dd></div>
+          <div><dt className="font-semibold text-paper">Comparação: período anterior de mesma duração</dt><dd className="text-paper/65">{formatReportWindow(previousFrom, previousThrough)}</dd></div>
+        </dl>
       </section>
 
-      {geo?.byRegion.length ? (
-        <section className="rounded-xl border border-line/12 bg-paper/[0.02] p-6">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-paper/70">Regiões no período</h3>
-          <p className="mt-1 text-xs text-paper/45">{range.label}</p>
-          <div className="mt-5 grid gap-4">
-            {geo.byRegion.slice(0, 8).map((row) => (
-              <AnalyticsShareBar
-                key={row.region_id}
-                label={row.region_label || regionLabel(row.region_id)}
-                value={row.page_views}
-                max={geo.byRegion[0]?.page_views ?? 1}
-              />
-            ))}
-          </div>
-          <p className="mt-4 text-xs text-paper/50">
-            Detalhe completo em{" "}
-            <Link href="/admin/vi-administrador/regioes" className="text-gold hover:underline">
-              Regiões
-            </Link>
-            .
-          </p>
-        </section>
+      {!hasEvents || !summary ? (
+        <p role="status" className={`${card} text-sm text-paper/65`}>
+          {hasEvents ? "Não foi possível carregar o resumo. Os dados disponíveis continuam abaixo." :
+            schema === "unconfigured" ? "A conexão do painel com os dados de acesso não está configurada." :
+            "As tabelas de acessos ainda não estão disponíveis no banco. O relatório não substitui dados ausentes por zeros."}
+        </p>
       ) : null}
 
-      <ReportBlock title="Acesso diário" subtitle={`Granularidade dia, ${range.label}`} data={daily} grain="day" />
-      <ReportBlock title="Acesso semanal" subtitle="Soma por semana (início na segunda, fuso São Paulo)" data={weekly} grain="week" />
-      <ReportBlock title="Acesso mensal" subtitle="Soma por mês civil" data={monthly} grain="month" />
-
-      <section className="rounded-xl border border-gold/20 bg-gold/[0.06] p-5 text-sm text-paper/70">
-        <p>
-          Exporte manualmente copiando a tabela ou integre depois com BI. Para campanhas, marque CTAs com{" "}
-          <code className="text-gold">data-vi-track</code> e acompanhe em{" "}
-          <Link href="/admin/vi-administrador/cliques" className="text-gold hover:underline">
-            Cliques & CTAs
-          </Link>
-          .
-        </p>
+      <section aria-label="Indicadores do período" className="grid min-w-0 gap-3 sm:grid-cols-3">
+        <SummaryCard title="Visualizações" value={summary?.page_views} previous={previous?.page_views} />
+        <SummaryCard title="Cliques" value={summary?.clicks} previous={previous?.clicks} />
+        <SummaryCard title="Sessões registradas" value={summary?.unique_sessions} previous={previous?.unique_sessions} hint="Identificadores de navegação distintos; não equivalem a pessoas." />
       </section>
-    </div>
-  );
-}
 
-function SummaryCard({
-  title,
-  summary,
-}: {
-  title: string;
-  summary: { page_views: number; clicks: number; unique_sessions: number } | null;
-}) {
-  return (
-    <div className="rounded-xl border border-line/12 bg-paper/[0.02] p-5">
-      <p className="text-xs font-bold uppercase tracking-wider text-paper/50">{title}</p>
-      <dl className="mt-4 grid gap-2 text-sm">
-        <SummaryRow label="Page views" value={summary?.page_views} />
-        <SummaryRow label="Cliques" value={summary?.clicks} />
-        <SummaryRow label="Sessões" value={summary?.unique_sessions} />
-      </dl>
-    </div>
-  );
-}
-
-function SummaryRow({ label, value }: { label: string; value?: number }) {
-  return (
-    <div className="flex justify-between gap-2">
-      <dt className="text-paper/55">{label}</dt>
-      <dd className="font-mono font-bold tabular-nums text-paper">{value != null ? value.toLocaleString("pt-BR") : "—"}</dd>
-    </div>
-  );
-}
-
-function ReportBlock({
-  title,
-  subtitle,
-  data,
-  grain,
-}: {
-  title: string;
-  subtitle: string;
-  data: Awaited<ReturnType<typeof fetchAnalyticsTimeseries>>;
-  grain: "day" | "week" | "month";
-}) {
-  return (
-    <section className="rounded-xl border border-line/12 bg-paper/[0.02] p-6">
-      <h3 className="text-sm font-bold uppercase tracking-wider text-paper/70">{title}</h3>
-      <p className="mt-1 text-xs text-paper/45">{subtitle}</p>
-      <div className="mt-5">
-        <AnalyticsAccessChart data={data} grain={grain} metric="page_views" />
-      </div>
-      <div className="mt-6 overflow-x-auto">
-        <table className="min-w-full text-left text-xs">
-          <thead className="text-paper/45 uppercase tracking-wider">
-            <tr>
-              <th className="px-2 py-2">Bucket</th>
-              <th className="px-2 py-2 text-right">Views</th>
-              <th className="px-2 py-2 text-right">Cliques</th>
-              <th className="px-2 py-2 text-right">Sessões</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-line/10 text-paper/75">
-            {data.map((row) => (
-              <tr key={row.bucket}>
-                <td className="px-2 py-2 font-mono">{row.bucket}</td>
-                <td className="px-2 py-2 text-right tabular-nums">{row.page_views.toLocaleString("pt-BR")}</td>
-                <td className="px-2 py-2 text-right tabular-nums">{row.clicks.toLocaleString("pt-BR")}</td>
-                <td className="px-2 py-2 text-right tabular-nums">{row.unique_sessions.toLocaleString("pt-BR")}</td>
-              </tr>
+      <section className={card} aria-labelledby="report-series-title">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h3 id="report-series-title" className="text-base font-semibold text-paper">Evolução dos acessos</h3>
+            <p className="mt-1 text-sm text-paper/65">O período define o corte; dia, semana ou mês define o agrupamento.</p>
+          </div>
+          <nav aria-label="Agrupar acessos por" className="flex flex-wrap gap-2">
+            {REPORT_GRAINS.map(({ key, label }) => (
+              <Link key={key} href={`?period=${range.key}&grain=${key}`} prefetch={false}
+                aria-current={key === grain ? "page" : undefined}
+                className={`inline-flex min-h-[44px] items-center rounded-md border px-3 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold ${key === grain ? "border-gold/30 bg-gold/10 text-gold" : "border-line/20 text-paper/70 hover:text-paper"}`}
+              >{label}</Link>
             ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
+          </nav>
+        </div>
+        {!hasEvents ? <p className="mt-4 text-sm text-paper/65">Nenhuma série disponível.</p> :
+          series === null ? <p className="mt-4 text-sm text-paper/65" role="status">Não foi possível carregar a evolução deste período.</p> :
+          series.length === 0 ? <p className="mt-4 text-sm text-paper/65">Nenhum evento registrado neste recorte.</p> :
+          <ViAnalyticsReportSeries rows={series} grain={grain} period={range.key} />}
+      </section>
+
+      <section className={card} aria-labelledby="report-regions-title">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 id="report-regions-title" className="text-base font-semibold text-paper">Regiões no período</h3>
+            <p className="mt-1 text-sm text-paper/65">Até oito regiões ordenadas por visualizações.</p>
+          </div>
+          <Link href={`/admin/vi-administrador/regioes?period=${range.key}`} prefetch={false} className="text-sm font-semibold text-gold underline">Abrir relatório por região</Link>
+        </div>
+        {regions?.length ? (
+          <div className="mt-5 grid min-w-0 gap-4 md:grid-cols-2">
+            {regions.map((row) => (
+              <AnalyticsShareBar key={row.region_id} label={row.region_label || regionLabel(row.region_id)} value={row.page_views} max={maxRegion} />
+            ))}
+          </div>
+        ) : (
+          <p className="mt-4 text-sm text-paper/65">
+            {!hasRegions ? "Dados regionais não estão configurados." : regions === null ? "Não foi possível carregar os dados regionais." : "Nenhum acesso regional registrado neste recorte."}
+          </p>
+        )}
+      </section>
+
+      <p className="text-sm text-paper/65">
+        Para ver quais botões e campanhas receberam mais cliques, abra{" "}
+        <Link href={`/admin/vi-administrador/cliques?period=${range.key}`} prefetch={false} className="font-semibold text-gold underline">Cliques &amp; CTAs</Link>.
+      </p>
+    </div>
+  );
+}
+
+function SummaryCard({ title, value, previous, hint }: { title: string; value?: number; previous?: number; hint?: string }) {
+  const delta = compareReportValue(value, previous);
+  return (
+    <div className={card}>
+      <h4 className="text-sm font-semibold text-paper/75">{title}</h4>
+      <p className="mt-1 break-words font-serif text-3xl tabular-nums text-paper">{value === undefined ? "—" : number.format(value)}</p>
+      <p className="mt-2 text-xs leading-relaxed text-paper/65">
+        <span className="font-semibold text-paper">
+          {delta.direction === "up" ? "↑ " : delta.direction === "down" ? "↓ " : ""}{delta.text}
+        </span>
+        {previous !== undefined ? ` · Anterior: ${number.format(previous)}` : ""}
+      </p>
+      {hint ? <p className="mt-2 text-xs leading-relaxed text-paper/60">{hint}</p> : null}
+    </div>
   );
 }

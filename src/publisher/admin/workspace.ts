@@ -63,8 +63,8 @@ const WORKSPACES: readonly Workspace[] = [
     link(analytics, "Visão geral · Dados do site"), link(`${analytics}/relatorios`, "Relatórios de tráfego"),
     link(`${analytics}/paginas`, "Páginas"), link(`${analytics}/cliques`, "Cliques e CTAs"), link(`${analytics}/regioes`, "Regiões e países"),
   ] },
-  { id: "settings", label: "Equipe e configurações", description: "Encontre categorias, tags, autores e gestão de usuários.", items: [
-    link("/admin/configuracoes", "Configurações"), link("/admin/usuarios", "Usuários"),
+  { id: "settings", label: "Equipe e configurações", description: "Gerencie equipe, categorias e os controles do aplicativo.", items: [
+    link("/admin/aplicativo", "Aplicativo"), link("/admin/configuracoes", "Configurações"), link("/admin/usuarios", "Usuários"),
   ] },
 ];
 

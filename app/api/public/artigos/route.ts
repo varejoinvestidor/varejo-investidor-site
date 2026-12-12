@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { orderAppFeed } from "../../../../src/mobileApp/controlModel";
+import { publicAppFeedOrder } from "../../../../src/mobileApp/settings";
 import { absoluteSiteUrl } from "../../../../src/config/site";
 import { archivePosts } from "../../../../src/data/insights/contingencyArchive";
 import { getInsightsPath } from "../../../../src/data/insightsContent";
@@ -9,7 +11,7 @@ import { hasArticleVideo, primaryVideoId } from "../../../../src/publisher/types
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const catalog = await getPublicArticleCatalog("pt");
+  const [catalog, order] = await Promise.all([getPublicArticleCatalog("pt"), publicAppFeedOrder()]);
   const current = catalog.status === "current";
   const archive = catalog.status === "unavailable";
   const headers = {
@@ -19,6 +21,7 @@ export async function GET() {
   };
   const entries = archive
     ? archivePosts("pt").filter((a) => a.status === "published" && a.date <= new Date().toISOString().slice(0, 10)).map((a) => ({
+        featured: false,
         title: a.title,
         url: absoluteSiteUrl(getInsightsPath("pt", a.slug)),
         excerpt: a.description,
@@ -29,6 +32,7 @@ export async function GET() {
     : catalog.articles.map((a) => {
         const key = hasArticleVideo(a.videos) ? primaryVideoId(a.videos) : null;
         return {
+          featured: a.featured,
           title: a.title,
           url: absoluteSiteUrl(getPublisherArticlePath("pt", a.slug)),
           excerpt: a.excerpt,
@@ -44,6 +48,6 @@ export async function GET() {
     locale: "pt-BR",
     updatedAt: catalog.capturedAt,
     source: archive ? "archive" : catalog.status,
-    articles: entries,
+    articles: orderAppFeed<(typeof entries)[number]>(entries, order).map(({ featured: _featured, ...entry }) => entry),
   }, { headers });
 }

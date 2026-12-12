@@ -109,19 +109,19 @@ export async function fetchTopClicks(from: Date, to: Date, limit = 25): Promise<
   }));
 }
 
-export async function fetchAnalyticsTimeseries(
+export async function fetchAnalyticsTimeseriesResult(
   from: Date,
   to: Date,
   grain: "day" | "week" | "month",
-): Promise<AnalyticsTimeseriesRow[]> {
+): Promise<AnalyticsTimeseriesRow[] | null> {
   const admin = createPublisherServiceClient();
-  if (!admin) return [];
+  if (!admin) return null;
   const { data, error } = await admin.rpc("analytics_timeseries", {
     p_from: toIso(from),
     p_to: toIso(to),
     p_grain: grain,
   });
-  if (error || !data) return [];
+  if (error || !data) return null;
   return (data as AnalyticsTimeseriesRow[]).map((row) => ({
     bucket: String(row.bucket),
     page_views: Number(row.page_views),
@@ -130,15 +130,19 @@ export async function fetchAnalyticsTimeseries(
   }));
 }
 
-export async function fetchAnalyticsByRegion(from: Date, to: Date, limit = 12): Promise<AnalyticsRegionRow[]> {
+export async function fetchAnalyticsTimeseries(from: Date, to: Date, grain: "day" | "week" | "month") {
+  return (await fetchAnalyticsTimeseriesResult(from, to, grain)) ?? [];
+}
+
+export async function fetchAnalyticsByRegionResult(from: Date, to: Date, limit = 12): Promise<AnalyticsRegionRow[] | null> {
   const admin = createPublisherServiceClient();
-  if (!admin) return [];
+  if (!admin) return null;
   const { data, error } = await admin.rpc("analytics_by_region", {
     p_from: toIso(from),
     p_to: toIso(to),
     p_limit: limit,
   });
-  if (error || !data) return [];
+  if (error || !data) return null;
   return (data as AnalyticsRegionRow[]).map((row) => ({
     region_id: row.region_id,
     region_label: row.region_label,
@@ -146,6 +150,10 @@ export async function fetchAnalyticsByRegion(from: Date, to: Date, limit = 12): 
     clicks: Number(row.clicks),
     unique_sessions: Number(row.unique_sessions),
   }));
+}
+
+export async function fetchAnalyticsByRegion(from: Date, to: Date, limit = 12) {
+  return (await fetchAnalyticsByRegionResult(from, to, limit)) ?? [];
 }
 
 export async function fetchAnalyticsByCountry(from: Date, to: Date, limit = 25): Promise<AnalyticsCountryRow[]> {
