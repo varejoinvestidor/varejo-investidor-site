@@ -904,7 +904,8 @@ export function ArticleEditorWorkspace({ initial, categories, tags, profile }: P
           </section>
 
           <section className="rounded-lg border border-line/12 p-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-paper/55">Banners do site</h3>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-paper/55">Banners fixos (legado)</h3>
+            <p className="mt-1 text-xs text-paper/60">Os banners antigos mantêm suas posições. Para colocar um banner entre parágrafos, use “Banner no texto” na barra do editor.</p>
             <p className="mt-1 text-xs text-paper/40">
               Escolha Formiga, Lobo, Select, Private, FxPro ou Binance. Ajuste largura, zoom, enquadramento e altura da arte. No meio, defina a profundidade no texto.
             </p>

@@ -1,3 +1,5 @@
+import { CHART_NODE, INLINE_BANNER_NODE, validateChart, validateInlineBanner } from "../blocks/editorialBlocks";
+
 const YOUTUBE_ID_RE = /^[a-zA-Z0-9_-]{11}$/;
 
 export function parseYouTubeVideoId(raw: string): string | null {
@@ -67,13 +69,18 @@ type TipTapNode = {
   content?: TipTapNode[];
 };
 
-/** Reduz attrs de vídeo e evita URLs inválidas que quebram save/publicação. */
+/** Valida os atributos dos blocos editoriais e evita URLs inválidas no save/publicação. */
 export function sanitizeTipTapForSave(doc: Record<string, unknown>): Record<string, unknown> {
   const publisherBanners = doc.publisher_banners;
   const publisherVideos = doc.publisher_videos;
   const clone = JSON.parse(JSON.stringify(doc)) as TipTapNode;
 
   function walk(node: TipTapNode) {
+    if (node.type === CHART_NODE || node.type === INLINE_BANNER_NODE) {
+      const data = node.type === CHART_NODE ? validateChart(node.attrs?.data) : validateInlineBanner(node.attrs?.data);
+      if (data) return { type: node.type, attrs: { data } };
+      return { type: "paragraph" };
+    }
     if (node.type === "youtube" && node.attrs) {
       const raw = String(node.attrs.src ?? "");
       const id = parseYouTubeVideoId(raw);
@@ -85,11 +92,11 @@ export function sanitizeTipTapForSave(doc: Record<string, unknown>): Record<stri
         node.content = [{ type: "text", text: raw ? `Vídeo: ${raw}` : "Vídeo (URL inválida)" }];
       }
     }
-    for (const child of node.content ?? []) walk(child);
+    if (node.content) node.content = node.content.map(walk);
+    return node;
   }
 
-  walk(clone);
-  const out = clone as Record<string, unknown>;
+  const out = walk(clone) as Record<string, unknown>;
   if (publisherBanners !== undefined) out.publisher_banners = publisherBanners;
   if (publisherVideos !== undefined) out.publisher_videos = publisherVideos;
   return out;

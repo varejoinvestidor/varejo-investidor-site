@@ -1,3 +1,6 @@
+import { CHART_NODE, INLINE_BANNER_NODE, validateChart, validateInlineBanner } from "../blocks/editorialBlocks";
+import { EditorialChart } from "../blocks/EditorialChart";
+import { InlineArticleBanner } from "../blocks/InlineArticleBanner";
 import type { ReactNode } from "react";
 import { YouTubeEmbedPlayer } from "../../components/publisher/YouTubeEmbedPlayer";
 import { parseYouTubeVideoId } from "../editor/youtubeEmbed";
@@ -93,6 +96,14 @@ function renderNode(node: TipTapNode, index: number): ReactNode {
   const children = node.content?.map((child, i) => renderNode(child, i));
 
   switch (node.type) {
+    case CHART_NODE: {
+      const chart = validateChart(node.attrs?.data);
+      return chart ? <EditorialChart key={key} data={chart} /> : null;
+    }
+    case INLINE_BANNER_NODE: {
+      const banner = validateInlineBanner(node.attrs?.data);
+      return banner ? <InlineArticleBanner key={key} data={banner} /> : null;
+    }
     case "doc":
       return (
         <div key={key} className="space-y-4">

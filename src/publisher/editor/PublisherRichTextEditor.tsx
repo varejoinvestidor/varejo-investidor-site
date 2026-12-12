@@ -15,6 +15,9 @@ import Underline from "@tiptap/extension-underline";
 import { useEffect, useRef, useState } from "react";
 import { parseYouTubeVideoId, sanitizeTipTapForSave, youtubeEmbedSrc } from "./youtubeEmbed";
 import { PublisherImage } from "./publisherImageExtension";
+import { CHART_NODE, INLINE_BANNER_NODE } from "../blocks/editorialBlocks";
+import { EditorialBlockForm } from "./EditorialBlockForm";
+import { PublisherChart3d, PublisherInlineBanner } from "./editorialBlockExtensions";
 import { ARTICLE_INTERNAL_PAGES } from "./articleInternalPages";
 
 type Props = {
@@ -51,6 +54,7 @@ function ToolbarButton({
 export function PublisherRichTextEditor({ content, onChange, editable = true }: Props) {
   const syncingRef = useRef(false);
   const [pagesOpen, setPagesOpen] = useState(false);
+  const [block, setBlock] = useState<typeof CHART_NODE | typeof INLINE_BANNER_NODE | null>(null);
   const editor = useEditor({
     extensions: [
       StarterKit.configure({ heading: { levels: [1, 2, 3] } }),
@@ -58,6 +62,8 @@ export function PublisherRichTextEditor({ content, onChange, editable = true }: 
       TextAlign.configure({ types: ["heading", "paragraph"] }),
       Link.configure({ openOnClick: false, HTMLAttributes: { rel: "noopener noreferrer nofollow" } }),
       PublisherImage,
+      PublisherChart3d,
+      PublisherInlineBanner,
       Placeholder.configure({ placeholder: "Comece o texto principal do artigo…" }),
       Table.configure({ resizable: true }),
       TableRow,
@@ -98,6 +104,10 @@ export function PublisherRichTextEditor({ content, onChange, editable = true }: 
     editor.commands.setContent(incoming, false);
     syncingRef.current = false;
   }, [content, editor]);
+
+  useEffect(() => {
+    if (editor && editor.isEditable !== editable) editor.setEditable(editable, false);
+  }, [editor, editable]);
 
   if (!editor) {
     return <div className="h-64 animate-pulse rounded-lg bg-paper/5" />;
@@ -168,6 +178,8 @@ export function PublisherRichTextEditor({ content, onChange, editable = true }: 
                 }
               }}
             />
+            <ToolbarButton label="Gráfico 3D" title="Inserir gráfico no cursor" active={block === CHART_NODE} onClick={() => setBlock(block === CHART_NODE ? null : CHART_NODE)} />
+            <ToolbarButton label="Banner no texto" title="Inserir banner no cursor" active={block === INLINE_BANNER_NODE} onClick={() => setBlock(block === INLINE_BANNER_NODE ? null : INLINE_BANNER_NODE)} />
             <ToolbarButton label="Tabela" onClick={() => editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()} />
             <ToolbarButton
               label="Vídeo"
@@ -208,6 +220,10 @@ export function PublisherRichTextEditor({ content, onChange, editable = true }: 
               ) : null}
             </div>
           </div>
+          {block && <EditorialBlockForm key={block} kind={block} onCancel={() => setBlock(null)} onSave={(data) => {
+            editor.chain().focus().insertContent({ type: block, attrs: { data } }).run();
+            setBlock(null);
+          }} />}
           {imageActive ? (
             <div className="flex flex-wrap items-center gap-2 rounded border border-gold/25 bg-gold/5 px-2 py-1.5">
               <span className="text-[10px] font-bold uppercase text-gold/80">Imagem selecionada</span>
