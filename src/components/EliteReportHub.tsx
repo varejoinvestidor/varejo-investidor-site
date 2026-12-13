@@ -871,6 +871,15 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
             {reportsData.length > 0 && <strong className="mt-2 block">{archiveScope}</strong>}
             {(source.confirmedAt ?? displayedData?.archivedAt) && <time className="mt-1 block text-xs text-[color:var(--chart-muted)]" dateTime={source.confirmedAt ?? displayedData?.archivedAt}>{new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }).format(new Date((source.confirmedAt ?? displayedData?.archivedAt)!))} UTC</time>}
           </p>
+          {locale === "pt" && (
+            <aside className={`${chartStyles.panel} mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between`}>
+              <div>
+                <strong className="block text-base">Fevereiro de 2026 | Histórico da conta</strong>
+                <p className="mt-1 text-sm text-[color:var(--chart-muted)]">69 operações em conciliação. Este relatório não integra os totais de sinais verificados.</p>
+              </div>
+              <a className="shrink-0 rounded-lg border border-[color:var(--chart-line)] px-4 py-3 text-sm font-semibold hover:opacity-80" href="/historico/conta-fevereiro-2026">Consultar relatório</a>
+            </aside>
+          )}
           {annualData.length > 0 ? <>
           <div className="elite-report-dashboard-grid mt-6 grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2">
             <PremiumAnnualBarChart
