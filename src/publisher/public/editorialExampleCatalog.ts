@@ -34,6 +34,9 @@ const handBuilt = new Set([
 ]);
 const dictionary: Readonly<Record<string, unknown>> = catalog;
 const published: Readonly<Record<string, unknown>> = manifests;
+export function shouldLiftPtArticleCover(language:string,slug:string):boolean {
+  return language === "pt" && (handBuilt.has(slug) || Object.prototype.hasOwnProperty.call(dictionary,slug));
+}
 function object(value: unknown): value is Record<string, unknown> {
   return Boolean(value && typeof value === "object" && !Array.isArray(value));
 }

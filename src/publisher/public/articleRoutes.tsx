@@ -24,7 +24,7 @@ import {
 import { getPublisherHubPath } from "./paths";
 import { publisherArticleJsonLd, publisherArticleMetadata, publisherBreadcrumbJsonLd, publisherHubJsonLd, publisherHubMetadataForLocale } from "./metadata";
 import { dedicatedLoboChannel, loadPortalSurface } from "../portal/queries";
-import { editorialExampleCatalog } from "./editorialExampleCatalog";
+import { editorialExampleCatalog, shouldLiftPtArticleCover } from "./editorialExampleCatalog";
 import { videoObjectJsonLd } from "../portal/playback";
 
 
@@ -162,7 +162,8 @@ export async function PublisherArticleSlugPage({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(publisherBreadcrumbJsonLd(article)) }} />
         <PublisherArticleViewCounter id={article.id} />
-        <PublisherArticleView article={pilot ? { ...article,content:pilot.content } : article} related={related} bulk={pilot?.view} />
+        <PublisherArticleView article={pilot ? { ...article,content:pilot.content } : article} related={related} bulk={pilot?.view}
+          coverInHeader={shouldLiftPtArticleCover(article.language,article.slug)} />
       </>
     );
   }

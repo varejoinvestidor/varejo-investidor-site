@@ -31,10 +31,12 @@ export function PublisherArticleView({
   article,
   related,
   bulk,
+  coverInHeader = false,
 }: {
   article: PublicArticleDetail;
   related: PublicArticleSummary[];
   bulk?: EditorialExamplesView;
+  coverInHeader?: boolean;
 }) {
   const { locale, t, changeLocale } = useSiteLocale();
   const reading = estimateReadingTimeMinutes(article.content);
@@ -183,6 +185,13 @@ export function PublisherArticleView({
                 <p className="mt-5 font-serif text-2xl leading-snug tracking-[-0.03em] text-gold md:text-3xl">{article.subtitle}</p>
               ) : null}
               <p className="mt-5 text-sm text-paper/[0.52]">{article.author_name}</p>
+              {coverInHeader && article.cover_image ? (
+                <figure data-editorial-top-cover className="mt-8 w-full overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={article.cover_image} alt={article.title} fetchPriority="high"
+                    className="mx-auto block h-auto max-h-[80vh] max-w-full object-contain" />
+                </figure>
+              ) : null}
             </motion.div>
           </section>
 
@@ -200,7 +209,7 @@ export function PublisherArticleView({
             </section>
           ) : hasArticleVideo(article.videos) ? (
             <ArticleHeroVideo videos={article.videos} labels={videoLabels} />
-          ) : article.cover_image ? (
+          ) : !coverInHeader && article.cover_image ? (
             <section className="px-5 py-10 md:px-8">
               <figure className="mx-auto max-w-5xl overflow-hidden border border-gold/[0.18]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
