@@ -3,6 +3,7 @@
 import { useEffect, useId, useState } from "react";
 import { candlesByScenario, ichimokuExampleValid, visibleCandles, type CandlePoint, type Scenario } from "../../publisher/public/ichimokuCandleModel";
 import styles from "./IchimokuCandleArticle.module.css";
+import { IchimokuCandleExercises } from "./IchimokuCandleExercises";
 
 const copy = {
   aligned: {
@@ -48,9 +49,9 @@ export function IchimokuCandleArticle() {
   const current = copy[scenario], rows = candlesByScenario[scenario], selected = rows[index];
   const red = scenario === "aligned";
   const select = (next: number) => { if (next >= 0 && next < visibleCandles) setIndex(next); };
-  return (
+  return (<>
     <div className={styles.frame} data-ichimoku-candles role="region" aria-labelledby={`${id}-title`} lang="pt-BR">
-      <p className={styles.kicker}>Laboratório Lobo <span>Simulação didática</span></p>
+      <p className={styles.kicker}>Exemplo 01 · Laboratório Lobo <span>Simulação didática</span></p>
       <h3 id={`${id}-title`}>Mesmas linhas. Leituras diferentes.</h3>
       <p>Alterne entre os dois casos da seção. Repare na posição do preço em relação à nuvem. Toque num candle para ver abertura, máxima, mínima e fechamento.</p>
       <fieldset className={styles.modes} hidden={!editable}>
@@ -128,5 +129,6 @@ export function IchimokuCandleArticle() {
         <div key={s}><dt>{copy[s].label}</dt><dd>{copy[s].takeaway}</dd></div>
       ))}</dl></details>
     </div>
-  );
+    <IchimokuCandleExercises />
+  </>);
 }

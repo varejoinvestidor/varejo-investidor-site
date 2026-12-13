@@ -65,3 +65,15 @@
 .fallback dt { font-weight: 700; }
 .fallback dd { margin: .13rem 0 0; color: var(--lab-muted); }
 @media (prefers-reduced-motion: reduce) { .frame, .frame * { animation: none !important; transition: none !important; } }
+
+.exercise table {border-collapse:collapse;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums;font-size:clamp(.78rem,3vw,.925rem)}
+.exercise :is(th,td) {padding:.45rem;text-align:left;border-bottom:1px solid var(--lab-line)}
+.exercise .choices {display:grid;gap:.38rem}
+.exercise details.reading {padding:.18rem .62rem}
+.exercise .reading p {margin:0 0 .58rem}
+.harpiaGuide {border:1px solid var(--lab-line);border-radius:.35rem;padding:0 .56rem}
+.harpiaGuideBody {display:flex;align-items:center;gap:.65rem;padding-block:.25rem}
+.harpiaSprite {display:block;flex:0 0 96px;width:96px;height:104px;background-image:url('/artigos/assets/harpia-pet-idle.webp');background-position:0 0;background-size:576px 104px;background-repeat:no-repeat}
+.harpiaGuide[open] .harpiaSprite {animation:harpiaIdle 1.4s steps(6,end) 3}
+@keyframes harpiaIdle {from {background-position:0 0}to{background-position:-576px 0}}
+@media(prefers-reduced-motion:reduce){.harpiaGuide[open] .harpiaSprite{animation:none}}
