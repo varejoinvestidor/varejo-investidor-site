@@ -1,4 +1,5 @@
 import { CHART_NODE, INLINE_BANNER_NODE, validateChart, validateInlineBanner } from "../blocks/editorialBlocks";
+import { normalizeFeatureHeading } from "./articleComplements";
 import { EditorialChart } from "../blocks/EditorialChart";
 import { InlineArticleBanner } from "../blocks/InlineArticleBanner";
 import type { ReactNode } from "react";
@@ -238,7 +239,7 @@ function renderArticleNodes(nodes: TipTapNode[], slots: InlineSlot[], language: 
 
   for (let i = 0; i < nodes.length; i++) {
     if (pending.size && nodes[i].type === "heading") {
-      const heading = headingText(nodes[i]).normalize("NFC").replace(/[\s\u00a0\u202f]+/gu, " ").trim();
+      const heading = normalizeFeatureHeading(headingText(nodes[i]));
       if (pending.has(heading)) {
         output.push(<div key={`editorial-feature-${i}`}>{pending.get(heading)}</div>);
         pending.delete(heading);

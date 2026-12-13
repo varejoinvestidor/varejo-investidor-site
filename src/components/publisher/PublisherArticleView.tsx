@@ -18,6 +18,8 @@ import { getSiteSocialLinksForLanguage, socialFollowLabel } from "../../config/s
 import { ArticleBannerBlock, PublisherArticleBanners } from "./PublisherArticleBanners";
 import { ArticleHeroVideo } from "./ArticleHeroVideo";
 import { ArticleTreasuryPilot, ArticleTreasuryReading } from "./ArticleTreasuryPilot";
+import { ArticleComplement } from "./ArticleComplements";
+import { getArticleComplements } from "../../publisher/public/articleComplements";
 import { getTreasuryPilot } from "../../publisher/public/treasuryPilot";
 import { hasArticleVideo, youtubePosterUrl } from "../../publisher/types/video";
 import { localizedPath } from "../../i18n/routing";
@@ -60,6 +62,9 @@ export function PublisherArticleView({
         ...(pilot.beforeCtaHeading ? [{ heading: pilot.beforeCtaHeading, node: <ArticleTreasuryReading language={pilot.language} items={pilot.related} /> }] : []),
       ]
     : [];
+  for (const feature of getArticleComplements(lang, article.slug, article.content)) {
+    headingFeatures.push({ heading: feature.heading, node: <ArticleComplement id={feature.id} language={feature.language} /> });
+  }
   // Banners explicitly placed within the text take precedence over duplicate legacy or fallback banners.
   const articleMain = (
     <>
