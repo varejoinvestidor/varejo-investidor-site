@@ -1,5 +1,8 @@
 import { isSupportedLocale, localeToHtmlLang, type SupportedLocale } from "../i18n/locales";
-import { SELECT_MANAGEMENT_FEE, SELECT_PERFORMANCE_RATE, SELECT_REFERENCE_RATE } from "../select/fees";
+// Private has its own commercial parameters. Keep changes to Select isolated.
+export const PRIVATE_MANAGEMENT_FEE = 0.7;
+export const PRIVATE_REFERENCE_RATE = 14;
+export const PRIVATE_PERFORMANCE_RATE = 30;
 
 type TermsCopy = [title: string, minimum: string, brazil: string, international: string, or: string, management: string, annual: string, performance: string, excess: string, custody: string];
 const translations: Record<SupportedLocale, TermsCopy> = {
@@ -49,8 +52,8 @@ export function privateTerms(locale: string) {
     minimumSummary: `${minimum}: ${summary}`,
     minimums: [[brazil, domesticCapital], [international, internationalCapital]],
     fees: [
-      [management, annual.replace("{n}", percent(SELECT_MANAGEMENT_FEE, 2)), ""],
-      [performance, percent(SELECT_PERFORMANCE_RATE), excess.replace("{n}", percent(SELECT_REFERENCE_RATE))],
+      [management, annual.replace("{n}", percent(PRIVATE_MANAGEMENT_FEE, 2)), ""],
+      [performance, percent(PRIVATE_PERFORMANCE_RATE), excess.replace("{n}", percent(PRIVATE_REFERENCE_RATE))],
     ],
   };
 }

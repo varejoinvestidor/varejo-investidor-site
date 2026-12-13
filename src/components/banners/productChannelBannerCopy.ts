@@ -3,7 +3,7 @@ import { homePrivateCopyByLocale, homeSelectCopyByLocale } from "../../data/home
 import { withoutEmDash } from "./channelBannerText";
 import type { ChannelBannerCopy } from "./channelBannerCopy";
 
-const EDUCATION_BASE: Partial<Record<SupportedLocale, ChannelBannerCopy>> = {
+const EDUCATION_BASE: Record<SupportedLocale, ChannelBannerCopy> = {
   pt: {
     eyebrow: "Base educacional",
     title: "A metodologia começa na educação.",
@@ -108,6 +108,36 @@ const EDUCATION_BASE: Partial<Record<SupportedLocale, ChannelBannerCopy>> = {
     title: "방법론은 교육에서 시작됩니다.",
     subtitle: "Formiga, Lobo, Harpia가 리스크와 글로벌 시장 이해를 위한 교육 기반을 구성합니다.",
     cta: "교육 과정 보기",
+  },
+  it: {
+    eyebrow: "Educazione finanziaria",
+    title: "Il metodo parte dalla formazione.",
+    subtitle: "Formiga, Lobo e Harpia ti guidano a capire il rischio e a leggere i mercati globali.",
+    cta: "Scopri la formazione",
+  },
+  fa: {
+    eyebrow: "آموزش مالی",
+    title: "روش ما با آموزش آغاز می‌شود.",
+    subtitle: "فورمیگا، لوبو و هارپیا به شما کمک می‌کنند ریسک را درک کنید و بازارهای جهانی را بخوانید.",
+    cta: "آشنایی با دوره‌های آموزشی",
+  },
+  tl: {
+    eyebrow: "Edukasyong pinansyal",
+    title: "Sa pag-aaral nagsisimula ang aming pamamaraan.",
+    subtitle: "Gagabayan ka nina Formiga, Lobo at Harpia sa pag-unawa sa panganib at sa mga pandaigdigang merkado.",
+    cta: "Alamin ang mga kurso",
+  },
+  zh: {
+    eyebrow: "金融教育",
+    title: "我们的投资方法从学习开始。",
+    subtitle: "跟随 Formiga、Lobo 和 Harpia，理解风险，读懂全球市场。",
+    cta: "了解课程",
+  },
+  pl: {
+    eyebrow: "Edukacja finansowa",
+    title: "Nasza metoda zaczyna się od edukacji.",
+    subtitle: "Formiga, Lobo i Harpia pomagają zrozumieć ryzyko i analizować rynki globalne.",
+    cta: "Poznaj program nauki",
   },
 };
 
