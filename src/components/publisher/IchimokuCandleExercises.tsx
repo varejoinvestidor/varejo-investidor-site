@@ -1,4 +1,5 @@
 import styles from "./IchimokuCandleArticle.module.css";
+import { EditorialPetTip } from "./EditorialPetSprite";
 
 const examples = [
   {
@@ -33,13 +34,8 @@ export function IchimokuCandleExercises() {
           <tbody>{item.readings.map((reading,i)=><tr key={reading}><th scope="row">{i === 0 ? "A" : "B"}</th><td>105</td><td>{reading}</td></tr>)}</tbody>
         </table>
         {cloud && (
-          <details className={`${styles.fallback} ${styles.harpiaGuide}`}>
-            <summary>Ver a dica da Harpia</summary>
-            <div className={styles.harpiaGuideBody}>
-              <span className={styles.harpiaSprite} data-ichimoku-pet aria-hidden="true" />
-              <p>Primeiro, compare 105 com o limite superior de cada faixa. Se não estiver acima, confira se está entre os dois limites.</p>
-            </div>
-          </details>
+          <EditorialPetTip pet="harpia" heading="Ver a dica da Harpia"
+            text="Primeiro, compare 105 com o limite superior de cada faixa. Se não estiver acima, confira se está entre os dois limites." />
         )}
         <div className={styles.choices}>
           <details name={`ichimoku-test-${item.id}`} className={`${styles.fallback} ${styles.reading}`}>
