@@ -124,7 +124,7 @@ export function useSiteLocale() {
   const pathname = usePathname();
   const requestLocale = useRequestLocale("en");
   const [locale, setLocale] = useState<Locale>(requestLocale);
-  const t = translations[locale];
+  const t = translations[locale] ?? translations.en;
 
   useEffect(() => {
     const routedLocale = localeFromPath(pathname);
@@ -136,13 +136,13 @@ export function useSiteLocale() {
   }, [pathname, requestLocale]);
 
   function changeLocale(nextLocale: Locale) {
+    if (!isSupportedLocale(nextLocale)) return;
     setLocale(nextLocale);
     applyDocumentLocale(nextLocale);
-    if (isSupportedLocale(nextLocale)) {
-      persistLanguageChoice(nextLocale);
-    }
-    const nextPath = localizedPath(pathname, nextLocale);
-    const currentPath = `${window.location.pathname}${window.location.hash}`;
+    persistLanguageChoice(nextLocale);
+    const { pathname: publicPath, search, hash } = window.location;
+    const nextPath = localizedPath(publicPath, nextLocale) + search + hash;
+    const currentPath = publicPath + search + hash;
     if (nextPath !== currentPath) window.location.assign(nextPath);
   }
 
@@ -220,6 +220,7 @@ export function LanguageSwitcher({
               ? "bg-gold text-ink"
               : "text-ink/[0.72] hover:bg-paper/[0.06] hover:text-ink"
           }`}
+          aria-label={languageMeta[item].name}
           aria-pressed={locale === item}
         >
           <span className="language-button-inner inline-flex items-center justify-center gap-1.5">
@@ -257,7 +258,8 @@ function DesktopLanguageDropdown({
             type="button"
             onClick={() => onChange(item)}
             className={`language-dropdown-option ${locale === item ? "is-active" : ""}`}
-            aria-pressed={locale === item}
+            aria-label={languageMeta[item].name}
+          aria-pressed={locale === item}
           >
             <LocaleFlagIcon locale={item} />
             <span>{languageMeta[item].name}</span>
@@ -361,8 +363,6 @@ export function SiteChrome({
 
   function handleMobileLocaleChange(nextLocale: Locale) {
     onLocaleChange(nextLocale);
-    window.localStorage.setItem("varejo_language", nextLocale);
-    window.localStorage.setItem("varejo_language_selected", "true");
     setMobileLanguageOpen(false);
     setMobileMenuOpen(false);
   }
@@ -1159,7 +1159,9 @@ export function ContactSection({ t, illustrated = false }: { t: (typeof translat
           {illustrated ? <EditorialCardIllustration name="conversation" compact /> : null}
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-paper/[0.68]">{t.contact.text}</p>
           <a
-            href="#contato"
+            href={t.support.link}
+            target="_blank"
+            rel="noopener noreferrer"
             className="mt-8 inline-block border border-gold bg-gold px-7 py-4 text-sm font-bold uppercase tracking-[0.16em] text-ink transition hover:bg-paper hover:border-paper"
           >
             {t.contact.button}

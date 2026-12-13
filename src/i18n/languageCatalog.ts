@@ -76,10 +76,13 @@ export function hasCompletedLanguageGate(cookieString: string | undefined): bool
 export function persistLanguageChoice(locale: SupportedLocale) {
   if (typeof window === "undefined") return;
 
-  window.localStorage.setItem(LANGUAGE_STORAGE_KEY, locale);
-  window.localStorage.setItem("varejo_language_selected", "true");
-  window.localStorage.setItem("language", locale);
-  window.localStorage.setItem("varejo-investidor-locale", locale);
+  // Language navigation must still work if the browser blocks local storage.
+  try {
+    window.localStorage.setItem(LANGUAGE_STORAGE_KEY, locale);
+    window.localStorage.setItem("varejo_language_selected", "true");
+    window.localStorage.setItem("language", locale);
+    window.localStorage.setItem("varejo-investidor-locale", locale);
+  } catch { /* Cookies and the URL remain the source of truth. */ }
 
   const maxAge = 60 * 60 * 24 * 365;
   document.cookie = `${LANGUAGE_GATE_COOKIE}=1; path=/; max-age=${maxAge}; SameSite=Lax`;

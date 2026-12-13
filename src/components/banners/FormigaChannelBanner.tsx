@@ -29,7 +29,7 @@ export function FormigaChannelBanner({ language = "pt", href: hrefProp, classNam
       eyebrow={copy.eyebrow}
       title={copy.title}
       subtitle={copy.subtitle}
-      cta={copy.cta}
+      cta={copy.cta + (language.toLowerCase().split("-")[0] !== "en" && href === getFormigaChannelUrl("en", "") ? " (EN)" : "")}
       href={href}
       language={language}
       trackEvent="canal_formiga_banner_click"

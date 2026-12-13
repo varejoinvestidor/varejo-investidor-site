@@ -133,9 +133,9 @@ export const tl = {
     },
   },
   support: {
-    title: "Varejo Investidor Support",
+    title: "Suporta ng Varejo Investidor",
     text: "WhatsApp: +55 19 98339-3147",
-    button: "Talk to support",
+    button: "Makipag-ugnayan sa suporta",
     link: "https://wa.me/5519983393147",
   },
   pricing: {
@@ -168,10 +168,10 @@ export const tl = {
     button: "Join Elite Channel",
   },
   contact: {
-    eyebrow: "Strategic contact",
-    title: "Talk to Varejo Investidor",
-    text: "Choose the ideal service for your moment and request guidance to enter the correct product.",
-    button: "Request strategic contact",
+    eyebrow: "Estratehikong pakikipag-ugnayan",
+    title: "Makipag-usap sa Varejo Investidor",
+    text: "Piliin ang serbisyong angkop sa iyong kasalukuyang yugto at humingi ng gabay sa pagpili ng tamang produkto.",
+    button: "Humiling ng estratehikong konsultasyon",
   },
   servicesPage: {
     eyebrow: "Services",

@@ -116,9 +116,9 @@
     },
   },
   support: {
-    title: "Varejo Investidor Support",
-    text: "WhatsApp: +55 19 98339-3147",
-    button: "Talk to support",
+    title: "پشتیبانی Varejo Investidor",
+    text: "واتساپ: +55 19 98339-3147",
+    button: "تماس با پشتیبانی",
     link: "https://wa.me/5519983393147",
   },
   pricing: {
@@ -151,10 +151,10 @@
     button: "Join Elite Channel",
   },
   contact: {
-    eyebrow: "Strategic contact",
-    title: "Talk to Varejo Investidor",
-    text: "Choose the ideal service for your moment and request guidance to enter the correct product.",
-    button: "Request strategic contact",
+    eyebrow: "تماس راهبردی",
+    title: "با Varejo Investidor در تماس باشید",
+    text: "خدمات متناسب با مرحله فعلی خود را انتخاب کنید و برای یافتن محصول مناسب راهنمایی بخواهید.",
+    button: "درخواست تماس راهبردی",
   },
   servicesPage: {
     eyebrow: "Services",

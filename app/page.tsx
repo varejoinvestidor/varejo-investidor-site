@@ -1720,6 +1720,8 @@ export default function Home() {
   const formigaHref = getFormigaChannelUrl(locale, t.freeChannel.link);
   const loboHref = getLoboChannelUrl(locale);
   const loboLabel = getLoboChannelButtonLabel(locale);
+  const formigaLanguageSuffix = locale !== "en" && formigaHref === getFormigaChannelUrl("en", "") ? " (EN)" : "";
+  const loboLanguageSuffix = locale !== "en" && loboHref === getLoboChannelUrl("en") ? " (EN)" : "";
   const loboButtonClass =
     "premium-button-ghost border border-ink/[0.18] bg-paper/[0.03] px-7 py-4 text-center text-sm font-bold uppercase tracking-[0.18em] text-ink transition hover:-translate-y-0.5";
 
@@ -1763,7 +1765,7 @@ export default function Home() {
             </motion.p>
             <motion.div variants={fadeUp} className="mt-10 flex flex-col gap-3 sm:flex-row">
               <a href={formigaHref} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("home_formiga_click", { locale })} className="premium-button-gold border border-gold bg-gold px-7 py-4 text-center text-sm font-bold uppercase tracking-[0.18em] text-ink shadow-premium transition hover:-translate-y-0.5">
-                {copy.hero.free}
+                {copy.hero.free}{formigaLanguageSuffix}
               </a>
               {loboHref ? (
                 <a
@@ -1773,13 +1775,18 @@ export default function Home() {
                   onClick={() => trackVarejoClick("home_lobo_click", { locale })}
                   className={loboButtonClass}
                 >
-                  {loboLabel}
+                  {loboLabel}{loboLanguageSuffix}
                 </a>
               ) : (
                 <span className={`${loboButtonClass} cursor-not-allowed opacity-55`} aria-disabled="true" title={loboLabel}>
                   {loboLabel}
                 </span>
               )}
+            </motion.div>
+            <motion.div variants={fadeUp} className="mt-4">
+              <a data-home-support href={t.support.link} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("home_support_click", { locale, source: "hero" })} className="inline-flex min-h-11 items-center text-sm font-semibold text-ink underline decoration-ink/40 underline-offset-4 transition hover:decoration-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+                {t.support.button}
+              </a>
             </motion.div>
             <motion.div variants={fadeUp} className="hero-stats-grid mt-9 grid w-full max-w-3xl grid-cols-2 gap-3 md:grid-cols-4">
               {heroStats.map((stat) => (
@@ -1821,7 +1828,7 @@ export default function Home() {
             </div>
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
               {journey.cards.map((step) => {
-                const href = step.href === "formiga" ? t.freeChannel.link : step.href === "elite" ? localizedPage("/sinais") : localizedPage(`/${step.href}`);
+                const href = step.href === "formiga" ? formigaHref : step.href === "elite" ? localizedPage("/sinais") : localizedPage(`/${step.href}`);
                 const external = step.href === "formiga";
                 const mark = journeyMarks[step.href];
                 return (
@@ -1832,7 +1839,7 @@ export default function Home() {
                     <h3 className="font-serif text-3xl leading-[1.04] tracking-[-0.035em]">{step.title}</h3>
                     <p className="mt-4 text-xs font-black uppercase tracking-[0.2em] text-gold">{step.wealth}</p>
                     <p className="mt-3 text-sm leading-7 text-ink/[0.64]">{step.goal}</p>
-                    <span className="mt-5 inline-flex text-[11px] font-black uppercase tracking-[0.16em] text-gold transition group-hover:translate-x-1">{step.cta} &rarr;</span>
+                    <span className="mt-5 inline-flex text-[11px] font-black uppercase tracking-[0.16em] text-gold transition group-hover:translate-x-1">{step.cta}{step.href === "formiga" ? formigaLanguageSuffix : ""} &rarr;</span>
                   </div>
                 </a>
                 );
@@ -2206,11 +2213,14 @@ export default function Home() {
               </p>
             ) : null}
             <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
-              <a href={t.freeChannel.link} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("home_final_formiga_click", { locale })} className="premium-button-gold border border-gold bg-gold px-7 py-4 text-sm font-bold uppercase tracking-[0.16em] text-ink transition">
-                {copy.final.free}
+              <a href={formigaHref} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("home_final_formiga_click", { locale })} className="premium-button-gold border border-gold bg-gold px-7 py-4 text-sm font-bold uppercase tracking-[0.16em] text-ink transition">
+                {copy.final.free}{formigaLanguageSuffix}
               </a>
               <a href={educationHref} onClick={() => trackVarejoClick("home_final_education_click", { locale })} className="premium-button-ghost border border-paper/[0.25] bg-paper/[0.04] px-7 py-4 text-sm font-bold uppercase tracking-[0.16em] text-paper transition">
                 {copy.hero.services}
+              </a>
+              <a data-home-support href={t.support.link} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("home_support_click", { locale, source: "final" })} className="premium-button-ghost border border-paper/[0.25] bg-paper/[0.04] px-7 py-4 text-sm font-bold uppercase tracking-[0.16em] text-paper transition">
+                {t.support.button}
               </a>
             </div>
             <nav aria-label={locale === "pt" ? "Outros níveis do ecossistema" : "Other ecosystem levels"} className="relative mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
