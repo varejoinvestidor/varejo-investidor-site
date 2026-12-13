@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_DESCRIPTION, SITE_NAME } from "../../src/config/site";
 import { INSTITUTIONAL_CHARACTER_ART } from "../../src/data/institutionalCharacterArt";
+import { AdminDocumentLocale } from "./AdminDocumentLocale";
 import "./admin.css";
 
 export const metadata: Metadata = {
@@ -17,5 +18,10 @@ export const metadata: Metadata = {
 };
 
 export default function AdminRootLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <div className="contents" lang="pt-BR" dir="ltr">
+      <AdminDocumentLocale />
+      {children}
+    </div>
+  );
 }
