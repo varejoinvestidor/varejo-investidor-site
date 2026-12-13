@@ -11,7 +11,7 @@ import type { Locale } from "../../i18n";
 import { getPost, getPostsByLocale, getInsightsPath, getCategoryLabel } from "../../data/insightsContent";
 import { archiveLabels, archivePosts } from "../../data/insights/contingencyArchive";
 import { localeToHtmlLang, SUPPORTED_LOCALES } from "../../i18n/locales";
-import { emptyArticleVideos } from "../types/video";
+import { emptyArticleVideos, hasArticleVideo, primaryVideoId } from "../types/video";
 import type { PublicArticleSummary } from "./types";
 import { createInsightPostMetadata } from "../../data/insightsMetadata";
 import { getPublisherHubCopy } from "./hubCopy";
@@ -24,6 +24,7 @@ import {
 import { getPublisherHubPath } from "./paths";
 import { publisherArticleJsonLd, publisherArticleMetadata, publisherBreadcrumbJsonLd, publisherHubJsonLd, publisherHubMetadataForLocale } from "./metadata";
 import { dedicatedLoboChannel, loadPortalSurface } from "../portal/queries";
+import { editorialExampleCatalog, shouldLiftPtArticleCover } from "./editorialExampleCatalog";
 import { videoObjectJsonLd } from "../portal/playback";
 
 
@@ -154,12 +155,15 @@ export async function PublisherArticleSlugPage({
   if (article) {
     const related = await getRelatedPublishedArticles(article);
     const jsonLd = publisherArticleJsonLd(article);
+    const pilot = editorialExampleCatalog(article.language, article.slug, article.content, article.cover_image,
+      hasArticleVideo(article.videos) ? primaryVideoId(article.videos) : null);
     return (
       <>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(publisherBreadcrumbJsonLd(article)) }} />
         <PublisherArticleViewCounter id={article.id} />
-        <PublisherArticleView article={article} related={related} />
+        <PublisherArticleView article={pilot ? { ...article,content:pilot.content } : article} related={related} bulk={pilot?.view}
+          coverInHeader={shouldLiftPtArticleCover(article.language,article.slug)} />
       </>
     );
   }

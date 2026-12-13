@@ -32,21 +32,31 @@ export function editorialTrio(language: string, slug: string, doc: Record<string
   if (language !== "pt" || !Object.prototype.hasOwnProperty.call(catalog, slug) || doc.type !== "doc" || !Array.isArray(doc.content)) return null;
   const spec = catalog[slug];
   if (!spec || new Set(spec.examples.map(e => e.kind)).size !== 3) return null;
+  return resolveEditorialPlan(doc, cover, spec.examples, spec.decorative);
+}
+
+export function resolveEditorialPlan<T extends { anchor: ExampleAnchor }>(
+  doc: Record<string, unknown>, cover: string | null, examples: readonly T[], decorative: ReadonlySet<string>,
+  replacement?: { src: string; alt: string },
+) {
+  if (doc.type !== "doc" || !Array.isArray(doc.content) || examples.length !== 3) return null;
   const nodes: Node[] = doc.content;
-  const anchors = spec.examples.map(({anchor}) => nodes.flatMap((node, i) =>
+  const anchors = examples.map(({anchor}) => nodes.flatMap((node, i) =>
     node?.type === anchor.type && anchorText(nodeText(node)) === anchor.text &&
     !(anchor.type === "paragraph" && nodeText(node).includes("\n\n")) ? [i] : []));
   if (anchors.some(indices => indices.length !== 1) ||
       anchors[0][0] >= anchors[1][0] || anchors[1][0] >= anchors[2][0]) return null;
   return {
-    examples: spec.examples,
+    examples,
     content: {
       ...doc,
       content: nodes.filter(node => {
         const a = node?.attrs;
-        return node?.type !== "image" || !a || typeof a.src !== "string" ||
-          a.src === cover || !spec.decorative.has(a.src) || Boolean(node.marks?.length || node.content?.length) ||
-          ![a.alt, a.title, a.caption, a.href, a.link, a.ariaLabel, a["aria-label"]].every(blank);
+        if (node?.type !== "image" || !a || typeof a.src !== "string" || a.src === cover ||
+            Boolean(node.marks?.length || node.content?.length) ||
+            ![a.title, a.caption, a.href, a.link, a.ariaLabel, a["aria-label"]].every(blank)) return true;
+        if (replacement && a.src === replacement.src && a.alt === replacement.alt) return false;
+        return !(decorative.has(a.src) && blank(a.alt));
       })
     }
   };

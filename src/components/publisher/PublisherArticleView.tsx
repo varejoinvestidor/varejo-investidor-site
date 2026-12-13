@@ -9,6 +9,8 @@ import { ArticleChannelFooterBanner } from "./ArticleChannelFooterBanner";
 import { LoboChannelArticleBanner } from "./LoboChannelArticleBanner";
 import { inlineBannerPresetsInContent, isInlineBannerPreset } from "../../publisher/blocks/editorialBlocks";
 import { inferChannelBannerPreset } from "../../publisher/types/banner";
+import type { EditorialExamplesView } from "../../publisher/public/editorialExampleCatalog";
+import { ArticleExercise } from "./ArticleExercise";
 import { editorialTrio } from "../../publisher/public/editorialTrio";
 import { MfoArticleExample } from "./MfoArticleExamples";
 import { IchimokuCandleArticle } from "./IchimokuCandleArticle";
@@ -28,9 +30,13 @@ import { dateLocaleForArticles } from "../../publisher/public/hubCopy";
 export function PublisherArticleView({
   article,
   related,
+  bulk,
+  coverInHeader = false,
 }: {
   article: PublicArticleDetail;
   related: PublicArticleSummary[];
+  bulk?: EditorialExamplesView;
+  coverInHeader?: boolean;
 }) {
   const { locale, t, changeLocale } = useSiteLocale();
   const reading = estimateReadingTimeMinutes(article.content);
@@ -69,7 +75,8 @@ export function PublisherArticleView({
           document={ichimoku?.content ?? trio?.content ?? article.content}
           language={lang}
           headingSlot={ichimoku ? { heading: ichimoku.heading, node: <IchimokuCandleArticle /> } : undefined}
-          exampleSlots={trio?.examples.map(({ anchor, kind }) => ({ anchor, node: <MfoArticleExample kind={kind} /> }))}
+          exampleSlots={trio?.examples.map(({ anchor, kind }) => ({ anchor, node: <MfoArticleExample kind={kind} /> })) ??
+            bulk?.examples.map(({ anchor, exercise }, index) => ({ anchor, node: <ArticleExercise exercise={exercise} index={index} treasuryBalance={bulk.treasury && exercise.kind === "scenario"} /> }))}
           inlineSlots={legacyBanners
             .filter((b) => b.placement === "inline")
             .map((b) => ({
@@ -78,6 +85,12 @@ export function PublisherArticleView({
             }))}
         />
       </div>
+      {bulk?.fallback ? (
+        <div lang="pt-BR" className="mt-10" data-editorial-video-examples>
+          <h2 className="font-serif text-3xl">Três exemplos para praticar</h2>
+          {bulk.fallback.map((exercise,index)=><ArticleExercise key={exercise.id} exercise={exercise} index={index} />)}
+        </div>
+      ) : null}
       {article.sources.length ? (
         <div className="mt-14 border-t border-gold/[0.14] pt-10">
           <h2 className="font-serif text-3xl tracking-[-0.04em]">
@@ -172,6 +185,13 @@ export function PublisherArticleView({
                 <p className="mt-5 font-serif text-2xl leading-snug tracking-[-0.03em] text-gold md:text-3xl">{article.subtitle}</p>
               ) : null}
               <p className="mt-5 text-sm text-paper/[0.52]">{article.author_name}</p>
+              {coverInHeader && article.cover_image ? (
+                <figure data-editorial-top-cover className="mt-8 w-full overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={article.cover_image} alt={article.title} fetchPriority="high"
+                    className="mx-auto block h-auto max-h-[80vh] max-w-full object-contain" />
+                </figure>
+              ) : null}
             </motion.div>
           </section>
 
@@ -189,7 +209,7 @@ export function PublisherArticleView({
             </section>
           ) : hasArticleVideo(article.videos) ? (
             <ArticleHeroVideo videos={article.videos} labels={videoLabels} />
-          ) : article.cover_image ? (
+          ) : !coverInHeader && article.cover_image ? (
             <section className="px-5 py-10 md:px-8">
               <figure className="mx-auto max-w-5xl overflow-hidden border border-gold/[0.18]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}

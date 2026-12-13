@@ -11,3 +11,9 @@ O registro em `src/publisher/public/editorialTrio.ts` habilita o piloto apenas p
 5. Conferir desktop, 375 px, temas do site, teclado, mudança de controles e conteúdo legível sem JavaScript; comparar cabeçalhos, tabelas, fontes e CTA à página antes da alteração.
 
 O cenário de caixa usa R$ 600 mil e saída de R$ 100 mil por mês. O custo compartilhado anual por família usa R$ 300 mil divididos pela quantidade de famílias mais R$ 50 mil individuais. São exemplos fictícios, não cotações ou resultados operacionais.
+
+## Catálogo dos demais artigos
+
+Há 62 registros além das experiências dedicadas MFO e Ichimoku. O módulo `editorialExampleCatalog.ts` permanece apenas no servidor; `articleRoutes.tsx` envia ao cliente somente os três exercícios do artigo atual. Cada exercício tem dois caminhos de resposta e feedback em HTML nativo, sem novo script. `editorialExampleAnchors.pt.json` habilita somente âncoras e URLs previstas; se faltar alguma âncora no próprio TipTap, o artigo reaparece sem supressão. `scripts/generate_editorial_example_manifests.py` gera um manifesto revisável a partir dos detalhes públicos.
+
+As 11 peças de vídeo sem prosa para três âncoras preservam o player e usam os três exemplos como complemento depois do conteúdo, sem supressão. Exigem o ID verificado do vídeo e corpo vazio (10 casos), ou vídeo incorporado e hash da única entrada de texto (BNB). O gráfico de saldo do artigo sobre R$ 10 milhões só é substituído se URL e alt conferirem exatamente; os quatro saldos reaparecem em tabela acessível. Links, banners, fontes, capas, demais idiomas e a API do app não foram alterados.
