@@ -10,11 +10,9 @@
 .chart path {vector-effect:non-scaling-stroke;stroke:var(--exercise-line);stroke-width:.65px}
 .context {fill:var(--exercise-bg)}
 .chart .country {fill:var(--exercise-muted);stroke:var(--exercise-bg);stroke-width:.9px}
-.map[data-editorial-country-map="india"] [data-map-country="IND"],
-.map[data-editorial-country-map="japan"] [data-map-country="JPN"],
-.map[data-editorial-country-map="three"]:has(input[value="0"]:checked) [data-map-country="IRN"],
-.map[data-editorial-country-map="three"]:has(input[value="1"]:checked) [data-map-country="IND"],
-.map[data-editorial-country-map="three"]:has(input[value="2"]:checked) [data-map-country="IDN"] {fill:var(--compare);stroke:var(--exercise-bg);stroke-width:1.3px}
+.map:has(input[value="0"]:checked) [data-map-layer-0],
+.map:has(input[value="1"]:checked) [data-map-layer-1],
+.map:has(input[value="2"]:checked) [data-map-layer-2] {fill:var(--compare);stroke:var(--exercise-bg);stroke-width:1.3px}
 .map figcaption {font-size:.78rem;margin-top:.35rem}
 .legend i {display:inline-block;width:.65em;height:.65em;margin-inline-end:.2rem;background:var(--compare)}
 .current {border-inline-start:3px solid var(--compare);padding-inline:.55rem;background:var(--compare-fill)}
@@ -28,3 +26,8 @@
 .text dd {margin:0 0 .5rem}
 @media(max-width:480px){.chart{max-height:190px}}
 @media(prefers-reduced-motion:reduce){.map *{animation:none!important;transition:none!important}}
+
+/* On the wide crop, a contrasting halo would obscure narrow highlighted shapes. */
+.map[data-editorial-country-map="automotive"]:has(input[value="0"]:checked) [data-map-layer-0],
+.map[data-editorial-country-map="automotive"]:has(input[value="1"]:checked) [data-map-layer-1],
+.map[data-editorial-country-map="automotive"]:has(input[value="2"]:checked) [data-map-layer-2] {stroke:var(--compare);stroke-width:1px}

@@ -8,6 +8,9 @@ FRAMES = {
     "india": ((64, 4, 99, 38), ["IND"]),
     "japan": ((122, 24, 151, 47), ["JPN"]),
     "three": ((34, -13, 146, 45), ["IRN", "IND", "IDN"]),
+    "china": ((72, 16, 138, 57), ["CHN"]),
+    "automotive": ((-83, -57, 153, 66), ["DEU", "CHL", "CHN"]),
+    "eurasia": ((16, 16, 180, 79), ["RUS", "CHN", "IRN"]),
 }
 
 def field_values(path, field):
@@ -57,7 +60,23 @@ def clip(points, frame):
         points=result
     return points
 
-def project(parts,frame,scale_x,scale_y):
+def simplified(points, tolerance):
+    if len(points)<3:
+        return points
+    ax,ay=points[0]
+    bx,by=points[-1]
+    dx,dy=bx-ax,by-ay
+    denom=dx*dx+dy*dy
+    far,index=-1,0
+    for i,(x,y) in enumerate(points[1:-1],1):
+        t=max(0,min(1,((x-ax)*dx+(y-ay)*dy)/denom)) if denom else 0
+        d=(x-ax-t*dx)**2+(y-ay-t*dy)**2
+        if d>far: far,index=d,i
+    if far <= tolerance*tolerance:
+        return [points[0],points[-1]]
+    return simplified(points[:index+1],tolerance)[:-1]+simplified(points[index:],tolerance)
+
+def project(parts,frame,scale_x,scale_y,tolerance=0):
     left,_,_,north=frame
     out=[]
     for points in parts:
@@ -69,6 +88,11 @@ def project(parts,frame,scale_x,scale_y):
             if not pts or pts[-1]!=pt: pts.append(pt)
         if len(pts)>1 and pts[0]==pts[-1]: pts.pop()
         if len(pts)<3: continue
+        if tolerance:
+            area=abs(sum(x*v-y*u for (x,y),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
+            if area<3: continue
+            candidate=simplified(pts+[pts[0]],tolerance)[:-1]
+            if len(candidate)>=3: pts=candidate
         out.append("M"+" ".join(f"{x},{y}" for x,y in pts)+"Z")
     return "".join(out)
 
@@ -90,7 +114,9 @@ def main():
         scale_x=w/(frame[2]-frame[0])
         scale_y=scale_x/math.cos((frame[1]+frame[3])*math.pi/360)
         height=round((frame[3]-frame[1])*scale_y)
-        paths=[(code,project(parts,frame,scale_x,scale_y)) for code,parts in zip(countries,rings)]
+        paths=[(code,project(parts,frame,scale_x,scale_y,
+                 0.8 if key in {"china","automotive","eurasia"} and code not in highlights else 0))
+               for code,parts in zip(countries,rings)]
         assert all(any(id==code and p for id,p in paths) for code in highlights)
         mats[key]={"width":w,"height":height,
             "context":[p for c,p in paths if p and c not in highlights],
