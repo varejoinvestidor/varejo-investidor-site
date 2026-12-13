@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { parseYouTubeVideoId } from "../editor/youtubeEmbed";
 import catalog from "./editorialExampleEntries.pt.json";
 import manifests from "./editorialExampleAnchors.pt.json";
+import { usesOriginalTradingArticle } from "./originalTradingArticles";
 import { anchorText, resolveEditorialPlan, type ExampleAnchor } from "./editorialTrio";
 
 export type EditorialExercise = Readonly<{
@@ -35,7 +36,7 @@ const handBuilt = new Set([
 const dictionary: Readonly<Record<string, unknown>> = catalog;
 const published: Readonly<Record<string, unknown>> = manifests;
 export function shouldLiftPtArticleCover(language:string,slug:string):boolean {
-  return language === "pt" && (handBuilt.has(slug) || Object.prototype.hasOwnProperty.call(dictionary,slug));
+  return language === "pt" && !usesOriginalTradingArticle(language,slug) && (handBuilt.has(slug) || Object.prototype.hasOwnProperty.call(dictionary,slug));
 }
 function object(value: unknown): value is Record<string, unknown> {
   return Boolean(value && typeof value === "object" && !Array.isArray(value));
@@ -84,7 +85,7 @@ function confirmedMedia(record:MediaManifest, doc:Record<string,unknown>, header
   return createHash("sha256").update(anchorText(text(nodes[0]))).digest("hex") === record.headingHash;
 }
 export function editorialExampleCatalog(language: string, slug: string, document: Record<string, unknown>, cover: string | null, headerVideoId:string|null): {content:Record<string,unknown>;view:EditorialExamplesView} | null {
-  if (language !== "pt" || handBuilt.has(slug) || !Object.prototype.hasOwnProperty.call(dictionary,slug) ||
+  if (language !== "pt" || usesOriginalTradingArticle(language,slug) || handBuilt.has(slug) || !Object.prototype.hasOwnProperty.call(dictionary,slug) ||
       !Object.prototype.hasOwnProperty.call(published,slug)) return null;
   const content = dictionary[slug], record = published[slug];
   if (!exercises(content)) return null;
