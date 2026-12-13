@@ -7,8 +7,8 @@ type Trio = { examples: readonly [Example, Example, Example]; decorative: Readon
 const catalog: Readonly<Partial<Record<string, Trio>>> = {
   [mfoSlug]: {
     examples: [
-      {kind: "mfo-layers", anchor: {type:"heading", text:"3. O que os dados internacionais revelam?", edge:"before"}},
-      {kind: "mfo-liquidity", anchor: {type:"paragraph", text:"É importante observar que reorganizações societárias, holdings, estruturas internacionais e estratégias sucessórias exigem análise jurídica e tributária individualizada. Não existe uma solução universal para todas as famílias.", edge:"after"}},
+      {kind: "mfo-layers", anchor: {type:"heading", text:"2. A arquitetura: sete camadas de organização patrimonial", edge:"after"}},
+      {kind: "mfo-liquidity", anchor: {type:"paragraph", text:"Quarta camada — Governança", edge:"before"}},
       {kind: "mfo-shared-cost", anchor: {type:"paragraph", text:"Um dos principais argumentos econômicos do modelo multifamiliar é o compartilhamento de infraestrutura.", edge:"after"}},
     ],
     decorative: new Set([

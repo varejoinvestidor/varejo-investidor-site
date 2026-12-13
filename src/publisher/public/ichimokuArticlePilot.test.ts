@@ -30,11 +30,16 @@ test("only exact decorative body photos are omitted; source, cover, metadata and
     {...image({src:decorative[3]}),marks:[{type:"link"}]},
     {type:"publisherInlineBanner",attrs:{data:{image:decorative[3]}}},
   ];
-  const nodes = [h("6. Um exemplo prático de interpretação integrada"), ...decorative.map(src=>image({src,alt:" "})), ...keep, {type:"table"}, h(ichimokuBefore)];
+  const intro = ["3. A nuvem representa um território de mercado","4. A relação entre movimento recente e equilíbrio estrutural","5. O tempo também participa da análise","6. Um exemplo prático de interpretação integrada"].map(h);
+  const nodes = [...intro, ...decorative.map(src=>image({src,alt:" "})), ...keep, {type:"table"}, h(ichimokuBefore)];
   const article = {type:"doc", content:nodes};
-  assert.deepEqual(ichimokuArticlePilot("pt",ichimokuPilotSlug,article,cover)?.content.content, [nodes[0],...keep,...nodes.slice(-2)]);
-  assert.equal(article.content.length,17);
+  const pilot = ichimokuArticlePilot("pt",ichimokuPilotSlug,article,cover);
+  assert.deepEqual(pilot?.content.content, [...intro,...keep,...nodes.slice(-2)]);
+  assert.deepEqual(pilot?.examples.map(e => [e.kind,e.anchor.text]), [["nuvem",intro[1].content[0].text],["linhas",intro[2].content[0].text],["candles",ichimokuBefore]]);
+  assert.equal(article.content.length,20);
   assert.equal(ichimokuArticlePilot("en",ichimokuPilotSlug,article,cover),null);
   assert.equal(ichimokuArticlePilot("pt",ichimokuPilotSlug+"-outra",article,cover),null);
   assert.equal(ichimokuArticlePilot("pt",ichimokuPilotSlug,{type:"doc",content:nodes.slice(0,-1)},cover),null);
+  assert.equal(ichimokuArticlePilot("pt",ichimokuPilotSlug,{type:"doc",content:[...nodes,intro[1]]},cover),null);
+  assert.equal(ichimokuArticlePilot("pt",ichimokuPilotSlug,{type:"doc",content:[intro[1],intro[0],...nodes.slice(2)]},cover),null);
 });
