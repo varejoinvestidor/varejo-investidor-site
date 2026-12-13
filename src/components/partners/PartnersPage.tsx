@@ -230,7 +230,14 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
                   <h3 className="font-serif text-2xl">{product.title}</h3>
                   <PartnerEditorialVisuals locale={locale} area="product" productHref={product.href} />
                   <p className="mt-3 text-sm leading-7 text-paper/70">{product.text}</p>
-                  <p className="mt-3 text-sm text-paper">{product.price}</p>
+                  {product.href === "/sinais" ? (
+                    <ul className="mt-3 space-y-1 text-sm text-paper">
+                      {t.pricing.plans.map((plan) => (
+                        <li key={plan.period}>{plan.period}: {locale === "pt" ? `${plan.brl} (${plan.usd})` : plan.usd}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {product.href === "/sinais" && locale === "pt" ? <p className="mt-2 text-xs text-paper/60">Valores em reais de referência; confira o valor final no checkout.</p> : null}
                   <a href={localizedPath(product.href, locale)} className="mt-4 inline-flex text-xs font-bold uppercase tracking-[0.14em] text-[#3dce8a]">{product.cta}</a>
                 </article>
               ))}

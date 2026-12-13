@@ -25,7 +25,7 @@ import { WhatsAppSignalDemo } from "./signals/WhatsAppSignalDemo";
 import { GlobalMarketTicker } from "./GlobalMarketTicker";
 import { SiteSearchTrigger } from "./SiteSearch";
 import { SiteThemeToggle } from "./SiteThemeToggle";
-import { ELITE_LASTLINK_URL } from "../data/whatsappJourney";
+import { ELITE_LASTLINK_URL, ELITE_STRIPE_LINKS } from "../data/eliteLastlinkPricingPt";
 import { getLoboChannelButtonLabel, getLoboChannelUrlWithFallback } from "../data/whatsappChannels";
 
 /** @deprecated use API /api/market-tape, mantido para compat. */
@@ -35,14 +35,7 @@ export const fadeUp = {
   visible: { opacity: 1, y: 0 },
 };
 
-export { ELITE_LASTLINK_URL };
-
-export const ELITE_STRIPE_LINKS = [
-  "https://buy.stripe.com/28E3cuccK1dEaub26QdfG01",
-  "https://buy.stripe.com/aFa5kC7Wu6xY1XF9zidfG02",
-  "https://buy.stripe.com/fZubJ00u28G631J26QdfG03",
-  "https://buy.stripe.com/3cI4gy2Ca1dE59Rh1KdfG04",
-] as const;
+export { ELITE_LASTLINK_URL, ELITE_STRIPE_LINKS };
 
 export const ELITE_CHECKOUT_URL = ELITE_LASTLINK_URL;
 export const LOCALES = SUPPORTED_LOCALES;

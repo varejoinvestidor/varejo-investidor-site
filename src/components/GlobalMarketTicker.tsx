@@ -6,6 +6,9 @@ import { GLOBAL_MARKET_TICKER_SOURCES, type MarketTapeItem } from "../market/glo
 const REFRESH_MS = 45_000;
 // Keep this aligned with the mobile header rule in app/institutional.css.
 const VISIBLE_TICKER = "(min-width: 768px)";
+// SiteChrome remounts between public routes. Reuse a recent snapshot within
+// the same tab instead of generating another request on every navigation.
+let recentSnapshot: { items: MarketTapeItem[]; fetchedAt: number } | null = null;
 
 export function GlobalMarketTicker({ label }: { label: string }) {
   const [items, setItems] = useState<MarketTapeItem[]>([]);
@@ -18,15 +21,28 @@ export function GlobalMarketTicker({ label }: { label: string }) {
 
     async function refresh() {
       if (!visibleLayout.matches || document.hidden || running || performance.now() - lastRequest < REFRESH_MS) return;
+      const now = performance.now();
+      if (recentSnapshot && now - recentSnapshot.fetchedAt < REFRESH_MS) {
+        lastRequest = recentSnapshot.fetchedAt;
+        setItems(recentSnapshot.items);
+        return;
+      }
       running = true;
-      lastRequest = performance.now();
+      lastRequest = now;
       try {
         const res = await fetch("/api/market-tape", { signal: controller.signal });
         if (!res.ok) throw new Error("Quotes unavailable");
         const data = (await res.json()) as { items?: MarketTapeItem[] };
-        if (!controller.signal.aborted) setItems(data.items ?? []);
+        if (!controller.signal.aborted) {
+          const nextItems = data.items ?? [];
+          recentSnapshot = nextItems.length ? { items: nextItems, fetchedAt: lastRequest } : null;
+          setItems(nextItems);
+        }
       } catch {
-        if (!controller.signal.aborted) setItems([]);
+        if (!controller.signal.aborted) {
+          recentSnapshot = null;
+          setItems([]);
+        }
       } finally {
         running = false;
       }

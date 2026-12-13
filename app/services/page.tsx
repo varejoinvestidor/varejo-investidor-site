@@ -769,7 +769,7 @@ export default function ServicesPage() {
           </div>
 
           <div className="mt-10">
-            <ElitePaymentCards isPt={isPt} />
+            <ElitePaymentCards isPt={isPt} locale={locale} />
           </div>
         </div>
       </section>

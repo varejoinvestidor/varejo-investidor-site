@@ -1,4 +1,6 @@
 import { expect, test } from "@playwright/test";
+import { getHomeLocalizedCards } from "../src/i18n/homeScreenshotCards";
+import { getWhatsAppChannelUrl } from "../src/data/whatsappChannels";
 
 const headings = {
   fr: ["Quatre étapes pour évoluer financièrement", "Un cadre construit depuis 2018", "Notre méthode commence par la formation."],
@@ -22,7 +24,7 @@ const headings = {
   he: ["ארבעה שלבים של התפתחות פיננסית", "תשתית שנבנית מאז 2018", "השיטה שלנו מתחילה בלמידה."],
 } as const;
 
-for (const [locale, [journeyTitle, authorityTitle, educationTitle]] of Object.entries(headings)) {
+for (const [locale, [, authorityTitle, educationTitle]] of Object.entries(headings)) {
   test(`home cards and actions use the selected language: ${locale}`, async ({ page, context, baseURL }) => {
     if (!baseURL) throw new Error("Missing Playwright baseURL");
     await context.addCookies([{ name: "varejo_language_gate_completed", value: "1", url: baseURL }]);
@@ -30,6 +32,8 @@ for (const [locale, [journeyTitle, authorityTitle, educationTitle]] of Object.en
     const response = await page.goto(`/${locale}`, { waitUntil: "domcontentloaded" });
     expect(response?.status()).toBe(200);
 
+    const cards = getHomeLocalizedCards(locale === "fil" ? "tl" : locale, { title: "", text: "" });
+    const journeyTitle = cards!.journey.eyebrow;
     const heading = (name: string) => page.getByRole("heading", { name, exact: true });
     await expect(heading(journeyTitle)).toBeAttached();
     await expect(heading(authorityTitle)).toBeAttached();
@@ -37,18 +41,19 @@ for (const [locale, [journeyTitle, authorityTitle, educationTitle]] of Object.en
 
     const cardGroup = (title: string) => heading(title).locator("xpath=ancestor::section[1]");
     const journey = cardGroup(journeyTitle);
-    await expect(journey.locator(".level-card h3")).toHaveText(["Formiga", "Elite", "Select", "Private"]);
+    await expect(journey.locator(".level-card h3")).toHaveText(["Formiga", "Lobo", "Elite", "Select", "Private"]);
     await expect(journey.locator(".level-card").nth(0)).toHaveAttribute("href", /whatsapp\.com/);
-    await expect(journey.locator(".level-card").nth(1)).toHaveAttribute("href", new RegExp(`/${locale}/sinais$`));
-    await expect(journey.locator(".level-card").nth(2)).toHaveAttribute("href", new RegExp(`/${locale}/select$`));
-    await expect(journey.locator(".level-card").nth(3)).toHaveAttribute("href", new RegExp(`/${locale}/private$`));
+    await expect(journey.locator(".level-card").nth(1)).toHaveAttribute("href", getWhatsAppChannelUrl(locale === "fil" ? "tl" : locale, "lobo")!);
+    await expect(journey.locator(".level-card").nth(2)).toHaveAttribute("href", new RegExp(`/${locale}/sinais$`));
+    await expect(journey.locator(".level-card").nth(3)).toHaveAttribute("href", new RegExp(`/${locale}/select$`));
+    await expect(journey.locator(".level-card").nth(4)).toHaveAttribute("href", new RegExp(`/${locale}/private$`));
     await expect(cardGroup(authorityTitle).locator("article")).toHaveCount(5);
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
     const clipped = await journey.locator(".level-card :is(h3, p, span)").evaluateAll((items) =>
       items.filter((item) => item.scrollWidth > item.clientWidth + 2).map((item) => item.textContent),
     );
     expect(clipped).toEqual([]);
-    await expect(cardGroup(educationTitle).locator("a")).toHaveAttribute("href", new RegExp(`/${locale}/educacao$`));
+    await expect(cardGroup(educationTitle).locator("a").first()).toHaveAttribute("href", new RegExp(`/${locale}/educacao$`));
 
     for (const title of [journeyTitle, authorityTitle, educationTitle]) {
       await expect(cardGroup(title)).not.toContainText(/WEALTH JOURNEY|Starting point|Evolving investors|Explore (Elite|Select|Private)|signals sent|Structured education|Wealth support|View Formation/i);

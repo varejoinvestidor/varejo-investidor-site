@@ -79,12 +79,7 @@ const eliteBullets = [
   "acesso ao Elite",
 ];
 
-const prices = [
-  ["MENSAL", "R$ 149,90", "US$ 30"],
-  ["TRIMESTRAL", "R$ 397,90", "US$ 80"],
-  ["SEMESTRAL", "R$ 697,90", "US$ 145"],
-  ["ANUAL", "R$ 1.197,90", "US$ 240"],
-];
+
 
 const eliteBenefits = [
   "100% dos sinais",
@@ -1431,147 +1426,7 @@ export default function SignalsPage() {
   const isPt = locale === "pt";
   const ptHeroSubtitle =
     "Nossa equipe acompanha os mercados globais diariamente para identificar oportunidades em Forex, ouro, petróleo, índices, criptomoedas e moedas globais. Você recebe as análises e sinais diretamente no WhatsApp com todas as informações necessárias para execução na sua própria conta.";
-  const displayPrices: string[][] = locale === "en"
-    ? [
-        ["MONTHLY", "US$ 30", ""],
-        ["3 MONTHS", "US$ 80", ""],
-        ["6 MONTHS", "US$ 145", ""],
-        ["ANNUAL", "US$ 240", ""],
-      ]
-    : locale === "es"
-      ? [
-          ["MENSUAL", "US$ 30", ""],
-          ["TRIMESTRAL", "US$ 80", ""],
-          ["SEMESTRAL", "US$ 145", ""],
-          ["ANUAL", "US$ 240", ""],
-        ]
-      : locale === "fr"
-        ? [
-            ["MENSUEL", "US$ 30", ""],
-            ["3 MOIS", "US$ 80", ""],
-            ["6 MOIS", "US$ 145", ""],
-            ["ANNUEL", "US$ 240", ""],
-          ]
-        : locale === "de"
-          ? [
-              ["MONATLICH", "US$ 30", ""],
-              ["3 MONATE", "US$ 80", ""],
-              ["6 MONATE", "US$ 145", ""],
-              ["JÄHRLICH", "US$ 240", ""],
-            ]
-          : locale === "it"
-            ? [
-                ["MENSILE", "US$ 30", ""],
-                ["3 MESI", "US$ 80", ""],
-                ["6 MESI", "US$ 145", ""],
-                ["ANNUALE", "US$ 240", ""],
-              ]
-            : locale === "id"
-              ? [
-                  ["BULANAN", "US$ 30", ""],
-                  ["3 BULAN", "US$ 80", ""],
-                  ["6 BULAN", "US$ 145", ""],
-                  ["TAHUNAN", "US$ 240", ""],
-                ]
-      : isHi
-    ? [
-        ["मासिक", "US$ 30", ""],
-        ["3 महीने", "US$ 80", ""],
-        ["6 महीने", "US$ 145", ""],
-        ["वार्षिक", "US$ 240", ""],
-      ]
-    : locale === "ar"
-      ? [
-          ["شهري", "US$ 30", ""],
-          ["3 أشهر", "US$ 80", ""],
-          ["6 أشهر", "US$ 145", ""],
-          ["سنوي", "US$ 240", ""],
-        ]
-      : locale === "he"
-        ? [
-            ["חודשי", "US$ 30", ""],
-            ["3 חודשים", "US$ 80", ""],
-            ["6 חודשים", "US$ 145", ""],
-            ["שנתי", "US$ 240", ""],
-          ]
-    : locale === "tr"
-      ? [
-          ["AYLIK", "US$ 30", ""],
-          ["3 AY", "US$ 80", ""],
-          ["6 AY", "US$ 145", ""],
-          ["YILLIK", "US$ 240", ""],
-        ]
-      : locale === "vi"
-        ? [
-            ["THÁNG", "US$ 30", ""],
-            ["3 THÁNG", "US$ 80", ""],
-            ["6 THÁNG", "US$ 145", ""],
-            ["NĂM", "US$ 240", ""],
-          ]
-        : locale === "pl"
-          ? [
-              ["MIESIĘCZNIE", "US$ 30", ""],
-              ["3 MIES.", "US$ 80", ""],
-              ["6 MIES.", "US$ 145", ""],
-              ["ROCZNIE", "US$ 240", ""],
-            ]
-          : locale === "fa"
-            ? [
-                ["ماهانه", "US$ 30", ""],
-                ["۳ ماهه", "US$ 80", ""],
-                ["۶ ماهه", "US$ 145", ""],
-                ["سالانه", "US$ 240", ""],
-              ]
-            : locale === "ur"
-              ? [
-                  ["ماہانہ", "US$ 30", ""],
-                  ["۳ ماہ", "US$ 80", ""],
-                  ["۶ ماہ", "US$ 145", ""],
-                  ["سالانہ", "US$ 240", ""],
-                ]
-              : locale === "zh"
-                ? [
-                    ["月付", "US$ 30", ""],
-                    ["3 个月", "US$ 80", ""],
-                    ["6 个月", "US$ 145", ""],
-                    ["年付", "US$ 240", ""],
-                  ]
-                : locale === "tl"
-                  ? [
-                      ["BUWANAN", "US$ 30", ""],
-                      ["3 BUWAN", "US$ 80", ""],
-                      ["6 NA BUWAN", "US$ 145", ""],
-                      ["TAUNAN", "US$ 240", ""],
-                    ]
-                  : locale === "ru"
-                    ? [
-                        ["ЕЖЕМЕС.", "US$ 30", ""],
-                        ["3 МЕС.", "US$ 80", ""],
-                        ["6 МЕС.", "US$ 145", ""],
-                        ["ГОД", "US$ 240", ""],
-                      ]
-                    : locale === "bn"
-                      ? [
-                          ["মাসিক", "US$ 30", ""],
-                          ["৩ মাস", "US$ 80", ""],
-                          ["৬ মাস", "US$ 145", ""],
-                          ["বার্ষিক", "US$ 240", ""],
-                        ]
-                      : locale === "th"
-                        ? [
-                            ["รายเดือน", "US$ 30", ""],
-                            ["3 เดือน", "US$ 80", ""],
-                            ["6 เดือน", "US$ 145", ""],
-                            ["รายปี", "US$ 240", ""],
-                          ]
-                        : locale === "ko"
-                          ? [
-                              ["월간", "US$ 30", ""],
-                              ["3개월", "US$ 80", ""],
-                              ["6개월", "US$ 145", ""],
-                              ["연간", "US$ 240", ""],
-                            ]
-    : prices;
+  const displayPrices = t.pricing.plans.map((plan) => [plan.period, plan.usd, ""]);
   return (
     <main lang={localeToHtmlLang(locale)} dir={isRtlLocale(locale) ? "rtl" : "ltr"} className="signals-page min-h-screen overflow-hidden bg-paper text-ink">
       <SiteChrome locale={locale} t={t} onLocaleChange={changeLocale} />
@@ -1765,7 +1620,7 @@ export default function SignalsPage() {
                 ))}
               </div>
               <a
-                href={t.freeChannel.link}
+                href={freeSignalsTestUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-8 block border border-rise bg-rise px-5 py-4 text-center text-sm font-bold uppercase tracking-[0.16em] text-paper"
@@ -1983,7 +1838,7 @@ export default function SignalsPage() {
                   {t.signalBlock.cta}
                 </a>
                 <a
-                href={freeSignalsTestUrl}
+                href={t.freeChannel.link}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="premium-button-ghost border border-paper/[0.22] bg-paper/[0.04] px-7 py-4 text-center text-sm font-black uppercase tracking-[0.16em] text-paper transition hover:-translate-y-0.5 hover:border-rise hover:text-rise"
