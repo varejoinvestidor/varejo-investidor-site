@@ -1916,6 +1916,13 @@ export default function Home() {
               <a href={educationHref} onClick={() => trackVarejoClick("home_education_base_click", { locale })} className="premium-button-gold mt-8 inline-flex border border-gold bg-gold px-7 py-4 text-xs font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5">
                 {educationBase.cta}
               </a>
+              <div className="mt-5 flex flex-wrap gap-3" data-investor-profile-links>
+                {(["formiga", "lobo", "harpia"] as const).map((level) => (
+                  <a key={level} href={localizedPage(`/nivel-${level}`)} onClick={() => trackVarejoClick(`home_profile_${level}_click`, { locale })} className="inline-flex min-h-11 items-center border border-gold/30 px-4 py-2 text-sm font-semibold capitalize text-ink transition hover:border-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+                    {level}
+                  </a>
+                ))}
+              </div>
             </div>
           </motion.div>
         </div>
