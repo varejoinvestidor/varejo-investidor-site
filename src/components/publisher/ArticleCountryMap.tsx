@@ -66,14 +66,23 @@ const scenes: Record<MapCode,{title:string;layers:readonly Layer[];note?:string}
 
 export function renderArticleCountryMap(language:string,slug:string) {
   const englishIndia = language === "en" && slug === "india-the-new-frontier-of-global-capital";
-  if (!englishIndia && (language !== "pt" || !Object.prototype.hasOwnProperty.call(maps,slug))) return undefined;
-  const code = englishIndia ? "india" : maps[slug as keyof typeof maps];
+  const englishChina = language === "en" && slug === "china-6000-years-building-a-system";
+  const englishMap = englishIndia || englishChina;
+  if (!englishMap && (language !== "pt" || !Object.prototype.hasOwnProperty.call(maps,slug))) return undefined;
+  const code = englishIndia ? "india" : englishChina ? "china" : maps[slug as keyof typeof maps];
   const map = articleMapPaths[code];
   const scene: (typeof scenes)[MapCode] = englishIndia ? {
     title:"India: the economy and the fund measure different things",
     layers:[
       {label:"Domestic economy",country:"IND",detail:"GDP measures economic output. It does not tell you which companies a fund owns or how they performed."},
       {label:"Fund holdings and currency",country:"IND",detail:"A fund’s return depends on the assets it owns, the prices paid and the effect of converting rupees into your home currency."},
+    ],
+  } : englishChina ? {
+    title:"China: institutions and economic networks",
+    note:"Modern outline for geographic reference only; not a map of historical borders.",
+    layers:[
+      {label:"Institutions and government",country:"CHN",detail:"Compare how different periods organised government and administration. The territory is a reference, not evidence of an unchanged state."},
+      {label:"Trade and infrastructure",country:"CHN",detail:"Follow trade networks and infrastructure separately. Their roles can change at a different pace from government."},
     ],
   } : scenes[code];
   return <fieldset className={styles.map} data-editorial-country-map={code}>
@@ -96,7 +105,7 @@ export function renderArticleCountryMap(language:string,slug:string) {
           className={styles.country} fillRule="evenodd" d={d}/>)}
       </svg>
       <figcaption>
-        <span className={styles.legend}><i aria-hidden="true"/> {englishIndia?"Country in focus":"País em foco"}</span>{" · "}
+        <span className={styles.legend}><i aria-hidden="true"/> {englishMap?"Country in focus":"País em foco"}</span>{" · "}
         <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/">Natural Earth, 1:110m</a>
         {scene.note ? <>{" · "}<span data-map-note>{scene.note}</span></> : code==="japan"?" · Etapas de análise, sem rotas.":null}
       </figcaption>
@@ -105,7 +114,7 @@ export function renderArticleCountryMap(language:string,slug:string) {
       {scene.layers.map(({label,detail},i)=><p key={label} data-map-reading={i}><strong>{label}: </strong>{detail}</p>)}
     </div>
     <details className={styles.text}>
-      <summary>{englishIndia?"Read both explanations as text":"Consultar todas as leituras em texto"}</summary>
+      <summary>{englishMap?"Read both explanations as text":"Consultar todas as leituras em texto"}</summary>
       <dl>{scene.layers.map(({label,detail})=><div key={label}><dt>{label}</dt><dd>{detail}</dd></div>)}</dl>
     </details>
   </fieldset>;

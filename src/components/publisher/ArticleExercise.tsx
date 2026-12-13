@@ -65,6 +65,18 @@ function EnglishVisual({slug}:{slug?:string}) {
     label:"EUR/USD | fictional quotes",headers:["Quote","US dollars for one euro"],rows:[
       ["Earlier","1.10"],["Later","1.12"],
     ],
+  } : slug === "dollar-cycle-understand-how-it-works" ? {
+    label:"Three channels that can affect the dollar",headers:["Channel","What to compare"],rows:[
+      ["Relative rates","Yields on comparable assets across markets"],
+      ["Dollar liquidity","The availability and cost of dollar funding"],
+      ["Trade flows","Demand for dollars to settle transactions"],
+    ],
+  } : slug === "the-cost-of-rushing-investments" ? {
+    label:"How urgency changes a decision",headers:["Step","What changes"],rows:[
+      ["Deadline","Less time to verify the terms and alternatives"],
+      ["Commitment","Cash set aside for other costs may be tied up"],
+      ["Consequence","Less cash is available if something goes wrong"],
+    ],
   } : undefined;
   if (!data) return null;
   return <div className={styles.context} data-english-exercise-visual>
