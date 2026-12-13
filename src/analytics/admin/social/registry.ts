@@ -64,13 +64,25 @@ for (const { locale } of whatsappLandingLocales) {
   }
 }
 
+const additionalYouTubeProfiles = {
+  vi: "https://www.youtube.com/@VarejoInvestidorVietnam",
+  it: "https://www.youtube.com/@VarejoInvestidorItaliano",
+  ru: "https://www.youtube.com/@VarejoInvestidorRussian",
+  ja: "https://www.youtube.com/@VarejoInvestidorJaponese",
+} as const;
+const youtubeStudioFollowers: Record<string, number> = {
+  pt: 1280, vi: 0, it: 1, ar: 3, tr: 2, ru: 0, de: 2,
+  hi: 1, fa: 3, fr: 3, en: 6, ja: 1, es: 105, th: 3,
+};
+
 export const socialProfiles: readonly Profile[] = [
   ...verifiedProfiles(publisherLinks, "Perfis da operação editorial e recibos verificados"),
   ...verifiedProfiles(siteLinks, "Links oficiais no site"),
   ...[...whatsappProfiles.values()],
-  ...Object.entries(LOCALIZED_YOUTUBE_CHANNEL_URLS).map(([language, url]): Profile => ({
+  ...Object.entries({ ...LOCALIZED_YOUTUBE_CHANNEL_URLS, ...additionalYouTubeProfiles }).map(([language, url]): Profile => ({
     id: `youtube-${language}`, platform: "YouTube", languages: [language],
-    label: new URL(url).pathname.slice(1), url, inventorySource: "Canais localizados no site",
+    label: new URL(url).pathname.slice(1), url,
+    inventorySource: language in additionalYouTubeProfiles ? "Identidade conferida no YouTube Studio" : "Canais localizados no site",
   })),
   { id: "linkedin-pt", platform: "LinkedIn", languages: ["pt"], label: "Vinicius · perfil profissional", url: "https://www.linkedin.com/in/viniiip/", inventorySource: "Perfil informado pelo responsável" },
 ];
@@ -106,6 +118,12 @@ const threadsSnapshot = {
   "threads-fr": { count: 0, time: "20:14:51", url: "https://www.threads.com/@varejoinvestidor.french/post/Dg6CO4tiRH0" },
 } as const satisfies Record<string, {count: number; time: string; url: string}>;
 const readings: Record<string, readonly Measurement[]> = {
+  ...Object.fromEntries(Object.entries(youtubeStudioFollowers).map(([language, count]): [string, Measurement[]] => [
+    `youtube-${language}`, [{
+      day: baselineStart, count, source: { label: "YouTube Studio · seletor oficial de contas, 20:22 BRT" },
+      method: "youtube-studio-channel-switcher", comparable: true,
+    }],
+  ])),
   "x-pt": [{ day: baselineStart, count: 10, source: { label: "Contador público no perfil", url: "https://x.com/varejoinvest" }, method: "native-profile", comparable: true }],
   "whatsapp-pt-lobo": [{ day: baselineStart, count: 392, source: { label: "Contador oficial no canal", url: whatsappChannels.pt?.lobo }, method: "native-channel", comparable: true }],
   "whatsapp-pt-formiga": [{ day: baselineStart, count: 1293, source: { label: "Contador oficial no canal", url: whatsappChannels.pt?.formiga }, method: "native-channel", comparable: true }],

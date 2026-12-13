@@ -19,8 +19,8 @@ test("WhatsApp is drawn exclusively from the 22-language public directory with 4
 });
 
 test("missing public evidence never silently becomes a zero or a paused profile", () => {
-  assert.equal(getSocialEvidence("youtube-pt").status, undefined);
-  assert.equal(growthFromMeasurements(getSocialEvidence("youtube-pt").measurements).latest, undefined);
+  assert.equal(getSocialEvidence("instagram-pt").status, undefined);
+  assert.equal(growthFromMeasurements(getSocialEvidence("instagram-pt").measurements).latest, undefined);
   assert.equal(growthFromMeasurements(getSocialEvidence("x-pt").measurements).latest?.count, 10);
   assert.equal(getSocialEvidence("threads-hi").publication?.day, baselineStart);
   assert.equal(growthFromMeasurements(getSocialEvidence("threads-fr").measurements).latest?.count, 0);
@@ -44,4 +44,13 @@ test("a confirmed zero is not missing, and growth from zero has no percentage", 
   assert.equal(result.previous?.count, 0);
   assert.equal(result.delta, 5);
   assert.equal(result.ratio, undefined);
+});
+
+test("records all 14 YouTube Studio measurements without inventing publication state", () => {
+  const youtube = socialProfiles.filter(({ platform }) => platform === "YouTube");
+  assert.equal(youtube.length, 14);
+  assert.equal(youtube.filter((profile) => growthFromMeasurements(getSocialEvidence(profile.id).measurements).latest).length, 14);
+  assert.equal(growthFromMeasurements(getSocialEvidence("youtube-pt").measurements).latest?.count, 1280);
+  assert.equal(growthFromMeasurements(getSocialEvidence("youtube-vi").measurements).latest?.count, 0);
+  assert.equal(getSocialEvidence("youtube-fa").publication, undefined);
 });
