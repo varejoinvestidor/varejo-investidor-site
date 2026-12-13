@@ -73,3 +73,22 @@
 .exercise :is(th,td){border-bottom:1px solid var(--exercise-line);padding:.45rem .3rem}
 @media(max-width:480px){.choices{grid-template-columns:1fr}.dayControls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.exercise *{animation:none!important;transition:none!important}}
+
+/* Editorial chart: direct labels, one threshold and neutral context. */
+.treasury {--treasury-neutral:var(--exercise-muted);--treasury-key:var(--alert)}
+.treasury h4 {margin:.8rem 0 .35rem;font:700 clamp(1.1rem,3vw,1.5rem)/1.22 Georgia,serif}
+.treasuryFigure {margin:.7rem 0 .3rem}
+.treasuryFigure .chart {max-height:285px}
+.treasuryFigure .chart text {font-size:12px}
+.treasuryFigure .aboveLine {stroke:var(--treasury-neutral);stroke-width:2}
+.treasuryFigure .belowLine {stroke:var(--treasury-key);stroke-width:3}
+.treasuryFigure .chart g {color:var(--treasury-neutral)}
+.treasuryFigure .chart g[data-deficit] {color:var(--treasury-key)}
+.treasuryFigure .chartValue {fill:currentColor;font-weight:700;paint-order:stroke;stroke:var(--exercise-bg);stroke-width:3px;stroke-linejoin:round}
+.treasury .dayControls label {min-width:0}
+.treasury .pointNote {display:none;margin:.35rem 0 .2rem}
+.timeline:has(input[value="0"]:checked) [data-note="0"],
+.timeline:has(input[value="1"]:checked) [data-note="1"],
+.timeline:has(input[value="2"]:checked) [data-note="2"],
+.timeline:has(input[value="3"]:checked) [data-note="3"] {display:block}
+@media(max-width:380px){.treasury .dayControls label{padding:.35rem;gap:.32rem}.treasuryFigure .chart text{font-size:12px}}
