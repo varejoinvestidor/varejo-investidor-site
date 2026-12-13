@@ -108,6 +108,30 @@ function PtScenarioVisual({slug}:{slug?:string}) {
         bars:[{label:"240 meses",value:72000,display:"R$ 72.000"},{label:"120 meses",value:36000,display:"R$ 36.000"}],
       };
       break;
+    case "renda-o-motor-do-capital":
+      data = {
+        title:"O reajuste não aumentou a sobra",
+        axis:"Excedente mensal, escala de R$ 0 a R$ 600",
+        explanation:"Antes: R$ 4.000 − R$ 3.400 = R$ 600. Depois: R$ 4.300 − R$ 3.750 = R$ 550. A renda aumentou, mas a sobra caiu R$ 50 por mês.",
+        bars:[{label:"Antes do reajuste",value:600,display:"R$ 600"},{label:"Após o reajuste",value:550,display:"R$ 550"}],
+      };
+      break;
+    case "o-custo-da-pressa":
+      data = {
+        title:"Uma perda de 20% exige uma alta de 25% para voltar",
+        axis:"Saldo em reais, escala de R$ 0 a R$ 10 mil",
+        explanation:"Na queda, R$ 2.000 representam 20% de R$ 10.000. Na recuperação, os mesmos R$ 2.000 representam 25% de R$ 8.000. Não há taxas nem novos aportes.",
+        bars:[{label:"Saldo inicial",value:10000,display:"R$ 10.000"},{label:"Após a perda",value:8000,display:"R$ 8.000"},{label:"Após a recuperação",value:10000,display:"R$ 10.000"}],
+      };
+      break;
+    case "carteira-de-protecao-como-construir-um-patrimonio-preparado-para-diferentes-cenarios-economicos":
+      data = {
+        title:"O que sobra depois de vender sob pressão?",
+        axis:"Valores em reais, escala de R$ 0 a R$ 140 mil",
+        explanation:"O caixa de R$ 60 mil mais a venda por R$ 80 mil somam R$ 140 mil. Pagando R$ 120 mil no mesmo dia, sobram R$ 20 mil. Se a venda não liquidar no prazo, essa conta muda.",
+        bars:[{label:"Caixa + venda",value:140000,display:"R$ 140 mil"},{label:"Conta imediata",value:120000,display:"R$ 120 mil"},{label:"Caixa após pagar",value:20000,display:"R$ 20 mil"}],
+      };
+      break;
     case "paridade-de-risco":
       data = {
         title:"Mesmo capital não equivale ao mesmo risco",
