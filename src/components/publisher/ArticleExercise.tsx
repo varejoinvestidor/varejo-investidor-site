@@ -87,7 +87,7 @@ function EnglishVisual({slug}:{slug?:string}) {
   </div>;
 }
 type PtScenarioBar = Readonly<{ label:string; value:number; display:string }>;
-type PtScenarioData = Readonly<{ title:string; axis:string; explanation:string; bars:readonly PtScenarioBar[] }>;
+type PtScenarioData = Readonly<{ title:string; axis:string; explanation:string; bars:readonly PtScenarioBar[]; max?:number; related?:Readonly<{slug:string;label:string}> }>;
 
 function PtScenarioVisual({slug}:{slug?:string}) {
   let data:PtScenarioData | undefined;
@@ -132,6 +132,33 @@ function PtScenarioVisual({slug}:{slug?:string}) {
         bars:[{label:"Caixa + venda",value:140000,display:"R$ 140 mil"},{label:"Conta imediata",value:120000,display:"R$ 120 mil"},{label:"Caixa após pagar",value:20000,display:"R$ 20 mil"}],
       };
       break;
+    case "o-legado-nao-e-apenas-dinheiro":
+      data = {
+        title:"Caixa dá tempo para organizar a sucessão",
+        axis:"Cobertura de despesas, escala de 0 a 12 meses",
+        explanation:"R$ 36 mil cobrem 8 meses a R$ 4,5 mil por mês. Para 12 meses, seriam necessários R$ 54 mil. O cenário não considera inflação ou despesas extras.",
+        bars:[{"label":"Caixa disponível","value":8,"display":"8 meses"},{"label":"Planejamento de um ano","value":12,"display":"12 meses"}],
+        related:{"slug":"mobilidade-geracional-o-verdadeiro-patrimonio-e-fazer-com-que-a-proxima-geracao-comece-mais-a-frente","label":"Como o patrimônio muda o ponto de partida da próxima geração"},
+      };
+      break;
+    case "mobilidade-geracional-o-verdadeiro-patrimonio-e-fazer-com-que-a-proxima-geracao-comece-mais-a-frente":
+      data = {
+        title:"O mesmo aporte, seis meses de diferença",
+        axis:"Prazo até R$ 12 mil, escala de 0 a 24 meses",
+        explanation:"A vantagem inicial de R$ 3 mil equivale a seis aportes de R$ 500. A comparação isola o ponto de partida: não há juros, inflação nem mudança de renda.",
+        bars:[{"label":"Começa do zero","value":24,"display":"24 meses"},{"label":"Começa com R$ 3 mil","value":18,"display":"18 meses"}],
+        related:{"slug":"o-legado-nao-e-apenas-dinheiro","label":"Por que o legado não é apenas dinheiro"},
+      };
+      break;
+    case "o-emocional-tambem-e-um-risco":
+      data = {
+        title:"O mesmo numerador, duas perguntas",
+        axis:"Frequência do mesmo grupo de quatro casos, escala de 0% a 100%",
+        explanation:"Quatro casos são 20% das 20 decisões e cerca de 66,7% dos 6 desvios. O denominador precisa aparecer junto do percentual. A amostra fictícia não prova que perder causa desvio.",
+        bars:[{"label":"De todas as decisões","value":20,"display":"4 de 20 (20%)"},{"label":"Das decisões fora do plano","value":66.7,"display":"4 de 6 (66,7%)"}],
+        related:{"slug":"o-custo-da-pressa","label":"Como decisões apressadas comprimem sua margem para erro"}, max:100,
+      };
+      break;
     case "paridade-de-risco":
       data = {
         title:"Mesmo capital não equivale ao mesmo risco",
@@ -143,7 +170,7 @@ function PtScenarioVisual({slug}:{slug?:string}) {
     default:
       return null;
   }
-  const max = slug === "paridade-de-risco" ? 100 : Math.max(...data.bars.map(bar => bar.value));
+  const max = data.max ?? (slug === "paridade-de-risco" ? 100 : Math.max(...data.bars.map(bar => bar.value)));
   return <details className={styles.context} data-pt-scenario-visual>
     <summary>Ver gráfico do cenário</summary>
     <figure className={styles.scenarioFigure}>
@@ -159,6 +186,7 @@ function PtScenarioVisual({slug}:{slug?:string}) {
         </li>)}
       </ul>
       <p>{data.explanation}</p>
+      {data.related ? <p><strong>Leitura complementar:</strong> <a href={`/artigos/${data.related.slug}`}>{data.related.label}</a></p> : null}
     </figure>
   </details>;
 }
