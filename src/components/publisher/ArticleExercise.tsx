@@ -86,6 +86,59 @@ function EnglishVisual({slug}:{slug?:string}) {
     </table>
   </div>;
 }
+type PtScenarioBar = Readonly<{ label:string; value:number; display:string }>;
+type PtScenarioData = Readonly<{ title:string; axis:string; explanation:string; bars:readonly PtScenarioBar[] }>;
+
+function PtScenarioVisual({slug}:{slug?:string}) {
+  let data:PtScenarioData | undefined;
+  switch (slug) {
+    case "gerenciamento-de-capital-da-sobrevivencia-a-construcao-de-um-sistema-global":
+      data = {
+        title:"A mesma diferença, duas bases",
+        axis:"Saldo em reais, escala de R$ 0 a R$ 2 mil",
+        explanation:"A diferença é de R$ 400 nos dois sentidos. A queda usa R$ 2.000 como base; a recuperação usa R$ 1.600.",
+        bars:[{label:"Antes da queda",value:2000,display:"R$ 2.000"},{label:"Após a queda",value:1600,display:"R$ 1.600"}],
+      };
+      break;
+    case "o-tamanho-da-sua-base-define-o-tamanho-da-sua-aposentadoria":
+      data = {
+        title:"Aportes iguais, prazos diferentes",
+        axis:"Total contribuído em reais, escala de R$ 0 a R$ 72 mil",
+        explanation:"São R$ 300 por mês em cada trajetória. O exemplo só soma contribuições: não há rendimentos, inflação nem impostos.",
+        bars:[{label:"240 meses",value:72000,display:"R$ 72.000"},{label:"120 meses",value:36000,display:"R$ 36.000"}],
+      };
+      break;
+    case "paridade-de-risco":
+      data = {
+        title:"Mesmo capital não equivale ao mesmo risco",
+        axis:"Participação na variância com pesos iguais, escala de 0% a 100%",
+        explanation:"Com pesos de 50% e correlação zero, as parcelas são (0,5 × 10%)² e (0,5 × 20%)². A segunda é quatro vezes maior. Esses valores não são perdas nem retornos.",
+        bars:[{label:"Ativo A: volatilidade de 10%",value:20,display:"20% da variância"},{label:"Ativo B: volatilidade de 20%",value:80,display:"80% da variância"}],
+      };
+      break;
+    default:
+      return null;
+  }
+  const max = slug === "paridade-de-risco" ? 100 : Math.max(...data.bars.map(bar => bar.value));
+  return <details className={styles.context} data-pt-scenario-visual>
+    <summary>Ver gráfico do cenário</summary>
+    <figure className={styles.scenarioFigure}>
+      <figcaption><strong>{data.title}</strong><small>{data.axis}</small></figcaption>
+      <ul>
+        {data.bars.map(({label,value,display}) => <li key={label}>
+          <span>{label}</span><strong>{display}</strong>
+          <span className={styles.scenarioBar} aria-hidden="true">
+            <svg viewBox={`0 0 ${max} 1`} preserveAspectRatio="none" focusable="false">
+              <rect width={value} height="1" />
+            </svg>
+          </span>
+        </li>)}
+      </ul>
+      <p>{data.explanation}</p>
+    </figure>
+  </details>;
+}
+
 export function ArticleExercise({exercise,index,treasuryBalance=false,pet,map,language="pt",articleSlug}:{exercise:EditorialExercise;index:number;language?:string;articleSlug?:string;treasuryBalance?:boolean;pet?:Exclude<EditorialPet,"harpia">;map?:ReactNode}) {
   const section = `vi-exercise-${index + 1}`;
   const ui = copy[language === "en" ? "en" : "pt"];
@@ -115,6 +168,7 @@ export function ArticleExercise({exercise,index,treasuryBalance=false,pet,map,la
         {exercise.assumptions ? <p className={styles.assumptions}><strong>{ui.assumptionsLabel}</strong> {exercise.assumptions}</p> : null}
       </details>
     ) : null}
+    {language === "pt" && exercise.kind === "scenario" ? <PtScenarioVisual slug={articleSlug} /> : null}
     {pet ? <EditorialPetTip pet={pet} {...hints[pet]}/> : null}
     {treasuryBalance ? <TreasuryBalance name={`${section}-treasury`} /> : null}
   </div>;
