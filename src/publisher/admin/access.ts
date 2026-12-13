@@ -66,6 +66,7 @@ export const ADMIN_AREAS: AdminArea[] = [
   { href: "/admin/vi-administrador/paginas", label: "Páginas", group: "VI Administrador", min: "equipe", directionOnly: true },
   { href: "/admin/vi-administrador/cliques", label: "Cliques & CTAs", group: "VI Administrador", min: "equipe", directionOnly: true },
   { href: "/admin/vi-administrador/relatorios", label: "Relatórios", group: "VI Administrador", min: "equipe", directionOnly: true },
+  { href: "/admin/vi-administrador/redes-sociais", label: "Redes sociais", group: "VI Administrador", min: "equipe", directionOnly: true },
   { href: "/admin/select", label: "Visão geral", group: "Select", min: "equipe" },
   { href: "/admin/select/perguntas", label: "Perguntas frequentes", group: "Select", min: "equipe" },
   { href: "/admin/select/categorias", label: "Categorias", group: "Select", min: "equipe" },
