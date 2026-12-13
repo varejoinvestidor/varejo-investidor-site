@@ -9,6 +9,7 @@ const LINKS = [
   { href: "/admin/vi-administrador/cliques", label: "Cliques & CTAs" },
   { href: "/admin/vi-administrador/regioes", label: "Regiões" },
   { href: "/admin/vi-administrador/relatorios", label: "Relatórios" },
+  { href: "/admin/vi-administrador/redes-sociais", label: "Redes sociais" },
 ];
 
 export function ViAnalyticsSubnav() {

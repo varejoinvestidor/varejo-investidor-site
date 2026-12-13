@@ -1,0 +1,9 @@
+# Dados do site / Redes sociais
+- O inventário inicial usa os destinos públicos do diretório oficial do site (WhatsApp e YouTube), os links institucionais e os perfis informados ou confirmados pela operação editorial.
+- O WhatsApp usa apenas links diretos dos níveis Formiga e Lobo do diretório público, sem fallback, convites privados, números telefônicos ou canais Elite. Um URL repetido entra uma vez. Um alias de português fora dos 22 idiomas do diretório não vira conta adicional.
+- Os registros de publicações guardam apenas links públicos confirmados e a data da publicação. O último registro observado pode não ser o mais novo no feed. Não inserir drafts, agendamentos, tentativas ou retornos inconclusivos.
+- Definição de status: Ativo = atividade ou funcionamento público confirmado na data indicada; Pausado = decisão operacional confirmada na data indicada; Sem verificação = sem evidência. Não inferir pausa só pela ausência de dados.
+- Os dados iniciais são curados em `src/analytics/admin/social/registry.ts`, sem banco adicional, credenciais, coleta em background ou mudança de telemetria. O painel não permite editar ou atualizar automaticamente nesta entrega.
+- Para atualizar, acrescente a leitura à lista do perfil sem substituir o valor anterior. Registre contagem exata, data civil Brasília no formato `AAAA-MM-DD`, rótulo e link da fonte pública quando disponível. Use a mesma metodologia para a série e marque leituras aproximadas ou indexadas como não comparáveis. Nenhum dado anterior a 13/12/2026 entra no cálculo.
+- A comparação exige duas datas distintas e método comparável igual. A variação percentual fica indisponível se a leitura anterior era zero, mas a variação absoluta é mostrada.
+- Um perfil que não consta aqui precisa do URL ou ID oficial e idioma confirmado antes da inclusão. Não preencher métricas a partir de caches conflitantes, chutes ou de outra conta.

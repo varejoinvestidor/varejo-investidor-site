@@ -57,13 +57,20 @@ function canonicalPublicRedirect(pathname: string) {
   return target === pathname ? null : target;
 }
 
+function isAdminPath(pathname: string) {
+  return pathname === "/admin" || pathname.startsWith("/admin/");
+}
+
 function isPublisherPath(pathname: string) {
-  return pathname === "/admin" || pathname.startsWith("/admin/") || pathname.startsWith("/auth/");
+  return isAdminPath(pathname) || pathname.startsWith("/auth/");
 }
 
 function getLocaleFromRequest(request: NextRequest) {
-  const firstSegment = request.nextUrl.pathname.split("/").filter(Boolean)[0];
+  const pathname = request.nextUrl.pathname;
+  const [firstSegment, secondSegment] = pathname.split("/").filter(Boolean);
   const urlLocale = normalizeUrlLocaleSegment(firstSegment);
+  // Admin is written in Brazilian Portuguese, even under a localized alias.
+  if (isAdminPath(pathname) || (urlLocale && secondSegment === "admin")) return "pt";
   if (urlLocale) return urlLocale;
   if (!firstSegment) return "pt";
   const reportLocale = getEliteReportLocale(request.nextUrl.pathname);
