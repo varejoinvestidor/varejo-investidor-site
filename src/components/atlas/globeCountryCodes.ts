@@ -19,6 +19,7 @@ const entries =
   "TWTWN158 TZTZA834 UGUGA800 UAUKR804 UYURY858 USUSA840 UZUZB860 VEVEN862 VNVNM704 VUVUT548 " +
   "YEYEM887 ZAZAF710 ZMZMB894 ZWZWE716";
 const byISO2 = new Map(entries.split(" ").map((code) => [code.slice(0, 2), code.slice(2, 5)]));
+export const globeIso2Codes: readonly string[] = [...byISO2.keys()];
 export const globeCodeByNumeric = new Map(entries.split(" ").map((code) => [code.slice(5), code.slice(2, 5)]));
 
 export function globeCodeFromIso2(code: string): string | undefined {

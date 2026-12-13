@@ -159,7 +159,7 @@
 }
 
 .globe[data-globe-variant="analytics"] .stage { width: min(100%, 29rem); }
-.globe[data-globe-variant="analytics"] .country[data-globe-target]:not([data-globe-selected]) {
+.globe[data-globe-variant="analytics"] .country[data-globe-highlighted]:not([data-globe-selected]) {
   fill: var(--globe-atmosphere);
 }
 .globe[data-globe-variant="analytics"] .country[data-globe-target]:hover { fill: var(--globe-fill-selected); }

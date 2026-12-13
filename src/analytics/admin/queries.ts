@@ -149,14 +149,18 @@ export async function fetchAnalyticsByRegion(from: Date, to: Date, limit = 12): 
 }
 
 export async function fetchAnalyticsByCountry(from: Date, to: Date, limit = 25): Promise<AnalyticsCountryRow[]> {
+  return (await readAnalyticsCountryRows(from, to, limit)) ?? [];
+}
+
+async function readAnalyticsCountryRows(from: Date, to: Date, limit: number): Promise<AnalyticsCountryRow[] | null> {
   const admin = createPublisherServiceClient();
-  if (!admin) return [];
+  if (!admin) return null;
   const { data, error } = await admin.rpc("analytics_by_country", {
     p_from: toIso(from),
     p_to: toIso(to),
     p_limit: limit,
   });
-  if (error || !data) return [];
+  if (error || !data) return null;
   return (data as AnalyticsCountryRow[]).map((row) => ({
     country_code: String(row.country_code ?? "").trim(),
     region_id: row.region_id,
@@ -198,13 +202,16 @@ export async function loadAnalyticsDashboard(periodKey: AnalyticsPeriodKey | str
   return { range, summary, topPaths, topClicks, series, byRegion, usingPublisherPaths };
 }
 
-export async function loadAnalyticsGeoReport(periodKey: AnalyticsPeriodKey | string | undefined) {
+export async function loadAnalyticsGeoReport(periodKey: AnalyticsPeriodKey | string | undefined, detailed = false) {
+  // Existing SQL caps this read-only aggregate at 100. Reaching the cap
+  // cannot distinguish an exact count from a truncated result.
+  const countryLimit = detailed ? 100 : 40;
   const range = resolveAnalyticsRange(periodKey);
   const [byRegion, byCountry, byLocale, summary] = await Promise.all([
     fetchAnalyticsByRegion(range.from, range.to, 20),
-    fetchAnalyticsByCountry(range.from, range.to, 40),
+    readAnalyticsCountryRows(range.from, range.to, countryLimit),
     fetchAnalyticsByLocale(range.from, range.to, 25),
     fetchAnalyticsSummary(range.from, range.to),
   ]);
-  return { range, summary, byRegion, byCountry, byLocale };
+  return { range, summary, byRegion, byCountry: byCountry ?? [], byLocale, countryLimit, countryAvailable: byCountry !== null };
 }

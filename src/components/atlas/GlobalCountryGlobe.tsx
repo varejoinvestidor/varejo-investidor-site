@@ -59,6 +59,7 @@ export function GlobalCountryGlobe({
   country,
   onCountryChange,
   availableCodes,
+  highlightedCodes,
   lang = "pt",
   points = focusMarkets,
   variant = "market",
@@ -66,6 +67,7 @@ export function GlobalCountryGlobe({
   country: string;
   onCountryChange: (country: string) => void;
   availableCodes: string[];
+  highlightedCodes?: readonly string[];
   lang?: "pt" | "en";
   points?: readonly GlobePoint[];
   variant?: "market" | "analytics";
@@ -73,6 +75,7 @@ export function GlobalCountryGlobe({
   const id = useId().replace(/[^\w-]/g, "");
   const chosen = country.toUpperCase();
   const supported = useMemo(() => new Set(availableCodes.map((code) => code.toUpperCase())), [availableCodes]);
+  const highlighted = useMemo(() => new Set(highlightedCodes ?? availableCodes), [highlightedCodes, availableCodes]);
   const [zoom, setZoom] = useState(1);
   const [rotation, setRotation] = useState<Rotation>(() => rotationFor(chosen, points));
   const [rotating, setRotating] = useState(false);
@@ -289,6 +292,7 @@ export function GlobalCountryGlobe({
                   className={styles.country}
                   d={shape.d}
                   data-globe-target={shape.code && supported.has(shape.code) ? shape.code : undefined}
+                  data-globe-highlighted={shape.code && highlighted.has(shape.code) ? "" : undefined}
                   data-globe-selected={shape.code === chosen ? chosen : undefined}
                 />
               ))}
