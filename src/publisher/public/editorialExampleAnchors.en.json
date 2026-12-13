@@ -1,0 +1,65 @@
+{
+  "the-architecture-of-a-multi-family-office": {
+    "anchors": [
+      {
+        "type": "heading",
+        "text": "3. What does international data reveal?",
+        "edge": "before"
+      },
+      {
+        "type": "heading",
+        "text": "5. A practical example: the architecture of a businesswoman family",
+        "edge": "before"
+      },
+      {
+        "type": "heading",
+        "text": "6. The Economic Engineering of the Multi Family Office",
+        "edge": "before"
+      }
+    ],
+    "decorative": []
+  },
+  "forex-the-currency-market-and-the-invisible-dispute-between-economies": {
+    "anchors": [
+      {
+        "type": "heading",
+        "text": "3. The size and structure of the market",
+        "edge": "before"
+      },
+      {
+        "type": "heading",
+        "text": "5. The price of money: the influence of interest",
+        "edge": "before"
+      },
+      {
+        "type": "heading",
+        "text": "8. Three levels to understand Forex",
+        "edge": "before"
+      }
+    ],
+    "decorative": [
+      "https://ztqezyntjvtjfrxfchaf.supabase.co/storage/v1/object/public/publisher-media/uploads/1795677753754-Ecosistema_Global_de_Liquidez_Financeira.png",
+      "https://ztqezyntjvtjfrxfchaf.supabase.co/storage/v1/object/public/publisher-media/uploads/1795677879402-Mercados_Globais_em_Diferentes_Fusos_Hor__rios.png"
+    ]
+  },
+  "india-the-new-frontier-of-global-capital": {
+    "anchors": [
+      {
+        "type": "heading",
+        "text": "The Indian economic gear",
+        "edge": "before"
+      },
+      {
+        "type": "heading",
+        "text": "Economic growth does not mean automatic appreciation",
+        "edge": "before"
+      },
+      {
+        "type": "heading",
+        "text": "The architecture of an international decision",
+        "edge": "before"
+      }
+    ],
+    "decorative": []
+  }
+}

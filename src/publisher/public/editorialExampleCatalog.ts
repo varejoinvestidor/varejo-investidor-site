@@ -3,6 +3,8 @@ import { createHash } from "node:crypto";
 import { parseYouTubeVideoId } from "../editor/youtubeEmbed";
 import catalog from "./editorialExampleEntries.pt.json";
 import manifests from "./editorialExampleAnchors.pt.json";
+import englishCatalog from "./editorialExampleEntries.en.json";
+import englishManifests from "./editorialExampleAnchors.en.json";
 import { usesOriginalTradingArticle } from "./originalTradingArticles";
 import { anchorText, resolveEditorialPlan, type ExampleAnchor } from "./editorialTrio";
 
@@ -84,10 +86,39 @@ function confirmedMedia(record:MediaManifest, doc:Record<string,unknown>, header
       parseYouTubeVideoId(nodes[1].attrs.src) !== record.videoId) return false;
   return createHash("sha256").update(anchorText(text(nodes[0]))).digest("hex") === record.headingHash;
 }
+// Targeted render-only fixes for misspellings in the three existing English articles.
+const englishArticleCopy: Readonly<Record<string, ReadonlyArray<readonly [string,string]>>> = {
+  "india-the-new-frontier-of-global-capital": [
+    ["PPE — Wisdomtree India Earnings Fund","EPI — WisdomTree India Earnings Fund"],
+    ["PPE presents a different approach.","EPI takes a different approach."],
+    ["for INDA and PPE and 2026 documentation","for INDA and EPI and 2026 documentation"],
+    ["and the PPE uses a corporate results-oriented methodology","and EPI tracks an earnings-weighted index"],
+  ],
+  "forex-the-currency-market-and-the-invisible-dispute-between-economies": [
+    ["2. A coin always has another side","2. Every currency quote has two sides"],
+    ["6. A global market in different spindles","6. A global market across time zones"],
+  ],
+};
+function polishEnglishArticle(document: Record<string,unknown>, slug:string):Record<string,unknown> {
+  const edits = englishArticleCopy[slug];
+  if (!edits) return document;
+  function visit(node:unknown):unknown {
+    if (!object(node)) return node;
+    if (node.type === "text" && typeof node.text === "string") {
+      const before = node.text;
+      const after = edits.reduce((value,[from,to])=>value.replace(from,to),before);
+      return before === after ? node : {...node,text:after};
+    }
+    return Array.isArray(node.content) ? {...node,content:node.content.map(visit)} : node;
+  }
+  return visit(document) as Record<string,unknown>;
+}
 export function editorialExampleCatalog(language: string, slug: string, document: Record<string, unknown>, cover: string | null, headerVideoId:string|null): {content:Record<string,unknown>;view:EditorialExamplesView} | null {
-  if (language !== "pt" || usesOriginalTradingArticle(language,slug) || handBuilt.has(slug) || !Object.prototype.hasOwnProperty.call(dictionary,slug) ||
-      !Object.prototype.hasOwnProperty.call(published,slug)) return null;
-  const content = dictionary[slug], record = published[slug];
+  const entries: Readonly<Record<string, unknown>> = language === "en" ? englishCatalog : dictionary;
+  const anchors: Readonly<Record<string, unknown>> = language === "en" ? englishManifests : published;
+  if ((language !== "pt" && language !== "en") || usesOriginalTradingArticle(language,slug) || (language === "pt" && handBuilt.has(slug)) ||
+      !Object.prototype.hasOwnProperty.call(entries,slug) || !Object.prototype.hasOwnProperty.call(anchors,slug)) return null;
+  const content = entries[slug], record = anchors[slug];
   if (!exercises(content)) return null;
   if (mediaGuard(record)) {
     return confirmedMedia(record,document,headerVideoId) ? { content:document, view:{fallback:content,examples:[],treasury:false} } : null;
@@ -95,5 +126,5 @@ export function editorialExampleCatalog(language: string, slug: string, document
   if (!manifest(record)) return null;
   const plan = record.anchors.map((anchor,i)=>({anchor,exercise:content[i]}));
   const result = resolveEditorialPlan(document,cover,plan,new Set(record.decorative),slug===treasuryArticleSlug?treasuryReplacement:undefined);
-  return result ? { content:result.content,view:{examples:result.examples,fallback:null,treasury:slug===treasuryArticleSlug} } : null;
+  return result ? { content:language === "en" ? polishEnglishArticle(result.content,slug) : result.content,view:{examples:result.examples,fallback:null,treasury:slug===treasuryArticleSlug} } : null;
 }
