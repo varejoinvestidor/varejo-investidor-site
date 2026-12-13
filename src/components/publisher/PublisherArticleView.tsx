@@ -9,6 +9,8 @@ import { ArticleChannelFooterBanner } from "./ArticleChannelFooterBanner";
 import { LoboChannelArticleBanner } from "./LoboChannelArticleBanner";
 import { inlineBannerPresetsInContent, isInlineBannerPreset } from "../../publisher/blocks/editorialBlocks";
 import { inferChannelBannerPreset } from "../../publisher/types/banner";
+import { IchimokuCandleArticle } from "./IchimokuCandleArticle";
+import { ichimokuArticlePilot } from "../../publisher/public/ichimokuArticlePilot";
 import { TipTapArticleBody } from "../../publisher/public/TipTapArticleBody";
 import { estimateReadingTimeMinutes } from "../../publisher/public/tiptapPlainText";
 import type { PublicArticleDetail, PublicArticleSummary } from "../../publisher/public/types";
@@ -46,6 +48,7 @@ export function PublisherArticleView({
   const siteSocials = getSiteSocialLinksForLanguage(lang);
   const verticalAside = hasArticleVideo(article.videos) && Boolean(article.videos.vertical);
 
+  const ichimoku = ichimokuArticlePilot(lang, article.slug, article.content, article.cover_image);
   const nativeBannerPresets = inlineBannerPresetsInContent(article.content);
   const legacyBanners = article.banners.filter((banner) => {
     const preset = banner.preset ?? inferChannelBannerPreset(banner);
@@ -60,8 +63,9 @@ export function PublisherArticleView({
       ) : null}
       <div className={article.excerpt ? "mt-8" : "mt-10"}>
         <TipTapArticleBody
-          document={article.content}
+          document={ichimoku?.content ?? article.content}
           language={lang}
+          headingSlot={ichimoku ? { heading: ichimoku.heading, node: <IchimokuCandleArticle /> } : undefined}
           inlineSlots={legacyBanners
             .filter((b) => b.placement === "inline")
             .map((b) => ({
