@@ -83,7 +83,7 @@ export function PublisherArticleView({
           exampleSlots={ichimoku?.examples.map(({anchor,kind}) => ({
             anchor, node:kind === "candles" ? <IchimokuCandleArticle /> : <IchimokuCandleExercise kind={kind} />,
           })) ?? trio?.examples.map(({ anchor, kind }) => ({ anchor, node: <MfoArticleExample kind={kind} /> })) ??
-            bulk?.examples.map(({ anchor, exercise }, index) => ({ anchor, node: <ArticleExercise exercise={exercise} index={index} treasuryBalance={bulk.treasury && exercise.kind === "scenario"} pet={exercise.kind === "scenario" ? exercisePet : undefined} map={exercise.kind === "visual" ? countryMap : undefined} /> }))}
+            bulk?.examples.map(({ anchor, exercise }, index) => ({ anchor, node: <ArticleExercise exercise={exercise} index={index} language={lang} articleSlug={article.slug} treasuryBalance={bulk.treasury && exercise.kind === "scenario"} pet={exercise.kind === "scenario" ? exercisePet : undefined} map={exercise.kind === "visual" ? countryMap : undefined} /> }))}
           inlineSlots={legacyBanners
             .filter((b) => b.placement === "inline")
             .map((b) => ({
