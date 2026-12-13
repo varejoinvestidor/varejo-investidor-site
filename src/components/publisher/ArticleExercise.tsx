@@ -10,41 +10,58 @@ const copy = {
     correct:"Correct. ",review:"Take another look. ",show:"Show",assumptions:"assumptions",points:"key figures",and:"and",assumptionsLabel:"Assumptions:",pointsLabel:"Key figures"},
 } as const;
 const balances = [
-  {day:"D0", amount:"+R$ 300 mil", x:52, y:25},
-  {day:"D30", amount:"+R$ 120 mil", x:164, y:66},
-  {day:"D60", amount:"−R$ 20 mil", x:276, y:98},
-  {day:"D90", amount:"−R$ 320 mil", x:388, y:166},
+  {day:"Dia 0", amount:300, detail:"Saldo disponível no início da simulação."},
+  {day:"Dia 30", amount:120, detail:"Ainda há caixa, mas o saldo caiu R$ 180 mil desde o início."},
+  {day:"Dia 60", amount:-20, detail:"Primeiro saldo negativo nos quatro pontos observados."},
+  {day:"Dia 90", amount:-320, detail:"Sem novas entradas, o déficit chega a R$ 320 mil."},
 ] as const;
 
+function balanceLabel(amount:number) {
+  return `${amount < 0 ? "−" : "+"}R$ ${Math.abs(amount)} mil`;
+}
+
 function TreasuryBalance({name}:{name:string}) {
+  const xs = [16,110,204,298] as const;
+  const y = (amount:number) => 91 - amount * 0.22;
+  const zeroX = xs[1] + (xs[2] - xs[1]) * (120/140);
+  const positive = `M${xs[0]} ${y(300)}L${xs[1]} ${y(120)}L${zeroX} ${y(0)}`;
+  const negative = `M${zeroX} ${y(0)}L${xs[2]} ${y(-20)}L${xs[3]} ${y(-320)}`;
   return <div className={styles.treasury} data-treasury-explorer>
+    <h4>Sem novas entradas, o saldo já está negativo no dia 60</h4>
+    <p className={styles.assumptions}>Simulação didática · saldo em milhares de reais · 0 a 90 dias.</p>
     <fieldset className={styles.timeline}>
-      <legend>Sem novas entradas</legend>
-      <p className={styles.assumptions}>Escolha um dia para destacar o saldo no gráfico.</p>
+      <legend>Escolha um dia para explorar o cenário</legend>
       <div className={styles.dayControls}>
         {balances.map(({day,amount},i)=><label key={day}>
-          <input type="radio" name={name} value={String(i)} defaultChecked={i===0}/>
-          <span><strong>{day}</strong><small>{amount}</small></span>
+          <input type="radio" name={name} value={String(i)} defaultChecked={i===2}/>
+          <span><strong>{day}</strong><small>{balanceLabel(amount)}</small></span>
         </label>)}
       </div>
-      <svg className={styles.chart} viewBox="0 0 440 193" aria-hidden="true">
-        <line x1="48" x2="394" y1="93.5" y2="93.5" className={styles.zeroLine}/>
-        <text x="40" y="93.5" textAnchor="end" dominantBaseline="central">zero</text>
-        <path d="M52 25L164 66L260 93.5" className={styles.aboveLine}/>
-        <path d="M260 93.5L276 98L388 166" className={styles.belowLine}/>
-        {balances.map(({day,x,y},i)=><g key={day} data-point={i} data-deficit={i>=2||undefined}>
-          <line x1={x} x2={x} y1={y} y2="178" className={styles.guideLine}/>
-          <circle cx={x} cy={y} r="10" className={styles.halo}/>
-          <circle cx={x} cy={y} r="5" className={styles.point}/>
-        </g>)}
-      </svg>
+      <figure className={styles.treasuryFigure}>
+        <svg className={styles.chart} viewBox="0 0 320 180" aria-hidden="true">
+          <line x1="12" x2="309" y1={y(0)} y2={y(0)} className={styles.zeroLine}/>
+          <text x="12" y={y(0)-7}>Saldo zero</text>
+          <path d={positive} className={styles.aboveLine}/>
+          <path d={negative} className={styles.belowLine}/>
+          {balances.map(({day,amount},i)=><g key={day} data-point={i} data-deficit={amount<0||undefined}>
+            <line x1={xs[i]} x2={xs[i]} y1={y(amount)} y2="165" className={styles.guideLine}/>
+            <circle cx={xs[i]} cy={y(amount)} r="9" className={styles.halo}/>
+            <circle cx={xs[i]} cy={y(amount)} r="4.5" className={styles.point}/>
+            <text x={xs[i]} y={y(amount) + (i===2?20:-10)} textAnchor={i===0?"start":i===3?"end":"middle"} className={styles.chartValue}>{balanceLabel(amount)}</text>
+          </g>)}
+        </svg>
+        <figcaption>
+          {balances.map(({day,detail,amount},i)=><p key={day} className={styles.pointNote} data-note={i}><strong>{day} · {balanceLabel(amount)}.</strong> {detail}</p>)}
+          <small className={styles.assumptions}>Os pontos são observações da simulação; as linhas apenas os conectam.</small>
+        </figcaption>
+      </figure>
     </fieldset>
     <details className={styles.context}>
       <summary>Ver os quatro saldos em tabela</summary>
       <table>
-        <caption>Sem novas entradas</caption>
+        <caption>Simulação de caixa sem novas entradas</caption>
         <thead><tr><th scope="col">Prazo</th><th scope="col">Saldo</th></tr></thead>
-        <tbody>{balances.map(({day,amount})=><tr key={day}><th scope="row">{day}</th><td>{amount}</td></tr>)}</tbody>
+        <tbody>{balances.map(({day,amount})=><tr key={day}><th scope="row">{day}</th><td>{balanceLabel(amount)}</td></tr>)}</tbody>
       </table>
     </details>
   </div>;
