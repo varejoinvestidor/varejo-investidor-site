@@ -6,10 +6,13 @@ const maps = {
   "india-a-nova-fronteira-do-capital-global": "india",
   "japao-a-geopolitica-da-sobrevivencia-energia-poder-e-o-desafio-de-uma-nacao-que-envelhece": "japan",
   "os-3-i-ira-india-e-indonesia-as-tres-forcas-que-podem-redesenhar-a-economia-global": "three",
+  "china-6000-anos-construindo-um-sistema": "china",
+  "o-carro-alemao-nao-nasce-na-alemanha-a-arquitetura-global-por-tras-de-uma-das-maiores-industrias-do-mundo": "automotive",
+  "o-mundo-barato-esta-se-organizando-russia-china-e-ira-na-construcao-de-uma-nova-arquitetura-economica": "eurasia",
 } as const;
 type MapCode = keyof typeof articleMapPaths;
 type Layer = {label:string; country:string; detail:string};
-const scenes: Record<MapCode,{title:string;layers:readonly Layer[]}> = {
+const scenes: Record<MapCode,{title:string;layers:readonly Layer[];note?:string}> = {
   india: {
     title:"Índia: duas leituras da mesma exposição",
     layers:[
@@ -33,6 +36,32 @@ const scenes: Record<MapCode,{title:string;layers:readonly Layer[]}> = {
       {label:"Indonésia · minerais",country:"IDN",detail:"Compare a extração do minério com o processamento local, etapa em que parte do valor pode ser capturada."},
     ],
   },
+  china: {
+    title:"China: instituições e redes econômicas",
+    note:"Contorno atual, usado apenas como referência geográfica. Não representa fronteiras históricas.",
+    layers:[
+      {label:"Instituições e coordenação",country:"CHN",detail:"A centralização discutida no artigo é uma mudança na forma de governar. Para comparar períodos, observe o que foi reorganizado em cada época."},
+      {label:"Comércio e infraestrutura",country:"CHN",detail:"Acompanhe também redes de comércio e infraestrutura. Elas podem mudar em outro ritmo e atravessar mudanças de governo."},
+    ],
+  },
+  automotive: {
+    title:"O carro alemão e os elos da produção",
+    note:"O mapa compara papéis citados no artigo; não mostra o trajeto nem os fornecedores de um veículo.",
+    layers:[
+      {label:"Alemanha · engenharia",country:"DEU",detail:"O artigo destaca a capacidade alemã de desenvolver produtos, integrar fornecedores e coordenar a produção, além da montagem."},
+      {label:"Chile · matérias-primas",country:"CHL",detail:"O cobre e o lítio chilenos aparecem no artigo para mostrar como parte dos insumos é produzida longe da fábrica final."},
+      {label:"China · processamento",country:"CHN",detail:"O artigo aponta a participação da China no processamento de minerais e na cadeia de baterias, etapas diferentes da extração."},
+    ],
+  },
+  eurasia: {
+    title:"Rússia, China e Irã: papéis na economia",
+    note:"Comparação qualitativa dos perfis citados no artigo, sem trajetos ou cotações.",
+    layers:[
+      {label:"Rússia · energia",country:"RUS",detail:"Para entender o papel energético discutido no artigo, separe a disponibilidade de recursos da capacidade de vendê-los."},
+      {label:"China · indústria e mercado",country:"CHN",detail:"A escala industrial e a demanda são dimensões diferentes. Compare a transformação de insumos com o tamanho do mercado."},
+      {label:"Irã · energia e acesso",country:"IRN",detail:"Recursos energéticos e localização influenciam o papel descrito no artigo, mas operar no comércio também depende de capacidade e condições de acesso."},
+    ],
+  },
 };
 
 export function renderArticleCountryMap(language:string,slug:string) {
@@ -53,12 +82,15 @@ export function renderArticleCountryMap(language:string,slug:string) {
           {map.context.map((d,i)=><path key={i} d={d} fillRule="evenodd" />)}
         </g>
         {Object.entries(map.countries).map(([id,d])=><path key={id} data-map-country={id}
+          data-map-layer-0={scene.layers[0]?.country===id||undefined}
+          data-map-layer-1={scene.layers[1]?.country===id||undefined}
+          data-map-layer-2={scene.layers[2]?.country===id||undefined}
           className={styles.country} fillRule="evenodd" d={d}/>)}
       </svg>
       <figcaption>
         <span className={styles.legend}><i aria-hidden="true"/> País em foco</span>{" · "}
         <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/">Natural Earth, 1:110m</a>
-        {code==="japan"?" · Etapas de análise, sem rotas.":null}
+        {scene.note ? <>{" · "}<span data-map-note>{scene.note}</span></> : code==="japan"?" · Etapas de análise, sem rotas.":null}
       </figcaption>
     </figure>
     <div className={styles.current} aria-live="polite">
