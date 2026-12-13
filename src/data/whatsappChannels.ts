@@ -78,11 +78,11 @@ export const whatsappChannels: Partial<Record<WhatsAppLandingLocale, Partial<Rec
   },
   ar: {
     formiga: "https://whatsapp.com/channel/0029VbCvKci7IUYSbfKjGz0b",
-    lobo: "https://whatsapp.com/channel/0029VbCvKci7IUYSbfKjGz0b",
+    lobo: "https://whatsapp.com/channel/0029VbDYtpI23n3g1vVJHp0v",
   },
   he: {
-    formiga: "https://whatsapp.com/channel/0029VbBtwwfCXC3HTPFmzo0q",
-    lobo: "https://whatsapp.com/channel/0029Vb8JDbELo4hcxcQaOG2Z",
+    formiga: "https://whatsapp.com/channel/0029Vb9y69G0rGiUs6eA6M1O",
+    lobo: "https://whatsapp.com/channel/0029VbDv7lA3wtb6fDPl2h3u",
   },
   tr: {
     formiga: "https://whatsapp.com/channel/0029VbDQWKCFsn0WOGEqUz2T",
@@ -101,52 +101,52 @@ export const whatsappChannels: Partial<Record<WhatsAppLandingLocale, Partial<Rec
     lobo: "https://whatsapp.com/channel/0029VasGTTE6RGJD46g47c1h",
   },
   de: {
-    formiga: "https://whatsapp.com/channel/0029VbBtwwfCXC3HTPFmzo0q",
+    formiga: "https://whatsapp.com/channel/0029Vb9qypl4inoyPoTSfo1F",
     lobo: "https://whatsapp.com/channel/0029Vb9QC9vG8l5F0YlPJs3A",
   },
   it: {
-    formiga: "https://whatsapp.com/channel/0029VbBtwwfCXC3HTPFmzo0q",
+    formiga: "https://whatsapp.com/channel/0029Vb9WOtwK0IBrrabCKY2Y",
     lobo: "https://whatsapp.com/channel/0029Vb9rGNtGZNCuhZIj6L1P",
   },
   ru: {
-    formiga: "https://whatsapp.com/channel/0029VbBtwwfCXC3HTPFmzo0q",
+    formiga: "https://whatsapp.com/channel/0029Vb9wGSS3rZZXDKyU5838",
     lobo: "https://whatsapp.com/channel/0029VbF2uGXAInPhuWza7l1l",
   },
   id: {
-    formiga: "https://whatsapp.com/channel/0029VbBtwwfCXC3HTPFmzo0q",
-    lobo: "https://whatsapp.com/channel/0029Vb8JDbELo4hcxcQaOG2Z",
+    formiga: "https://whatsapp.com/channel/0029VbEZs2596H4b5YsIJJ0C",
+    lobo: "https://whatsapp.com/channel/0029VbDYXnD6BIEk0NCjZE3S",
   },
   pl: {
-    formiga: "https://whatsapp.com/channel/0029VbBtwwfCXC3HTPFmzo0q",
-    lobo: "https://whatsapp.com/channel/0029Vb8JDbELo4hcxcQaOG2Z",
+    formiga: "https://whatsapp.com/channel/0029VbDmm3J7dmeiBUaLJt1r",
+    lobo: "https://whatsapp.com/channel/0029Vb9EDjR8fewpMMfHkl3O",
   },
   tl: {
-    formiga: "https://whatsapp.com/channel/0029VbBtwwfCXC3HTPFmzo0q",
-    lobo: "https://whatsapp.com/channel/0029Vb8JDbELo4hcxcQaOG2Z",
+    formiga: "https://whatsapp.com/channel/0029VbEDS160rGiNPeymz23S",
+    lobo: "https://whatsapp.com/channel/0029VbE868cGE56nOU6Lf10O",
   },
   ko: {
-    formiga: "https://whatsapp.com/channel/0029VbBtwwfCXC3HTPFmzo0q",
-    lobo: "https://whatsapp.com/channel/0029Vb8JDbELo4hcxcQaOG2Z",
+    formiga: "https://whatsapp.com/channel/0029VbA3wQ7GufJ52NRtqL3c",
+    lobo: "https://whatsapp.com/channel/0029VbA6GoE72WU3K1hRb71u",
   },
   vi: {
-    formiga: "https://whatsapp.com/channel/0029VbBtwwfCXC3HTPFmzo0q",
+    formiga: "https://whatsapp.com/channel/0029VbEVzTjEFeXgOs3myV2B",
     lobo: "https://whatsapp.com/channel/0029Vb8pbXZISTkKUMWbeG2x",
   },
   th: {
-    formiga: "https://whatsapp.com/channel/0029VbBtwwfCXC3HTPFmzo0q",
+    formiga: "https://whatsapp.com/channel/0029VbA76us9WtC5ecmfQ51c",
     lobo: "https://whatsapp.com/channel/0029Vb8y4aM84OmCRkqdl60s",
   },
   bn: {
-    formiga: "https://whatsapp.com/channel/0029VbBtwwfCXC3HTPFmzo0q",
-    lobo: "https://whatsapp.com/channel/0029Vb8JDbELo4hcxcQaOG2Z",
+    formiga: "https://whatsapp.com/channel/0029VbEeqlW1iUxfWvvPK13P",
+    lobo: "https://whatsapp.com/channel/0029Vb993t7LY6d8lznSVZ3o",
   },
   zh: {
-    formiga: "https://whatsapp.com/channel/0029VbBtwwfCXC3HTPFmzo0q",
-    lobo: "https://whatsapp.com/channel/0029Vb8JDbELo4hcxcQaOG2Z",
+    formiga: "https://whatsapp.com/channel/0029Vb9kz5J9WtC3oTnDyY39",
+    lobo: "https://whatsapp.com/channel/0029VbEDguq3LdQWRKLqyC2E",
   },
   ur: {
-    formiga: "https://whatsapp.com/channel/0029VbBtwwfCXC3HTPFmzo0q",
-    lobo: "https://whatsapp.com/channel/0029Vb8JDbELo4hcxcQaOG2Z",
+    formiga: "https://whatsapp.com/channel/0029VbEJB1VEquiLJSUtYG0e",
+    lobo: "https://whatsapp.com/channel/0029VbEPdrNChq6U1gD4xM2F",
   },
 };
 
