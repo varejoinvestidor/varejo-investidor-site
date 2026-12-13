@@ -72,8 +72,15 @@
 .exercise details.reading {padding:.18rem .62rem}
 .exercise .reading p {margin:0 0 .58rem}
 .harpiaGuide {border:1px solid var(--lab-line);border-radius:.35rem;padding:0 .56rem}
-.harpiaGuideBody {display:flex;align-items:center;gap:.65rem;padding-block:.25rem}
-.harpiaSprite {display:block;flex:0 0 96px;width:96px;height:104px;background-image:url('/artigos/assets/harpia-pet-idle.webp');background-position:0 0;background-size:576px 104px;background-repeat:no-repeat}
-.harpiaGuide[open] .harpiaSprite {animation:harpiaIdle 1.4s steps(6,end) 3}
+.harpiaGuideBody {display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:.35rem .65rem;padding-block:.25rem}
+.harpiaGuideBody p {grid-column:2;grid-row:1}
+.harpiaMotionControl {grid-column:2;grid-row:2;justify-self:start;min-height:44px;border:1px solid var(--lab-line);border-radius:.35rem;padding:.3rem .55rem;font-size:.78rem;color:var(--lab-ink);background:var(--lab-panel);text-align:start;cursor:pointer}
+.harpiaMotionControl:focus-visible {outline:2px solid var(--lab-focus);outline-offset:2px}
+.harpiaSprite {display:block;grid-column:1;grid-row:1 / span 2;width:96px;height:104px;background-position:0 0;background-size:576px 104px;background-repeat:no-repeat}
+.harpiaSprite[data-editorial-pet="harpia"] {background-image:url('/artigos/assets/harpia-pet-idle.webp')}
+.harpiaSprite[data-editorial-pet="lobo"] {background-image:url('/artigos/assets/lobo-pet-idle.webp')}
+.harpiaSprite[data-editorial-pet="formiga"] {background-image:url('/artigos/assets/formiga-pet-idle.webp')}
+.harpiaGuide[open] .harpiaSprite {animation:harpiaIdle 1.4s steps(6,end) infinite paused}
+.harpiaGuide[open] .harpiaSprite[data-dancing="true"] {animation-play-state:running}
 @keyframes harpiaIdle {from {background-position:0 0}to{background-position:-576px 0}}
-@media(prefers-reduced-motion:reduce){.harpiaGuide[open] .harpiaSprite{animation:none}}
+@media(prefers-reduced-motion:reduce){.harpiaGuide[open] .harpiaSprite{animation:none}.harpiaMotionControl{display:none}}

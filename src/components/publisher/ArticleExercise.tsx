@@ -1,4 +1,5 @@
 import type { EditorialExercise } from "../../publisher/public/editorialExampleCatalog";
+import { EditorialPetTip, type EditorialPet } from "./EditorialPetSprite";
 import styles from "./ArticleExercise.module.css";
 
 const concepts = {visual:"Leitura visual",scenario:"Teste de cenário",checkpoint:"Checagem de entendimento"} as const;
@@ -43,7 +44,11 @@ function TreasuryBalance({name}:{name:string}) {
   </div>;
 }
 
-export function ArticleExercise({exercise,index,treasuryBalance=false}:{exercise:EditorialExercise;index:number;treasuryBalance?:boolean}) {
+const hints = {
+  lobo:{heading:"Ver a dica do Lobo",text:"A dívida em dólares não muda. Multiplique os mesmos US$ 10 mil por cada taxa em reais por dólar e subtraia o custo inicial do custo final."},
+  formiga:{heading:"Ver a dica da Formiga",text:"Converta os anos em meses e multiplique pelo aporte de R$ 300. O exercício compara apenas o total contribuído, sem somar rendimentos."},
+} as const;
+export function ArticleExercise({exercise,index,treasuryBalance=false,pet}:{exercise:EditorialExercise;index:number;treasuryBalance?:boolean;pet?:Exclude<EditorialPet,"harpia">}) {
   const section = `vi-exercise-${index + 1}`;
   return <div role="region" aria-labelledby={section} className={styles.exercise} lang="pt-BR" data-article-exercise={exercise.kind}>
     <small className={styles.eyebrow}>EXEMPLO {String(index+1).padStart(2,"0")} · {concepts[exercise.kind]}</small>
@@ -70,6 +75,7 @@ export function ArticleExercise({exercise,index,treasuryBalance=false}:{exercise
         {exercise.assumptions ? <p className={styles.assumptions}><strong>Premissas:</strong> {exercise.assumptions}</p> : null}
       </details>
     ) : null}
+    {pet ? <EditorialPetTip pet={pet} {...hints[pet]}/> : null}
     {treasuryBalance ? <TreasuryBalance name={`${section}-treasury`} /> : null}
   </div>;
 }

@@ -41,6 +41,8 @@ export function PublisherArticleView({
   const { locale, t, changeLocale } = useSiteLocale();
   const reading = estimateReadingTimeMinutes(article.content);
   const lang = article.language || "pt";
+  const exercisePet = lang === "pt" && article.slug === "forex-o-mercado-das-moedas-e-a-disputa-invisivel-entre-economias" ? "lobo"
+    : lang === "pt" && article.slug === "o-tamanho-da-sua-base-define-o-tamanho-da-sua-aposentadoria" ? "formiga" : undefined;
   const pageLang = lang === "en" ? "en" : lang === "es" ? "es" : "pt";
   const url = publisherArticleUrl(article.slug, lang);
   const hubPath = getPublisherHubPath(lang);
@@ -76,7 +78,7 @@ export function PublisherArticleView({
           language={lang}
           headingSlot={ichimoku ? { heading: ichimoku.heading, node: <IchimokuCandleArticle /> } : undefined}
           exampleSlots={trio?.examples.map(({ anchor, kind }) => ({ anchor, node: <MfoArticleExample kind={kind} /> })) ??
-            bulk?.examples.map(({ anchor, exercise }, index) => ({ anchor, node: <ArticleExercise exercise={exercise} index={index} treasuryBalance={bulk.treasury && exercise.kind === "scenario"} /> }))}
+            bulk?.examples.map(({ anchor, exercise }, index) => ({ anchor, node: <ArticleExercise exercise={exercise} index={index} treasuryBalance={bulk.treasury && exercise.kind === "scenario"} pet={exercise.kind === "scenario" ? exercisePet : undefined} /> }))}
           inlineSlots={legacyBanners
             .filter((b) => b.placement === "inline")
             .map((b) => ({
