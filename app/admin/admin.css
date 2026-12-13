@@ -107,7 +107,8 @@
 /* ——— Tema claro ——— */
 .admin-shell[data-admin-theme="light"] {
   background: #ece7de;
-  color: #12100c;
+  /* The public .text-paper utility is !important; the light shell must win on the same element. */
+  color: #12100c !important;
   color-scheme: light;
   -webkit-font-smoothing: antialiased;
 }
