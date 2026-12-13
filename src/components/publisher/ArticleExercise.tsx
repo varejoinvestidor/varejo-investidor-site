@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { EditorialExercise } from "../../publisher/public/editorialExampleCatalog";
 import { EditorialPetTip, type EditorialPet } from "./EditorialPetSprite";
 import styles from "./ArticleExercise.module.css";
@@ -48,11 +49,12 @@ const hints = {
   lobo:{heading:"Ver a dica do Lobo",text:"A dívida em dólares não muda. Multiplique os mesmos US$ 10 mil por cada taxa em reais por dólar e subtraia o custo inicial do custo final."},
   formiga:{heading:"Ver a dica da Formiga",text:"Converta os anos em meses e multiplique pelo aporte de R$ 300. O exercício compara apenas o total contribuído, sem somar rendimentos."},
 } as const;
-export function ArticleExercise({exercise,index,treasuryBalance=false,pet}:{exercise:EditorialExercise;index:number;treasuryBalance?:boolean;pet?:Exclude<EditorialPet,"harpia">}) {
+export function ArticleExercise({exercise,index,treasuryBalance=false,pet,map}:{exercise:EditorialExercise;index:number;treasuryBalance?:boolean;pet?:Exclude<EditorialPet,"harpia">;map?:ReactNode}) {
   const section = `vi-exercise-${index + 1}`;
   return <div role="region" aria-labelledby={section} className={styles.exercise} lang="pt-BR" data-article-exercise={exercise.kind}>
     <small className={styles.eyebrow}>EXEMPLO {String(index+1).padStart(2,"0")} · {concepts[exercise.kind]}</small>
     <h3 id={section}>{exercise.title}</h3>
+    {map}
     <fieldset className={styles.comparison}>
       <legend>{exercise.prompt}</legend>
       <div className={styles.choices}>

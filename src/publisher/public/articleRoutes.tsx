@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PublisherArtigosHub } from "../../components/publisher/PublisherArtigosHub";
 import { PublisherArticleViewCounter } from "../../components/publisher/PublisherArticleViewCounter";
+import { renderArticleCountryMap } from "../../components/publisher/ArticleCountryMap";
 import { PublisherArticleView } from "../../components/publisher/PublisherArticleView";
 import { InsightPostPage } from "../../components/InsightPostPage";
 import type { Locale } from "../../i18n";
@@ -163,7 +164,8 @@ export async function PublisherArticleSlugPage({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(publisherBreadcrumbJsonLd(article)) }} />
         <PublisherArticleViewCounter id={article.id} />
         <PublisherArticleView article={pilot ? { ...article,content:pilot.content } : article} related={related} bulk={pilot?.view}
-          coverInHeader={shouldLiftPtArticleCover(article.language,article.slug)} />
+          coverInHeader={shouldLiftPtArticleCover(article.language,article.slug)}
+          countryMap={pilot?.view.examples.length ? renderArticleCountryMap(article.language,article.slug) : undefined} />
       </>
     );
   }
