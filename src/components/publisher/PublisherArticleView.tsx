@@ -14,6 +14,7 @@ import { ArticleExercise } from "./ArticleExercise";
 import { editorialTrio } from "../../publisher/public/editorialTrio";
 import { MfoArticleExample } from "./MfoArticleExamples";
 import { IchimokuCandleArticle } from "./IchimokuCandleArticle";
+import { IchimokuCandleExercise } from "./IchimokuCandleExercises";
 import { ichimokuArticlePilot } from "../../publisher/public/ichimokuArticlePilot";
 import { TipTapArticleBody } from "../../publisher/public/TipTapArticleBody";
 import { estimateReadingTimeMinutes } from "../../publisher/public/tiptapPlainText";
@@ -76,8 +77,9 @@ export function PublisherArticleView({
         <TipTapArticleBody
           document={ichimoku?.content ?? trio?.content ?? article.content}
           language={lang}
-          headingSlot={ichimoku ? { heading: ichimoku.heading, node: <IchimokuCandleArticle /> } : undefined}
-          exampleSlots={trio?.examples.map(({ anchor, kind }) => ({ anchor, node: <MfoArticleExample kind={kind} /> })) ??
+          exampleSlots={ichimoku?.examples.map(({anchor,kind}) => ({
+            anchor, node:kind === "candles" ? <IchimokuCandleArticle /> : <IchimokuCandleExercise kind={kind} />,
+          })) ?? trio?.examples.map(({ anchor, kind }) => ({ anchor, node: <MfoArticleExample kind={kind} /> })) ??
             bulk?.examples.map(({ anchor, exercise }, index) => ({ anchor, node: <ArticleExercise exercise={exercise} index={index} treasuryBalance={bulk.treasury && exercise.kind === "scenario"} pet={exercise.kind === "scenario" ? exercisePet : undefined} /> }))}
           inlineSlots={legacyBanners
             .filter((b) => b.placement === "inline")

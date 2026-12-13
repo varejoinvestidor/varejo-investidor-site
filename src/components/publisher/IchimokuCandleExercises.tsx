@@ -3,7 +3,7 @@ import { EditorialPetTip } from "./EditorialPetSprite";
 
 const examples = [
   {
-    id: "nuvem", number: "02", title: "O fechamento é o mesmo. A posição mudou?",
+    id: "nuvem", number: "01", title: "O fechamento é o mesmo. A posição mudou?",
     prompt: "Compare os dois casos. Em qual deles o fechamento está acima da nuvem?",
     rowLabel: "Limites da nuvem",
     readings: ["99 a 103", "104 a 107"],
@@ -11,7 +11,7 @@ const examples = [
     right: "No cenário A, 105 é maior que o limite superior de 103. No B, 105 está dentro da faixa de 104 a 107. A posição em relação à nuvem muda a leitura, mas não prevê o próximo movimento.",
   },
   {
-    id: "linhas", number: "03", title: "Um cruzamento ou apenas a posição das linhas?",
+    id: "linhas", number: "02", title: "Um cruzamento ou apenas a posição das linhas?",
     prompt: "Compare o mesmo fechamento em dois contextos. Só estes números confirmam um cruzamento da Tenkan com a Kijun?",
     rowLabel: "Tenkan / Kijun",
     readings: ["106 / 103", "103 / 106"],
@@ -20,9 +20,9 @@ const examples = [
   },
 ] as const;
 
-export function IchimokuCandleExercises() {
-  return examples.map((item) => {
-    const cloud = item.id === "nuvem";
+export function IchimokuCandleExercise({kind}:{kind:"nuvem"|"linhas"}) {
+    const item = kind === "nuvem" ? examples[0] : examples[1];
+    const cloud = kind === "nuvem";
     return (
       <div key={item.id} className={`${styles.frame} ${styles.exercise}`} data-ichimoku-exercise={item.id}
         role="region" aria-labelledby={`ichimoku-exercise-${item.id}`} lang="pt-BR">
@@ -49,5 +49,4 @@ export function IchimokuCandleExercises() {
         </div>
       </div>
     );
-  });
 }

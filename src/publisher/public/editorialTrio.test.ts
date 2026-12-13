@@ -3,8 +3,8 @@ import { test } from "node:test";
 import { editorialTrio, mfoSlug, resolveEditorialPlan } from "./editorialTrio";
 
 const text = (type: string, value: string) => ({ type, content: [{type:"text", text:value}] });
-const first = text("heading", "3. O que os dados internacionais revelam?");
-const second = text("paragraph","É importante observar que reorganizações societárias, holdings, estruturas internacionais e estratégias sucessórias exigem análise jurídica e tributária individualizada. Não existe uma solução universal para todas as famílias.");
+const first = text("heading", "2. A arquitetura: sete camadas de organização patrimonial");
+const second = text("paragraph","Quarta camada — Governança");
 const third = text("paragraph","Um dos principais argumentos econômicos do modelo multifamiliar é o compartilhamento de infraestrutura.");
 const src = "https://ztqezyntjvtjfrxfchaf.supabase.co/storage/v1/object/public/publisher-media/uploads/1795713094544-Pir__mide_da_Prosperidade_Verde_e_Dourada.png";
 const art = { type:"image", attrs:{src, alt:""} };
