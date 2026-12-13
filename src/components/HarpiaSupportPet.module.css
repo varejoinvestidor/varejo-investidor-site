@@ -1,0 +1,126 @@
+.widget {
+  position: fixed;
+  z-index: 40;
+  inset-inline-end: max(12px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  max-inline-size: min(290px, calc(100vw - 24px));
+  border: 1px solid #cfcac1;
+  border-radius: 18px;
+  background: #fffdf9;
+  color: #1c1916;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 18%);
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  min-block-size: 76px;
+  gap: 8px;
+  padding: 6px 40px 6px 8px;
+  padding-inline-start: 8px;
+  padding-inline-end: 40px;
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+
+.pet {
+  flex: 0 0 66px;
+  display: grid;
+  place-items: center;
+  inline-size: 66px;
+  block-size: 74px;
+  transform-origin: center bottom;
+  animation: harpiaNudge 1.3s ease-in-out 3;
+}
+
+.portrait {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 14%));
+}
+
+.copy {
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+  gap: 4px;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.label {
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 750;
+}
+
+.channel {
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: #55514b;
+}
+
+.dismiss {
+  position: absolute;
+  inset-inline-end: 1px;
+  top: 1px;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: #59534c;
+  cursor: pointer;
+  font-size: 23px;
+  line-height: 1;
+}
+
+.action:hover .label {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.action:focus-visible, .dismiss:focus-visible {
+  outline: 2px solid #78613d;
+  outline-offset: -3px;
+}
+
+:global(html[data-site-theme="dark"]) .widget {
+  background: #131313;
+  color: #f7f3eb;
+  border-color: #4d4a44;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 40%);
+}
+:global(html[data-site-theme="dark"]) .channel,
+:global(html[data-site-theme="dark"]) .dismiss {
+  color: #d3cec5;
+}
+:global(html[data-site-theme="dark"]) .action:focus-visible,
+:global(html[data-site-theme="dark"]) .dismiss:focus-visible {
+  outline-color: #e1d2af;
+}
+
+@keyframes harpiaNudge {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  35% { transform: translateY(-5px) rotate(-4deg); }
+  65% { transform: translateY(-2px) rotate(2deg); }
+}
+
+/* Keep the widget compact on a narrow viewport, away from the phone safe area. */
+@media (max-width: 640px) {
+  .widget { max-inline-size: min(240px, calc(100vw - 20px)); inset-inline-end: 10px; bottom: max(10px, env(safe-area-inset-bottom)); border-radius: 14px; }
+  .action { min-block-size: 56px; padding-block: 4px; padding-inline-start: 5px; padding-inline-end: 40px; gap: 6px; }
+  .pet { flex-basis: 45px; inline-size: 45px; block-size: 52px; }
+  .label { font-size: 12px; }
+  .channel { font-size: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet { animation: none; }
+}

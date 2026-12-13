@@ -25,6 +25,7 @@ import { WhatsAppSignalDemo } from "./signals/WhatsAppSignalDemo";
 import { GlobalMarketTicker } from "./GlobalMarketTicker";
 import { SiteSearchTrigger } from "./SiteSearch";
 import { SiteThemeToggle } from "./SiteThemeToggle";
+import { HarpiaSupportPet } from "./HarpiaSupportPet";
 import { ELITE_LASTLINK_URL } from "../data/whatsappJourney";
 import { getLoboChannelButtonLabel, getLoboChannelUrlWithFallback } from "../data/whatsappChannels";
 
@@ -452,6 +453,7 @@ export function SiteChrome({
   const isActivePath = (paths: string[]) => paths.some((path) => pathname === path || pathname?.startsWith(`${path}/`));
   const mobilePrimaryItems = firstNavItems;
   return (
+    <>
     <div className="site-chrome fixed left-0 right-0 top-0 z-50">
       <GlobalMarketTicker label={locale === "tl" ? "Talaan ng mga pandaigdigang pamilihan" : safeT.tickerLabel} />
 
@@ -574,6 +576,8 @@ export function SiteChrome({
         </aside>
       </div>
     </div>
+    <HarpiaSupportPet locale={locale} support={safeT.support} hidden={mobileMenuOpen} onContact={() => trackVarejoClick("support_harpia_click", { locale })} />
+    </>
   );
 }
 
