@@ -226,15 +226,21 @@ function renderNode(node: TipTapNode, index: number, language: string): ReactNod
 }
 
 type InlineSlot = { position: number; node: ReactNode };
+type HeadingSlot = { heading: string; node: ReactNode };
+const headingText = (n: TipTapNode): string => typeof n.text === "string" ? n.text : n.content?.map(headingText).join("") ?? "";
 
-function insertInlineSlots(nodes: TipTapNode[], slots: InlineSlot[], language: string): ReactNode[] {
-  if (!slots.length) return nodes.map((node, index) => renderNode(node, index, language));
+function insertInlineSlots(nodes: TipTapNode[], slots: InlineSlot[], language: string, feature?: HeadingSlot): ReactNode[] {
+  if (!slots.length && !feature) return nodes.map((node, index) => renderNode(node, index, language));
 
   const sorted = [...slots].sort((a, b) => a.position - b.position);
   const output: ReactNode[] = [];
   let slotIndex = 0;
 
   for (let i = 0; i < nodes.length; i++) {
+    if (feature && nodes[i].type === "heading" && headingText(nodes[i]).normalize("NFC").replace(/\s+/gu, " ").trim() === feature.heading) {
+      output.push(<div key="approved-editorial-feature">{feature.node}</div>);
+      feature = undefined;
+    }
     output.push(renderNode(nodes[i], i, language));
     const progress = ((i + 1) / nodes.length) * 100;
     while (slotIndex < sorted.length && progress >= sorted[slotIndex].position) {
@@ -263,6 +269,7 @@ export function TipTapArticleBody({
   document,
   inlineSlot,
   inlineSlots,
+  headingSlot,
   language = "pt",
 }: {
   document: Record<string, unknown>;
@@ -271,6 +278,7 @@ export function TipTapArticleBody({
   inlineSlot?: ReactNode;
   /** Banners no meio do texto; `position` = % do corpo (ex.: 35, 50, 72). */
   inlineSlots?: InlineSlot[];
+  headingSlot?: HeadingSlot;
 }) {
   const root = normalizeDocForDisplay(document as TipTapNode);
   if (!root.content?.length) return null;
@@ -283,7 +291,7 @@ export function TipTapArticleBody({
         ? [{ position: 50, node: inlineSlot }]
         : [];
 
-  if (!slots.length) {
+  if (!slots.length && !headingSlot) {
     return (
       <div className={PROSE_STACK_CLASS}>
         {nodes.map((node, index) => renderNode(node, index, language))}
@@ -291,5 +299,5 @@ export function TipTapArticleBody({
     );
   }
 
-  return <div className={PROSE_STACK_CLASS}>{insertInlineSlots(nodes, slots, language)}</div>;
+  return <div className={PROSE_STACK_CLASS}>{insertInlineSlots(nodes, slots, language, headingSlot)}</div>;
 }
