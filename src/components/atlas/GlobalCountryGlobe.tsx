@@ -73,6 +73,7 @@ export function GlobalCountryGlobe({
   const id = useId().replace(/[^\w-]/g, "");
   const chosen = country.toUpperCase();
   const supported = useMemo(() => new Set(availableCodes.map((code) => code.toUpperCase())), [availableCodes]);
+  const [zoom, setZoom] = useState(1);
   const [rotation, setRotation] = useState<Rotation>(() => rotationFor(chosen, points));
   const [rotating, setRotating] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -93,6 +94,7 @@ export function GlobalCountryGlobe({
     go: "Girar",
     pause: "Pausar",
     rotateLabel: "Rotação automática",
+    zoomIn: "Aproximar globo", zoomOut: "Afastar globo", zoomReset: "Redefinir zoom", zoomLabel: "Zoom do globo",
     unavailable: "A geografia selecionada não está disponível nesta escala do mapa.",
   } : {
     visual: "Interactive geographic globe",
@@ -102,6 +104,7 @@ export function GlobalCountryGlobe({
     go: "Rotate",
     pause: "Pause",
     rotateLabel: "Automatic rotation",
+    zoomIn: "Zoom in", zoomOut: "Zoom out", zoomReset: "Reset zoom", zoomLabel: "Globe zoom",
     unavailable: "The selected geography is not available at this map scale.",
   };
 
@@ -203,7 +206,7 @@ export function GlobalCountryGlobe({
     delta.current.x += dx;
     delta.current.y += dy;
     if (frame.current !== null) return;
-    const scale = Math.min(.62, 212 / Math.max(1, event.currentTarget.clientWidth));
+    const scale = Math.min(.62, 212 / Math.max(1, event.currentTarget.clientWidth)) / zoom;
     frame.current = requestAnimationFrame(() => {
       frame.current = null;
       const { x, y } = delta.current;
@@ -220,6 +223,13 @@ export function GlobalCountryGlobe({
     if (!cancelled && !drag.moved && drag.code) select(drag.code);
   }
 
+  const viewportSize = SIZE / zoom;
+  const viewportStart = (SIZE - viewportSize) / 2;
+  const changeZoom = (next: number) => {
+    setRotating(false);
+    setZoom(Math.max(1, Math.min(3, next)));
+  };
+
   return (
     <figure className={styles.globe} data-globe-variant={variant} data-global-country-globe>
       <div className={styles.controls}>
@@ -235,9 +245,16 @@ export function GlobalCountryGlobe({
           >{rotating ? text.pause : text.go}</button>}
         </div>
       </div>
+      {variant === "analytics" && <div className={styles.zoomControls} role="group" aria-label={text.zoomLabel}>
+        <button type="button" aria-label={text.zoomOut} onClick={() => changeZoom(zoom - .25)} disabled={zoom <= 1}>−</button>
+        <output aria-live="polite" aria-label={text.zoomLabel}>{Math.round(zoom * 100)}%</output>
+        <button type="button" aria-label={text.zoomIn} onClick={() => changeZoom(zoom + .25)} disabled={zoom >= 3}>+</button>
+        <button type="button" onClick={() => changeZoom(1)} disabled={zoom === 1}>{text.zoomReset}</button>
+      </div>}
       <div className={styles.stage} ref={stage}>
         <svg
-          viewBox={`0 0 ${SIZE} ${SIZE}`}
+          viewBox={`${viewportStart} ${viewportStart} ${viewportSize} ${viewportSize}`}
+          data-globe-zoom={zoom}
           role="img"
           aria-label={text.visual}
           className={styles.svg}

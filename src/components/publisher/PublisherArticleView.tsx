@@ -4,8 +4,7 @@ import "./publisherPublicTheme.css";
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { motion } from "framer-motion";
-import { SiteChrome, SupportFooter, fadeUp, useSiteLocale } from "../SiteSections";
+import { SiteChrome, SupportFooter, useSiteLocale } from "../SiteSections";
 import { ArticleChannelFooterBanner } from "./ArticleChannelFooterBanner";
 import { LoboChannelArticleBanner } from "./LoboChannelArticleBanner";
 import { inlineBannerPresetsInContent, isInlineBannerPreset } from "../../publisher/blocks/editorialBlocks";
@@ -33,13 +32,11 @@ export function PublisherArticleView({
   article,
   related,
   bulk,
-  coverInHeader = false,
   countryMap,
 }: {
   article: PublicArticleDetail;
   related: PublicArticleSummary[];
   bulk?: EditorialExamplesView;
-  coverInHeader?: boolean;
   countryMap?: ReactNode;
 }) {
   const { locale, t, changeLocale } = useSiteLocale();
@@ -173,13 +170,20 @@ export function PublisherArticleView({
       <main className="vi-public-articles vi-public-articles--post insight-article min-h-screen bg-ink text-paper">
         <article>
           <section className="vi-articles-post-intro relative overflow-hidden border-b border-gold/[0.14] px-5 pb-12 pt-28 md:px-8 md:pb-16 md:pt-36">
-            <div className="absolute inset-0 terminal-grid opacity-45" />
-            <motion.div variants={fadeUp} initial="hidden" animate="visible" className="relative mx-auto max-w-5xl">
+            <div className="relative mx-auto max-w-5xl">
               <nav aria-label="Breadcrumb" className="text-[10px] font-bold uppercase tracking-[0.16em] text-paper/[0.45]">
                 <Link href="/">Varejo Investidor</Link>
                 <span className="mx-2 text-gold/60">/</span>
                 <Link href={hubPath}>{hubLabel}</Link>
               </nav>
+              {article.cover_image ? (
+                <figure data-editorial-top-cover className="vi-editorial-cover mt-5 w-full">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={article.cover_image} alt={article.title} fetchPriority="high"
+                    className="mx-auto block h-auto max-w-full object-contain" />
+                </figure>
+              ) : null}
+              <div className="vi-editorial-headline mx-auto max-w-3xl">
               <p className="mt-6 text-xs font-bold uppercase tracking-[0.28em] text-gold">
                 {article.category_name ?? "Editorial"} ·{" "}
                 <time dateTime={article.published_at}>{new Date(article.published_at).toLocaleDateString(
@@ -192,14 +196,9 @@ export function PublisherArticleView({
                 <p className="mt-5 font-serif text-2xl leading-snug tracking-[-0.03em] text-gold md:text-3xl">{article.subtitle}</p>
               ) : null}
               <p className="mt-5 text-sm text-paper/[0.52]">{article.author_name}</p>
-              {coverInHeader && article.cover_image ? (
-                <figure data-editorial-top-cover className="mt-8 w-full overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={article.cover_image} alt={article.title} fetchPriority="high"
-                    className="mx-auto block h-auto max-h-[80vh] max-w-full object-contain" />
-                </figure>
-              ) : null}
-            </motion.div>
+              </div>
+
+            </div>
           </section>
 
           {verticalAside ? (
@@ -216,13 +215,6 @@ export function PublisherArticleView({
             </section>
           ) : hasArticleVideo(article.videos) ? (
             <ArticleHeroVideo videos={article.videos} labels={videoLabels} />
-          ) : !coverInHeader && article.cover_image ? (
-            <section className="px-5 py-10 md:px-8">
-              <figure className="mx-auto max-w-5xl overflow-hidden border border-gold/[0.18]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={article.cover_image} alt={article.title} className="aspect-[16/9] w-full object-cover" />
-              </figure>
-            </section>
           ) : null}
 
           {!verticalAside ? (

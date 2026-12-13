@@ -163,3 +163,9 @@
   fill: var(--globe-atmosphere);
 }
 .globe[data-globe-variant="analytics"] .country[data-globe-target]:hover { fill: var(--globe-fill-selected); }
+
+/* Zoom alters only the SVG viewport; the panel and controls stay fixed. */
+.zoomControls { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.375rem; margin-block:.65rem .25rem; }
+.zoomControls button { min-inline-size:44px; }
+.zoomControls output { min-inline-size:4rem; text-align:center; color:var(--globe-text); font-weight:700; font-variant-numeric:tabular-nums; }
+.globe[data-globe-variant="analytics"] .stage { overflow:hidden; }

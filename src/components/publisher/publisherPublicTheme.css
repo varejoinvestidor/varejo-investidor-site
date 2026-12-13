@@ -156,3 +156,17 @@ html[data-site-theme] .vi-public-articles .lobo-portal-banner .lobo-portal-cta {
 .vi-public-articles .editorial-card--video-landscape .line-clamp-4:empty {
   display: none;
 }
+
+/* Varejo Investidor long-form reading: original cover first, then a compact headline. */
+.vi-public-articles section.vi-articles-post-intro,
+html[data-site-theme="light"] .vi-public-articles section.vi-articles-post-intro {
+  background:var(--article-bg) !important;
+  padding-bottom:clamp(1.5rem,3vw,2.75rem);
+}
+.vi-editorial-cover { margin-inline:auto; }
+.vi-editorial-cover > img { display:block; width:auto; height:auto; max-width:100%; max-height:78vh; object-fit:contain; margin-inline:auto; }
+.vi-editorial-headline h1 { font-size:clamp(2rem,4.3vw,3.8rem) !important; line-height:1.08 !important; letter-spacing:-.035em; text-wrap:balance; }
+.vi-editorial-headline > p { overflow-wrap:anywhere; }
+.vi-editorial-headline > p[class*="text-gold"]:not(:first-child) { font-size:clamp(1.08rem,2vw,1.42rem); line-height:1.5; color:var(--article-muted) !important; letter-spacing:normal; }
+.vi-public-articles--post article > section.vi-articles-post-intro + section { padding-top:1.5rem; }
+@media(max-width:767px){ .vi-editorial-cover > img { max-height:none; } .vi-editorial-headline h1 { font-size:clamp(1.9rem,7.5vw,2.8rem) !important; } }

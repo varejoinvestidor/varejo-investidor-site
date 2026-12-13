@@ -6,12 +6,10 @@ import { FaqEditorialHeading } from "./FaqEditorialArt";
 import { serializeJsonLd } from "../security/serializeJsonLd";
 import Image from "next/image";
 import { useSyncExternalStore } from "react";
-import { motion } from "framer-motion";
 import {
   FreeChannelCTA,
   SiteChrome,
   SupportFooter,
-  fadeUp,
   useSiteLocale,
 } from "./SiteSections";
 import { BrokerAccessBlock } from "./BrokerAccessBlock";
@@ -148,8 +146,7 @@ export function InsightPostPage({ pageLocale, post, related, archiveCopy, archiv
       >
         <article>
           <section className="vi-articles-post-intro relative overflow-hidden border-b border-gold/[0.14] px-5 pb-12 pt-28 md:px-8 md:pb-16 md:pt-36">
-            <div className="absolute inset-0 terminal-grid opacity-45" />
-            <motion.div variants={fadeUp} initial="hidden" animate="visible" transition={{ duration: 0.55 }} className="relative mx-auto max-w-5xl">
+            <div className="relative mx-auto max-w-5xl">
               <nav aria-label={archiveCopy?.breadcrumbs ?? "Breadcrumb"} className="text-[10px] font-bold uppercase tracking-[0.16em] text-paper/[0.45]">
                 <a href="/" className="transition hover:text-gold">
                   Varejo Investidor
@@ -159,6 +156,15 @@ export function InsightPostPage({ pageLocale, post, related, archiveCopy, archiv
                   {hub.title}
                 </a>
               </nav>
+              <figure data-editorial-top-cover className="vi-editorial-cover relative mt-5">
+                <div className="vi-archive-cover relative aspect-[16/9] w-full">
+                  <ArticleCover post={post} hasArchiveArt={Boolean(archiveCopy)} />
+                </div>
+                {post.imageCaption ? (
+                  <figcaption className="border-t border-gold/[0.14] bg-paper/[0.03] px-5 py-3 text-sm text-paper/[0.58]">{post.imageCaption}</figcaption>
+                ) : null}
+              </figure>
+              <div className="vi-editorial-headline mx-auto max-w-3xl">
               <p className="mt-6 text-xs font-bold uppercase tracking-[0.28em] text-gold">
                 {getCategoryLabel(pageLocale, post.category)} · <time dateTime={post.date}>{post.date}</time>
                 {post.dateModified && post.dateModified !== post.date ? <> · {archiveCopy?.updated ?? labels.updated ?? "Updated"} <time dateTime={post.dateModified}>{post.dateModified}</time></> : null} · {post.readingTime}
@@ -170,19 +176,7 @@ export function InsightPostPage({ pageLocale, post, related, archiveCopy, archiv
               <p className="mt-5 text-sm text-paper/[0.52]">
                 {post.author}
               </p>
-            </motion.div>
-          </section>
-
-          <section className="px-5 py-10 md:px-8">
-            <div className="mx-auto max-w-5xl">
-              <figure className="relative overflow-hidden border border-gold/[0.18] bg-ink">
-                <div className="vi-archive-cover relative aspect-[16/9] w-full">
-                  <ArticleCover post={post} hasArchiveArt={Boolean(archiveCopy)} />
-                </div>
-          {post.imageCaption ? (
-                  <figcaption className="border-t border-gold/[0.14] bg-paper/[0.03] px-5 py-3 text-sm text-paper/[0.58]">{post.imageCaption}</figcaption>
-                ) : null}
-              </figure>
+              </div>
             </div>
           </section>
 
