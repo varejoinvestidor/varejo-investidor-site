@@ -1,0 +1,72 @@
+import "server-only";
+import { articleMapPaths } from "../../publisher/public/articleMapPaths";
+import styles from "./ArticleCountryMap.module.css";
+
+const maps = {
+  "india-a-nova-fronteira-do-capital-global": "india",
+  "japao-a-geopolitica-da-sobrevivencia-energia-poder-e-o-desafio-de-uma-nacao-que-envelhece": "japan",
+  "os-3-i-ira-india-e-indonesia-as-tres-forcas-que-podem-redesenhar-a-economia-global": "three",
+} as const;
+type MapCode = keyof typeof articleMapPaths;
+type Layer = {label:string; country:string; detail:string};
+const scenes: Record<MapCode,{title:string;layers:readonly Layer[]}> = {
+  india: {
+    title:"Índia: duas leituras da mesma exposição",
+    layers:[
+      {label:"Economia local",country:"IND",detail:"O PIB descreve a atividade econômica do país. Não representa o resultado de cada empresa nem a composição de um fundo."},
+      {label:"Fundo e câmbio",country:"IND",detail:"A exposição por um fundo depende dos ativos incluídos, do preço pago e do efeito cambial para o investidor. O território é o mesmo; a medida de retorno muda."},
+    ],
+  },
+  japan: {
+    title:"Japão: da energia importada ao uso industrial",
+    layers:[
+      {label:"Fornecimento",country:"JPN",detail:"A primeira pergunta é de onde vêm as importações e quais fornecedores poderiam ser substituídos."},
+      {label:"Portos e estoques",country:"JPN",detail:"A segunda é por quanto tempo a infraestrutura de entrada e os estoques conseguem sustentar o abastecimento."},
+      {label:"Uso industrial",country:"JPN",detail:"A terceira é quanto tempo consumidores industriais teriam para trocar de fonte ou ajustar a produção."},
+    ],
+  },
+  three: {
+    title:"Irã, Índia e Indonésia: três mecanismos econômicos",
+    layers:[
+      {label:"Irã · energia",country:"IRN",detail:"Compare produção de energia e acesso aos mercados: possuir o recurso não equivale a controlar todas as etapas da cadeia."},
+      {label:"Índia · escala",country:"IND",detail:"Compare a dimensão do mercado consumidor com a capacidade produtiva para atender essa demanda."},
+      {label:"Indonésia · minerais",country:"IDN",detail:"Compare a extração do minério com o processamento local, etapa em que parte do valor pode ser capturada."},
+    ],
+  },
+};
+
+export function renderArticleCountryMap(language:string,slug:string) {
+  if (language !== "pt" || !Object.prototype.hasOwnProperty.call(maps,slug)) return undefined;
+  const code = maps[slug as keyof typeof maps];
+  const map = articleMapPaths[code], scene = scenes[code];
+  return <fieldset className={styles.map} data-editorial-country-map={code}>
+    <legend>{scene.title}</legend>
+    <div className={styles.layers}>
+      {scene.layers.map(({label},i)=><label key={label}>
+        <input type="radio" name={`vi-country-map-${code}`} value={i} defaultChecked={i===0}/>
+        <span>{label}</span>
+      </label>)}
+    </div>
+    <figure>
+      <svg className={styles.chart} viewBox={`0 0 ${map.width} ${map.height}`} aria-hidden="true">
+        <g className={styles.context}>
+          {map.context.map((d,i)=><path key={i} d={d} fillRule="evenodd" />)}
+        </g>
+        {Object.entries(map.countries).map(([id,d])=><path key={id} data-map-country={id}
+          className={styles.country} fillRule="evenodd" d={d}/>)}
+      </svg>
+      <figcaption>
+        <span className={styles.legend}><i aria-hidden="true"/> País em foco</span>{" · "}
+        <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/">Natural Earth, 1:110m</a>
+        {code==="japan"?" · Etapas de análise, sem rotas.":null}
+      </figcaption>
+    </figure>
+    <div className={styles.current} aria-live="polite">
+      {scene.layers.map(({label,detail},i)=><p key={label} data-map-reading={i}><strong>{label}: </strong>{detail}</p>)}
+    </div>
+    <details className={styles.text}>
+      <summary>Consultar todas as leituras em texto</summary>
+      <dl>{scene.layers.map(({label,detail})=><div key={label}><dt>{label}</dt><dd>{detail}</dd></div>)}</dl>
+    </details>
+  </fieldset>;
+}

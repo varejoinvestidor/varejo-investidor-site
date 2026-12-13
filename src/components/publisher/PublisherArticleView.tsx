@@ -3,6 +3,7 @@
 import "./publisherPublicTheme.css";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 import { SiteChrome, SupportFooter, fadeUp, useSiteLocale } from "../SiteSections";
 import { ArticleChannelFooterBanner } from "./ArticleChannelFooterBanner";
@@ -33,11 +34,13 @@ export function PublisherArticleView({
   related,
   bulk,
   coverInHeader = false,
+  countryMap,
 }: {
   article: PublicArticleDetail;
   related: PublicArticleSummary[];
   bulk?: EditorialExamplesView;
   coverInHeader?: boolean;
+  countryMap?: ReactNode;
 }) {
   const { locale, t, changeLocale } = useSiteLocale();
   const reading = estimateReadingTimeMinutes(article.content);
@@ -80,7 +83,7 @@ export function PublisherArticleView({
           exampleSlots={ichimoku?.examples.map(({anchor,kind}) => ({
             anchor, node:kind === "candles" ? <IchimokuCandleArticle /> : <IchimokuCandleExercise kind={kind} />,
           })) ?? trio?.examples.map(({ anchor, kind }) => ({ anchor, node: <MfoArticleExample kind={kind} /> })) ??
-            bulk?.examples.map(({ anchor, exercise }, index) => ({ anchor, node: <ArticleExercise exercise={exercise} index={index} treasuryBalance={bulk.treasury && exercise.kind === "scenario"} pet={exercise.kind === "scenario" ? exercisePet : undefined} /> }))}
+            bulk?.examples.map(({ anchor, exercise }, index) => ({ anchor, node: <ArticleExercise exercise={exercise} index={index} treasuryBalance={bulk.treasury && exercise.kind === "scenario"} pet={exercise.kind === "scenario" ? exercisePet : undefined} map={exercise.kind === "visual" ? countryMap : undefined} /> }))}
           inlineSlots={legacyBanners
             .filter((b) => b.placement === "inline")
             .map((b) => ({
