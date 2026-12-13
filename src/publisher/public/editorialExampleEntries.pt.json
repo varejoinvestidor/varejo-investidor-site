@@ -1,0 +1,4153 @@
+{
+  "patrimonio-10-milhoes-caixa-90-dias": [
+    {
+      "id": "patrimonio-10-milhoes-caixa-90-dias-1",
+      "kind": "visual",
+      "title": "Patrimônio não paga a conta sozinho",
+      "prompt": "No balanço fictício da família, compare os ativos totais e o dinheiro disponível agora. Qual medida deve alimentar a régua de vencimentos?",
+      "options": [
+        {
+          "label": "Caixa disponível nesta data",
+          "correct": true,
+          "feedback": "O cronograma começa com os R$ 300 mil que podem pagar contas agora. Os ativos entram apenas se houver data e valor plausíveis para convertê-los em caixa."
+        },
+        {
+          "label": "Valor total dos ativos",
+          "correct": false,
+          "feedback": "O patrimônio de R$ 10 milhões pode incluir bens sem venda imediata; somá-lo como caixa mascara o aperto."
+        }
+      ],
+      "metrics": [
+        "Caixa disponível versus patrimônio"
+      ],
+      "assumptions": "Valores do exemplo fictício do artigo; sem novas vendas."
+    },
+    {
+      "id": "patrimonio-10-milhoes-caixa-90-dias-2",
+      "kind": "scenario",
+      "title": "O primeiro buraco no calendário",
+      "prompt": "Comece com R$ 300 mil. Vencem R$ 180 mil no dia 30 e R$ 140 mil no dia 60. Sem entradas, em que dia o saldo fica negativo?",
+      "options": [
+        {
+          "label": "Dia 30; faltam R$ 120 mil",
+          "correct": false,
+          "feedback": "Os R$ 120 mil são o saldo positivo depois do primeiro vencimento, não a falta de dinheiro."
+        },
+        {
+          "label": "Dia 60; faltam R$ 20 mil",
+          "correct": true,
+          "feedback": "No dia 30 ainda sobram R$ 120 mil. Subtraindo os R$ 140 mil do dia 60, o saldo passa a −R$ 20 mil."
+        }
+      ],
+      "metrics": [
+        "Primeiro dia negativo e déficit"
+      ],
+      "assumptions": "Mesmos vencimentos do artigo até o dia 60; sem dividendos, vendas, juros ou custos."
+    },
+    {
+      "id": "patrimonio-10-milhoes-caixa-90-dias-3",
+      "kind": "checkpoint",
+      "title": "A venda que só existe no papel",
+      "prompt": "Uma venda de R$ 100 mil pode ocorrer antes do vencimento, mas não há contrato. Como mostrar esse valor sem escondê-lo?",
+      "options": [
+        {
+          "label": "Em cenário separado, com e sem venda",
+          "correct": true,
+          "feedback": "A diferença entre os cenários mostra quanto a família depende da operação ainda não confirmada."
+        },
+        {
+          "label": "No cenário-base, como caixa disponível",
+          "correct": false,
+          "feedback": "O valor pode ser útil como hipótese, mas ainda não paga compromissos e não deve antecipar o saldo."
+        }
+      ],
+      "metrics": [
+        "Dependência de entrada incerta"
+      ],
+      "assumptions": "Venda e prazo são hipóteses didáticas."
+    }
+  ],
+  "mobilidade-geracional-o-verdadeiro-patrimonio-e-fazer-com-que-a-proxima-geracao-comece-mais-a-frente": [
+    {
+      "id": "mobilidade-geracional-o-verdadeiro-patrimonio-e-fazer-com-que-a-proxima-geracao-comece-mais-a-frente-1",
+      "kind": "visual",
+      "title": "A primeira escada começa em outro degrau",
+      "prompt": "Duas gerações terminam com a mesma renda mensal. Uma começa sabendo usar os documentos familiares e com acesso a formação. Qual dimensão mudou?",
+      "options": [
+        {
+          "label": "Nada mudou, pois a renda é igual",
+          "correct": false,
+          "feedback": "Renda é uma das dimensões; educação, informação e autonomia também mudam a trajetória."
+        },
+        {
+          "label": "O ponto de partida",
+          "correct": true,
+          "feedback": "A mesma renda final não implica as mesmas oportunidades ou o mesmo tempo para aprender e decidir."
+        }
+      ],
+      "metrics": [
+        "Degrau inicial versus renda final"
+      ],
+      "assumptions": "Duas gerações fictícias; comparação qualitativa."
+    },
+    {
+      "id": "mobilidade-geracional-o-verdadeiro-patrimonio-e-fazer-com-que-a-proxima-geracao-comece-mais-a-frente-2",
+      "kind": "scenario",
+      "title": "Tempo para o primeiro objetivo",
+      "prompt": "Duas pessoas precisam juntar R$ 12 mil para um objetivo. Ambas guardam R$ 500 por mês; só uma começa com R$ 3 mil. Quantos meses separam as chegadas?",
+      "options": [
+        {
+          "label": "Seis meses",
+          "correct": true,
+          "feedback": "Sem juros, são 24 meses começando do zero e 18 meses com R$ 3 mil já disponíveis."
+        },
+        {
+          "label": "Doze meses",
+          "correct": false,
+          "feedback": "A vantagem de R$ 3 mil equivale a seis aportes de R$ 500, não doze."
+        }
+      ],
+      "metrics": [
+        "Prazo até o objetivo"
+      ],
+      "assumptions": "Aportes constantes, sem juros, inflação nem imprevistos."
+    },
+    {
+      "id": "mobilidade-geracional-o-verdadeiro-patrimonio-e-fazer-com-que-a-proxima-geracao-comece-mais-a-frente-3",
+      "kind": "checkpoint",
+      "title": "Quem sabe repetir a decisão?",
+      "prompt": "A família quer transmitir capacidade de decisão. Qual atividade deixa isso mais visível?",
+      "options": [
+        {
+          "label": "O familiar mais experiente decide sozinho e compartilha o resultado",
+          "correct": false,
+          "feedback": "O resultado informa o que ocorreu, mas não ensina necessariamente como avaliar a próxima decisão."
+        },
+        {
+          "label": "A próxima geração documenta e explica uma escolha",
+          "correct": true,
+          "feedback": "Explicar alternativas, critérios e limites permite acompanhar a compreensão, não apenas o saldo recebido."
+        }
+      ],
+      "metrics": [
+        "Capacidade demonstrada de justificar escolhas"
+      ],
+      "assumptions": "Situação hipotética; nenhum produto real."
+    }
+  ],
+  "xauusd-wti-chfjpy-e-btc": [
+    {
+      "id": "xauusd-wti-chfjpy-e-btc-1",
+      "kind": "visual",
+      "title": "Um painel, quatro unidades",
+      "prompt": "Você abre o vídeo e monta um quadro para registrar XAU/USD, WTI, CHF/JPY e BTC. O que permite comparar os quatro movimentos?",
+      "options": [
+        {
+          "label": "Usar o mesmo intervalo e uma base comum de variação",
+          "correct": true,
+          "feedback": "Normalizar o ponto de partida, por exemplo para 100, torna as variações comparáveis. Preserve a moeda e o instrumento de cada série no rótulo."
+        },
+        {
+          "label": "Comparar quatro diferenças em preço nominal",
+          "correct": false,
+          "feedback": "Um deslocamento de dez unidades não significa a mesma coisa em ativos com escalas e moedas diferentes."
+        }
+      ],
+      "metrics": [
+        "Variação em período comum"
+      ],
+      "assumptions": "Exercício de leitura independente do conteúdo e da data do vídeo."
+    },
+    {
+      "id": "xauusd-wti-chfjpy-e-btc-2",
+      "kind": "scenario",
+      "title": "O índice-base elimina a diferença de escala",
+      "prompt": "Duas séries fictícias começam o período em 100. A série A fecha em 104 e a B em 98. Qual a diferença de desempenho?",
+      "options": [
+        {
+          "label": "Dois pontos percentuais",
+          "correct": false,
+          "feedback": "Somar com os sinais dá 2%, mas essa não é a diferença entre os dois retornos."
+        },
+        {
+          "label": "Seis pontos percentuais",
+          "correct": true,
+          "feedback": "A sobe 4% e B cai 2%; a diferença é 4 − (−2) = 6 pontos percentuais."
+        }
+      ],
+      "metrics": [
+        "Diferença de retorno em pontos percentuais"
+      ],
+      "assumptions": "Séries fictícias e sem associação a cotações ou ativos do vídeo."
+    },
+    {
+      "id": "xauusd-wti-chfjpy-e-btc-3",
+      "kind": "checkpoint",
+      "title": "A hipótese precisa de algo que a derrube",
+      "prompt": "Dois gráficos se movem juntos num intervalo curto. Que anotação deixa sua leitura verificável?",
+      "options": [
+        {
+          "label": "Registre horário, série, hipótese e evidência que a invalidaria",
+          "correct": true,
+          "feedback": "Essa ficha separa coincidência observada de explicação causal e dá um critério para revisar o cenário."
+        },
+        {
+          "label": "Aponte uma causa comum sem checar outra evidência",
+          "correct": false,
+          "feedback": "Movimentos paralelos não provam que os instrumentos responderam ao mesmo fator."
+        }
+      ],
+      "metrics": [
+        "Critério de invalidação documentado"
+      ],
+      "assumptions": "Exemplo metodológico; sem sinal, entrada ou recomendação."
+    }
+  ],
+  "nivel-harpia-no-forex-arquitetura-e-planejamento-patrimonial-de-us-2000-a-us-5000-ate-2030": [
+    {
+      "id": "nivel-harpia-no-forex-arquitetura-e-planejamento-patrimonial-de-us-2000-a-us-5000-ate-2030-1",
+      "kind": "visual",
+      "title": "Três caixas, três funções",
+      "prompt": "Em uma estrutura fictícia, há recursos para despesas, reserva de segurança e saldo operacional. Qual papel cada caixa exerce?",
+      "options": [
+        {
+          "label": "Os três saldos formam indistintamente a margem para negociar",
+          "correct": false,
+          "feedback": "Somar tudo como margem confunde dinheiro reservado com capital efetivamente exposto."
+        },
+        {
+          "label": "Liquidez para despesas, proteção para imprevistos e capital operacional separado",
+          "correct": true,
+          "feedback": "Separar as funções ajuda a saber o que está realmente exposto à oscilação do mercado."
+        }
+      ],
+      "metrics": [
+        "Capital operacional e caixa protegido"
+      ],
+      "assumptions": "Estrutura ilustrativa; não é proposta de alocação."
+    },
+    {
+      "id": "nivel-harpia-no-forex-arquitetura-e-planejamento-patrimonial-de-us-2000-a-us-5000-ate-2030-2",
+      "kind": "scenario",
+      "title": "Quando dois cenários perdem juntos",
+      "prompt": "Numa simulação, duas posições perdem US$ 80 e US$ 120 no mesmo choque. Se o saldo operacional é US$ 4.000, qual o impacto combinado?",
+      "options": [
+        {
+          "label": "US$ 200, equivalentes a 5%",
+          "correct": true,
+          "feedback": "As perdas se somam: 80 + 120 = 200. Dividindo por 4.000, chega-se a 5%."
+        },
+        {
+          "label": "US$ 100, equivalentes a 2,5%",
+          "correct": false,
+          "feedback": "US$ 100 é a média entre as posições, não a perda conjunta da carteira."
+        }
+      ],
+      "metrics": [
+        "Perda agregada em valor e percentual"
+      ],
+      "assumptions": "Sem comissões, deslizamentos ou outras posições; choque fictício."
+    },
+    {
+      "id": "nivel-harpia-no-forex-arquitetura-e-planejamento-patrimonial-de-us-2000-a-us-5000-ate-2030-3",
+      "kind": "checkpoint",
+      "title": "Rótulos diferentes, risco parecido",
+      "prompt": "Duas posições usam pares diferentes, mas uma revisão mostra que a exposição à mesma moeda aponta para a mesma direção. Qual informação falta na avaliação?",
+      "options": [
+        {
+          "label": "Apenas contar quantos pares estão na carteira",
+          "correct": false,
+          "feedback": "O número de pares não revela o tamanho nem a direção das exposições compartilhadas."
+        },
+        {
+          "label": "A exposição consolidada nessa moeda",
+          "correct": true,
+          "feedback": "Pares distintos podem carregar o mesmo fator. A visão agregada complementa o controle de cada ordem."
+        }
+      ],
+      "metrics": [
+        "Exposição líquida e bruta por moeda"
+      ],
+      "assumptions": "Cenário qualitativo fictício; sem indicar compra ou venda."
+    }
+  ],
+  "nivel-formiga-no-forex-planejamento-com-us-200-a-us-800": [
+    {
+      "id": "nivel-formiga-no-forex-planejamento-com-us-200-a-us-800-1",
+      "kind": "visual",
+      "title": "Depósito não é lucro",
+      "prompt": "Uma conta pequena cresceu de saldo depois de receber uma transferência do titular. Onde registrar o aumento?",
+      "options": [
+        {
+          "label": "Em aportes, separado do resultado operacional",
+          "correct": true,
+          "feedback": "O depósito muda quanto há na conta, mas não quanto foi ganho ou perdido negociando."
+        },
+        {
+          "label": "Todo aumento deve ir em lucro",
+          "correct": false,
+          "feedback": "Isso pode transformar perda operacional em lucro aparente quando há depósitos."
+        }
+      ],
+      "metrics": [
+        "Resultado operacional líquido de aportes"
+      ],
+      "assumptions": "Exemplo didático sem conta real."
+    },
+    {
+      "id": "nivel-formiga-no-forex-planejamento-com-us-200-a-us-800-2",
+      "kind": "scenario",
+      "title": "Uma conta sobe mesmo com prejuízo",
+      "prompt": "Saldo inicial de US$ 400, aporte de US$ 50 e perda operacional de US$ 20. Sem outros fluxos, qual o saldo e o resultado operacional?",
+      "options": [
+        {
+          "label": "Saldo de US$ 430; lucro de US$ 30",
+          "correct": false,
+          "feedback": "Você acertou o saldo, mas confundiu a mudança do saldo com o resultado das operações."
+        },
+        {
+          "label": "Saldo de US$ 430; resultado de −US$ 20",
+          "correct": true,
+          "feedback": "A soma 400 + 50 − 20 dá 430. Os US$ 30 a mais no saldo não são lucro."
+        }
+      ],
+      "metrics": [
+        "Saldo final e resultado segregado"
+      ],
+      "assumptions": "Exemplo fictício; perda já líquida dos custos considerados."
+    },
+    {
+      "id": "nivel-formiga-no-forex-planejamento-com-us-200-a-us-800-3",
+      "kind": "checkpoint",
+      "title": "O diário antes de aumentar a exposição",
+      "prompt": "Um iniciante simulou poucas operações e não anotou custos nem desvios. Qual próximo teste melhora a qualidade da avaliação?",
+      "options": [
+        {
+          "label": "Repetir em simulação com regras e custos registrados",
+          "correct": true,
+          "feedback": "Isso cria dados comparáveis e permite distinguir disciplina, acerto e custos sem presumir prontidão."
+        },
+        {
+          "label": "Tomar a sequência curta como prova de consistência",
+          "correct": false,
+          "feedback": "Poucas observações e custos ausentes não mostram como o método se comporta em outros cenários."
+        }
+      ],
+      "metrics": [
+        "Completude do diário e tamanho da amostra"
+      ],
+      "assumptions": "Simulação educacional; sem sugestão de operação real."
+    }
+  ],
+  "nivel-lobo-no-forex-planejamento-com-us-1000-a-us-2000-ate-2030": [
+    {
+      "id": "nivel-lobo-no-forex-planejamento-com-us-1000-a-us-2000-ate-2030-1",
+      "kind": "visual",
+      "title": "Consistência não é linha reta",
+      "prompt": "Você organiza o diário em colunas: saldo, aporte, resultado e pior queda desde o pico. Qual coluna mostra o recuo acumulado no percurso?",
+      "options": [
+        {
+          "label": "Aporte mensal",
+          "correct": false,
+          "feedback": "O aporte mostra dinheiro novo. Ele pode até elevar o saldo enquanto a operação está em queda."
+        },
+        {
+          "label": "Pior queda desde o pico",
+          "correct": true,
+          "feedback": "A coluna mede quanto o saldo recuou de um topo até um ponto inferior, com os fluxos isolados ao comparar desempenho."
+        }
+      ],
+      "metrics": [
+        "Queda máxima a partir do pico"
+      ],
+      "assumptions": "Modelo de diário, sem dados de mercado."
+    },
+    {
+      "id": "nivel-lobo-no-forex-planejamento-com-us-1000-a-us-2000-ate-2030-2",
+      "kind": "scenario",
+      "title": "A régua da queda",
+      "prompt": "Uma conta simulada, sem depósitos ou retiradas, atinge US$ 1.250 e depois cai a US$ 1.100. Qual o recuo em relação ao pico?",
+      "options": [
+        {
+          "label": "12%",
+          "correct": true,
+          "feedback": "A queda é de US$ 150. Sobre o pico de US$ 1.250: 150 ÷ 1.250 = 12%."
+        },
+        {
+          "label": "15%",
+          "correct": false,
+          "feedback": "O percentual deve usar o pico de US$ 1.250 como denominador."
+        }
+      ],
+      "metrics": [
+        "Drawdown em relação ao pico"
+      ],
+      "assumptions": "Valores fictícios, saldo em dólares, sem fluxos no intervalo."
+    },
+    {
+      "id": "nivel-lobo-no-forex-planejamento-com-us-1000-a-us-2000-ate-2030-3",
+      "kind": "checkpoint",
+      "title": "Mudança de tamanho ou mudança de processo?",
+      "prompt": "A estratégia registra desvios frequentes das regras; uma sequência recente de acertos ocultou o problema. Qual revisão separa processo de sorte?",
+      "options": [
+        {
+          "label": "Avaliar somente os acertos recentes",
+          "correct": false,
+          "feedback": "Acertos podem ocorrer mesmo quando a regra falha; isso não avalia a repetibilidade do processo."
+        },
+        {
+          "label": "Medir aderência e resultado, cada um em sua série",
+          "correct": true,
+          "feedback": "Você passa a saber se o método foi respeitado antes de atribuir o resultado a ele."
+        }
+      ],
+      "metrics": [
+        "Percentual de operações em conformidade"
+      ],
+      "assumptions": "Cenário fictício; nenhum limiar de posição é proposto."
+    }
+  ],
+  "us-40-trilhoes-a-arquitetura-da-divida-americana-e-a-conta-que-pode-chegar-a-populacao": [
+    {
+      "id": "us-40-trilhoes-a-arquitetura-da-divida-americana-e-a-conta-que-pode-chegar-a-populacao-1",
+      "kind": "visual",
+      "title": "O estoque tem um calendário",
+      "prompt": "Dois governos fictícios têm a mesma dívida total. Um precisa renovar grande parte no próximo ano; o outro só em cinco anos. O que a régua de vencimentos revela?",
+      "options": [
+        {
+          "label": "Exposição diferente à taxa nova",
+          "correct": true,
+          "feedback": "O estoque é igual, mas a parcela que será renovada mais cedo está mais próxima de incorporar a taxa vigente."
+        },
+        {
+          "label": "Mesmo estoque implica mesmo custo de refinanciamento agora",
+          "correct": false,
+          "feedback": "O estoque não informa quando a taxa nova atingirá cada parcela da dívida."
+        }
+      ],
+      "metrics": [
+        "Parcela que vence no horizonte"
+      ],
+      "assumptions": "Governos e prazos hipotéticos; não são dados dos EUA."
+    },
+    {
+      "id": "us-40-trilhoes-a-arquitetura-da-divida-americana-e-a-conta-que-pode-chegar-a-populacao-2",
+      "kind": "scenario",
+      "title": "A taxa nova vale para qual pedaço?",
+      "prompt": "Uma dívida fictícia de US$ 100 bilhões tem US$ 20 bilhões vencendo. Só essa parcela troca 3% por 5%. Qual o aumento anual simplificado dos juros?",
+      "options": [
+        {
+          "label": "US$ 2 bilhões",
+          "correct": false,
+          "feedback": "Esse cálculo aplicaria a nova taxa a todo o estoque, mas apenas um quinto foi refinanciado."
+        },
+        {
+          "label": "US$ 400 milhões",
+          "correct": true,
+          "feedback": "A diferença é 2 pontos percentuais, aplicada aos US$ 20 bilhões: 0,02 × 20 bilhões = 400 milhões."
+        }
+      ],
+      "metrics": [
+        "Juros incrementais anuais"
+      ],
+      "assumptions": "Cupons simplificados; toda a parcela rola no início do ano; sem amortizações e sem demais efeitos."
+    },
+    {
+      "id": "us-40-trilhoes-a-arquitetura-da-divida-americana-e-a-conta-que-pode-chegar-a-populacao-3",
+      "kind": "checkpoint",
+      "title": "O efeito na população é automático?",
+      "prompt": "Os juros aumentaram no cenário fictício. O que falta para estimar o efeito sobre o orçamento das famílias?",
+      "options": [
+        {
+          "label": "Explicitar o canal e as condições",
+          "correct": true,
+          "feedback": "É preciso separar possíveis efeitos via orçamento público, crédito e preços, indicando as hipóteses de cada um."
+        },
+        {
+          "label": "Converter o aumento dos juros imediatamente em inflação equivalente",
+          "correct": false,
+          "feedback": "Não há conversão automática; políticas, demanda e crédito podem reagir de formas diferentes."
+        }
+      ],
+      "metrics": [
+        "Canais de transmissão sustentados por hipóteses"
+      ],
+      "assumptions": "Cenário conceitual; não é previsão."
+    }
+  ],
+  "o-mundo-barato-esta-se-organizando-russia-china-e-ira-na-construcao-de-uma-nova-arquitetura-economica": [
+    {
+      "id": "o-mundo-barato-esta-se-organizando-russia-china-e-ira-na-construcao-de-uma-nova-arquitetura-economica-1",
+      "kind": "visual",
+      "title": "O corredor é mais que uma linha no mapa",
+      "prompt": "Uma rota liga produtor, porto, comprador e compensação financeira. O que mostra se ela é viável além da distância?",
+      "options": [
+        {
+          "label": "O menor número de quilômetros",
+          "correct": false,
+          "feedback": "Distância é só uma parte do custo e não mede gargalos de capacidade ou risco."
+        },
+        {
+          "label": "Custo e capacidade em cada elo",
+          "correct": true,
+          "feedback": "Portos, seguros, contratos, pagamentos e capacidade podem limitar um trajeto curto."
+        }
+      ],
+      "metrics": [
+        "Influência dos gargalos no corredor"
+      ],
+      "assumptions": "Rota esquemática sem afirmar existência ou status de corredor real."
+    },
+    {
+      "id": "o-mundo-barato-esta-se-organizando-russia-china-e-ira-na-construcao-de-uma-nova-arquitetura-economica-2",
+      "kind": "scenario",
+      "title": "Preço de origem versus custo entregue",
+      "prompt": "No cenário fictício, rota A custa 80 na origem e 30 de transporte e seguro; rota B, 90 na origem e 12 de logística. Qual é mais barata na chegada?",
+      "options": [
+        {
+          "label": "B por 8 unidades monetárias",
+          "correct": true,
+          "feedback": "A sai por 110 e B por 102, na mesma moeda e unidade de carga."
+        },
+        {
+          "label": "A por 10 unidades monetárias",
+          "correct": false,
+          "feedback": "Essa é a diferença na origem. O custo total inclui transporte e seguro."
+        }
+      ],
+      "metrics": [
+        "Custo entregue por unidade de carga"
+      ],
+      "assumptions": "Mesmo produto, moeda e quantidade; sem diferenças de impostos, prazo ou qualidade."
+    },
+    {
+      "id": "o-mundo-barato-esta-se-organizando-russia-china-e-ira-na-construcao-de-uma-nova-arquitetura-economica-3",
+      "kind": "checkpoint",
+      "title": "Uma alternativa reduz qual risco?",
+      "prompt": "Um comprador passa de uma para duas rotas, mas ambas dependem do mesmo ponto de passagem. Que observação ajuda a avaliar a autonomia?",
+      "options": [
+        {
+          "label": "Duas rotas eliminam a dependência da passagem",
+          "correct": false,
+          "feedback": "Uma interrupção naquele ponto pode afetar ambas, mesmo se os demais trechos forem diferentes."
+        },
+        {
+          "label": "Há duas rotas no papel, mas o gargalo ainda é comum",
+          "correct": true,
+          "feedback": "A redundância precisa ser avaliada por dependências compartilhadas, não pelo número de linhas no mapa."
+        }
+      ],
+      "metrics": [
+        "Dependência de um ponto comum"
+      ],
+      "assumptions": "Exercício hipotético sem nomes de participantes ou locais reais."
+    }
+  ],
+  "o-mundo-dos-ativos-globais": [
+    {
+      "id": "o-mundo-dos-ativos-globais-1",
+      "kind": "visual",
+      "title": "Três embalagens, um fator",
+      "prompt": "Um fundo de ações, um ETF e um produto temático exibem nomes diferentes, mas todos têm forte exposição às mesmas empresas. Qual leitura do mapa faz sentido?",
+      "options": [
+        {
+          "label": "Sobrepor as participações e os fatores de risco",
+          "correct": true,
+          "feedback": "Rótulos de produtos não são equivalentes a fontes independentes de retorno. Exposição compartilhada pode dominar o resultado."
+        },
+        {
+          "label": "Contar três produtos como três riscos independentes",
+          "correct": false,
+          "feedback": "O número de veículos não garante que o risco econômico subjacente seja distinto."
+        }
+      ],
+      "metrics": [
+        "Sobreposição entre investimentos"
+      ],
+      "assumptions": "Carteira e produtos fictícios; o exemplo não indica nenhum ativo."
+    },
+    {
+      "id": "o-mundo-dos-ativos-globais-2",
+      "kind": "scenario",
+      "title": "A moeda pode inverter o sinal",
+      "prompt": "Um ativo fictício valoriza 5% na moeda original, que cai 10% frente à sua moeda. Sem custos, qual o retorno convertido?",
+      "options": [
+        {
+          "label": "−5,0%",
+          "correct": false,
+          "feedback": "Somar 5% e −10% é uma aproximação. A multiplicação capta a interação entre as bases."
+        },
+        {
+          "label": "−5,5%",
+          "correct": true,
+          "feedback": "Os fatores multiplicam: 1,05 × 0,90 = 0,945. O valor passa a 94,5% do inicial."
+        }
+      ],
+      "metrics": [
+        "Retorno na moeda do leitor"
+      ],
+      "assumptions": "Sem taxas, impostos ou proteção cambial; percentuais fictícios."
+    },
+    {
+      "id": "o-mundo-dos-ativos-globais-3",
+      "kind": "checkpoint",
+      "title": "Qual função esse ativo cumpre?",
+      "prompt": "Duas exposições internacionais parecem interessantes, mas você não sabe como comparar sua utilidade. Qual pergunta abre o diagnóstico?",
+      "options": [
+        {
+          "label": "O que cada exposição faria no cenário em que eu mais preciso dela?",
+          "correct": true,
+          "feedback": "Relacionar função, liquidez e risco ao objetivo permite comparar sem confundir diversificação com acúmulo."
+        },
+        {
+          "label": "Qual ativo rendeu mais no último mês?",
+          "correct": false,
+          "feedback": "O retorno recente isolado não mede comportamento quando há necessidade de caixa ou um choque."
+        }
+      ],
+      "metrics": [
+        "Função mais liquidez por cenário"
+      ],
+      "assumptions": "Decisão didática; sem indicação de ativos ou pesos."
+    }
+  ],
+  "os-tres-niveis-da-mente-da-sobrevivencia-a-construcao-de-um-legado": [
+    {
+      "id": "os-tres-niveis-da-mente-da-sobrevivencia-a-construcao-de-um-legado-1",
+      "kind": "visual",
+      "title": "Do apagar incêndio ao método",
+      "prompt": "Uma família começa reagindo a contas atrasadas, depois organiza pagamentos e, por fim, ensina o sistema a quem virá depois. Como ler a sequência?",
+      "options": [
+        {
+          "label": "Três tipos fixos de pessoas",
+          "correct": false,
+          "feedback": "As figuras do artigo descrevem modos de lidar com problemas, não identidades permanentes."
+        },
+        {
+          "label": "Urgência → processo → continuidade",
+          "correct": true,
+          "feedback": "A mudança é na forma de decidir e transmitir o método, não apenas no saldo da conta."
+        }
+      ],
+      "metrics": [
+        "Passagem entre três modos de decisão"
+      ],
+      "assumptions": "Família hipotética; metáfora editorial."
+    },
+    {
+      "id": "os-tres-niveis-da-mente-da-sobrevivencia-a-construcao-de-um-legado-2",
+      "kind": "scenario",
+      "title": "Tempo liberado pelo processo",
+      "prompt": "Um procedimento repetido toma 30 minutos cada vez e ocorre quatro vezes ao mês. A nova rotina reduz cada ocorrência para 10 minutos. Quanto tempo se libera por mês?",
+      "options": [
+        {
+          "label": "Oitenta minutos",
+          "correct": true,
+          "feedback": "São 20 minutos poupados por vez, multiplicados por quatro repetições."
+        },
+        {
+          "label": "Vinte minutos",
+          "correct": false,
+          "feedback": "Essa é a economia de uma única ocorrência, não do mês inteiro."
+        }
+      ],
+      "metrics": [
+        "Minutos liberados por mês"
+      ],
+      "assumptions": "Frequência e tempos fictícios; o ganho de tempo não é retorno financeiro."
+    },
+    {
+      "id": "os-tres-niveis-da-mente-da-sobrevivencia-a-construcao-de-um-legado-3",
+      "kind": "checkpoint",
+      "title": "Continuidade sem o fundador",
+      "prompt": "A pessoa que organizou tudo deixa de estar disponível. Qual verificação mostra se existe continuidade?",
+      "options": [
+        {
+          "label": "Há um manual bonito que ninguém chegou a testar",
+          "correct": false,
+          "feedback": "A apresentação não demonstra se outra pessoa consegue agir com autonomia."
+        },
+        {
+          "label": "Outra pessoa executa o procedimento a partir do manual",
+          "correct": true,
+          "feedback": "O teste revela o que foi transmitido e quais etapas ainda dependem do fundador."
+        }
+      ],
+      "metrics": [
+        "Execução do procedimento por outro responsável"
+      ],
+      "assumptions": "Exercício fictício de governança familiar."
+    }
+  ],
+  "o-emocional-tambem-e-um-risco": [
+    {
+      "id": "o-emocional-tambem-e-um-risco-1",
+      "kind": "visual",
+      "title": "Do gatilho à ordem",
+      "prompt": "Um operador fictício viu uma alta rápida, sentiu urgência e quase entrou sem critério. Onde colocar o freio no fluxo?",
+      "options": [
+        {
+          "label": "Entre perceber a urgência e confirmar a ordem",
+          "correct": true,
+          "feedback": "Uma pausa com pergunta objetiva cria espaço para checar o plano antes da decisão."
+        },
+        {
+          "label": "Só depois de enviar, quando o gráfico acalmar",
+          "correct": false,
+          "feedback": "Depois da ordem, o risco já foi assumido; é mais difícil separar revisão de reação."
+        }
+      ],
+      "metrics": [
+        "Ponto de controle antes da ação"
+      ],
+      "assumptions": "Exemplo simulado, sem ativo real."
+    },
+    {
+      "id": "o-emocional-tambem-e-um-risco-2",
+      "kind": "scenario",
+      "title": "A conta da pressa no diário",
+      "prompt": "De 20 decisões fictícias, 6 fugiram do plano. Dessas 6, 4 ocorreram logo após uma perda. Qual fração das decisões fora do plano veio depois de perda?",
+      "options": [
+        {
+          "label": "4 de 20, ou 20%",
+          "correct": false,
+          "feedback": "É a parcela sobre o total do diário, respondendo a uma pergunta diferente."
+        },
+        {
+          "label": "4 de 6, cerca de 66,7%",
+          "correct": true,
+          "feedback": "O denominador pedido é o grupo de desvios, não todas as decisões."
+        }
+      ],
+      "metrics": [
+        "Frequência condicional de desvio"
+      ],
+      "assumptions": "Amostra fictícia pequena; coexistência não prova causa."
+    },
+    {
+      "id": "o-emocional-tambem-e-um-risco-3",
+      "kind": "checkpoint",
+      "title": "O acerto não apaga o desvio",
+      "prompt": "Uma operação fechou positiva, embora tenha violado o tamanho definido no teste. Como registrá-la?",
+      "options": [
+        {
+          "label": "Resultado positivo e desvio de processo",
+          "correct": true,
+          "feedback": "As duas coisas podem ser verdadeiras. Separá-las evita premiar uma quebra de regra só porque deu certo."
+        },
+        {
+          "label": "Decisão correta porque houve ganho",
+          "correct": false,
+          "feedback": "O desfecho não valida retroativamente os critérios nem a exposição assumida."
+        }
+      ],
+      "metrics": [
+        "Aderência ao processo, separada do P&L"
+      ],
+      "assumptions": "Simulação educacional, não é orientação de trade."
+    }
+  ],
+  "gerenciamento-de-capital-da-sobrevivencia-a-construcao-de-um-sistema-global": [
+    {
+      "id": "gerenciamento-de-capital-da-sobrevivencia-a-construcao-de-um-sistema-global-1",
+      "kind": "visual",
+      "title": "Três caixas no mapa do capital",
+      "prompt": "Imagine um plano que distingue reserva, capital em risco e patrimônio de longo prazo. O que acontece se o mesmo dinheiro cumprir as três funções no mapa?",
+      "options": [
+        {
+          "label": "A leitura pode contar o mesmo recurso várias vezes",
+          "correct": true,
+          "feedback": "As três funções têm prazos e perdas toleráveis diferentes; a disponibilidade de cada recurso precisa ficar explícita."
+        },
+        {
+          "label": "A proteção sempre aumenta porque existem três rótulos",
+          "correct": false,
+          "feedback": "Trocar os nomes sem separar prazos e compromissos não muda a exposição."
+        }
+      ],
+      "metrics": [
+        "Capital disponível por função"
+      ],
+      "assumptions": "Diagnóstico fictício sem prescrever percentuais."
+    },
+    {
+      "id": "gerenciamento-de-capital-da-sobrevivencia-a-construcao-de-um-sistema-global-2",
+      "kind": "scenario",
+      "title": "Uma queda e seu retorno de equilíbrio",
+      "prompt": "Um saldo fictício cai de R$ 2.000 para R$ 1.600. Qual alta percentual, sobre o saldo menor, o leva de volta a R$ 2.000?",
+      "options": [
+        {
+          "label": "20%",
+          "correct": false,
+          "feedback": "Os 20% descrevem o recuo calculado sobre R$ 2.000, não a recuperação sobre R$ 1.600."
+        },
+        {
+          "label": "25%",
+          "correct": true,
+          "feedback": "A recuperação precisa repor R$ 400 sobre R$ 1.600: 400 ÷ 1.600 = 25%."
+        }
+      ],
+      "metrics": [
+        "Retorno sobre o saldo após a queda"
+      ],
+      "assumptions": "Sem aportes, retiradas, juros ou impostos."
+    },
+    {
+      "id": "gerenciamento-de-capital-da-sobrevivencia-a-construcao-de-um-sistema-global-3",
+      "kind": "checkpoint",
+      "title": "Um choque, três caixinhas afetadas",
+      "prompt": "Há várias posições e o teste de cenário indica que boa parte perde com a mesma variável. Qual leitura ajuda a proteger o sistema do nível formulado no artigo?",
+      "options": [
+        {
+          "label": "Medir o efeito conjunto e a liquidez restante",
+          "correct": true,
+          "feedback": "O cenário deixa visível onde perdas e falta de liquidez coincidem, mesmo com ativos diferentes."
+        },
+        {
+          "label": "Medir cada posição só em seu cenário mais favorável",
+          "correct": false,
+          "feedback": "Isso esconde dependências que só aparecem nas perdas simultâneas."
+        }
+      ],
+      "metrics": [
+        "Perda combinada e liquidez após o choque"
+      ],
+      "assumptions": "Exercício patrimonial, sem previsão ou limite recomendado."
+    }
+  ],
+  "o-carro-alemao-nao-nasce-na-alemanha-a-arquitetura-global-por-tras-de-uma-das-maiores-industrias-do-mundo": [
+    {
+      "id": "o-carro-alemao-nao-nasce-na-alemanha-a-arquitetura-global-por-tras-de-uma-das-maiores-industrias-do-mundo-1",
+      "kind": "visual",
+      "title": "A cadeia que o emblema esconde",
+      "prompt": "O carro é montado em um país, mas seus estágios envolvem extração, refino, componentes, integração e distribuição. Qual mapa revela melhor a arquitetura?",
+      "options": [
+        {
+          "label": "A bandeira do país onde ocorreu a montagem",
+          "correct": false,
+          "feedback": "Ela identifica uma etapa, mas não mostra de onde vêm componentes e insumos."
+        },
+        {
+          "label": "O mapa que mostra etapas e fornecedores, além do local de montagem",
+          "correct": true,
+          "feedback": "O valor e o risco da produção se distribuem entre etapas; a fábrica final é só um elo."
+        }
+      ],
+      "metrics": [
+        "Número de etapas mapeadas"
+      ],
+      "assumptions": "Cadeia esquemática fictícia, sem alegar fornecedores da indústria real."
+    },
+    {
+      "id": "o-carro-alemao-nao-nasce-na-alemanha-a-arquitetura-global-por-tras-de-uma-das-maiores-industrias-do-mundo-2",
+      "kind": "scenario",
+      "title": "O componente que limita a fábrica",
+      "prompt": "Uma linha fictícia pode montar 120 carros/dia, recebe 100 módulos e 140 conjuntos de pneus por dia. Um de cada conjunto é necessário por carro. Sem estoque, qual o teto diário?",
+      "options": [
+        {
+          "label": "100 carros",
+          "correct": true,
+          "feedback": "Os módulos são o menor fluxo entre os recursos necessários e a capacidade de montagem."
+        },
+        {
+          "label": "120 carros",
+          "correct": false,
+          "feedback": "Essa é a capacidade do equipamento, mas faltam 20 módulos para atingi-la."
+        }
+      ],
+      "metrics": [
+        "Unidades por dia no gargalo"
+      ],
+      "assumptions": "Cada carro usa um módulo e um conjunto de pneus; produção sem falhas e sem estoque."
+    },
+    {
+      "id": "o-carro-alemao-nao-nasce-na-alemanha-a-arquitetura-global-por-tras-de-uma-das-maiores-industrias-do-mundo-3",
+      "kind": "checkpoint",
+      "title": "Trocar de fornecedor resolve?",
+      "prompt": "Há dois fornecedores de peças distintas, ambos dependentes da mesma fábrica de semicondutores. Qual informação vale mapear antes de contar a segunda fonte como redundância?",
+      "options": [
+        {
+          "label": "Só a quantidade de fornecedores diretos",
+          "correct": false,
+          "feedback": "Quem fornece a cada fornecedor também importa quando uma interrupção alcança diversos componentes."
+        },
+        {
+          "label": "A dependência comum nos fornecedores indiretos",
+          "correct": true,
+          "feedback": "O nível anterior da cadeia pode concentrar o risco mesmo quando as compras imediatas estão diversificadas."
+        }
+      ],
+      "metrics": [
+        "Dependência comum além do primeiro nível"
+      ],
+      "assumptions": "Cadeia fictícia; nenhuma empresa identificada."
+    }
+  ],
+  "realismo-as-nacoes-nao-tem-amigos-tem-interesses": [
+    {
+      "id": "realismo-as-nacoes-nao-tem-amigos-tem-interesses-1",
+      "kind": "visual",
+      "title": "Interesses cruzados não somem no acordo",
+      "prompt": "Dois países fictícios divergem em tecnologia e cooperam no comércio de energia. Como representar esse arranjo?",
+      "options": [
+        {
+          "label": "Com dois eixos: área de divergência e área de cooperação",
+          "correct": true,
+          "feedback": "Um vínculo pode comportar cooperação e competição em frentes diferentes, sem rótulo único."
+        },
+        {
+          "label": "Com um único rótulo de amizade ou inimizade",
+          "correct": false,
+          "feedback": "Esse rótulo esconde interesses que mudam por tema e pelo custo das alternativas."
+        }
+      ],
+      "metrics": [
+        "Interesses comuns e conflitantes por tema"
+      ],
+      "assumptions": "Exemplo de teoria, sem aplicar rótulos a países reais."
+    },
+    {
+      "id": "realismo-as-nacoes-nao-tem-amigos-tem-interesses-2",
+      "kind": "scenario",
+      "title": "O valor de ter uma segunda opção",
+      "prompt": "Um país fictício depende de um fornecedor para 80 de cada 100 unidades importadas de um insumo. Depois, esse fornecedor passa a fornecer 50 de cada 100. Qual foi a queda de participação?",
+      "options": [
+        {
+          "label": "30% em termos relativos",
+          "correct": false,
+          "feedback": "A queda relativa seria 30 ÷ 80 = 37,5%; 30 é a diferença em pontos."
+        },
+        {
+          "label": "30 pontos percentuais",
+          "correct": true,
+          "feedback": "A participação passou de 80% para 50%. A diferença entre essas porcentagens é 30 pontos percentuais."
+        }
+      ],
+      "metrics": [
+        "Participação do fornecedor principal"
+      ],
+      "assumptions": "Volume total constante e fornecedores fictícios."
+    },
+    {
+      "id": "realismo-as-nacoes-nao-tem-amigos-tem-interesses-3",
+      "kind": "checkpoint",
+      "title": "O que faria o acordo deixar de interessar?",
+      "prompt": "Dois governos fictícios mantêm um acordo. Um deles encontra uma alternativa mais barata. Qual pergunta testa a interpretação realista sem presumir desfecho?",
+      "options": [
+        {
+          "label": "Que benefícios, custos e riscos cada governo compara agora?",
+          "correct": true,
+          "feedback": "A nova alternativa muda a negociação, mas não informa sozinha segurança, prazos ou custos de sair."
+        },
+        {
+          "label": "Qual dos governos é naturalmente mais fiel?",
+          "correct": false,
+          "feedback": "O conceito do artigo examina incentivos e restrições, não uma fidelidade fixa."
+        }
+      ],
+      "metrics": [
+        "Custo de saída e valor da alternativa"
+      ],
+      "assumptions": "Cenário hipotético; não prevê decisão diplomática."
+    }
+  ],
+  "a-estrutura-social-por-que-algumas-profissoes-geram-renda-mas-nao-necessariamente-patrimonio": [
+    {
+      "id": "a-estrutura-social-por-que-algumas-profissoes-geram-renda-mas-nao-necessariamente-patrimonio-1",
+      "kind": "visual",
+      "title": "Renda é fluxo, patrimônio é estoque",
+      "prompt": "Uma pessoa recebe pelo trabalho e usa parte do dinheiro para adquirir participação em um negócio. O que mudou no mapa?",
+      "options": [
+        {
+          "label": "Toda a renda mensal virou patrimônio automaticamente",
+          "correct": false,
+          "feedback": "O dinheiro gasto com despesas não fica no balanço da mesma forma; aquisição e dívida precisam ser registradas."
+        },
+        {
+          "label": "Uma parte do fluxo ajudou a formar um ativo",
+          "correct": true,
+          "feedback": "Salário é uma entrada ao longo do tempo; a participação passa a ser um ativo de valor incerto no balanço."
+        }
+      ],
+      "metrics": [
+        "Fluxo de renda versus estoque patrimonial"
+      ],
+      "assumptions": "Exemplo explicativo; participação sem retorno presumido."
+    },
+    {
+      "id": "a-estrutura-social-por-que-algumas-profissoes-geram-renda-mas-nao-necessariamente-patrimonio-2",
+      "kind": "scenario",
+      "title": "Do excedente ao estoque",
+      "prompt": "Uma pessoa começa sem ativos nem dívidas, recebe R$ 5.000 e tem despesas de R$ 4.200 por mês. Guardando todo o excedente durante seis meses, quanto acumula?",
+      "options": [
+        {
+          "label": "R$ 4.800",
+          "correct": true,
+          "feedback": "O excedente mensal de R$ 800 × 6 meses resulta em R$ 4.800."
+        },
+        {
+          "label": "R$ 30.000",
+          "correct": false,
+          "feedback": "Esse é o total recebido no período, sem descontar as despesas."
+        }
+      ],
+      "metrics": [
+        "Excedente acumulado no período"
+      ],
+      "assumptions": "Renda e despesas constantes; sem juros, investimentos ou impostos adicionais."
+    },
+    {
+      "id": "a-estrutura-social-por-que-algumas-profissoes-geram-renda-mas-nao-necessariamente-patrimonio-3",
+      "kind": "checkpoint",
+      "title": "Patrimônio sem sucessor preparado",
+      "prompt": "Uma família passou de prestadora de serviço a proprietária de ativos. Qual teste indica que a estrutura pode continuar quando a pessoa que a criou sair?",
+      "options": [
+        {
+          "label": "Conferir apenas o valor de venda atual",
+          "correct": false,
+          "feedback": "O preço não mostra se alguém pode administrar obrigações e decisões quando a liderança muda."
+        },
+        {
+          "label": "Identificar quem toma decisões e verificar se consegue operar sem o fundador",
+          "correct": true,
+          "feedback": "Processos, documentação e prática ajudam a reduzir a dependência de uma só pessoa."
+        }
+      ],
+      "metrics": [
+        "Dependência operacional do fundador"
+      ],
+      "assumptions": "Cenário hipotético, sem aconselhamento sucessório."
+    }
+  ],
+  "a-guerra-que-esta-reindustrializando-a-europa-russia-otan-e-a-economia-da-capacidade-militar": [
+    {
+      "id": "a-guerra-que-esta-reindustrializando-a-europa-russia-otan-e-a-economia-da-capacidade-militar-1",
+      "kind": "visual",
+      "title": "Do orçamento à entrega",
+      "prompt": "Qual dos dois diagramas separa decisão financeira de economia real?",
+      "options": [
+        {
+          "label": "Orçamento → contratos → emprego e insumos → entregas",
+          "correct": true,
+          "feedback": "Cada etapa tem prazo e capacidade próprios."
+        },
+        {
+          "label": "Orçamento → entregas no mesmo mês",
+          "correct": false,
+          "feedback": "A aprovação de recursos não elimina as etapas produtivas."
+        }
+      ],
+      "metrics": [],
+      "assumptions": "Cadeia ilustrativa, sem dados de conflito."
+    },
+    {
+      "id": "a-guerra-que-esta-reindustrializando-a-europa-russia-otan-e-a-economia-da-capacidade-militar-2",
+      "kind": "scenario",
+      "title": "Contratado não é desembolsado",
+      "prompt": "Uma região fictícia autoriza € 200 milhões para modernização industrial civil. Assina € 120 milhões e paga € 30 milhões. Quanto ainda falta pagar do que foi assinado?",
+      "options": [
+        {
+          "label": "€ 170 milhões",
+          "correct": false,
+          "feedback": "Esse é o orçamento autorizado ainda não desembolsado, incluindo recursos não contratados."
+        },
+        {
+          "label": "€ 90 milhões",
+          "correct": true,
+          "feedback": "O saldo contratado é € 120 milhões menos € 30 milhões."
+        }
+      ],
+      "metrics": [
+        "60% do autorizado contratado",
+        "25% do contratado pago"
+      ],
+      "assumptions": "Valores fictícios; sem modelagem de cadeia militar."
+    },
+    {
+      "id": "a-guerra-que-esta-reindustrializando-a-europa-russia-otan-e-a-economia-da-capacidade-militar-3",
+      "kind": "checkpoint",
+      "title": "O indicador atrasado",
+      "prompt": "O gasto público aumentou, mas o emprego industrial não se mexeu no mesmo trimestre. O que olhar depois?",
+      "options": [
+        {
+          "label": "Prazo entre contrato, contratação de pessoal e início da produção",
+          "correct": true,
+          "feedback": "Séries em etapas permitem testar a hipótese de defasagem."
+        },
+        {
+          "label": "Concluir que o gasto não teve efeito algum",
+          "correct": false,
+          "feedback": "Uma janela curta não separa ausência de efeito de atraso."
+        }
+      ],
+      "metrics": [
+        "Trimestre de observação"
+      ],
+      "assumptions": "Cenário fictício; não presume causalidade."
+    }
+  ],
+  "quem-financia-a-divida-dos-estados-unidos": [
+    {
+      "id": "quem-financia-a-divida-dos-estados-unidos-1",
+      "kind": "visual",
+      "title": "Quem compra e quem negocia depois?",
+      "prompt": "Qual fluxo mostra a diferença entre mercado primário e secundário?",
+      "options": [
+        {
+          "label": "Tesouro emite → comprador no leilão → eventual revenda a outro investidor",
+          "correct": true,
+          "feedback": "O financiamento direto ocorre na emissão; depois o título muda de mãos."
+        },
+        {
+          "label": "Fundo compra de outro fundo → Tesouro recebe o valor",
+          "correct": false,
+          "feedback": "Uma negociação secundária não gera nova receita para o emissor."
+        }
+      ],
+      "metrics": [],
+      "assumptions": "Fluxo conceitual sem hierarquia real de detentores."
+    },
+    {
+      "id": "quem-financia-a-divida-dos-estados-unidos-2",
+      "kind": "scenario",
+      "title": "Prazo muda a fotografia",
+      "prompt": "Uma carteira fictícia detém US$ 60 milhões com vencimento em um ano e US$ 40 milhões com vencimento em cinco. Quanto vence no primeiro ano?",
+      "options": [
+        {
+          "label": "US$ 60 milhões, 60% do principal",
+          "correct": true,
+          "feedback": "Somente o primeiro bloco vence nesse período."
+        },
+        {
+          "label": "US$ 100 milhões, 100% do principal",
+          "correct": false,
+          "feedback": "Esse é o estoque dos dois prazos combinados."
+        }
+      ],
+      "metrics": [
+        "Vencimento em 1 ano: 60%",
+        "prazo médio ponderado: 2,6 anos"
+      ],
+      "assumptions": "Usa o principal nominal; ignora cupons e venda antecipada."
+    },
+    {
+      "id": "quem-financia-a-divida-dos-estados-unidos-3",
+      "kind": "checkpoint",
+      "title": "Estoque ou fluxo?",
+      "prompt": "A participação de residentes estrangeiros no estoque diminuiu. Qual comparação ajuda a saber se eles venderam no período?",
+      "options": [
+        {
+          "label": "Só a participação de dois meses",
+          "correct": false,
+          "feedback": "A proporção não revela por si só o que ocorreu com o numerador."
+        },
+        {
+          "label": "Compras e vendas líquidas, variação do estoque e tamanho total do mercado",
+          "correct": true,
+          "feedback": "Uma fatia menor pode refletir crescimento do total, sem venda líquida."
+        }
+      ],
+      "metrics": [
+        "Percentual do estoque",
+        "fluxo líquido no período"
+      ],
+      "assumptions": "Exercício conceitual."
+    }
+  ],
+  "os-10-portos-mais-movimentados-do-mundo-a-infraestrutura-que-sustenta-o-poder-do-comercio-global": [
+    {
+      "id": "os-10-portos-mais-movimentados-do-mundo-a-infraestrutura-que-sustenta-o-poder-do-comercio-global-1",
+      "kind": "visual",
+      "title": "O caminho do contêiner",
+      "prompt": "Qual desenho representa um porto que também serve de conexão entre navios?",
+      "options": [
+        {
+          "label": "Navio de origem → descarga → terminal → novo embarque",
+          "correct": true,
+          "feedback": "O transbordo é diferente da entrega da carga ao entorno terrestre."
+        },
+        {
+          "label": "Navio de origem → depósito do importador, sem etapa portuária",
+          "correct": false,
+          "feedback": "Não identifica a função do terminal como nó de conexão."
+        }
+      ],
+      "metrics": [],
+      "assumptions": "Porto fictício."
+    },
+    {
+      "id": "os-10-portos-mais-movimentados-do-mundo-a-infraestrutura-que-sustenta-o-poder-do-comercio-global-2",
+      "kind": "scenario",
+      "title": "TEU não é caixa",
+      "prompt": "Um terminal atende 600 contêineres de 20 pés e 400 de 40 pés. Qual o total movimentado em TEU?",
+      "options": [
+        {
+          "label": "1.000 TEU",
+          "correct": false,
+          "feedback": "Esse é o número de contêineres, não o equivalente em unidades de 20 pés."
+        },
+        {
+          "label": "1.400 TEU",
+          "correct": true,
+          "feedback": "600×1 + 400×2 = 1.400."
+        }
+      ],
+      "metrics": [
+        "1.000 contêineres",
+        "1.400 TEU"
+      ],
+      "assumptions": "Cada contêiner é contado uma vez; 40 pés = 2 TEU."
+    },
+    {
+      "id": "os-10-portos-mais-movimentados-do-mundo-a-infraestrutura-que-sustenta-o-poder-do-comercio-global-3",
+      "kind": "checkpoint",
+      "title": "Ranking empatado",
+      "prompt": "Dois portos movimentam o mesmo número de TEU. Um exportador quer comparar previsibilidade. O que vale medir?",
+      "options": [
+        {
+          "label": "Tempo de permanência, variação de atraso e frequência de saídas",
+          "correct": true,
+          "feedback": "Volume agregado não mede a regularidade de uma rota."
+        },
+        {
+          "label": "Só a posição no ranking",
+          "correct": false,
+          "feedback": "O porte do porto não informa quanto tempo aquela carga vai esperar."
+        }
+      ],
+      "metrics": [
+        "Mediana e percentil 90 dos atrasos"
+      ],
+      "assumptions": "Compare a mesma rota, serviço e janela de tempo."
+    }
+  ],
+  "o-tamanho-da-sua-base-define-o-tamanho-da-sua-aposentadoria": [
+    {
+      "id": "o-tamanho-da-sua-base-define-o-tamanho-da-sua-aposentadoria-1",
+      "kind": "visual",
+      "title": "Três camadas da aposentadoria",
+      "prompt": "Qual pirâmide separa formação, excedente e continuidade?",
+      "options": [
+        {
+          "label": "Capacidade de gerar renda → excedente recorrente → patrimônio e regras de uso",
+          "correct": true,
+          "feedback": "Os resultados dependem das camadas anteriores e de decisões ao longo do tempo."
+        },
+        {
+          "label": "Patrimônio alvo → renda garantida",
+          "correct": false,
+          "feedback": "Definir um número não garante renda nem resolve a construção da base."
+        }
+      ],
+      "metrics": [],
+      "assumptions": "Modelo didático, sem promessa de resultado."
+    },
+    {
+      "id": "o-tamanho-da-sua-base-define-o-tamanho-da-sua-aposentadoria-2",
+      "kind": "scenario",
+      "title": "Apenas as contribuições",
+      "prompt": "Dois personagens guardam R$ 300 por mês. Um guarda por 20 anos e outro por 10. Quanto cada um acumula em contribuições?",
+      "options": [
+        {
+          "label": "R$ 72.000 e R$ 36.000",
+          "correct": true,
+          "feedback": "São 240 e 120 contribuições de R$ 300."
+        },
+        {
+          "label": "R$ 60.000 e R$ 30.000",
+          "correct": false,
+          "feedback": "Os valores não correspondem ao número de meses."
+        }
+      ],
+      "metrics": [
+        "240 vs 120 aportes",
+        "diferença de R$ 36.000"
+      ],
+      "assumptions": "Sem retorno, inflação, impostos ou interrupções."
+    },
+    {
+      "id": "o-tamanho-da-sua-base-define-o-tamanho-da-sua-aposentadoria-3",
+      "kind": "checkpoint",
+      "title": "O mês de renda menor",
+      "prompt": "Uma trabalhadora fictícia tem renda que oscila. O que testa melhor a sustentabilidade de um plano mensal?",
+      "options": [
+        {
+          "label": "Calcular só com o melhor mês",
+          "correct": false,
+          "feedback": "Cria um compromisso que pode não caber no caixa em outros meses."
+        },
+        {
+          "label": "Simular o orçamento usando meses fracos e despesas que aparecem uma vez ao ano",
+          "correct": true,
+          "feedback": "Isso expõe as pressões que a média anual pode esconder."
+        }
+      ],
+      "metrics": [
+        "Piso de renda",
+        "despesas não mensais"
+      ],
+      "assumptions": "Análise educacional, não substitui planejamento pessoal."
+    }
+  ],
+  "como-funciona-o-capital-institucional": [
+    {
+      "id": "como-funciona-o-capital-institucional-1",
+      "kind": "visual",
+      "title": "Mesmo capital, mandatos diferentes",
+      "prompt": "Qual matriz permite comparar um fundo de pensão e uma seguradora fictícios?",
+      "options": [
+        {
+          "label": "Linhas por instituição, colunas para obrigações, prazo e liquidez",
+          "correct": true,
+          "feedback": "Mostra por que instituições do mesmo porte podem agir diferente."
+        },
+        {
+          "label": "Linhas apenas por patrimônio",
+          "correct": false,
+          "feedback": "O tamanho não revela quando os recursos serão necessários."
+        }
+      ],
+      "metrics": [],
+      "assumptions": "Mandatos hipotéticos; sem regra regulatória específica."
+    },
+    {
+      "id": "como-funciona-o-capital-institucional-2",
+      "kind": "scenario",
+      "title": "O teste de caixa do mandato",
+      "prompt": "Um fundo fictício tem R$ 90 milhões líquidos e R$ 65 milhões em pagamentos previstos para 30 dias. Qual o saldo sem novas entradas?",
+      "options": [
+        {
+          "label": "R$ 155 milhões",
+          "correct": false,
+          "feedback": "Somar compromissos ao caixa não calcula o saldo disponível."
+        },
+        {
+          "label": "R$ 25 milhões",
+          "correct": true,
+          "feedback": "R$ 90 milhões menos R$ 65 milhões."
+        }
+      ],
+      "metrics": [
+        "Cobertura inicial de aproximadamente 1,38×"
+      ],
+      "assumptions": "Exclui novos recebimentos, perdas de mercado e custos."
+    },
+    {
+      "id": "como-funciona-o-capital-institucional-3",
+      "kind": "checkpoint",
+      "title": "Alinhar ativos e passivos",
+      "prompt": "Um ativo só pode ser vendido após dois anos. O fundo pode ter pagamentos em seis meses. Qual checagem vem primeiro?",
+      "options": [
+        {
+          "label": "Sobrepor o calendário de pagamentos ao acesso a caixa",
+          "correct": true,
+          "feedback": "O ajuste depende da carteira e do mandato como um todo."
+        },
+        {
+          "label": "Olhar só o retorno potencial do ativo",
+          "correct": false,
+          "feedback": "Desempenho esperado não garante recursos na data necessária."
+        }
+      ],
+      "metrics": [
+        "Prazo de venda: 24 meses",
+        "primeiro pagamento: mês 6"
+      ],
+      "assumptions": "Cenário fictício, sem escolha de produto."
+    }
+  ],
+  "mapa-de-mercado-acoes-etfs-criptomoedas-dolar-petroleo-qual-escolher": [
+    {
+      "id": "mapa-de-mercado-acoes-etfs-criptomoedas-dolar-petroleo-qual-escolher-1",
+      "kind": "visual",
+      "title": "Da variável ao gráfico",
+      "prompt": "Qual mapa mostra uma rota de transmissão sem prometer movimento igual em todo ativo?",
+      "options": [
+        {
+          "label": "Juros → custo de crédito → despesas e fluxo de caixa, com efeito diferente por setor",
+          "correct": true,
+          "feedback": "Identifica um mecanismo que pode ser investigado."
+        },
+        {
+          "label": "Juros → toda ação cai na mesma proporção",
+          "correct": false,
+          "feedback": "A regra ignora balanços, expectativas, moedas e outros fatores."
+        }
+      ],
+      "metrics": [],
+      "assumptions": "Relação hipotética, não previsão."
+    },
+    {
+      "id": "mapa-de-mercado-acoes-etfs-criptomoedas-dolar-petroleo-qual-escolher-2",
+      "kind": "scenario",
+      "title": "Diversidade no nome, repetição no ativo",
+      "prompt": "Uma carteira fictícia tem R$ 20.000 em um ETF que dedica 40% à empresa A, além de R$ 5.000 diretamente em A. Qual a exposição total à empresa?",
+      "options": [
+        {
+          "label": "R$ 13.000",
+          "correct": true,
+          "feedback": "R$ 8.000 indiretos mais R$ 5.000 diretos."
+        },
+        {
+          "label": "R$ 5.000",
+          "correct": false,
+          "feedback": "Contar só a posição direta oculta a sobreposição."
+        }
+      ],
+      "metrics": [
+        "R$ 13.000 de R$ 25.000 = 52%"
+      ],
+      "assumptions": "Pesos fixos e sem considerar caixa, custos ou derivativos."
+    },
+    {
+      "id": "mapa-de-mercado-acoes-etfs-criptomoedas-dolar-petroleo-qual-escolher-3",
+      "kind": "checkpoint",
+      "title": "Por que os gráficos divergiram?",
+      "prompt": "Petróleo sobe, mas o índice de empresas de energia cai. O que confrontar numa investigação?",
+      "options": [
+        {
+          "label": "Assumir que um dos gráficos está errado",
+          "correct": false,
+          "feedback": "Os mercados representam exposições diferentes."
+        },
+        {
+          "label": "Composição do índice, contratos, custos e movimentos do câmbio",
+          "correct": true,
+          "feedback": "O preço da matéria-prima é só uma parte do resultado das empresas."
+        }
+      ],
+      "metrics": [
+        "Janela e moeda iguais"
+      ],
+      "assumptions": "Mercados hipotéticos sem previsão."
+    }
+  ],
+  "ciclo-do-dolar": [
+    {
+      "id": "ciclo-do-dolar-1",
+      "kind": "visual",
+      "title": "Um dólar, três vias",
+      "prompt": "Qual painel ajuda a formular hipóteses sobre o dólar?",
+      "options": [
+        {
+          "label": "Diferencial de juros, demanda por liquidez e fluxo comercial",
+          "correct": true,
+          "feedback": "Vias distintas podem se reforçar ou se anular."
+        },
+        {
+          "label": "Apenas petróleo",
+          "correct": false,
+          "feedback": "Uma série isolada não representa todas as forças que afetam moedas."
+        }
+      ],
+      "metrics": [],
+      "assumptions": "Análise conceitual sem atribuição causal."
+    },
+    {
+      "id": "ciclo-do-dolar-2",
+      "kind": "scenario",
+      "title": "Preço em dólar, custo em real",
+      "prompt": "Um componente passa de US$ 100 a US$ 95, enquanto o dólar passa de R$ 5 a R$ 5,50. Como muda o valor em reais?",
+      "options": [
+        {
+          "label": "De R$ 500 a R$ 475, queda de 5%",
+          "correct": false,
+          "feedback": "Aplica a variação do produto, mas congela o câmbio."
+        },
+        {
+          "label": "De R$ 500 a R$ 522,50, alta de 4,5%",
+          "correct": true,
+          "feedback": "A alta do câmbio mais que compensou a redução em dólar."
+        }
+      ],
+      "metrics": [
+        "Produto: −5%",
+        "dólar: +10%",
+        "custo final: +4,5%"
+      ],
+      "assumptions": "Sem frete, tributos ou negociação contratual."
+    },
+    {
+      "id": "ciclo-do-dolar-3",
+      "kind": "checkpoint",
+      "title": "Correlação não fecha diagnóstico",
+      "prompt": "O dólar se valorizou enquanto um índice de emergentes recuou. O que testa se o câmbio foi parte da explicação?",
+      "options": [
+        {
+          "label": "Comparar índice em moeda local e em dólar, além de fluxos e notícias concorrentes",
+          "correct": true,
+          "feedback": "Ajuda a separar efeito de tradução cambial de mudanças nos ativos."
+        },
+        {
+          "label": "Atribuir a queda só ao dólar",
+          "correct": false,
+          "feedback": "Coincidência temporal não identifica o mecanismo."
+        }
+      ],
+      "metrics": [
+        "Mesma data, composição e moeda-base comparável"
+      ],
+      "assumptions": "Cenário fictício; análise sem sinal."
+    }
+  ],
+  "china-6000-anos-construindo-um-sistema": [
+    {
+      "id": "china-6000-anos-construindo-um-sistema-1",
+      "kind": "visual",
+      "title": "Continuidade sem confundir regimes",
+      "prompt": "Qual linha do tempo mostra mudanças políticas e continuidades econômicas?",
+      "options": [
+        {
+          "label": "Uma faixa para instituições e outra para redes de comércio e infraestrutura",
+          "correct": true,
+          "feedback": "As duas trilhas podem mudar em momentos diferentes."
+        },
+        {
+          "label": "Uma linha contínua que chama todo período de mesmo Estado",
+          "correct": false,
+          "feedback": "Apaga rupturas, reorganizações e diferenças entre épocas."
+        }
+      ],
+      "metrics": [],
+      "assumptions": "Diagrama conceitual; sem acrescentar cronologia histórica."
+    },
+    {
+      "id": "china-6000-anos-construindo-um-sistema-2",
+      "kind": "scenario",
+      "title": "O efeito de um corredor",
+      "prompt": "Em uma maquete histórica fictícia, 40 embarcações fazem três viagens por mês, com 20 toneladas por viagem. Qual o volume mensal se, após melhorias, cada uma fizer quatro viagens?",
+      "options": [
+        {
+          "label": "3.200 toneladas, 800 a mais",
+          "correct": true,
+          "feedback": "40×4×20 reduz o cálculo à capacidade mensal prevista na maquete."
+        },
+        {
+          "label": "2.400 toneladas, sem mudança",
+          "correct": false,
+          "feedback": "É o volume anterior, com três viagens por embarcação."
+        }
+      ],
+      "metrics": [
+        "Antes 2.400 t",
+        "depois 3.200 t",
+        "+33,3%"
+      ],
+      "assumptions": "Maquete fictícia, sem vínculo com dados históricos."
+    },
+    {
+      "id": "china-6000-anos-construindo-um-sistema-3",
+      "kind": "checkpoint",
+      "title": "Herança material não é estabilidade política",
+      "prompt": "Uma rota continua em uso depois de uma mudança de governo. O que comparar para julgar a continuidade?",
+      "options": [
+        {
+          "label": "Apenas o traçado da rota",
+          "correct": false,
+          "feedback": "O mapa sozinho não mostra quem organiza ou se beneficia do comércio."
+        },
+        {
+          "label": "Regras de cobrança, responsáveis pela manutenção e tipos de mercadoria",
+          "correct": true,
+          "feedback": "A mesma infraestrutura pode servir a arranjos econômicos diferentes."
+        }
+      ],
+      "metrics": [
+        "Mesma rota antes e depois"
+      ],
+      "assumptions": "Exercício histórico hipotético."
+    }
+  ],
+  "a-teoria-de-adler-a-inferioridade-a-busca-por-superioridade-e-a-arquitetura-invisivel-da-sociedade": [
+    {
+      "id": "a-teoria-de-adler-a-inferioridade-a-busca-por-superioridade-e-a-arquitetura-invisivel-da-sociedade-1",
+      "kind": "visual",
+      "title": "Duas rotas a partir da comparação",
+      "prompt": "Qual diagrama traduz a ideia discutida no artigo sem rotular nem diagnosticar ninguém?",
+      "options": [
+        {
+          "label": "Comparação → busca de justificativa externa ou prática de uma habilidade",
+          "correct": true,
+          "feedback": "O mesmo desconforto pode levar a ações diferentes."
+        },
+        {
+          "label": "Comparação → diagnóstico definitivo",
+          "correct": false,
+          "feedback": "Uma reação isolada não permite diagnosticar ninguém."
+        }
+      ],
+      "metrics": [],
+      "assumptions": "Exemplo de reflexão inspirado no artigo, não avaliação clínica."
+    },
+    {
+      "id": "a-teoria-de-adler-a-inferioridade-a-busca-por-superioridade-e-a-arquitetura-invisivel-da-sociedade-2",
+      "kind": "scenario",
+      "title": "Tempo de prática e tempo de vitrine",
+      "prompt": "Uma pessoa dispõe de oito horas semanais para um projeto. Num conjunto fictício, dedica três horas à prática e cinco a acompanhar comparações. Se transferir duas horas da comparação para a prática, qual o novo equilíbrio?",
+      "options": [
+        {
+          "label": "Sete horas de prática e três de comparação",
+          "correct": false,
+          "feedback": "A soma sobe para dez e viola a premissa."
+        },
+        {
+          "label": "Cinco horas de prática e três de comparação",
+          "correct": true,
+          "feedback": "A distribuição muda, mas o total continua oito."
+        }
+      ],
+      "metrics": [
+        "Prática passa de 37,5% a 62,5% do tempo"
+      ],
+      "assumptions": "Não presume que uma atividade seja sempre positiva ou negativa."
+    },
+    {
+      "id": "a-teoria-de-adler-a-inferioridade-a-busca-por-superioridade-e-a-arquitetura-invisivel-da-sociedade-3",
+      "kind": "checkpoint",
+      "title": "O critério da semana",
+      "prompt": "Uma personagem quer saber se ficou melhor numa tarefa que ninguém vê. Qual critério mede melhor progresso próprio?",
+      "options": [
+        {
+          "label": "Comparar duas entregas usando a mesma rubrica de clareza, erros e tempo",
+          "correct": true,
+          "feedback": "Usa avaliação observável da própria prática."
+        },
+        {
+          "label": "Comparar número de curtidas com um colega",
+          "correct": false,
+          "feedback": "A métrica mistura audiência, contexto e habilidade."
+        }
+      ],
+      "metrics": [
+        "Mesma tarefa e critérios"
+      ],
+      "assumptions": "Não mede valor pessoal nem saúde mental."
+    }
+  ],
+  "o-custo-da-pressa": [
+    {
+      "id": "o-custo-da-pressa-1",
+      "kind": "visual",
+      "title": "A pressa em três passos",
+      "prompt": "Qual sequência expõe o elo entre urgência e fragilidade?",
+      "options": [
+        {
+          "label": "Prazo irreal → compromisso acima do caixa → menor margem para erro",
+          "correct": true,
+          "feedback": "Dá para intervir antes que a decisão se transforme em obrigação."
+        },
+        {
+          "label": "Mais velocidade → retorno certo",
+          "correct": false,
+          "feedback": "Confunde uma intenção com um resultado."
+        }
+      ],
+      "metrics": [],
+      "assumptions": "Fluxo educacional; não é recomendação."
+    },
+    {
+      "id": "o-custo-da-pressa-2",
+      "kind": "scenario",
+      "title": "A conta da recuperação",
+      "prompt": "Em uma simulação, R$ 10.000 caem 20%, para R$ 8.000. Qual alta sobre a nova base volta ao ponto inicial?",
+      "options": [
+        {
+          "label": "25%",
+          "correct": true,
+          "feedback": "R$ 2.000 de recuperação sobre R$ 8.000 equivalem a 25%."
+        },
+        {
+          "label": "20%",
+          "correct": false,
+          "feedback": "20% de R$ 8.000 são R$ 1.600; ficariam faltando R$ 400."
+        }
+      ],
+      "metrics": [
+        "Queda de 20%",
+        "recuperação de 25%"
+      ],
+      "assumptions": "Sem custos, impostos ou novos aportes."
+    },
+    {
+      "id": "o-custo-da-pressa-3",
+      "kind": "checkpoint",
+      "title": "Urgência real ou importada?",
+      "prompt": "Uma oferta dá poucas horas para avaliar um compromisso que travaria caixa por anos. Que pergunta separa o prazo comercial da necessidade financeira?",
+      "options": [
+        {
+          "label": "Quantas outras pessoas já aceitaram?",
+          "correct": false,
+          "feedback": "Adesão de terceiros não revela prazos, custos nem compatibilidade."
+        },
+        {
+          "label": "Qual é o custo de esperar, comparado ao custo de assumir um compromisso mal compreendido?",
+          "correct": true,
+          "feedback": "O prazo do vendedor não define sozinho a necessidade do comprador."
+        }
+      ],
+      "metrics": [
+        "Horizonte da decisão e prazo de permanência"
+      ],
+      "assumptions": "Situação fictícia, sem produto real."
+    }
+  ],
+  "o-contrato-social-invisivel": [
+    {
+      "id": "o-contrato-social-invisivel-1",
+      "kind": "visual",
+      "title": "O contrato que não está no quadro",
+      "prompt": "Qual fluxograma torna visíveis regras antes tratadas como naturais?",
+      "options": [
+        {
+          "label": "Trabalho → renda → despesas e regras de acesso → margem para escolhas",
+          "correct": true,
+          "feedback": "Separa decisão individual e condições institucionais."
+        },
+        {
+          "label": "Vontade individual → resultado idêntico para todos",
+          "correct": false,
+          "feedback": "Ignora custos fixos, infraestrutura e contratos."
+        }
+      ],
+      "metrics": [],
+      "assumptions": "Modelo conceitual, não juízo sobre escolhas individuais."
+    },
+    {
+      "id": "o-contrato-social-invisivel-2",
+      "kind": "scenario",
+      "title": "Mesmo salário, margens diferentes",
+      "prompt": "Num bairro fictício, duas pessoas recebem R$ 3.000 por mês. As despesas essenciais são R$ 2.400 para A e R$ 2.700 para B. Qual a diferença na margem inicial?",
+      "options": [
+        {
+          "label": "R$ 900 por mês",
+          "correct": false,
+          "feedback": "Esse é o total das duas margens, não a diferença."
+        },
+        {
+          "label": "R$ 300 por mês",
+          "correct": true,
+          "feedback": "A tem R$ 600 disponíveis; B tem R$ 300 antes de outros gastos."
+        }
+      ],
+      "metrics": [
+        "Margens de 20% e 10% da renda"
+      ],
+      "assumptions": "Renda líquida; sem dívidas ou despesas extraordinárias."
+    },
+    {
+      "id": "o-contrato-social-invisivel-3",
+      "kind": "checkpoint",
+      "title": "A regra por trás da parcela",
+      "prompt": "Duas ofertas têm a mesma parcela mensal. Qual informação revela diferenças antes invisíveis?",
+      "options": [
+        {
+          "label": "Número de parcelas, custo total, multas e garantias",
+          "correct": true,
+          "feedback": "A mesma prestação não implica condições iguais."
+        },
+        {
+          "label": "Cor ou slogan da oferta",
+          "correct": false,
+          "feedback": "Não mede compromissos nem custo."
+        }
+      ],
+      "metrics": [
+        "Compare custo total para mesma data e valor"
+      ],
+      "assumptions": "Exemplo de leitura contratual, não aconselhamento jurídico."
+    }
+  ],
+  "geopolitica-tambem-move-mercados": [
+    {
+      "id": "geopolitica-tambem-move-mercados-1",
+      "kind": "visual",
+      "title": "Uma notícia, dois canais",
+      "prompt": "Qual diagrama separa efeitos diretos e respostas do mercado?",
+      "options": [
+        {
+          "label": "Tarifa → custo do importador; expectativa de represália → mudança na avaliação das empresas",
+          "correct": true,
+          "feedback": "Separa o efeito contábil do que os participantes projetam."
+        },
+        {
+          "label": "Tarifa → toda a bolsa cai",
+          "correct": false,
+          "feedback": "A direção final não se deduz da manchete."
+        }
+      ],
+      "metrics": [],
+      "assumptions": "Tarifa hipotética, sem previsão."
+    },
+    {
+      "id": "geopolitica-tambem-move-mercados-2",
+      "kind": "scenario",
+      "title": "Tarifa e câmbio no mesmo cálculo",
+      "prompt": "Um insumo de US$ 200 recebe tarifa fictícia de 10%. O câmbio permanece em R$ 5 por dólar. Qual o custo após a tarifa?",
+      "options": [
+        {
+          "label": "R$ 1.100",
+          "correct": true,
+          "feedback": "US$ 200×1,10×R$ 5 = R$ 1.100."
+        },
+        {
+          "label": "R$ 1.010",
+          "correct": false,
+          "feedback": "O percentual incide sobre o valor do insumo, não vira R$ 10 fixos."
+        }
+      ],
+      "metrics": [
+        "Antes R$ 1.000",
+        "depois R$ 1.100"
+      ],
+      "assumptions": "Sem frete, outros tributos, isenções ou repasse parcial."
+    },
+    {
+      "id": "geopolitica-tambem-move-mercados-3",
+      "kind": "checkpoint",
+      "title": "O que o mercado já esperava?",
+      "prompt": "Uma medida foi anunciada hoje, mas o preço se moveu ontem. Qual é a primeira distinção?",
+      "options": [
+        {
+          "label": "Tomar o fechamento de ontem como prova de reação ao anúncio de hoje",
+          "correct": false,
+          "feedback": "A ordem temporal, sozinha, não explica o movimento."
+        },
+        {
+          "label": "Separar rumor, data do anúncio, implementação e fatos simultâneos",
+          "correct": true,
+          "feedback": "Ajuda a comparar expectativas com notícias novas."
+        }
+      ],
+      "metrics": [
+        "Linha do tempo com datas e horários"
+      ],
+      "assumptions": "Sem atribuição causal nem previsão de preços."
+    }
+  ],
+  "o-petroleo-o-dolar-e-a-arquitetura-do-poder-global-a-guerra-que-pode-transformar-a-economia-mundial": [
+    {
+      "id": "o-petroleo-o-dolar-e-a-arquitetura-do-poder-global-a-guerra-que-pode-transformar-a-economia-mundial-1",
+      "kind": "visual",
+      "title": "De combustível a margem",
+      "prompt": "Qual mapa ilustra a transmissão sem prever uma crise automaticamente?",
+      "options": [
+        {
+          "label": "Preço do combustível e frete → custo de distribuição → margens, estoques e possível repasse",
+          "correct": true,
+          "feedback": "Mostra que o consumidor é afetado por etapas e condições."
+        },
+        {
+          "label": "Custo sobe → preços finais sobem sempre no mesmo percentual",
+          "correct": false,
+          "feedback": "Ignora participação do transporte, contratos, estoques e concorrência."
+        }
+      ],
+      "metrics": [],
+      "assumptions": "Cadeia econômica ilustrativa, sem descrição operacional de conflito."
+    },
+    {
+      "id": "o-petroleo-o-dolar-e-a-arquitetura-do-poder-global-a-guerra-que-pode-transformar-a-economia-mundial-2",
+      "kind": "scenario",
+      "title": "Energia sobe, moeda compensa em parte",
+      "prompt": "Em exemplo fictício, um barril custa US$ 80 com dólar a R$ 5. Depois, o barril custa US$ 88 e o dólar, R$ 4,75. Qual o novo custo?",
+      "options": [
+        {
+          "label": "R$ 440, alta de 10%",
+          "correct": false,
+          "feedback": "Esse total supõe que o câmbio ficou em R$ 5."
+        },
+        {
+          "label": "R$ 418, alta de 4,5%",
+          "correct": true,
+          "feedback": "US$ 88×R$ 4,75; antes eram R$ 400."
+        }
+      ],
+      "metrics": [
+        "Petróleo: +10%",
+        "dólar: −5%",
+        "custo em reais: +4,5%"
+      ],
+      "assumptions": "Não são cotações reais; sem frete, impostos ou hedge."
+    },
+    {
+      "id": "o-petroleo-o-dolar-e-a-arquitetura-do-poder-global-a-guerra-que-pode-transformar-a-economia-mundial-3",
+      "kind": "checkpoint",
+      "title": "Um preço não conta toda a história",
+      "prompt": "Um importador quer distinguir pressão no custo de uma escassez física hipotética. O que observar?",
+      "options": [
+        {
+          "label": "Separar preço de aquisição, prazos de entrega, reposição e nível de estoque",
+          "correct": true,
+          "feedback": "Preço e disponibilidade são medidas diferentes."
+        },
+        {
+          "label": "Olhar só o preço do dólar",
+          "correct": false,
+          "feedback": "O câmbio não informa se o produto chega no prazo."
+        }
+      ],
+      "metrics": [
+        "Tempo de entrega e cobertura de estoque"
+      ],
+      "assumptions": "Cenário fictício, sem previsão de escassez."
+    }
+  ],
+  "ouro-dinheiro-risco-e-protecao": [
+    {
+      "id": "ouro-dinheiro-risco-e-protecao-1",
+      "kind": "visual",
+      "title": "Proteção de quê?",
+      "prompt": "Qual quadro separa os tipos de risco ligados ao ouro?",
+      "options": [
+        {
+          "label": "Colunas para preço, câmbio, custos e prazo de liquidação",
+          "correct": true,
+          "feedback": "A utilidade de uma proteção depende do risco que se quer medir."
+        },
+        {
+          "label": "Uma coluna chamada proteção total",
+          "correct": false,
+          "feedback": "Um nome não demonstra quais riscos são reduzidos ou adicionados."
+        }
+      ],
+      "metrics": [],
+      "assumptions": "Análise educacional sem recomendação de alocação."
+    },
+    {
+      "id": "ouro-dinheiro-risco-e-protecao-2",
+      "kind": "scenario",
+      "title": "Dois retornos para o mesmo ouro",
+      "prompt": "Em uma simulação, o ouro sobe 6% em dólar e o dólar cai 4% frente ao real. Qual é a variação em reais?",
+      "options": [
+        {
+          "label": "+1,76%",
+          "correct": true,
+          "feedback": "1,06×0,96 − 1 = 0,0176."
+        },
+        {
+          "label": "+2% exatos",
+          "correct": false,
+          "feedback": "Subtrair percentuais ignora o efeito combinado das duas bases."
+        }
+      ],
+      "metrics": [
+        "+6% em USD",
+        "−4% no USD/BRL",
+        "+1,76% em BRL"
+      ],
+      "assumptions": "Mesmo período, sem custos, impostos ou spread."
+    },
+    {
+      "id": "ouro-dinheiro-risco-e-protecao-3",
+      "kind": "checkpoint",
+      "title": "Refúgio durante qual janela?",
+      "prompt": "O ouro caiu durante dois dias de alta da volatilidade. Que teste dá mais contexto?",
+      "options": [
+        {
+          "label": "Declarar que nunca protege ou que sempre protege",
+          "correct": false,
+          "feedback": "A série observada não responde a uma afirmação universal."
+        },
+        {
+          "label": "Separar moeda-base, janela de observação e movimentos de juros reais e liquidez",
+          "correct": true,
+          "feedback": "O comportamento em dois dias não garante resultado em todo cenário."
+        }
+      ],
+      "metrics": [
+        "Janelas de 2 dias e período mais longo comparável"
+      ],
+      "assumptions": "Exercício sem aconselhamento financeiro."
+    }
+  ],
+  "o-privilegio-de-nascer-como-o-pais-de-origem-determina-as-oportunidades-e-o-patrimonio-de-uma-populacao": [
+    {
+      "id": "o-privilegio-de-nascer-como-o-pais-de-origem-determina-as-oportunidades-e-o-patrimonio-de-uma-populacao-1",
+      "kind": "visual",
+      "title": "Ponto de partida em camadas",
+      "prompt": "Qual diagrama ajuda a comparar oportunidades sem tratar o lugar de nascimento como destino definitivo?",
+      "options": [
+        {
+          "label": "Escola, transporte, renda inicial e acesso a crédito → diferentes margens para escolher",
+          "correct": true,
+          "feedback": "Mostra caminhos de influência, não um resultado inevitável."
+        },
+        {
+          "label": "País de origem → mesmo futuro para todos",
+          "correct": false,
+          "feedback": "Uma média territorial não prevê trajetórias individuais."
+        }
+      ],
+      "metrics": [],
+      "assumptions": "Economias hipotéticas; sem ranking ou dados reais."
+    },
+    {
+      "id": "o-privilegio-de-nascer-como-o-pais-de-origem-determina-as-oportunidades-e-o-patrimonio-de-uma-populacao-2",
+      "kind": "scenario",
+      "title": "Renda igual, acesso diferente",
+      "prompt": "Ana e Bia têm R$ 2.600 de renda líquida fictícia. Uma gasta R$ 200 por mês no deslocamento, a outra R$ 500. Quanto a segunda gasta a mais em um ano?",
+      "options": [
+        {
+          "label": "R$ 5.400",
+          "correct": false,
+          "feedback": "Não é a diferença entre R$ 2.400 e R$ 6.000 ao ano."
+        },
+        {
+          "label": "R$ 3.600",
+          "correct": true,
+          "feedback": "A diferença mensal de R$ 300 se repete por 12 meses."
+        }
+      ],
+      "metrics": [
+        "A: R$ 2.400 por ano",
+        "B: R$ 6.000 por ano",
+        "Diferença: R$ 3.600 por ano"
+      ],
+      "assumptions": "Gastos constantes; nenhum outro custo considerado."
+    },
+    {
+      "id": "o-privilegio-de-nascer-como-o-pais-de-origem-determina-as-oportunidades-e-o-patrimonio-de-uma-populacao-3",
+      "kind": "checkpoint",
+      "title": "Onde investigar a barreira?",
+      "prompt": "Dois distritos têm rendas médias parecidas e taxas diferentes de conclusão de um curso. Que comparação priorizar?",
+      "options": [
+        {
+          "label": "Separar horários, acesso a transporte, custos e perfil dos inscritos",
+          "correct": true,
+          "feedback": "Permite investigar barreiras sem culpar automaticamente os alunos."
+        },
+        {
+          "label": "Atribuir a diferença à força de vontade",
+          "correct": false,
+          "feedback": "A hipótese ignora condições de acesso e possíveis diferenças de composição."
+        }
+      ],
+      "metrics": [
+        "Taxas por perfil e distância do curso"
+      ],
+      "assumptions": "Caso fictício; associação não estabelece causa."
+    }
+  ],
+  "o-sujeito-e-o-caminho": [
+    {
+      "id": "o-sujeito-e-o-caminho-1",
+      "kind": "visual",
+      "title": "Resultado e capacidade de reconstrução",
+      "prompt": "Qual quadro separa o dinheiro de hoje da capacidade que o gera?",
+      "options": [
+        {
+          "label": "Estoque financeiro em uma coluna; métodos, reputação e relações na outra",
+          "correct": true,
+          "feedback": "Diferencia saldo atual dos recursos que podem ajudar a reconstruí-lo."
+        },
+        {
+          "label": "Uma coluna só com saldo bancário",
+          "correct": false,
+          "feedback": "Descreve um resultado e não o processo que pode sustentá-lo."
+        }
+      ],
+      "metrics": [],
+      "assumptions": "As capacidades não são garantias nem têm preço fixo."
+    },
+    {
+      "id": "o-sujeito-e-o-caminho-2",
+      "kind": "scenario",
+      "title": "O valor do processo repetível",
+      "prompt": "Dois negócios fictícios recebem R$ 12.000 em três meses. A recebe R$ 12.000 uma vez; B recebe R$ 4.000 por mês. Qual seria o caixa no quarto mês se os padrões continuassem, sem nova venda avulsa em A?",
+      "options": [
+        {
+          "label": "R$ 0 em A e R$ 4.000 em B",
+          "correct": true,
+          "feedback": "Totais históricos iguais podem esconder cadências de caixa diferentes."
+        },
+        {
+          "label": "R$ 4.000 para os dois",
+          "correct": false,
+          "feedback": "Transforma a média de A em entrada recorrente sem base."
+        }
+      ],
+      "metrics": [
+        "Mesmo acumulado de R$ 12.000 nos três primeiros meses"
+      ],
+      "assumptions": "Hipótese de continuidade em B; sem custos, impostos ou garantia de cobrança."
+    },
+    {
+      "id": "o-sujeito-e-o-caminho-3",
+      "kind": "checkpoint",
+      "title": "O negócio continua sem o fundador?",
+      "prompt": "Uma empresa passa a depender de uma pessoa para aprovar pedidos e fechar toda venda. Qual é um teste simples de continuidade?",
+      "options": [
+        {
+          "label": "Comparar apenas o lucro do último trimestre",
+          "correct": false,
+          "feedback": "Lucro não mede a capacidade de funcionar durante uma ausência."
+        },
+        {
+          "label": "Documentar o fluxo e simular uma semana em que outra pessoa conduz o processo",
+          "correct": true,
+          "feedback": "Mostra quais tarefas e acessos ainda dependem de uma só pessoa."
+        }
+      ],
+      "metrics": [
+        "Prazo, retrabalho e decisões bloqueadas"
+      ],
+      "assumptions": "Simulação interna fictícia, sem compartilhar credenciais."
+    }
+  ],
+  "paridade-de-risco": [
+    {
+      "id": "paridade-de-risco-1",
+      "kind": "visual",
+      "title": "Fatias de capital, fatias de risco",
+      "prompt": "Imagine dois pratos com aportes iguais, mas um deles oscila muito mais. O que a paridade de risco compara?",
+      "options": [
+        {
+          "label": "A contribuição de cada prato para a oscilação total",
+          "correct": true,
+          "feedback": "É o risco conjunto que orienta os pesos, não o tamanho isolado da fatia."
+        },
+        {
+          "label": "O valor depositado em cada prato",
+          "correct": false,
+          "feedback": "Capital igual não garante contribuições iguais para a volatilidade."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    },
+    {
+      "id": "paridade-de-risco-2",
+      "kind": "scenario",
+      "title": "Quando a correlação é zero",
+      "prompt": "Dois ativos fictícios, sem correlação, têm volatilidades de 10% e 20%. Qual divisão iguala as contribuições à variância?",
+      "options": [
+        {
+          "label": "Metade em cada",
+          "correct": false,
+          "feedback": "Com pesos iguais, o ativo de maior volatilidade contribui quatro vezes mais para a variância."
+        },
+        {
+          "label": "Dois terços no primeiro e um terço no segundo",
+          "correct": true,
+          "feedback": "Cada peso multiplicado pela própria volatilidade resulta em aproximadamente 6,67%; ao quadrado, as parcelas são iguais."
+        }
+      ],
+      "metrics": [
+        "Peso A: 66,67%; peso B: 33,33%."
+      ],
+      "assumptions": "Volatilidades hipotéticas de 10% e 20%, no mesmo período; correlação zero e sem custos."
+    },
+    {
+      "id": "paridade-de-risco-3",
+      "kind": "checkpoint",
+      "title": "A ponte em regime de crise",
+      "prompt": "A estimativa de risco mudou porque os ativos passaram a cair juntos. O que merece nova checagem?",
+      "options": [
+        {
+          "label": "Correlação, liquidez e perdas em cenários adversos",
+          "correct": true,
+          "feedback": "Pesos calibrados para um regime podem deixar de equilibrar o risco em outro."
+        },
+        {
+          "label": "Só a soma dos pesos",
+          "correct": false,
+          "feedback": "Mesmo somando 100%, os riscos compartilhados podem aumentar."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    }
+  ],
+  "india-a-nova-fronteira-do-capital-global": [
+    {
+      "id": "india-a-nova-fronteira-do-capital-global-1",
+      "kind": "visual",
+      "title": "Economia em alta, fundo no vermelho",
+      "prompt": "Num mapa da exposição à Índia, por que o PIB e o preço de um fundo ficam em camadas diferentes?",
+      "options": [
+        {
+          "label": "Porque um fundo copia a taxa de crescimento do PIB",
+          "correct": false,
+          "feedback": "Um índice reúne determinados ativos, não toda a produção do país."
+        },
+        {
+          "label": "Porque atividade econômica, lucros, preço pago e moeda são coisas distintas",
+          "correct": true,
+          "feedback": "O crescimento pode melhorar os negócios sem levar à alta do fundo no mesmo período."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    },
+    {
+      "id": "india-a-nova-fronteira-do-capital-global-2",
+      "kind": "scenario",
+      "title": "Retorno em duas moedas",
+      "prompt": "Num semestre fictício, uma exposição subiu 10% em rupias, mas a rupia perdeu 8% ante a moeda do leitor. Qual o retorno nessa moeda?",
+      "options": [
+        {
+          "label": "+1,2%",
+          "correct": true,
+          "feedback": "O cálculo combina os fatores: 1,10 × 0,92 − 1 = 1,2%."
+        },
+        {
+          "label": "+2%",
+          "correct": false,
+          "feedback": "Somar os percentuais ignora que a variação cambial incide sobre o valor final em rupias."
+        }
+      ],
+      "metrics": [
+        "Moeda local: +10%; efeito cambial: −8%; moeda do leitor: +1,2%."
+      ],
+      "assumptions": "Retorno semestral fictício; sem proteção cambial, taxas, impostos ou dividendos adicionais."
+    },
+    {
+      "id": "india-a-nova-fronteira-do-capital-global-3",
+      "kind": "checkpoint",
+      "title": "Dois rótulos, dois índices",
+      "prompt": "Dois fundos dizem oferecer exposição à Índia. Que informação pode revelar o que de fato muda?",
+      "options": [
+        {
+          "label": "O país no nome",
+          "correct": false,
+          "feedback": "O mesmo rótulo geográfico pode cobrir carteiras bem diferentes."
+        },
+        {
+          "label": "Metodologia do índice, setores, concentração, custos e exposição cambial",
+          "correct": true,
+          "feedback": "O nome do país não revela a composição nem como cada papel entra no índice."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    }
+  ],
+  "o-novo-tabuleiro-global-a-globalizacao-que-tirou-o-poder-das-antigas-elites": [
+    {
+      "id": "o-novo-tabuleiro-global-a-globalizacao-que-tirou-o-poder-das-antigas-elites-1",
+      "kind": "visual",
+      "title": "Geografia da decisão",
+      "prompt": "Uma cadeia produz em um país, licencia tecnologia de outro e vende principalmente em um terceiro. Onde está o poder?",
+      "options": [
+        {
+          "label": "Sempre onde fica a montagem",
+          "correct": false,
+          "feedback": "A montagem é uma camada, mas não mede sozinha poder de negociação."
+        },
+        {
+          "label": "Em diferentes elos; depende de quem controla o que é difícil substituir",
+          "correct": true,
+          "feedback": "É possível controlar a tecnologia ou a distribuição sem sediar a fábrica."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    },
+    {
+      "id": "o-novo-tabuleiro-global-a-globalizacao-que-tirou-o-poder-das-antigas-elites-2",
+      "kind": "scenario",
+      "title": "Duas dependências no mesmo contrato",
+      "prompt": "Uma fabricante fictícia vende 60% da produção a um distribuidor. Ele reduz seus pedidos em 25%, sem compensação. Quanto caem os pedidos totais?",
+      "options": [
+        {
+          "label": "15%",
+          "correct": true,
+          "feedback": "A queda atinge apenas 60% da base: 0,60 × 0,25 = 15%."
+        },
+        {
+          "label": "25%",
+          "correct": false,
+          "feedback": "Esse percentual é a queda dos pedidos do distribuidor, não da carteira toda."
+        }
+      ],
+      "metrics": [
+        "Distribuidor: 60 de 100; volume perdido: 15; novo volume: 85."
+      ],
+      "assumptions": "Volume inicial normalizado em 100; demais canais estáveis."
+    },
+    {
+      "id": "o-novo-tabuleiro-global-a-globalizacao-que-tirou-o-poder-das-antigas-elites-3",
+      "kind": "checkpoint",
+      "title": "Centralizar a contingência?",
+      "prompt": "Um novo centro comercial parece atraente, mas divide o mesmo fornecedor crítico do original. Que pergunta decide se há diversificação real?",
+      "options": [
+        {
+          "label": "Os centros têm nomes e países diferentes?",
+          "correct": false,
+          "feedback": "Mudar o endereço não resolve a dependência do mesmo elo."
+        },
+        {
+          "label": "Existe um fornecedor substituto já apto a atender os dois mercados?",
+          "correct": true,
+          "feedback": "Distribuição em dois lugares não elimina o gargalo comum na origem."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    }
+  ],
+  "o-legado-nao-e-apenas-dinheiro": [
+    {
+      "id": "o-legado-nao-e-apenas-dinheiro-1",
+      "kind": "visual",
+      "title": "A gaveta que ninguém sabe abrir",
+      "prompt": "A família tem documentos em várias pastas. Qual desenho representa melhor um legado utilizável?",
+      "options": [
+        {
+          "label": "Um mapa de ativos, responsáveis e orientações verificadas",
+          "correct": true,
+          "feedback": "A organização torna o patrimônio compreensível sem depender da memória de uma pessoa."
+        },
+        {
+          "label": "Uma lista com o valor total",
+          "correct": false,
+          "feedback": "O número não mostra compromissos, acessos nem responsabilidades."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    },
+    {
+      "id": "o-legado-nao-e-apenas-dinheiro-2",
+      "kind": "scenario",
+      "title": "O orçamento da transição",
+      "prompt": "Uma família fictícia separa R$ 36 mil para despesas de R$ 4,5 mil mensais, sem outras entradas. Por quantos meses o valor basta?",
+      "options": [
+        {
+          "label": "12 meses",
+          "correct": false,
+          "feedback": "Em um ano, as despesas somariam R$ 54 mil."
+        },
+        {
+          "label": "8 meses",
+          "correct": true,
+          "feedback": "R$ 36 mil divididos por R$ 4,5 mil por mês cobrem oito meses completos."
+        }
+      ],
+      "metrics": [
+        "Caixa: R$ 36 mil; custo mensal: R$ 4,5 mil; cobertura: 8 meses."
+      ],
+      "assumptions": "Despesas constantes e sem rendimentos, inflação ou gastos extra."
+    },
+    {
+      "id": "o-legado-nao-e-apenas-dinheiro-3",
+      "kind": "checkpoint",
+      "title": "Ensaio de continuidade",
+      "prompt": "A sucessora conhece os nomes dos ativos, mas não o motivo das decisões. Qual é o próximo teste?",
+      "options": [
+        {
+          "label": "Pedir que explique uma decisão antiga e diga quando a revisaria",
+          "correct": true,
+          "feedback": "Assim a família verifica se o conhecimento foi transmitido e onde faltam critérios."
+        },
+        {
+          "label": "Pedir que recite os saldos",
+          "correct": false,
+          "feedback": "Memorizar valores não ensina como agir diante de uma mudança."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    }
+  ],
+  "forex-o-mercado-das-moedas-e-a-disputa-invisivel-entre-economias": [
+    {
+      "id": "forex-o-mercado-das-moedas-e-a-disputa-invisivel-entre-economias-1",
+      "kind": "visual",
+      "title": "Uma cotação sempre tem duas pontas",
+      "prompt": "Quando EUR/USD passa de 1,10 para 1,12, o que mudou na cotação?",
+      "options": [
+        {
+          "label": "Um dólar passou de € 1,10 a € 1,12",
+          "correct": false,
+          "feedback": "Isso inverteria as moedas do par."
+        },
+        {
+          "label": "Um euro passou de US$ 1,10 a US$ 1,12",
+          "correct": true,
+          "feedback": "A primeira moeda é a base; a segunda dá o preço por unidade da base."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    },
+    {
+      "id": "forex-o-mercado-das-moedas-e-a-disputa-invisivel-entre-economias-2",
+      "kind": "scenario",
+      "title": "A mesma fatura, outro câmbio",
+      "prompt": "Uma importadora fictícia deve US$ 10 mil. O dólar sobe de R$ 5,00 para R$ 5,30 até a data do pagamento. Qual a diferença em reais?",
+      "options": [
+        {
+          "label": "R$ 3 mil a mais",
+          "correct": true,
+          "feedback": "US$ 10 mil × R$ 0,30 = R$ 3 mil adicionais."
+        },
+        {
+          "label": "R$ 300 a mais",
+          "correct": false,
+          "feedback": "A diferença de R$ 0,30 precisa ser aplicada aos US$ 10 mil, não a mil."
+        }
+      ],
+      "metrics": [
+        "Custo inicial: R$ 50 mil; custo final: R$ 53 mil."
+      ],
+      "assumptions": "Mesma fatura; sem hedge, impostos ou spread."
+    },
+    {
+      "id": "forex-o-mercado-das-moedas-e-a-disputa-invisivel-entre-economias-3",
+      "kind": "checkpoint",
+      "title": "Juros subiram, moeda caiu",
+      "prompt": "Num cenário fictício, houve alta de juros, mas a moeda se desvalorizou. O que examinar antes de explicar o movimento?",
+      "options": [
+        {
+          "label": "Só a variação da taxa local",
+          "correct": false,
+          "feedback": "A decisão sozinha não prova a causa do movimento."
+        },
+        {
+          "label": "O que já estava no preço, a mensagem posterior e a situação da outra moeda",
+          "correct": true,
+          "feedback": "Câmbio é relativo e o mercado pode reagir à surpresa, não ao nível isolado dos juros."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    }
+  ],
+  "metropoles-mudam-o-jogo-nao": [
+    {
+      "id": "metropoles-mudam-o-jogo-nao-1",
+      "kind": "visual",
+      "title": "Mesmo salário, jornadas diferentes",
+      "prompt": "Compare duas cidades fictícias. O que deve aparecer no mapa econômico de quem pensa em mudar?",
+      "options": [
+        {
+          "label": "Tempo de deslocamento, renda líquida e custo básico",
+          "correct": true,
+          "feedback": "A cidade altera tanto o orçamento quanto as horas livres."
+        },
+        {
+          "label": "Somente o salário estampado na vaga",
+          "correct": false,
+          "feedback": "Ele não mostra nem custos nem o esforço de manter a rotina."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    },
+    {
+      "id": "metropoles-mudam-o-jogo-nao-2",
+      "kind": "scenario",
+      "title": "A cidade da renda maior",
+      "prompt": "Na cidade A, a renda líquida é R$ 5.000 e gastos essenciais são R$ 3.800; na B, são R$ 6.000 e R$ 5.000. Onde sobra mais por mês?",
+      "options": [
+        {
+          "label": "B: R$ 1.000 a mais",
+          "correct": false,
+          "feedback": "Esse é o aumento de renda, não de excedente."
+        },
+        {
+          "label": "A: R$ 1.200 contra R$ 1.000",
+          "correct": true,
+          "feedback": "Mesmo com renda menor, o custo básico deixa R$ 200 a mais no mês."
+        }
+      ],
+      "metrics": [
+        "Excedente A: R$ 1.200; B: R$ 1.000."
+      ],
+      "assumptions": "Cidades fictícias; valores mensais, demais custos iguais ou ignorados."
+    },
+    {
+      "id": "metropoles-mudam-o-jogo-nao-3",
+      "kind": "checkpoint",
+      "title": "Qual mobilidade você busca?",
+      "prompt": "A segunda cidade tem renda parecida, mas oferece acesso a uma rede profissional muito melhor. Qual pergunta ajuda a decidir?",
+      "options": [
+        {
+          "label": "Quanto tempo e dinheiro consigo dedicar a essa rede sem comprometer meu caixa?",
+          "correct": true,
+          "feedback": "A oportunidade profissional pode importar mesmo sem aumento inicial de renda."
+        },
+        {
+          "label": "Se o salário não muda, a cidade é indiferente?",
+          "correct": false,
+          "feedback": "Rede, formação e tempo disponível podem mudar oportunidades futuras."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    }
+  ],
+  "carteira-de-protecao-como-construir-um-patrimonio-preparado-para-diferentes-cenarios-economicos": [
+    {
+      "id": "carteira-de-protecao-como-construir-um-patrimonio-preparado-para-diferentes-cenarios-economicos-1",
+      "kind": "visual",
+      "title": "A mesma rachadura em três ativos",
+      "prompt": "Uma carteira tem três fundos distintos, todos muito sensíveis à mesma alta de juros. Qual o risco menos óbvio?",
+      "options": [
+        {
+          "label": "Não há risco em comum, porque os fundos são diferentes",
+          "correct": false,
+          "feedback": "Produtos diferentes podem ter a mesma exposição econômica."
+        },
+        {
+          "label": "Os fundos podem sofrer perdas juntas",
+          "correct": true,
+          "feedback": "A diversidade de nomes não basta quando o fator que move os preços é compartilhado."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    },
+    {
+      "id": "carteira-de-protecao-como-construir-um-patrimonio-preparado-para-diferentes-cenarios-economicos-2",
+      "kind": "scenario",
+      "title": "Teste de caixa com desconto",
+      "prompt": "Há R$ 60 mil em caixa e R$ 100 mil em ativos negociáveis. Num estresse, vender o ativo rende 80% do valor e uma conta imediata é de R$ 120 mil. Quanto sobra após vender tudo e pagar?",
+      "options": [
+        {
+          "label": "R$ 20 mil",
+          "correct": true,
+          "feedback": "Caixa de R$ 60 mil mais venda por R$ 80 mil, menos R$ 120 mil."
+        },
+        {
+          "label": "R$ 40 mil",
+          "correct": false,
+          "feedback": "Esse saldo supõe uma venda pelo valor anterior ao estresse."
+        }
+      ],
+      "metrics": [
+        "Disponível: R$ 140 mil; obrigação: R$ 120 mil; sobra: R$ 20 mil."
+      ],
+      "assumptions": "Simulação sem encargos e com liquidação no mesmo dia."
+    },
+    {
+      "id": "carteira-de-protecao-como-construir-um-patrimonio-preparado-para-diferentes-cenarios-economicos-3",
+      "kind": "checkpoint",
+      "title": "Proteção com data certa",
+      "prompt": "Uma reserva de curto prazo cobre um gasto que não pode atrasar. O que verificar além da perda estimada?",
+      "options": [
+        {
+          "label": "Só a oscilação no gráfico",
+          "correct": false,
+          "feedback": "Volatilidade baixa não elimina risco de liquidez ou contraparte."
+        },
+        {
+          "label": "Prazo de resgate, moeda e contraparte",
+          "correct": true,
+          "feedback": "Uma proteção de preço não garante disponibilidade na data, na moeda ou no lugar necessários."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    }
+  ],
+  "a-guerra-pelo-controle-da-asia": [
+    {
+      "id": "a-guerra-pelo-controle-da-asia-1",
+      "kind": "visual",
+      "title": "Capacidade não é substituição",
+      "prompt": "Duas fábricas conseguem fabricar semicondutores, mas apenas uma passou no teste exigido pelo cliente. Qual camada precisa aparecer no mapa?",
+      "options": [
+        {
+          "label": "A homologação do fornecedor",
+          "correct": true,
+          "feedback": "Capacidade física e capacidade comercial disponível são coisas distintas."
+        },
+        {
+          "label": "Só o número de fábricas",
+          "correct": false,
+          "feedback": "Um substituto não homologado pode não atender a demanda no prazo."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    },
+    {
+      "id": "a-guerra-pelo-controle-da-asia-2",
+      "kind": "scenario",
+      "title": "A remessa desviada",
+      "prompt": "Em uma cadeia asiática fictícia, um trajeto alternativo adiciona 4 dias a um transporte de 12 dias. O estoque na chegada cobre apenas 2 dias de atraso. Qual lacuna resta?",
+      "options": [
+        {
+          "label": "4 dias",
+          "correct": false,
+          "feedback": "Esse é o atraso total, sem descontar a margem de estoque."
+        },
+        {
+          "label": "2 dias",
+          "correct": true,
+          "feedback": "Os dois primeiros dias de atraso consomem a margem; ainda restam dois dias sem cobertura."
+        }
+      ],
+      "metrics": [
+        "Trajeto normal: 12 dias; novo: 16; falta de cobertura: 2."
+      ],
+      "assumptions": "Demanda constante, sem reposição e atraso contado acima do trajeto normal."
+    },
+    {
+      "id": "a-guerra-pelo-controle-da-asia-3",
+      "kind": "checkpoint",
+      "title": "Fornecedor novo ou o mesmo gargalo?",
+      "prompt": "Um fornecedor de outro país propõe atender o mesmo produto. O que verificar antes de chamá-lo de redundância?",
+      "options": [
+        {
+          "label": "Se usa a mesma matéria-prima crítica, a mesma etapa de fabricação ou o mesmo porto",
+          "correct": true,
+          "feedback": "Um elo compartilhado pode manter o risco mesmo mudando o país da compra."
+        },
+        {
+          "label": "A distância entre as capitais",
+          "correct": false,
+          "feedback": "Distância entre sedes não mostra como a operação funciona."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    }
+  ],
+  "psicologia-do-operador-o-mercado-nao-e-o-unico-risco-que-voce-precisa-aprender-a-controlar": [
+    {
+      "id": "psicologia-do-operador-o-mercado-nao-e-o-unico-risco-que-voce-precisa-aprender-a-controlar-1",
+      "kind": "visual",
+      "title": "Mercado, método e impulso",
+      "prompt": "Depois de perder, um operador dobra a próxima exposição sem mudar a tese. O que a imagem do diário deve separar?",
+      "options": [
+        {
+          "label": "Operações certo ou errado, só pelo saldo final",
+          "correct": false,
+          "feedback": "O saldo não mostra se o operador seguiu o método."
+        },
+        {
+          "label": "Hipótese de mercado e reação emocional à perda",
+          "correct": true,
+          "feedback": "Uma mudança de tamanho sem critério pode ser um desvio mesmo quando termina em ganho."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    },
+    {
+      "id": "psicologia-do-operador-o-mercado-nao-e-o-unico-risco-que-voce-precisa-aprender-a-controlar-2",
+      "kind": "scenario",
+      "title": "A regra do simulador",
+      "prompt": "Num simulador, quatro decisões seguiram o plano e três foram lucrativas. Outras quatro fugiram do plano e duas foram lucrativas. Qual foi a taxa de aderência?",
+      "options": [
+        {
+          "label": "50%",
+          "correct": true,
+          "feedback": "Quatro das oito decisões seguiram o plano, independentemente do resultado."
+        },
+        {
+          "label": "62,5%",
+          "correct": false,
+          "feedback": "Cinco das oito foram lucrativas; isso mede outra coisa."
+        }
+      ],
+      "metrics": [
+        "Aderência: 4/8; lucrativas: 5/8."
+      ],
+      "assumptions": "Amostra fictícia de oito decisões, sem inferência sobre desempenho futuro."
+    },
+    {
+      "id": "psicologia-do-operador-o-mercado-nao-e-o-unico-risco-que-voce-precisa-aprender-a-controlar-3",
+      "kind": "checkpoint",
+      "title": "A pausa tem endereço",
+      "prompt": "O operador nota que acelera sempre após duas perdas. O que transformar em teste no simulador?",
+      "options": [
+        {
+          "label": "A obrigação de recuperar o saldo antes de parar",
+          "correct": false,
+          "feedback": "Isso subordina a próxima decisão a um resultado passado."
+        },
+        {
+          "label": "Um gatilho objetivo de pausa com registro dos desvios posteriores",
+          "correct": true,
+          "feedback": "Assim é possível avaliar se uma barreira operacional ajuda a reduzir decisões impulsivas."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    }
+  ],
+  "japao-a-geopolitica-da-sobrevivencia-energia-poder-e-o-desafio-de-uma-nacao-que-envelhece": [
+    {
+      "id": "japao-a-geopolitica-da-sobrevivencia-energia-poder-e-o-desafio-de-uma-nacao-que-envelhece-1",
+      "kind": "visual",
+      "title": "Energia da chegada à fábrica",
+      "prompt": "Um mapa de importação de energia mostra fornecedor, porto e uso industrial. O que acrescentar para explicar resiliência?",
+      "options": [
+        {
+          "label": "Estoque, possibilidade de troca e tempo de reposição",
+          "correct": true,
+          "feedback": "A dependência não se mede só em distância, mas na capacidade de manter o abastecimento."
+        },
+        {
+          "label": "Apenas o preço no ponto de partida",
+          "correct": false,
+          "feedback": "Preço não informa quanto dura uma interrupção nem o custo de substituir a fonte."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    },
+    {
+      "id": "japao-a-geopolitica-da-sobrevivencia-energia-poder-e-o-desafio-de-uma-nacao-que-envelhece-2",
+      "kind": "scenario",
+      "title": "Turnos e produtividade",
+      "prompt": "Uma unidade fictícia produz 1.000 peças com 100 pessoas. Num novo turno, há 90 pessoas e a produção por pessoa sobe de 10 para 11. Qual é a nova produção?",
+      "options": [
+        {
+          "label": "1.100 peças",
+          "correct": false,
+          "feedback": "Isso exigiria manter a equipe inicial de 100 pessoas."
+        },
+        {
+          "label": "990 peças",
+          "correct": true,
+          "feedback": "90 × 11 = 990: a produtividade melhorou, mas não compensou totalmente a redução da equipe."
+        }
+      ],
+      "metrics": [
+        "Equipe: −10%; produtividade individual: +10%; produção: −1%."
+      ],
+      "assumptions": "Mesmo período, qualidade e horas por pessoa; exemplo fictício."
+    },
+    {
+      "id": "japao-a-geopolitica-da-sobrevivencia-energia-poder-e-o-desafio-de-uma-nacao-que-envelhece-3",
+      "kind": "checkpoint",
+      "title": "Automação sob restrição",
+      "prompt": "Uma indústria prevê menos trabalhadores disponíveis e energia mais volátil. Que informação testa melhor um projeto automatizado?",
+      "options": [
+        {
+          "label": "Horas de operação, exigência de energia, manutenção e equipe de suporte",
+          "correct": true,
+          "feedback": "Automação pode aliviar um gargalo e aumentar outro, por isso os cenários precisam ser testados juntos."
+        },
+        {
+          "label": "Somente quantos postos de trabalho seriam substituídos",
+          "correct": false,
+          "feedback": "Esse dado não mede custo total nem continuidade da produção."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    }
+  ],
+  "renda-o-motor-do-capital": [
+    {
+      "id": "renda-o-motor-do-capital-1",
+      "kind": "visual",
+      "title": "Do pagamento ao patrimônio",
+      "prompt": "Em um fluxograma, qual sequência conecta salário ao capital acumulado?",
+      "options": [
+        {
+          "label": "Salário bruto → rendimento → patrimônio automático",
+          "correct": false,
+          "feedback": "Despesas, dívidas e outras obrigações mudam o excedente."
+        },
+        {
+          "label": "Renda líquida → excedente → acumulação→ patrimônio",
+          "correct": true,
+          "feedback": "Há diferença entre entrada, o que sobra e o estoque que cresce ou diminui."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    },
+    {
+      "id": "renda-o-motor-do-capital-2",
+      "kind": "scenario",
+      "title": "O reajuste que não virou excedente",
+      "prompt": "Sua personagem ganhava R$ 4.000 líquidos e gastava R$ 3.400 por mês. A renda subiu R$ 300 e os gastos cresceram R$ 350. O que mudou na sobra?",
+      "options": [
+        {
+          "label": "Caiu R$ 50",
+          "correct": true,
+          "feedback": "Passou de R$ 600 para R$ 550 por mês."
+        },
+        {
+          "label": "Subiu R$ 300",
+          "correct": false,
+          "feedback": "O reajuste da renda precisa ser comparado à mudança das despesas."
+        }
+      ],
+      "metrics": [
+        "Sobra antes: R$ 600; depois: R$ 550."
+      ],
+      "assumptions": "Valores mensais, fictícios e sem outras entradas ou saídas."
+    },
+    {
+      "id": "renda-o-motor-do-capital-3",
+      "kind": "checkpoint",
+      "title": "Capital comprometido",
+      "prompt": "Uma família tem meses de renda variável e quer transformar sobra ocasional em capital. Qual pergunta organiza o primeiro diagnóstico?",
+      "options": [
+        {
+          "label": "Qual foi o maior salário do ano?",
+          "correct": false,
+          "feedback": "O pico é uma informação isolada; não mostra o dinheiro comprometido."
+        },
+        {
+          "label": "Quanto sobra inclusive nos meses fracos e quanto já tem destino obrigatório?",
+          "correct": true,
+          "feedback": "O histórico do caixa ajuda a separar excedente real de um mês excepcional."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    }
+  ],
+  "os-3-i-ira-india-e-indonesia-as-tres-forcas-que-podem-redesenhar-a-economia-global": [
+    {
+      "id": "os-3-i-ira-india-e-indonesia-as-tres-forcas-que-podem-redesenhar-a-economia-global-1",
+      "kind": "visual",
+      "title": "Três recursos, três gargalos",
+      "prompt": "Imagine três painéis: fluxo de energia, mercado consumidor e processamento mineral. O que comparar?",
+      "options": [
+        {
+          "label": "Qual etapa de cada cadeia controla valor e qual depende de um elo externo",
+          "correct": true,
+          "feedback": "Recursos, escala de demanda e industrialização criam oportunidades e dependências distintas."
+        },
+        {
+          "label": "Somar tudo num ranking único",
+          "correct": false,
+          "feedback": "Um ranking genérico mistura mecanismos econômicos diferentes."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    },
+    {
+      "id": "os-3-i-ira-india-e-indonesia-as-tres-forcas-que-podem-redesenhar-a-economia-global-2",
+      "kind": "scenario",
+      "title": "Mais valor por tonelada?",
+      "prompt": "Uma operação fictícia vende 100 toneladas brutas a US$ 500 por tonelada. Processar as mesmas 100 toneladas custaria US$ 25 mil e renderia US$ 80 mil em vendas. Qual a diferença antes dos demais custos?",
+      "options": [
+        {
+          "label": "US$ 30 mil a mais líquidos",
+          "correct": false,
+          "feedback": "US$ 30 mil é a diferença de receita; ainda resta deduzir o processamento."
+        },
+        {
+          "label": "US$ 5 mil a mais após o custo adicional",
+          "correct": true,
+          "feedback": "US$ 80 mil − US$ 25 mil = US$ 55 mil, contra US$ 50 mil da venda bruta."
+        }
+      ],
+      "metrics": [
+        "Venda bruta: US$ 50 mil; processado menos custo adicional: US$ 55 mil."
+      ],
+      "assumptions": "Exemplo fictício, sem recuperar outros custos, impostos, perdas ou investimentos fixos."
+    },
+    {
+      "id": "os-3-i-ira-india-e-indonesia-as-tres-forcas-que-podem-redesenhar-a-economia-global-3",
+      "kind": "checkpoint",
+      "title": "O choque não percorre a mesma rota",
+      "prompt": "Um frete internacional mais caro afeta energia, consumo e minerais. O que verificar em cada país?",
+      "options": [
+        {
+          "label": "Se o país compra ou vende o insumo, quem paga o frete e quanto pode substituir",
+          "correct": true,
+          "feedback": "O mesmo choque econômico pode ter efeitos distintos em uma importação e numa exportação."
+        },
+        {
+          "label": "Aplicar o mesmo percentual ao PIB dos três",
+          "correct": false,
+          "feedback": "A variação de custo do frete não se traduz diretamente em variação do PIB."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    }
+  ],
+  "o-capital-institucional": [
+    {
+      "id": "o-capital-institucional-1",
+      "kind": "visual",
+      "title": "Balanços com relógios próprios",
+      "prompt": "Um fundo de pensão e um fundo de liquidez têm o mesmo patrimônio. O que deveria aparecer em destaque no diagrama?",
+      "options": [
+        {
+          "label": "Só o total sob gestão",
+          "correct": false,
+          "feedback": "O volume não revela o prazo dos passivos nem as restrições do gestor."
+        },
+        {
+          "label": "Quando e em que condições o dinheiro pode precisar sair",
+          "correct": true,
+          "feedback": "Mandatos e compromissos criam horizontes diferentes mesmo com o mesmo tamanho de carteira."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    },
+    {
+      "id": "o-capital-institucional-2",
+      "kind": "scenario",
+      "title": "O vencimento chega primeiro",
+      "prompt": "Um fundo fictício estima resgates de R$ 12 milhões em sete dias. Tem R$ 8 milhões líquidos hoje e papéis de R$ 6 milhões que vencem em dez dias, sem venda antecipada. Qual é a falta na primeira semana?",
+      "options": [
+        {
+          "label": "R$ 4 milhões",
+          "correct": true,
+          "feedback": "A liquidez no prazo é de R$ 8 milhões, abaixo dos R$ 12 milhões estimados."
+        },
+        {
+          "label": "Não há falta, pois o total é R$ 14 milhões",
+          "correct": false,
+          "feedback": "Os R$ 6 milhões não estão disponíveis na semana da obrigação."
+        }
+      ],
+      "metrics": [
+        "Resgates estimados: R$ 12 mi; disponível em 7 dias: R$ 8 mi; diferença: R$ 4 mi."
+      ],
+      "assumptions": "Valores fictícios; sem novas entradas e sem venda antecipada dos papéis."
+    },
+    {
+      "id": "o-capital-institucional-3",
+      "kind": "checkpoint",
+      "title": "A oportunidade cabe no mandato?",
+      "prompt": "O retorno projetado de um ativo parece alto, mas a exposição conflita com um limite do mandato. Qual é o checkpoint?",
+      "options": [
+        {
+          "label": "Compensar com a rentabilidade esperada",
+          "correct": false,
+          "feedback": "Uma projeção não substitui a autorização formal."
+        },
+        {
+          "label": "Confirmar a elegibilidade, os limites e as aprovações antes de executar",
+          "correct": true,
+          "feedback": "O mandato delimita o que pode ser feito com recursos de terceiros."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    }
+  ],
+  "bancos-fundos-e-gestores": [
+    {
+      "id": "bancos-fundos-e-gestores-1",
+      "kind": "visual",
+      "title": "Quem faz o quê?",
+      "prompt": "Um investidor compra uma cota por uma plataforma. Quem escolhe os ativos da carteira?",
+      "options": [
+        {
+          "label": "O gestor, dentro das regras e objetivos previstos para o fundo",
+          "correct": true,
+          "feedback": "A distribuição da cota é um papel diferente da administração das alocações."
+        },
+        {
+          "label": "Sempre a plataforma que recebeu a ordem",
+          "correct": false,
+          "feedback": "A plataforma pode distribuir a cota sem escolher os ativos."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    },
+    {
+      "id": "bancos-fundos-e-gestores-2",
+      "kind": "scenario",
+      "title": "A cota não é o saldo do banco",
+      "prompt": "Um fundo fictício tem ativos de R$ 1,2 milhão, obrigações de R$ 120 mil e 100 mil cotas. Qual é seu valor patrimonial por cota?",
+      "options": [
+        {
+          "label": "R$ 12,00",
+          "correct": false,
+          "feedback": "Esse resultado ignora as obrigações do fundo."
+        },
+        {
+          "label": "R$ 10,80",
+          "correct": true,
+          "feedback": "O patrimônio líquido é R$ 1,08 milhão; dividido por 100 mil cotas, dá R$ 10,80."
+        }
+      ],
+      "metrics": [
+        "Ativos: R$ 1,2 mi; obrigações: R$ 120 mil; valor por cota: R$ 10,80."
+      ],
+      "assumptions": "Balanço simplificado em data única; todas as cotas têm direitos iguais."
+    },
+    {
+      "id": "bancos-fundos-e-gestores-3",
+      "kind": "checkpoint",
+      "title": "Onde procurar a resposta?",
+      "prompt": "Um cotista quer entender por que a carteira está concentrada. Qual é o ponto de partida?",
+      "options": [
+        {
+          "label": "Política de investimento e composição da carteira definida pelo gestor",
+          "correct": true,
+          "feedback": "Assim é possível separar o que o fundo pode fazer da posição que realmente assumiu."
+        },
+        {
+          "label": "O extrato do banco onde adquiriu as cotas",
+          "correct": false,
+          "feedback": "O extrato informa sua posição no fundo, mas não explica os ativos da carteira."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    }
+  ],
+  "us30-e-uspx500-para-onde-vai": [
+    {
+      "id": "us30-e-uspx500-para-onde-vai-1",
+      "kind": "visual",
+      "title": "O índice não é uma votação",
+      "prompt": "A maioria das ações de um índice sobe, mas o índice cai. Onde está a explicação visual?",
+      "options": [
+        {
+          "label": "No número de empresas que fecharam no positivo",
+          "correct": false,
+          "feedback": "A contagem mede amplitude, não o retorno ponderado."
+        },
+        {
+          "label": "Nos pesos: poucas quedas em componentes relevantes podem pesar mais",
+          "correct": true,
+          "feedback": "O nível do índice reflete a metodologia e os pesos, não uma contagem de altas."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    },
+    {
+      "id": "us30-e-uspx500-para-onde-vai-2",
+      "kind": "scenario",
+      "title": "Mesmo dia, reação diferente",
+      "prompt": "Em dois índices fictícios, um grupo que caiu 5% pesa 30% no A e 10% no B. Demais ativos ficam estáveis. Qual a contribuição do grupo?",
+      "options": [
+        {
+          "label": "−1,5 ponto percentual no A e −0,5 no B",
+          "correct": true,
+          "feedback": "Multiplique o retorno do grupo pelo seu peso inicial em cada índice."
+        },
+        {
+          "label": "−5 pontos percentuais em ambos",
+          "correct": false,
+          "feedback": "Essa é a queda do grupo, não seu impacto em cada índice."
+        }
+      ],
+      "metrics": [
+        "Contribuição A: −1,5 p.p.; B: −0,5 p.p."
+      ],
+      "assumptions": "Mesmo pregão, base em USD; sem efeito de moeda, dividendos ou composição intradiária. Não representa a composição de US30 ou USPX500."
+    },
+    {
+      "id": "us30-e-uspx500-para-onde-vai-3",
+      "kind": "checkpoint",
+      "title": "Antes de chamar de virada",
+      "prompt": "Num pregão fictício, um índice recupera enquanto o outro continua em queda. O que revisar?",
+      "options": [
+        {
+          "label": "Escolher a direção pelo índice que mexeu primeiro",
+          "correct": false,
+          "feedback": "A ordem dos movimentos não estabelece causa nem garante repetição."
+        },
+        {
+          "label": "Pesos, amplitude, concentração, período e definição do instrumento",
+          "correct": true,
+          "feedback": "Um movimento relativo não é por si só previsão e tickers semelhantes podem ter características diferentes."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    }
+  ],
+  "analise-us30-ichimoku-para-onde-ira-o-indice-americano": [
+    {
+      "id": "analise-us30-ichimoku-para-onde-ira-o-indice-americano-1",
+      "kind": "visual",
+      "title": "Quatro lentes para o mesmo índice",
+      "prompt": "Em um gráfico fictício do US30, o preço está dentro da nuvem e a Tenkan sobe. Qual anotação separa posição de ritmo?",
+      "options": [
+        {
+          "label": "Preço dentro da nuvem; linha de curto prazo subindo",
+          "correct": true,
+          "feedback": "Uma leitura descreve a posição; a outra, o ritmo recente. Elas não precisam apontar para a mesma hipótese."
+        },
+        {
+          "label": "A Tenkan subiu, então o preço já saiu da nuvem",
+          "correct": false,
+          "feedback": "A inclinação da linha não altera por si só a localização do preço."
+        }
+      ],
+      "metrics": [
+        "Posição do preço e inclinação da Tenkan"
+      ],
+      "assumptions": "Gráfico inteiramente fictício; sem data, preço real ou sinal."
+    },
+    {
+      "id": "analise-us30-ichimoku-para-onde-ira-o-indice-americano-2",
+      "kind": "scenario",
+      "title": "O equilíbrio da janela",
+      "prompt": "A maior máxima de uma janela fictícia é de 39.800 pontos e a menor mínima é de 39.200. Qual ponto médio pode representar a Kijun da janela?",
+      "options": [
+        {
+          "label": "39.600 pontos",
+          "correct": false,
+          "feedback": "A Kijun não dá peso maior à máxima nem usa a última cotação para esse cálculo."
+        },
+        {
+          "label": "39.500 pontos",
+          "correct": true,
+          "feedback": "Somando os extremos e dividindo por dois: (39.800 + 39.200) ÷ 2 = 39.500."
+        }
+      ],
+      "metrics": [
+        "Ponto médio dos extremos"
+      ],
+      "assumptions": "Recorte didático de máximas e mínimas; não representa a cotação do US30."
+    },
+    {
+      "id": "analise-us30-ichimoku-para-onde-ira-o-indice-americano-3",
+      "kind": "checkpoint",
+      "title": "A hipótese precisa sobreviver ao próximo teste",
+      "prompt": "No gráfico fictício, o preço passa acima de uma zona em um candle, mas fecha de volta dentro dela. Qual conclusão respeita o que foi observado?",
+      "options": [
+        {
+          "label": "Houve passagem intraperíodo, mas não fechamento fora da zona",
+          "correct": true,
+          "feedback": "A distinção evita tratar um movimento momentâneo como condição já confirmada."
+        },
+        {
+          "label": "O rompimento foi confirmado porque a máxima cruzou a zona",
+          "correct": false,
+          "feedback": "A máxima confirma a passagem, não o fechamento. São critérios diferentes."
+        }
+      ],
+      "metrics": [
+        "Fechamento dentro ou fora da zona"
+      ],
+      "assumptions": "Zona fictícia; critério ilustrativo, sem ordem ou previsão."
+    }
+  ],
+  "quem-controla-a-energia-controla-a-inteligencia-artificial": [
+    {
+      "id": "quem-controla-a-energia-controla-a-inteligencia-artificial-1",
+      "kind": "visual",
+      "title": "Da tomada ao modelo",
+      "prompt": "Um centro de dados dispõe de servidores e conexão, mas a infraestrutura elétrica não sustenta todos em carga máxima. Onde está o gargalo do cenário?",
+      "options": [
+        {
+          "label": "Na quantidade de dados de treinamento",
+          "correct": false,
+          "feedback": "O enunciado aponta uma limitação elétrica; não traz informação sobre dados de treinamento."
+        },
+        {
+          "label": "Na potência elétrica disponível",
+          "correct": true,
+          "feedback": "A capacidade de instalar máquinas não equivale à capacidade de operá-las simultaneamente."
+        }
+      ],
+      "metrics": [
+        "Capacidade disponível frente à carga simultânea"
+      ],
+      "assumptions": "Centro de dados fictício; sem números de empresas ou países."
+    },
+    {
+      "id": "quem-controla-a-energia-controla-a-inteligencia-artificial-2",
+      "kind": "scenario",
+      "title": "Potência não é consumo acumulado",
+      "prompt": "Sala de computação fictícia usa, em média, 4 MW durante 6 horas, com uma média constante. Quanta energia consumiu, sem incluir outros equipamentos?",
+      "options": [
+        {
+          "label": "24 MWh",
+          "correct": true,
+          "feedback": "Energia é potência multiplicada pelo tempo: 4 MW × 6 h = 24 MWh."
+        },
+        {
+          "label": "24 MW",
+          "correct": false,
+          "feedback": "MW mede potência instantânea ou média; a quantidade acumulada leva o tempo na unidade."
+        }
+      ],
+      "metrics": [
+        "Energia em MWh"
+      ],
+      "assumptions": "Carga média dada; exclui resfriamento e demais consumos."
+    },
+    {
+      "id": "quem-controla-a-energia-controla-a-inteligencia-artificial-3",
+      "kind": "checkpoint",
+      "title": "Energia anual contratada, capacidade horária incerta",
+      "prompt": "Dois locais hipotéticos têm o mesmo custo anual de energia. Em um deles não está claro se a rede suporta os picos do projeto. Que dado decide esta comparação específica?",
+      "options": [
+        {
+          "label": "Somente o pagamento anual",
+          "correct": false,
+          "feedback": "A despesa anual não informa em que horas o local terá capacidade suficiente."
+        },
+        {
+          "label": "Potência firme nos horários de maior carga",
+          "correct": true,
+          "feedback": "O total anual pode ser igual e ainda assim esconder diferenças em horários críticos."
+        }
+      ],
+      "metrics": [
+        "Potência firme frente ao pico de demanda"
+      ],
+      "assumptions": "Comparação didática; não avalia local ou contrato real."
+    }
+  ],
+  "chfjpy-alvo-em-187886-185350": [
+    {
+      "id": "chfjpy-alvo-em-187886-185350-1",
+      "kind": "visual",
+      "title": "Qual moeda o número está medindo?",
+      "prompt": "Em um gráfico didático de CHF/JPY, o número sobe. O que a mudança representa na notação deste par?",
+      "options": [
+        {
+          "label": "Um franco suíço passa a valer mais ienes",
+          "correct": true,
+          "feedback": "CHF é a primeira moeda; JPY é a moeda em que o preço de um CHF é expresso."
+        },
+        {
+          "label": "Um iene passa a valer mais francos suíços",
+          "correct": false,
+          "feedback": "Isso descreve a leitura inversa, JPY/CHF."
+        }
+      ],
+      "metrics": [
+        "Ienes por franco suíço"
+      ],
+      "assumptions": "Convenção do par; não descreve movimento recente."
+    },
+    {
+      "id": "chfjpy-alvo-em-187886-185350-2",
+      "kind": "scenario",
+      "title": "Uma variação em duas unidades",
+      "prompt": "Num cenário inventado, a cotação muda de 160 para 164 ienes por franco. Qual foi a variação percentual do CHF medido em JPY nesse intervalo?",
+      "options": [
+        {
+          "label": "+4%",
+          "correct": false,
+          "feedback": "Quatro é a diferença em ienes por franco, não o percentual."
+        },
+        {
+          "label": "+2,5%",
+          "correct": true,
+          "feedback": "São 4 ienes a mais sobre a base de 160: 4 ÷ 160 = 2,5%."
+        }
+      ],
+      "metrics": [
+        "Variação relativa na moeda de cotação"
+      ],
+      "assumptions": "Valores fictícios, não correspondem ao caso publicado; sem spreads ou outros custos."
+    },
+    {
+      "id": "chfjpy-alvo-em-187886-185350-3",
+      "kind": "checkpoint",
+      "title": "Auditar o caso depois do fato",
+      "prompt": "Ao rever uma análise antiga, você tem um fechamento diário próximo a uma zona, mas não tem os preços de dentro do dia. O que pode documentar?",
+      "options": [
+        {
+          "label": "O fechamento observado, sem afirmar qual nível foi tocado primeiro",
+          "correct": true,
+          "feedback": "O fechamento não contém a trajetória intradiária. Para relatar primeiro toque, seria necessário obter dados mais granulares."
+        },
+        {
+          "label": "A ordem de toque dos níveis com base no fechamento",
+          "correct": false,
+          "feedback": "Trajetórias diferentes podem terminar exatamente no mesmo preço."
+        }
+      ],
+      "metrics": [
+        "Sequência de eventos comprovada pela granularidade"
+      ],
+      "assumptions": "Revisão metodológica; sem republicar alvos nem sugerir negociação."
+    }
+  ],
+  "a-arquitetura-do-dolar-como-funciona-o-ciclo-do-dolar": [
+    {
+      "id": "a-arquitetura-do-dolar-como-funciona-o-ciclo-do-dolar-1",
+      "kind": "visual",
+      "title": "Dólar no contrato e dólar no caixa",
+      "prompt": "Uma empresa fictícia recebe em moeda local e tem uma obrigação contratual em USD. Qual ligação completa o mapa do ciclo do dólar?",
+      "options": [
+        {
+          "label": "A moeda da receita elimina a obrigação em USD",
+          "correct": false,
+          "feedback": "A forma de receber não modifica automaticamente a moeda prevista no contrato."
+        },
+        {
+          "label": "A empresa precisa de dólares no vencimento",
+          "correct": true,
+          "feedback": "A obrigação fixa em USD gera uma necessidade de conversão ou financiamento que é diferente da moeda da receita."
+        }
+      ],
+      "metrics": [
+        "Moeda e data dos fluxos"
+      ],
+      "assumptions": "Empresa, fluxo e contrato hipotéticos."
+    },
+    {
+      "id": "a-arquitetura-do-dolar-como-funciona-o-ciclo-do-dolar-2",
+      "kind": "scenario",
+      "title": "O efeito do câmbio no caixa local",
+      "prompt": "Uma obrigação de US$ 1 milhão está fixa. A moeda local passa de 5 para 5,50 unidades por USD. Quanto aumenta o custo na moeda local, sem proteção cambial?",
+      "options": [
+        {
+          "label": "500 mil unidades de moeda local",
+          "correct": true,
+          "feedback": "O custo passa de 5 milhões para 5,5 milhões; a diferença é 500 mil."
+        },
+        {
+          "label": "US$ 500 mil",
+          "correct": false,
+          "feedback": "O valor contratual em dólar não muda. O aumento ocorre na moeda da empresa."
+        }
+      ],
+      "metrics": [
+        "Custo de uma obrigação fixa traduzido para moeda local"
+      ],
+      "assumptions": "Valores fictícios; sem juros, custos de conversão ou hedge."
+    },
+    {
+      "id": "a-arquitetura-do-dolar-como-funciona-o-ciclo-do-dolar-3",
+      "kind": "checkpoint",
+      "title": "Uma taxa americana não explica tudo sozinha",
+      "prompt": "Em cenário simulado, o financiamento em dólar encarece para uma empresa, mas sua dívida tem taxa fixa e vencimento distante. O que falta antes de estimar a pressão sobre o caixa?",
+      "options": [
+        {
+          "label": "Aplicar o novo custo imediatamente a toda a dívida",
+          "correct": false,
+          "feedback": "Essa conta ignora a taxa fixa vigente e o calendário de refinanciamento."
+        },
+        {
+          "label": "Vencimentos, parcela variável e fluxo em dólar",
+          "correct": true,
+          "feedback": "As condições do contrato e a data em que será preciso renovar a dívida determinam como e quando a pressão chega."
+        }
+      ],
+      "metrics": [
+        "Exposição a nova taxa por prazo"
+      ],
+      "assumptions": "Exemplo educacional sem tratar o ciclo do dólar como previsão."
+    }
+  ],
+  "nvidia-em-alta-de-29-sera-que-a-alta-continua": [
+    {
+      "id": "nvidia-em-alta-de-29-sera-que-a-alta-continua-1",
+      "kind": "visual",
+      "title": "Desempenho da ação e desempenho do negócio",
+      "prompt": "Na simulação sobre uma fabricante de chips, sua ação sobe e a receita projetada fica estável. Qual painel ajuda a distinguir as duas coisas?",
+      "options": [
+        {
+          "label": "Um painel que separa indicadores operacionais e preço",
+          "correct": true,
+          "feedback": "O preço pode variar mesmo sem revisão de receita; a distinção ajuda a testar explicações sem presumir uma causa."
+        },
+        {
+          "label": "Uma única linha com preço rotulada como receita",
+          "correct": false,
+          "feedback": "Preço de mercado não mede faturamento. Misturar as séries torna a interpretação circular."
+        }
+      ],
+      "metrics": [
+        "Preço versus estimativas operacionais"
+      ],
+      "assumptions": "Cenário fictício; não afirma comportamento recente da Nvidia."
+    },
+    {
+      "id": "nvidia-em-alta-de-29-sera-que-a-alta-continua-2",
+      "kind": "scenario",
+      "title": "Alta e recuo com bases diferentes",
+      "prompt": "Uma ação fictícia começa em 100, sobe 20% e depois cai 10% a partir do topo. Qual o valor final?",
+      "options": [
+        {
+          "label": "110",
+          "correct": false,
+          "feedback": "Somar +20% e −10% não respeita a base mais alta do segundo movimento."
+        },
+        {
+          "label": "108",
+          "correct": true,
+          "feedback": "Depois da alta vale 120. O recuo de 10% sobre 120 é 12: o valor final é 108."
+        }
+      ],
+      "metrics": [
+        "Valor em base 100"
+      ],
+      "assumptions": "Números fictícios, sem cotação, previsão, dividendos ou custos."
+    },
+    {
+      "id": "nvidia-em-alta-de-29-sera-que-a-alta-continua-3",
+      "kind": "checkpoint",
+      "title": "Qual evidência distinguiria duas histórias?",
+      "prompt": "Você quer separar uma alta impulsionada por melhora de expectativas de uma alta só por reavaliação de preço. O que vale comparar?",
+      "options": [
+        {
+          "label": "Revisões operacionais e mudança na avaliação de mercado",
+          "correct": true,
+          "feedback": "Comparar as duas séries no mesmo período ajuda a avaliar quais hipóteses permanecem plausíveis."
+        },
+        {
+          "label": "O último movimento de preço, isoladamente",
+          "correct": false,
+          "feedback": "A mesma variação pode ter causas distintas. O preço sozinho não separa os mecanismos."
+        }
+      ],
+      "metrics": [
+        "Período comum e revisão de expectativas"
+      ],
+      "assumptions": "Exercício de leitura financeira, não indica comprar, vender ou esperar alta."
+    }
+  ],
+  "a-historia-do-dolar-vs-real-a-mudanca-para-o-cambio-flutuante-e-os-acontecimentos-a-cada-governo": [
+    {
+      "id": "a-historia-do-dolar-vs-real-a-mudanca-para-o-cambio-flutuante-e-os-acontecimentos-a-cada-governo-1",
+      "kind": "visual",
+      "title": "A linha econômica e a linha política",
+      "prompt": "Numa linha do tempo do dólar frente ao real, as trocas de governo aparecem junto a eventos locais e externos. Como apresentar os marcos sem presumir causa?",
+      "options": [
+        {
+          "label": "Explicar toda variação pelo governo que aparece no mesmo trecho",
+          "correct": false,
+          "feedback": "Proximidade temporal não prova causalidade. Outros fatores podem se mover ao mesmo tempo."
+        },
+        {
+          "label": "Separar datas políticas, mudanças de regime e choques econômicos",
+          "correct": true,
+          "feedback": "As séries compartilham o calendário, mas precisam de critérios extras para atribuir variações a um único fator."
+        }
+      ],
+      "metrics": [
+        "Datas, regime cambial e contexto distintos"
+      ],
+      "assumptions": "Organização do artigo, sem novas alegações históricas."
+    },
+    {
+      "id": "a-historia-do-dolar-vs-real-a-mudanca-para-o-cambio-flutuante-e-os-acontecimentos-a-cada-governo-2",
+      "kind": "scenario",
+      "title": "O denominador é a cotação inicial",
+      "prompt": "Em um trecho inteiramente fictício, a taxa passa de R$ 4,00 para R$ 5,00 por dólar. Qual foi a variação do dólar medido em reais?",
+      "options": [
+        {
+          "label": "+25%",
+          "correct": true,
+          "feedback": "A diferença de R$ 1,00 é dividida pela cotação inicial de R$ 4,00."
+        },
+        {
+          "label": "+20%",
+          "correct": false,
+          "feedback": "Essa conta divide a diferença pela cotação final. Não é a variação em relação ao valor inicial."
+        }
+      ],
+      "metrics": [
+        "Mudança de USD/BRL sobre a base inicial"
+      ],
+      "assumptions": "Taxas fictícias; não correspondem a governo ou período reais."
+    },
+    {
+      "id": "a-historia-do-dolar-vs-real-a-mudanca-para-o-cambio-flutuante-e-os-acontecimentos-a-cada-governo-3",
+      "kind": "checkpoint",
+      "title": "Uma comparação equilibrada entre períodos",
+      "prompt": "Ao comparar duas janelas de duração diferente no artigo, o que permite ler as variáveis de maneira consistente?",
+      "options": [
+        {
+          "label": "Mostrar apenas a maior cotação de cada janela",
+          "correct": false,
+          "feedback": "As máximas não informam ponto de partida, duração nem as condições de cada período."
+        },
+        {
+          "label": "Mostrar duração, base de comparação e eventos relevantes em cada janela",
+          "correct": true,
+          "feedback": "Isso evita confundir a mudança de preço acumulada com a velocidade da mudança ou com uma relação causal."
+        }
+      ],
+      "metrics": [
+        "Janela temporal, base e eventos de contexto"
+      ],
+      "assumptions": "Método; não reclassifica qualquer gestão ou acontecimento real."
+    }
+  ],
+  "como-funciona-o-mercado-global-e-a-sua-liquidez-funcionamento-das-moedas-e-paridades": [
+    {
+      "id": "como-funciona-o-mercado-global-e-a-sua-liquidez-funcionamento-das-moedas-e-paridades-1",
+      "kind": "visual",
+      "title": "Três sinais de uma mesa que parece líquida",
+      "prompt": "Em um livro simulado, o melhor preço de compra fica perto do melhor preço de venda. O que falta saber antes de chamar aquele instante de muito líquido para uma ordem maior?",
+      "options": [
+        {
+          "label": "Quantas unidades estão disponíveis nos melhores níveis",
+          "correct": true,
+          "feedback": "Spread estreito pode coexistir com baixa profundidade. O tamanho da ordem determina quanto dessa liquidez seria suficiente."
+        },
+        {
+          "label": "Apenas o volume total do mês passado",
+          "correct": false,
+          "feedback": "Esse volume não mostra quantas unidades estão disponíveis agora nos preços que você vê."
+        }
+      ],
+      "metrics": [
+        "Spread e profundidade por nível"
+      ],
+      "assumptions": "Livro de ordens fictício; diferenças de funcionamento entre mercados não são avaliadas."
+    },
+    {
+      "id": "como-funciona-o-mercado-global-e-a-sua-liquidez-funcionamento-das-moedas-e-paridades-2",
+      "kind": "scenario",
+      "title": "Como ler a segunda moeda",
+      "prompt": "Em um par fictício A/B, cinco unidades da moeda A equivalem a 12,50 unidades de B. Qual a cotação de A/B?",
+      "options": [
+        {
+          "label": "0,40 unidade de A por unidade de B",
+          "correct": false,
+          "feedback": "Essa é a relação inversa, B/A na notação de pares."
+        },
+        {
+          "label": "2,50 unidades de B por unidade de A",
+          "correct": true,
+          "feedback": "Dividir 12,50 B por 5 A fornece 2,50 B/A: é o preço de uma unidade de A."
+        }
+      ],
+      "metrics": [
+        "Moeda de cotação por moeda-base"
+      ],
+      "assumptions": "Moedas A e B fictícias; sem tarifas e arredondamentos."
+    },
+    {
+      "id": "como-funciona-o-mercado-global-e-a-sua-liquidez-funcionamento-das-moedas-e-paridades-3",
+      "kind": "checkpoint",
+      "title": "A tela mudou de horário",
+      "prompt": "A mesma ordem simulada pode encontrar livros diferentes em dois horários do dia. O que vale comparar antes de concluir que determinada sessão sempre é melhor?",
+      "options": [
+        {
+          "label": "Mesma ordem, instrumento, custos e várias observações de cada janela",
+          "correct": true,
+          "feedback": "A comparação controla o que é possível e limita a generalização a partir de uma única imagem da tela."
+        },
+        {
+          "label": "Dois recortes isolados com tamanhos de ordem diferentes",
+          "correct": false,
+          "feedback": "Quando o tamanho varia, não dá para separar efeito do horário de efeito do volume solicitado."
+        }
+      ],
+      "metrics": [
+        "Condições comparáveis em várias observações"
+      ],
+      "assumptions": "Cenário hipotético, sem regra sobre horários reais."
+    }
+  ],
+  "uma-guerra-a-milhares-de-quilometros-pode-mexer-na-sua-carteira-em-poucas-horas": [
+    {
+      "id": "uma-guerra-a-milhares-de-quilometros-pode-mexer-na-sua-carteira-em-poucas-horas-1",
+      "kind": "visual",
+      "title": "Uma cadeia econômica, não uma reação automática",
+      "prompt": "Uma região distante está sob tensão. O que a carteira precisaria ter para um choque de energia ou frete aparecer em seus resultados?",
+      "options": [
+        {
+          "label": "Somente investimentos no país afetado",
+          "correct": false,
+          "feedback": "Exposições indiretas podem aparecer por insumos importados, receitas externas ou financiamento."
+        },
+        {
+          "label": "Uma exposição identificável a custos, margens ou câmbio",
+          "correct": true,
+          "feedback": "O efeito depende dos elos econômicos da carteira. Distância geográfica sozinha não define impacto."
+        }
+      ],
+      "metrics": [
+        "Exposição indireta a insumos, câmbio e receita"
+      ],
+      "assumptions": "Cenário econômico hipotético; não descreve fatos do conflito."
+    },
+    {
+      "id": "uma-guerra-a-milhares-de-quilometros-pode-mexer-na-sua-carteira-em-poucas-horas-2",
+      "kind": "scenario",
+      "title": "Do custo do frete à margem",
+      "prompt": "Uma empresa fictícia vende 100 unidades a R$ 50 cada. Seu custo unitário original é R$ 35; um choque adiciona R$ 4 de frete por unidade. Sem repasse, qual a nova margem bruta sobre vendas?",
+      "options": [
+        {
+          "label": "22%",
+          "correct": true,
+          "feedback": "Receita de R$ 5.000, custo de R$ 3.900 e lucro bruto de R$ 1.100: margem de 22%."
+        },
+        {
+          "label": "26%",
+          "correct": false,
+          "feedback": "O novo custo é R$ 39 por unidade. A sobra de R$ 11 corresponde a 22% do preço de R$ 50."
+        }
+      ],
+      "metrics": [
+        "Margem bruta pós-choque"
+      ],
+      "assumptions": "Volume e preço de venda fixos; sem impostos ou outros efeitos; empresa fictícia."
+    },
+    {
+      "id": "uma-guerra-a-milhares-de-quilometros-pode-mexer-na-sua-carteira-em-poucas-horas-3",
+      "kind": "checkpoint",
+      "title": "Quando os efeitos podem se compensar",
+      "prompt": "Em cenário de energia cara, uma carteira fictícia tem uma empresa que compra combustível e outra que o vende. Qual é a leitura mais completa?",
+      "options": [
+        {
+          "label": "Assumir que toda a carteira cai pelo aumento do custo de energia",
+          "correct": false,
+          "feedback": "Essa leitura ignora posições com exposições de sinais distintos e mecanismos de proteção."
+        },
+        {
+          "label": "Separar a sensibilidade de cada posição antes de estimar o efeito líquido",
+          "correct": true,
+          "feedback": "A variável pode afetar margens de maneiras diferentes. Ponderações, contratos e proteção cambial influenciam a intensidade."
+        }
+      ],
+      "metrics": [
+        "Exposição líquida ao choque de energia"
+      ],
+      "assumptions": "Exemplo de transmissão econômica, sem fatos, táticas ou detalhes de ataque."
+    }
+  ],
+  "venda-bitcoin-sinal": [
+    {
+      "id": "venda-bitcoin-sinal-1",
+      "kind": "visual",
+      "title": "Lendo o registro sem operar",
+      "prompt": "Qual desenho ajuda o leitor a entender um registro histórico sem convertê-lo em chamada de venda?",
+      "options": [
+        {
+          "label": "Desfecho → ordem para repetir a venda",
+          "correct": false,
+          "feedback": "Um registro passado não indica o que acontecerá agora."
+        },
+        {
+          "label": "Data e contexto → hipótese → desfecho observado",
+          "correct": true,
+          "feedback": "A separação impede confundir o que se sabia na época com o que se viu depois."
+        }
+      ],
+      "metrics": [
+        "Linha do tempo relativa"
+      ],
+      "assumptions": "O quadro não reproduz preços nem parâmetros do sinal original."
+    },
+    {
+      "id": "venda-bitcoin-sinal-2",
+      "kind": "scenario",
+      "title": "O que os custos tiram do resultado",
+      "prompt": "Numa simulação em pontos, um movimento favorável vale 18 pontos brutos e os custos combinados somam 7 pontos. Qual é o saldo?",
+      "options": [
+        {
+          "label": "11 pontos",
+          "correct": true,
+          "feedback": "18 − 7 = 11 pontos líquidos na convenção do exercício."
+        },
+        {
+          "label": "25 pontos",
+          "correct": false,
+          "feedback": "Somar os custos ao ganho confunde receita com despesa."
+        }
+      ],
+      "metrics": [
+        "18 brutos",
+        "7 de custos",
+        "11 líquidos"
+      ],
+      "assumptions": "Unidade e cenário inventados; sem alavancagem, ativo negociável ou cotação real."
+    },
+    {
+      "id": "venda-bitcoin-sinal-3",
+      "kind": "checkpoint",
+      "title": "A informação que faltava",
+      "prompt": "Uma análise histórica parecia acertada depois que o gráfico ficou completo. O que torna a avaliação mais justa?",
+      "options": [
+        {
+          "label": "Selecionar apenas o recorte que confirma o resultado",
+          "correct": false,
+          "feedback": "Esse recorte favorece a narrativa e esconde incerteza."
+        },
+        {
+          "label": "Reconstituir os dados que estavam disponíveis no momento da análise",
+          "correct": true,
+          "feedback": "Evita julgar a decisão com informações que só apareceram depois."
+        }
+      ],
+      "metrics": [
+        "Momento de observação e data das informações"
+      ],
+      "assumptions": "Revisão histórica, sem instrução de negociação."
+    }
+  ],
+  "a-historia-do-dinheiro-no-brasil-de-reis-a-reais-uma-jornada-marcada-por-inflacao-crises-e-transformacoes-economicas": [
+    {
+      "id": "a-historia-do-dinheiro-no-brasil-de-reis-a-reais-uma-jornada-marcada-por-inflacao-crises-e-transformacoes-economicas-1",
+      "kind": "visual",
+      "title": "Trocar a etiqueta não enche a cesta",
+      "prompt": "Que antes e depois diferencia mudança de moeda e mudança de poder de compra?",
+      "options": [
+        {
+          "label": "Mostrar preço e salário na mesma unidade, e quantas cestas o salário compra",
+          "correct": true,
+          "feedback": "A relação revela se a capacidade de compra mudou."
+        },
+        {
+          "label": "Comparar só a quantidade de zeros no salário",
+          "correct": false,
+          "feedback": "Uma unidade pode mudar sem alterar os bens comprados."
+        }
+      ],
+      "metrics": [
+        "Salário ÷ preço da cesta"
+      ],
+      "assumptions": "Ilustração conceitual; sem taxa histórica de conversão."
+    },
+    {
+      "id": "a-historia-do-dinheiro-no-brasil-de-reis-a-reais-uma-jornada-marcada-por-inflacao-crises-e-transformacoes-economicas-2",
+      "kind": "scenario",
+      "title": "Uma reforma de moeda inventada",
+      "prompt": "Num país fictício, 1.000 unidades antigas viram uma nova. Um salário de 900.000 unidades e uma cesta de 300.000 são convertidos pelo mesmo fator. Quantas cestas o salário compra?",
+      "options": [
+        {
+          "label": "Trezentas cestas",
+          "correct": false,
+          "feedback": "A conversão precisa atingir salário e preços na mesma proporção."
+        },
+        {
+          "label": "Três cestas",
+          "correct": true,
+          "feedback": "900 ÷ 300 = 3, exatamente como na moeda antiga."
+        }
+      ],
+      "metrics": [
+        "Antes: 900.000 ÷ 300.000",
+        "depois: 900 ÷ 300"
+      ],
+      "assumptions": "Conversão fictícia. Não representa nenhuma reforma monetária do Brasil."
+    },
+    {
+      "id": "a-historia-do-dinheiro-no-brasil-de-reis-a-reais-uma-jornada-marcada-por-inflacao-crises-e-transformacoes-economicas-3",
+      "kind": "checkpoint",
+      "title": "Montando uma série que atravesse reformas",
+      "prompt": "Você quer comparar um salário de duas décadas diferentes. Qual preparação vem antes do gráfico?",
+      "options": [
+        {
+          "label": "Uniformizar as unidades monetárias e ajustar por uma medida de preços compatível",
+          "correct": true,
+          "feedback": "As duas etapas separam conversões de mudanças no poder de compra."
+        },
+        {
+          "label": "Juntar os salários nominais como foram impressos",
+          "correct": false,
+          "feedback": "Mistura unidades diferentes e ignora inflação."
+        }
+      ],
+      "metrics": [
+        "Moeda-base, mês de referência, cesta ou índice"
+      ],
+      "assumptions": "Comparação educacional; escolher e declarar a série."
+    }
+  ],
+  "bitcoin-alvo-em-49-mil-dolares": [
+    {
+      "id": "bitcoin-alvo-em-49-mil-dolares-1",
+      "kind": "visual",
+      "title": "Meta não é evento confirmado",
+      "prompt": "Qual quadro impede tratar um alvo histórico como resultado factual?",
+      "options": [
+        {
+          "label": "Uma seta direta de projeção para resultado",
+          "correct": false,
+          "feedback": "Apaga a diferença entre uma expectativa e um fato."
+        },
+        {
+          "label": "Cartões distintos para hipótese, observação e confirmação",
+          "correct": true,
+          "feedback": "O alvo continua hipotético até haver evidência do critério usado."
+        }
+      ],
+      "metrics": [
+        "Três estados da informação"
+      ],
+      "assumptions": "Sem repetir o preço ou o sinal do título."
+    },
+    {
+      "id": "bitcoin-alvo-em-49-mil-dolares-2",
+      "kind": "scenario",
+      "title": "Tocar não é fechar",
+      "prompt": "Em um índice fictício, um nível de referência é 120 pontos. A máxima do período foi 122, mas o fechamento foi 118. O que os dois dados comprovam?",
+      "options": [
+        {
+          "label": "Passou de 120 durante o período, mas fechou abaixo",
+          "correct": true,
+          "feedback": "Máxima e fechamento respondem a perguntas diferentes."
+        },
+        {
+          "label": "Fechou acima de 120",
+          "correct": false,
+          "feedback": "A máxima não substitui o valor de fechamento."
+        }
+      ],
+      "metrics": [
+        "Referência 120",
+        "máxima 122",
+        "fechamento 118"
+      ],
+      "assumptions": "Índice artificial, sem equivalência com o Bitcoin ou qualquer ativo real."
+    },
+    {
+      "id": "bitcoin-alvo-em-49-mil-dolares-3",
+      "kind": "checkpoint",
+      "title": "A regra escrita antes do gráfico",
+      "prompt": "Você vai comparar dois textos históricos que dizem “alvo atingido”. O que verifica primeiro?",
+      "options": [
+        {
+          "label": "Qual dos dois usa o título mais enfático",
+          "correct": false,
+          "feedback": "O tom do título não comprova o critério."
+        },
+        {
+          "label": "Se cada texto considera toque, fechamento ou outro critério",
+          "correct": true,
+          "feedback": "Sem uma definição comum, os resultados não são comparáveis."
+        }
+      ],
+      "metrics": [
+        "Unidade, frequência e critério"
+      ],
+      "assumptions": "Auditoria de registros, sem orientação operacional."
+    }
+  ],
+  "bnb": [
+    {
+      "id": "bnb-1",
+      "kind": "visual",
+      "title": "Token, taxa e ação",
+      "prompt": "Qual desenho mostra como pensar a taxa de rede sem confundi-la com o valor transferido?",
+      "options": [
+        {
+          "label": "Ação na rede → consumo de gás → taxa separada do valor transferido",
+          "correct": true,
+          "feedback": "Os gastos de processamento e o principal são quantidades distintas."
+        },
+        {
+          "label": "Ação na rede → taxa igual ao valor enviado",
+          "correct": false,
+          "feedback": "O montante da transferência não define sozinho a taxa."
+        }
+      ],
+      "metrics": [
+        "Valor enviado e taxa indicados separadamente"
+      ],
+      "assumptions": "Diagrama educacional, sem custo atual."
+    },
+    {
+      "id": "bnb-2",
+      "kind": "scenario",
+      "title": "Gás em unidades fictícias",
+      "prompt": "Uma ação usa 40.000 unidades de gás, a 3 unidades mínimas de saldo por unidade de gás. Qual custo é calculado neste modelo?",
+      "options": [
+        {
+          "label": "40.003 unidades mínimas",
+          "correct": false,
+          "feedback": "O custo decorre da multiplicação, não da soma."
+        },
+        {
+          "label": "120.000 unidades mínimas",
+          "correct": true,
+          "feedback": "40.000 × 3 = 120.000."
+        }
+      ],
+      "metrics": [
+        "Gás utilizado × preço unitário"
+      ],
+      "assumptions": "Unidade inventada; sem converter para quantidade ou preço atual de BNB."
+    },
+    {
+      "id": "bnb-3",
+      "kind": "checkpoint",
+      "title": "Oferta e uso são perguntas distintas",
+      "prompt": "Uma regra hipotética reduz a oferta de um token; o número de transações não mudou. Qual conclusão é sustentada?",
+      "options": [
+        {
+          "label": "Menor oferta e uso estável são observações distintas; nenhuma determina o preço por si só",
+          "correct": true,
+          "feedback": "É preciso observar demanda e outros fatores antes de explicar um movimento."
+        },
+        {
+          "label": "O preço necessariamente sobe na mesma proporção da oferta removida",
+          "correct": false,
+          "feedback": "A observação não revela a curva de demanda ou a liquidez."
+        }
+      ],
+      "metrics": [
+        "Oferta circulante e atividade no mesmo período"
+      ],
+      "assumptions": "Cenário hipotético; não descreve mudança atual do BNB."
+    }
+  ],
+  "bitcoin-e-ouro-ativos-diferentes-mercados-distintos-mas-comportamentos-tecnicos-que-podem-se-repetir": [
+    {
+      "id": "bitcoin-e-ouro-ativos-diferentes-mercados-distintos-mas-comportamentos-tecnicos-que-podem-se-repetir-1",
+      "kind": "visual",
+      "title": "Mesma silhueta, mercados diferentes",
+      "prompt": "Dois gráficos parecem subir e recuar da mesma forma. Qual comparação visual é mais justa?",
+      "options": [
+        {
+          "label": "Sobrepor preços absolutos sem informar as unidades",
+          "correct": false,
+          "feedback": "Traçados parecidos podem ser efeito do eixo escolhido."
+        },
+        {
+          "label": "Normalizar a base e anotar moeda, horários e períodos equivalentes",
+          "correct": true,
+          "feedback": "Isso reduz diferenças de escala e mostra o que ainda não é comparável."
+        }
+      ],
+      "metrics": [
+        "Índice inicial 100 em ambos"
+      ],
+      "assumptions": "Séries meramente ilustrativas."
+    },
+    {
+      "id": "bitcoin-e-ouro-ativos-diferentes-mercados-distintos-mas-comportamentos-tecnicos-que-podem-se-repetir-2",
+      "kind": "scenario",
+      "title": "Mesmo formato, intensidades distintas",
+      "prompt": "Simulação: a série A sobe de 100 a 110 e recua para 105; a B sobe de 100 a 120 e recua para 110. Qual recuo do pico foi maior em percentual?",
+      "options": [
+        {
+          "label": "B: cerca de 8,33%; A: cerca de 4,55%",
+          "correct": true,
+          "feedback": "Compare 10 ÷ 120 com 5 ÷ 110."
+        },
+        {
+          "label": "São iguais porque ambos devolveram metade da alta em pontos",
+          "correct": false,
+          "feedback": "Metade da alta não equivale à mesma variação percentual sobre picos diferentes."
+        }
+      ],
+      "metrics": [
+        "Bases no pico: 110 e 120"
+      ],
+      "assumptions": "Não usa cotações de Bitcoin nem ouro."
+    },
+    {
+      "id": "bitcoin-e-ouro-ativos-diferentes-mercados-distintos-mas-comportamentos-tecnicos-que-podem-se-repetir-3",
+      "kind": "checkpoint",
+      "title": "Mercado fechado não significa volatilidade zero",
+      "prompt": "Uma série não possui registro no domingo; a outra tem. Como tratar a janela semanal?",
+      "options": [
+        {
+          "label": "Preencher o registro ausente como zero e comparar diretamente",
+          "correct": false,
+          "feedback": "A interpolação muda o comportamento que se pretende medir."
+        },
+        {
+          "label": "Escolher horários comparáveis e explicitar a diferença entre calendários",
+          "correct": true,
+          "feedback": "Intervalo sem negociação não é uma observação de retorno igual a zero."
+        }
+      ],
+      "metrics": [
+        "Janela, calendário e fuso"
+      ],
+      "assumptions": "Exercício de comparação, não previsão de correlação."
+    }
+  ],
+  "a-liquidez-global-nao-e-uma-nuvem-abstrata-e-uma-estrada-em-camadas-e-cada-instituicao-ocupa-uma-delas": [
+    {
+      "id": "a-liquidez-global-nao-e-uma-nuvem-abstrata-e-uma-estrada-em-camadas-e-cada-instituicao-ocupa-uma-delas-1",
+      "kind": "visual",
+      "title": "As pistas da liquidez",
+      "prompt": "Qual mapa mostra que caixa disponível e negociação no mercado são coisas diferentes?",
+      "options": [
+        {
+          "label": "Uma faixa para financiamento e outra para facilidade de compra e venda de ativos",
+          "correct": true,
+          "feedback": "É possível encontrar pressão numa faixa antes de vê-la na outra."
+        },
+        {
+          "label": "Uma faixa única chamada dinheiro",
+          "correct": false,
+          "feedback": "Perde a distinção entre obrigações de caixa e execução no mercado."
+        }
+      ],
+      "metrics": [
+        "Financiamento e liquidez de negociação"
+      ],
+      "assumptions": "Mapa explicativo, sem retratar instituição específica."
+    },
+    {
+      "id": "a-liquidez-global-nao-e-uma-nuvem-abstrata-e-uma-estrada-em-camadas-e-cada-instituicao-ocupa-uma-delas-2",
+      "kind": "scenario",
+      "title": "Recursos a tempo",
+      "prompt": "Uma instituição fictícia deve pagar R$ 50 milhões hoje. Tem R$ 30 milhões em caixa e receberá R$ 25 milhões amanhã. Qual é a diferença de caixa no prazo de hoje, sem financiamento intermediário?",
+      "options": [
+        {
+          "label": "Sobram R$ 5 milhões hoje",
+          "correct": false,
+          "feedback": "Esse saldo ignora o intervalo de um dia."
+        },
+        {
+          "label": "Faltam R$ 20 milhões",
+          "correct": true,
+          "feedback": "O recebimento futuro não está disponível para a obrigação de hoje."
+        }
+      ],
+      "metrics": [
+        "Hoje: R$ 30 mi − R$ 50 mi",
+        "amanhã: entrada de R$ 25 mi"
+      ],
+      "assumptions": "Sem venda de ativos, renegociação ou crédito de curtíssimo prazo."
+    },
+    {
+      "id": "a-liquidez-global-nao-e-uma-nuvem-abstrata-e-uma-estrada-em-camadas-e-cada-instituicao-ocupa-uma-delas-3",
+      "kind": "checkpoint",
+      "title": "Onde apertou a liquidez?",
+      "prompt": "Em um mercado fictício, a diferença entre melhor oferta de compra e venda dobra, mas o custo de financiamento continua estável. Qual a hipótese inicial mais adequada?",
+      "options": [
+        {
+          "label": "Investigar primeiro a liquidez de negociação, sem concluir que todo o crédito apertou",
+          "correct": true,
+          "feedback": "A diferença entre ofertas descreve diretamente uma dimensão de negociação."
+        },
+        {
+          "label": "Inferir uma crise de financiamento apenas dessa observação",
+          "correct": false,
+          "feedback": "Um indicador não comprova dificuldade de captação."
+        }
+      ],
+      "metrics": [
+        "Diferença entre ofertas e custo de financiamento"
+      ],
+      "assumptions": "Sem marcação real de preços nem previsão."
+    }
+  ],
+  "o-futuro-dos-investimentos-nao-tem-fronteira-nao-tem-horario-e-nao-tem-dono": [
+    {
+      "id": "o-futuro-dos-investimentos-nao-tem-fronteira-nao-tem-horario-e-nao-tem-dono-1",
+      "kind": "visual",
+      "title": "Acesso contínuo não é serviço sem pausa",
+      "prompt": "Qual desenho diferencia acesso a uma plataforma, negociação e liquidação?",
+      "options": [
+        {
+          "label": "Uma linha única de 24 horas para todas as etapas",
+          "correct": false,
+          "feedback": "Ignora calendários, intermediários e infraestrutura."
+        },
+        {
+          "label": "Três linhas de tempo separadas por serviço e mercado",
+          "correct": true,
+          "feedback": "Um aplicativo aberto não garante negociação nem liquidação imediata."
+        }
+      ],
+      "metrics": [
+        "Horário do app, da negociação e da liquidação"
+      ],
+      "assumptions": "Fluxo conceitual, não afirma o horário de um mercado real."
+    },
+    {
+      "id": "o-futuro-dos-investimentos-nao-tem-fronteira-nao-tem-horario-e-nao-tem-dono-2",
+      "kind": "scenario",
+      "title": "Uma transação, dois custos",
+      "prompt": "Uma compra fictícia custa € 200. O intermediário cobra € 2 e converte o valor total a R$ 6 por euro. Quanto sai em reais?",
+      "options": [
+        {
+          "label": "R$ 1.212",
+          "correct": true,
+          "feedback": "(€ 200 + € 2) × R$ 6 = R$ 1.212."
+        },
+        {
+          "label": "R$ 1.202",
+          "correct": false,
+          "feedback": "Mistura euros e reais antes de converter toda a cobrança."
+        }
+      ],
+      "metrics": [
+        "Preço R$ 1.200",
+        "tarifa R$ 12"
+      ],
+      "assumptions": "Câmbio fixo e inventado; sem tributos ou outros custos."
+    },
+    {
+      "id": "o-futuro-dos-investimentos-nao-tem-fronteira-nao-tem-horario-e-nao-tem-dono-3",
+      "kind": "checkpoint",
+      "title": "Acesso digital e direitos",
+      "prompt": "Duas plataformas exibem o mesmo ativo estrangeiro. Que pergunta ajuda a distinguir o que o usuário realmente possui?",
+      "options": [
+        {
+          "label": "Qual tem mais horas de tela disponível?",
+          "correct": false,
+          "feedback": "Isso não esclarece custódia, titularidade ou transferência."
+        },
+        {
+          "label": "Qual instrumento foi contratado e quem guarda ou registra a posição?",
+          "correct": true,
+          "feedback": "A interface igual pode esconder estruturas e direitos diferentes."
+        }
+      ],
+      "metrics": [
+        "Instrumento, custódia e regras de transferência"
+      ],
+      "assumptions": "Exemplo conceitual; não aconselha plataforma ou país."
+    }
+  ],
+  "bnb-a-criptomoeda-que-transformou-o-ecossistema-binance-em-um-dos-maiores-ativos-do-mercado-digital": [
+    {
+      "id": "bnb-a-criptomoeda-que-transformou-o-ecossistema-binance-em-um-dos-maiores-ativos-do-mercado-digital-1",
+      "kind": "visual",
+      "title": "Quatro peças do ecossistema",
+      "prompt": "Qual desenho evita confundir empresa, rede e governança?",
+      "options": [
+        {
+          "label": "Caixas separadas para empresa, camada de rede, aplicações e processos de governança",
+          "correct": true,
+          "feedback": "O vínculo entre as peças não significa identidade nem controle uniforme."
+        },
+        {
+          "label": "Uma caixa dizendo que todas as decisões têm um mesmo autor",
+          "correct": false,
+          "feedback": "O desenho não identifica de onde vem cada decisão."
+        }
+      ],
+      "metrics": [
+        "Agentes e responsabilidades por camada"
+      ],
+      "assumptions": "Sem alegação sobre governança corrente de produto específico."
+    },
+    {
+      "id": "bnb-a-criptomoeda-que-transformou-o-ecossistema-binance-em-um-dos-maiores-ativos-do-mercado-digital-2",
+      "kind": "scenario",
+      "title": "Adesão a uma mudança não é o tamanho do ecossistema",
+      "prompt": "Uma implementação fictícia tem 12 aplicações independentes. Nove já aderiram à nova versão de um padrão. Qual parcela do conjunto aderiu?",
+      "options": [
+        {
+          "label": "90% das aplicações",
+          "correct": false,
+          "feedback": "Dividir por dez ignora quantas aplicações foram contadas."
+        },
+        {
+          "label": "75% das aplicações",
+          "correct": true,
+          "feedback": "9 ÷ 12 = 75%; não é automaticamente 75% de transações ou usuários."
+        }
+      ],
+      "metrics": [
+        "9 de 12 aderiram",
+        "3 não aderiram"
+      ],
+      "assumptions": "Exercício fictício; não mede a adoção real da BNB Chain."
+    },
+    {
+      "id": "bnb-a-criptomoeda-que-transformou-o-ecossistema-binance-em-um-dos-maiores-ativos-do-mercado-digital-3",
+      "kind": "checkpoint",
+      "title": "Quem muda o quê?",
+      "prompt": "Uma notícia chama uma atualização “decisão de todo o ecossistema”. Que verificação vem primeiro?",
+      "options": [
+        {
+          "label": "Identificar quem propôs, quem aceitou e quais aplicações ou regras mudaram",
+          "correct": true,
+          "feedback": "Separa anúncio, adoção e efeito concreto."
+        },
+        {
+          "label": "Assumir que todo detentor do token participou",
+          "correct": false,
+          "feedback": "A notícia não demonstra como ocorreu a decisão."
+        }
+      ],
+      "metrics": [
+        "Proposta, adoção e escopo"
+      ],
+      "assumptions": "Exercício de leitura crítica, sem notícia ou mudança real atribuída."
+    }
+  ]
+}

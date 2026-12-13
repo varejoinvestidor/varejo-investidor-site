@@ -9,6 +9,8 @@ import { ArticleChannelFooterBanner } from "./ArticleChannelFooterBanner";
 import { LoboChannelArticleBanner } from "./LoboChannelArticleBanner";
 import { inlineBannerPresetsInContent, isInlineBannerPreset } from "../../publisher/blocks/editorialBlocks";
 import { inferChannelBannerPreset } from "../../publisher/types/banner";
+import type { EditorialExamplesView } from "../../publisher/public/editorialExampleCatalog";
+import { ArticleExercise } from "./ArticleExercise";
 import { editorialTrio } from "../../publisher/public/editorialTrio";
 import { MfoArticleExample } from "./MfoArticleExamples";
 import { IchimokuCandleArticle } from "./IchimokuCandleArticle";
@@ -28,9 +30,11 @@ import { dateLocaleForArticles } from "../../publisher/public/hubCopy";
 export function PublisherArticleView({
   article,
   related,
+  bulk,
 }: {
   article: PublicArticleDetail;
   related: PublicArticleSummary[];
+  bulk?: EditorialExamplesView;
 }) {
   const { locale, t, changeLocale } = useSiteLocale();
   const reading = estimateReadingTimeMinutes(article.content);
@@ -69,7 +73,8 @@ export function PublisherArticleView({
           document={ichimoku?.content ?? trio?.content ?? article.content}
           language={lang}
           headingSlot={ichimoku ? { heading: ichimoku.heading, node: <IchimokuCandleArticle /> } : undefined}
-          exampleSlots={trio?.examples.map(({ anchor, kind }) => ({ anchor, node: <MfoArticleExample kind={kind} /> }))}
+          exampleSlots={trio?.examples.map(({ anchor, kind }) => ({ anchor, node: <MfoArticleExample kind={kind} /> })) ??
+            bulk?.examples.map(({ anchor, exercise }, index) => ({ anchor, node: <ArticleExercise exercise={exercise} index={index} treasuryBalance={bulk.treasury && exercise.kind === "scenario"} /> }))}
           inlineSlots={legacyBanners
             .filter((b) => b.placement === "inline")
             .map((b) => ({
@@ -78,6 +83,12 @@ export function PublisherArticleView({
             }))}
         />
       </div>
+      {bulk?.fallback ? (
+        <div lang="pt-BR" className="mt-10" data-editorial-video-examples>
+          <h2 className="font-serif text-3xl">Três exemplos para praticar</h2>
+          {bulk.fallback.map((exercise,index)=><ArticleExercise key={exercise.id} exercise={exercise} index={index} />)}
+        </div>
+      ) : null}
       {article.sources.length ? (
         <div className="mt-14 border-t border-gold/[0.14] pt-10">
           <h2 className="font-serif text-3xl tracking-[-0.04em]">
