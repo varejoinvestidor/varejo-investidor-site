@@ -123,7 +123,21 @@ export async function PublisherArticlesHubPage({
   );
 }
 
-export async function createPublisherSlugMetadata(language: string, pageLocale: Locale, slug: string): Promise<Metadata> {
+// App Router / Vercel can supply a percent-encoded Unicode path parameter.
+// Decode a single validated slug segment before sharing the request/data cache.
+function decodedArticleRouteSlug(slug: string): string | null {
+  if (!slug.includes("%")) return slug;
+  try {
+    const decoded = decodeURIComponent(slug).normalize("NFC");
+    return /^[\p{L}\p{N}][\p{L}\p{M}\p{N}_-]{0,239}$/u.test(decoded) ? decoded : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function createPublisherSlugMetadata(language: string, pageLocale: Locale, routeSlug: string): Promise<Metadata> {
+  const slug = decodedArticleRouteSlug(routeSlug);
+  if (!slug) return { title: "Artigo não encontrado", robots: { index: false, follow: true } };
   const { article, unavailable } = await getRouteArticle(language, slug);
   if (article) return publisherArticleMetadata(article);
   const archived = archiveArticle(pageLocale, slug);
@@ -146,12 +160,14 @@ export async function staticParamsForPublisherAndLegacy(language: string, pageLo
 export async function PublisherArticleSlugPage({
   language,
   pageLocale,
-  slug,
+  slug: routeSlug,
 }: {
   language: string;
   pageLocale: Locale;
   slug: string;
 }) {
+  const slug = decodedArticleRouteSlug(routeSlug);
+  if (!slug) notFound();
   const { article, unavailable } = await getRouteArticle(language, slug);
   if (article) {
     const related = await getRelatedPublishedArticles(article);
@@ -179,7 +195,10 @@ export async function PublisherArticleSlugPage({
     return <PublisherArtigosHub articles={[]} language={language} pageLocale={pageLocale} copy={getPublisherHubCopy(language)} notice={{ kind: "unavailable" }} />;
   }
   const legacy = getPost(pageLocale, slug);
-  if (!legacy) notFound();
+  if (!legacy) {
+    unstable_noStore();
+    notFound();
+  }
   const related = getPostsByLocale(pageLocale).filter(item => item.slug !== slug).slice(0, 3).map(relatedCard);
   return <InsightPostPage pageLocale={pageLocale} post={legacy} related={related} />;
 }
