@@ -16,7 +16,7 @@ export function publishedFaqItems<Category extends string>(
   questions: QuestionRow[],
   translations: TranslationRow[],
   bundled: FaqItem<Category>[],
-  useBundledTerms: (slug: string) => boolean = () => false,
+  shouldUseBundledTerms: (slug: string) => boolean = () => false,
 ): FaqItem<Category>[] {
   const byId = new Map(translations.map((row) => [row.question_id, row]));
   const bySlug = new Map(bundled.map((item) => [item.slug, item]));
@@ -27,7 +27,7 @@ export function publishedFaqItems<Category extends string>(
     // An explicit draft, disabled or pending-review translation is not missing.
     if (translated && (translated.status !== "published" || translated.needs_review)) continue;
     const base = bySlug.get(row.slug);
-    const copy = (base && useBundledTerms(row.slug)) || !translated
+    const copy = (base && shouldUseBundledTerms(row.slug)) || !translated
       ? base
       : { q: translated.question, a: translated.answer };
     if (!copy?.q.trim() || !copy.a.trim() || [...copy.a].length > 600) continue;
