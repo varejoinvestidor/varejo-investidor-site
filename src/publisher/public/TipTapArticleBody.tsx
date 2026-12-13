@@ -226,15 +226,24 @@ function renderNode(node: TipTapNode, index: number, language: string): ReactNod
 }
 
 type InlineSlot = { position: number; node: ReactNode };
+type HeadingFeature = { heading: string; node: ReactNode };
 
-function insertInlineSlots(nodes: TipTapNode[], slots: InlineSlot[], language: string): ReactNode[] {
-  if (!slots.length) return nodes.map((node, index) => renderNode(node, index, language));
-
+function renderArticleNodes(nodes: TipTapNode[], slots: InlineSlot[], language: string, features: HeadingFeature[]): ReactNode[] {
+  if (!slots.length && !features.length) return nodes.map((node, index) => renderNode(node, index, language));
   const sorted = [...slots].sort((a, b) => a.position - b.position);
+  const pending = new Map(features.map((feature) => [feature.heading, feature.node]));
+  const headingText = (node: TipTapNode): string => typeof node.text === "string" ? node.text : node.content?.map(headingText).join("") ?? "";
   const output: ReactNode[] = [];
   let slotIndex = 0;
 
   for (let i = 0; i < nodes.length; i++) {
+    if (pending.size && nodes[i].type === "heading") {
+      const heading = headingText(nodes[i]).normalize("NFC").replace(/[\s\u00a0\u202f]+/gu, " ").trim();
+      if (pending.has(heading)) {
+        output.push(<div key={`editorial-feature-${i}`}>{pending.get(heading)}</div>);
+        pending.delete(heading);
+      }
+    }
     output.push(renderNode(nodes[i], i, language));
     const progress = ((i + 1) / nodes.length) * 100;
     while (slotIndex < sorted.length && progress >= sorted[slotIndex].position) {
@@ -255,7 +264,6 @@ function insertInlineSlots(nodes: TipTapNode[], slots: InlineSlot[], language: s
     );
     slotIndex++;
   }
-
   return output;
 }
 
@@ -263,6 +271,7 @@ export function TipTapArticleBody({
   document,
   inlineSlot,
   inlineSlots,
+  headingFeatures = [],
   language = "pt",
 }: {
   document: Record<string, unknown>;
@@ -271,6 +280,8 @@ export function TipTapArticleBody({
   inlineSlot?: ReactNode;
   /** Banners no meio do texto; `position` = % do corpo (ex.: 35, 50, 72). */
   inlineSlots?: InlineSlot[];
+  /** Existing article headings anchor read-only, approved enhancements without rewriting the document. */
+  headingFeatures?: HeadingFeature[];
 }) {
   const root = normalizeDocForDisplay(document as TipTapNode);
   if (!root.content?.length) return null;
@@ -283,13 +294,5 @@ export function TipTapArticleBody({
         ? [{ position: 50, node: inlineSlot }]
         : [];
 
-  if (!slots.length) {
-    return (
-      <div className={PROSE_STACK_CLASS}>
-        {nodes.map((node, index) => renderNode(node, index, language))}
-      </div>
-    );
-  }
-
-  return <div className={PROSE_STACK_CLASS}>{insertInlineSlots(nodes, slots, language)}</div>;
+  return <div className={PROSE_STACK_CLASS}>{renderArticleNodes(nodes, slots, language, headingFeatures)}</div>;
 }

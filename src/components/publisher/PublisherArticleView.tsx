@@ -17,6 +17,8 @@ import { publisherArticleUrl } from "../../publisher/public/queries";
 import { getSiteSocialLinksForLanguage, socialFollowLabel } from "../../config/siteSocialLinks";
 import { ArticleBannerBlock, PublisherArticleBanners } from "./PublisherArticleBanners";
 import { ArticleHeroVideo } from "./ArticleHeroVideo";
+import { ArticleTreasuryPilot, ArticleTreasuryReading } from "./ArticleTreasuryPilot";
+import { getTreasuryPilot } from "../../publisher/public/treasuryPilot";
 import { hasArticleVideo, youtubePosterUrl } from "../../publisher/types/video";
 import { localizedPath } from "../../i18n/routing";
 import { dateLocaleForArticles } from "../../publisher/public/hubCopy";
@@ -51,6 +53,13 @@ export function PublisherArticleView({
     const preset = banner.preset ?? inferChannelBannerPreset(banner);
     return !isInlineBannerPreset(preset) || !nativeBannerPresets.has(preset);
   });
+  const pilot = getTreasuryPilot(lang, article.slug, article.content);
+  const headingFeatures = pilot
+    ? [
+        { heading: pilot.beforeHeading, node: <ArticleTreasuryPilot language={pilot.language} /> },
+        ...(pilot.beforeCtaHeading ? [{ heading: pilot.beforeCtaHeading, node: <ArticleTreasuryReading language={pilot.language} items={pilot.related} /> }] : []),
+      ]
+    : [];
   // Banners explicitly placed within the text take precedence over duplicate legacy or fallback banners.
   const articleMain = (
     <>
@@ -62,6 +71,7 @@ export function PublisherArticleView({
         <TipTapArticleBody
           document={article.content}
           language={lang}
+          headingFeatures={headingFeatures}
           inlineSlots={legacyBanners
             .filter((b) => b.placement === "inline")
             .map((b) => ({
@@ -91,6 +101,7 @@ export function PublisherArticleView({
           {article.references_text}
         </div>
       ) : null}
+      {pilot && !pilot.beforeCtaHeading ? <ArticleTreasuryReading language={pilot.language} items={pilot.related} /> : null}
       <PublisherArticleBanners banners={legacyBanners} placement="bottom" language={lang} />
       {!nativeBannerPresets.has("lobo") && <LoboChannelArticleBanner slug={article.slug} language={lang} banners={legacyBanners} />}
       <div className="insight-share mt-12">
@@ -223,7 +234,7 @@ export function PublisherArticleView({
             </div>
           </section>
 
-          {related.length ? (
+          {!pilot && related.length ? (
             <section className="border-t border-gold/[0.14] px-5 py-14 md:px-8">
               <div className="mx-auto max-w-5xl">
                 <h2 className="font-serif text-3xl tracking-tight">

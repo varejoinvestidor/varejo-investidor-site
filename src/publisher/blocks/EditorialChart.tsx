@@ -2,9 +2,11 @@ import { chartScale, type ChartData } from "./editorialBlocks";
 import { articleChartLocale } from "./chartLocale";
 import styles from "./EditorialChart.module.css";
 
-export function EditorialChart({ data, language = "pt" }: { data: ChartData; language?: string }) {
+export function EditorialChart({ data, language = "pt", scaleBounds }: { data: ChartData; language?: string; scaleBounds?: readonly [number, number] }) {
   const { unit, scroll, values, lang, dir, show } = articleChartLocale(language);
-  const scale = chartScale(data.points);
+  const scale = chartScale(scaleBounds
+    ? [...data.points, ...scaleBounds.map((value) => ({ label: "", value }))]
+    : data.points);
   const count = data.points.length;
   const width = Math.max(440, count * 85 + 72);
   const left = 58, right = width - 12;
