@@ -3,10 +3,9 @@
 import { SelectEditorialArt } from "./SelectEditorialArt";
 import { FaqEditorialHeading } from "../FaqEditorialArt";
 import { serializeJsonLd } from "../../security/serializeJsonLd";
-import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { SELECT_FAQ_CATEGORIES, type SelectFaqCategoryId, type SelectFaqItem } from "../../select/faq/catalog";
 import { selectFaqChrome } from "../../select/faq/chrome";
-import { selectFaqBaseItems, selectFaqItems } from "../../select/faq/resolve";
 import { trackVarejoClick } from "../SiteSections";
 
 const ICONS: Record<string, string> = {
@@ -29,10 +28,13 @@ function postEvent(body: Record<string, string>) {
   void fetch("/api/select/faq-event", { method: "POST", headers: { "content-type": "application/json" }, body: payload, keepalive: true });
 }
 
-export function SelectFaq({ locale, contactUrl }: { locale: string; contactUrl: string }) {
+export function SelectFaq(props: { locale: string; contactUrl: string }) {
+  return <PublishedSelectFaq key={props.locale} {...props} />;
+}
+
+function PublishedSelectFaq({ locale, contactUrl }: { locale: string; contactUrl: string }) {
   const chrome = selectFaqChrome(locale);
-  const base = useMemo(() => selectFaqBaseItems(locale).items, [locale]);
-  const [items, setItems] = useState(base);
+  const [items, setItems] = useState<SelectFaqItem[]>([]);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<SelectFaqCategoryId | "all">("all");
   const [open, setOpen] = useState<string | null>(null);
@@ -40,17 +42,15 @@ export function SelectFaq({ locale, contactUrl }: { locale: string; contactUrl: 
   const searchId = useId();
   const categories = new Set(items.map((item) => item.category)).size;
 
-  useEffect(() => setItems(base), [base]);
-
   useEffect(() => {
     const controller = new AbortController();
-    void fetch(`/api/select/faq?locale=${encodeURIComponent(locale)}`, { signal: controller.signal })
+    void fetch(`/api/select/faq?locale=${encodeURIComponent(locale)}`, { signal: controller.signal, cache: "no-store" })
       .then((response) => (response.ok ? response.json() : null))
       .catch(() => null)
-      .then(async (data: { items?: SelectFaqItem[] } | null) => {
-        if (controller.signal.aborted) return;
-        const next = data?.items?.length ? data.items : (await selectFaqItems(locale)).items;
-        if (!controller.signal.aborted) setItems(next);
+      .then((data: { source?: string; items?: SelectFaqItem[] } | null) => {
+        if (!controller.signal.aborted && data?.source === "database" && Array.isArray(data.items)) {
+          setItems(data.items);
+        }
       })
       .catch(() => undefined);
     return () => controller.abort();
@@ -72,8 +72,8 @@ export function SelectFaq({ locale, contactUrl }: { locale: string; contactUrl: 
   }, [items, locale]);
 
   useEffect(() => {
-    postEvent({ kind: "view", locale });
-  }, [locale]);
+    if (items.length) postEvent({ kind: "view", locale });
+  }, [items.length, locale]);
 
   const normalized = query.trim().toLocaleLowerCase();
   const filtered = items.filter((item) => {
@@ -96,6 +96,9 @@ export function SelectFaq({ locale, contactUrl }: { locale: string; contactUrl: 
       return next;
     });
   }
+
+  // An empty or unavailable authoritative response must not render the catalog or FAQPage schema.
+  if (!items.length) return null;
 
   return (
     <section id="perguntas-frequentes" className="private-faq border-y border-white/10 bg-[#070807] px-5 py-16 text-[#f4f1ea] md:px-8 md:py-24">
