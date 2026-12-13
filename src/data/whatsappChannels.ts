@@ -682,3 +682,4 @@ export const whatsappLandingCopy: Record<
 export function hasWhatsAppChannels(locale: WhatsAppLandingLocale) {
   return Boolean(whatsappChannels[locale]?.formiga && whatsappChannels[locale]?.lobo);
 }
+
