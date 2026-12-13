@@ -2,6 +2,7 @@ import { CHART_NODE, INLINE_BANNER_NODE, validateChart, validateInlineBanner } f
 import { EditorialChart } from "../blocks/EditorialChart";
 import { InlineArticleBanner } from "../blocks/InlineArticleBanner";
 import type { ReactNode } from "react";
+import { anchorText, type ExampleAnchor } from "./editorialTrio";
 import { YouTubeEmbedPlayer } from "../../components/publisher/YouTubeEmbedPlayer";
 import { parseYouTubeVideoId } from "../editor/youtubeEmbed";
 
@@ -227,10 +228,11 @@ function renderNode(node: TipTapNode, index: number, language: string): ReactNod
 
 type InlineSlot = { position: number; node: ReactNode };
 type HeadingSlot = { heading: string; node: ReactNode };
+type ExampleSlot = { anchor: ExampleAnchor; node: ReactNode };
 const headingText = (n: TipTapNode): string => typeof n.text === "string" ? n.text : n.content?.map(headingText).join("") ?? "";
 
-function insertInlineSlots(nodes: TipTapNode[], slots: InlineSlot[], language: string, feature?: HeadingSlot): ReactNode[] {
-  if (!slots.length && !feature) return nodes.map((node, index) => renderNode(node, index, language));
+function insertInlineSlots(nodes: TipTapNode[], slots: InlineSlot[], language: string, feature?: HeadingSlot, examples: ExampleSlot[] = []): ReactNode[] {
+  if (!slots.length && !feature && !examples.length) return nodes.map((node, index) => renderNode(node, index, language));
 
   const sorted = [...slots].sort((a, b) => a.position - b.position);
   const output: ReactNode[] = [];
@@ -241,7 +243,15 @@ function insertInlineSlots(nodes: TipTapNode[], slots: InlineSlot[], language: s
       output.push(<div key="approved-editorial-feature">{feature.node}</div>);
       feature = undefined;
     }
+    const matching = examples.filter(e => nodes[i].type === e.anchor.type &&
+      anchorText(headingText(nodes[i])) === e.anchor.text);
+    for (const e of matching.filter(s => s.anchor.edge === "before")) {
+      output.push(<div key={`example-before-${i}`}>{e.node}</div>);
+    }
     output.push(renderNode(nodes[i], i, language));
+    for (const e of matching.filter(s => s.anchor.edge === "after")) {
+      output.push(<div key={`example-after-${i}`}>{e.node}</div>);
+    }
     const progress = ((i + 1) / nodes.length) * 100;
     while (slotIndex < sorted.length && progress >= sorted[slotIndex].position) {
       output.push(
@@ -270,6 +280,7 @@ export function TipTapArticleBody({
   inlineSlot,
   inlineSlots,
   headingSlot,
+  exampleSlots,
   language = "pt",
 }: {
   document: Record<string, unknown>;
@@ -279,6 +290,7 @@ export function TipTapArticleBody({
   /** Banners no meio do texto; `position` = % do corpo (ex.: 35, 50, 72). */
   inlineSlots?: InlineSlot[];
   headingSlot?: HeadingSlot;
+  exampleSlots?: ExampleSlot[];
 }) {
   const root = normalizeDocForDisplay(document as TipTapNode);
   if (!root.content?.length) return null;
@@ -291,7 +303,7 @@ export function TipTapArticleBody({
         ? [{ position: 50, node: inlineSlot }]
         : [];
 
-  if (!slots.length && !headingSlot) {
+  if (!slots.length && !headingSlot && !exampleSlots?.length) {
     return (
       <div className={PROSE_STACK_CLASS}>
         {nodes.map((node, index) => renderNode(node, index, language))}
@@ -299,5 +311,5 @@ export function TipTapArticleBody({
     );
   }
 
-  return <div className={PROSE_STACK_CLASS}>{insertInlineSlots(nodes, slots, language, headingSlot)}</div>;
+  return <div className={PROSE_STACK_CLASS}>{insertInlineSlots(nodes, slots, language, headingSlot, exampleSlots)}</div>;
 }
