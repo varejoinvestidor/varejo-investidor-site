@@ -1,0 +1,71 @@
+{
+  "india-la-nueva-frontera-del-capital-global": [
+    {
+      "id": "india-la-nueva-frontera-del-capital-global-1",
+      "kind": "visual",
+      "title": "Del crecimiento al resultado de un fondo",
+      "prompt": "El país crece, pero el fondo que invierte en India baja. ¿Cómo pueden ocurrir las dos cosas a la vez?",
+      "options": [
+        {
+          "label": "El fondo replica el crecimiento del PIB.",
+          "correct": false,
+          "feedback": "El PIB mide la producción de la economía, no el rendimiento de la cartera del fondo."
+        },
+        {
+          "label": "El PIB, los beneficios y las cotizaciones miden cosas distintas.",
+          "correct": true,
+          "feedback": "Un fondo tiene empresas concretas y paga precios de mercado. Puede bajar aunque la economía crezca."
+        }
+      ],
+      "metrics": [
+        "PIB: producción del país",
+        "Beneficios: resultado de empresas",
+        "Rentabilidad: cambio en el valor de la inversión"
+      ],
+      "assumptions": ""
+    },
+    {
+      "id": "india-la-nueva-frontera-del-capital-global-2",
+      "kind": "scenario",
+      "title": "La misma inversión, dos monedas",
+      "prompt": "Una inversión en India sube un 10 % en rupias en seis meses. En ese mismo período, la rupia pierde un 8 % frente a tu moneda. ¿Cuánto ganas en tu moneda?",
+      "options": [
+        {
+          "label": "+1,2 %",
+          "correct": true,
+          "feedback": "Multiplica los factores: 1,10 × 0,92 − 1 = 1,2 %."
+        },
+        {
+          "label": "+2 %",
+          "correct": false,
+          "feedback": "Sumar los porcentajes ignora que el cambio de moneda se aplica al valor final en rupias."
+        }
+      ],
+      "metrics": [
+        "Rentabilidad local: +10 %",
+        "Variación de la rupia: −8 %"
+      ],
+      "assumptions": "Ejemplo ficticio a seis meses, sin cobertura cambiaria, comisiones, impuestos ni distribuciones."
+    },
+    {
+      "id": "india-la-nueva-frontera-del-capital-global-3",
+      "kind": "checkpoint",
+      "title": "El mismo país no implica la misma cartera",
+      "prompt": "Dos ETF anuncian exposición a India. ¿Qué debes comparar para saber de dónde vendría el riesgo de cada uno?",
+      "options": [
+        {
+          "label": "Solo el país que figura en el nombre.",
+          "correct": false,
+          "feedback": "Dos fondos pueden centrarse en el mismo país y tener carteras muy distintas."
+        },
+        {
+          "label": "Reglas del índice, pesos sectoriales, concentración, costes y exposición cambiaria.",
+          "correct": true,
+          "feedback": "El nombre del país no explica qué empresas incluye el ETF ni cuánto pesa cada una."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    }
+  ]
+}

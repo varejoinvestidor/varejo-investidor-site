@@ -5,6 +5,8 @@ import catalog from "./editorialExampleEntries.pt.json";
 import manifests from "./editorialExampleAnchors.pt.json";
 import englishCatalog from "./editorialExampleEntries.en.json";
 import englishManifests from "./editorialExampleAnchors.en.json";
+import spanishCatalog from "./editorialExampleEntries.es.json";
+import spanishManifests from "./editorialExampleAnchors.es.json";
 import { usesOriginalTradingArticle } from "./originalTradingArticles";
 import { anchorText, resolveEditorialPlan, type ExampleAnchor } from "./editorialTrio";
 
@@ -99,8 +101,11 @@ const englishArticleCopy: Readonly<Record<string, ReadonlyArray<readonly [string
     ["6. A global market in different spindles","6. A global market across time zones"],
   ],
 };
-function polishEnglishArticle(document: Record<string,unknown>, slug:string):Record<string,unknown> {
-  const edits = englishArticleCopy[slug];
+function polishLocalizedArticle(document: Record<string,unknown>, slug:string, language:string):Record<string,unknown> {
+  const edits = language === "en" ? englishArticleCopy[slug] : language === "es" && slug === "india-la-nueva-frontera-del-capital-global" ? [
+    ["Indy — iShares India 50 ETF", "INDY — iShares India 50 ETF"],
+    ["PPE — Fondo de ganancias de WisdomTree India", "EPI — WisdomTree India Earnings Fund"],
+  ] as const : undefined;
   if (!edits) return document;
   function visit(node:unknown):unknown {
     if (!object(node)) return node;
@@ -114,9 +119,9 @@ function polishEnglishArticle(document: Record<string,unknown>, slug:string):Rec
   return visit(document) as Record<string,unknown>;
 }
 export function editorialExampleCatalog(language: string, slug: string, document: Record<string, unknown>, cover: string | null, headerVideoId:string|null): {content:Record<string,unknown>;view:EditorialExamplesView} | null {
-  const entries: Readonly<Record<string, unknown>> = language === "en" ? englishCatalog : dictionary;
-  const anchors: Readonly<Record<string, unknown>> = language === "en" ? englishManifests : published;
-  if ((language !== "pt" && language !== "en") || usesOriginalTradingArticle(language,slug) || (language === "pt" && handBuilt.has(slug)) ||
+  const entries: Readonly<Record<string, unknown>> = language === "en" ? englishCatalog : language === "es" ? spanishCatalog : dictionary;
+  const anchors: Readonly<Record<string, unknown>> = language === "en" ? englishManifests : language === "es" ? spanishManifests : published;
+  if ((language !== "pt" && language !== "en" && language !== "es") || usesOriginalTradingArticle(language,slug) || (language === "pt" && handBuilt.has(slug)) ||
       !Object.prototype.hasOwnProperty.call(entries,slug) || !Object.prototype.hasOwnProperty.call(anchors,slug)) return null;
   const content = entries[slug], record = anchors[slug];
   if (!exercises(content)) return null;
@@ -126,5 +131,5 @@ export function editorialExampleCatalog(language: string, slug: string, document
   if (!manifest(record)) return null;
   const plan = record.anchors.map((anchor,i)=>({anchor,exercise:content[i]}));
   const result = resolveEditorialPlan(document,cover,plan,new Set(record.decorative),slug===treasuryArticleSlug?treasuryReplacement:undefined);
-  return result ? { content:language === "en" ? polishEnglishArticle(result.content,slug) : result.content,view:{examples:result.examples,fallback:null,treasury:slug===treasuryArticleSlug} } : null;
+  return result ? { content:polishLocalizedArticle(result.content,slug,language),view:{examples:result.examples,fallback:null,treasury:slug===treasuryArticleSlug} } : null;
 }
