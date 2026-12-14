@@ -3,6 +3,11 @@ import { canonicalEliteAsset, isCryptoAsset, isIndexCfdAsset } from "./pipAsset"
 export type EliteDirection = "Compra" | "Venda";
 export type CloseOutcome = "take" | "stop" | "manual";
 
+/** BTC cotado em USD, incluindo os aliases normalizados da corretora. */
+export function isEliteBtcUsd(asset: string): boolean {
+  return /^(BTC|XBT)\/USD$/.test(canonicalEliteAsset(asset));
+}
+
 /** Tamanho de 1 pip em unidades de preço do par. */
 export function pipSizeForAsset(asset: string): number {
   const a = canonicalEliteAsset(asset);
@@ -10,6 +15,8 @@ export function pipSizeForAsset(asset: string): number {
   if (a.includes("XAU") || a.includes("GOLD") || a.includes("XAG")) return 0.1;
   if (a.includes("USOIL") || a.includes("WTI") || a.includes("BRENT") || a.includes("OIL")) return 0.01;
   if (isIndexCfdAsset(a)) return 1;
+  // Relatório Elite: 100 pontos de variação em BTC/USD equivalem a 10 pips.
+  if (isEliteBtcUsd(a)) return 10;
   if (isCryptoAsset(a)) return 1;
   if (a.includes("/")) return 0.0001;
   return 0.01;
