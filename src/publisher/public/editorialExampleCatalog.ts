@@ -5,6 +5,7 @@ import catalog from "./editorialExampleEntries.pt.json";
 import manifests from "./editorialExampleAnchors.pt.json";
 import englishCatalog from "./editorialExampleEntries.en.json";
 import englishManifests from "./editorialExampleAnchors.en.json";
+import frenchPilot from "./editorialExamplePilot.fr.json";
 import { usesOriginalTradingArticle } from "./originalTradingArticles";
 import { anchorText, resolveEditorialPlan, type ExampleAnchor } from "./editorialTrio";
 
@@ -114,11 +115,19 @@ function polishEnglishArticle(document: Record<string,unknown>, slug:string):Rec
   return visit(document) as Record<string,unknown>;
 }
 export function editorialExampleCatalog(language: string, slug: string, document: Record<string, unknown>, cover: string | null, headerVideoId:string|null): {content:Record<string,unknown>;view:EditorialExamplesView} | null {
-  const entries: Readonly<Record<string, unknown>> = language === "en" ? englishCatalog : dictionary;
-  const anchors: Readonly<Record<string, unknown>> = language === "en" ? englishManifests : published;
-  if ((language !== "pt" && language !== "en") || usesOriginalTradingArticle(language,slug) || (language === "pt" && handBuilt.has(slug)) ||
-      !Object.prototype.hasOwnProperty.call(entries,slug) || !Object.prototype.hasOwnProperty.call(anchors,slug)) return null;
-  const content = entries[slug], record = anchors[slug];
+  if (usesOriginalTradingArticle(language,slug) || (language === "pt" && handBuilt.has(slug))) return null;
+  let content: unknown, record: unknown;
+  if (language === "fr" && slug === "banques-fonds-et-gestionnaires") {
+    const pilot = frenchPilot["banques-fonds-et-gestionnaires"];
+    content = pilot.entries;
+    record = pilot.manifest;
+  } else if (language === "pt" || language === "en") {
+    const entries: Readonly<Record<string, unknown>> = language === "en" ? englishCatalog : dictionary;
+    const anchors: Readonly<Record<string, unknown>> = language === "en" ? englishManifests : published;
+    if (!Object.prototype.hasOwnProperty.call(entries,slug) || !Object.prototype.hasOwnProperty.call(anchors,slug)) return null;
+    content = entries[slug];
+    record = anchors[slug];
+  } else return null;
   if (!exercises(content)) return null;
   if (mediaGuard(record)) {
     return confirmedMedia(record,document,headerVideoId) ? { content:document, view:{fallback:content,examples:[],treasury:false} } : null;

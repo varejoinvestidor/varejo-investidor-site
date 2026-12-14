@@ -8,6 +8,8 @@ const copy = {
     correct:"Correto. ",review:"Reveja a hipótese. ",show:"Ver",assumptions:"premissas",points:"pontos de atenção",and:"e",assumptionsLabel:"Premissas:",pointsLabel:"Pontos de atenção"},
   en: {lang:"en",example:"EXAMPLE",visual:"Read the visual",scenario:"Test a scenario",checkpoint:"Check your understanding",
     correct:"Correct. ",review:"Take another look. ",show:"Show",assumptions:"assumptions",points:"key figures",and:"and",assumptionsLabel:"Assumptions:",pointsLabel:"Key figures"},
+  fr: {lang:"fr",example:"EXEMPLE",visual:"Lecture visuelle",scenario:"Tester un scénario",checkpoint:"Vérifier sa compréhension",
+    correct:"Bonne réponse. ",review:"Reprenez le raisonnement. ",show:"Voir",assumptions:"les hypothèses",points:"les chiffres clés",and:"et",assumptionsLabel:"Hypothèses :",pointsLabel:"Chiffres clés"},
 } as const;
 const balances = [
   {day:"D0", amount:"+R$ 300 mil", x:52, y:25},
@@ -165,7 +167,7 @@ function PtScenarioVisual({slug}:{slug?:string}) {
 
 export function ArticleExercise({exercise,index,treasuryBalance=false,pet,map,language="pt",articleSlug}:{exercise:EditorialExercise;index:number;language?:string;articleSlug?:string;treasuryBalance?:boolean;pet?:Exclude<EditorialPet,"harpia">;map?:ReactNode}) {
   const section = `vi-exercise-${index + 1}`;
-  const ui = copy[language === "en" ? "en" : "pt"];
+  const ui = copy[language === "en" ? "en" : language === "fr" ? "fr" : "pt"];
   return <div role="region" aria-labelledby={section} className={styles.exercise} lang={ui.lang} data-article-exercise={exercise.kind}>
     <small className={styles.eyebrow}>{ui.example} {String(index+1).padStart(2,"0")} · {ui[exercise.kind]}</small>
     <h3 id={section}>{exercise.title}</h3>
