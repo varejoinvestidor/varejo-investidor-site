@@ -30,7 +30,8 @@ export {
   type Locale,
   type SupportedLocale,
 } from "./locales";
-import type { SupportedLocale } from "./locales";
+import { SUPPORTED_LOCALES, type SupportedLocale } from "./locales";
+import { getFormigaChannelUrl } from "../data/whatsappChannels";
 
 export type TranslationSchema = typeof en;
 
@@ -59,4 +60,17 @@ const translationMap = {
   he,
 } satisfies Record<SupportedLocale, TranslationSchema>;
 
-export const translations: Record<string, TranslationSchema> = translationMap;
+// Os botões de entrada gratuitos usam o mesmo diretório oficial de canais.
+// Preserve os textos e as demais URLs de cada idioma.
+export const translations: Record<string, TranslationSchema> = Object.fromEntries(
+  SUPPORTED_LOCALES.map((locale) => {
+    const copy = translationMap[locale];
+    return [locale, {
+      ...copy,
+      freeChannel: {
+        ...copy.freeChannel,
+        link: getFormigaChannelUrl(locale, copy.freeChannel.link),
+      },
+    }];
+  }),
+);
