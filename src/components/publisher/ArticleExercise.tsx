@@ -6,6 +6,8 @@ import styles from "./ArticleExercise.module.css";
 const copy = {
   pt: {lang:"pt-BR",example:"EXEMPLO",visual:"Leitura visual",scenario:"Teste de cenário",checkpoint:"Checagem de entendimento",
     correct:"Correto. ",review:"Reveja a hipótese. ",show:"Ver",assumptions:"premissas",points:"pontos de atenção",and:"e",assumptionsLabel:"Premissas:",pointsLabel:"Pontos de atenção"},
+  es: {lang:"es",example:"EJEMPLO",visual:"Lectura visual",scenario:"Prueba de escenario",checkpoint:"Comprueba lo aprendido",
+    correct:"Correcto. ",review:"Revisa la hipótesis. ",show:"Ver",assumptions:"supuestos",points:"datos clave",and:"y",assumptionsLabel:"Supuestos:",pointsLabel:"Datos clave"},
   en: {lang:"en",example:"EXAMPLE",visual:"Read the visual",scenario:"Test a scenario",checkpoint:"Check your understanding",
     correct:"Correct. ",review:"Take another look. ",show:"Show",assumptions:"assumptions",points:"key figures",and:"and",assumptionsLabel:"Assumptions:",pointsLabel:"Key figures"},
 } as const;
@@ -165,7 +167,7 @@ function PtScenarioVisual({slug}:{slug?:string}) {
 
 export function ArticleExercise({exercise,index,treasuryBalance=false,pet,map,language="pt",articleSlug}:{exercise:EditorialExercise;index:number;language?:string;articleSlug?:string;treasuryBalance?:boolean;pet?:Exclude<EditorialPet,"harpia">;map?:ReactNode}) {
   const section = `vi-exercise-${index + 1}`;
-  const ui = copy[language === "en" ? "en" : "pt"];
+  const ui = copy[language === "en" ? "en" : language === "es" ? "es" : "pt"];
   return <div role="region" aria-labelledby={section} className={styles.exercise} lang={ui.lang} data-article-exercise={exercise.kind}>
     <small className={styles.eyebrow}>{ui.example} {String(index+1).padStart(2,"0")} · {ui[exercise.kind]}</small>
     <h3 id={section}>{exercise.title}</h3>
