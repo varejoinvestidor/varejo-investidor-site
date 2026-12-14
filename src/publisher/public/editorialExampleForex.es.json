@@ -1,0 +1,88 @@
+{
+  "slug": "forex-el-mercado-de-divisas-y-la-disputa-invisible-entre-economias",
+  "anchors": [
+    {
+      "type": "heading",
+      "text": "4. Liquidez: ¿Quién se mueve realmente Forex?",
+      "edge": "before"
+    },
+    {
+      "type": "heading",
+      "text": "6. Un mercado global en diferentes husillos",
+      "edge": "before"
+    },
+    {
+      "type": "heading",
+      "text": "9. El verdadero significado de las divisas comerciales",
+      "edge": "before"
+    }
+  ],
+  "decorative": [
+    "https://ztqezyntjvtjfrxfchaf.supabase.co/storage/v1/object/public/publisher-media/uploads/1795677753754-Ecosistema_Global_de_Liquidez_Financeira.png",
+    "https://ztqezyntjvtjfrxfchaf.supabase.co/storage/v1/object/public/publisher-media/uploads/1795677879402-Mercados_Globais_em_Diferentes_Fusos_Hor__rios.png"
+  ],
+  "entries": [
+    {
+      "id": "forex-el-mercado-de-divisas-y-la-disputa-invisible-entre-economias-1",
+      "kind": "visual",
+      "title": "Qué moneda se está cotizando",
+      "prompt": "Si el EUR/USD pasa de 1,10 a 1,12, ¿cómo se lee ese cambio?",
+      "options": [
+        {
+          "label": "Un dólar pasa de valer 1,10 a valer 1,12 euros",
+          "correct": false,
+          "feedback": "Eso invierte el par: en EUR/USD, la moneda base es el euro."
+        },
+        {
+          "label": "Un euro pasa de valer 1,10 a valer 1,12 dólares",
+          "correct": true,
+          "feedback": "La primera moneda es la unidad de referencia; la segunda expresa su precio."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    },
+    {
+      "id": "forex-el-mercado-de-divisas-y-la-disputa-invisible-entre-economias-2",
+      "kind": "scenario",
+      "title": "La misma factura cuesta más en reales",
+      "prompt": "Una importadora debe 10.000 USD. El tipo de cambio pasa de 5,00 a 5,30 BRL por dólar antes del pago. ¿Cuánto aumenta el coste en reales?",
+      "options": [
+        {
+          "label": "3.000 BRL",
+          "correct": true,
+          "feedback": "La diferencia es de 0,30 BRL por dólar: 10.000 × 0,30 = 3.000 BRL."
+        },
+        {
+          "label": "300 BRL",
+          "correct": false,
+          "feedback": "Multiplica los 0,30 BRL por los 10.000 USD de la factura, no por 1.000."
+        }
+      ],
+      "metrics": [
+        "Antes: 50.000 BRL. Después: 53.000 BRL."
+      ],
+      "assumptions": "Ejemplo hipotético en Brasil, sin cobertura cambiaria, impuestos ni margen de cambio. Se mantienen las cifras y monedas del original."
+    },
+    {
+      "id": "forex-el-mercado-de-divisas-y-la-disputa-invisible-entre-economias-3",
+      "kind": "checkpoint",
+      "title": "El tipo de interés sube y la moneda cae",
+      "prompt": "En un escenario hipotético, el banco central sube el tipo de interés, pero su moneda se deprecia. ¿Qué conviene revisar antes de explicar el movimiento?",
+      "options": [
+        {
+          "label": "Solo cuánto subió el tipo local",
+          "correct": false,
+          "feedback": "La decisión no demuestra por sí sola la causa del movimiento."
+        },
+        {
+          "label": "Qué esperaba el mercado, qué comunicó el banco y qué pasó con la otra moneda",
+          "correct": true,
+          "feedback": "El tipo de cambio es relativo. La sorpresa y las expectativas sobre el futuro pueden pesar más que el dato aislado."
+        }
+      ],
+      "metrics": [],
+      "assumptions": ""
+    }
+  ]
+}
