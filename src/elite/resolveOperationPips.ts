@@ -1,4 +1,4 @@
-import { computeSignalPips, formatPipsLabel } from "./pips";
+import { computeSignalPips, formatPipsLabel, isEliteBtcUsd } from "./pips";
 import type { EliteOperationRow } from "./types";
 
 export type ResolvedOperationPips = {
@@ -6,7 +6,7 @@ export type ResolvedOperationPips = {
   label: string;
 };
 
-/** Pips exibidos e consolidados: manual no admin; demais casos recalculados por ativo/níveis. */
+/** Mantém ajustes manuais e resultados de BTC/USD já gravados; recalcula os demais. */
 export function resolveOperationPips(row: EliteOperationRow): ResolvedOperationPips {
   if (row.status === "active") {
     return { pips: 0, label: row.result_label?.trim() || "Em andamento" };
@@ -21,6 +21,11 @@ export function resolveOperationPips(row: EliteOperationRow): ResolvedOperationP
   if (manual) {
     const label = row.result_label?.trim() || formatPipsLabel(row.result_pips);
     return { pips: row.result_pips, label };
+  }
+
+  // Não reconverta resultados históricos de BTC/USD quando mudar a escala dos próximos cálculos.
+  if (isEliteBtcUsd(row.asset) && Number.isFinite(row.result_pips)) {
+    return { pips: row.result_pips, label: row.result_label?.trim() || formatPipsLabel(row.result_pips) };
   }
 
   const calc = computeSignalPips({
