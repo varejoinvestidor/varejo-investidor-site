@@ -4,6 +4,8 @@ import { EditorialPetTip, type EditorialPet } from "./EditorialPetSprite";
 import styles from "./ArticleExercise.module.css";
 
 const copy = {
+  es: {lang:"es",example:"EJEMPLO",visual:"Lectura del gráfico",scenario:"Prueba de escenario",checkpoint:"Comprobación",
+    correct:"Correcto. ",review:"Revisa el planteamiento. ",show:"Ver",assumptions:"los supuestos",points:"las cifras clave",and:"y",assumptionsLabel:"Supuestos:",pointsLabel:"Cifras clave"},
   pt: {lang:"pt-BR",example:"EXEMPLO",visual:"Leitura visual",scenario:"Teste de cenário",checkpoint:"Checagem de entendimento",
     correct:"Correto. ",review:"Reveja a hipótese. ",show:"Ver",assumptions:"premissas",points:"pontos de atenção",and:"e",assumptionsLabel:"Premissas:",pointsLabel:"Pontos de atenção"},
   en: {lang:"en",example:"EXAMPLE",visual:"Read the visual",scenario:"Test a scenario",checkpoint:"Check your understanding",
@@ -163,13 +165,29 @@ function PtScenarioVisual({slug}:{slug?:string}) {
   </details>;
 }
 
+function SpanishForexVisual() {
+  return <figure className={styles.scenarioFigure} data-es-forex-visual>
+    <figcaption><strong>De 1,10 a 1,12</strong><small>USD por euro · cotizaciones hipotéticas</small></figcaption>
+    <ul>
+      {[{label:"Cotización inicial",value:110,display:"1,10 USD"},{label:"Cotización posterior",value:112,display:"1,12 USD"}].map(({label,value,display}) => <li key={label}>
+        <span>{label}</span><strong>{display}</strong>
+        <span className={styles.scenarioBar} aria-hidden="true">
+          <svg viewBox="0 0 120 1" preserveAspectRatio="none" focusable="false"><rect width={value} height="1" /></svg>
+        </span>
+      </li>)}
+    </ul>
+    <p>La escala va de 0 a 1,20 USD por euro. La unidad comparada siempre es 1 EUR.</p>
+  </figure>;
+}
+
 export function ArticleExercise({exercise,index,treasuryBalance=false,pet,map,language="pt",articleSlug}:{exercise:EditorialExercise;index:number;language?:string;articleSlug?:string;treasuryBalance?:boolean;pet?:Exclude<EditorialPet,"harpia">;map?:ReactNode}) {
   const section = `vi-exercise-${index + 1}`;
-  const ui = copy[language === "en" ? "en" : "pt"];
+  const ui = copy[language === "en" || language === "es" ? language : "pt"];
   return <div role="region" aria-labelledby={section} className={styles.exercise} lang={ui.lang} data-article-exercise={exercise.kind}>
     <small className={styles.eyebrow}>{ui.example} {String(index+1).padStart(2,"0")} · {ui[exercise.kind]}</small>
     <h3 id={section}>{exercise.title}</h3>
     {map ?? (language === "en" && exercise.kind === "visual" ? <EnglishVisual slug={articleSlug}/> : null)}
+    {language === "es" && exercise.kind === "visual" && articleSlug === "forex-el-mercado-de-divisas-y-la-disputa-invisible-entre-economias" ? <SpanishForexVisual /> : null}
     <fieldset className={styles.comparison}>
       <legend>{exercise.prompt}</legend>
       <div className={styles.choices}>
