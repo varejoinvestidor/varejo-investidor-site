@@ -415,11 +415,11 @@ export function EliteReportAdmin({ operations, monthly, totalOperations, loadErr
               <input
                 name="manual_pips"
                 type="number"
-                step={1}
+                step="any"
                 required
                 value={draft.manualPips}
                 onChange={(e) => setDraft((p) => ({ ...p, manualPips: e.target.value }))}
-                placeholder="Ex: -120"
+                placeholder="Ex: -120 ou 37,6"
                 className={`${fieldClass} mt-1 font-mono`}
               />
             </label>
