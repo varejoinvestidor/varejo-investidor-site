@@ -1,4 +1,4 @@
-"""Combine explicit Varejo Admin JSON exports and call a local PT->ES translator.
+"""Combine explicit Varejo Admin JSON exports and call a local translator for one explicit PT-origin language pair.
 Usage: python3 scripts/offline-translate-bundle.py --translator /path/pt_es.py export*.json > translated.json
 No network, no auto-save and no implicit reads/writes of articles.
 """
@@ -10,6 +10,10 @@ import sys
 
 parser = ArgumentParser(description=__doc__)
 parser.add_argument("--translator", type=Path, required=True)
+parser.add_argument("--target", default="es", choices=(
+    "en", "es", "fr", "de", "it", "ar", "fa", "hi", "ur", "bn", "tr",
+    "ru", "id", "vi", "th", "tl", "zh", "ja", "ko", "pl", "he",
+), help="Idioma de destino que o tradutor local foi preparado para gerar.")
 parser.add_argument("exports", type=Path, nargs="+")
 args = parser.parse_args()
 jobs, seen, flat = [], set(), []
@@ -19,8 +23,8 @@ for path in args.exports:
         parser.error(f"Formato desconhecido: {path.name}")
     for job in bundle["jobs"]:
         stamp = job["stamp"]
-        if stamp["sourceLanguage"] != "pt" or stamp["draftLanguage"] != "es":
-            parser.error("Este modelo traduz apenas de português para espanhol.")
+        if stamp["sourceLanguage"] != "pt" or stamp["draftLanguage"] != args.target:
+            parser.error(f"O arquivo não corresponde ao par pt → {args.target}.")
         if stamp["draftId"] in seen:
             parser.error(f"Rascunho repetido: {stamp['draftId']}")
         seen.add(stamp["draftId"])

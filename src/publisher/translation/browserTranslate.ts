@@ -10,6 +10,11 @@ type TranslatorOptions = {
   monitor?: (monitor: EventTarget) => void;
 };
 
+const technicalText = /https?:\/\/\S+|\b[A-Z]{3}\/[A-Z]{3}\b|\b(?:USD|BRL|EUR|GBP|JPY|CHF|INR|BTC|ETH|XAU|PLN|MFO|ETF|ETFs|FX|PIPS?)\b/gu;
+function isTranslatable(text: string) {
+  return /\p{L}/u.test(text.replace(technicalText, ""));
+}
+
 type LocalTranslationApi = { create(options: TranslatorOptions): Promise<LocalTranslator> };
 
 export function getLocalTranslationApi(): LocalTranslationApi | undefined {
@@ -29,7 +34,7 @@ export async function translateDraftLocally<T extends TranslationDocument>(
   const copy = structuredClone(draft);
   const refs: { input: string; set: (str: string) => void }[] = [];
   function append(input: string | null | undefined, set: (value: string) => void) {
-    if (input && /\p{L}/u.test(input.replace(/https?:\/\/\S+|\b[A-Z]{3}\/[A-Z]{3}\b/gu, ""))) refs.push({ input, set });
+    if (input && isTranslatable(input)) refs.push({ input, set });
   }
   function walk(node: TextNode) {
     if (node.type === "articleBanner" || node.type === "youtube") return;
@@ -49,14 +54,23 @@ export async function translateDraftLocally<T extends TranslationDocument>(
   let meaningful = 0, unchanged = 0;
   for (const [index, input] of inputs.entries()) {
     signal?.throwIfAborted();
-    const chunks = input.match(/[\s\S]{1,1400}(?:\s|$)|[\s\S]{1,1400}/gu) ?? [];
+    const chunks = input.match(/[\s\S]{1,1200}(?:\s|$)|[\s\S]{1,1200}/gu) ?? [];
     const pieces: string[] = [];
     for (const chunk of chunks) {
-      const translated = await translator.translate(chunk.trim(), { signal });
-      if (!translated.trim()) throw new Error("A tradução devolveu um trecho vazio. O rascunho não foi modificado.");
-      pieces.push(translated.trim());
+      signal?.throwIfAborted();
+      const core = chunk.trim();
+      // A long node may end in a fragment containing only numbers, punctuation or currency.
+      // Chrome can return an empty string for these; keep the source fragment verbatim.
+      if (!isTranslatable(core)) { pieces.push(chunk); continue; }
+      let translated = (await translator.translate(core, { signal })).trim();
+      if (!translated) {
+        signal?.throwIfAborted();
+        translated = (await translator.translate(core, { signal })).trim();
+      }
+      if (!translated) throw new Error(`O Chrome devolveu um trecho vazio (${index + 1}/${inputs.length}). Nada foi alterado. Use a opção offline abaixo.`);
+      pieces.push(chunk.replace(core, () => translated));
     }
-    const text = pieces.join(" ");
+    const text = pieces.join("");
     answers.set(input, text);
     if (input.length >= 35 && /\s/.test(input)) {
       meaningful++;
