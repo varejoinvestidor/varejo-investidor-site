@@ -430,7 +430,7 @@ export function ArticleEditorWorkspace({ initial, categories, tags, profile }: P
     const api = getLocalTranslationApi();
     const source = translateSource, target = article.language;
     if (!api) {
-      setSaveError("Este navegador não oferece tradução local. Tente no Chrome de computador atualizado.");
+      setSaveError("Este navegador não oferece tradução local. Use a opção offline abaixo.");
       return;
     }
     if (source === target || article.status !== "draft" || isDirtyRef.current) return;
@@ -462,9 +462,13 @@ export function ArticleEditorWorkspace({ initial, categories, tags, profile }: P
       }));
     } catch (failure) {
       const name = failure instanceof Error ? failure.name : "";
-      setSaveError(name === "NotSupportedError" || name === "NotAllowedError"
-        ? "O Chrome não disponibilizou esse par de idiomas neste computador. Nenhum texto foi substituído."
-        : failure instanceof Error ? failure.message : "A tradução local não foi concluída.");
+      setSaveError(name === "NotSupportedError"
+        ? "O Chrome não disponibiliza esse par de idiomas neste computador. Use a opção offline abaixo."
+        : name === "NotAllowedError"
+          ? "O Chrome não conseguiu iniciar ou baixar o pacote de idioma. Tente de novo ou use a opção offline abaixo."
+          : name === "TimeoutError" || name === "AbortError"
+            ? "O Chrome não concluiu a tradução a tempo. Use a opção offline abaixo. Nada foi alterado."
+            : failure instanceof Error ? failure.message : "A tradução local não foi concluída. Nada foi alterado.");
     } finally {
       translator?.destroy();
       setTranslating(false); setTranslateProgress(null);
@@ -472,7 +476,7 @@ export function ArticleEditorWorkspace({ initial, categories, tags, profile }: P
   }
 
   async function onOfflineFile(file?: File) {
-    if (article.status !== "draft" || article.language !== "es" || !canPublish(profile.role) || isDirtyRef.current || savingRef.current) return;
+    if (article.status !== "draft" || article.language === "pt" || !canPublish(profile.role) || isDirtyRef.current || savingRef.current) return;
     setTranslating(true);
     setSaveError(null);
     setOfflineInfo(null);
@@ -847,9 +851,13 @@ export function ArticleEditorWorkspace({ initial, categories, tags, profile }: P
                 Sem chave de API. Depende dos idiomas disponíveis no Chrome; a primeira vez pode baixar um pacote. Revise o rascunho antes de publicar.
               </p>
             )}
-            {article.status === "draft" && article.language === "es" && canPublish(profile.role) && (
+            {article.status === "draft" && article.language !== "pt" && canPublish(profile.role) && (
               <div className="mt-3 space-y-2 rounded border border-line/30 p-2">
-                <p className="text-xs font-semibold text-paper">Tradução offline do português</p>
+                <p className="text-xs font-semibold text-paper">{`Alternativa offline · PT → ${article.language.toUpperCase()}`}</p>
+                <p className="text-[10px] leading-5 text-paper/50">
+                  Use se o Chrome não oferecer o idioma ou devolver texto incompleto. Exporte o JSON, traduza localmente e importe de volta.
+                  O rascunho não é publicado por esta ação.
+                </p>
                 <button type="button" disabled={preview || translating || isDirty}
                   onClick={() => void onOfflineFile()}
                   className="rounded border border-line/30 px-2 py-1 text-xs text-paper disabled:opacity-50">

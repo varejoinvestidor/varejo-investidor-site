@@ -29,3 +29,25 @@ test("rejeita tradução incompleta e texto devolvido no idioma de origem", asyn
   await assert.rejects(translateDraftLocally(input, {translate: async () => "", destroy() {}}), /trecho vazio/);
   await assert.rejects(translateDraftLocally(input, {translate: async (text) => text, destroy() {}}), /confirmar/);
 });
+
+test("mantém um fragmento numérico no fim de um parágrafo longo sem enviá-lo ao Chrome", async () => {
+  const words = "carteira ".repeat(133) + "já ";
+  const result = await translateDraftLocally({ ...input, excerpt: words + "  USD 2025 — 12%" }, {
+    translate: async (text) => {
+      assert.match(text, /[a-z]/i);
+      return "Описание";
+    }, destroy() {},
+  });
+  assert.equal(result.excerpt, "Описание   USD 2025 — 12%");
+});
+
+test("tenta novamente quando o Chrome devolve texto vazio uma única vez", async () => {
+  let calls = 0;
+  const result = await translateDraftLocally(input, {
+    translate: async () => ++calls === 1 ? "  " : "Русский перевод",
+    destroy() {},
+  });
+  assert.equal(calls, 5);
+  assert.equal(result.title, "Русский перевод");
+  assert.notEqual(input.title, result.title);
+});

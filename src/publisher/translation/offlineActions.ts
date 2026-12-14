@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import type { ActionResult } from "../articles/actions";
 import { slugifyTitle } from "../articles/slug";
 import { canEditArticle, canPublish } from "../permissions";
+import { isSupportedLocale } from "../../i18n/locales";
 import { getPublisherSession } from "../supabase/server";
 import { applyOfflineNodes, exportOfflineNodes, type OfflineFields, type OfflineNode, type OfflineStamp } from "./offlineDraft";
 
@@ -28,7 +29,7 @@ function hash(input: unknown): string {
 }
 
 async function readPair(draftId: string, language: string) {
-  if (typeof draftId !== "string" || !uuid.test(draftId) || language !== "es") throw new Error("Destino inválido para tradução offline.");
+  if (typeof draftId !== "string" || !uuid.test(draftId) || !isSupportedLocale(language) || language === "pt") throw new Error("Destino inválido para tradução offline.");
   const { supabase, profile, user } = await getPublisherSession();
   if (!supabase || !profile || !user || !canPublish(profile.role)) throw new Error("Sessão inválida.");
   const { data: draft } = await supabase.from("articles").select(COLUMNS).eq("id", draftId).maybeSingle();
@@ -74,7 +75,7 @@ export async function importOfflineTranslation(
     if (editorUpdatedAt !== draft.updated_at || hash(matches[0].stamp) !== hash(stamp)) {
       throw new Error("O rascunho ou original mudou após a exportação. Exporte novamente.");
     }
-    const translated = applyOfflineNodes(fields(source), fields(draft), matches[0].nodes);
+    const translated = applyOfflineNodes(fields(source), fields(draft), matches[0].nodes, language);
     // No status change and no media/tag/category writes. Compare-and-swap prevents replacing a newer draft.
     const slug = draft.slug.startsWith("rascunho-")
       ? [slugifyTitle(translated.title ?? ""), draft.id.slice(0, 8)].filter(Boolean).join("-")

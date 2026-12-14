@@ -54,3 +54,24 @@ test("will not overwrite a previously edited draft with the same node structure"
 test("preserves linked URLs and prevents injecting URL or money changes into text", () => {
   assert.throws(() => applyOfflineNodes(source, draft, rows().map((x) => x.id === "title" ? {...x, text: "Oro www.example.com" } : x)), /links/);
 });
+
+test("aceita persa e russo mantendo os dados, mas rejeita cópia em português ou escrita errada", () => {
+  const original = { ...source, title: "Estrutura de gestão para famílias investidores", excerpt: "Aprenda a distribuir o patrimônio em diferentes mercados" };
+  const copy = structuredClone(original);
+  const rows = exportOfflineNodes(original, copy);
+  const bundle = (t: string, e: string) => rows.map(r => ({
+    id: r.id, source: r.text,
+    text: r.id === "title" ? t : r.id === "excerpt" ? e : r.text,
+    status: "ready",
+  }));
+  for (const [lang, title, excerpt] of [
+    ["fa", "ساختار مدیریت برای خانواده‌های سرمایه‌گذار", "با روش‌های توزیع دارایی در بازارهای مختلف آشنا شوید"],
+    ["ru", "Структура управления капиталом семей", "Как распределять активы на разных рынках"],
+  ]) {
+    const translated = applyOfflineNodes(original, copy, bundle(title, excerpt), lang);
+    assert.equal(translated.title, title);
+    assert.deepEqual(translated.content, copy.content);
+  }
+  assert.throws(() => applyOfflineNodes(original, copy, bundle(original.title, original.excerpt), "fa"), /idioma de destino/);
+  assert.throws(() => applyOfflineNodes(original, copy, bundle("An equivalent English title", "An alternative sentence in English"), "ru"), /idioma de destino/);
+});
