@@ -1,0 +1,96 @@
+{
+  "banques-fonds-et-gestionnaires": {
+    "entries": [
+      {
+        "id": "banques-fonds-et-gestionnaires-1",
+        "kind": "visual",
+        "title": "Qui fait quoi ?",
+        "prompt": "Un investisseur souscrit une part sur une plateforme. Qui choisit les actifs du portefeuille ?",
+        "options": [
+          {
+            "label": "Le gestionnaire, dans le cadre du mandat du fonds",
+            "correct": true,
+            "feedback": "Distribuer une part et décider de l’allocation du portefeuille sont deux rôles distincts."
+          },
+          {
+            "label": "La plateforme qui reçoit l’ordre, dans tous les cas",
+            "correct": false,
+            "feedback": "Une plateforme peut distribuer les parts sans sélectionner les actifs."
+          }
+        ],
+        "metrics": [],
+        "assumptions": ""
+      },
+      {
+        "id": "banques-fonds-et-gestionnaires-2",
+        "kind": "scenario",
+        "title": "La valeur d’une part n’est pas le solde bancaire",
+        "prompt": "Un fonds fictif détient 1 200 000 BRL d’actifs, a 120 000 BRL de passif et compte 100 000 parts. Quelle est la valeur de l’actif net par part ?",
+        "options": [
+          {
+            "label": "12,00 BRL",
+            "correct": false,
+            "feedback": "Ce montant ne tient pas compte du passif du fonds."
+          },
+          {
+            "label": "10,80 BRL",
+            "correct": true,
+            "feedback": "L’actif net est de 1 080 000 BRL. Divisez ce montant par 100 000 parts : vous obtenez 10,80 BRL par part."
+          }
+        ],
+        "metrics": [
+          "Actif : 1 200 000 BRL ; passif : 120 000 BRL ; actif net : 1 080 000 BRL."
+        ],
+        "assumptions": "Bilan fictif à une date donnée. Toutes les parts ont les mêmes droits. La devise de l’exemple original est conservée."
+      },
+      {
+        "id": "banques-fonds-et-gestionnaires-3",
+        "kind": "checkpoint",
+        "title": "Où repérer la concentration ?",
+        "prompt": "Un porteur de parts souhaite savoir si le fonds dépend fortement d’un secteur ou d’un émetteur. Que doit-il consulter en premier ?",
+        "options": [
+          {
+            "label": "La politique d’investissement et la composition publiée du portefeuille",
+            "correct": true,
+            "feedback": "La politique indique les limites ; la composition présente les expositions effectives, à la date du relevé."
+          },
+          {
+            "label": "Uniquement le relevé du compte utilisé pour acheter les parts",
+            "correct": false,
+            "feedback": "Le relevé indique le nombre de parts, pas les actifs détenus par le fonds."
+          }
+        ],
+        "metrics": [],
+        "assumptions": ""
+      }
+    ],
+    "manifest": {
+      "anchors": [
+        {
+          "type": "heading",
+          "text": "3. Les gestionnaires : qui prend les décisions d’investissement ?",
+          "edge": "before"
+        },
+        {
+          "type": "heading",
+          "text": "5. Pourquoi ces différences sont-elles importantes pour le marché ?",
+          "edge": "before"
+        },
+        {
+          "type": "heading",
+          "text": "7. La vision de l’harpie : comprendre avant d’interpréter",
+          "edge": "before"
+        }
+      ],
+      "decorative": [
+        "https://ztqezyntjvtjfrxfchaf.supabase.co/storage/v1/object/public/publisher-media/uploads/1795658728457-Lobos_e_Capital_Global.png",
+        "https://ztqezyntjvtjfrxfchaf.supabase.co/storage/v1/object/public/publisher-media/uploads/1795658817771-Fundo_de_Investimentos_em_A____o.png",
+        "https://ztqezyntjvtjfrxfchaf.supabase.co/storage/v1/object/public/publisher-media/uploads/1795658868460-Reuni__o_de_Investimentos_em_Gravura.png",
+        "https://ztqezyntjvtjfrxfchaf.supabase.co/storage/v1/object/public/publisher-media/uploads/1795658971735-Tr__ade_do_Poder_Financeiro.png",
+        "https://ztqezyntjvtjfrxfchaf.supabase.co/storage/v1/object/public/publisher-media/uploads/1795659026038-Estrat__gas_Financeiros_ao_Redor_do_Globo.png",
+        "https://ztqezyntjvtjfrxfchaf.supabase.co/storage/v1/object/public/publisher-media/uploads/1795659094093-Rede_Financeira_Global_em_Gravura.png",
+        "https://ztqezyntjvtjfrxfchaf.supabase.co/storage/v1/object/public/publisher-media/uploads/1795659139199-Harpia_Contemplando_o_Mundo.png"
+      ]
+    }
+  }
+}
