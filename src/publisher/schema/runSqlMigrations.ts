@@ -19,6 +19,7 @@ export const ELITE_MIGRATION_FILES = [
   "20260320170000_elite_september_2022.sql",
   "20260321120000_elite_august_2018.sql",
   "20260321130000_elite_september_2018.sql",
+  "20261214231020_elite_decimal_pips.sql",
 ] as const;
 
 export const VI_ANALYTICS_MIGRATION_FILES = [
