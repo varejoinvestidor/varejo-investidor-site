@@ -107,11 +107,12 @@ function polishLocalizedArticle(document: Record<string,unknown>, slug:string, l
     ["PPE — Fondo de ganancias de WisdomTree India", "EPI — WisdomTree India Earnings Fund"],
   ] as const : undefined;
   if (!edits) return document;
+  const replacements: ReadonlyArray<readonly [string, string]> = edits;
   function visit(node:unknown):unknown {
     if (!object(node)) return node;
     if (node.type === "text" && typeof node.text === "string") {
       const before = node.text;
-      const after = edits.reduce((value,[from,to])=>value.replace(from,to),before);
+      const after = replacements.reduce((value,[from,to])=>value.replace(from,to),before);
       return before === after ? node : {...node,text:after};
     }
     return Array.isArray(node.content) ? {...node,content:node.content.map(visit)} : node;
