@@ -6,7 +6,7 @@ import "./publisherPublicTheme.css";
 import Link from "next/link";
 import { PublisherCatalogNotice, type PublisherCatalogNoticeState } from "./PublisherCatalogNotice";
 import Image from "next/image";
-import { useMemo, useState, useCallback } from "react";
+import { useMemo, useState, useCallback, useEffect } from "react";
 import { motion } from "framer-motion";
 import { SiteChrome, SupportFooter, fadeUp, useSiteLocale } from "../SiteSections";
 import { FormigaChannelBanner } from "../banners/FormigaChannelBanner";
@@ -23,6 +23,8 @@ import { LoboPortalBanner } from "../../publisher/portal/LoboPortalBanner";
 import { DEFAULT_PORTAL_BLOCKS, type PortalBlock } from "../../publisher/portal/copy";
 import type { PortalVideo } from "../../publisher/portal/playback";
 import type { PortalBanner } from "../../publisher/portal/queries";
+
+import type { CatalogSearchArticle } from "../../publisher/public/catalogSearch";
 
 const PAGE_SIZE = 9;
 
@@ -49,6 +51,25 @@ export function PublisherArtigosHub({
 }) {
   const { locale, t, changeLocale } = useSiteLocale();
   const [query, setQuery] = useState("");
+  const term = query.trim();
+  const [remote, setRemote] = useState<{ term: string; language: string; results: CatalogSearchArticle[] } | null>(null);
+  useEffect(() => {
+    if (term.length < 2) return;
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      try {
+        const params = new URLSearchParams({ q: term, locale: language });
+        const response = await fetch(`/api/artigos/search?${params}`, { signal: controller.signal });
+        if (!response.ok) return;
+        const data = await response.json() as { results: CatalogSearchArticle[] };
+        if (!controller.signal.aborted) setRemote({ term, language, results: data.results });
+      } catch {
+        // The in-memory vitrine filter remains available.
+      }
+    }, 250);
+    return () => { window.clearTimeout(timer); controller.abort(); };
+  }, [term, language]);
+  const archiveMatches = remote?.term === term && remote.language === language ? remote.results : null;
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [category, setCategory] = useState<string | null>(null);
   const [featuredHover, setFeaturedHover] = useState(false);
@@ -76,7 +97,9 @@ export function PublisherArtigosHub({
     });
   }, [articles, category, featured?.slug, query]);
 
-  const visiblePosts = filtered.slice(0, visible);
+  const completeMatches = archiveMatches?.filter((match) => !category
+    || (match.category && localizePublisherCategory(pageLocale, match.category).toLowerCase() === localizePublisherCategory(pageLocale, category).toLowerCase()));
+  const visiblePosts = completeMatches ? [] : filtered.slice(0, visible);
   const dateLocale = dateLocaleForArticles(language);
   const blocks = portal?.blocks?.length ? portal.blocks : [...DEFAULT_PORTAL_BLOCKS];
   const show = (key: PortalBlock) => blocks.includes(key);
@@ -158,11 +181,20 @@ export function PublisherArtigosHub({
             <div className="mx-auto max-w-7xl">
               <input
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => { setQuery(e.target.value); setVisible(PAGE_SIZE); }}
+                maxLength={120}
                 placeholder={copy.searchPlaceholder}
                 aria-label={copy.searchPlaceholder}
                 className="insight-search-input w-full max-w-md rounded border border-gold/[0.2] px-4 py-3 text-sm outline-none focus:border-gold/50"
               />
+              {term.length >= 2 && completeMatches ? (
+                <ul aria-live="polite" className="mt-4 grid gap-2">
+                  {completeMatches.map((match) => <li key={match.slug} className="min-w-0 rounded border border-gold/20 p-3">
+                    <Link prefetch={false} href={getPublisherArticlePath(language, match.slug)} className="font-semibold text-gold underline">{match.title}</Link>
+                    {match.excerpt ? <p className="mt-1 line-clamp-2 text-sm text-paper/70">{match.excerpt}</p> : null}
+                  </li>)}
+                </ul>
+              ) : null}
             </div>
           </section>
         ) : null}
@@ -220,7 +252,7 @@ export function PublisherArtigosHub({
           </section>
         ) : null}
 
-        {show("list") ? (
+        {show("list") && !completeMatches ? (
         <section style={{ order: blocks.indexOf("list") }} className="border-t border-gold/[0.1] px-5 pb-24 pt-10 md:px-8">
           <div className="mx-auto max-w-7xl space-y-8">
             <h2 className="font-serif text-2xl tracking-tight text-paper md:text-3xl">{copy.moreArticles}</h2>
@@ -274,7 +306,7 @@ export function PublisherArtigosHub({
               })}
             </div>
 
-            {visible < filtered.length ? (
+            {!completeMatches && visible < filtered.length ? (
               <button
                 type="button"
                 onClick={() => setVisible((v) => v + PAGE_SIZE)}
