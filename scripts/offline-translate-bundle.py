@@ -1,5 +1,6 @@
-"""Combine explicit Varejo Admin JSON exports and call a local PT->ES translator.
+"""Combine explicit Varejo Admin JSON exports and call a local translator for the selected target.
 Usage: python3 scripts/offline-translate-bundle.py --translator /path/pt_es.py export*.json > translated.json
+For other supported locales, pass --target ur|id|th|vi with a compatible translator.
 No network, no auto-save and no implicit reads/writes of articles.
 """
 from argparse import ArgumentParser
@@ -9,6 +10,7 @@ import subprocess
 import sys
 
 parser = ArgumentParser(description=__doc__)
+parser.add_argument("--target", choices=["es", "ur", "id", "th", "vi"], default="es")
 parser.add_argument("--translator", type=Path, required=True)
 parser.add_argument("exports", type=Path, nargs="+")
 args = parser.parse_args()
@@ -19,8 +21,8 @@ for path in args.exports:
         parser.error(f"Formato desconhecido: {path.name}")
     for job in bundle["jobs"]:
         stamp = job["stamp"]
-        if stamp["sourceLanguage"] != "pt" or stamp["draftLanguage"] != "es":
-            parser.error("Este modelo traduz apenas de português para espanhol.")
+        if stamp["sourceLanguage"] != "pt" or stamp["draftLanguage"] != args.target:
+            parser.error(f"O lote precisa ter origem em português e destino {args.target}; use um tradutor compatível.")
         if stamp["draftId"] in seen:
             parser.error(f"Rascunho repetido: {stamp['draftId']}")
         seen.add(stamp["draftId"])

@@ -42,6 +42,7 @@ import { ArticleBannerPreviewStrip } from "./ArticleBannerPreview";
 import { suggestArticleSeo } from "./suggestArticleSeo";
 import { ArticleVideoFields } from "./ArticleVideoFields";
 import { emptyArticleVideos } from "../types/video";
+import { supportsOfflineTranslation } from "../translation/offlineDraft";
 import { exportOfflineTranslation, importOfflineTranslation } from "../translation/offlineActions";
 import { getLocalTranslationApi, translateDraftLocally } from "../translation/browserTranslate";
 
@@ -472,7 +473,7 @@ export function ArticleEditorWorkspace({ initial, categories, tags, profile }: P
   }
 
   async function onOfflineFile(file?: File) {
-    if (article.status !== "draft" || article.language !== "es" || !canPublish(profile.role) || isDirtyRef.current || savingRef.current) return;
+    if (article.status !== "draft" || !supportsOfflineTranslation(article.language) || !canPublish(profile.role) || isDirtyRef.current || savingRef.current) return;
     setTranslating(true);
     setSaveError(null);
     setOfflineInfo(null);
@@ -486,7 +487,7 @@ export function ArticleEditorWorkspace({ initial, categories, tags, profile }: P
         link.download = `vi-${article.language}-${article.id}.json`;
         link.click();
         window.setTimeout(() => URL.revokeObjectURL(url), 5000);
-        setOfflineInfo("Textos exportados. Processe o arquivo localmente e importe o resultado.");
+        setOfflineInfo("Textos exportados. Traduza os textos no idioma do rascunho e importe o JSON revisado.");
         return;
       }
       if (file.size > 850_000) throw new Error("O arquivo excede 850 KB. Divida o lote em arquivos menores.");
@@ -847,9 +848,10 @@ export function ArticleEditorWorkspace({ initial, categories, tags, profile }: P
                 Sem chave de API. Depende dos idiomas disponíveis no Chrome; a primeira vez pode baixar um pacote. Revise o rascunho antes de publicar.
               </p>
             )}
-            {article.status === "draft" && article.language === "es" && canPublish(profile.role) && (
+            {article.status === "draft" && supportsOfflineTranslation(article.language) && canPublish(profile.role) && (
               <div className="mt-3 space-y-2 rounded border border-line/30 p-2">
                 <p className="text-xs font-semibold text-paper">Tradução offline do português</p>
+                <p className="text-xs text-paper/65">Use tradução manual ou um tradutor local compatível com o idioma deste rascunho. A importação não publica.</p>
                 <button type="button" disabled={preview || translating || isDirty}
                   onClick={() => void onOfflineFile()}
                   className="rounded border border-line/30 px-2 py-1 text-xs text-paper disabled:opacity-50">

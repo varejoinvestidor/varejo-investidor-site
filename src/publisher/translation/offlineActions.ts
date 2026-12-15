@@ -6,7 +6,7 @@ import type { ActionResult } from "../articles/actions";
 import { slugifyTitle } from "../articles/slug";
 import { canEditArticle, canPublish } from "../permissions";
 import { getPublisherSession } from "../supabase/server";
-import { applyOfflineNodes, exportOfflineNodes, type OfflineFields, type OfflineNode, type OfflineStamp } from "./offlineDraft";
+import { applyOfflineNodes, exportOfflineNodes, supportsOfflineTranslation, type OfflineFields, type OfflineNode, type OfflineStamp } from "./offlineDraft";
 
 type Job = { stamp: OfflineStamp; nodes: OfflineNode[] };
 const VERSION = "vi-offline-translation-v1";
@@ -28,7 +28,7 @@ function hash(input: unknown): string {
 }
 
 async function readPair(draftId: string, language: string) {
-  if (typeof draftId !== "string" || !uuid.test(draftId) || language !== "es") throw new Error("Destino inválido para tradução offline.");
+  if (typeof draftId !== "string" || !uuid.test(draftId) || !supportsOfflineTranslation(language)) throw new Error("Destino inválido para tradução offline.");
   const { supabase, profile, user } = await getPublisherSession();
   if (!supabase || !profile || !user || !canPublish(profile.role)) throw new Error("Sessão inválida.");
   const { data: draft } = await supabase.from("articles").select(COLUMNS).eq("id", draftId).maybeSingle();

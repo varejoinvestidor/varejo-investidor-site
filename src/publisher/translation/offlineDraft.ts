@@ -1,4 +1,9 @@
 // Pure bridge for local text-node translators. Markup always comes from the target draft.
+const OFFLINE_TARGETS = ["es", "ur", "id", "th", "vi"] as const;
+export function supportsOfflineTranslation(language: string): boolean {
+  return (OFFLINE_TARGETS as readonly string[]).includes(language);
+}
+
 export const OFFLINE_FIELDS = ["title", "subtitle", "excerpt", "seo_title", "seo_description"] as const;
 export type OfflineFields = {
   [K in typeof OFFLINE_FIELDS[number]]: string | null;

@@ -54,3 +54,9 @@ test("will not overwrite a previously edited draft with the same node structure"
 test("preserves linked URLs and prevents injecting URL or money changes into text", () => {
   assert.throws(() => applyOfflineNodes(source, draft, rows().map((x) => x.id === "title" ? {...x, text: "Oro www.example.com" } : x)), /links/);
 });
+
+test("permite fallback nos quatro idiomas solicitados sem liberar português ou destinos não validados", async () => {
+  const { supportsOfflineTranslation } = await import("../src/publisher/translation/offlineDraft");
+  for (const locale of ["es", "ur", "id", "th", "vi"]) assert.equal(supportsOfflineTranslation(locale), true);
+  for (const locale of ["pt", "xx", "UR", ""]) assert.equal(supportsOfflineTranslation(locale), false);
+});
