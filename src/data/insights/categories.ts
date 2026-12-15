@@ -47,6 +47,10 @@ const labelsByLocale: Partial<Record<Locale, Record<InsightCategoryKey, string>>
   pt: ptLabels,
   en: enLabels,
   es: esLabels,
+  ur: {"global-economy": "عالمی معیشت", "monetary-policy": "زری پالیسی", "forex": "فاریکس", "stocks": "بین الاقوامی حصص", "crypto": "کرپٹو کرنسیاں", "gold-metals": "سونا اور دھاتیں", "oil-energy": "تیل اور توانائی", "etfs": "ای ٹی ایف اور فنڈز", "geopolitics": "جغرافیائی سیاست", "risk": "خطرے کا انتظام", "wealth": "دولت کی تعمیر"},
+  id: {"global-economy": "Ekonomi global", "monetary-policy": "Kebijakan moneter", "forex": "Valuta asing", "stocks": "Saham internasional", "crypto": "Mata uang kripto", "gold-metals": "Emas dan logam", "oil-energy": "Minyak dan energi", "etfs": "ETF dan dana investasi", "geopolitics": "Geopolitik", "risk": "Manajemen risiko", "wealth": "Membangun kekayaan"},
+  th: {"global-economy": "เศรษฐกิจโลก", "monetary-policy": "นโยบายการเงิน", "forex": "ตลาดแลกเปลี่ยนเงินตรา", "stocks": "หุ้นต่างประเทศ", "crypto": "คริปโทเคอร์เรนซี", "gold-metals": "ทองคำและโลหะ", "oil-energy": "น้ำมันและพลังงาน", "etfs": "ETF และกองทุน", "geopolitics": "ภูมิรัฐศาสตร์", "risk": "การจัดการความเสี่ยง", "wealth": "การสร้างความมั่งคั่ง"},
+  vi: {"global-economy": "Kinh tế toàn cầu", "monetary-policy": "Chính sách tiền tệ", "forex": "Ngoại hối", "stocks": "Cổ phiếu quốc tế", "crypto": "Tiền mã hóa", "gold-metals": "Vàng và kim loại", "oil-energy": "Dầu mỏ và năng lượng", "etfs": "ETF và quỹ đầu tư", "geopolitics": "Địa chính trị", "risk": "Quản lý rủi ro", "wealth": "Xây dựng tài sản"},
 };
 
 export const insightCategoryKeys: InsightCategoryKey[] = [
@@ -95,4 +99,12 @@ export function migrateLegacyCategory(
   if (legacy === "macro") return "global-economy";
   if (legacy === "commodities") return "gold-metals";
   return legacy as InsightCategoryKey;
+}
+
+/** Localize a known taxonomy label without changing the publisher's stored filter identity. */
+export function localizePublisherCategory(locale: Locale, name: string): string {
+  const normalized = name.trim().toLowerCase();
+  const key = insightCategoryKeys.find((key) =>
+    [key, enLabels[key], ptLabels[key], esLabels[key]].some((label) => label.toLowerCase() === normalized));
+  return key && labelsByLocale[locale] ? getCategoryLabel(locale, key) : name;
 }

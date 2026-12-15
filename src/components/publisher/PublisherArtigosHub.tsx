@@ -1,5 +1,6 @@
 "use client";
 
+import { localizePublisherCategory } from "../../data/insights/categories";
 import "./publisherPublicTheme.css";
 
 import Link from "next/link";
@@ -120,7 +121,7 @@ export function PublisherArtigosHub({
         {show("categories") ? (
         <section style={{ order: blocks.indexOf("categories") }} className="border-b border-gold/[0.14] px-5 py-6 md:px-8">
           <div className="mx-auto max-w-7xl">
-              <nav aria-label="Categorias" className="editorial-category-rail flex min-w-0 gap-2 overflow-x-auto pb-1">
+              <nav aria-label={copy.categories} className="editorial-category-rail flex min-w-0 gap-2 overflow-x-auto pb-1">
                 <button
                   type="button"
                   aria-pressed={category === null}
@@ -129,7 +130,7 @@ export function PublisherArtigosHub({
                     category === null ? "border-gold bg-gold/15 text-gold" : "border-gold/20 text-paper/55 hover:border-gold/40"
                   }`}
                 >
-                  Todos
+                  {copy.all}
                 </button>
                 {categories.map((cat) => (
                   <button
@@ -144,7 +145,7 @@ export function PublisherArtigosHub({
                       category === cat ? "border-gold bg-gold/15 text-gold" : "border-gold/20 text-paper/55 hover:border-gold/40"
                     }`}
                   >
-                    {cat}
+                    {localizePublisherCategory(locale, cat)}
                   </button>
                 ))}
               </nav>
@@ -210,8 +211,8 @@ export function PublisherArtigosHub({
                   </h2>
                   <p className="mt-4 max-w-xl text-base leading-relaxed text-paper/65 md:text-lg">{featured.excerpt}</p>
                   <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.2em] text-paper/40">
-                    {featured.category_name ?? "Editorial"} ·{" "}
-                    {new Date(featured.published_at).toLocaleDateString(dateLocale)}{featured.readingMinutes > 0 && ` · ${featured.readingMinutes} ${language === "pt" ? "min de leitura" : "min"}`}
+                    {featured.category_name ? localizePublisherCategory(locale, featured.category_name) : copy.editorial} ·{" "}
+                    {new Date(featured.published_at).toLocaleDateString(dateLocale)}{featured.readingMinutes > 0 && ` · ${featured.readingMinutes} ${copy.readingMinute}`}
                   </p>
                 </div>
               </Link>
@@ -222,7 +223,7 @@ export function PublisherArtigosHub({
         {show("list") ? (
         <section style={{ order: blocks.indexOf("list") }} className="border-t border-gold/[0.1] px-5 pb-24 pt-10 md:px-8">
           <div className="mx-auto max-w-7xl space-y-8">
-            <h2 className="font-serif text-2xl tracking-tight text-paper md:text-3xl">Mais artigos</h2>
+            <h2 className="font-serif text-2xl tracking-tight text-paper md:text-3xl">{copy.moreArticles}</h2>
 
             {!articles.length && !notice ? <p className="text-paper/55">{copy.empty}</p> : null}
 
@@ -263,7 +264,7 @@ export function PublisherArtigosHub({
                     ) : null}
                     <div className="flex flex-1 flex-col p-5 md:p-6">
                       <p className="text-[10px] font-bold uppercase tracking-widest text-gold/80">
-                        {post.category_name ?? "Editorial"} · {new Date(post.published_at).toLocaleDateString(dateLocale)}{post.readingMinutes > 0 && ` · ${post.readingMinutes} ${language === "pt" ? "min de leitura" : "min"}`}
+                        {post.category_name ? localizePublisherCategory(locale, post.category_name) : copy.editorial} · {new Date(post.published_at).toLocaleDateString(dateLocale)}{post.readingMinutes > 0 && ` · ${post.readingMinutes} ${copy.readingMinute}`}
                       </p>
                       <h3 className="mt-2 font-serif text-2xl tracking-tight group-hover:text-gold">{post.title}</h3>
                       <p className="mt-3 flex-1 text-sm leading-relaxed text-paper/60 line-clamp-4">{post.excerpt}</p>
