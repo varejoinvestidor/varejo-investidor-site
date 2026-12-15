@@ -181,26 +181,33 @@ export async function getPublishedArticleIndex(language: string): Promise<Articl
 }
 
 const searchArticleColumns = "id, slug, language, title, subtitle, excerpt, published_at, author_id, category_id";
-const readPublisherArticleSearch = unstable_cache(async (language: string) => {
+const readPublisherArticleSearch = unstable_cache(async (language: string, complete: boolean) => {
   const db = createPublisherPublicClient({ sourceRead: true });
   if (!db) throw new Error("Publisher search source unavailable");
-  const { data, error } = await db.from("articles")
-    .select(searchArticleColumns)
-    .eq("language", language)
-    .eq("status", "published")
-    .lte("published_at", new Date().toISOString())
-    .order("published_at", { ascending: false })
-    .limit(400);
-  if (error || !data) throw new Error("Publisher search source unavailable");
-  const rows = await hydrateSummaries(data as ArticleRow[], db);
+  const pageSize = 400;
+  const articleRows: ArticleRow[] = [];
+  const now = new Date().toISOString();
+  for (let from = 0; ; from += pageSize) {
+    const { data, error } = await db.from("articles").select(searchArticleColumns)
+      .eq("language", language)
+      .eq("status", "published")
+      .lte("published_at", now)
+      .order("published_at", { ascending: false })
+      .order("id", { ascending: true })
+      .range(from, from + pageSize - 1);
+    if (error || !data) throw new Error("Publisher search source unavailable");
+    articleRows.push(...(data as ArticleRow[]));
+    if (!complete || data.length < pageSize) break;
+  }
+  const rows = await hydrateSummaries(articleRows, db);
   return rows.map(({ id, slug, language, title, subtitle, excerpt, category_name, author_name }) => ({
     id, slug, language, title, subtitle, excerpt, category_name, author_name,
   }));
-}, ["publisher-public-search-index-v1"], { revalidate: 600, tags: [PUBLISHER_CATALOG_TAG] });
+}, ["publisher-public-search-index-v2"], { revalidate: 600, tags: [PUBLISHER_CATALOG_TAG] });
 
-export async function getPublisherArticleSearchIndex(language: string) {
+export async function getPublisherArticleSearchIndex(language: string, complete = false) {
   try {
-    return await readPublisherArticleSearch(language);
+    return await readPublisherArticleSearch(language, complete);
   } catch {
     return [];
   }
