@@ -17,10 +17,12 @@ const INTERNATIONAL_ELITE_PRICES = [
 type ElitePaymentCardsProps = {
   isPt: boolean;
   internationalSubscribeLabel?: string;
+  primaryCheckoutUrl?: string;
 };
 
-export function ElitePaymentCards({ isPt, internationalSubscribeLabel }: ElitePaymentCardsProps) {
-  const subscribeLabel = internationalSubscribeLabel ?? (isPt ? "Assinar" : "Subscribe");
+export function ElitePaymentCards({ isPt, internationalSubscribeLabel, primaryCheckoutUrl }: ElitePaymentCardsProps) {
+  const showPrimaryCheckout = !isPt && Boolean(primaryCheckoutUrl);
+  const subscribeLabel = internationalSubscribeLabel ?? (isPt ? "Assinar" : showPrimaryCheckout ? "Pay with Stripe" : "Subscribe");
 
   return (
     <div className={`grid gap-5 ${isPt ? "lg:grid-cols-[0.92fr_1.08fr]" : "mx-auto max-w-3xl"}`}>
@@ -87,15 +89,33 @@ export function ElitePaymentCards({ isPt, internationalSubscribeLabel }: ElitePa
           <span data-payment-region="international" className={styles.regionBadge}>
             {isPt ? "Internacional" : "International"}
           </span>
-          <p className="mt-6 text-xs font-bold uppercase tracking-[0.26em] text-gold">Stripe</p>
+          {!showPrimaryCheckout ? <p className="mt-6 text-xs font-bold uppercase tracking-[0.26em] text-gold">Stripe</p> : null}
           <h3 className="mt-3 font-serif text-4xl tracking-[-0.05em] text-paper">
-            {isPt ? "Pagamento Internacional" : "International Payment"}
+            {isPt ? "Pagamento Internacional" : showPrimaryCheckout ? "Elite subscription plans" : "International Payment"}
           </h3>
           <p className="mt-4 leading-8 text-paper/[0.68]">
             {isPt
               ? "Assine o Canal Elite em dólar via Stripe, ideal para clientes fora do Brasil."
-              : "Subscribe to the Elite Channel in dollars through Stripe for international clients."}
+              : showPrimaryCheckout
+                ? "Choose your billing period in the English Lastlink checkout. You can also pay through Stripe."
+                : "Subscribe to the Elite Channel in dollars through Stripe for international clients."}
           </p>
+          {showPrimaryCheckout ? (
+            <>
+              <a
+                href={primaryCheckoutUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="premium-button-gold mt-6 flex w-full items-center justify-center border border-gold bg-gold px-5 py-4 text-center text-sm font-black uppercase tracking-[0.14em] text-ink transition hover:-translate-y-0.5 sm:w-fit"
+              >
+                Subscribe via Lastlink
+              </a>
+              <p className="mt-3 text-sm leading-relaxed text-paper/70">
+                Review the billing period, currency and final amount before paying.
+              </p>
+              <h4 className="mt-8 text-sm font-bold text-paper">Prefer Stripe? Select a plan below.</h4>
+            </>
+          ) : null}
           <div className="mt-6 grid flex-1 gap-3">
             {INTERNATIONAL_ELITE_PRICES.map(([period, periodPt, price], index) => (
               <div key={period} className="grid gap-3 border border-[#31547a]/70 bg-paper/[0.035] p-4 sm:grid-cols-[1fr_auto_auto] sm:items-center">
@@ -110,7 +130,8 @@ export function ElitePaymentCards({ isPt, internationalSubscribeLabel }: ElitePa
                   href={ELITE_STRIPE_LINKS[index]}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="border border-gold bg-gold px-4 py-3 text-center text-[11px] font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5 hover:bg-paper"
+                  className={`border border-gold px-4 py-3 text-center text-[11px] font-black uppercase tracking-[0.16em] transition hover:-translate-y-0.5 hover:bg-paper hover:text-ink ${showPrimaryCheckout ? "text-gold" : "bg-gold text-ink"}`}
+                  aria-label={showPrimaryCheckout ? `${subscribeLabel}: ${period}` : undefined}
                 >
                   {subscribeLabel}
                 </a>
