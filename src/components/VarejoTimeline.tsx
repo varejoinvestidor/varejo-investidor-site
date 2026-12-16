@@ -602,26 +602,10 @@ export function VarejoTimeline({ locale }: { locale: Locale }) {
         <section aria-labelledby="timeline-future-heading" className="relative mt-12 overflow-hidden rounded-2xl border border-current/35 border-t-[3px] p-5 shadow-lg md:p-8">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-current/[0.07]" />
           <h3 id="timeline-future-heading" className="relative font-serif text-3xl leading-tight md:text-4xl">{future[0]}</h3>
-          <div aria-hidden="true" dir="ltr" className="relative mt-5 isolate overflow-hidden rounded-xl border border-current/20 bg-current/[0.045] text-inherit">
-            <svg viewBox="0 0 900 240" fill="none" className="block h-auto w-full" focusable="false">
-              <g stroke="currentColor" strokeWidth="1" opacity="0.13">
-                <path d="M0 52h900M0 92h900M0 132h900M0 172h900M0 212h900"/>
-                <path d="M98 0v240m101-240v240m101-240v240m101-240v240m101-240v240m101-240v240m101-240v240m101-240v240"/>
-              </g>
-              <path d="M0 193c102-28 167-65 258-45 72 15 139 57 222 36 83-21 131-65 217-42 60 17 135 45 203 19v79H0Z" fill="currentColor" opacity="0.07"/>
-              <path d="M58 184h784" stroke="currentColor" strokeWidth="2.5" strokeDasharray="4 8" opacity="0.48"/>
-              <path d="m294 176 9 8-9 8m321-16 9 8-9 8" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.62"/>
-              <g stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M150 137V66c-20-15-45-16-68-8v64c25-9 47-8 68 15Zm0 0V66c20-15 45-16 68-8v64c-25-9-47-8-68 15Zm-51-55c12-2 23 0 34 4m-34 11c12-2 23 0 34 4m34-15c11-4 22-6 34-4m-34 19c11-4 22-6 34-4M150 137v37" />
-                <path transform="translate(-55 10)" opacity="0.52" d="M383 145h134m-124 0V90h34m0 55V48h47v97m0-64h31v64M445 145v-19h12v19M403 101h8m-8 12h8m-8 12h8m26-61h10m8 0h10m-28 14h10m8 0h10m-28 14h10m8 0h10m-28 14h10m8 0h10m20-12h10m-10 12h10m-10 12h10M450 145v29" />
-                <g transform="translate(54 10)" opacity="0.52"><circle cx="750" cy="94" r="48"/><ellipse cx="750" cy="94" rx="23" ry="48"/><path d="M702 94h96m-87-24h78m-78 48h78m-39 24v32"/></g>
-                <circle cx="150" cy="184" r="6"/><circle cx="450" cy="184" r="6"/><circle cx="750" cy="184" r="6"/>
-              </g>
-            </svg>
-            <div className="pointer-events-none absolute inset-x-0 bottom-[24%] top-[7%] grid grid-cols-3 grid-rows-1 items-end">
-              <Image src="/characters/lobo-xilo-partner-wolf.webp" width={904} height={1000} alt="" sizes="(min-width: 1024px) 176px, 18vw" className="col-start-2 h-full max-h-full w-[55%] min-h-0 min-w-0 justify-self-center object-contain object-bottom translate-x-[22%]" />
-              <Image {...INSTITUTIONAL_CHARACTER_ART.harpia} alt="" sizes="(min-width: 1024px) 176px, 18vw" className="col-start-3 h-full max-h-full w-[55%] min-h-0 min-w-0 justify-self-center object-contain object-bottom -translate-x-[22%]" />
-            </div>
+          <div aria-hidden="true" className="relative mt-5 grid grid-cols-3 items-end gap-1 rounded-xl border border-current/15 px-1 pb-1 pt-3 sm:gap-3 sm:px-3 sm:pb-2">
+            <Image src="/formacao/formiga.webp" width={640} height={640} alt="" sizes="(min-width: 1024px) 288px, 30vw" className="h-20 w-full min-w-0 object-contain object-bottom sm:h-32 md:h-52" />
+            <Image {...INSTITUTIONAL_CHARACTER_ART.servicesAgreement} alt="" sizes="(min-width: 1024px) 288px, 30vw" className="h-20 w-full min-w-0 object-contain object-bottom sm:h-32 md:h-52" />
+            <Image {...INSTITUTIONAL_CHARACTER_ART.research} alt="" sizes="(min-width: 1024px) 288px, 30vw" className="h-20 w-full min-w-0 object-contain object-bottom sm:h-32 md:h-52" />
           </div>
           <div className="relative mt-7 md:mt-9">
             <div aria-hidden="true" className="pointer-events-none absolute bottom-10 start-4 top-5 w-px border-s border-dashed border-current opacity-40 md:hidden" />
