@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { AdaptiveEditorialImage } from "../../src/components/AdaptiveEditorialImage";
 import Image from "next/image";
 import { ELITE_LASTLINK_PLANS_PT } from "../../src/data/eliteLastlinkPricingPt";
+import { ELITE_LASTLINK_EN_URL } from "../../src/data/whatsappJourney";
 import { INSTITUTIONAL_CHARACTER_ART } from "../../src/data/institutionalCharacterArt";
 import { ElitePaymentCards } from "../../src/components/ElitePaymentCards";
 import { ServicesFaq } from "../../src/components/services/ServicesFaq";
@@ -754,7 +755,7 @@ export default function ServicesPage() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_12%,rgba(201,155,62,0.08),transparent_42%)]" />
         <div className="relative mx-auto max-w-7xl">
           <div className="mx-auto max-w-4xl text-center">
-            <p className="text-xs font-black uppercase tracking-[0.3em] text-gold">{intlSections?.eliteBadge ?? "Canal Elite"}</p>
+            <p className="text-xs font-black uppercase tracking-[0.3em] text-gold">{intlSections?.eliteBadge ?? (locale === "en" ? "Harpia Elite" : "Canal Elite")}</p>
             <h2 className="mt-4 font-serif text-4xl leading-[1.02] tracking-[-0.045em] text-ink md:text-6xl">
               {isPt
                 ? "Research Elite no WhatsApp"
@@ -763,13 +764,15 @@ export default function ServicesPage() {
             <p className="mx-auto mt-5 max-w-3xl text-base leading-8 text-ink/[0.66] md:text-lg">
               {isPt
                 ? "Escolha a forma de pagamento do Canal Elite. Clientes no Brasil pagam em reais via Lastlink. Clientes internacionais assinam em dólar via Stripe."
-                : intlSections?.eliteText ??
-                  "Choose how to subscribe to Elite Research. International clients pay in dollars through Stripe."}
+                : locale === "en"
+                   ? "Subscribe to Elite Research through Lastlink, or use Stripe as an alternative. Plans are listed in US dollars."
+                   : intlSections?.eliteText ??
+                     "Choose how to subscribe to Elite Research. International clients pay in dollars through Stripe."}
             </p>
           </div>
 
           <div className="mt-10">
-            <ElitePaymentCards isPt={isPt} />
+            <ElitePaymentCards isPt={isPt} primaryCheckoutUrl={locale === "en" ? ELITE_LASTLINK_EN_URL : undefined} />
           </div>
         </div>
       </section>
