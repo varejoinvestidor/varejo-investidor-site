@@ -23,6 +23,7 @@ export type PublicArticleSummary = {
 };
 
 export type PublicArticleDetail = PublicArticleSummary & {
+  author_avatar_url?: string;
   content: Record<string, unknown>;
   references_text: string | null;
   sources: { label: string; url: string }[];
