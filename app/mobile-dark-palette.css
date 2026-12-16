@@ -96,3 +96,46 @@
     overflow-wrap: anywhere;
   }
 }
+
+/* Carry the language gate's night palette to public institutional pages.
+ * Limit to mobile dark mode; do not recolor charts, photography, or market signals. */
+@media (max-width: 767px) {
+  html[data-site-theme="dark"] body:has(main > :is(.services-hero, .education-hero, .about-hero, .select-hero, .private-hero)),
+  html[data-site-theme="dark"] main:has(> :is(.services-hero, .education-hero, .about-hero, .select-hero, .private-hero)),
+  html[data-site-theme="dark"] main:has(> :is(.services-hero, .education-hero, .about-hero, .select-hero, .private-hero)) > section,
+  html[data-site-theme="dark"] body:has(main > :is(.services-hero, .education-hero, .about-hero, .select-hero, .private-hero)) :is(.site-header, .mobile-navigation-drawer, .institutional-footer) {
+    background: var(--vi-night-background) !important;
+    color: var(--vi-night-text) !important;
+  }
+
+  html[data-site-theme="dark"] main > :is(.services-hero, .education-hero, .about-hero, .select-hero, .private-hero)::after,
+  html[data-site-theme="dark"] :is(.services-hero-glow, .services-hero-floor, .education-levels-glow, .education-levels-floor) {
+    background: none !important;
+    box-shadow: none !important;
+  }
+
+  html[data-site-theme="dark"] main > :is(.services-hero, .education-hero, .about-hero, .select-hero, .private-hero) > .rounded-full {
+    display: none;
+  }
+
+  html[data-site-theme="dark"] .services-hero .services-hero-grid {
+    background-image:
+      linear-gradient(rgba(204, 210, 223, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(204, 210, 223, 0.07) 1px, transparent 1px) !important;
+    opacity: 0.35 !important;
+  }
+
+  html[data-site-theme="dark"] main > :is(.services-hero, .education-hero, .about-hero, .select-hero, .private-hero) :is(h1, h2) {
+    color: var(--vi-night-text) !important;
+  }
+
+  html[data-site-theme="dark"] main > :is(.services-hero, .education-hero, .about-hero, .select-hero, .private-hero) p:not(.text-gold) {
+    color: var(--vi-night-muted) !important;
+  }
+
+  html[data-site-theme="dark"] :is(.education-matrix, .education-academic-card, .education-level-row) {
+    background: var(--vi-night-panel) !important;
+    border-color: var(--vi-night-border) !important;
+    color: var(--vi-night-text) !important;
+  }
+}
