@@ -291,7 +291,7 @@ export async function getPublishedArticleBySlug(slug: string, language = "pt", s
     const service = createPublisherServiceClient({ fetch: publicSourceFetch });
     if (!service) return detail;
     const { data: author } = await service.from("profiles")
-      .select("full_name, avatar_url").eq("id", row.author_id).maybeSingle();
+      .select("avatar_url").eq("id", row.author_id).maybeSingle();
     const avatar = author?.avatar_url ? new URL(author.avatar_url) : null;
     const prefix = `/storage/v1/object/public/publisher-media/author-portraits/${row.author_id}/`;
     const base = service.storage.from("publisher-media").getPublicUrl("author-portraits").data.publicUrl;
@@ -300,7 +300,7 @@ export async function getPublishedArticleBySlug(slug: string, language = "pt", s
       && /^[a-f0-9-]{36}\.webp$/.test(avatar.pathname.slice(prefix.length))
       && !avatar.search && !avatar.hash && !avatar.username && !avatar.password
     ) {
-      return { ...detail, author_name: author?.full_name ?? detail.author_name, author_avatar_url: avatar.href };
+      return { ...detail, author_avatar_url: avatar.href };
     }
   } catch {
     // A missing or unavailable portrait must not prevent the article from opening.
