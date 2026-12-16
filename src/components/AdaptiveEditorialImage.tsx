@@ -6,7 +6,8 @@ import { BRAND_BANNER_ART } from "../data/brandBannerMedia";
 
 const marketArt = ["acoes", "commodities", "cripto", "etfs", "forex", "fundos-imobiliarios", "ouro", "petroleo"]
   .map((slug) => `/mercados/editorial/${slug}-v1.webp`);
-const themeAwareArt = new Set<string>([...Object.values(BRAND_BANNER_ART), ...marketArt]);
+const formationArt = ["formiga", "lobo", "harpia"].map((level) => `/formacao/${level}.webp`);
+const themeAwareArt = new Set<string>([...Object.values(BRAND_BANNER_ART), ...marketArt, ...formationArt]);
 
 const listeners = new Set<() => void>();
 let observer: MutationObserver | undefined;

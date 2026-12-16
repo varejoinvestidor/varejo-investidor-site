@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { AdaptiveEditorialImage } from "./AdaptiveEditorialImage";
 import { INSTITUTIONAL_CHARACTER_ART } from "../data/institutionalCharacterArt";
 import { isRtlLocale, localeToHtmlLang, type Locale, type SupportedLocale } from "../i18n/locales";
 
@@ -566,7 +567,7 @@ export function VarejoTimeline({ locale }: { locale: Locale }) {
           {historicalStages.map(({ name, year, art }) => (
             <li key={name} className="min-w-0">
               <a href={`#timeline-${year}`} className="grid h-full grid-cols-[4.5rem_minmax(0,1fr)] items-start gap-3 rounded-xl border border-current/20 bg-current/[0.04] p-3 hover:border-current/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 md:grid-cols-1 md:p-4">
-                <Image {...art} alt="" sizes="(min-width: 768px) 176px, 72px" className="h-20 w-full rounded-md object-contain md:h-40" />
+                <AdaptiveEditorialImage {...art} alt="" sizes="(min-width: 768px) 176px, 72px" className="h-20 w-full rounded-md object-contain md:h-40" />
                 <div>
                   <h3 className="font-serif text-xl font-semibold">{name} <time dateTime={String(year)} className="ms-1 whitespace-nowrap font-mono text-sm">{year}</time></h3>
                   <p className="mt-1 break-words text-sm leading-relaxed">{events[year - firstYear]}</p>
@@ -603,9 +604,9 @@ export function VarejoTimeline({ locale }: { locale: Locale }) {
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-current/[0.07]" />
           <h3 id="timeline-future-heading" className="relative font-serif text-3xl leading-tight md:text-4xl">{future[0]}</h3>
           <div aria-hidden="true" className="relative mt-5 grid grid-cols-3 items-end gap-1 rounded-xl border border-current/15 px-1 pb-1 pt-3 sm:gap-3 sm:px-3 sm:pb-2">
-            <Image src="/formacao/formiga.webp" width={640} height={640} alt="" sizes="(min-width: 1024px) 288px, 30vw" className="h-20 w-full min-w-0 object-contain object-bottom sm:h-32 md:h-52" />
+            <AdaptiveEditorialImage src="/formacao/formiga.webp" width={640} height={640} alt="" sizes="(min-width: 1024px) 288px, 30vw" className="h-20 w-full min-w-0 object-contain object-bottom sm:h-32 md:h-52" />
             <Image {...INSTITUTIONAL_CHARACTER_ART.servicesAgreement} alt="" sizes="(min-width: 1024px) 288px, 30vw" className="h-20 w-full min-w-0 object-contain object-bottom sm:h-32 md:h-52" />
-            <Image {...INSTITUTIONAL_CHARACTER_ART.research} alt="" sizes="(min-width: 1024px) 288px, 30vw" className="h-20 w-full min-w-0 object-contain object-bottom sm:h-32 md:h-52" />
+            <AdaptiveEditorialImage {...INSTITUTIONAL_CHARACTER_ART.research} alt="" sizes="(min-width: 1024px) 288px, 30vw" className="h-20 w-full min-w-0 object-contain object-bottom sm:h-32 md:h-52" />
           </div>
           <div className="relative mt-7 md:mt-9">
             <div aria-hidden="true" className="pointer-events-none absolute bottom-10 start-4 top-5 w-px border-s border-dashed border-current opacity-40 md:hidden" />
