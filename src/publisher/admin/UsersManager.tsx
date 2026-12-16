@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { ROLE_LABELS } from "../permissions";
-import { invitePublisherUser, updateUserRole } from "../settings/actions";
+import { invitePublisherUser, updatePublisherPortrait, updateUserRole } from "../settings/actions";
 import type { PublisherRole } from "../types";
 import { AdminPasswordDialog } from "./AdminPasswordDialog";
 
@@ -12,12 +12,14 @@ type Row = {
   full_name: string | null;
   role: PublisherRole;
   created_at: string;
+  avatar_url?: string | null;
 };
 
 export function UsersManager({ rows }: { rows: Row[] }) {
   const [passwordOpen, setPasswordOpen] = useState(false);
   const [pending, setPending] = useState<
     | { kind: "role"; userId: string; role: string }
+    | { kind: "portrait"; userId: string; file: File }
     | { kind: "invite"; payload: Parameters<typeof invitePublisherUser>[0] }
     | null
   >(null);
@@ -61,6 +63,12 @@ export function UsersManager({ rows }: { rows: Row[] }) {
     setBusy(true);
     if (pending.kind === "role") {
       const result = await updateUserRole(pending.userId, pending.role, password);
+      if (!result.ok) alert(result.error);
+      else window.location.reload();
+    } else if (pending.kind === "portrait") {
+      const form = new FormData();
+      form.set("portrait", pending.file);
+      const result = await updatePublisherPortrait(pending.userId, password, form);
       if (!result.ok) alert(result.error);
       else window.location.reload();
     } else {
@@ -135,6 +143,7 @@ export function UsersManager({ rows }: { rows: Row[] }) {
               <th className="px-4 py-3 text-left">E-mail</th>
               <th className="px-4 py-3 text-left">Perfil</th>
               <th className="px-4 py-3 text-left">Desde</th>
+              <th className="px-4 py-3 text-left">Foto pública do autor</th>
             </tr>
           </thead>
           <tbody>
@@ -156,6 +165,24 @@ export function UsersManager({ rows }: { rows: Row[] }) {
                   </select>
                 </td>
                 <td className="px-4 py-3 text-paper/50">{new Date(row.created_at).toLocaleDateString("pt-BR")}</td>
+                <td className="px-4 py-3">
+                  <label className="block text-sm text-paper/75">
+                    {row.avatar_url ? "Trocar foto pública" : "Adicionar foto pública"}
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      className="mt-1 block w-full max-w-52 text-xs"
+                      aria-label={`Foto pública de ${row.full_name || row.email}`}
+                      onChange={(event) => {
+                        const file = event.currentTarget.files?.[0];
+                        event.currentTarget.value = "";
+                        if (!file) return;
+                        setPending({ kind: "portrait", userId: row.id, file });
+                        setPasswordOpen(true);
+                      }}
+                    />
+                  </label>
+                </td>
               </tr>
             ))}
           </tbody>
