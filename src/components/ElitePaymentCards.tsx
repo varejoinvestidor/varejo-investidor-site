@@ -106,7 +106,7 @@ export function ElitePaymentCards({ isPt, internationalSubscribeLabel, primaryCh
                 href={primaryCheckoutUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="premium-button-gold mt-6 flex w-full items-center justify-center border border-gold bg-gold px-5 py-4 text-center text-sm font-black uppercase tracking-[0.14em] text-ink transition hover:-translate-y-0.5 sm:w-fit"
+                className="premium-button-gold mt-6 flex w-full items-center justify-center border border-gold bg-gold px-5 py-4 text-center text-sm font-black uppercase tracking-[0.14em] text-ink transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:w-fit"
               >
                 Subscribe via Lastlink
               </a>
