@@ -163,6 +163,7 @@ export function GlobalCountryPanel({ snapshot, initialCountry, initialLanguage }
             </div>
             <div className="global-panel-update" data-global-panel-status={snapshot.status} role="status">
               <strong>{snapshot.status === "delayed" ? (pt ? "Mostrando o último conjunto confirmado" : "Showing the last verified dataset") : snapshot.status === "current" ? (pt ? "Verificação diária" : "Daily source check") : (pt ? "Dados temporariamente indisponíveis" : "Data temporarily unavailable")}</strong>
+              {snapshot.partial && <p>{pt ? "Cobertura parcial: só os indicadores confirmados são exibidos." : "Partial coverage: only verified indicators are shown."}</p>}
               {date && <p>{pt ? "Fontes consultadas em" : "Sources checked on"} <time dateTime={snapshot.checkedAt ?? undefined}>{date}</time>.</p>}
             </div>
           </div>
