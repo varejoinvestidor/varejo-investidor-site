@@ -270,133 +270,133 @@ const timelineCopy = {
 const futureCopy = {
   "pt": [
     "Metas futuras",
-    "Meta a detalhar",
+    "Escritórios físicos em países estratégicos",
     "Meta: US$ 1 trilhão",
     "Indicador em definição: patrimônio sob gestão ou volume negociado."
   ],
   "en": [
     "Future goals",
-    "Goal to be defined",
+    "Physical offices in strategic countries",
     "Goal: US$1 trillion",
     "Metric to be defined: assets under management or trading volume."
   ],
   "es": [
     "Metas futuras",
-    "Meta por definir",
+    "Oficinas físicas en países estratégicos",
     "Meta: 1 billón de USD",
     "Indicador por definir: patrimonio bajo gestión o volumen negociado."
   ],
   "fr": [
     "Objectifs futurs",
-    "Objectif à préciser",
+    "Bureaux physiques dans des pays stratégiques",
     "Objectif : 1 000 milliards de dollars US",
     "Indicateur à définir : actifs sous gestion ou volume négocié."
   ],
   "de": [
     "Künftige Ziele",
-    "Ziel noch festzulegen",
+    "Physische Büros in strategisch wichtigen Ländern",
     "Ziel: 1 Billion US-Dollar",
     "Kennzahl noch offen: verwaltetes Vermögen oder Handelsvolumen."
   ],
   "it": [
     "Obiettivi futuri",
-    "Obiettivo da definire",
+    "Uffici fisici in paesi strategici",
     "Obiettivo: 1.000 miliardi di dollari USA",
     "Indicatore da definire: patrimonio gestito o volume negoziato."
   ],
   "ar": [
     "الأهداف المستقبلية",
-    "هدف سيُحدَّد لاحقًا",
+    "مكاتب فعلية في دول ذات أهمية استراتيجية",
     "الهدف: تريليون دولار أمريكي",
     "المؤشر قيد التحديد: الأصول المُدارة أو حجم التداول."
   ],
   "fa": [
     "اهداف آینده",
-    "هدف هنوز تعیین نشده است",
+    "دفاتر حضوری در کشورهای راهبردی",
     "هدف: ۱ تریلیون دلار آمریکا",
     "شاخص هنوز تعیین نشده است: دارایی تحت مدیریت یا حجم معاملات."
   ],
   "hi": [
     "भविष्य के लक्ष्य",
-    "लक्ष्य तय होना बाकी है",
+    "रणनीतिक देशों में भौतिक कार्यालय",
     "लक्ष्य: 1 ट्रिलियन अमेरिकी डॉलर",
     "मापदंड तय होना बाकी है: प्रबंधनाधीन संपत्ति या कारोबार की मात्रा।"
   ],
   "ur": [
     "مستقبل کے اہداف",
-    "ہدف کی تفصیل طے ہونا باقی ہے",
+    "تزویراتی اہمیت کے حامل ممالک میں دفاتر",
     "ہدف: 1 ٹریلین امریکی ڈالر",
     "پیمانہ طے ہونا باقی ہے: زیرِ انتظام اثاثے یا تجارتی حجم۔"
   ],
   "bn": [
     "ভবিষ্যতের লক্ষ্য",
-    "লক্ষ্য নির্ধারণের অপেক্ষায়",
+    "কৌশলগত দেশগুলোতে সরাসরি অফিস",
     "লক্ষ্য: ১ ট্রিলিয়ন মার্কিন ডলার",
     "সূচক এখনো নির্ধারিত নয়: ব্যবস্থাপনাধীন সম্পদ বা লেনদেনের পরিমাণ।"
   ],
   "tr": [
     "Gelecek hedefleri",
-    "Hedef henüz ayrıntılandırılmadı",
+    "Stratejik ülkelerde fiziksel ofisler",
     "Hedef: 1 trilyon ABD doları",
     "Ölçüt henüz belirlenmedi: yönetilen varlıklar veya işlem hacmi."
   ],
   "ru": [
     "Будущие цели",
-    "Цель предстоит определить",
+    "Физические офисы в стратегически важных странах",
     "Цель: 1 триллион долларов США",
     "Показатель уточняется: активы под управлением или объём торгов."
   ],
   "id": [
     "Sasaran ke depan",
-    "Sasaran belum dirinci",
+    "Kantor fisik di negara-negara strategis",
     "Sasaran: 1 triliun dolar AS",
     "Indikator belum ditetapkan: aset kelolaan atau volume perdagangan."
   ],
   "vi": [
     "Mục tiêu trong tương lai",
-    "Mục tiêu chưa được xác định",
+    "Văn phòng thực tế tại các quốc gia chiến lược",
     "Mục tiêu: 1 nghìn tỷ USD",
     "Chỉ số chưa được xác định: tài sản được quản lý hoặc khối lượng giao dịch."
   ],
   "th": [
     "เป้าหมายในอนาคต",
-    "อยู่ระหว่างกำหนดรายละเอียดเป้าหมาย",
+    "สำนักงานจริงในประเทศที่มีความสำคัญเชิงกลยุทธ์",
     "เป้าหมาย: 1 ล้านล้านดอลลาร์สหรัฐ",
     "อยู่ระหว่างกำหนดตัวชี้วัด: สินทรัพย์ภายใต้การบริหารหรือปริมาณการซื้อขาย"
   ],
   "tl": [
     "Mga layunin sa hinaharap",
-    "Tutukuyin pa ang layunin",
+    "Mga pisikal na opisina sa mga estratehikong bansa",
     "Layunin: 1 trilyong dolyar ng US",
     "Tutukuyin pa ang sukatan: mga asset na pinamamahalaan o dami ng kalakalan."
   ],
   "zh": [
     "未来目标",
-    "目标有待细化",
+    "在战略性国家设立实体办公室",
     "目标：1万亿美元",
     "指标待定：管理资产规模或交易量。"
   ],
   "ja": [
     "今後の目標",
-    "目標の詳細は今後決定",
+    "戦略上重要な国に実拠点となるオフィスを設置",
     "目標：1兆米ドル",
     "指標は未定：運用資産残高または取引高。"
   ],
   "ko": [
     "향후 목표",
-    "세부 목표는 추후 결정",
+    "전략적 국가에 오프라인 사무소 설립",
     "목표: 1조 미국 달러",
     "지표는 미정: 운용자산 규모 또는 거래량."
   ],
   "pl": [
     "Przyszłe cele",
-    "Cel do doprecyzowania",
+    "Biura stacjonarne w strategicznych krajach",
     "Cel: 1 bilion dolarów amerykańskich",
     "Wskaźnik do ustalenia: aktywa pod zarządzaniem lub wartość obrotu."
   ],
   "he": [
     "יעדים לעתיד",
-    "פרטי היעד ייקבעו בהמשך",
+    "משרדים פיזיים במדינות אסטרטגיות",
     "יעד: טריליון דולר אמריקאי",
     "המדד טרם נקבע: נכסים בניהול או נפח מסחר."
   ]
@@ -434,28 +434,39 @@ export function VarejoTimeline({ locale }: { locale: Locale }) {
           })}
         </ol>
 
-        <section aria-labelledby="timeline-future-heading" className="mt-10 rounded-lg border border-current/30 p-5 md:p-7">
-          <h3 id="timeline-future-heading" className="font-serif text-2xl leading-tight md:text-3xl">{future[0]}</h3>
-          <ol className="mt-5 grid gap-3 md:grid-cols-[minmax(0,0.5fr)_minmax(0,1fr)_minmax(0,1.5fr)] md:items-stretch md:gap-5">
-            <li className="grid content-start justify-items-start gap-3 md:items-start">
-              <a href="#timeline-2026" className="inline-flex min-h-11 items-center rounded-md border border-current/30 px-3 font-mono text-base font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"><time dateTime="2026">2026</time></a>
-            </li>
-            <li className="flex min-w-0 flex-col gap-3 md:flex-row md:items-center">
-              <span aria-hidden="true" className="font-mono text-2xl leading-none"><span className="md:hidden">↓</span><span className="hidden md:inline-block rtl:rotate-180">→</span></span>
-              <div className="w-full rounded-md border border-current/25 p-4">
-                <p className="font-mono text-lg font-bold"><time dateTime="2030">2030</time></p>
-                <p className="mt-2 font-semibold">{future[1]}</p>
-              </div>
-            </li>
-            <li className="flex min-w-0 flex-col gap-3 md:flex-row md:items-center">
-              <span aria-hidden="true" className="font-mono text-2xl leading-none"><span className="md:hidden">↓</span><span className="hidden md:inline-block rtl:rotate-180">→</span></span>
-              <div className="w-full rounded-md border border-current/25 p-4">
-                <p className="font-mono text-lg font-bold"><time dateTime="2040">2040</time></p>
-                <p className="mt-2 font-semibold">{future[2]}</p>
-                <p className="mt-2 text-sm leading-relaxed">{future[3]}</p>
-              </div>
-            </li>
-          </ol>
+        <section aria-labelledby="timeline-future-heading" className="relative mt-12 overflow-hidden rounded-xl border border-current/25 p-5 shadow-sm md:p-8">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-current/5" />
+          <h3 id="timeline-future-heading" className="relative font-serif text-3xl leading-tight md:text-4xl">{future[0]}</h3>
+          <div className="relative mt-7 md:mt-9">
+            <div aria-hidden="true" className="pointer-events-none absolute bottom-10 start-4 top-5 w-px border-s border-dashed border-current opacity-40 md:hidden" />
+            <svg aria-hidden="true" viewBox="0 0 900 92" preserveAspectRatio="none" fill="none" className="pointer-events-none absolute inset-x-0 top-0 hidden h-24 w-full opacity-40 md:block rtl:scale-x-[-1]">
+              <path d="M80 33H820" stroke="currentColor" strokeDasharray="4 7" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+              <path d="m390 28 7 5-7 5m290-10 7 5-7 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+            </svg>
+            <ol className="relative grid gap-6 md:grid-cols-[minmax(0,0.65fr)_minmax(0,1fr)_minmax(0,1.25fr)] md:gap-5">
+              <li className="grid grid-cols-[2.125rem_1fr] items-start gap-3 md:grid-cols-1 md:content-start">
+                <span aria-hidden="true" className="relative z-10 flex size-9 items-center justify-center rounded-full border border-current/40 bg-paper text-ink md:size-16">
+                  <span className="size-2 rounded-full bg-current md:size-2.5" />
+                </span>
+                <a href="#timeline-2026" className="inline-flex min-h-11 w-fit min-w-12 items-center justify-center rounded-md border border-current/30 px-3 font-mono text-base font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"><time dateTime="2026">2026</time></a>
+              </li>
+              <li className="grid grid-cols-[2.125rem_1fr] items-start gap-3 md:grid-cols-1 md:content-start">
+                <span aria-hidden="true" className="relative z-10 flex size-9 items-center justify-center rounded-full border border-current/40 bg-paper text-ink md:size-16"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" className="h-8 w-8 md:h-10 md:w-10"><><path d="M5 30V15h8V8h12v12h6v10M3 30h30M17 30v-6h4v6"/><path d="M8 19h2m-2 4h2m6-11h2m3 0h1m-6 4h2m3 0h1m-6 4h2m3 0h1m5 3h1m-1 3h1"/></></svg></span>
+                <div className="h-full min-w-0 rounded-lg border border-current/25 p-4 md:p-5">
+                  <p className="font-mono text-lg font-bold"><time dateTime="2030">2030</time></p>
+                  <p className="mt-2 break-words font-semibold">{future[1]}</p>
+                </div>
+              </li>
+              <li className="grid grid-cols-[2.125rem_1fr] items-start gap-3 md:grid-cols-1 md:content-start">
+                <span aria-hidden="true" className="relative z-10 flex size-9 items-center justify-center rounded-full border border-current/40 bg-paper text-ink md:size-16"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" className="h-8 w-8 md:h-10 md:w-10"><><circle cx="18" cy="18" r="13"/><ellipse cx="18" cy="18" rx="6" ry="13"/><path d="M5 18h26M8 10h20M8 26h20"/></></svg></span>
+                <div className="h-full min-w-0 rounded-lg border border-current/25 p-4 md:p-5">
+                  <p className="font-mono text-lg font-bold"><time dateTime="2040">2040</time></p>
+                  <p className="mt-2 break-words font-semibold">{future[2]}</p>
+                  <p className="mt-2 break-words text-sm leading-relaxed">{future[3]}</p>
+                </div>
+              </li>
+            </ol>
+          </div>
         </section>
       </div>
     </section>
