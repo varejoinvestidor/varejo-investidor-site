@@ -89,7 +89,7 @@ function renderText(node: TipTapNode, key: string): ReactNode {
   return <>{el}</>;
 }
 
-function renderNode(node: TipTapNode, index: number, language: string): ReactNode {
+function renderNode(node: TipTapNode, index: number, language: string, sectionId?: string): ReactNode {
   const key = `${node.type}-${index}`;
 
   if (node.type === "text") return <span key={key}>{renderText(node, key)}</span>;
@@ -127,7 +127,7 @@ function renderNode(node: TipTapNode, index: number, language: string): ReactNod
       const level = Number(node.attrs?.level ?? 2);
       if (level === 1) {
         return (
-          <h2 key={key} className="font-serif text-4xl tracking-[-0.04em] text-paper">
+          <h2 key={key} id={sectionId} className="scroll-mt-28 font-serif text-4xl tracking-[-0.04em] text-paper">
             {children}
           </h2>
         );
@@ -140,7 +140,7 @@ function renderNode(node: TipTapNode, index: number, language: string): ReactNod
         );
       }
       return (
-        <h2 key={key} className="scroll-mt-28 font-serif text-3xl tracking-[-0.04em] text-paper md:text-4xl">
+        <h2 key={key} id={sectionId} className="scroll-mt-28 font-serif text-3xl tracking-[-0.04em] text-paper md:text-4xl">
           {children}
         </h2>
       );
@@ -231,8 +231,19 @@ type HeadingSlot = { heading: string; node: ReactNode };
 type ExampleSlot = { anchor: ExampleAnchor; node: ReactNode };
 const headingText = (n: TipTapNode): string => typeof n.text === "string" ? n.text : n.content?.map(headingText).join("") ?? "";
 
-function insertInlineSlots(nodes: TipTapNode[], slots: InlineSlot[], language: string, feature?: HeadingSlot, examples: ExampleSlot[] = []): ReactNode[] {
-  if (!slots.length && !feature && !examples.length) return nodes.map((node, index) => renderNode(node, index, language));
+export type ArticleSection = { id: string; text: string; index: number };
+
+export function getArticleSections(document: Record<string, unknown>): ArticleSection[] {
+  const root = normalizeDocForDisplay(document as TipTapNode);
+  return (root.content ?? []).flatMap((node, index) => {
+    if (node.type !== "heading" || ![1, 2].includes(Number(node.attrs?.level ?? 2))) return [];
+    const text = headingText(node).replace(/\s+/gu, " ").trim();
+    return text ? [{ id: `article-section-${index + 1}`, text, index }] : [];
+  });
+}
+
+function insertInlineSlots(nodes: TipTapNode[], slots: InlineSlot[], language: string, feature?: HeadingSlot, examples: ExampleSlot[] = [], sectionIds: ReadonlyMap<number, string> = new Map()): ReactNode[] {
+  if (!slots.length && !feature && !examples.length) return nodes.map((node, index) => renderNode(node, index, language, sectionIds.get(index)));
 
   const sorted = [...slots].sort((a, b) => a.position - b.position);
   const output: ReactNode[] = [];
@@ -248,7 +259,7 @@ function insertInlineSlots(nodes: TipTapNode[], slots: InlineSlot[], language: s
     for (const e of matching.filter(s => s.anchor.edge === "before")) {
       output.push(<div key={`example-before-${i}`}>{e.node}</div>);
     }
-    output.push(renderNode(nodes[i], i, language));
+    output.push(renderNode(nodes[i], i, language, sectionIds.get(i)));
     for (const e of matching.filter(s => s.anchor.edge === "after")) {
       output.push(<div key={`example-after-${i}`}>{e.node}</div>);
     }
@@ -281,6 +292,7 @@ export function TipTapArticleBody({
   inlineSlots,
   headingSlot,
   exampleSlots,
+  sections = [],
   language = "pt",
 }: {
   document: Record<string, unknown>;
@@ -291,11 +303,13 @@ export function TipTapArticleBody({
   inlineSlots?: InlineSlot[];
   headingSlot?: HeadingSlot;
   exampleSlots?: ExampleSlot[];
+  sections?: ArticleSection[];
 }) {
   const root = normalizeDocForDisplay(document as TipTapNode);
   if (!root.content?.length) return null;
 
   const nodes = root.content;
+  const sectionIds = new Map(sections.map(({ index, id }) => [index, id]));
   const slots: InlineSlot[] =
     inlineSlots?.length
       ? inlineSlots
@@ -306,10 +320,10 @@ export function TipTapArticleBody({
   if (!slots.length && !headingSlot && !exampleSlots?.length) {
     return (
       <div className={PROSE_STACK_CLASS}>
-        {nodes.map((node, index) => renderNode(node, index, language))}
+        {nodes.map((node, index) => renderNode(node, index, language, sectionIds.get(index)))}
       </div>
     );
   }
 
-  return <div className={PROSE_STACK_CLASS}>{insertInlineSlots(nodes, slots, language, headingSlot, exampleSlots)}</div>;
+  return <div className={PROSE_STACK_CLASS}>{insertInlineSlots(nodes, slots, language, headingSlot, exampleSlots, sectionIds)}</div>;
 }
