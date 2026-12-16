@@ -6,6 +6,36 @@ import { invitePublisherUser, updatePublisherPortrait, updateUserRole } from "..
 import type { PublisherRole } from "../types";
 import { AdminPasswordDialog } from "./AdminPasswordDialog";
 
+const PORTRAIT_UPLOAD_LIMIT = 750 * 1024;
+
+async function preparePortrait(file: File): Promise<File> {
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || !file.size || file.size > 12 * 1024 * 1024) {
+    throw new Error("Selecione um JPG, PNG ou WebP de até 12 MB.");
+  }
+
+  const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+  try {
+    if (bitmap.width * bitmap.height > 32_000_000) throw new Error("A foto excede 32 megapixels.");
+    const side = Math.min(bitmap.width, bitmap.height);
+    const output = Math.min(side, 640);
+    const canvas = document.createElement("canvas");
+    canvas.width = output;
+    canvas.height = output;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("Não foi possível processar a foto.");
+    context.fillStyle = "#ffffff";
+    context.fillRect(0, 0, output, output);
+    context.drawImage(bitmap, (bitmap.width - side) / 2, (bitmap.height - side) / 2, side, side, 0, 0, output, output);
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.82));
+    if (!blob || blob.type !== "image/jpeg" || blob.size > PORTRAIT_UPLOAD_LIMIT) {
+      throw new Error("Não foi possível reduzir a foto para envio.");
+    }
+    return new File([blob], "portrait.jpg", { type: "image/jpeg" });
+  } finally {
+    bitmap.close();
+  }
+}
+
 type Row = {
   id: string;
   email: string;
@@ -24,6 +54,7 @@ export function UsersManager({ rows }: { rows: Row[] }) {
     | null
   >(null);
   const [busy, setBusy] = useState(false);
+  const [preparingPortrait, setPreparingPortrait] = useState(false);
   const [inviteError, setInviteError] = useState<string | null>(null);
 
   function onRoleChange(userId: string, role: string) {
@@ -56,6 +87,19 @@ export function UsersManager({ rows }: { rows: Row[] }) {
       },
     });
     setPasswordOpen(true);
+  }
+
+  async function onPortraitChange(userId: string, file: File) {
+    setPreparingPortrait(true);
+    try {
+      const prepared = await preparePortrait(file);
+      setPending({ kind: "portrait", userId, file: prepared });
+      setPasswordOpen(true);
+    } catch (error) {
+      alert(error instanceof Error ? error.message : "Não foi possível preparar a foto.");
+    } finally {
+      setPreparingPortrait(false);
+    }
   }
 
   async function onPasswordConfirm(password: string) {
@@ -173,12 +217,12 @@ export function UsersManager({ rows }: { rows: Row[] }) {
                       accept="image/jpeg,image/png,image/webp"
                       className="mt-1 block w-full max-w-52 text-xs"
                       aria-label={`Foto pública de ${row.full_name || row.email}`}
+                      disabled={preparingPortrait || busy || passwordOpen}
                       onChange={(event) => {
                         const file = event.currentTarget.files?.[0];
                         event.currentTarget.value = "";
                         if (!file) return;
-                        setPending({ kind: "portrait", userId: row.id, file });
-                        setPasswordOpen(true);
+                        void onPortraitChange(row.id, file);
                       }}
                     />
                   </label>
