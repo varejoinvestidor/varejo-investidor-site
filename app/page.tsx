@@ -1907,6 +1907,52 @@ export default function Home() {
         </motion.div>
       </section>
 
+      {locale === "pt" ? (
+        <section id="formacao" className="home-levels-section px-5 py-12 md:px-8 md:py-16 lg:px-12 xl:px-16">
+          <div className="mx-auto max-w-[1280px]">
+            <p className="text-[10px] font-black uppercase tracking-[0.36em] text-gold">{educationBase.eyebrow}</p>
+            <h2 className="mt-3 font-serif text-4xl leading-[1.04] tracking-[-0.04em] md:text-5xl">{educationBase.title}</h2>
+            <p className="mt-3 max-w-3xl text-base leading-7 text-ink/[0.72]">
+              Três trilhas, 15 níveis. Da organização financeira à construção de patrimônio global.
+            </p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              {([
+                ["formiga", "Formiga", "Base financeira", "Organize o orçamento, monte uma reserva e dê os primeiros passos nos investimentos."],
+                ["lobo", "Lobo", "Mercado e carteira", "Leia o mercado, compare ativos e avalie o risco antes de posicionar a carteira."],
+                ["harpia", "Harpia", "Patrimônio global", "Entenda proteção, diversificação e estrutura patrimonial para o longo prazo."],
+              ] as const).map(([level, label, eyebrow, description], index) => (
+                <article key={level} className="level-card system-module flex flex-col overflow-hidden border border-ink/[0.12] bg-paper">
+                  <div className="overflow-hidden border-b border-ink/[0.08] bg-[#f5efe4]">
+                    <Image
+                      src={`/formacao/${level}.webp`}
+                      alt=""
+                      width={640}
+                      height={640}
+                      sizes="(min-width: 640px) 32vw, 90vw"
+                      className="aspect-[1.6] h-auto w-full object-contain"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-4 md:p-5">
+                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-ink/[0.72]">0{index + 1} / {eyebrow}</p>
+                    <h3 className="mt-2 text-2xl font-bold text-ink">{label}</h3>
+                    <p className="mt-2 flex-1 text-sm leading-6 text-ink/[0.72]">{description}</p>
+                    <a
+                      href={localizedPage(`/nivel-${level}`)}
+                      onClick={() => trackVarejoClick(`home_profile_${level}_click`, { locale })}
+                      className="mt-1 inline-flex min-h-11 items-center text-sm font-bold text-ink underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                    >
+                      Explorar {label} →
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <a href={educationHref} onClick={() => trackVarejoClick("home_education_base_click", { locale })} className="premium-button-gold mt-5 inline-flex min-h-11 items-center border border-gold bg-gold px-5 py-3 text-xs font-black uppercase tracking-[0.14em] text-ink">
+              Conhecer a Formação completa →
+            </a>
+          </div>
+        </section>
+      ) : (
       <section className="home-levels-section px-5 py-20 md:px-8 md:py-24 lg:px-12 xl:px-16">
         <div className="mx-auto grid max-w-[1280px] gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
           <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.55 }} className="section-team-stage relative mx-auto flex w-full max-w-[34rem] justify-center lg:max-w-none">
@@ -1934,6 +1980,7 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
+      )}
 
       <section className="relative overflow-hidden border-y border-gold/[0.12] bg-paper px-5 py-16 md:px-8 md:py-20 lg:px-12 xl:px-16">
         <div className="absolute inset-0 terminal-grid opacity-20" />
