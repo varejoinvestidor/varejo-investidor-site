@@ -154,8 +154,8 @@ export async function updatePublisherPortrait(userId: string, adminPassword: str
   if (!target) return { ok: false as const, error: "Perfil não encontrado." };
 
   const file = formData.get("portrait");
-  if (!(file instanceof File) || !file.size || file.size > 2 * 1024 * 1024 || !["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-    return { ok: false as const, error: "Envie JPG, PNG ou WebP de até 2 MB." };
+  if (!(file instanceof File) || !file.size || file.size > 750 * 1024 || !["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    return { ok: false as const, error: "A foto preparada para envio deve ser JPG, PNG ou WebP de até 750 KiB." };
   }
 
   let bytes: Buffer;
