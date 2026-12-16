@@ -1,6 +1,8 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import sharp from "sharp";
+import { PUBLISHER_CATALOG_TAG } from "../public/catalog-cache-policy";
 import { requireAdminPassword } from "../admin/adminAuth";
 import { createPublisherServiceClient } from "../supabase/service";
 import { getPublisherSession } from "../supabase/server";
@@ -40,7 +42,7 @@ export async function listProfiles() {
 
   const { data, error } = await supabase
     .from("profiles")
-    .select("id, email, full_name, role, created_at")
+    .select("id, email, full_name, role, created_at, avatar_url")
     .order("created_at", { ascending: false });
 
   if (error) return { ok: false as const, error: error.message };
@@ -139,4 +141,46 @@ export async function invitePublisherUser(input: {
 
   revalidatePath("/admin/usuarios");
   return { ok: true as const, email };
+}
+
+/** Save an explicitly public editorial portrait on the selected account profile. */
+export async function updatePublisherPortrait(userId: string, adminPassword: string, formData: FormData) {
+  const { supabase, profile } = await getPublisherSession();
+  if (!supabase || profile?.role !== "admin") return { ok: false as const, error: "Apenas administradores." };
+  if (!/^[a-f0-9-]{36}$/i.test(userId)) return { ok: false as const, error: "Usuário inválido." };
+  const password = await requireAdminPassword(adminPassword);
+  if (!password.ok) return { ok: false as const, error: password.error ?? "Senha inválida." };
+  const { data: target } = await supabase.from("profiles").select("id").eq("id", userId).maybeSingle();
+  if (!target) return { ok: false as const, error: "Perfil não encontrado." };
+
+  const file = formData.get("portrait");
+  if (!(file instanceof File) || !file.size || file.size > 2 * 1024 * 1024 || !["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    return { ok: false as const, error: "Envie JPG, PNG ou WebP de até 2 MB." };
+  }
+
+  let bytes: Buffer;
+  try {
+    const input = sharp(Buffer.from(await file.arrayBuffer()), { limitInputPixels: 20_000_000 });
+    const format = (await input.metadata()).format;
+    if (!format || !["jpeg", "png", "webp"].includes(format)) throw new Error("Formato incompatível");
+    bytes = await input.rotate().resize(320, 320, { fit: "cover" }).webp({ quality: 83 }).toBuffer();
+  } catch {
+    return { ok: false as const, error: "Não foi possível processar a foto." };
+  }
+
+  const bucket = supabase.storage.from("publisher-media");
+  const path = `author-portraits/${target.id}/${crypto.randomUUID()}.webp`;
+  const { error: uploadError } = await bucket.upload(path, bytes, { contentType: "image/webp", upsert: false });
+  if (uploadError) return { ok: false as const, error: "Não foi possível enviar a foto." };
+  const url = bucket.getPublicUrl(path).data.publicUrl;
+  const { data: saved, error } = await supabase.from("profiles")
+    .update({ avatar_url: url }).eq("id", target.id).select("id").maybeSingle();
+  if (error || !saved) {
+    await bucket.remove([path]);
+    return { ok: false as const, error: "Não foi possível salvar a foto no perfil." };
+  }
+
+  revalidateTag(PUBLISHER_CATALOG_TAG);
+  revalidatePath("/admin/usuarios");
+  return { ok: true as const };
 }
