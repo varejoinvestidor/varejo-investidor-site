@@ -921,6 +921,35 @@ export default function ServicesPage() {
                     </p>
                   ) : null}
 
+                  <div className="mt-6 border border-gold/[0.22] bg-paper/[0.04] p-4">
+                    <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold">Investimento</p>
+                    <p className="mt-3 font-mono text-3xl font-bold tracking-[-0.04em] text-paper md:text-4xl">{service.price}</p>
+                    <p className="mt-2 font-mono text-xs uppercase tracking-[0.16em] text-paper/[0.55]">{service.hourly}</p>
+                  </div>
+
+                  <div className="mt-6 grid flex-1 gap-2 sm:grid-cols-2">
+                    {service.deliveries.map((delivery) => (
+                      <p key={delivery} className="border border-gold/[0.16] bg-paper/[0.04] px-4 py-3 text-sm leading-7 text-paper/[0.76]">
+                        {delivery}
+                      </p>
+                    ))}
+                  </div>
+
+                  <a
+                    href={service.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="premium-button-gold mt-6 block w-full border border-gold bg-gold px-5 py-4 text-center text-sm font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5"
+                  >
+                    {service.cta}
+                  </a>
+                </InstitutionalServiceCard>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       {isPt ? (
         <section id="palestras" className="border-y border-ink/[0.08] bg-paper px-5 py-16 md:px-8 md:py-24">
           <div className="mx-auto max-w-7xl">
@@ -960,36 +989,6 @@ export default function ServicesPage() {
               >
                 Falar com o suporte
               </a>
-            </div>
-          </div>
-        </section>
-      ) : null}
-
-
-                  <div className="mt-6 border border-gold/[0.22] bg-paper/[0.04] p-4">
-                    <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold">Investimento</p>
-                    <p className="mt-3 font-mono text-3xl font-bold tracking-[-0.04em] text-paper md:text-4xl">{service.price}</p>
-                    <p className="mt-2 font-mono text-xs uppercase tracking-[0.16em] text-paper/[0.55]">{service.hourly}</p>
-                  </div>
-
-                  <div className="mt-6 grid flex-1 gap-2 sm:grid-cols-2">
-                    {service.deliveries.map((delivery) => (
-                      <p key={delivery} className="border border-gold/[0.16] bg-paper/[0.04] px-4 py-3 text-sm leading-7 text-paper/[0.76]">
-                        {delivery}
-                      </p>
-                    ))}
-                  </div>
-
-                  <a
-                    href={service.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="premium-button-gold mt-6 block w-full border border-gold bg-gold px-5 py-4 text-center text-sm font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5"
-                  >
-                    {service.cta}
-                  </a>
-                </InstitutionalServiceCard>
-              ))}
             </div>
           </div>
         </section>
