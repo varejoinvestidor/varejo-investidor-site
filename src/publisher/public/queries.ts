@@ -291,7 +291,7 @@ export async function getPublishedArticleBySlug(slug: string, language = "pt", s
     const service = createPublisherServiceClient({ fetch: publicSourceFetch });
     if (!service) return detail;
     const { data: author } = await service.from("profiles")
-      .select("avatar_url").eq("id", row.author_id).maybeSingle();
+      .select("avatar_url, full_name").eq("id", row.author_id).maybeSingle();
     const avatar = author?.avatar_url ? new URL(author.avatar_url) : null;
     const prefix = `/storage/v1/object/public/publisher-media/author-portraits/${row.author_id}/`;
     const base = service.storage.from("publisher-media").getPublicUrl("author-portraits").data.publicUrl;
@@ -300,7 +300,18 @@ export async function getPublishedArticleBySlug(slug: string, language = "pt", s
       && /^[a-f0-9-]{36}\.webp$/.test(avatar.pathname.slice(prefix.length))
       && !avatar.search && !avatar.hash && !avatar.username && !avatar.password
     ) {
-      return { ...detail, author_avatar_url: avatar.href };
+      // Request the single editorial setting matching this published author ID and locale.
+      const { data: setting } = await service.from("site_settings").select("value")
+        .eq("key", `publisher_author_card:${row.author_id}:${detail.language}`).maybeSingle();
+      const value = setting?.value;
+      const safeName = typeof value?.name === "string" ? value.name.trim().slice(0, 100) : "";
+      const description = typeof value?.description === "string" ? value.description.trim().slice(0, 420) : "";
+      const name = safeName || author?.full_name?.trim().slice(0, 100);
+      return {
+        ...detail,
+        author_avatar_url: avatar.href,
+        ...(name ? { author_card: { name, ...(description ? { description } : {}) } } : {}),
+      };
     }
   } catch {
     // A missing or unavailable portrait must not prevent the article from opening.
