@@ -1,3 +1,0 @@
-export type AdminTheme = "dark" | "light";
-
-export const ADMIN_THEME_STORAGE_KEY = "vi-publisher-admin-theme";

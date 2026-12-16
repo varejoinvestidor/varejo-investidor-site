@@ -1586,3 +1586,21 @@ html[data-site-theme="dark"] .education-levels-visual img[data-editorial-variant
   mask-image: none !important;
   -webkit-mask-image: none !important;
 }
+
+/* On the light entry and Research screens, neutralize decorative market-rise
+ * glows without changing quote colors, chart legends, or channel actions. */
+html[data-site-theme="light"] :is(.home-hero, .signals-hero) > .rounded-full[class*="bg-rise"] {
+  display: none !important;
+}
+
+html[data-site-theme="light"] :is(.home-hero, .signals-hero)::after {
+  background: none !important;
+}
+
+html[data-site-theme="light"] .signals-hero .signal-terminal-wrap {
+  box-shadow: 0 14px 34px rgba(22, 19, 15, 0.08) !important;
+}
+
+html[data-site-theme="light"] .signals-hero .operational-chip {
+  border-inline-start-color: #c8bba6 !important;
+}
