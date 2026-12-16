@@ -2008,7 +2008,7 @@ export default function SignalsPage() {
                   {isPt ? "Conhecer o Lobo gratuito" : t.signalBlock.cta}
                 </a>
                 <a
-                href={whatsappChannels.pt.formiga}
+                  href={whatsappChannels.pt?.formiga ?? "/canais-whatsapp"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="premium-button-ghost border border-paper/[0.22] bg-paper/[0.04] px-7 py-4 text-center text-sm font-black uppercase tracking-[0.16em] text-paper transition hover:-translate-y-0.5 hover:border-rise hover:text-rise"
