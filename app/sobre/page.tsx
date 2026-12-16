@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { EditorialCardIllustration } from "../../src/components/EditorialCardIllustration";
 import Image from "next/image";
 import { EcosystemSection } from "./EcosystemSection";
+import { founderCopy } from "./founderCopy";
 import {
   FreeChannelCTA,
   SiteChrome,
@@ -419,6 +420,7 @@ const levelArt = ["formiga", "lobo", "strategy"] as const;
 export default function SobrePage() {
   const { locale, t, changeLocale } = useSiteLocale();
   const copy = localizedAboutCopy[locale as keyof typeof localizedAboutCopy] ?? localizedAboutCopy.en;
+  const founder = founderCopy[locale as keyof typeof founderCopy] ?? founderCopy.en;
 
   return (
     <main lang={localeToHtmlLang(locale)} dir={isRtlLocale(locale) ? "rtl" : "ltr"} className="min-h-screen overflow-hidden bg-paper text-ink">
@@ -490,6 +492,29 @@ export default function SobrePage() {
             ))}
           </div>
         </motion.div>
+      </section>
+
+      <section id="fundador" aria-labelledby="titulo-fundador" className="border-y border-ink/[0.08] px-5 py-16 md:px-8 md:py-24">
+        <div className="mx-auto grid max-w-7xl items-start gap-8 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,1fr)] lg:gap-12">
+          <figure className="mx-auto w-full max-w-sm overflow-hidden rounded-lg border border-ink/[0.12] lg:mx-0">
+            <Image
+              src="/sobre/vinicius-pereira.webp"
+              alt="Vinicius Pereira"
+              width={768}
+              height={939}
+              sizes="(min-width: 640px) 384px, 90vw"
+              className="h-auto w-full"
+            />
+          </figure>
+          <div className="min-w-0">
+            <h2 id="titulo-fundador" className="text-balance font-serif text-3xl leading-tight tracking-[-0.035em] sm:text-4xl lg:text-5xl">
+              {founder[0]}
+            </h2>
+            <div className="mt-6 space-y-5 text-base leading-relaxed opacity-85 md:text-lg">
+              {founder.slice(1).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+          </div>
+        </div>
       </section>
 
       <EcosystemSection locale={locale} />
