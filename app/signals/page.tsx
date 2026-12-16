@@ -1617,13 +1617,25 @@ export default function SignalsPage() {
       </section>
       {locale === "pt" ? (
         <section id="quem-analisa" aria-labelledby="titulo-quem-analisa" className="border-y border-ink/[0.08] px-5 py-14 md:px-8 md:py-20">
-          <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-[minmax(0,0.6fr)_minmax(0,1fr)] md:gap-12">
-            <h2 id="titulo-quem-analisa" className="text-balance font-serif text-3xl leading-tight tracking-[-0.035em] sm:text-4xl lg:text-5xl">
-              Quem está por trás das análises
-            </h2>
-            <div className="min-w-0 space-y-5 text-base leading-relaxed opacity-85 md:text-lg">
-              <p>Vinicius Pereira, fundador do Varejo Investidor, está há oito anos à frente do projeto, enviando sinais e acompanhando o mercado ao lado de investidores de varejo. Sua experiência na gestão de capital para escritórios de investimento e fundos europeus e brasileiros também moldou a forma como o Research trabalha: entender o cenário, medir o risco e explicar o que pode mudar a leitura.</p>
-              <p>O Ichimoku é uma das ferramentas dessa análise. Ele ajuda a visualizar a tendência e as regiões em que o preço pode encontrar suporte ou resistência. A nuvem, sozinha, não decide uma entrada. Cada leitura traz o contexto do ativo, os níveis que merecem atenção e o ponto em que a hipótese deixa de fazer sentido.</p>
+          <div className="mx-auto grid max-w-7xl items-start gap-8 md:grid-cols-[minmax(0,0.55fr)_minmax(0,1fr)] md:gap-12">
+            <figure className="mx-auto w-full max-w-[15rem] overflow-hidden rounded-lg border border-ink/[0.12] md:mx-0 md:max-w-xs">
+              <Image
+                src="/sobre/vinicius-pereira.webp"
+                alt="Vinicius Pereira"
+                width={768}
+                height={939}
+                sizes="(min-width: 768px) 320px, 240px"
+                className="h-auto w-full"
+              />
+            </figure>
+            <div className="min-w-0 space-y-5">
+              <h2 id="titulo-quem-analisa" className="text-balance font-serif text-3xl leading-tight tracking-[-0.035em] sm:text-4xl lg:text-5xl">
+                Quem está por trás das análises
+              </h2>
+              <div className="space-y-5 text-base leading-relaxed opacity-85 md:text-lg">
+                <p>Vinicius Pereira, fundador do Varejo Investidor, está há oito anos à frente do projeto, enviando sinais e acompanhando o mercado ao lado de investidores de varejo. Sua experiência na gestão de capital para escritórios de investimento e fundos europeus e brasileiros também moldou a forma como o Research trabalha: entender o cenário, medir o risco e explicar o que pode mudar a leitura.</p>
+                <p>O Ichimoku é uma das ferramentas dessa análise. Ele ajuda a visualizar a tendência e as regiões em que o preço pode encontrar suporte ou resistência. A nuvem, sozinha, não decide uma entrada. Cada leitura traz o contexto do ativo, os níveis que merecem atenção e o ponto em que a hipótese deixa de fazer sentido.</p>
+              </div>
             </div>
           </div>
         </section>
