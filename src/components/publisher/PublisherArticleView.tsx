@@ -123,7 +123,7 @@ export function PublisherArticleView({
             <img src={article.author_avatar_url} width={72} height={72} alt="" loading="lazy" decoding="async" className="size-[72px] shrink-0 rounded-full object-cover" />
             <div className="min-w-0">
               <h2 id="article-author-heading" className="text-sm font-bold text-gold">
-                {AUTHOR_CARD_TITLES[pageLang] ?? AUTHOR_CARD_TITLES.en}
+                {AUTHOR_CARD_TITLES[lang] ?? AUTHOR_CARD_TITLES.en}
               </h2>
               <p className="mt-1 break-words font-serif text-2xl text-paper">{article.author_card.name}</p>
               {article.author_card.description ? (
