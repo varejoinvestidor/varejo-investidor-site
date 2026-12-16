@@ -444,13 +444,6 @@ export default function SobrePage() {
             <motion.p variants={fadeUp} className="mt-7 max-w-3xl text-lg font-light leading-9 text-ink/[0.7] md:text-xl">
               {copy.heroText}
             </motion.p>
-            <motion.div variants={fadeUp} className="mt-9 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-              {copy.indicators.map((item) => (
-                <div key={item} className="border border-gold/[0.22] bg-paper/[0.035] px-4 py-4 text-sm font-bold uppercase tracking-[0.13em] text-gold">
-                  {item}
-                </div>
-              ))}
-            </motion.div>
           </motion.div>
 
           <motion.div
@@ -471,6 +464,20 @@ export default function SobrePage() {
             />
           </motion.div>
         </div>
+        <ul
+          data-about-indicators=""
+          role="list"
+          className="relative mx-auto mt-9 grid w-full max-w-7xl list-none grid-cols-2 gap-3 p-0 lg:mt-12 lg:grid-cols-4 lg:gap-4"
+        >
+          {copy.indicators.map((item) => (
+            <li
+              key={item}
+              className="flex min-h-[4.5rem] min-w-0 items-center justify-center rounded-md border border-ink/[0.16] bg-ink/[0.04] px-3 py-4 text-center text-sm font-semibold leading-snug text-ink [overflow-wrap:anywhere] sm:px-5 sm:py-5 md:text-base"
+            >
+              {item}
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="px-5 py-16 md:px-8 md:py-24">
