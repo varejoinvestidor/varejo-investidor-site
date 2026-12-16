@@ -434,16 +434,33 @@ export function VarejoTimeline({ locale }: { locale: Locale }) {
           })}
         </ol>
 
-        <section aria-labelledby="timeline-future-heading" className="relative mt-12 overflow-hidden rounded-xl border border-current/25 p-5 shadow-sm md:p-8">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-current/5" />
+        <section aria-labelledby="timeline-future-heading" className="relative mt-12 overflow-hidden rounded-2xl border border-current/35 border-t-[3px] p-5 shadow-lg md:p-8">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-current/[0.07]" />
           <h3 id="timeline-future-heading" className="relative font-serif text-3xl leading-tight md:text-4xl">{future[0]}</h3>
+          <div aria-hidden="true" className="relative mt-5 overflow-hidden rounded-xl border border-current/20 bg-current/[0.045] text-inherit">
+            <svg viewBox="0 0 900 240" fill="none" className="block h-auto w-full" focusable="false">
+              <g stroke="currentColor" strokeWidth="1" opacity="0.13">
+                <path d="M0 52h900M0 92h900M0 132h900M0 172h900M0 212h900"/>
+                <path d="M98 0v240m101-240v240m101-240v240m101-240v240m101-240v240m101-240v240m101-240v240m101-240v240"/>
+              </g>
+              <path d="M0 193c102-28 167-65 258-45 72 15 139 57 222 36 83-21 131-65 217-42 60 17 135 45 203 19v79H0Z" fill="currentColor" opacity="0.07"/>
+              <path d="M58 184h784" stroke="currentColor" strokeWidth="2.5" strokeDasharray="4 8" opacity="0.48"/>
+              <path d="m294 176 9 8-9 8m321-16 9 8-9 8" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.62"/>
+              <g stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M150 137V66c-20-15-45-16-68-8v64c25-9 47-8 68 15Zm0 0V66c20-15 45-16 68-8v64c-25-9-47-8-68 15Zm-51-55c12-2 23 0 34 4m-34 11c12-2 23 0 34 4m34-15c11-4 22-6 34-4m-34 19c11-4 22-6 34-4M150 137v37" />
+                <path d="M383 145h134m-124 0V90h34m0 55V48h47v97m0-64h31v64M445 145v-19h12v19M403 101h8m-8 12h8m-8 12h8m26-61h10m8 0h10m-28 14h10m8 0h10m-28 14h10m8 0h10m-28 14h10m8 0h10m20-12h10m-10 12h10m-10 12h10M450 145v29" />
+                <circle cx="750" cy="94" r="48"/><ellipse cx="750" cy="94" rx="23" ry="48"/><path d="M702 94h96m-87-24h78m-78 48h78m-39 24v32"/>
+                <circle cx="150" cy="184" r="6"/><circle cx="450" cy="184" r="6"/><circle cx="750" cy="184" r="6"/>
+              </g>
+            </svg>
+          </div>
           <div className="relative mt-7 md:mt-9">
             <div aria-hidden="true" className="pointer-events-none absolute bottom-10 start-4 top-5 w-px border-s border-dashed border-current opacity-40 md:hidden" />
             <svg aria-hidden="true" viewBox="0 0 900 92" preserveAspectRatio="none" fill="none" className="pointer-events-none absolute inset-x-0 top-0 hidden h-24 w-full opacity-40 md:block rtl:scale-x-[-1]">
               <path d="M80 33H820" stroke="currentColor" strokeDasharray="4 7" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
               <path d="m390 28 7 5-7 5m290-10 7 5-7 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
             </svg>
-            <ol className="relative grid gap-6 md:grid-cols-[minmax(0,0.65fr)_minmax(0,1fr)_minmax(0,1.25fr)] md:gap-5">
+            <ol className="relative grid gap-6 md:grid-cols-3 md:gap-5">
               <li className="grid grid-cols-[2.125rem_1fr] items-start gap-3 md:grid-cols-1 md:content-start">
                 <span aria-hidden="true" className="relative z-10 flex size-9 items-center justify-center rounded-full border border-current/40 bg-paper text-ink md:size-16">
                   <span className="size-2 rounded-full bg-current md:size-2.5" />
