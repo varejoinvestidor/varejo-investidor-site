@@ -404,6 +404,143 @@ const futureCopy = {
   ]
 } satisfies Record<SupportedLocale, readonly [string, string, string, string]>;
 
+// Additional history restored from the earlier Elite timeline; no unpublished figures.
+const detailYears = [2018, 2019, 2021, 2023] as const;
+const timelineDetails = {
+  "pt": [
+    "O que começou como uma troca entre amigos virou acompanhamento pago: a proposta era conversar sobre as operações do dia e enviar os sinais ao vivo pelo WhatsApp, em vez de deixar o aprendizado só na teoria.",
+    "A mudança para São Paulo aproximou Vinicius da rotina de acompanhar carteiras. Além de buscar oportunidades, passou a olhar para o risco de cada posição e para o que precisava ser preservado.",
+    "Foi uma fase sabática: Vinicius estudava os mercados e operava por conta própria. O que aprendia na prática ajudou a organizar a metodologia que mais tarde ganharia os níveis Formiga, Lobo e Harpia.",
+    "Na mesa, não bastava olhar o saldo. O trabalho incluía definir limites de risco e criar critérios para acompanhar o desempenho dos traders."
+  ],
+  "en": [
+    "What began among friends became a paid service: the idea was to discuss real trades and share live signals on WhatsApp, not leave learning in the abstract.",
+    "Moving to São Paulo brought Vinicius closer to the daily work of monitoring portfolios, assessing position risk and protecting capital.",
+    "During a sabbatical, Vinicius studied markets and traded independently. Practical lessons helped shape the method that later became the Formiga, Lobo and Harpia levels.",
+    "The trading desk needed more than a look at profit and loss: the work included risk limits and criteria for evaluating traders’ performance."
+  ],
+  "es": [
+    "Lo que empezó entre amigos se convirtió en un servicio de pago: se comentaban operaciones reales y se enviaban señales en directo por WhatsApp, sin quedarse solo en la teoría.",
+    "Mudarse a São Paulo acercó a Vinicius al seguimiento diario de carteras, la evaluación del riesgo de cada posición y la preservación del capital.",
+    "Durante un período sabático estudió los mercados y operó por su cuenta. La experiencia ayudó a dar forma a los niveles Formiga, Lobo y Harpia.",
+    "En la mesa no bastaba con mirar el saldo: el trabajo incluía definir límites de riesgo y criterios para evaluar a los operadores."
+  ],
+  "fr": [
+    "Ce qui a commencé entre amis est devenu un service payant de suivi des opérations et de signaux en direct sur WhatsApp.",
+    "À São Paulo, Vinicius s’est familiarisé avec le suivi des portefeuilles, le risque des positions et la préservation du capital.",
+    "Cette période sabbatique consacrée à l’étude et au trading indépendant a nourri les futurs niveaux Formiga, Lobo et Harpia.",
+    "Le travail en salle de marché comprenait la définition des limites de risque et des critères de suivi des opérateurs."
+  ],
+  "de": [
+    "Aus dem Austausch unter Freunden wurde eine bezahlte Begleitung mit Live-Signalen über WhatsApp.",
+    "In São Paulo lernte Vinicius die laufende Portfoliobeobachtung, Positionsrisiken und den Kapitalerhalt aus der Nähe kennen.",
+    "Ein Sabbatjahr mit Marktstudium und eigenständigem Handel prägte die späteren Stufen Formiga, Lobo und Harpia.",
+    "Am Handelstisch ging es auch um Risikolimits und Kriterien zur Beurteilung der Händler."
+  ],
+  "it": [
+    "Lo scambio tra amici divenne un servizio a pagamento di monitoraggio e segnali in diretta su WhatsApp.",
+    "A San Paolo Vinicius conobbe da vicino il monitoraggio dei portafogli, il rischio delle posizioni e la tutela del capitale.",
+    "Un periodo sabbatico di studio e trading indipendente contribuì alla nascita dei livelli Formiga, Lobo e Harpia.",
+    "Al desk il lavoro comprendeva limiti di rischio e criteri per valutare le prestazioni dei trader."
+  ],
+  "ar": [
+    "تحوّل ما بدأ بين الأصدقاء إلى خدمة مدفوعة لمتابعة الصفقات وإرسال الإشارات مباشرة عبر واتساب.",
+    "في ساو باولو تعرّف فينيسيوس إلى متابعة المحافظ وتقييم مخاطر المراكز والحفاظ على رأس المال.",
+    "ساعدته فترة التفرغ لدراسة الأسواق والتداول المستقل على تطوير مستويات Formiga وLobo وHarpia لاحقًا.",
+    "شمل العمل في مكتب التداول تحديد حدود المخاطر ومعايير تقييم أداء المتداولين."
+  ],
+  "fa": [
+    "گفت‌وگوهای دوستانه به خدمتی پولی برای پیگیری معاملات و ارسال زنده سیگنال‌ها در واتس‌اپ تبدیل شد.",
+    "در سائوپائولو، وینیسیوس از نزدیک با پایش سبدها، ریسک موقعیت‌ها و حفظ سرمایه آشنا شد.",
+    "دوره‌ای از مطالعه بازار و معامله‌گری مستقل به شکل‌گیری سطوح Formiga، Lobo و Harpia کمک کرد.",
+    "کار در میز معاملات شامل تعیین حدود ریسک و معیارهای ارزیابی عملکرد معامله‌گران بود."
+  ],
+  "hi": [
+    "दोस्तों के बीच शुरू हुआ यह काम आगे चलकर शुल्क-आधारित सेवा बना, जिसमें व्हाट्सऐप पर लाइव सिग्नल और सौदों की जानकारी साझा की जाती थी।",
+    "साओ पाउलो में विनीसियस ने पोर्टफोलियो की निगरानी, पोज़िशन का जोखिम और पूंजी की सुरक्षा को करीब से समझा।",
+    "बाज़ार का अध्ययन और स्वतंत्र ट्रेडिंग करने के लिए लिया गया अवकाश आगे चलकर Formiga, Lobo और Harpia स्तरों का आधार बना।",
+    "ट्रेडिंग डेस्क पर जोखिम की सीमाएँ और ट्रेडरों का प्रदर्शन मापने के मानदंड तय किए जाते थे।"
+  ],
+  "ur": [
+    "دوستوں کے درمیان شروع ہونے والا سلسلہ بعد میں واٹس ایپ پر لائیو سگنلز اور ٹریڈز کی نگرانی کی بامعاوضہ سروس بن گیا۔",
+    "ساؤ پاؤلو میں وینیسیئس کو پورٹ فولیو کی نگرانی، پوزیشن کے خطرے اور سرمائے کے تحفظ کو قریب سے سمجھنے کا موقع ملا۔",
+    "بازاروں کے مطالعے اور آزاد ٹریڈنگ کے لیے وقفے نے بعد کے Formiga، Lobo اور Harpia درجات کی تشکیل میں مدد دی۔",
+    "ٹریڈنگ ڈیسک کے کام میں خطرے کی حدیں اور ٹریڈروں کی کارکردگی جانچنے کے معیار طے کرنا شامل تھا۔"
+  ],
+  "bn": [
+    "বন্ধুদের মধ্যে শুরু হওয়া উদ্যোগটি পরে হোয়াটসঅ্যাপে লাইভ সিগন্যাল ও লেনদেন পর্যবেক্ষণের সশুল্ক সেবায় পরিণত হয়।",
+    "সাও পাওলোতে ভিনিসিয়ুস পোর্টফোলিও পর্যবেক্ষণ, পজিশনের ঝুঁকি এবং মূলধন সুরক্ষা কাছ থেকে শেখেন।",
+    "বাজার নিয়ে পড়াশোনা ও স্বাধীন ট্রেডিংয়ের বিরতি পরবর্তী Formiga, Lobo ও Harpia স্তর গড়তে সাহায্য করে।",
+    "ট্রেডিং ডেস্কে ঝুঁকির সীমা এবং ট্রেডারদের কর্মদক্ষতা মূল্যায়নের মানদণ্ড নির্ধারণ করা হতো।"
+  ],
+  "tr": [
+    "Arkadaşlar arasında başlayan çalışma, WhatsApp üzerinden canlı sinyal ve işlem takibi sunan ücretli bir hizmete dönüştü.",
+    "Vinicius, São Paulo’da portföy takibi, pozisyon riski ve sermayenin korunmasını yakından tanıdı.",
+    "Piyasaları incelemeye ve bağımsız işlemlere ayırdığı ara dönem, sonraki Formiga, Lobo ve Harpia seviyelerini şekillendirdi.",
+    "İşlem masasında risk sınırları ve yatırımcı performansının değerlendirilmesine yönelik ölçütler de belirleniyordu."
+  ],
+  "ru": [
+    "Обмен между друзьями превратился в платное сопровождение сделок и отправку сигналов в реальном времени через WhatsApp.",
+    "В Сан-Паулу Винисиус ближе познакомился с мониторингом портфелей, рисками позиций и сохранением капитала.",
+    "Период изучения рынков и самостоятельной торговли помог сформировать будущие уровни Formiga, Lobo и Harpia.",
+    "Работа торгового подразделения включала установление лимитов риска и критериев оценки результатов трейдеров."
+  ],
+  "id": [
+    "Berawal dari teman-teman, layanan ini menjadi pendampingan berbayar serta pengiriman sinyal langsung lewat WhatsApp.",
+    "Di São Paulo, Vinicius mengenal lebih dekat pemantauan portofolio, risiko posisi, dan perlindungan modal.",
+    "Masa jeda untuk mempelajari pasar dan bertransaksi mandiri membantu membentuk jenjang Formiga, Lobo, dan Harpia.",
+    "Pekerjaan di meja perdagangan meliputi penetapan batas risiko dan kriteria untuk menilai kinerja trader."
+  ],
+  "vi": [
+    "Việc chia sẻ giữa bạn bè phát triển thành dịch vụ trả phí theo dõi giao dịch và gửi tín hiệu trực tiếp qua WhatsApp.",
+    "Tại São Paulo, Vinicius tìm hiểu sâu hơn về theo dõi danh mục, rủi ro vị thế và bảo toàn vốn.",
+    "Thời gian tạm nghỉ để nghiên cứu thị trường và giao dịch độc lập góp phần hình thành các cấp Formiga, Lobo và Harpia.",
+    "Công việc tại bàn giao dịch bao gồm đặt giới hạn rủi ro và xây dựng tiêu chí đánh giá nhà giao dịch."
+  ],
+  "th": [
+    "สิ่งที่เริ่มจากการแบ่งปันกับเพื่อนกลายเป็นบริการติดตามการซื้อขายและส่งสัญญาณสดทาง WhatsApp แบบมีค่าใช้จ่าย",
+    "ในเซาเปาลู วินิซิอุสได้เรียนรู้การติดตามพอร์ต ความเสี่ยงของสถานะ และการรักษาเงินทุนอย่างใกล้ชิด",
+    "ช่วงพักงานเพื่อศึกษาตลาดและซื้อขายด้วยตนเองช่วยวางรากฐานให้กับระดับ Formiga, Lobo และ Harpia",
+    "งานในทีมซื้อขายรวมถึงการกำหนดขีดจำกัดความเสี่ยงและเกณฑ์ประเมินผลงานของเทรดเดอร์"
+  ],
+  "tl": [
+    "Ang pagbabahagi sa mga kaibigan ay naging bayad na serbisyo sa pagsubaybay ng mga trade at live na signal sa WhatsApp.",
+    "Sa São Paulo, nakilala ni Vinicius nang mas malapitan ang pagsubaybay ng portfolio, panganib ng posisyon, at pangangalaga ng puhunan.",
+    "Ang panahong inilaan sa pag-aaral ng merkado at sariling pag-trade ay nakatulong sa pagbuo ng mga antas na Formiga, Lobo, at Harpia.",
+    "Kasama sa trabaho ng trading desk ang pagtatakda ng mga limitasyon sa panganib at pamantayan sa pagsusuri ng performance ng mga trader."
+  ],
+  "zh": [
+    "最初与朋友间的交流发展为付费服务，通过 WhatsApp 跟进交易并实时发送信号。",
+    "在圣保罗，维尼修斯近距离了解了投资组合跟踪、持仓风险和资本保全。",
+    "一段潜心研究市场与独立交易的休整期，帮助形成了后来的 Formiga、Lobo 和 Harpia 三个学习层级。",
+    "交易团队的工作还包括设定风险限额和评估交易员表现的标准。"
+  ],
+  "ja": [
+    "友人への共有から始まった活動は、WhatsAppで取引をフォローし、リアルタイムでシグナルを配信する有料サービスへと発展しました。",
+    "サンパウロでは、ポートフォリオの監視、ポジションのリスク、資本の保全を間近で学びました。",
+    "市場研究と独立した取引に集中した休業期間の経験が、後のFormiga、Lobo、Harpiaの各段階につながりました。",
+    "トレーディングデスクの業務には、リスク限度とトレーダーの成績評価基準の設定も含まれていました。"
+  ],
+  "ko": [
+    "친구들에게 공유하던 활동은 WhatsApp에서 거래를 추적하고 실시간 시그널을 전하는 유료 서비스로 발전했습니다.",
+    "상파울루에서 비니시우스는 포트폴리오 모니터링, 포지션 위험, 자본 보전을 현장에서 배웠습니다.",
+    "시장 연구와 독립 거래에 집중했던 휴식기는 훗날 Formiga, Lobo, Harpia 단계의 밑바탕이 됐습니다.",
+    "트레이딩 데스크 업무에는 위험 한도와 트레이더 성과 평가 기준을 정하는 일도 포함됐습니다."
+  ],
+  "pl": [
+    "Wymiana informacji w gronie przyjaciół stała się płatną usługą śledzenia transakcji i wysyłania sygnałów na żywo przez WhatsApp.",
+    "W São Paulo Vinicius poznał od strony praktycznej monitorowanie portfeli, ryzyko pozycji i ochronę kapitału.",
+    "Przerwa poświęcona analizie rynków i samodzielnemu handlowi pomogła ukształtować późniejsze poziomy Formiga, Lobo i Harpia.",
+    "Praca zespołu handlowego obejmowała ustalanie limitów ryzyka i kryteriów oceny wyników traderów."
+  ],
+  "he": [
+    "מה שהחל כשיתוף בין חברים הפך לשירות בתשלום למעקב אחר עסקאות ולשליחת אותות בזמן אמת בוואטסאפ.",
+    "בסאו פאולו ויניסיוס הכיר מקרוב את המעקב אחר תיקים, את הסיכון בפוזיציות ואת שמירת ההון.",
+    "הפסקה שהוקדשה ללימוד השווקים ולמסחר עצמאי תרמה לגיבוש הרמות Formiga, Lobo ו־Harpia.",
+    "העבודה בדסק המסחר כללה קביעת מגבלות סיכון ואמות מידה להערכת ביצועי הסוחרים."
+  ]
+} satisfies Record<SupportedLocale, readonly [string, string, string, string]>;
+
 const firstYear = 2018;
 
 const historicalStages = [
@@ -414,6 +551,7 @@ const historicalStages = [
 
 export function VarejoTimeline({ locale }: { locale: Locale }) {
   const [title, ...events] = timelineCopy[locale as SupportedLocale] ?? timelineCopy.en;
+  const details = timelineDetails[locale as SupportedLocale] ?? timelineDetails.en;
   const future = futureCopy[locale as SupportedLocale] ?? futureCopy.en;
   return (
     <section id="linha-do-tempo" aria-labelledby="timeline-heading" lang={localeToHtmlLang(locale)} dir={isRtlLocale(locale) ? "rtl" : "ltr"} className="border-y border-current/10 px-5 py-14 md:px-8 md:py-20">
@@ -446,10 +584,12 @@ export function VarejoTimeline({ locale }: { locale: Locale }) {
         <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {events.map((description, index) => {
             const year = firstYear + index;
+            const detail = details[detailYears.findIndex((detailYear) => detailYear === year)];
             return (
               <li key={year} id={`timeline-${year}`} tabIndex={-1} className="min-w-0 scroll-mt-32 rounded-lg border border-current/20 p-5 focus:outline focus:outline-2 focus:outline-offset-2 target:border-current">
                 <h3 className="font-mono text-xl font-bold"><time dateTime={String(year)}>{year}</time></h3>
                 <p className="mt-3 break-words text-base leading-relaxed">{description}</p>
+                {detail ? <p className="mt-2 break-words text-sm leading-relaxed opacity-90">{detail}</p> : null}
               </li>
             );
           })}
