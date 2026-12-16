@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { INSTITUTIONAL_CHARACTER_ART } from "../data/institutionalCharacterArt";
 import { isRtlLocale, localeToHtmlLang, type Locale, type SupportedLocale } from "../i18n/locales";
 
 const timelineCopy = {
@@ -404,6 +406,12 @@ const futureCopy = {
 
 const firstYear = 2018;
 
+const historicalStages = [
+  { name: "Formiga", year: 2018, art: { src: "/formacao/formiga.webp", width: 640, height: 640 } },
+  { name: "Lobo", year: 2019, art: { src: "/characters/lobo-xilo-partner-wolf.webp", width: 904, height: 1000 } },
+  { name: "Harpia", year: 2026, art: INSTITUTIONAL_CHARACTER_ART.harpia },
+] as const;
+
 export function VarejoTimeline({ locale }: { locale: Locale }) {
   const [title, ...events] = timelineCopy[locale as SupportedLocale] ?? timelineCopy.en;
   const future = futureCopy[locale as SupportedLocale] ?? futureCopy.en;
@@ -412,6 +420,19 @@ export function VarejoTimeline({ locale }: { locale: Locale }) {
       <div className="mx-auto max-w-5xl">
         <p dir="ltr" className="mb-3 text-start font-mono text-sm font-semibold tracking-wide">2018–2026</p>
         <h2 id="timeline-heading" className="font-serif text-3xl leading-tight md:text-5xl">{title}</h2>
+        <ul className="mt-7 grid gap-3 md:grid-cols-3">
+          {historicalStages.map(({ name, year, art }) => (
+            <li key={name} className="min-w-0">
+              <a href={`#timeline-${year}`} className="grid h-full grid-cols-[4.5rem_minmax(0,1fr)] items-start gap-3 rounded-xl border border-current/20 bg-current/[0.04] p-3 hover:border-current/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 md:grid-cols-1 md:p-4">
+                <Image {...art} alt="" sizes="(min-width: 768px) 176px, 72px" className="h-20 w-full rounded-md object-contain md:h-40" />
+                <div>
+                  <h3 className="font-serif text-xl font-semibold">{name} <time dateTime={String(year)} className="ms-1 whitespace-nowrap font-mono text-sm">{year}</time></h3>
+                  <p className="mt-1 break-words text-sm leading-relaxed">{events[year - firstYear]}</p>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
         <nav aria-labelledby="timeline-heading" className="mt-6 flex flex-wrap gap-2">
           {events.map((_, index) => {
             const year = firstYear + index;
@@ -437,7 +458,7 @@ export function VarejoTimeline({ locale }: { locale: Locale }) {
         <section aria-labelledby="timeline-future-heading" className="relative mt-12 overflow-hidden rounded-2xl border border-current/35 border-t-[3px] p-5 shadow-lg md:p-8">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-current/[0.07]" />
           <h3 id="timeline-future-heading" className="relative font-serif text-3xl leading-tight md:text-4xl">{future[0]}</h3>
-          <div aria-hidden="true" className="relative mt-5 overflow-hidden rounded-xl border border-current/20 bg-current/[0.045] text-inherit">
+          <div aria-hidden="true" dir="ltr" className="relative mt-5 isolate overflow-hidden rounded-xl border border-current/20 bg-current/[0.045] text-inherit">
             <svg viewBox="0 0 900 240" fill="none" className="block h-auto w-full" focusable="false">
               <g stroke="currentColor" strokeWidth="1" opacity="0.13">
                 <path d="M0 52h900M0 92h900M0 132h900M0 172h900M0 212h900"/>
@@ -448,11 +469,15 @@ export function VarejoTimeline({ locale }: { locale: Locale }) {
               <path d="m294 176 9 8-9 8m321-16 9 8-9 8" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.62"/>
               <g stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M150 137V66c-20-15-45-16-68-8v64c25-9 47-8 68 15Zm0 0V66c20-15 45-16 68-8v64c-25-9-47-8-68 15Zm-51-55c12-2 23 0 34 4m-34 11c12-2 23 0 34 4m34-15c11-4 22-6 34-4m-34 19c11-4 22-6 34-4M150 137v37" />
-                <path d="M383 145h134m-124 0V90h34m0 55V48h47v97m0-64h31v64M445 145v-19h12v19M403 101h8m-8 12h8m-8 12h8m26-61h10m8 0h10m-28 14h10m8 0h10m-28 14h10m8 0h10m-28 14h10m8 0h10m20-12h10m-10 12h10m-10 12h10M450 145v29" />
-                <circle cx="750" cy="94" r="48"/><ellipse cx="750" cy="94" rx="23" ry="48"/><path d="M702 94h96m-87-24h78m-78 48h78m-39 24v32"/>
+                <path transform="translate(-55 10)" opacity="0.52" d="M383 145h134m-124 0V90h34m0 55V48h47v97m0-64h31v64M445 145v-19h12v19M403 101h8m-8 12h8m-8 12h8m26-61h10m8 0h10m-28 14h10m8 0h10m-28 14h10m8 0h10m-28 14h10m8 0h10m20-12h10m-10 12h10m-10 12h10M450 145v29" />
+                <g transform="translate(54 10)" opacity="0.52"><circle cx="750" cy="94" r="48"/><ellipse cx="750" cy="94" rx="23" ry="48"/><path d="M702 94h96m-87-24h78m-78 48h78m-39 24v32"/></g>
                 <circle cx="150" cy="184" r="6"/><circle cx="450" cy="184" r="6"/><circle cx="750" cy="184" r="6"/>
               </g>
             </svg>
+            <div className="pointer-events-none absolute inset-x-0 bottom-[24%] top-[7%] grid grid-cols-3 grid-rows-1 items-end">
+              <Image src="/characters/lobo-xilo-partner-wolf.webp" width={904} height={1000} alt="" sizes="(min-width: 1024px) 176px, 18vw" className="col-start-2 h-full max-h-full w-[55%] min-h-0 min-w-0 justify-self-center object-contain object-bottom translate-x-[22%]" />
+              <Image {...INSTITUTIONAL_CHARACTER_ART.harpia} alt="" sizes="(min-width: 1024px) 176px, 18vw" className="col-start-3 h-full max-h-full w-[55%] min-h-0 min-w-0 justify-self-center object-contain object-bottom -translate-x-[22%]" />
+            </div>
           </div>
           <div className="relative mt-7 md:mt-9">
             <div aria-hidden="true" className="pointer-events-none absolute bottom-10 start-4 top-5 w-px border-s border-dashed border-current opacity-40 md:hidden" />
