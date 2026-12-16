@@ -70,3 +70,14 @@
   .compactLabel { display: block; font-weight: 700; color: var(--desk-accent); margin-bottom: .2rem; }
   .table th, .table td { padding: .55rem .45rem; }
 }
+
+/* Same desktop black shell as the market pages. Keep the CTA accent. */
+@media (min-width: 769px) {
+  :global(html[data-site-theme="dark"]) .page {
+    --desk-bg: var(--vi-desktop-dark-shell, #050505);
+    --desk-card: var(--vi-night-panel, #161616);
+    --desk-highlight: var(--vi-night-control, #222222);
+    --desk-line: var(--vi-night-border, #636363);
+    --desk-sub: var(--vi-night-muted, #d0d0d0);
+  }
+}
