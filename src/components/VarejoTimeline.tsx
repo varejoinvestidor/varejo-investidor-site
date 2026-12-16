@@ -267,10 +267,146 @@ const timelineCopy = {
   ]
 } satisfies Record<SupportedLocale, readonly string[]>;
 
+const futureCopy = {
+  "pt": [
+    "Metas futuras",
+    "Meta a detalhar",
+    "Meta: US$ 1 trilhão",
+    "Indicador em definição: patrimônio sob gestão ou volume negociado."
+  ],
+  "en": [
+    "Future goals",
+    "Goal to be defined",
+    "Goal: US$1 trillion",
+    "Metric to be defined: assets under management or trading volume."
+  ],
+  "es": [
+    "Metas futuras",
+    "Meta por definir",
+    "Meta: 1 billón de USD",
+    "Indicador por definir: patrimonio bajo gestión o volumen negociado."
+  ],
+  "fr": [
+    "Objectifs futurs",
+    "Objectif à préciser",
+    "Objectif : 1 000 milliards de dollars US",
+    "Indicateur à définir : actifs sous gestion ou volume négocié."
+  ],
+  "de": [
+    "Künftige Ziele",
+    "Ziel noch festzulegen",
+    "Ziel: 1 Billion US-Dollar",
+    "Kennzahl noch offen: verwaltetes Vermögen oder Handelsvolumen."
+  ],
+  "it": [
+    "Obiettivi futuri",
+    "Obiettivo da definire",
+    "Obiettivo: 1.000 miliardi di dollari USA",
+    "Indicatore da definire: patrimonio gestito o volume negoziato."
+  ],
+  "ar": [
+    "الأهداف المستقبلية",
+    "هدف سيُحدَّد لاحقًا",
+    "الهدف: تريليون دولار أمريكي",
+    "المؤشر قيد التحديد: الأصول المُدارة أو حجم التداول."
+  ],
+  "fa": [
+    "اهداف آینده",
+    "هدف هنوز تعیین نشده است",
+    "هدف: ۱ تریلیون دلار آمریکا",
+    "شاخص هنوز تعیین نشده است: دارایی تحت مدیریت یا حجم معاملات."
+  ],
+  "hi": [
+    "भविष्य के लक्ष्य",
+    "लक्ष्य तय होना बाकी है",
+    "लक्ष्य: 1 ट्रिलियन अमेरिकी डॉलर",
+    "मापदंड तय होना बाकी है: प्रबंधनाधीन संपत्ति या कारोबार की मात्रा।"
+  ],
+  "ur": [
+    "مستقبل کے اہداف",
+    "ہدف کی تفصیل طے ہونا باقی ہے",
+    "ہدف: 1 ٹریلین امریکی ڈالر",
+    "پیمانہ طے ہونا باقی ہے: زیرِ انتظام اثاثے یا تجارتی حجم۔"
+  ],
+  "bn": [
+    "ভবিষ্যতের লক্ষ্য",
+    "লক্ষ্য নির্ধারণের অপেক্ষায়",
+    "লক্ষ্য: ১ ট্রিলিয়ন মার্কিন ডলার",
+    "সূচক এখনো নির্ধারিত নয়: ব্যবস্থাপনাধীন সম্পদ বা লেনদেনের পরিমাণ।"
+  ],
+  "tr": [
+    "Gelecek hedefleri",
+    "Hedef henüz ayrıntılandırılmadı",
+    "Hedef: 1 trilyon ABD doları",
+    "Ölçüt henüz belirlenmedi: yönetilen varlıklar veya işlem hacmi."
+  ],
+  "ru": [
+    "Будущие цели",
+    "Цель предстоит определить",
+    "Цель: 1 триллион долларов США",
+    "Показатель уточняется: активы под управлением или объём торгов."
+  ],
+  "id": [
+    "Sasaran ke depan",
+    "Sasaran belum dirinci",
+    "Sasaran: 1 triliun dolar AS",
+    "Indikator belum ditetapkan: aset kelolaan atau volume perdagangan."
+  ],
+  "vi": [
+    "Mục tiêu trong tương lai",
+    "Mục tiêu chưa được xác định",
+    "Mục tiêu: 1 nghìn tỷ USD",
+    "Chỉ số chưa được xác định: tài sản được quản lý hoặc khối lượng giao dịch."
+  ],
+  "th": [
+    "เป้าหมายในอนาคต",
+    "อยู่ระหว่างกำหนดรายละเอียดเป้าหมาย",
+    "เป้าหมาย: 1 ล้านล้านดอลลาร์สหรัฐ",
+    "อยู่ระหว่างกำหนดตัวชี้วัด: สินทรัพย์ภายใต้การบริหารหรือปริมาณการซื้อขาย"
+  ],
+  "tl": [
+    "Mga layunin sa hinaharap",
+    "Tutukuyin pa ang layunin",
+    "Layunin: 1 trilyong dolyar ng US",
+    "Tutukuyin pa ang sukatan: mga asset na pinamamahalaan o dami ng kalakalan."
+  ],
+  "zh": [
+    "未来目标",
+    "目标有待细化",
+    "目标：1万亿美元",
+    "指标待定：管理资产规模或交易量。"
+  ],
+  "ja": [
+    "今後の目標",
+    "目標の詳細は今後決定",
+    "目標：1兆米ドル",
+    "指標は未定：運用資産残高または取引高。"
+  ],
+  "ko": [
+    "향후 목표",
+    "세부 목표는 추후 결정",
+    "목표: 1조 미국 달러",
+    "지표는 미정: 운용자산 규모 또는 거래량."
+  ],
+  "pl": [
+    "Przyszłe cele",
+    "Cel do doprecyzowania",
+    "Cel: 1 bilion dolarów amerykańskich",
+    "Wskaźnik do ustalenia: aktywa pod zarządzaniem lub wartość obrotu."
+  ],
+  "he": [
+    "יעדים לעתיד",
+    "פרטי היעד ייקבעו בהמשך",
+    "יעד: טריליון דולר אמריקאי",
+    "המדד טרם נקבע: נכסים בניהול או נפח מסחר."
+  ]
+} satisfies Record<SupportedLocale, readonly [string, string, string, string]>;
+
 const firstYear = 2018;
 
 export function VarejoTimeline({ locale }: { locale: Locale }) {
   const [title, ...events] = timelineCopy[locale as SupportedLocale] ?? timelineCopy.en;
+  const future = futureCopy[locale as SupportedLocale] ?? futureCopy.en;
   return (
     <section id="linha-do-tempo" aria-labelledby="timeline-heading" lang={localeToHtmlLang(locale)} dir={isRtlLocale(locale) ? "rtl" : "ltr"} className="border-y border-current/10 px-5 py-14 md:px-8 md:py-20">
       <div className="mx-auto max-w-5xl">
@@ -297,6 +433,30 @@ export function VarejoTimeline({ locale }: { locale: Locale }) {
             );
           })}
         </ol>
+
+        <section aria-labelledby="timeline-future-heading" className="mt-10 rounded-lg border border-current/30 p-5 md:p-7">
+          <h3 id="timeline-future-heading" className="font-serif text-2xl leading-tight md:text-3xl">{future[0]}</h3>
+          <ol className="mt-5 grid gap-3 md:grid-cols-[minmax(0,0.5fr)_minmax(0,1fr)_minmax(0,1.5fr)] md:items-stretch md:gap-5">
+            <li className="grid content-start justify-items-start gap-3 md:items-start">
+              <a href="#timeline-2026" className="inline-flex min-h-11 items-center rounded-md border border-current/30 px-3 font-mono text-base font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"><time dateTime="2026">2026</time></a>
+            </li>
+            <li className="flex min-w-0 flex-col gap-3 md:flex-row md:items-center">
+              <span aria-hidden="true" className="font-mono text-2xl leading-none"><span className="md:hidden">↓</span><span className="hidden md:inline-block rtl:rotate-180">→</span></span>
+              <div className="w-full rounded-md border border-current/25 p-4">
+                <p className="font-mono text-lg font-bold"><time dateTime="2030">2030</time></p>
+                <p className="mt-2 font-semibold">{future[1]}</p>
+              </div>
+            </li>
+            <li className="flex min-w-0 flex-col gap-3 md:flex-row md:items-center">
+              <span aria-hidden="true" className="font-mono text-2xl leading-none"><span className="md:hidden">↓</span><span className="hidden md:inline-block rtl:rotate-180">→</span></span>
+              <div className="w-full rounded-md border border-current/25 p-4">
+                <p className="font-mono text-lg font-bold"><time dateTime="2040">2040</time></p>
+                <p className="mt-2 font-semibold">{future[2]}</p>
+                <p className="mt-2 text-sm leading-relaxed">{future[3]}</p>
+              </div>
+            </li>
+          </ol>
+        </section>
       </div>
     </section>
   );
