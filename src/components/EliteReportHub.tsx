@@ -163,6 +163,8 @@ type Copy = {
   monthlyCardSignals: string;
   monthlyCardPips: string;
   monthlyCardAssets: string;
+  timelineTitle: string;
+  timelineText: string;
   depthTitle: string;
   depthText: string;
   depthCards: Array<{ title: string; text: string }>;
@@ -235,6 +237,8 @@ const copyByLocale: Record<Locale, Copy> = {
     monthlyCardSignals: "Quantidade de sinais",
     monthlyCardPips: "Resultado total em pips",
     monthlyCardAssets: "Principais ativos operados",
+    timelineTitle: "Linha do tempo desde 2018",
+    timelineText: "Uma visão da evolução do Varejo Investidor, do Canal Elite e da construção histórica dos sinais ao vivo no WhatsApp.",
     depthTitle: "Mais do que sinais, uma estrutura de acompanhamento",
     depthText: "O Canal Elite combina análise, envio ao vivo, acompanhamento e relatório mensal para criar leitura contínua de mercado.",
     depthCards: [
@@ -310,6 +314,8 @@ const copyByLocale: Record<Locale, Copy> = {
     monthlyCardSignals: "Signal count",
     monthlyCardPips: "Total result in pips",
     monthlyCardAssets: "Main traded assets",
+    timelineTitle: "Timeline since 2018",
+    timelineText: "A view of the Elite Channel public evolution, with history, signal organization, and full data protected for members.",
     depthTitle: "More than signals, a monitoring structure",
     depthText: "The Elite Channel combines analysis, live delivery, monitoring, and monthly reporting to create continuous market reading.",
     depthCards: [
@@ -385,6 +391,8 @@ const copyByLocale: Record<Locale, Copy> = {
     monthlyCardSignals: "Cantidad de señales",
     monthlyCardPips: "Resultado total en pips",
     monthlyCardAssets: "Principales activos operados",
+    timelineTitle: "Línea de tiempo desde 2018",
+    timelineText: "Una vista de la evolución pública del Canal Elite, con historial, organización de señales y protección de datos completos para miembros.",
     depthTitle: "Más que señales, una estructura de seguimiento",
     depthText: "El Canal Elite combina análisis, envío en vivo, seguimiento y reporte mensual para crear lectura continua de mercado.",
     depthCards: [
