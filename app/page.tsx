@@ -1922,8 +1922,8 @@ export default function Home() {
                 ["harpia", "Harpia", "Patrimônio global", "Entenda proteção, diversificação e estrutura patrimonial para o longo prazo."],
               ] as const).map(([level, label, eyebrow, description], index) => (
                 <article key={level} className="level-card system-module flex flex-col overflow-hidden border border-ink/[0.12] bg-paper">
-                  <div className="overflow-hidden border-b border-ink/[0.08] bg-[#f5efe4]">
-                    <Image
+                  <div className="overflow-hidden border-b border-ink/[0.08] bg-[#f5efe4] [html[data-site-theme=dark]_&]:bg-transparent">
+                    <AdaptiveEditorialImage
                       src={`/formacao/${level}.webp`}
                       alt=""
                       width={640}
