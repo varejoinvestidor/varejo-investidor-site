@@ -1604,3 +1604,39 @@ html[data-site-theme="light"] .signals-hero .signal-terminal-wrap {
 html[data-site-theme="light"] .signals-hero .operational-chip {
   border-inline-start-color: #c8bba6 !important;
 }
+
+/* Desktop dark surfaces use the same neutral black as the institutional footer.
+ * Route-specific charts and annotation colors keep their own semantic palette. */
+@media (min-width: 769px) {
+  html[data-site-theme="dark"] {
+    --vi-desktop-dark-shell: #050505;
+    --vi-night-background: var(--vi-desktop-dark-shell);
+    --vi-night-panel: #161616;
+    --vi-night-control: #222222;
+    --vi-night-text: #f5f5f5;
+    --vi-night-muted: #d0d0d0;
+    --vi-night-border: #636363;
+    background-color: var(--vi-desktop-dark-shell);
+  }
+
+  html[data-site-theme="dark"] body,
+  html[data-site-theme="dark"] :is(.language-gate-loading, main[data-language-gate-screen], .whatsapp-channels-landing) {
+    background: var(--vi-desktop-dark-shell) !important;
+  }
+
+  /* The shared MarketPage component uses page-hero without premium-stage. */
+  html[data-site-theme="dark"] main:has(> section.page-hero) {
+    background-color: var(--vi-desktop-dark-shell) !important;
+  }
+
+  html[data-site-theme="dark"] main > section.page-hero,
+  html[data-site-theme="dark"] main > :is(.home-hero, .signals-hero, .education-hero, .services-hero, .about-hero, .select-hero, .private-hero).premium-stage {
+    background-color: var(--vi-desktop-dark-shell) !important;
+    background-image: radial-gradient(ellipse at 50% 0%, #121212, var(--vi-desktop-dark-shell) 72%) !important;
+  }
+
+  html[data-site-theme="dark"] main > :is(.home-hero, .signals-hero, .education-hero, .services-hero, .about-hero, .select-hero, .private-hero, .page-hero)::after,
+  html[data-site-theme="dark"] :is(.language-gate-glow, .services-hero-glow, .services-hero-floor, .education-levels-glow, .education-levels-floor) {
+    background-image: none !important;
+  }
+}

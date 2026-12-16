@@ -125,9 +125,14 @@ export function mergeWorldBankIndicators(
   rows: readonly unknown[],
   expectedIndicators: readonly string[],
   maximumYear: number,
-): void {
+  requireCoverage = true,
+): number {
   const expected = new Set(expectedIndicators);
   const covered = new Set<string>();
+  for (const raw of rows) {
+    const id = record(record(raw).indicator).id;
+    if (typeof id !== "string" || !expected.has(id)) throw new Error("Unexpected World Bank indicator");
+  }
   for (const raw of rows) {
     const row = record(raw);
     const id = record(row.indicator).id;
@@ -142,7 +147,8 @@ export function mergeWorldBankIndicators(
     covered.add(id);
     if (year > (country.metrics[metric]?.year ?? 0)) country.metrics[metric] = { year, value: row.value };
   }
-  if (covered.size !== expected.size) throw new Error("World Bank indicator group incomplete");
+  if (requireCoverage && covered.size !== expected.size) throw new Error("World Bank indicator group incomplete");
+  return covered.size;
 }
 
 export function parseEcbReferenceRates(xml: string, now: Date) {
@@ -169,7 +175,7 @@ async function readEcbRates(now: Date) {
   }
 }
 
-type GlobalPanelData = Pick<GlobalPanelSnapshot, "countries"> & { checkedAt: string };
+type GlobalPanelData = Pick<GlobalPanelSnapshot, "countries"> & { checkedAt: string; partial?: boolean };
 
 const contextCodes = new Map<string, GlobalPanelContextMetric>(
   Object.entries(globalPanelContextIndicators).map(([key, id]) => [id, key as GlobalPanelContextMetric]),
@@ -188,25 +194,41 @@ export function mergeWorldBankContext(countries: Map<string, GlobalPanelCountry>
   }
 }
 
-async function fetchVerifiedPanel(): Promise<GlobalPanelData> {
+async function fetchVerifiedPanel(allowPartial = false): Promise<GlobalPanelData> {
   const now = new Date();
   const year = now.getUTCFullYear();
-  const signal = AbortSignal.timeout(15_000);
+  const signal = AbortSignal.timeout(allowPartial ? 12_000 : 15_000);
+  const indicatorGroups: readonly (readonly string[])[] = allowPartial
+    ? [globalPanelIndicators.gdp, globalPanelIndicators.population, globalPanelIndicators.inflation, globalPanelIndicators.unemployment].map(id => [id])
+    : INDICATOR_GROUPS;
   const contextIds = Object.values(globalPanelContextIndicators);
-  const contextRead = Promise.allSettled([contextIds.slice(0, 4), contextIds.slice(4)].map(group => readWorldBank(
+  const contextRead = Promise.allSettled((allowPartial ? [] : [contextIds.slice(0, 4), contextIds.slice(4)]).map(group => readWorldBank(
     `/country/all/indicator/${group.join(";")}`, "source=2&format=json&mrnev=1&per_page=10000", AbortSignal.timeout(8_000),
   )));
   const [countryRows, groupedRows, fx, context] = await Promise.all([
     readWorldBank("/country", "format=json&per_page=400", signal),
-    Promise.all(INDICATOR_GROUPS.map((ids) => readWorldBank(
-      `/country/all/indicator/${ids.join(";")}`, "source=2&format=json&mrnev=1&per_page=10000", signal,
+    Promise.allSettled(indicatorGroups.map((ids) => readWorldBank(
+      `/country/all/indicator/${ids.join(";")}`, `source=2&format=json&mrnev=1&per_page=${allowPartial ? 400 : 10000}`, signal,
     ))),
     readEcbRates(now),
     contextRead,
   ]);
   const countries = worldBankCountries(countryRows);
   if (countries.size < 180) throw new Error("World Bank country catalog incomplete");
-  for (const [i, rows] of groupedRows.entries()) mergeWorldBankIndicators(countries, rows, INDICATOR_GROUPS[i], year);
+  let verifiedSeries = 0;
+  for (const [i, group] of groupedRows.entries()) {
+    if (group.status === "rejected") {
+      if (!allowPartial) throw group.reason;
+      continue;
+    }
+    try {
+      verifiedSeries += mergeWorldBankIndicators(countries, group.value, indicatorGroups[i], year, !allowPartial);
+    } catch (error) {
+      if (!allowPartial) throw error;
+    }
+  }
+  if (!verifiedSeries) throw new Error("No verified World Bank economic indicators");
+  const partial = verifiedSeries < Object.keys(globalPanelIndicators).length;
   for (const group of context) if (group.status === "fulfilled") mergeWorldBankContext(countries, group.value, year);
   if (fx) {
     for (const country of countries.values()) {
@@ -216,11 +238,13 @@ async function fetchVerifiedPanel(): Promise<GlobalPanelData> {
   }
   return {
     checkedAt: new Date().toISOString(),
+    ...(partial ? { partial: true } : {}),
     countries: [...countries.values()].sort((a, b) => a.name.localeCompare(b.name, "en")),
   };
 }
 
 const readCachedPanel = unstable_cache(fetchVerifiedPanel, ["global-country-panel-wdi-v3"], { revalidate: UPDATE_SECONDS });
+const readPartialPanel = unstable_cache(() => fetchVerifiedPanel(true), ["global-country-panel-partial-v1"], { revalidate: 3600 });
 
 export function classifyGlobalPanel(data: GlobalPanelData | undefined, nowMs: number): GlobalPanelSnapshot {
   const age = data ? nowMs - Date.parse(data.checkedAt) : Number.NaN;
@@ -234,8 +258,15 @@ export async function loadGlobalCountryPanel(): Promise<GlobalPanelSnapshot> {
   let data: GlobalPanelData | undefined;
   try {
     data = await readCachedPanel();
-  } catch {
-    // A failed upstream read must not replace the last fully verified cached snapshot.
+  } catch (error) {
+    console.warn("[global-panel] full verification failed:", error instanceof Error ? error.message : "unknown upstream error");
   }
-  return classifyGlobalPanel(data, Date.now());
+  const exact = classifyGlobalPanel(data, Date.now());
+  if (exact.status !== "unavailable") return exact;
+  try {
+    return classifyGlobalPanel(await readPartialPanel(), Date.now());
+  } catch (error) {
+    console.warn("[global-panel] partial verification failed:", error instanceof Error ? error.message : "unknown upstream error");
+    return exact;
+  }
 }

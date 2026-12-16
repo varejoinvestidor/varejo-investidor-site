@@ -39,5 +39,6 @@ export type GlobalPanelCountry = {
 export type GlobalPanelSnapshot = {
   status: "current" | "delayed" | "unavailable";
   checkedAt: string | null;
+  partial?: boolean;
   countries: GlobalPanelCountry[];
 };

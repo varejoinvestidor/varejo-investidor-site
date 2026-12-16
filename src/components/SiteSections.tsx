@@ -18,6 +18,7 @@ import { careersCopy } from "../careers/copy";
 import { languageMeta, persistLanguageChoice } from "../i18n/languageCatalog";
 import { detectLocaleFromNavigator } from "../i18n/suggestLocale";
 import { getYoutubeChannelUrl } from "../config/youtubeChannels";
+import { getFacebookPageUrl } from "../config/facebookPages";
 import { LocaleFlagIcon } from "./LocaleFlagIcon";
 import { FormigaChannelBanner } from "./banners/FormigaChannelBanner";
 import { WhatsAppPhoneSignal3D } from "./signals/WhatsAppPhoneSignal3D";
@@ -912,6 +913,7 @@ export function SupportFooter({
     href: getPlatformPath(locale, slug),
     label: slug === "metatrader-5" ? "MetaTrader 5" : slug === "ctrader" ? "cTrader" : "TradingView",
   }));
+  const facebookHref = getFacebookPageUrl(footerLocale);
   const socials = [
     {
       label: "Instagram",
@@ -939,6 +941,15 @@ export function SupportFooter({
         </svg>
       ),
     },
+    ...(facebookHref ? [{
+      label: "Facebook",
+      href: facebookHref,
+      icon: (
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
+          <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.5-3.88 3.78-3.88 1.1 0 2.24.19 2.24.19v2.46H15.2c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z" />
+        </svg>
+      ),
+    }] : []),
     {
       label: "WhatsApp",
       href: "https://wa.me/5519983393147",

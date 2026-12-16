@@ -294,3 +294,13 @@
 .realityAction strong { color: var(--accent); font-size: .82rem; }
 .realityProgress p { margin-top: .6rem; }
 @media (max-width: 640px) { .realityGrid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Public desktop dark mode: neutral surfaces; preserve track-specific accents. */
+@media (min-width: 769px) {
+  :global(html[data-site-theme="dark"]) .page {
+    --formation-bg: var(--vi-desktop-dark-shell, #050505);
+    --surface: var(--vi-night-panel, #161616);
+    --edge: var(--vi-night-border, #636363);
+    --muted: var(--vi-night-muted, #d0d0d0);
+  }
+}
