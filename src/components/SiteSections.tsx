@@ -26,7 +26,7 @@ import { GlobalMarketTicker } from "./GlobalMarketTicker";
 import { SiteSearchTrigger } from "./SiteSearch";
 import { SiteThemeToggle } from "./SiteThemeToggle";
 import { HarpiaSupportPet } from "./HarpiaSupportPet";
-import { ELITE_LASTLINK_URL } from "../data/whatsappJourney";
+import { ELITE_LASTLINK_EN_URL, ELITE_LASTLINK_URL } from "../data/whatsappJourney";
 import { getLoboChannelButtonLabel, getLoboChannelUrlWithFallback } from "../data/whatsappChannels";
 
 /** @deprecated use API /api/market-tape, mantido para compat. */
@@ -83,6 +83,7 @@ export function getElitePlanHref(locale: Locale, planIndex: number) {
 
 export function getEliteHref(locale: Locale, fallback = "/sinais") {
   void fallback;
+  if (locale === "en") return ELITE_LASTLINK_EN_URL;
   return locale === "pt" ? ELITE_LASTLINK_URL : ELITE_STRIPE_LINKS[3];
 }
 
