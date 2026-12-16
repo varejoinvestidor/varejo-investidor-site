@@ -444,3 +444,14 @@
   .realLifeCases,
   .realLifeDays { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Public desktop dark mode: neutral surfaces; preserve track-specific accents. */
+@media (min-width: 769px) {
+  :global(html[data-site-theme="dark"]) .page {
+    --canvas: var(--vi-desktop-dark-shell, #050505);
+    --surface: var(--vi-night-panel, #161616);
+    --edge: var(--vi-night-border, #636363);
+    --muted: var(--vi-night-muted, #d0d0d0);
+    --tint: var(--vi-night-control, #222222);
+  }
+}

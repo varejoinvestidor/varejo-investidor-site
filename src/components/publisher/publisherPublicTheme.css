@@ -31,6 +31,22 @@ html[data-site-theme="light"] .vi-public-articles section:is(.editorial-hub-intr
   background: transparent !important;
   mix-blend-mode: normal !important;
 }
+/* Frame the official trio as an editorial print, only in the dark Artigos hub. */
+html:not([data-site-theme="light"]) .vi-public-articles--hub .editorial-hub-intro {
+  background: var(--article-bg) !important;
+  border-color: #282828;
+}
+html:not([data-site-theme="light"]) .vi-public-articles--hub .vi-articles-hero-art {
+  box-sizing: border-box;
+  padding: clamp(0.5rem, 1.5vw, 1.125rem);
+  border: 1px solid #373737;
+  border-radius: 0.75rem;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 7px, rgb(255 255 255 / 0.035) 7px 8px),
+    linear-gradient(165deg, #222222, #101010 80%) !important;
+  filter: none;
+}
+
 .vi-public-articles :is(.editorial-featured, .insight-editorial-card, .vi-articles-related, .insight-search-input, .insight-share a) {
   background: var(--article-panel) !important;
   border-color: var(--article-line) !important;

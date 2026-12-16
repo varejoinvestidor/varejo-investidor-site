@@ -66,3 +66,13 @@ test("snapshots become delayed after 24h and are unavailable after seven days", 
   assert.equal(classifyGlobalPanel(data, t + 7 * day - 1).checkedAt, checkedAt);
   assert.deepEqual(classifyGlobalPanel(data, t + 7 * day), { status: "unavailable", checkedAt: null, countries: [] });
 });
+
+test("partial mode accepts verified series and still rejects foreign indicator IDs", () => {
+  const countries = worldBankCountries([{ id: "BRA", iso2Code: "BR", name: "Brazil", region: { id: "LCN", value: "Latin America" } }]);
+  const gdp = "NY.GDP.MKTP.CD", local = "NY.GDP.MKTP.CN";
+  const row = { indicator: { id: gdp }, countryiso3code: "BRA", date: "2024", value: 100 };
+  assert.equal(mergeWorldBankIndicators(countries, [row], [gdp, local], 2026, false), 1);
+  assert.deepEqual(countries.get("BRA")?.metrics, { gdp: {year: 2024, value: 100} });
+  assert.throws(() => mergeWorldBankIndicators(countries, [{ ...row, indicator: {id: local} }, { ...row, indicator: {id: "bad"} }], [gdp, local], 2026, false), /Unexpected/);
+  assert.equal(countries.get("BRA")?.metrics.gdpLocal, undefined);
+});

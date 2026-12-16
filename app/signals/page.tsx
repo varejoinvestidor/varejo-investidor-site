@@ -29,7 +29,7 @@ import { ResearchPrintGallery } from "../../src/components/elite/ResearchPrintGa
 import { ResearchEliteFaq } from "../../src/components/elite/research-faq/ResearchEliteFaq";
 import { isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
 import { ElitePaymentCards } from "../../src/components/ElitePaymentCards";
-import { getLoboChannelUrlWithFallback } from "../../src/data/whatsappChannels";
+import { getLoboChannelUrlWithFallback, whatsappChannels } from "../../src/data/whatsappChannels";
 import { getSignalSelectCopy } from "../../src/data/signalsResearchCopy";
 import { localizedPath } from "../../src/i18n/routing";
 import "../signals-whatsapp-3d.css";
@@ -1601,7 +1601,7 @@ export default function SignalsPage() {
               rel="noopener noreferrer"
               className="premium-button-gold mt-8 inline-block border border-gold bg-gold px-6 py-4 text-sm font-bold uppercase tracking-[0.18em] text-ink transition hover:-translate-y-0.5"
             >
-              {t.signalBlock.cta}
+              {isPt ? "Conhecer o Lobo gratuito" : t.signalBlock.cta}
             </a>
           </div>
 
@@ -2005,10 +2005,10 @@ export default function SignalsPage() {
                   rel="noopener noreferrer"
                   className="premium-button-gold border border-gold bg-gold px-7 py-4 text-center text-sm font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5"
                 >
-                  {t.signalBlock.cta}
+                  {isPt ? "Conhecer o Lobo gratuito" : t.signalBlock.cta}
                 </a>
                 <a
-                href={freeSignalsTestUrl}
+                href={whatsappChannels.pt.formiga}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="premium-button-ghost border border-paper/[0.22] bg-paper/[0.04] px-7 py-4 text-center text-sm font-black uppercase tracking-[0.16em] text-paper transition hover:-translate-y-0.5 hover:border-rise hover:text-rise"
