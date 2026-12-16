@@ -951,44 +951,55 @@ export default function ServicesPage() {
       ) : null}
 
       {isPt ? (
-        <section id="palestras" className="border-y border-ink/[0.08] bg-paper px-5 py-16 md:px-8 md:py-24">
-          <div className="mx-auto max-w-7xl">
-            <SectionHeader
-              eyebrow="Serviços estratégicos"
-              title="Palestras"
-              text="Educação financeira, investimentos e mercados globais para empresas, instituições de ensino e eventos. O tema e a abordagem são definidos conforme o perfil do público."
-            />
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 md:gap-5">
-              <Image
-                src="/servicos/palestra-palco.webp"
-                alt="Palestrante no palco durante uma apresentação sobre blockchain"
-                width={1041}
-                height={1200}
-                sizes="(min-width: 1280px) 600px, (min-width: 640px) 48vw, 94vw"
-                className="aspect-square w-full border border-ink/[0.12] object-cover object-bottom"
-              />
-              <Image
-                src="/servicos/palestra-publico.webp"
-                alt="Público acompanhando a apresentação em uma sala de eventos"
-                width={1050}
-                height={1110}
-                sizes="(min-width: 1280px) 600px, (min-width: 640px) 48vw, 94vw"
-                className="aspect-square w-full border border-ink/[0.12] object-cover object-bottom"
-              />
-            </div>
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border border-ink/[0.12] px-5 py-5">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-ink/[0.68]">Investimento</p>
-                <p className="mt-1 text-xl font-semibold text-ink">Preço a negociar</p>
+        <section className="relative overflow-hidden border-y border-gold/[0.16] bg-ink px-5 py-16 text-paper md:px-8 md:py-24">
+          <div className="absolute inset-0 terminal-grid opacity-20" />
+          <div className="absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-gold/[0.08] blur-3xl" />
+          <div className="relative mx-auto max-w-7xl">
+            <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+            <div className="max-w-4xl">
+              <p className="text-xs font-black uppercase tracking-[0.24em] text-gold">
+                Capacidade operacional
+              </p>
+              <h2 className="mt-4 font-serif text-4xl uppercase leading-[1.02] tracking-[-0.04em] md:text-6xl">
+                Atendimento limitado por capacidade operacional
+              </h2>
+              <div className="mt-6 space-y-5 text-base leading-8 text-paper/[0.72] md:text-lg">
+                <p>
+                  O Varejo Investidor atende um número reduzido de clientes em mentorias e consultorias estratégicas. O objetivo é preservar qualidade, acompanhamento individual e profundidade na construção patrimonial.
+                </p>
+                <p>
+                  Por esse motivo, as consultorias Gold e Platinum possuem limite máximo de 40 participantes por ano.
+                </p>
+                <p>
+                  As vagas são preenchidas conforme disponibilidade operacional.
+                </p>
               </div>
-              <a
-                href="https://wa.me/5519983393147?text=Ol%C3%A1%21%20Gostaria%20de%20conversar%20sobre%20a%20contrata%C3%A7%C3%A3o%20de%20uma%20palestra%20do%20Varejo%20Investidor."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="premium-button-gold inline-flex min-h-11 items-center justify-center border border-gold bg-gold px-5 py-3 text-center text-sm font-black uppercase tracking-[0.12em] text-ink"
-              >
-                Falar com o suporte
-              </a>
+            </div>
+            <div className="character-plate min-w-0">
+              <AdaptiveEditorialImage {...INSTITUTIONAL_CHARACTER_ART.research} alt="Capacidade operacional" sizes="(min-width: 1024px) 500px, 90vw" className="mx-auto h-auto w-auto max-w-full object-contain" />
+            </div>
+            </div>
+
+            <div className="mt-10 grid gap-5 md:grid-cols-2">
+              {[
+                ["40 vagas anuais", "Consultoria Gold"],
+                ["40 vagas anuais", "Consultoria Platinum"],
+              ].map(([limit, name]) => (
+                <article
+                  key={name}
+                  className="relative overflow-hidden border border-gold/[0.28] bg-paper/[0.04] p-6 transition hover:-translate-y-1 hover:border-gold hover:bg-gold/[0.07] md:p-8"
+                >
+                  <div className="absolute right-6 top-6 h-20 w-20 rounded-full bg-gold/[0.12] blur-2xl" />
+                  <div className="relative">
+                    <div className="flex items-center gap-4">
+                      <FinanceCardMark kind="time" />
+                      <p className="font-serif text-5xl leading-none tracking-[-0.05em] text-gold md:text-6xl">40</p>
+                    </div>
+                    <p className="mt-4 text-xs font-black uppercase tracking-[0.22em] text-paper/[0.62]">{limit.replace("40 ", "")}</p>
+                    <h3 className="mt-6 text-lg font-black uppercase tracking-[0.14em] text-paper">{name}</h3>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -1057,55 +1068,45 @@ export default function ServicesPage() {
       ) : null}
 
       {isPt ? (
-        <section className="relative overflow-hidden border-y border-gold/[0.16] bg-ink px-5 py-16 text-paper md:px-8 md:py-24">
-          <div className="absolute inset-0 terminal-grid opacity-20" />
-          <div className="absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-gold/[0.08] blur-3xl" />
-          <div className="relative mx-auto max-w-7xl">
-            <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-            <div className="max-w-4xl">
-              <p className="text-xs font-black uppercase tracking-[0.24em] text-gold">
-                Capacidade operacional
-              </p>
-              <h2 className="mt-4 font-serif text-4xl uppercase leading-[1.02] tracking-[-0.04em] md:text-6xl">
-                Atendimento limitado por capacidade operacional
-              </h2>
-              <div className="mt-6 space-y-5 text-base leading-8 text-paper/[0.72] md:text-lg">
-                <p>
-                  O Varejo Investidor trabalha com número reduzido de clientes em consultorias estratégicas. O objetivo é preservar qualidade, acompanhamento individual e profundidade na construção patrimonial.
-                </p>
-                <p>
-                  Por esse motivo, as consultorias Gold e Platinum possuem limite máximo de 40 participantes por ano.
-                </p>
-                <p>
-                  As vagas são preenchidas conforme disponibilidade operacional.
-                </p>
+        <section id="palestras" className="border-y border-ink/[0.08] bg-paper px-5 py-16 md:px-8 md:py-24">
+          <div className="mx-auto max-w-7xl">
+            <SectionHeader
+              eyebrow="Serviços estratégicos"
+              title="Palestras"
+              text="Educação financeira, investimentos e mercados globais para empresas, instituições de ensino e eventos. O tema e a abordagem são definidos conforme o perfil do público."
+            />
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 md:gap-5">
+              <Image
+                src="/servicos/palestra-palco.webp"
+                alt="Palestrante no palco durante uma apresentação sobre blockchain"
+                width={1041}
+                height={1200}
+                sizes="(min-width: 1280px) 600px, (min-width: 640px) 48vw, 94vw"
+                className="aspect-square w-full border border-ink/[0.12] object-cover object-bottom"
+              />
+              <Image
+                src="/servicos/palestra-publico.webp"
+                alt="Público acompanhando a apresentação em uma sala de eventos"
+                width={1050}
+                height={1110}
+                sizes="(min-width: 1280px) 600px, (min-width: 640px) 48vw, 94vw"
+                className="aspect-square w-full border border-ink/[0.12] object-cover object-bottom"
+              />
+            </div>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border border-ink/[0.12] px-5 py-5">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-ink/[0.68]">Investimento</p>
+                <p className="mt-1 text-xl font-semibold text-ink">Preço a negociar</p>
+                <p className="mt-2 text-sm leading-6 text-ink/[0.72]">Confirme com o suporte a disponibilidade para a data do seu evento.</p>
               </div>
-            </div>
-            <div className="character-plate min-w-0">
-              <AdaptiveEditorialImage {...INSTITUTIONAL_CHARACTER_ART.research} alt="Capacidade operacional" sizes="(min-width: 1024px) 500px, 90vw" className="mx-auto h-auto w-auto max-w-full object-contain" />
-            </div>
-            </div>
-
-            <div className="mt-10 grid gap-5 md:grid-cols-2">
-              {[
-                ["40 vagas anuais", "Consultoria Gold"],
-                ["40 vagas anuais", "Consultoria Platinum"],
-              ].map(([limit, name]) => (
-                <article
-                  key={name}
-                  className="relative overflow-hidden border border-gold/[0.28] bg-paper/[0.04] p-6 transition hover:-translate-y-1 hover:border-gold hover:bg-gold/[0.07] md:p-8"
-                >
-                  <div className="absolute right-6 top-6 h-20 w-20 rounded-full bg-gold/[0.12] blur-2xl" />
-                  <div className="relative">
-                    <div className="flex items-center gap-4">
-                      <FinanceCardMark kind="time" />
-                      <p className="font-serif text-5xl leading-none tracking-[-0.05em] text-gold md:text-6xl">40</p>
-                    </div>
-                    <p className="mt-4 text-xs font-black uppercase tracking-[0.22em] text-paper/[0.62]">{limit.replace("40 ", "")}</p>
-                    <h3 className="mt-6 text-lg font-black uppercase tracking-[0.14em] text-paper">{name}</h3>
-                  </div>
-                </article>
-              ))}
+              <a
+                href="https://wa.me/5519983393147?text=Ol%C3%A1%21%20Gostaria%20de%20conversar%20sobre%20a%20contrata%C3%A7%C3%A3o%20de%20uma%20palestra%20do%20Varejo%20Investidor."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="premium-button-gold inline-flex min-h-11 items-center justify-center border border-gold bg-gold px-5 py-3 text-center text-sm font-black uppercase tracking-[0.12em] text-ink"
+              >
+                Falar com o suporte
+              </a>
             </div>
           </div>
         </section>
