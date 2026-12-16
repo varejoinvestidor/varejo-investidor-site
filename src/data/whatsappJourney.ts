@@ -1,6 +1,7 @@
 import type { WhatsAppLandingLocale } from "./whatsappChannels";
 
 export const ELITE_LASTLINK_URL = "https://lastlink.com/p/CE761BB8E/checkout-payment/";
+export const ELITE_LASTLINK_EN_URL = "https://lastlink.com/p/CAA0B28A8/checkout-payment";
 
 type JourneyCopy = {
   back: string;
