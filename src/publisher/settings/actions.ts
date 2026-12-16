@@ -6,6 +6,7 @@ import { PUBLISHER_CATALOG_TAG } from "../public/catalog-cache-policy";
 import { requireAdminPassword } from "../admin/adminAuth";
 import { createPublisherServiceClient } from "../supabase/service";
 import { getPublisherSession } from "../supabase/server";
+import { isSupportedLocale } from "../../i18n/locales";
 import type { PublisherRole } from "../types";
 
 export async function getSiteSettings() {
@@ -180,6 +181,33 @@ export async function updatePublisherPortrait(userId: string, adminPassword: str
     return { ok: false as const, error: "Não foi possível salvar a foto no perfil." };
   }
 
+  revalidateTag(PUBLISHER_CATALOG_TAG);
+  revalidatePath("/admin/usuarios");
+  return { ok: true as const };
+}
+
+/** Editorial name and description are public when attached to this profile's published work. */
+export async function savePublisherAuthorCard(userId: string, language: string, name: string, description: string, adminPassword: string) {
+  const { supabase, profile } = await getPublisherSession();
+  if (!supabase || profile?.role !== "admin") return { ok: false as const, error: "Apenas administradores." };
+  if (!/^[a-f0-9-]{36}$/i.test(userId) || !isSupportedLocale(language)) {
+    return { ok: false as const, error: "Usuário ou idioma inválido." };
+  }
+  name = name.trim();
+  description = description.trim();
+  if (!name || name.length > 100 || !description || description.length > 420) {
+    return { ok: false as const, error: "Preencha nome público (até 100 caracteres) e descrição (até 420)." };
+  }
+  const password = await requireAdminPassword(adminPassword);
+  if (!password.ok) return { ok: false as const, error: password.error ?? "Senha inválida." };
+  const { data: target } = await supabase.from("profiles").select("id").eq("id", userId).maybeSingle();
+  if (!target) return { ok: false as const, error: "Perfil não encontrado." };
+  const { error } = await supabase.from("site_settings").upsert({
+    key: `publisher_author_card:${target.id}:${language}`,
+    value: { name, description },
+    updated_at: new Date().toISOString(),
+  });
+  if (error) return { ok: false as const, error: "Não foi possível salvar o cartão do autor." };
   revalidateTag(PUBLISHER_CATALOG_TAG);
   revalidatePath("/admin/usuarios");
   return { ok: true as const };
