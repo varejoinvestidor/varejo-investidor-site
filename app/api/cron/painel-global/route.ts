@@ -12,7 +12,7 @@ export async function GET(request: Request) {
   // snapshot before successfully contacting its official data sources.
   const snapshot = await loadGlobalCountryPanel();
   return NextResponse.json(
-    { ok: snapshot.status !== "unavailable", status: snapshot.status, checkedAt: snapshot.checkedAt, countries: snapshot.countries.length },
+    { ok: snapshot.status !== "unavailable", status: snapshot.status, checkedAt: snapshot.checkedAt, partial: snapshot.partial === true, countries: snapshot.countries.length },
     { status: snapshot.status === "unavailable" ? 503 : 200, headers: { "Cache-Control": "no-store" } },
   );
 }
