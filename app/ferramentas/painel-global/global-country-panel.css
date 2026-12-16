@@ -1,0 +1,206 @@
+.vi-global-panel { overflow-wrap: anywhere; }
+.vi-global-panel .global-panel-back { color: var(--tool-accent); font-weight: 700; font-size: .9rem; }
+.vi-global-panel .global-panel-back:hover, .vi-global-panel .global-panel-source:hover { text-decoration: underline; }
+.vi-global-panel .global-panel-country-pick { display: grid; gap: .4rem; margin-block-start: 1.35rem; max-inline-size: 28rem; }
+.vi-global-panel .global-panel-country-pick label { color: var(--tool-text); font-size: .9rem; font-weight: 720; }
+.vi-global-panel .global-panel-country-pick select {
+  min-block-size: 2.8rem; inline-size: 100%; min-inline-size: 0; border: 1px solid var(--tool-line); border-radius: .35rem;
+  background: var(--tool-panel); color: var(--tool-text); padding: .6rem .75rem; font-size: 1rem;
+}
+.vi-global-panel .global-panel-heading { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); align-items: end; gap: 1.1rem; margin-block-end: 1.4rem; }
+.vi-global-panel .global-panel-heading h2 { margin: .25rem 0 .5rem; }
+.vi-global-panel .global-panel-update { border-inline-start: 3px solid var(--tool-accent); padding-inline-start: .8rem; font-size: .9rem; }
+.vi-global-panel .global-panel-update strong { color: var(--tool-text); font-weight: 750; }
+.vi-global-panel .global-panel-update p { margin-block-start: .2rem; }
+.vi-global-panel .global-panel-averages { margin-block-end: .85rem; }
+.vi-global-panel .global-panel-value { color: var(--tool-text); font-variant-numeric: tabular-nums; font-size: clamp(1.05rem,2vw,1.55rem); }
+.vi-global-panel .global-panel-note { font-size: .89rem; max-inline-size: 68rem; margin-block: .7rem 1rem; }
+.vi-global-panel .global-panel-source { color: var(--tool-accent); font-size: .89rem; font-weight: 680; margin-block-start: auto; }
+.vi-global-panel .global-panel-tabs { display: flex; gap: .45rem; flex-wrap: wrap; margin-block: 1.25rem; }
+.vi-global-panel .global-panel-tabs button {
+  min-block-size: 2.75rem; padding: .55rem .85rem; border: 1px solid var(--tool-line); background: var(--tool-panel);
+  color: var(--tool-text); font-weight: 735;
+}
+.vi-global-panel .global-panel-tabs button[aria-pressed="true"] { background: var(--tool-cta); color: #211a0d; border-color: var(--tool-accent); }
+.vi-global-panel .global-panel-compare .global-panel-country-pick { margin-block-start: 0; }
+.vi-global-panel .global-panel-compare-row {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-block-start: 1px solid var(--tool-line);
+  gap: .85rem; padding-block: .85rem; min-inline-size: 0;
+}
+.vi-global-panel .global-panel-compare-row dt { color: var(--tool-accent); font-weight: 720; }
+.vi-global-panel .global-panel-compare-row dd { display: flex; flex-direction: column; gap: .15rem; color: var(--tool-text); }
+.vi-global-panel .global-panel-compare-row dd span,.vi-global-panel .global-panel-compare-row dd small { color: var(--tool-muted); font-size: .82rem; }
+@media (max-width: 650px) {
+  .vi-global-panel .global-panel-heading { grid-template-columns: minmax(0,1fr); }
+  .vi-global-panel .global-panel-compare-row { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45rem .85rem; }
+  .vi-global-panel .global-panel-compare-row dt { grid-column: 1 / -1; }
+}
+
+.global-context { min-width: 0; }
+.global-context h3 { margin-block-end: .35rem; }
+.global-context-list,.global-panel-ranking { list-style:none; margin:1rem 0; padding:0; }
+.global-context-list { display:grid; gap:.65rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.global-context-list li,.global-panel-ranking li { background:var(--tool-soft); border:1px solid var(--tool-line); border-radius:.55rem; min-width:0; padding:.75rem; }
+.global-context-label { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.45rem 1rem; }
+.global-context-label span { font-variant-numeric:tabular-nums; }
+.global-context-label small { color:var(--tool-muted); }
+.global-context-bar { height:.45rem; overflow:hidden; background:var(--tool-line); border-radius:2rem; margin:.7rem 0 .4rem; }
+.global-context-bar i { display:block; background:var(--tool-accent); height:100%; border-radius:inherit; }
+.global-panel-context-controls { display:flex; flex-wrap:wrap; align-items:end; gap:.6rem 1rem; }
+.global-panel-history-toggle { display:flex; align-items:center; gap:.5rem; font-weight:650; min-height:44px; }
+.global-panel-history-toggle input { width:1.2rem; height:1.2rem; accent-color:var(--tool-accent); }
+.global-panel-ranking { display:grid; gap:.4rem; }
+.global-panel-ranking li { display:grid; grid-template-columns:2ch minmax(0,1fr) auto; align-items:center; gap:.7rem; padding-block:.1rem; }
+.global-panel-ranking li[data-ranking-selected] { border-color:var(--tool-accent); }
+.global-panel-ranking button { min-height:44px; text-align:start; text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
+.global-panel-ranking button:focus-visible { outline:2px solid var(--tool-accent); outline-offset:2px; }
+@media(max-width:700px){.global-context-list{grid-template-columns:minmax(0,1fr);} .global-panel-context-controls .global-panel-country-pick{min-width:min(100%,12rem);}}
+
+/* Editorial dashboard: one continuous desktop view, one focused panel on mobile. */
+.vi-global-panel .global-desk-nav { display: none; }
+.vi-global-panel .global-details-grid { min-inline-size: 0; }
+.vi-global-panel .global-detail-section {
+  min-inline-size: 0;
+  border: 1px solid var(--tool-line);
+  border-radius: .82rem;
+  padding: clamp(.72rem, 2vw, 1.2rem);
+  background: var(--tool-panel);
+  scroll-margin-top: calc(var(--vi-site-chrome-height, 72px) + 1rem);
+}
+.vi-global-panel .global-detail-section[data-active="false"] { display: none; }
+.vi-global-panel .global-detail-head { margin-block-end: .8rem; }
+.vi-global-panel .global-detail-head h2 {
+  color: var(--tool-text);
+  font-size: clamp(1.23rem, 2.05vw, 1.66rem);
+  line-height: 1.17;
+  margin: .26rem 0 .35rem;
+  letter-spacing: -.025em;
+}
+.vi-global-panel .global-detail-head p:not(.vi-tools-kicker) {
+  color: var(--tool-muted);
+  font-size: .89rem;
+  line-height: 1.5;
+  max-inline-size: 68ch;
+  margin-block: .25rem 0;
+}
+.vi-global-panel .global-detail-head .vi-tools-kicker { font-size: .7rem; line-height: 1.42; letter-spacing: .09em; }
+.vi-global-panel .global-panel-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .45rem .85rem;
+  margin-block: 0 .65rem;
+}
+.vi-global-panel .global-panel-tools .global-panel-country-pick,
+.vi-global-panel .global-panel-context-controls .global-panel-country-pick { margin-block-start: 0; }
+.vi-global-panel .global-detail-section .vi-tools-panel { min-inline-size: 0; }
+.vi-global-panel .global-detail-section .vi-tools-grid { gap: .64rem; }
+.vi-global-panel .global-detail-section .vi-tools-card {
+  margin: 0;
+  padding: .72rem .78rem;
+  gap: .25rem;
+  background: var(--tool-bg);
+  border-radius: .52rem;
+}
+.vi-global-panel .global-detail-section .vi-tools-card h3 { font-size: .87rem; line-height: 1.33; }
+.vi-global-panel .global-detail-section .vi-tools-card p,
+.vi-global-panel .global-detail-section .vi-tools-card a { font-size: .8rem; }
+.vi-global-panel .global-panel-tabs button { border-radius: .45rem; }
+.vi-global-panel :is(.global-desk-nav,.global-panel-tabs,.global-panel-tools) :is(a,button,input,select):focus-visible {
+  outline: 2px solid var(--tool-accent);
+  outline-offset: 2px;
+}
+
+@media (min-width: 1024px) {
+  .vi-global-panel .vi-tools-wrap { width: min(calc(100% - clamp(2.5rem, 5.5vw, 6rem)), 91rem); }
+  .vi-global-panel > .vi-tools-hero,
+  .vi-global-panel > .vi-tools-section { padding-block: clamp(1.55rem, 3vw, 2.85rem); }
+  .vi-global-panel .vi-tools-hero-grid { grid-template-columns: minmax(0,1.14fr) minmax(0,.86fr); gap: clamp(1.4rem, 4vw, 4.6rem); }
+  .vi-global-panel .vi-tools-hero h1 { font-size: clamp(2.75rem, 5vw, 4.85rem); }
+  .vi-global-panel .vi-tools-hero-grid > figure { max-inline-size: 31rem; inline-size: 100%; justify-self: end; }
+  .vi-global-panel .vi-tools-hero-grid > figure svg { max-block-size: clamp(11rem, 19vw, 17rem); }
+  .vi-global-panel .global-panel-heading { grid-template-columns: minmax(0,1fr) minmax(14rem,.44fr); margin-block-end: 1rem; }
+  .vi-global-panel .global-panel-averages .vi-tools-card { padding: .8rem .95rem; gap: .32rem; }
+  .vi-global-panel .global-panel-tabs { display: none; }
+  .vi-global-panel .global-desk-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem;
+    margin-block: 1.05rem 1.2rem;
+    padding: .4rem;
+    border: 1px solid var(--tool-line);
+    border-radius: .62rem;
+    background: var(--tool-panel);
+  }
+  .vi-global-panel .global-desk-nav a {
+    min-block-size: 2.55rem;
+    display: inline-flex;
+    align-items: center;
+    padding-inline: .65rem;
+    border-radius: .33rem;
+    color: var(--tool-text);
+    font-size: .86rem;
+    line-height: 1.25;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .vi-global-panel .global-desk-nav a:hover {
+    color: var(--tool-accent);
+    background: var(--tool-soft);
+    text-decoration: underline;
+    text-underline-offset: .22em;
+  }
+  .vi-global-panel .global-details-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0,1fr));
+    gap: clamp(.72rem, 1.4vw, 1.28rem);
+    align-items: start;
+  }
+  .vi-global-panel .global-detail-section,
+  .vi-global-panel .global-detail-section[data-active="false"] {
+    display: block;
+    grid-column: span 6;
+  }
+  .vi-global-panel .global-detail-section:target {
+    outline: 2px solid var(--tool-accent);
+    outline-offset: 2px;
+  }
+  .vi-global-panel .global-detail-section[data-panel="history"] { grid-column: span 7; }
+  .vi-global-panel .global-detail-section[data-panel="economy"] { grid-column: span 5; }
+  .vi-global-panel .global-detail-section[data-panel="ranking"],
+  .vi-global-panel .global-detail-section[data-panel="sources"] { grid-column: 1 / -1; }
+  .vi-global-panel .global-detail-section[data-panel="history"] > section { margin-block: .45rem 0; }
+  .vi-global-panel .global-detail-section .vi-tools-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .vi-global-panel .global-detail-section[data-panel="ranking"] .global-panel-ranking { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .vi-global-panel .global-detail-section .global-panel-compare-row { gap: .35rem .65rem; }
+}
+
+/* Share the finance glyph system while using this dashboard's theme tokens. */
+.vi-global-panel .global-panel-mark-title {
+  display: flex;
+  align-items: center;
+  gap: .52rem;
+  min-inline-size: 0;
+}
+.vi-global-panel .global-panel-mark-title > :last-child { min-inline-size: 0; }
+.vi-global-panel .global-panel-mark {
+  inline-size: 2rem;
+  block-size: 2rem;
+  background: var(--tool-soft);
+  border-color: var(--tool-line);
+  color: var(--tool-accent);
+}
+.vi-global-panel .global-panel-mark > svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+.vi-global-panel .global-panel-mark-compact {
+  inline-size: 1.6rem;
+  block-size: 1.6rem;
+  border-radius: .35rem;
+}
+.vi-global-panel .global-panel-mark-compact > svg {
+  inline-size: 1.02rem;
+  block-size: 1.02rem;
+}

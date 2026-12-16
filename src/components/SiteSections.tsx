@@ -1,0 +1,1177 @@
+"use client";
+
+import { propDeskNames } from "../i18n/propDeskNames";
+import { motion } from "framer-motion";
+import { EditorialCardIllustration } from "./EditorialCardIllustration";
+import { usePathname } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
+import { SUPPORTED_LOCALES, isRtlLocale, isSupportedLocale, localeToHtmlLang, translations, type Locale, type SupportedLocale } from "../i18n";
+import { footerEditorialCopy, getSharedNavigationCopy, localizedHomeLabel, researchNavLabel } from "../i18n/sharedNavigationCopy";
+import { useRequestLocale } from "../i18n/RequestLocale";
+import { localeFromPublicPath, localeToUrlSegment, localizedPath } from "../i18n/routing";
+import { fxproButtonLabels, fxproLinks } from "../data/fxproLinks";
+import { getMarketLabel, publicMarketSlugs, type MarketSlug } from "../data/marketContent";
+import { getInsightsPath, insightLabels, localeFromInsightsPath } from "../data/insightsContent";
+import { getPublisherHubPath, publisherHubActivePaths } from "../publisher/public/paths";
+import { getPlatformPath, platformSlugs } from "../data/platformContent";
+import { careersCopy } from "../careers/copy";
+import { languageMeta, persistLanguageChoice } from "../i18n/languageCatalog";
+import { detectLocaleFromNavigator } from "../i18n/suggestLocale";
+import { getYoutubeChannelUrl } from "../config/youtubeChannels";
+import { LocaleFlagIcon } from "./LocaleFlagIcon";
+import { FormigaChannelBanner } from "./banners/FormigaChannelBanner";
+import { WhatsAppPhoneSignal3D } from "./signals/WhatsAppPhoneSignal3D";
+import { WhatsAppSignalDemo } from "./signals/WhatsAppSignalDemo";
+import { GlobalMarketTicker } from "./GlobalMarketTicker";
+import { SiteSearchTrigger } from "./SiteSearch";
+import { SiteThemeToggle } from "./SiteThemeToggle";
+import { HarpiaSupportPet } from "./HarpiaSupportPet";
+import { ELITE_LASTLINK_URL } from "../data/whatsappJourney";
+import { getLoboChannelButtonLabel, getLoboChannelUrlWithFallback } from "../data/whatsappChannels";
+
+/** @deprecated use API /api/market-tape, mantido para compat. */
+
+export const fadeUp = {
+  hidden: { opacity: 0, y: 22 },
+  visible: { opacity: 1, y: 0 },
+};
+
+export { ELITE_LASTLINK_URL };
+
+export const ELITE_STRIPE_LINKS = [
+  "https://buy.stripe.com/28E3cuccK1dEaub26QdfG01",
+  "https://buy.stripe.com/aFa5kC7Wu6xY1XF9zidfG02",
+  "https://buy.stripe.com/fZubJ00u28G631J26QdfG03",
+  "https://buy.stripe.com/3cI4gy2Ca1dE59Rh1KdfG04",
+] as const;
+
+export const ELITE_CHECKOUT_URL = ELITE_LASTLINK_URL;
+export const LOCALES = SUPPORTED_LOCALES;
+
+const brandTaglineByLocale: Record<SupportedLocale, string> = {
+  pt: "Mercado Global para o Investidor de Varejo",
+  en: "Global Markets for Retail Investors",
+  es: "Mercado Global para el Inversor Minorista",
+  fr: "Marchés mondiaux pour l'investisseur particulier",
+  de: "Globale Märkte für Privatanleger",
+  it: "Mercati globali per l'investitore al dettaglio",
+  ar: "الأسواق العالمية للمستثمر الفردي",
+  fa: "بازارهای جهانی برای سرمایه‌گذار خرد",
+  hi: "रिटेल निवेशक के लिए वैश्विक बाजार",
+  ur: "خوردہ سرمایہ کار کے لیے عالمی مارکیٹس",
+  bn: "খুচরা বিনিয়োগকারীদের জন্য বিশ্ববাজার",
+  tr: "Bireysel Yatırımcı için Küresel Piyasalar",
+  ru: "Глобальные рынки для частных инвесторов",
+  id: "Pasar Global untuk Investor Ritel",
+  vi: "Thị trường toàn cầu cho nhà đầu tư cá nhân",
+  th: "ตลาดโลกสำหรับนักลงทุนรายย่อย",
+  tl: "Mga Pandaigdigang Pamilihan para sa Maliliit na Mamumuhunan",
+  zh: "面向散户投资者的全球市场",
+  ja: "個人投資家のためのグローバル市場",
+  ko: "개인 투자자를 위한 글로벌 시장",
+  pl: "Globalne rynki dla inwestorów detalicznych",
+  he: "שווקים גלובליים למשקיע הקמעונאי",
+};
+
+function resolveLanguageMeta(locale: Locale) {
+  return isSupportedLocale(locale) ? languageMeta[locale] : languageMeta.en;
+}
+
+export function getElitePlanHref(locale: Locale, planIndex: number) {
+  return locale === "pt" ? ELITE_LASTLINK_URL : ELITE_STRIPE_LINKS[planIndex] ?? ELITE_STRIPE_LINKS[3];
+}
+
+export function getEliteHref(locale: Locale, fallback = "/sinais") {
+  void fallback;
+  return locale === "pt" ? ELITE_LASTLINK_URL : ELITE_STRIPE_LINKS[3];
+}
+
+export function getEliteTargetProps(locale: Locale) {
+  void locale;
+  return { target: "_blank", rel: "noopener noreferrer" };
+}
+
+export function eliteLinkProps(locale: Locale, fallback = "/sinais") {
+  return {
+    href: getEliteHref(locale, fallback),
+    ...getEliteTargetProps(locale),
+  };
+}
+
+export function trackVarejoClick(event: string, payload: Record<string, string> = {}) {
+  if (typeof window === "undefined") return;
+  const detail = { event, ...payload };
+  window.dispatchEvent(new CustomEvent("varejo:track", { detail }));
+  const dataLayer = (window as Window & { dataLayer?: Record<string, string>[] }).dataLayer;
+  if (Array.isArray(dataLayer)) dataLayer.push(detail);
+}
+
+export function detectLocale(): Locale {
+  return detectLocaleFromNavigator();
+}
+
+function localeFromPath(pathname: string | null): Locale | null {
+  const insightsLocale = localeFromInsightsPath(pathname);
+  if (insightsLocale) return insightsLocale;
+  return localeFromPublicPath(pathname);
+}
+
+function applyDocumentLocale(nextLocale: Locale) {
+  document.documentElement.lang = localeToHtmlLang(nextLocale);
+  document.documentElement.dir = isRtlLocale(nextLocale) ? "rtl" : "ltr";
+}
+
+export function useSiteLocale() {
+  const pathname = usePathname();
+  const requestLocale = useRequestLocale("en");
+  const [locale, setLocale] = useState<Locale>(requestLocale);
+  const t = translations[locale] ?? translations.en;
+
+  useEffect(() => {
+    const routedLocale = localeFromPath(pathname);
+    // The URL (including internal locale rewrites) determines the content language.
+    // Do not substitute saved/browser locale for an explicitly shared public page.
+    const nextLocale = routedLocale ?? requestLocale;
+    setLocale(nextLocale);
+    applyDocumentLocale(nextLocale);
+  }, [pathname, requestLocale]);
+
+  function changeLocale(nextLocale: Locale) {
+    if (!isSupportedLocale(nextLocale)) return;
+    setLocale(nextLocale);
+    applyDocumentLocale(nextLocale);
+    persistLanguageChoice(nextLocale);
+    const { pathname: publicPath, search, hash } = window.location;
+    const nextPath = localizedPath(publicPath, nextLocale) + search + hash;
+    const currentPath = publicPath + search + hash;
+    if (nextPath !== currentPath) window.location.assign(nextPath);
+  }
+
+  return { locale, t, changeLocale };
+}
+
+export function Sparkline({ tone = "up" }: { tone?: string }) {
+  const color = tone === "up" ?"#0f8f56" : "#c72f2f";
+
+  return (
+    <svg viewBox="0 0 220 70" className="h-16 w-full overflow-visible" aria-hidden="true">
+      <path
+        d="M3 58 C 24 46, 38 50, 54 35 S 82 18, 101 31 131 56, 154 23 181 29 217 8"
+        fill="none"
+        stroke={color}
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      <path
+        d="M3 58 C 24 46, 38 50, 54 35 S 82 18, 101 31 131 56, 154 23 181 29 217 8"
+        fill="none"
+        stroke={color}
+        strokeOpacity="0.15"
+        strokeWidth="14"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function SectionHeader({ eyebrow, title, text, headingLevel = 2 }: { eyebrow: string; title: string; text: string; headingLevel?: 1 | 2 }) {
+  const Heading = headingLevel === 1 ? "h1" : "h2";
+  return (
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      variants={fadeUp}
+      className="max-w-4xl"
+    >
+      <p className="text-xs font-bold uppercase tracking-[0.32em] text-ink/[0.45]">{eyebrow}</p>
+      <Heading className="mt-4 text-balance font-serif text-4xl leading-[1] tracking-[-0.04em] md:text-6xl">
+        {title}
+      </Heading>
+      <p className="mt-5 max-w-2xl text-base leading-8 text-ink/[0.66] md:text-lg">{text}</p>
+    </motion.div>
+  );
+}
+
+export function LanguageSwitcher({
+  locale,
+  onChange,
+  variant = "compact",
+}: {
+  locale: Locale;
+  onChange: (locale: Locale) => void;
+  variant?: "compact" | "footer" | "mobile";
+}) {
+  return (
+    <div
+      className={`language-switcher shrink-0 border border-ink/[0.12] bg-paper p-1 shadow-fine ${
+        variant === "mobile" ? "mobile-language-grid" : "flex items-center"
+      } ${variant === "footer" ? "flex-wrap gap-1" : ""}`}
+    >
+      {LOCALES.map((item) => (
+        <button
+          key={item}
+          type="button"
+          onClick={() => onChange(item)}
+          className={`language-option px-2.5 py-2 text-[10px] font-bold transition sm:px-3 sm:text-[11px] ${
+            variant === "footer" ? "tracking-[0.08em]" : "uppercase tracking-[0.14em] sm:tracking-[0.18em]"
+          } ${
+            locale === item
+              ? "bg-gold text-ink"
+              : "text-ink/[0.72] hover:bg-paper/[0.06] hover:text-ink"
+          }`}
+          aria-label={languageMeta[item].name}
+          aria-pressed={locale === item}
+        >
+          <span className="language-button-inner inline-flex items-center justify-center gap-1.5">
+            <LocaleFlagIcon locale={item} />
+            <span>{variant === "footer" ? languageMeta[item].name : languageMeta[item].code}</span>
+          </span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function DesktopLanguageDropdown({
+  locale,
+  onChange,
+}: {
+  locale: Locale;
+  onChange: (locale: Locale) => void;
+}) {
+  const active = resolveLanguageMeta(locale);
+
+  return (
+    <details className="desktop-language-dropdown header-dropdown">
+      <summary className="header-dropdown-trigger desktop-language-trigger">
+        <span className="language-button-inner inline-flex items-center justify-center gap-2">
+          <LocaleFlagIcon locale={locale} />
+          <span>{active.name}</span>
+        </span>
+        <span className="header-dropdown-chevron" aria-hidden="true">▾</span>
+      </summary>
+      <div className="header-dropdown-panel language-dropdown-panel">
+        {LOCALES.map((item) => (
+          <button
+            key={item}
+            type="button"
+            onClick={() => onChange(item)}
+            className={`language-dropdown-option ${locale === item ? "is-active" : ""}`}
+            aria-label={languageMeta[item].name}
+          aria-pressed={locale === item}
+          >
+            <LocaleFlagIcon locale={item} />
+            <span>{languageMeta[item].name}</span>
+          </button>
+        ))}
+      </div>
+    </details>
+  );
+}
+
+function HeaderDropdown({
+  label,
+  items,
+  active,
+}: {
+  label: string;
+  items: Array<{ label: string; href: string }>;
+  active: boolean;
+}) {
+  return (
+    <details className={`header-dropdown ${active ? "is-active" : ""}`}>
+      <summary className={`nav-link header-dropdown-trigger text-ink ${active ? "active" : ""}`}>
+        <span>{label}</span>
+        <span className="header-dropdown-chevron" aria-hidden="true">▾</span>
+      </summary>
+      <div className="header-dropdown-panel">
+        {items.map((item) => (
+          <a key={`${item.href}-${item.label}`} href={item.href} className="header-dropdown-item">
+            <span>{item.label}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </details>
+  );
+}
+
+export function SiteChrome({
+  locale,
+  t,
+  onLocaleChange,
+}: {
+  locale: Locale;
+  t: (typeof translations)[Locale];
+  onLocaleChange: (locale: Locale) => void;
+}) {
+  const pathname = usePathname();
+  const safeT = t ?? translations.en;
+  const insightNavLabel = insightLabels[locale]?.nav ?? insightLabels.en.nav;
+
+  const navCopy = getSharedNavigationCopy(locale);
+  const navLocale = isSupportedLocale(locale) ? locale : "en";
+  const [mobileLanguageOpen, setMobileLanguageOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMobileLanguageOpen(false);
+  }, []);
+
+  useEffect(() => {
+    const chrome = document.querySelector<HTMLElement>(".site-chrome");
+    if (!chrome || typeof ResizeObserver === "undefined") return;
+
+    const syncChromeHeight = () => {
+      const height = Math.ceil(chrome.getBoundingClientRect().height);
+      document.documentElement.style.setProperty("--vi-site-chrome-height", `${height}px`);
+      document.documentElement.style.setProperty("--mobile-header-height", `${height}px`);
+    };
+
+    syncChromeHeight();
+    const observer = new ResizeObserver(syncChromeHeight);
+    observer.observe(chrome);
+    window.addEventListener("resize", syncChromeHeight);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", syncChromeHeight);
+    };
+  }, [mobileLanguageOpen, mobileMenuOpen]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", closeOnEscape);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  function handleMobileLocaleChange(nextLocale: Locale) {
+    onLocaleChange(nextLocale);
+    setMobileLanguageOpen(false);
+    setMobileMenuOpen(false);
+  }
+
+  const brandTagline = isSupportedLocale(locale) ? brandTaglineByLocale[locale] : brandTaglineByLocale.pt;
+  const marketDropdownLabels: Record<Locale, Record<"markets" | "forex" | "stocks" | "crypto" | "etfs" | "funds", string>> = {
+    pt: { markets: "Mercados", forex: "Forex", stocks: "Ações", crypto: "Criptomoedas", etfs: "ETFs", funds: "Fundos Imobiliários" },
+    en: { markets: "Markets", forex: "Forex", stocks: "Stocks", crypto: "Crypto", etfs: "ETFs", funds: "Real Estate Funds" },
+    es: { markets: "Mercados", forex: "Forex", stocks: "Acciones", crypto: "Criptomonedas", etfs: "ETFs", funds: "Fondos Inmobiliarios" },
+    fr: { markets: "Marchés", forex: "Forex", stocks: "Actions", crypto: "Cryptoactifs", etfs: "ETF", funds: "Fonds immobiliers" },
+    de: { markets: "Märkte", forex: "Forex", stocks: "Aktien", crypto: "Krypto", etfs: "ETFs", funds: "Immobilienfonds" },
+    it: { markets: "Mercati", forex: "Forex", stocks: "Azioni", crypto: "Criptoattivi", etfs: "ETF", funds: "Fondi immobiliari" },
+    fa: { markets: "بازارها", forex: "فارکس", stocks: "سهام", crypto: "رمزارزها", etfs: "ETF", funds: "صندوق‌های املاک" },
+    pl: { markets: "Rynki", forex: "Forex", stocks: "Akcje", crypto: "Krypto", etfs: "ETF", funds: "Fundusze nieruchomości" },
+    zh: { markets: "市场", forex: "外汇", stocks: "股票", crypto: "加密资产", etfs: "ETF", funds: "房地产基金" },
+    tl: { markets: "Mga Merkado", forex: "Forex", stocks: "Mga stock", crypto: "Kripto", etfs: "Mga ETF", funds: "Mga pondong real estate" },
+    hi: { markets: "बाज़ार", forex: "Forex", stocks: "शेयर", crypto: "क्रिप्टो", etfs: "ETFs", funds: "रियल एस्टेट फंड" },
+    ar: { markets: "الأسواق", forex: "الفوركس", stocks: "الأسهم", crypto: "الكريبتو", etfs: "ETFs", funds: "صناديق عقارية" },
+    tr: { markets: "Piyasalar", forex: "Forex", stocks: "Hisseler", crypto: "Kripto", etfs: "ETF'ler", funds: "Gayrimenkul Fonları" },
+    id: { markets: "Pasar", forex: "Forex", stocks: "Saham", crypto: "Kripto", etfs: "ETFs", funds: "Dana Properti" },
+    vi: { markets: "Thị trường", forex: "Forex", stocks: "Cổ phiếu", crypto: "Tiền điện tử", etfs: "ETFs", funds: "Quỹ bất động sản" },
+    th: { markets: "ตลาด", forex: "Forex", stocks: "หุ้น", crypto: "คริปโต", etfs: "ETFs", funds: "กองทุนอสังหาริมทรัพย์" },
+    ru: { markets: "Рынки", forex: "Forex", stocks: "Акции", crypto: "Крипто", etfs: "ETFs", funds: "Фонды недвижимости" },
+    ur: { markets: "مارکیٹس", forex: "Forex", stocks: "اسٹاکس", crypto: "کرپٹو", etfs: "ETFs", funds: "ریئل اسٹیٹ فنڈز" },
+    bn: { markets: "বাজার", forex: "Forex", stocks: "শেয়ার", crypto: "ক্রিপ্টো", etfs: "ETFs", funds: "রিয়েল এস্টেট ফান্ড" },
+    ja: { markets: "マーケット", forex: "Forex", stocks: "株式", crypto: "暗号資産", etfs: "ETFs", funds: "不動産ファンド" },
+    ko: { markets: "시장", forex: "Forex", stocks: "주식", crypto: "암호화폐", etfs: "ETFs", funds: "부동산 펀드" },
+    he: { markets: "שווקים", forex: "Forex", stocks: "מניות", crypto: "קריפטו", etfs: "ETFs", funds: "קרנות נדלן" },
+  };
+  const marketLabels = marketDropdownLabels[locale] ?? marketDropdownLabels.en;
+  const mobileLoboHref = getLoboChannelUrlWithFallback(locale);
+  const mobileLoboUsesEnglish = locale !== "en" && mobileLoboHref === getLoboChannelUrlWithFallback("en");
+  const localePrefix = localeToUrlSegment(locale);
+  const localizedPage = (path: string) => localizedPath(path, locale);
+  const marketPrefix = localePrefix ? `/${localePrefix}` : "";
+  const marketItems = [
+    { label: marketLabels.forex, href: `${marketPrefix}/forex` },
+    { label: marketLabels.stocks, href: locale === "pt" ? "/acoes" : `${marketPrefix}/stocks` },
+    { label: marketLabels.crypto, href: locale === "pt" ? "/cripto" : `${marketPrefix}/crypto` },
+    { label: marketLabels.etfs, href: `${marketPrefix}/etfs` },
+    { label: getMarketLabel("ouro", locale), href: locale === "pt" ? "/ouro" : `${marketPrefix}/gold` },
+    { label: getMarketLabel("petroleo", locale), href: locale === "pt" ? "/petroleo" : `${marketPrefix}/oil` },
+    { label: getMarketLabel("commodities", locale), href: `${marketPrefix}/commodities` },
+    ...(locale === "pt" ? [{ label: marketLabels.funds, href: "/fundos-imobiliarios" }] : []),
+  ];
+  const localizedHref = (page: "home" | "signals" | "education" | "services" | "about") => {
+    if (page === "home") return localePrefix ? `/${localePrefix}` : "/#home";
+    const ptPaths = {
+      signals: "/sinais",
+      education: "/educacao",
+      services: "/servicos",
+      about: "/sobre",
+    };
+    return localizedPage(ptPaths[page]);
+  };
+  const firstNavItems = useMemo(
+    () => [
+      { label: localizedHomeLabel[navLocale] ?? safeT.nav.home, href: localizedHref("home"), activePaths: ["/", ...SUPPORTED_LOCALES.map((item) => `/${item}`)] },
+      {
+        label: navCopy.channels,
+        href: "/canais-whatsapp",
+        activePaths: ["/canais-whatsapp"],
+      },
+      {
+        label: insightNavLabel,
+        href: getPublisherHubPath(locale),
+        activePaths: publisherHubActivePaths(locale),
+      },
+      { label: researchNavLabel[navLocale], href: localizedHref("signals"), activePaths: ["/sinais", "/signals", `/${locale}/signals`] },
+      { label: safeT.nav.education, href: localizedHref("education"), activePaths: ["/educacao", `/${locale}/education`] },
+      { label: "Select", href: localizedPage("/select"), activePaths: ["/select", ...(localePrefix ? [`/${localePrefix}/select`] : []), "/servicos/select"] },
+      { label: "Private", href: localizedPage("/private"), activePaths: ["/private", ...(localePrefix ? [`/${localePrefix}/private`] : [])] },
+      { label: safeT.nav.services, href: localizedHref("services"), activePaths: ["/servicos", "/services", `/${locale}/services`] },
+      {
+        label: navCopy.partners,
+        href: localizedPage("/partners"),
+        activePaths: ["/partners", ...(localePrefix ? [`/${localePrefix}/partners`] : [])],
+      },
+      {
+        label: safeT.nav.about,
+        href: localizedHref("about"),
+        activePaths: ["/sobre", "/about", ...(localePrefix ? [`/${localePrefix}/sobre`, `/${localePrefix}/about`] : [])],
+      },
+    ],
+    [locale, safeT, insightNavLabel, navCopy, navLocale],
+  );
+  const isActivePath = (paths: string[]) => paths.some((path) => pathname === path || pathname?.startsWith(`${path}/`));
+  const mobilePrimaryItems = firstNavItems;
+  return (
+    <>
+    <div className="site-chrome fixed left-0 right-0 top-0 z-50">
+      <GlobalMarketTicker label={locale === "tl" ? "Talaan ng mga pandaigdigang pamilihan" : safeT.tickerLabel} />
+
+      <header className="site-header border-b border-ink/[0.08] bg-paper/[0.84] shadow-glass backdrop-blur-2xl">
+        <nav className="site-header-nav mx-auto flex max-w-[1440px] items-center gap-3 px-4 py-3 md:px-6 md:py-3.5" aria-label={navCopy.site}>
+          <button
+            type="button"
+            className="mobile-menu-button xl:hidden"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation-drawer"
+            aria-label={mobileMenuOpen ? navCopy.close : navCopy.open}
+            onClick={() => setMobileMenuOpen((open) => !open)}
+          >
+            <span className="mobile-menu-icon" aria-hidden="true">
+              <span />
+              <span />
+            </span>
+          </button>
+
+          <a href={localizedHref("home")} className="site-brand group flex min-w-0 items-center gap-3">
+            <span className="grid h-9 w-9 shrink-0 place-items-center border border-ink bg-ink text-xs font-bold text-paper sm:h-10 sm:w-10">VI</span>
+            <span className="min-w-0 leading-tight">
+              <span className="site-brand-name block font-serif text-lg sm:text-xl">Varejo Investidor</span>
+              <span className="site-brand-tagline hidden text-[10px] uppercase tracking-[0.12em] text-ink/[0.45] xl:block">{brandTagline}</span>
+            </span>
+          </a>
+
+          <div
+            className="desktop-main-menu site-header-menu hidden min-w-0 flex-1 items-center justify-center gap-0.5 border border-ink/[0.08] bg-white p-1 text-sm text-ink/[0.66] shadow-fine xl:flex"
+            onFocusCapture={(event) => {
+              const menu = event.currentTarget;
+              if (menu.scrollWidth <= menu.clientWidth) return;
+              const link = event.target.getBoundingClientRect();
+              const viewport = menu.getBoundingClientRect();
+              const inset = 4;
+              if (link.left < viewport.left + inset) menu.scrollLeft += link.left - viewport.left - inset;
+              else if (link.right > viewport.right - inset) menu.scrollLeft += link.right - viewport.right + inset;
+            }}
+          >
+            {firstNavItems.map((item) => {
+              const isActive = isActivePath(item.activePaths);
+              return (
+                <a key={item.label} href={item.href} className={`nav-link px-2 py-2 text-ink xl:px-2.5 ${isActive ? "active" : ""}`} aria-current={isActive ? "page" : undefined}>
+                  {item.label}
+                </a>
+              );
+            })}
+          </div>
+
+          <div className="site-header-actions ml-auto flex shrink-0 items-center gap-2">
+            <SiteSearchTrigger locale={locale} variant="header" />
+            <div className="desktop-language-area hidden xl:block">
+              <DesktopLanguageDropdown locale={locale} onChange={onLocaleChange} />
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(true);
+                setMobileLanguageOpen(true);
+              }}
+              className="mobile-language-compact xl:hidden"
+              aria-label={`${resolveLanguageMeta(locale).name}. ${navCopy.changeLanguage}`}
+            >
+              <span>{resolveLanguageMeta(locale).code}</span>
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      <div className={`mobile-drawer-layer xl:hidden ${mobileMenuOpen ? "is-open" : ""}`} aria-hidden={!mobileMenuOpen}>
+        <button
+          type="button"
+          className="mobile-drawer-overlay"
+          aria-label={navCopy.close}
+          tabIndex={mobileMenuOpen ? 0 : -1}
+          onClick={() => setMobileMenuOpen(false)}
+        />
+        <aside id="mobile-navigation-drawer" className="mobile-navigation-drawer" role="dialog" aria-modal="true" aria-label={navCopy.site}>
+          <div className="mobile-drawer-header">
+            <a href={localizedHref("home")} className="mobile-drawer-brand" onClick={() => setMobileMenuOpen(false)}>
+              <span>VI</span>
+              <strong>Varejo Investidor</strong>
+            </a>
+            <button type="button" className="mobile-drawer-close" onClick={() => setMobileMenuOpen(false)} aria-label={navCopy.close}>
+              <span aria-hidden="true" />
+              <span aria-hidden="true" />
+            </button>
+          </div>
+
+          <nav className="mobile-drawer-nav" aria-label={navCopy.mobile}>
+            {mobilePrimaryItems.slice(0, 7).map((item) => (
+              <a key={`${item.href}-${item.label}`} href={item.href} className={isActivePath(item.activePaths) ? "is-active" : ""}>
+                <span>{item.label}</span>
+              </a>
+            ))}
+
+            {mobilePrimaryItems.slice(7).map((item) => (
+              <a key={`${item.href}-${item.label}`} href={item.href} className={isActivePath(item.activePaths) ? "is-active" : ""}>
+                <span>{item.label}</span>
+              </a>
+            ))}
+          </nav>
+
+          <div className="mobile-drawer-language">
+            <button type="button" onClick={() => setMobileLanguageOpen((open) => !open)} aria-expanded={mobileLanguageOpen}>
+              <span>{navCopy.language}</span>
+              <span>{resolveLanguageMeta(locale).name} <span aria-hidden="true">›</span></span>
+            </button>
+            {mobileLanguageOpen ? <LanguageSwitcher locale={locale} onChange={handleMobileLocaleChange} variant="mobile" /> : null}
+          </div>
+
+          <div className="mobile-drawer-actions">
+            <a href={safeT.freeChannel.link} target="_blank" rel="noopener noreferrer" className="is-primary">{safeT.freeChannel.button}</a>
+            <a href={mobileLoboHref} target="_blank" rel="noopener noreferrer" className="is-channel" data-mobile-channel="lobo">
+              {getLoboChannelButtonLabel(locale)}{mobileLoboUsesEnglish ? " (EN)" : ""}
+            </a>
+            <a href={localizedPage("/select")}>Select</a>
+            <a href={localizedPage("/private")}>Private</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <HarpiaSupportPet locale={locale} support={safeT.support} hidden={mobileMenuOpen} onContact={() => trackVarejoClick("support_harpia_click", { locale })} />
+    </>
+  );
+}
+
+export function SignalTicket({ t }: { t: (typeof translations)[Locale] }) {
+  const isPortuguese = t.locale === "PT";
+  const isSpanish = t.locale === "ES";
+  const isArabic = t.locale === "AR";
+  const isTurkish = t.locale === "TR";
+  const isHindi = t.locale === "HI";
+  const isIndonesian = t.locale === "ID";
+  const isVietnamese = t.locale === "VI";
+  const extraLabels =
+    isHindi
+      ? { timeframe: "\u0938\u092E\u092F \u0905\u0935\u0927\u093F", risk: "\u091C\u094B\u0916\u093F\u092E", riskValue: "\u092E\u0927\u094D\u092F\u092E", signal: "\u0938\u093F\u0917\u094D\u0928\u0932", time: "\u0938\u092E\u092F", live: "\u0932\u093E\u0907\u0935", copy: "\u0938\u0940\u0927\u0947 WHATSAPP \u092A\u0930 \u092D\u0947\u091C\u093E \u0917\u092F\u093E" }
+      : isSpanish
+        ? { timeframe: "TEMPORALIDAD", risk: "RIESGO", riskValue: "MODERADO", signal: "SE\u00D1AL", time: "HORARIO", live: "EN VIVO", copy: "ENVIADA DIRECTAMENTE EN WHATSAPP" }
+        : isArabic
+          ? { timeframe: "الإطار الزمني", risk: "المخاطر", riskValue: "متوسطة", signal: "الإشارة", time: "الوقت", live: "مباشر", copy: "أرسلت مباشرة داخل قناة النخبة" }
+          : isTurkish
+            ? { timeframe: "ZAMAN DİLİMİ", risk: "RİSK", riskValue: "ORTA", signal: "SİNYAL", time: "SAAT", live: "CANLI", copy: "DOĞRUDAN ELITE KANALINDA GÖNDERİLDİ" }
+            : { timeframe: "TIMEFRAME", risk: isPortuguese ? "RISCO" : "RISK", riskValue: isPortuguese ? "MODERADO" : "MODERATE", signal: isPortuguese ? "SINAL" : "SIGNAL", time: isPortuguese ? "HOR\u00C1RIO" : "TIME", live: isPortuguese ? "AO VIVO" : "LIVE", copy: isPortuguese ? "ENVIADO DIRETAMENTE NO WHATSAPP" : "SENT DIRECTLY ON WHATSAPP" };
+  const ex = t.signalBlock.example;
+  const vals = ex.values;
+  const exampleEyebrow = isPortuguese
+    ? "EXEMPLO NO WHATSAPP"
+    : isSpanish
+      ? "EJEMPLO EN WHATSAPP"
+      : isHindi
+        ? "WHATSAPP \u092A\u0930 \u0938\u093F\u0917\u094D\u0928\u0932 \u0909\u0926\u093E\u0939\u0930\u0923"
+        : isArabic
+          ? "مثال عبر واتساب"
+          : isTurkish
+            ? "WHATSAPP SİNYAL ÖRNEĞİ"
+            : isIndonesian
+              ? "CONTOH DI WHATSAPP"
+              : isVietnamese
+                ? "VÍ DỤ TRÊN WHATSAPP"
+                : "SIGNAL EXAMPLE ON WHATSAPP";
+  const deliveryCopy = isPortuguese
+    ? "ENVIADO DIRETAMENTE NO WHATSAPP"
+    : isSpanish
+      ? "ENVIADA DIRECTAMENTE EN WHATSAPP"
+      : isHindi
+        ? "\u0938\u0940\u0927\u0947 WHATSAPP \u092A\u0930 \u092D\u0947\u091C\u093E \u0917\u092F\u093E"
+        : isArabic
+          ? "مرسلة مباشرة عبر واتساب"
+          : isTurkish
+            ? "DOĞRUDAN WHATSAPP ÜZERİNDEN GÖNDERİLDİ"
+            : isIndonesian
+              ? "DIKIRIM LANGSUNG DI WHATSAPP"
+              : isVietnamese
+                ? "GỬI TRỰC TIẾP TRÊN WHATSAPP"
+                : "SENT DIRECTLY ON WHATSAPP";
+
+  return (
+    <div className="signal-phone-hero relative">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-paper/[0.12] pb-4">
+        <div>
+          <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-gold">{exampleEyebrow}</p>
+          <h3 className="mt-1 font-serif text-2xl tracking-[-0.04em] sm:text-3xl text-paper">{ex.title}</h3>
+        </div>
+        <div className="flex items-center gap-2 border border-rise/[0.26] bg-rise/[0.08] px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-rise">
+          <span className="live-dot h-2.5 w-2.5 rounded-full bg-rise" />
+          {extraLabels.live}
+        </div>
+      </div>
+      <WhatsAppPhoneSignal3D
+        className="mt-2"
+        signalId="#4169"
+        asset={vals.asset}
+        direction={vals.direction}
+        entry={vals.entry}
+        takeProfit={vals.target}
+        stopLoss={vals.stop}
+        time="09:42"
+      />
+      <p className="signal-delivery-badge mt-2 text-center text-[10px] font-bold uppercase tracking-[0.16em] text-rise sm:tracking-[0.2em]">
+        {deliveryCopy}
+      </p>
+    </div>
+  );
+}
+
+export function WhatsAppIcon({ dark = false }: { dark?: boolean }) {
+  return (
+    <span
+      className={`whatsapp-pulse grid h-12 w-12 shrink-0 place-items-center rounded-full border ${
+        dark ?"border-rise/[0.38] bg-rise text-paper" : "border-rise/[0.38] bg-rise text-paper"
+      }`}
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
+        <path
+          d="M7.3 20.1 4 21l.9-3.2A8.4 8.4 0 1 1 7.3 20.1Z"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M8.7 8.4c.2-.5.4-.6.8-.6h.6c.2 0 .4.1.5.4l.7 1.6c.1.3.1.5-.1.7l-.4.5c-.1.1-.2.3 0 .5.5 1 1.4 1.8 2.5 2.3.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.7-.1l1.5.7c.3.1.4.3.4.6 0 .6-.4 1.4-.9 1.7-.6.4-1.8.4-3.4-.4-2.6-1.2-4.4-3.2-5.2-5.1-.4-.9-.2-1.6.2-2Z"
+          fill="currentColor"
+        />
+      </svg>
+    </span>
+  );
+}
+
+/** @deprecated Use FormigaChannelBanner directly, mantém compatibilidade em páginas antigas. */
+export function FreeChannelCTA({
+  t,
+  locale,
+  href,
+}: {
+  t: (typeof translations)[Locale];
+  variant?: "light" | "dark";
+  compact?: boolean;
+  locale?: Locale;
+  href?: string;
+}) {
+  const lang = (locale ?? t.locale.toLowerCase().split("-")[0] ?? "pt") as Locale;
+  const langCode = isSupportedLocale(lang) ? lang : "en";
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <FormigaChannelBanner language={langCode} href={href ?? t.freeChannel.link} className="w-full" />
+    </motion.div>
+  );
+}
+
+export function WhatsAppSignalExample({
+  t,
+  locale = "en",
+  onEliteClick,
+  whatsappHref,
+}: {
+  t: (typeof translations)[Locale];
+  locale?: Locale;
+  onEliteClick?: () => void;
+  /** Quando definido, o CTA de exemplo leva ao canal WhatsApp (ex.: Lobo gratuito). */
+  whatsappHref?: string;
+}) {
+  const isPortuguese = locale === "pt";
+
+  return (
+    <section className="signal-example-box border-y border-ink/[0.08] bg-white px-5 py-20 md:px-8 md:py-24">
+      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.84fr_1.16fr] lg:items-center">
+        <div>
+          <SectionHeader eyebrow={t.signalExample.eyebrow} title={t.signalExample.title} text={t.signalExample.text} />
+          {whatsappHref ? (
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="premium-button-gold mt-8 inline-block border border-gold bg-gold px-6 py-4 text-sm font-bold uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5"
+            >
+              {t.signalExample.cta}
+            </a>
+          ) : onEliteClick ? (
+            <button
+              type="button"
+              onClick={onEliteClick}
+              className="premium-button-gold mt-8 inline-block border border-gold bg-gold px-6 py-4 text-sm font-bold uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5"
+            >
+              {t.signalExample.cta}
+            </button>
+          ) : (
+            <a
+              {...eliteLinkProps(locale)}
+              className="premium-button-gold mt-8 inline-block border border-gold bg-gold px-6 py-4 text-sm font-bold uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5"
+            >
+              {t.signalExample.cta}
+            </a>
+          )}
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55 }}
+          className="flex flex-col items-center justify-center"
+        >
+          <WhatsAppSignalDemo
+            signalId={t.signalExample.signal.replace(/^[^:]+:\s*/, "").trim() || "4.417"}
+            asset={t.signalExample.asset.split(" ")[0] ?? "USPX500"}
+            direction={
+              t.signalExample.asset.toUpperCase().includes("COMPRA") || t.signalExample.asset.toUpperCase().includes("BUY")
+                ? isPortuguese
+                  ? "Compra"
+                  : "Buy"
+                : isPortuguese
+                  ? "Venda"
+                  : "Sell"
+            }
+            entry={t.signalExample.asset.match(/[\d.]+$/)?.[0] ?? "7558.23"}
+            takeProfit={t.signalExample.takeProfit.replace(/^[^:]+:\s*/, "").trim()}
+            stopLoss={t.signalExample.stopLoss.replace(/^[^:]+:\s*/, "").trim()}
+            analysisTitle={t.signalExample.analysisTitle}
+            analysis={t.signalExample.analysis}
+          />
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+export function BrokerBanners({ t }: { t: (typeof translations)[Locale] }) {
+  const locale = t.locale.toLowerCase() as Locale;
+  const brokers = [
+    { ...t.brokers.forex, button: fxproButtonLabels[locale], link: fxproLinks[locale], tone: "forex", symbol: "$" },
+    { ...t.brokers.crypto, tone: "crypto", symbol: "₿" },
+  ];
+  const indicators =
+    t.locale === "HI"
+      ? ["\u0935\u093F\u0936\u094D\u0935 \u0938\u094D\u0924\u0930\u0940\u092F \u092C\u094D\u0930\u094B\u0915\u0930", "\u0928\u093F\u0937\u094D\u092A\u093E\u0926\u0928", "\u0938\u0941\u0930\u0915\u094D\u0937\u093E", "\u0909\u092A\u092F\u094B\u0917 \u0915\u093F\u092F\u093E \u0917\u092F\u093E \u092A\u094D\u0932\u0947\u091F\u092B\u0949\u0930\u094D\u092E"]
+      : t.locale === "ES"
+        ? ["Corredor l\u00EDder global", "Ejecuci\u00F3n", "Protecci\u00F3n", "Plataforma utilizada"]
+        : t.locale === "EN"
+          ? ["World-leading broker", "Execution", "Protection", "Platform used"]
+          : ["Corretora n\u00FAmero 1 do mundo", "Execu\u00E7\u00E3o", "Prote\u00E7\u00E3o", "Plataforma utilizada"];
+
+  return (
+    <section className="px-5 py-14 md:px-8 md:py-16">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeader eyebrow={t.brokers.eyebrow} title={t.brokers.title} text={t.brokers.text} />
+        <div className="mt-8 grid gap-4 lg:grid-cols-2">
+          {brokers.map((broker) => (
+            <motion.article
+              key={broker.label}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45 }}
+              className={`broker-card broker-card-${broker.tone} terminal-module relative overflow-hidden border border-ink/[0.1] bg-white p-6 shadow-fine transition hover:-translate-y-1 hover:shadow-premium md:p-8`}
+            >
+              <div className={broker.tone === "forex" ?"absolute inset-0 luxury-grid opacity-45" : "absolute inset-0 signal-grid opacity-50"} />
+              <div className="relative">
+                <p className={`text-xs font-bold uppercase tracking-[0.26em] ${broker.tone === "forex" ?"text-rise" : "text-ink/[0.45]"}`}>
+                  {broker.label.toUpperCase()}
+                </p>
+                <EditorialCardIllustration name={broker.tone === "forex" ? "broker-forex" : "broker-cripto"} />
+                <h3 className="mt-6 font-serif text-4xl leading-[1.02] tracking-[-0.04em]">{broker.title}</h3>
+                <p className="mt-5 max-w-xl leading-8 text-ink/[0.66]">{broker.text}</p>
+                <div className="mt-6 grid gap-2 sm:grid-cols-2">
+                  {indicators.map((indicator) => (
+                    <span key={`${broker.label}-${indicator}`} className="border border-ink/[0.1] bg-paper/[0.035] px-3 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-ink/[0.58]">
+                      {indicator}
+                    </span>
+                  ))}
+                </div>
+                <a
+                  href={broker.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`broker-action broker-action-${broker.tone} mt-8 inline-block px-5 py-4 text-sm font-bold uppercase tracking-[0.16em] transition`}
+                >
+                  {broker.button}
+                </a>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function SupportFooter({
+  t,
+  locale,
+  onLocaleChange,
+}: {
+  t: (typeof translations)[Locale];
+  locale: Locale;
+  onLocaleChange: (locale: Locale) => void;
+}) {
+  const brandTagline = isSupportedLocale(locale) ? brandTaglineByLocale[locale] : brandTaglineByLocale.pt;
+  const footerLabels = getSharedNavigationCopy(locale);
+  const footerLocale = isSupportedLocale(locale) ? locale : "en";
+  const footerEditorial = footerEditorialCopy[footerLocale];
+  const marketFooterSlugs: MarketSlug[] =
+    locale === "pt" ? [...publicMarketSlugs, "fundos-imobiliarios"] : publicMarketSlugs;
+  const footerLocalePrefix = localeToUrlSegment(locale);
+  const localizedFooterPage = (path: string) => localizedPath(path, locale);
+  const levelFooterLinks = [
+    { href: localizedFooterPage("/nivel-formiga"), label: footerLabels.levelLinks[0] },
+    { href: localizedFooterPage("/nivel-lobo"), label: footerLabels.levelLinks[1] },
+    { href: localizedFooterPage("/nivel-harpia"), label: footerLabels.levelLinks[2] },
+  ];
+  const localizedFooterHref = (page: "home" | "signals" | "education" | "services" | "about") => {
+    if (page === "home") return footerLocalePrefix ? `/${footerLocalePrefix}` : "/#home";
+    const ptPaths = {
+      signals: "/sinais",
+      education: "/educacao",
+      services: "/servicos",
+      about: "/sobre",
+    };
+    return localizedFooterPage(ptPaths[page]);
+  };
+  const marketAliases: Partial<Record<Locale, Partial<Record<MarketSlug, string>>>> = {
+    pt: { forex: "forex", acoes: "acoes", cripto: "cripto", etfs: "etfs", ouro: "ouro", petroleo: "petroleo", commodities: "commodities", "fundos-imobiliarios": "fundos-imobiliarios" },
+    en: { forex: "forex", acoes: "stocks", cripto: "crypto", etfs: "etfs", ouro: "gold", petroleo: "oil", commodities: "commodities" },
+    es: { forex: "forex", acoes: "acciones", cripto: "cripto", etfs: "etfs", ouro: "oro", petroleo: "petroleo", commodities: "commodities" },
+    fr: { forex: "forex", acoes: "stocks", cripto: "crypto", etfs: "etfs", ouro: "gold", petroleo: "oil", commodities: "commodities" },
+    hi: { forex: "forex", acoes: "stocks", cripto: "crypto", etfs: "etfs", ouro: "gold", petroleo: "oil", commodities: "commodities" },
+    ar: { forex: "forex", acoes: "stocks", cripto: "crypto", etfs: "etfs", ouro: "gold", petroleo: "oil", commodities: "commodities" },
+    tr: { forex: "forex", acoes: "stocks", cripto: "crypto", etfs: "etfs", ouro: "gold", petroleo: "oil", commodities: "commodities" },
+    id: { forex: "forex", acoes: "stocks", cripto: "crypto", etfs: "etfs", ouro: "gold", petroleo: "oil", commodities: "commodities" },
+    vi: { forex: "forex", acoes: "stocks", cripto: "crypto", etfs: "etfs", ouro: "gold", petroleo: "oil", commodities: "commodities" },
+    th: { forex: "forex", acoes: "stocks", cripto: "crypto", etfs: "etfs", ouro: "gold", petroleo: "oil", commodities: "commodities" },
+    ru: { forex: "forex", acoes: "stocks", cripto: "crypto", etfs: "etfs", ouro: "gold", petroleo: "oil", commodities: "commodities" },
+    ur: { forex: "forex", acoes: "stocks", cripto: "crypto", etfs: "etfs", ouro: "gold", petroleo: "oil", commodities: "commodities" },
+    bn: { forex: "forex", acoes: "stocks", cripto: "crypto", etfs: "etfs", ouro: "gold", petroleo: "oil", commodities: "commodities" },
+    ja: { forex: "forex", acoes: "stocks", cripto: "crypto", etfs: "etfs", ouro: "gold", petroleo: "oil", commodities: "commodities" },
+    ko: { forex: "forex", acoes: "stocks", cripto: "crypto", etfs: "etfs", ouro: "gold", petroleo: "oil", commodities: "commodities" },
+  };
+  const ptMarketAliases = marketAliases.pt ?? {};
+  const localeMarketAliases = marketAliases[locale] ?? marketAliases.en ?? {};
+  const marketFooterLinks = marketFooterSlugs.map((slug) => ({
+    href: locale === "pt" ? `/${ptMarketAliases[slug] ?? slug}` : `/${footerLocalePrefix}/${localeMarketAliases[slug] ?? slug}`,
+    label: getMarketLabel(slug, locale),
+  }));
+  marketFooterLinks.push({
+    href: localizedFooterPage("/mesa-proprietaria"), label: propDeskNames[isSupportedLocale(locale) ? locale : "en"],
+  });
+  const platformFooterLinks = platformSlugs.map((slug) => ({
+    href: getPlatformPath(locale, slug),
+    label: slug === "metatrader-5" ? "MetaTrader 5" : slug === "ctrader" ? "cTrader" : "TradingView",
+  }));
+  const socials = [
+    {
+      label: "Instagram",
+      href: "https://www.instagram.com/varejoinvestidorbrasil/",
+      icon: (
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="16" rx="5" stroke="currentColor" strokeWidth="1.8" />
+          <circle cx="12" cy="12" r="3.4" stroke="currentColor" strokeWidth="1.8" />
+          <circle cx="16.8" cy="7.2" r="1" fill="currentColor" />
+        </svg>
+      ),
+    },
+    {
+      label: "YouTube",
+      href: getYoutubeChannelUrl(locale),
+      icon: (
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
+          <path
+            d="M21 12c0 2.1-.2 4.1-.6 5-.3.7-.9 1.2-1.6 1.4-1.3.4-6.8.4-6.8.4s-5.5 0-6.8-.4c-.7-.2-1.3-.7-1.6-1.4-.4-.9-.6-2.9-.6-5s.2-4.1.6-5c.3-.7.9-1.2 1.6-1.4 1.3-.4 6.8-.4 6.8-.4s5.5 0 6.8.4c.7.2 1.3.7 1.6 1.4.4.9.6 2.9.6 5Z"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <path d="m10.4 9 4.6 3-4.6 3V9Z" fill="currentColor" />
+        </svg>
+      ),
+    },
+    {
+      label: "WhatsApp",
+      href: "https://wa.me/5519983393147",
+      icon: (
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
+          <path
+            d="M12 2.75c-4.97 0-9.25 4.04-9.25 9.02 0 1.59.43 3.14 1.25 4.5L3.5 21.5l5.64-1.43a9.4 9.4 0 0 0 4.86 1.34h.01c4.97 0 9.25-4.04 9.25-9.02S16.97 2.75 12 2.75Z"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M9.1 9.05c.12-.27.39-.43.7-.43.15 0 .3.02.43.07.2.07.4.22.57.4l.35.45c.1.13.1.31 0 .44l-.22.29c-.08.1-.1.23-.05.35.22.5.59.93 1.06 1.2.12.07.27.08.4.02l.33-.17c.14-.07.31-.07.45 0l.5.24c.15.07.24.22.24.38v.45c0 .2-.09.38-.27.48-.58.33-1.27.42-1.9.24-1.2-.38-2.17-1.35-2.55-2.55-.18-.63-.09-1.32.24-1.9.1-.18.28-.27.48-.27h.03Z"
+            fill="currentColor"
+          />
+        </svg>
+      ),
+    },
+    {
+      label: "X (@varejoinvest)",
+      href: "https://x.com/varejoinvest",
+      icon: (
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+        </svg>
+      ),
+    },
+    ...(locale === "pt"
+      ? [
+          {
+            label: "TikTok (@varejoinvestidor)",
+            href: "https://www.tiktok.com/@varejoinvestidor",
+            icon: (
+              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+              </svg>
+            ),
+          },
+        ]
+      : []),
+  ];
+  const insightNavLabel = insightLabels[locale]?.nav ?? insightLabels.en.nav;
+  const mainFooterLinks = [
+    { href: localizedFooterHref("home"), label: localizedHomeLabel[footerLocale] ?? t.nav.home },
+    { href: getPublisherHubPath(locale), label: insightNavLabel },
+    { href: localizedFooterHref("signals"), label: researchNavLabel[footerLocale] },
+    { href: localizedFooterHref("education"), label: t.nav.education },
+    { href: localizedFooterPage("/select"), label: "Select" },
+    { href: localizedFooterPage("/private"), label: "Private" },
+    { href: localizedFooterHref("services"), label: t.nav.services },
+    { href: marketFooterLinks[0]?.href ?? "/forex", label: footerLabels.markets },
+    { href: localizedFooterPage("/ferramentas"), label: footerLabels.tools },
+    { href: localizedFooterHref("about"), label: t.nav.about },
+  ];
+  const structureFooterLinks = [
+    { href: localizedFooterPage("/sinais"), label: "Elite" },
+    { href: localizedFooterPage("/select"), label: "Select" },
+    { href: localizedFooterPage("/private"), label: "Private" },
+  ];
+  const companyFooterLinks = [
+    { href: localizedFooterHref("about"), label: t.nav.about },
+    {
+      href: getPublisherHubPath(locale),
+      label: insightNavLabel,
+    },
+    { href: marketFooterLinks[0]?.href ?? "/forex", label: footerLabels.markets },
+    { href: localizedFooterPage("/eventos"), label: footerLabels.events },
+    { href: localizedFooterPage("/partners"), label: footerLabels.partners },
+    { href: localizedPath("/careers", locale), label: careersCopy(locale).footer },
+    { href: t.support.link, label: footerLabels.contact },
+  ];
+  const platformsAndToolsFooterLinks = [
+    { href: localizedFooterPage("/plataformas"), label: footerLabels.platforms },
+    { href: localizedFooterPage("/ferramentas"), label: footerLabels.tools },
+    ...platformFooterLinks,
+    { href: localizedFooterPage("/ferramentas/calculadora-forex"), label: footerLabels.forexCalculator },
+    { href: localizedFooterPage("/ferramentas/calculadora-juros-compostos"), label: footerLabels.compoundInterestTool },
+    { href: localizedFooterPage("/ferramentas/raio-x-carteira-global"), label: footerLabels.portfolioXrayTool },
+    { href: localizedFooterPage("/ferramentas/ichimoku"), label: footerLabels.ichimokuGuide },
+    { href: localizedFooterPage("/ferramentas/painel-global"), label: footerLabels.globalDashboard },
+    { href: localizedFooterPage("/eventos"), label: footerLabels.inPersonEvents },
+  ];
+  const footerNavigationGroups = [
+    { title: footerLabels.menu, links: mainFooterLinks },
+    { title: footerLabels.wealth, links: structureFooterLinks },
+    { title: footerLabels.company, links: companyFooterLinks },
+    { title: footerLabels.levels, links: levelFooterLinks },
+    { title: footerLabels.markets, links: marketFooterLinks },
+    { title: footerLabels.platformsAndTools, links: platformsAndToolsFooterLinks },
+  ];
+
+  return (
+      <footer className="institutional-footer border-t border-paper/[0.1] bg-ink px-5 py-10 text-paper md:px-8 md:py-12">
+        <div className="footer-shell mx-auto max-w-[1440px]">
+          <div className="footer-primary-grid">
+            <div className="footer-brand-column">
+              <a href={localizedFooterHref("home")} className="inline-flex items-center gap-3">
+                <span className="grid h-12 w-12 shrink-0 place-items-center border border-gold/[0.55] bg-gold text-xs font-black text-ink">
+                  VI
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-serif text-3xl tracking-[-0.04em] text-paper">Varejo Investidor</span>
+                  <span className="mt-1 block text-[10px] uppercase tracking-[0.22em] text-paper/[0.5]">
+                    {brandTagline}
+                  </span>
+                </span>
+              </a>
+              <p className="mt-5 max-w-sm text-sm leading-7 text-paper/[0.62]">{footerEditorial?.description ?? t.footer}</p>
+              <div className="mt-6">
+                <p className="footer-heading">{footerLabels.social}</p>
+                <div className="mt-3 flex gap-2">
+                  {socials.map((social) => (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.label}
+                      className="grid h-10 w-10 place-items-center border border-paper/[0.16] bg-paper/[0.035] text-paper/[0.72] transition hover:-translate-y-0.5 hover:border-gold hover:text-gold"
+                    >
+                      {social.icon}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {footerNavigationGroups.map((group) => (
+              <nav key={group.title} aria-label={group.title} className="footer-link-column">
+                <p className="footer-heading">{group.title}</p>
+                <div className="mt-4 flex flex-col gap-2.5">
+                  {group.links.map((link) => (
+                    <a
+                      key={`${group.title}-${link.href}-${link.label}`}
+                      href={link.href}
+                      target={link.href.startsWith("http") ? "_blank" : undefined}
+                      rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                      className="footer-link text-sm font-medium leading-6 text-paper/[0.62] transition hover:text-gold"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              </nav>
+            ))}
+          </div>
+
+          <div className="footer-utility-row">
+            <div className="footer-support-block">
+              <div>
+                <p className="footer-heading">{footerEditorial?.support?.[0] ?? t.support.title}</p>
+                <a
+                  href={t.support.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-support-contact mt-2 inline-flex min-h-11 max-w-full items-center text-sm font-semibold leading-6"
+                >
+                  <bdi>{t.support.text}</bdi>
+                </a>
+              </div>
+              <a
+                href={t.support.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-support-button inline-flex min-h-12 items-center justify-center border border-gold bg-gold px-6 py-3 text-center text-xs font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5 hover:bg-[#d3ad5b]"
+              >
+                {footerEditorial?.support?.[1] ?? t.support.button}
+              </a>
+            </div>
+
+            <div className="footer-language-grid">
+              <p className="footer-heading">{footerLabels.language}</p>
+              <div className="mt-4">
+                <LanguageSwitcher locale={locale} onChange={onLocaleChange} variant="footer" />
+              </div>
+              <a
+                href={localizedFooterPage("/idioma")}
+                className="mt-3 inline-block text-[11px] font-bold uppercase tracking-[0.14em] text-paper/[0.45] transition hover:text-gold"
+              >
+                {footerLabels.allLanguages}
+              </a>
+              <div className="mt-6">
+                <SiteSearchTrigger locale={locale} variant="footer" />
+              </div>
+              <div className="mt-6">
+                <SiteThemeToggle locale={locale} variant="footer" />
+              </div>
+            </div>
+          </div>
+
+          <div className="footer-bottom-row">
+            <p>© {new Date().getFullYear()} Varejo Investidor</p>
+            <p>{footerLabels.marketLine}</p>
+          </div>
+          <section aria-label={footerEditorial?.disclaimer?.[0] ?? t.disclaimer.title} data-site-disclaimer className="mt-6 border-t border-paper/15 pt-5">
+            <h2 className="footer-heading">{footerEditorial?.disclaimer?.[0] ?? t.disclaimer.title}</h2>
+            <p className="mt-2 text-sm leading-7 text-paper/[0.74]">
+              {footerEditorial?.disclaimer?.[1] ?? t.disclaimer.text}
+            </p>
+          </section>
+        </div>
+      </footer>
+  );
+}
+
+export function ContactSection({ t, illustrated = false }: { t: (typeof translations)[Locale]; illustrated?: boolean }) {
+  return (
+    <section id="contato" className="px-5 py-16 md:px-8 md:py-20">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.55 }}
+        className="relative mx-auto max-w-7xl overflow-hidden border border-ink bg-ink px-6 py-14 text-center text-paper shadow-premium md:px-12 md:py-20"
+      >
+        <div className="absolute inset-0 terminal-grid opacity-30" />
+        <div className="relative">
+          <p className="text-xs font-bold uppercase tracking-[0.32em] text-gold">{t.contact.eyebrow}</p>
+          <h2 className="mx-auto mt-5 max-w-4xl text-balance font-serif text-5xl leading-[1] tracking-[-0.05em] md:text-7xl">
+            {t.contact.title}
+          </h2>
+          {illustrated ? <EditorialCardIllustration name="conversation" compact /> : null}
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-paper/[0.68]">{t.contact.text}</p>
+          <a
+            href={t.support.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-block border border-gold bg-gold px-7 py-4 text-sm font-bold uppercase tracking-[0.16em] text-ink transition hover:bg-paper hover:border-paper"
+          >
+            {t.contact.button}
+          </a>
+        </div>
+      </motion.div>
+    </section>
+  );
+}

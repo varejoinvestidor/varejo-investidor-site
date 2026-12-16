@@ -1,0 +1,123 @@
+.screen {
+  --recover-page: #f6f3ec;
+  --recover-card: #fffcf5;
+  --recover-ink: #161714;
+  --recover-muted: #514b40;
+  --recover-border: #dbd1bd;
+  --recover-gold: #6f5018;
+  --recover-action: #6f5018;
+  --recover-action-text: #fffaf1;
+  display: grid;
+  min-height: 100vh;
+  align-items: center;
+  background: var(--recover-page);
+  color: var(--recover-ink);
+  padding: clamp(1rem, 4vw, 4rem);
+}
+
+:global([data-site-theme="dark"]) .screen {
+  --recover-page: #0b0b0c;
+  --recover-card: #141414;
+  --recover-ink: #f6f0e5;
+  --recover-muted: #c2b9ac;
+  --recover-border: #483b29;
+  --recover-gold: #e5bd72;
+  --recover-action: #e5bd72;
+  --recover-action-text: #20180b;
+}
+
+.panel,
+.plainPanel {
+  width: min(100%, 62rem);
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3.5rem);
+  border: 1px solid var(--recover-border);
+  background: var(--recover-card);
+  color: var(--recover-ink);
+}
+
+.panel {
+  display: grid;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+}
+
+.art {
+  display: block;
+  width: min(100%, 18rem);
+  height: auto;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+.panel h1,
+.plainPanel h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 5vw, 3.5rem);
+  line-height: 1.06;
+  overflow-wrap: anywhere;
+}
+
+.brand {
+  color: var(--recover-gold);
+  margin: 0 0 .7rem;
+  font-size: .8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+}
+
+.text,
+.redirect p {
+  color: var(--recover-muted);
+  line-height: 1.6;
+  margin-top: .85rem;
+}
+
+.actions,
+.redirect {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .7rem;
+  margin-top: 1.25rem;
+}
+
+.redirect { font-size: .9rem; }
+.redirect p { margin: 0; }
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: .65rem .95rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  text-align: center;
+}
+
+.primary {
+  background: var(--recover-action);
+  color: var(--recover-action-text);
+}
+
+.secondary {
+  color: var(--recover-ink);
+  background: var(--recover-card);
+  border-color: var(--recover-border);
+  cursor: pointer;
+}
+
+.plainPanel > .secondary { margin-top: 1.25rem; }
+
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: 2px solid var(--recover-gold);
+  outline-offset: 3px;
+}
+
+@media (min-width: 44rem) {
+  .panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
+  .art { width: 100%; }
+}

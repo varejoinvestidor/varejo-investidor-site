@@ -1,0 +1,349 @@
+"use client";
+
+import Image from "next/image";
+import { FinanceCardMark, type FinanceMark } from "../FinanceCardVisual";
+import { EditorialCardIllustration, type CardIllustration } from "../EditorialCardIllustration";
+import { SiteChrome, SupportFooter, useSiteLocale } from "../SiteSections";
+import { LANGUAGE_CATALOG } from "../../i18n/languageCatalog";
+import { isRtlLocale } from "../../i18n/locales";
+import { localizedPath } from "../../i18n/routing";
+import { partnersCopyFor } from "../../partners/copy";
+import { portalCopy } from "../../partners/portalCopy";
+import { DEFAULT_PARTNERS_PUBLIC, type PartnersPublicSettings } from "../../partners/publicSettings";
+import { INSTITUTIONAL_CHARACTER_ART } from "../../data/institutionalCharacterArt";
+import { PartnersFeatureArt } from "./PartnersFeatureArt";
+import { PartnerEditorialVisuals } from "./PartnerEditorialVisuals";
+import mobile from "./PartnersMobileLayout.module.css";
+import { PartnerForm } from "./PartnerForm";
+import { CommercialDonut, CommercialSimulator, EquitySimulator, PartnerFaq, exampleRows } from "./CommercialTools";
+
+const stages = [
+  { src: "/characters/partners-etapa-formiga.webp", width: 1312, height: 1199, name: "Formiga", role: "Afiliado", rate: "affiliate" as const, phrase: "Construa sua própria operação comercial.", href: "#form-afiliado", cta: "Quero ser afiliado" },
+  { src: "/characters/lobo-xilo-partner-wolf.webp", width: 904, height: 1000, name: "Lobo", role: "Líder", rate: "leader" as const, phrase: "Construa equipes. Desenvolva mercados.", href: "#form-lider", cta: "Quero liderar um mercado" },
+  { ...INSTITUTIONAL_CHARACTER_ART.harpia, name: "Harpia", role: "Sócio", rate: "equity" as const, phrase: "Não apenas participe da operação. Participe da construção da organização.", href: "#estrutura", cta: "Conhecer a estrutura societária" },
+];
+
+const btn = "inline-flex min-h-12 items-center justify-center bg-[#0f8f56] px-5 text-xs font-bold uppercase tracking-[0.14em] text-white";
+const ghost = "inline-flex min-h-12 items-center justify-center border border-white/20 px-5 text-xs font-bold uppercase tracking-[0.14em]";
+
+const affiliateRoleMarks = ["growth", "reserve", "world"] as const satisfies readonly FinanceMark[];
+
+const onboardingArt: readonly CardIllustration[] = ["formiga", "conversation", "analysis", "institutions", "strategy"];
+
+export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { settings?: PartnersPublicSettings }) {
+  const { locale, changeLocale, t } = useSiteLocale();
+  const copy = portalCopy(locale);
+  const products = partnersCopyFor(locale).products;
+  const formCopy = partnersCopyFor(locale);
+  const rows = exampleRows(locale, settings.affiliate, settings.leader, settings.house);
+  const commercialHeaders = ["Receita elegível","Afiliado","Líder","Varejo Investidor"];
+  const roleHeaders = ["Modalidade","Objetivo","Participação","Estrutura","Atuação"];
+  const roles = [
+    ["Formiga · Afiliado","Desenvolver clientes",`${settings.affiliate}% comercial`,"Comercial","Distribuição"],
+    ["Lobo · Líder","Desenvolver mercados",`${settings.leader}% da operação liderada`,"Comercial","Liderança"],
+    ["Harpia · Sócio","Desenvolver a organização",`Indireta, pela sociedade de ${settings.equity}%`,"Societária","Construção empresarial"],
+  ];
+  const rate = (key: "affiliate" | "leader" | "equity") => (key === "affiliate" ? settings.affiliate : key === "leader" ? settings.leader : settings.equity);
+
+  return (
+    <div className="partners-page min-h-screen bg-ink text-paper">
+      <SiteChrome locale={locale} t={t} onLocaleChange={changeLocale} />
+      <main dir={isRtlLocale(locale) ? "rtl" : "ltr"} className="page-content">
+        <section className="px-5 pb-16 pt-28 md:px-8 md:pt-36">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#3dce8a]">{copy.kicker}</p>
+              <h1 className="mt-4 font-serif text-4xl leading-[1.02] tracking-[-0.04em] md:text-6xl">{settings.heroTitle || copy.heroTitle}</h1>
+              <p className="mt-5 max-w-3xl text-lg leading-8 text-paper/75">{settings.heroSubtitle || copy.heroSub}</p>
+              <p className="mt-4 max-w-3xl text-base leading-8 text-paper/60">{copy.heroBody}</p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a href="#ecossistema" className={btn}>{copy.ctaEco}</a>
+                <a href="#form-afiliado" className={ghost}>{copy.ctaJoin}</a>
+              </div>
+              <ul className="mt-8 flex flex-wrap gap-6 text-sm text-paper/70">
+                <li>{copy.since}</li>
+                <li>{copy.langs}</li>
+                <li>{copy.markets}</li>
+              </ul>
+            </div>
+            <PartnerEditorialVisuals locale={locale} area="hero" />
+          </div>
+        </section>
+
+        <section className="border-t border-white/10 px-5 py-16 md:px-8">
+          <div className="mx-auto grid max-w-6xl min-w-0 items-center gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-12">
+            <div>
+              <h2 className="max-w-4xl font-serif text-4xl leading-tight md:text-5xl">{copy.ambitionTitle}</h2>
+              <p className="mt-8 font-serif text-5xl tracking-[-0.04em] text-[#3dce8a] md:text-7xl">US$ 1 trilhão</p>
+              <p className="mt-6 max-w-3xl text-base leading-8 text-paper/70">{copy.ambitionText}</p>
+            </div>
+            <PartnersFeatureArt scene="ambition" />
+          </div>
+        </section>
+
+        <section id="ecossistema" className="border-t border-white/10 px-5 py-16 md:px-8">
+          <div className="mx-auto max-w-6xl">
+            <h2 className="font-serif text-4xl md:text-5xl">{copy.pathsTitle}</h2>
+            <p className="mt-4 max-w-3xl text-paper/70">{copy.pathsSub}</p>
+            <div className="mt-12 grid gap-10 lg:grid-cols-3">
+              {stages.map((stage) => (
+                <article key={stage.name} className="flex h-full flex-col border border-white/10 p-5">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#3dce8a]">{stage.name} · {stage.role}</p>
+                  <p className="mt-3 font-serif text-3xl leading-tight">{stage.rate === "equity" ? `${rate(stage.rate)}% societária` : `${rate(stage.rate)}%`}</p>
+                  <div className="mt-4 flex h-[300px] items-end justify-center">
+                    <Image src={stage.src} unoptimized={stage.rate === "leader"} alt={stage.name} width={stage.width} height={stage.height} className="max-h-[300px] w-auto max-w-full object-contain object-bottom" />
+                  </div>
+                  <p className="mt-4 min-h-[3.5rem] text-sm leading-7 text-paper/75">{stage.phrase}</p>
+                  <a href={stage.href} className={`${btn} mt-auto`}>{stage.cta}</a>
+                </article>
+              ))}
+            </div>
+            <p className="mt-6 text-xs leading-6 text-paper/45">{copy.levelsNote}</p>
+          </div>
+        </section>
+
+        <section id="afiliados" className="border-t border-white/10 px-5 py-16 md:px-8">
+          <div className="mx-auto grid max-w-6xl min-w-0 gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+            <div>
+              <h2 className="font-serif text-4xl">{copy.affiliateTitle}</h2>
+              <p className="mt-4 text-paper/70">{copy.affiliateText}</p>
+              <a href="#form-afiliado" className={`${btn} mt-8`}>{copy.affiliateAction}</a>
+            </div>
+            <div>
+              <ul className="space-y-5 text-sm leading-7 text-paper/75">
+                {copy.affiliateRoles.map((item, index) => (
+                  <li key={item.title} className="flex items-start gap-3">
+                    <FinanceCardMark kind={affiliateRoleMarks[index] ?? "research"} />
+                    <div className="min-w-0">
+                      <p className="font-bold text-paper">{item.title}</p>
+                      <p>{item.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6 border border-white/10 p-5">
+                <h3 className="font-serif text-xl">{copy.affiliateExample.title}</h3>
+                <p className="mt-2 text-sm leading-7 text-paper/75">{copy.affiliateExample.text}</p>
+              </div>
+            </div>
+          </div>
+          <div className="mx-auto mt-8 max-w-6xl">
+            <PartnerEditorialVisuals locale={locale} area="affiliate" />
+          </div>
+        </section>
+
+        <section id="lideres" className="border-t border-white/10 px-5 py-16 md:px-8">
+          <div className="mx-auto grid max-w-6xl items-center gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+            <div>
+              <h2 className="max-w-3xl font-serif text-4xl">{copy.leaderTitle}</h2>
+              <p className="mt-4 max-w-3xl text-paper/70">{copy.leaderText}</p>
+              <p className="mt-4 max-w-3xl text-sm text-paper/50">{copy.leaderNote}</p>
+              <p className="mt-6 font-serif text-2xl">O afiliado desenvolve clientes. O líder desenvolve operações.</p>
+              <a href="#form-lider" className={`${btn} mt-8`}>Quero desenvolver um mercado</a>
+            </div>
+            <EditorialCardIllustration name="lobo" />
+          </div>
+        </section>
+
+        <section id="divisao-comercial" aria-labelledby="partners-commercial-title" className="scroll-mt-28 border-t border-white/10 px-5 py-16 md:px-8">
+          <div className={`mx-auto grid max-w-6xl items-center gap-6 lg:gap-10 ${mobile.commercialGrid}`}>
+            <CommercialDonut affiliate={settings.affiliate} leader={settings.leader} house={settings.house} />
+            <div className={mobile.copy}>
+              <h2 id="partners-commercial-title" className="font-serif text-4xl">{copy.splitTitle}</h2>
+              <p className="mt-4 text-paper/70">{copy.splitSub}</p>
+              <ul className="mt-6 space-y-3 text-sm leading-7">
+                <li>Afiliado {settings.affiliate}%. Distribuição, audiência e aquisição de clientes.</li>
+                <li>Líder {settings.leader}%. Coordenação e expansão da operação.</li>
+                <li>Varejo Investidor {settings.house}%. {copy.houseRole}</li>
+              </ul>
+              <div className={`mt-6 ${mobile.desktopTable}`}>
+                <table className="text-left text-sm" aria-label="Exemplos de divisão comercial">
+                  <thead className="text-paper/65"><tr>{commercialHeaders.map((header)=><th scope="col" className="py-2" key={header}>{header}</th>)}</tr></thead>
+                  <tbody>{rows.map((row)=><tr key={row.gross} className="border-t border-white/10"><th scope="row" className="py-2 font-semibold">{row.gross}</th><td>{row.affiliate}</td><td>{row.leader}</td><td>{row.house}</td></tr>)}</tbody>
+                </table>
+              </div>
+              <ul className={mobile.mobileList} aria-label="Exemplos de divisão comercial" data-partner-mobile-list="commercial">
+                {rows.map(row=><li key={row.gross}><small>{commercialHeaders[0]}</small><strong>{row.gross}</strong><dl>
+                  {[row.affiliate,row.leader,row.house].map((value,k)=><div key={commercialHeaders[k+1]}><dt>{commercialHeaders[k+1]}</dt><dd>{value}</dd></div>)}
+                </dl></li>)}
+              </ul>
+            </div>
+          </div>
+          <div className="mx-auto max-w-6xl">
+            <CommercialSimulator locale={locale} affiliate={settings.affiliate} leader={settings.leader} house={settings.house} title={copy.simTitle} disclaimer={copy.simDisclaimer} />
+          </div>
+        </section>
+
+        {settings.equitySection ? (
+          <section id="estrutura" className="border-t border-white/10 px-5 py-16 md:px-8">
+            <div className="mx-auto max-w-6xl">
+              <h2 className="max-w-4xl font-serif text-4xl">{copy.equityTitle}</h2>
+              <p className="mt-6 font-serif text-4xl text-[#3dce8a]">{settings.equity}% do Varejo Investidor</p>
+              <p className="mt-4 max-w-3xl text-paper/70">{copy.equityText}</p>
+              <div className="mt-8 grid gap-4 md:grid-cols-3">
+                <article className="border border-white/10 p-4">
+                  <EditorialCardIllustration name="institutions" compact />
+                  <h3 className="font-serif text-2xl">Varejo Investidor</h3>
+                  <p className="mt-2 text-sm text-paper/70">100% do capital societário.</p>
+                </article>
+                <article className="border border-white/10 p-4">
+                  <EditorialCardIllustration name="allocation" compact />
+                  <h3 className="font-serif text-2xl">Demais participações</h3>
+                  <p className="mt-2 text-sm text-paper/70">{100 - settings.equity}%.</p>
+                </article>
+                <article className="border border-white/10 p-4">
+                  <EditorialCardIllustration name="conversation" compact />
+                  <h3 className="font-serif text-2xl">Sociedade independente</h3>
+                  <p className="mt-2 text-sm text-paper/70">{settings.equity}%. Os sócios ficam abaixo desta sociedade. Quantidade e percentuais individuais não estão definidos.</p>
+                </article>
+              </div>
+              <p className="mt-6 max-w-3xl text-sm leading-7 text-paper/55">{copy.equityNo}</p>
+              <EquitySimulator locale={locale} equity={settings.equity} enabled={settings.equitySimulator} />
+              <a href="#form-sociedade" className={`${btn} mt-8`}>Conhecer a estrutura societária</a>
+            </div>
+          </section>
+        ) : null}
+
+        <section className="border-t border-white/10 px-5 py-16 md:px-8">
+          <div className={mobile.roleComparison} data-partner-comparison>
+            <div className={mobile.desktopTable}>
+              <table className={mobile.roleTable} aria-label="Modalidades no programa de parceiros" aria-describedby="partner-comparison-note">
+                <thead className="text-paper/65"><tr>{roleHeaders.map((header)=><th scope="col" className="py-2" key={header}>{header}</th>)}</tr></thead>
+                <tbody>{roles.map(([name,...details])=><tr key={name} className="border-t border-white/10"><th scope="row" className="py-3 font-semibold">{name}</th>{details.map((value,k)=><td key={roleHeaders[k+1]}>{value}</td>)}</tr>)}</tbody>
+              </table>
+            </div>
+            <ul className={mobile.mobileList} aria-label="Modalidades no programa de parceiros" aria-describedby="partner-comparison-note" data-partner-mobile-list="roles">
+              {roles.map(([name,...details])=><li key={name}><strong>{name}</strong><dl>
+                {details.map((value,k)=><div key={roleHeaders[k+1]}><dt>{roleHeaders[k+1]}</dt><dd>{value}</dd></div>)}
+              </dl></li>)}
+            </ul>
+            <p id="partner-comparison-note" className={mobile.roleComparisonNote}>{copy.compareLine}</p>
+          </div>
+        </section>
+
+        <section className="border-t border-white/10 px-5 py-16 md:px-8">
+          <div className="mx-auto max-w-6xl">
+            <h2 className="font-serif text-4xl">Uma infraestrutura de produtos. Diferentes oportunidades comerciais.</h2>
+            <div className="mt-8 grid gap-6 md:grid-cols-3">
+              {products.map((product) => (
+                <article key={product.title} className="border border-white/10 p-5">
+                  <h3 className="font-serif text-2xl">{product.title}</h3>
+                  <PartnerEditorialVisuals locale={locale} area="product" productHref={product.href} />
+                  <p className="mt-3 text-sm leading-7 text-paper/70">{product.text}</p>
+                  <p className="mt-3 text-sm text-paper">{product.price}</p>
+                  <a href={localizedPath(product.href, locale)} className="mt-4 inline-flex text-xs font-bold uppercase tracking-[0.14em] text-[#3dce8a]">{product.cta}</a>
+                </article>
+              ))}
+            </div>
+            <p className="mt-4 text-xs text-paper/45">As regras comerciais podem variar por produto, país e plataforma de pagamento.</p>
+          </div>
+        </section>
+
+        <section id="reconhecimento-parceiros" className="scroll-mt-24 border-t border-white/10 px-5 py-12 md:px-8 md:py-16" aria-labelledby="partners-rewards-title">
+          <div className="mx-auto grid max-w-6xl min-w-0 items-center gap-6 rounded-xl border border-gold/20 bg-paper/[0.04] p-5 md:p-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+            <div>
+              <h2 id="partners-rewards-title" className="font-serif text-3xl md:text-4xl">{copy.rewardsTitle}</h2>
+              <p className="mt-4 max-w-3xl text-paper/80">{copy.rewardsText}</p>
+              <p className="mt-4 text-xs leading-6 text-paper/65">{copy.rewardsNote}</p>
+            </div>
+            <Image src="/characters/partners-reconhecimento.webp" alt="" width={840} height={560}
+              unoptimized loading="lazy" sizes="(min-width:1024px) 500px, 90vw" className="mx-auto h-auto w-full max-w-[540px] rounded-lg object-contain" />
+          </div>
+        </section>
+
+        <section id="escritorios" className="border-t border-white/10 px-5 py-16 md:px-8">
+          <div className="mx-auto max-w-6xl">
+            <h2 className="max-w-3xl font-serif text-4xl">{copy.officesTitle}</h2>
+            <p className="mt-4 max-w-3xl text-paper/70">{copy.officesText}</p>
+            <p className="mt-3 text-xs text-paper/45">{copy.officesNote}</p>
+            <PartnerForm id="form-escritorio" category="office" copy={formCopy} locale={locale} extra={["whatsapp", "city", "experience", "structure", "market", "proposal"]} />
+          </div>
+        </section>
+
+        <section className="border-t border-white/10 px-5 py-16 md:px-8">
+          <div className="mx-auto max-w-6xl">
+            <h2 className="font-serif text-4xl">{copy.globalTitle}</h2>
+            <p className="mt-4 max-w-3xl text-paper/70">{copy.globalText}</p>
+            <div className="mt-8">
+              <PartnerEditorialVisuals locale={locale} area="expansion" />
+            </div>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {LANGUAGE_CATALOG.map((lang) => (
+                <li key={lang.locale} className="border border-white/10 px-3 py-2 text-xs">{lang.nativeName}</li>
+              ))}
+            </ul>
+            {settings.markets.length ? (
+              <ul className="mt-6 flex flex-wrap gap-2 text-sm">
+                {settings.markets.map((market) => (
+                  <li key={market.code} className="border border-white/10 px-3 py-2">{market.code} · {market.status === "active" ? "ativo" : market.status === "developing" ? "em desenvolvimento" : "interesse"}</li>
+                ))}
+              </ul>
+            ) : <p className="mt-6 text-sm text-paper/55">{copy.noPresence}</p>}
+          </div>
+        </section>
+
+        <section className="border-t border-white/10 px-5 py-16 md:px-8">
+          <div className="mx-auto max-w-6xl">
+            <h2 className="font-serif text-4xl">{copy.stepsTitle}</h2>
+            <ol className="mt-8 grid gap-4 md:grid-cols-5">
+              {copy.steps.map((step, index) => (
+                <li key={step.title} className="border border-white/10 p-4">
+                  <p className="text-[11px] text-[#3dce8a]">0{index + 1}</p>
+                  <EditorialCardIllustration name={onboardingArt[index] ?? "study"} compact />
+                  <h3 className="mt-2 font-serif text-xl">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-paper/70">{step.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section id="formularios" className="border-t border-white/10 px-5 py-16 md:px-8">
+          <div className="mx-auto grid max-w-6xl gap-10">
+            <div>
+              <h2 className="font-serif text-3xl">Afiliado</h2>
+              <PartnerForm id="form-afiliado" category="affiliate" copy={formCopy} locale={locale} extra={["whatsapp", "city", "links", "experience", "audience", "area", "presentation"]} />
+            </div>
+            <div>
+              <h2 className="font-serif text-3xl">Líder</h2>
+              <PartnerForm id="form-lider" category="leader" copy={formCopy} locale={locale} extra={["whatsapp", "city", "experience", "structure", "market", "team", "proposal"]} />
+            </div>
+            {settings.equitySection ? (
+              <div>
+                <h2 className="font-serif text-3xl">Estrutura societária</h2>
+                <p className="mt-2 text-sm text-paper/55">Manifestação de interesse. Sem pagamento, aporte ou compromisso financeiro.</p>
+                <PartnerForm id="form-sociedade" category="economic" copy={formCopy} locale={locale} extra={["whatsapp", "city", "experience", "specialty", "goals", "presentation", "linkedin"]} />
+              </div>
+            ) : null}
+          </div>
+        </section>
+
+        <PartnerFaq title={copy.faqTitle} items={settings.faq.length ? settings.faq : copy.faq} />
+
+        <section className="border-t border-white/10 px-5 py-20 md:px-8">
+          <div className="mx-auto grid max-w-6xl min-w-0 items-center gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10">
+            <div className="min-w-0">
+              <h2 className="max-w-3xl font-serif text-4xl md:text-5xl">{copy.finalTitle}</h2>
+              <p className="mt-4 max-w-2xl text-paper/70">{copy.finalText}</p>
+              <p className="mt-6 font-serif text-3xl text-[#3dce8a]">{copy.finalLine}</p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <a href="#form-afiliado" className={btn}>Quero ser afiliado</a>
+                <a href="#form-lider" className={ghost}>Quero ser líder</a>
+                <a href="#estrutura" className={ghost}>Conhecer a estrutura societária</a>
+                <a href="#form-escritorio" className={ghost}>Apresentar um projeto de expansão</a>
+              </div>
+              <details className="mt-10 max-w-3xl">
+                <summary className="cursor-pointer text-sm text-paper/60">Elite Research Desk</summary>
+                <p className="mt-3 text-sm text-paper/55">{copy.careers}</p>
+                <PartnerForm id="form-analista" category="analyst" copy={formCopy} locale={locale} extra={["specialty", "history", "links", "presentation"]} />
+              </details>
+              <p className="mt-6 text-sm text-paper/55"><a className="text-[#3dce8a]" href={localizedPath("/careers", locale)}>Trabalhe Conosco</a></p>
+            </div>
+            <PartnersFeatureArt scene="closing" />
+          </div>
+        </section>
+      </main>
+      <SupportFooter locale={locale} t={t} onLocaleChange={changeLocale} />
+    </div>
+  );
+}

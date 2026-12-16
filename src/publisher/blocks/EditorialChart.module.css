@@ -1,0 +1,58 @@
+.frame {
+  --chart-bg: #101010;
+  --chart-ink: #f8f6f3;
+  --chart-muted: #cbc6c1;
+  --chart-grid: #474442;
+  --chart-focus: #f5efed;
+  --chart-positive: #dedbd7;
+  --chart-side: #77716c;
+  --chart-cap: #f5f3ef;
+  --chart-negative: #ad554f;
+  --chart-negative-side: #713b38;
+  --chart-negative-cap: #cc7b74;
+  --chart-negative-label: #f2aaa3;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: clamp(.7rem, 2vw, 1.35rem);
+  border: 1px solid var(--chart-grid);
+  border-radius: 1rem;
+  background: var(--chart-bg);
+  color: var(--chart-ink);
+}
+:global([data-site-theme="light"]) .frame, :global([data-admin-theme="light"]) .frame {
+  --chart-bg: #fcfaf8;
+  --chart-ink: #202020;
+  --chart-muted: #504b48;
+  --chart-grid: #c9c4c0;
+  --chart-focus: #383534;
+  --chart-positive: #555453;
+  --chart-side: #2f2e2e;
+  --chart-cap: #817b77;
+  --chart-negative: #9b4540;
+  --chart-negative-side: #65322d;
+  --chart-negative-cap: #bc6961;
+  --chart-negative-label: #8a312b;
+}
+.frame figcaption { display: grid; gap: .25rem; overflow-wrap: anywhere; }
+.frame figcaption > strong { font-size: clamp(1rem, 2.5vw, 1.3rem); line-height: 1.25; }
+.frame figcaption > span { font-size: .82rem; color: var(--chart-muted); }
+.scroller { max-width: 100%; overflow: auto; }
+.scroller:focus-visible { outline: 2px solid var(--chart-focus); outline-offset: -2px; }
+.canvas svg { display: block; width: 100%; height: auto; }
+.grid { stroke: var(--chart-grid); stroke-width: 1; }
+.zero { stroke: var(--chart-ink); stroke-width: 1.5; }
+.tick, .zeroTick { fill: var(--chart-muted); font-size: 14px; }
+.zeroTick { fill: var(--chart-ink); font-weight: 750; }
+.face, .zeroMarker { fill: var(--chart-positive); }
+.side { fill: var(--chart-side); }
+.cap { fill: var(--chart-cap); }
+[data-negative="true"] .face { fill: var(--chart-negative); }
+[data-negative="true"] .side { fill: var(--chart-negative-side); }
+[data-negative="true"] .cap { fill: var(--chart-negative-cap); }
+.frame .labels { display: grid; border: 0; margin: -.25rem 0 0; padding-block: 0 .2rem; padding-inline-start: 0; list-style: none; gap: .2rem; }
+.frame .labels li { display: grid; min-width: 0; justify-items: center; gap: .1rem; padding: 0; text-align: center; font-size: clamp(.68rem, 1.8vw, .9rem); line-height: 1.15; overflow-wrap: anywhere; }
+.labels li strong { font-variant-numeric: tabular-nums; }
+.labels li[data-negative="true"] strong { color: var(--chart-negative-label); }
+.labels li span { color: var(--chart-muted); }

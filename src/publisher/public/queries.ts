@@ -1,0 +1,372 @@
+import { unstable_cache } from "next/cache";
+import { absoluteSiteUrl } from "../../config/site";
+import { getPublisherArticlePath } from "./paths";
+import { createPublisherPublicClient } from "../supabase/public";
+import { resolveArticleBannersList } from "../types/banner";
+import { emptyArticleVideos, resolveArticleVideos } from "../types/video";
+import type { PublicArticleDetail, PublicArticleSummary } from "./types";
+
+import { PUBLISHER_CATALOG_TAG, PUBLISHER_CATALOG_TTL_SECONDS, classifyCatalogSnapshot, publicCatalogImage } from "./catalog-cache-policy";
+
+
+type ArticleRow = {
+  id: string;
+  language?: string;
+  slug: string;
+  title: string;
+  subtitle: string;
+  excerpt: string;
+  cover_image: string | null;
+  published_at: string;
+  updated_at: string;
+  featured: boolean;
+  seo_title: string | null;
+  seo_description: string | null;
+  content?: Record<string, unknown>;
+  publisher_videos?: unknown;
+  references_text: string | null;
+  sources: unknown;
+  banners?: unknown;
+  author_id: string | null;
+  category_id: string | null;
+  youtube_horizontal?: string | null;
+  youtube_vertical?: string | null;
+  video_primary?: string | null;
+};
+
+async function hydrateSummaries(rows: ArticleRow[], strictClient?: NonNullable<ReturnType<typeof createPublisherPublicClient>>): Promise<PublicArticleSummary[]> {
+  const supabase = strictClient ?? createPublisherPublicClient();
+  if (!supabase || !rows.length) {
+    return rows.map((row) => mapSummary(row, null, null));
+  }
+
+  const categoryIds = Array.from(new Set(rows.map((r) => r.category_id).filter(Boolean))) as string[];
+  const authorIds = Array.from(new Set(rows.map((r) => r.author_id).filter(Boolean))) as string[];
+
+  const [categoryResult, authorResult] = await Promise.all([
+    categoryIds.length
+      ? supabase.from("categories").select("id, slug, name_pt").in("id", categoryIds)
+      : Promise.resolve({ data: [] as { id: string; slug: string; name_pt: string }[] }),
+    authorIds.length
+      ? supabase.from("profiles").select("id, full_name").in("id", authorIds)
+      : Promise.resolve({ data: [] as { id: string; full_name: string | null }[] }),
+  ]);
+
+  if (strictClient && (
+    ("error" in categoryResult && categoryResult.error) || ("error" in authorResult && authorResult.error)
+  )) throw new Error("Publisher catalog taxonomy source unavailable");
+  const categoryMap = new Map((categoryResult.data ?? []).map((c) => [c.id, c]));
+  const authorMap = new Map((authorResult.data ?? []).map((a) => [a.id, a.full_name]));
+
+  return rows.map((row) =>
+    mapSummary(row, row.category_id ? categoryMap.get(row.category_id) : null, row.author_id ? authorMap.get(row.author_id) : null),
+  );
+}
+
+function mapSummary(
+  row: ArticleRow,
+  category: { slug: string; name_pt: string } | null | undefined,
+  authorName: string | null | undefined,
+): PublicArticleSummary {
+  return {
+    id: row.id,
+    language: row.language ?? "pt",
+    slug: row.slug,
+    title: row.title === row.title.toLocaleUpperCase(row.language)
+      ? row.title.toLocaleLowerCase(row.language).replace(/\p{L}/u, (first) => first.toLocaleUpperCase(row.language))
+      : row.title,
+    readingMinutes: row.content ? estimateReadingTimeMinutes(row.content) : 0,
+    subtitle: row.subtitle ?? "",
+    excerpt: row.excerpt ?? "",
+    cover_image: row.cover_image,
+    published_at: row.published_at,
+    updated_at: row.updated_at,
+    featured: row.featured,
+    category_id: row.category_id,
+    category_slug: category?.slug ?? null,
+    category_name: category?.name_pt ?? null,
+    author_name: authorName ?? "Varejo Investidor",
+    seo_title: row.seo_title,
+    seo_description: row.seo_description,
+    videos: resolveArticleVideos({
+      youtube_horizontal: row.youtube_horizontal,
+      youtube_vertical: row.youtube_vertical,
+      video_primary: row.video_primary,
+      content: row.content ?? { publisher_videos: row.publisher_videos },
+    }),
+  };
+}
+
+function mapDetail(row: ArticleRow, summary: PublicArticleSummary): PublicArticleDetail {
+  const sources = Array.isArray(row.sources)
+    ? (row.sources as { label: string; url: string }[]).filter((s) => s?.label && s?.url)
+    : [];
+
+  return {
+    ...summary,
+    content: (row.content as Record<string, unknown>) ?? { type: "doc", content: [] },
+    references_text: row.references_text,
+    sources,
+    banners: resolveArticleBannersList(row.banners, row.content),
+  };
+}
+
+const commonColumns =
+  "id, slug, language, title, subtitle, excerpt, cover_image, published_at, updated_at, featured, seo_title, seo_description, author_id, category_id";
+const videoColumns = "youtube_horizontal, youtube_vertical, video_primary";
+// PostgREST projects the one legacy metadata key instead of transferring the entire article document.
+const listColumnsLegacy = `${commonColumns}, publisher_videos:content->publisher_videos`;
+const listColumns = `${listColumnsLegacy}, ${videoColumns}`;
+const detailColumnsLegacy = `${commonColumns}, content, references_text, sources`;
+const detailColumns = `${detailColumnsLegacy}, ${videoColumns}, banners`;
+const catalogOrder = "published_at";
+
+async function fetchPublishedArticles(language: string, limit: number, strict = false): Promise<PublicArticleSummary[]> {
+  const supabase = createPublisherPublicClient(strict ? { sourceRead: true } : undefined);
+  if (!supabase) {
+    if (strict) throw new Error("Publisher catalog source unavailable");
+    return [];
+  }
+
+  const { data, error } = await supabase
+    .from("articles")
+    .select(listColumns)
+    .eq("language", language)
+    .eq("status", "published")
+    .lte("published_at", new Date().toISOString())
+    .order("published_at", { ascending: false })
+    .limit(limit);
+
+  if (error && /youtube_|video_primary|column/i.test(error.message)) {
+    const fallback = await supabase
+      .from("articles")
+      .select(listColumnsLegacy)
+      .eq("language", language)
+      .eq("status", "published")
+      .lte("published_at", new Date().toISOString())
+      .order("published_at", { ascending: false })
+      .limit(limit);
+    if (!fallback.error && fallback.data) return hydrateSummaries(fallback.data as ArticleRow[], strict ? supabase : undefined);
+  }
+
+  if (error || !data) {
+    if (strict) throw new Error("Publisher catalog source unavailable");
+    return [];
+  }
+  return hydrateSummaries(data as ArticleRow[], strict ? supabase : undefined);
+}
+type ArticleIndexEntry = Pick<ArticleRow, "slug" | "published_at" | "updated_at">;
+
+const readPublishedArticleIndex = unstable_cache(async (language: string): Promise<ArticleIndexEntry[]> => {
+  const db = createPublisherPublicClient({ sourceRead: true });
+  if (!db) throw new Error("Publisher index source unavailable");
+  const { data, error } = await db.from("articles")
+    .select("slug, published_at, updated_at")
+    .eq("language", language)
+    .eq("status", "published")
+    .lte("published_at", new Date().toISOString())
+    .order("published_at", { ascending: false })
+    .limit(500);
+  if (error || !data) throw new Error("Publisher index source unavailable");
+  return data;
+}, ["publisher-public-route-index-v1"], { revalidate: 900, tags: [PUBLISHER_CATALOG_TAG] });
+
+export async function getPublishedArticleIndex(language: string): Promise<ArticleIndexEntry[]> {
+  try {
+    return await readPublishedArticleIndex(language);
+  } catch {
+    // Existing bundled archive routes are still available when the origin cannot answer.
+    return [];
+  }
+}
+
+const searchArticleColumns = "id, slug, language, title, subtitle, excerpt, published_at, author_id, category_id";
+const readPublisherArticleSearch = unstable_cache(async (language: string, complete: boolean) => {
+  const db = createPublisherPublicClient({ sourceRead: true });
+  if (!db) throw new Error("Publisher search source unavailable");
+  const pageSize = 400;
+  const articleRows: ArticleRow[] = [];
+  const now = new Date().toISOString();
+  for (let from = 0; ; from += pageSize) {
+    const { data, error } = await db.from("articles").select(searchArticleColumns)
+      .eq("language", language)
+      .eq("status", "published")
+      .lte("published_at", now)
+      .order("published_at", { ascending: false })
+      .order("id", { ascending: true })
+      .range(from, from + pageSize - 1);
+    if (error || !data) throw new Error("Publisher search source unavailable");
+    articleRows.push(...(data as ArticleRow[]));
+    if (!complete || data.length < pageSize) break;
+  }
+  const rows = await hydrateSummaries(articleRows, db);
+  return rows.map(({ id, slug, language, title, subtitle, excerpt, category_name, author_name }) => ({
+    id, slug, language, title, subtitle, excerpt, category_name, author_name,
+  }));
+}, ["publisher-public-search-index-v2"], { revalidate: 600, tags: [PUBLISHER_CATALOG_TAG] });
+
+export async function getPublisherArticleSearchIndex(language: string, complete = false) {
+  try {
+    return await readPublisherArticleSearch(language, complete);
+  } catch {
+    return [];
+  }
+}
+
+const getCachedCatalog = unstable_cache(async (language: string) => {
+  const articles = await fetchPublishedArticles(language, 48, true);
+  const siteOrigin = new URL(absoluteSiteUrl("/")).origin;
+  const storageOrigin = process.env.NEXT_PUBLIC_SUPABASE_URL
+    ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).origin
+    : undefined;
+  return {
+    capturedAt: new Date().toISOString(),
+    articles: articles.map((article) => ({
+      ...article,
+      cover_image: publicCatalogImage(article.cover_image, siteOrigin, storageOrigin),
+    })),
+  };
+}, ["publisher-catalog-v3-summaries"], { revalidate: PUBLISHER_CATALOG_TTL_SECONDS, tags: [PUBLISHER_CATALOG_TAG] });
+
+type PublicCatalogResult =
+  | { status: "current" | "snapshot"; capturedAt: string; articles: PublicArticleSummary[] }
+  | { status: "unavailable"; capturedAt: null; articles: [] };
+
+export async function getPublicArticleCatalog(language: string): Promise<PublicCatalogResult> {
+  try {
+    const snapshot = await getCachedCatalog(language);
+    const status = classifyCatalogSnapshot(snapshot.capturedAt, Date.now());
+    if (status === "current") return { ...snapshot, status };
+    if (status === "snapshot") {
+      const articles = snapshot.articles.map((item) => ({ ...item, videos: emptyArticleVideos() }));
+      return { ...snapshot, articles, status };
+    }
+  } catch {
+    // A cold cache cannot supply a previously verified catalog.
+  }
+  // Cold outage: never replace a previously verified snapshot with an error or a fabricated empty catalog.
+  return { status: "unavailable", capturedAt: null, articles: [] };
+}
+
+export async function getPublishedArticleBySlug(slug: string, language = "pt", strict = false): Promise<PublicArticleDetail | null> {
+  const supabase = createPublisherPublicClient(strict ? { sourceRead: true } : undefined);
+  if (!supabase) {
+    if (strict) throw new Error("Publisher article source unavailable");
+    return null;
+  }
+
+  const client = supabase;
+  const now = new Date().toISOString();
+
+  async function fetchRow(columns: string) {
+    return client
+      .from("articles")
+      .select(columns)
+      .eq("language", language)
+      .eq("slug", slug)
+      .eq("status", "published")
+      .or(`published_at.lte.${now},published_at.is.null`)
+      .maybeSingle();
+  }
+
+  let result = await fetchRow(detailColumns);
+  const missingColumn = /unknown column|column .+ does not exist|could not find .+ column/i;
+  if (result.error && missingColumn.test(result.error.message)) {
+    result = await fetchRow(detailColumnsLegacy);
+  }
+  if (result.error) {
+    if (strict) throw new Error("Publisher article source unavailable");
+    return null;
+  }
+  if (!result.data) return null;
+
+  const row = result.data as unknown as ArticleRow;
+  const [summary] = await hydrateSummaries([row], strict ? client : undefined);
+  return mapDetail(row, summary);
+}
+
+class PublishedArticleNotFound extends Error {}
+
+/** Cache verified public rows, not origin failures or arbitrary missing paths. */
+const readCachedPublishedArticle = unstable_cache(async (slug: string, language: string) => {
+  const article = await getPublishedArticleBySlug(slug, language, true);
+  if (!article) throw new PublishedArticleNotFound();
+  return article;
+}, ["publisher-public-article-detail-v1"], {
+  revalidate: PUBLISHER_CATALOG_TTL_SECONDS,
+  tags: [PUBLISHER_CATALOG_TAG],
+});
+
+export async function getCachedPublishedArticle(slug: string, language: string) {
+  try {
+    return await readCachedPublishedArticle(slug, language);
+  } catch (error) {
+    if (error instanceof PublishedArticleNotFound) return null;
+    throw error;
+  }
+}
+
+const readRelatedPool = unstable_cache(async (language: string, category: string | null, count: number) => {
+  const supabase = createPublisherPublicClient({ sourceRead: true });
+  if (!supabase) throw new Error("Publisher related source unavailable");
+  function read(columns: string) {
+    let query = supabase!.from("articles").select(columns)
+      .eq("language", language)
+      .eq("status", "published")
+      .lte("published_at", new Date().toISOString())
+      .order(catalogOrder, { ascending: false })
+      .order("id", { ascending: false })
+      .limit(count);
+    if (category) query = query.eq("category_id", category);
+    return query;
+  }
+  let { data, error } = await read(listColumns);
+  if (error && /youtube_|video_primary|column/i.test(error.message)) ({ data, error } = await read(listColumnsLegacy));
+  if (error || !data) throw new Error("Publisher related source unavailable");
+  return hydrateSummaries(data as unknown as ArticleRow[], supabase);
+}, ["publisher-public-related-by-category-v2-summaries"], {
+  revalidate: PUBLISHER_CATALOG_TTL_SECONDS,
+  tags: [PUBLISHER_CATALOG_TAG],
+});
+
+export async function getRelatedPublishedArticles(article: PublicArticleDetail, limit = 3): Promise<PublicArticleSummary[]> {
+  try {
+    const items = await readRelatedPool(article.language, article.category_id, limit + 1);
+    return items.filter((item) => item.id !== article.id).slice(0, limit);
+  } catch {
+    return [];
+  }
+}
+
+export function publisherArticleUrl(slug: string, language = "pt") {
+  return absoluteSiteUrl(getPublisherArticlePath(language, slug));
+}
+
+export async function getPublisherSitemapEntries(): Promise<{ url: string; lastModified?: Date }[]> {
+  const { SUPPORTED_LOCALES } = await import("../../i18n/locales");
+  const { getPublisherHubPath } = await import("./paths");
+
+  const byLocale = await Promise.all(SUPPORTED_LOCALES.map((lang) => getPublishedArticleIndex(lang)));
+  const hubSeen = new Set<string>();
+  const entries: { url: string; lastModified?: Date }[] = [];
+
+  for (let i = 0; i < SUPPORTED_LOCALES.length; i++) {
+    const lang = SUPPORTED_LOCALES[i];
+    const articles = byLocale[i];
+    const hub = getPublisherHubPath(lang);
+    if (!hubSeen.has(hub)) {
+      hubSeen.add(hub);
+      entries.push({ url: absoluteSiteUrl(hub) });
+    }
+    for (const a of articles) {
+      entries.push({
+        url: publisherArticleUrl(a.slug, lang),
+        lastModified: new Date(a.updated_at || a.published_at),
+      });
+    }
+  }
+
+  return entries;
+}
+
+import { estimateReadingTimeMinutes } from "./tiptapPlainText";

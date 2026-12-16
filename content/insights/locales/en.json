@@ -1,0 +1,1673 @@
+{
+  "labels": {
+    "sceneLabel": "Interactive Scenario in 3D",
+    "choose": "Choose the situation",
+    "diagram": "Illustrative scheme, without scale",
+    "breadcrumbs": "The Navigation Way",
+    "tags": "Themes",
+    "updated": "Updated in",
+    "sources": "The sources",
+    "toc": "in this article",
+    "share": "Sharing",
+    "minutes": "Time of reading: XQ000QX min"
+  },
+  "records": [
+    {
+      "slug": "bitcoin-liquidez-e-risco",
+      "locale": "en",
+      "translationKey": "bitcoin-liquidity-risk",
+      "status": "published",
+      "title": "Bitcoin, liquidity and risk: what to watch",
+      "subtitle": "How to measure trading costs, portfolio exposure and custody risk",
+      "description": "Learn how Bitcoin order books work, compare order types and costs, and see how a price drop can affect a portfolio.",
+      "category": "crypto",
+      "author": "Varejo Investidor Research",
+      "personaLead": "lobo",
+      "datePublished": "2026-03-04",
+      "dateModified": "2026-12-08",
+      "image": "/markets/card-art/cripto/08.webp",
+      "imageAlt": "Wolf between a box and a price chart, representing custody and volatility",
+      "imageCaption": "The rating shows how much the asset is worth on the screen; liquidity and custody determine if you can trade it and move it.",
+      "tags": [
+        "Bitcoin",
+        "Cryptocurrencies",
+        "Liquidity",
+        "Risk",
+        "The custody"
+      ],
+      "relatedPosts": [
+        "forex-ouro-e-petroleo",
+        "ciclos-economicos-varejo",
+        "dolar-juros-e-mercado-global"
+      ],
+      "seoTitle": "Bitcoin, liquidity and risk: what to watch | Varejo Investidor",
+      "seoDescription": "Learn how Bitcoin order books work, compare order types and costs, and see how a price drop can affect a portfolio.",
+      "introduction": "Suppose Bitcoin is quoted at US$60,000, but only a small buy order is available at that price. If you sell a larger holding, part could trade for US$60,000 and the rest for less. The difference separates the displayed price from the actual proceeds. To assess risk, Lobo looks at three things: trading costs, the size of the position in the portfolio, and who can move the assets.",
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "liquidez-24-7",
+          "level": 2,
+          "text": "1. Trading around the clock does not guarantee constant liquidity"
+        },
+        {
+          "type": "paragraph",
+          "text": "The order book brings together the intentions of purchase and sale on a particular pair and platform. The difference between the best bid and the best ask is the spread. The depth is the amount available in each price range. Two books may have the same spread, but involve very different orders before the average price deteriorates. Compare platforms using the same pair, time and order size. Historic volume alone, doesn't say how much is available now."
+        },
+        {
+          "type": "figure",
+          "src": "/markets/card-art/cripto/09.webp",
+          "alt": "Harpia next to blocks layers, representing supply levels",
+          "caption": "Read the book by layers: quantity at the best price, quantity at the following levels and average price for the whole order."
+        },
+        {
+          "type": "paragraph",
+          "text": "Liquidity is local: if a pair of BTC/USD is moving on one platform, this does not mean that BTC/BRL has a comparable depth in another. The currency in which you intend to finish the transaction is part of the problem. Selling BTC for a token that accompanies the dollar and then exchanging that token for real are two transactions, each subject to spread, depth, rates and deadlines. The additional conversion can worsen the result even when the first order seems cheap. If the destination is a real account, compare the net value that comes in it, not just the cost of the first transaction."
+        },
+        {
+          "type": "paragraph",
+          "text": "Instead of comparing the daily volume, observe four records at the same time: best bid, best ask, amount accumulated to the price you accept and difference between the estimated average price and reference. Repeat in different hours and days to find out if the normal output depends on a specific period. Do this without confusing orders displayed with firm commitment: negotiations from other participants and cancellations can change the book before your order arrives."
+        },
+        {
+          "type": "paragraph",
+          "text": "Imagine a best bid of US$59,950 and a best ask of US$60,050. The spread is US$100, or about 0.17% of the US$60,000 midpoint. Buying 0.1 BTC immediately costs US$6,005. Selling it immediately afterwards returns US$5,995, assuming the same quotes and enough depth. The US$10 difference exists even without a move in the midpoint and before fees or slippage beyond the best quotes. It may not appear as a separate charge on a statement."
+        },
+        {
+          "type": "heading",
+          "id": "execucao",
+          "level": 2,
+          "text": "2. From the quoted price to the actual fill"
+        },
+        {
+          "type": "paragraph",
+          "text": "A market order seeks execution against the available offers. A limit order of sale defines a minimum price, but can run in part or not execute. Slippage is the difference between the reference price and the price obtained. Some separately the platform rates and, if you need to extract or convert the result, consider the cost and the deadline of this stage."
+        },
+        {
+          "type": "scene",
+          "kind": "cards",
+          "title": "Same Bitcoin, two different order books",
+          "summary": "Illustration: sell 1 BTC at market. The best bid is US$60,000 in both scenarios. Figures exclude fees.",
+          "states": [
+            {
+              "label": "Deep order book",
+              "description": "Buyers are available for the entire 1 BTC at the best bid, if the book holds until execution.",
+              "items": [
+                {
+                  "label": "Quantity at best bid",
+                  "value": "1 BTC at US$60,000"
+                },
+                {
+                  "label": "Average fill price",
+                  "value": "US$60,000 per BTC"
+                },
+                {
+                  "label": "Difference from best bid",
+                  "value": "US$0"
+                }
+              ]
+            },
+            {
+              "label": "Shallow order book",
+              "description": "Only 0.25 BTC finds a buyer at US$60,000. The remaining 0.75 BTC sells at US$59,600 if that bid is still available.",
+              "items": [
+                {
+                  "label": "Quantity at best bid",
+                  "value": "0.25 BTC at US$60,000"
+                },
+                {
+                  "label": "Average fill price",
+                  "value": "US$59,700 per BTC"
+                },
+                {
+                  "label": "Difference from best bid",
+                  "value": "US$300 lower (0.5%)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The shallow order book costs US$300 compared with selling the full amount at the best displayed bid. A hypothetical fee of 0.20% on the US$59,700 actually traded is another US$119.40. Net proceeds are US$59,580.60, or US$419.40 below the initial reference. Fee schedules, collection methods and volume tiers vary. Compare the total cost in one currency."
+        },
+        {
+          "type": "table",
+          "caption": "What every type of order controls",
+          "headers": [
+            "Type of Order",
+            "What you can define",
+            "What remains uncertain"
+          ],
+          "rows": [
+            [
+              "The market",
+              "The amount or value to be traded according to the platform",
+              "The average price if the book changes or if the best offer is small"
+            ],
+            [
+              "limited",
+              "Maximum purchase price or minimum sale price",
+              "When and in what amount the order will be executed"
+            ],
+            [
+              "Stop the market",
+              "The price of the shooting is available",
+              "Execution after the shooting"
+            ],
+            [
+              "Limited stop",
+              "Disappearance and price limit, when available",
+              "Execution after the shooting if the price exceeds the limit"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "If a stop order is shot at $58,000 and the best purchaser available is $57,400, the execution can start in this offer or another available. A limited stop can prevent a sale below the limit but leave the investor with the position during a fall. It is worth confirming what price activates the stop, what happens if the trading is stopped and if the order is valid during the entire session available on the platform."
+        },
+        {
+          "type": "paragraph",
+          "text": "Dividing the order can reduce the amount you require at once, but does not guarantee a better price. A market that falls during execution can make the last part more expensive to liquidate, and the platform can apply minimum fees or different conditions per order. If there is a time in which money needs to be available, include the execution time, conversion and withdrawal on the plan. The cheapest method with unlimited time may not serve for a debt with expiry tomorrow."
+        },
+        {
+          "type": "heading",
+          "id": "custodia",
+          "level": 2,
+          "text": "3. Custody: who can move the assets?"
+        },
+        {
+          "type": "paragraph",
+          "text": "In third-party custody, the provider controls the keys: evaluates the rules of withdrawal, asset segregation and what happens in case of interruption or insolvency. In self- custody, the investor controls the keys and assumes responsibility for recovery and security. No option eliminates risk. One way to test the process is to transfer a small amount, confirm the network and address and confirm if the movement has been completed. Never reveal the private key or the recovery phrase."
+        },
+        {
+          "type": "figure",
+          "src": "/markets/card-art/cripto/02.webp",
+          "alt": "The formiga inspects the elos between blocks with a lupa",
+          "caption": "Transfer has three check points: address, network and receipt confirmation."
+        },
+        {
+          "type": "paragraph",
+          "text": "A portfolio keeps or manages access to the keys that allow to authorize movements; the balance is recorded on the network. The recovery phrase of a compatible portfolio can return access to the keys in case of loss of the device, but it can also allow another person to control the funds if exposed. The investment and the device are different things: buying a equipment does not solve, by itself, the recovery guard or continuity in case of failure."
+        },
+        {
+          "type": "paragraph",
+          "text": "Distinguishing ownership, custody and execution avoids a common confusion. A broker can concentrate the trading and keep the assets with another custody; a self- custody portfolio can save the keys but does not provide market or banking. Ask who operates each stage, who responds for a unavailability and how you identify that the movement has been completed. The idea that two different services are replaced must be demonstrated with these flows, not presumed."
+        },
+        {
+          "type": "paragraph",
+          "text": "When comparing providers, look according to the legal ownership of the assets, the withdrawal limits, the possibility of use of the customer’s assets and the treatment provided in case of insolvency. A reservation statement, in isolation, does not answer all of these questions: see assets is not enough to know all the liabilities of the provider, its guarantees to third parties or the deadlines of return. The protections and procedures may vary according to jurisdiction and the contract."
+        },
+        {
+          "type": "paragraph",
+          "text": "Planning also the case where the platform still shows the balance but blocks the transfer for security review. An alternative is only useful if it is already accessible and there is moving balance in it; having registered elsewhere does not transfer the asset caught in the first. Save the record of date, amount, fees and identificator of each transaction, without saving passwords or recovery phrases in this inventory. Check in advance which support contacts are legitimate."
+        },
+        {
+          "type": "heading",
+          "id": "macro-cripto",
+          "level": 2,
+          "text": "4. How a price drop affects your portfolio"
+        },
+        {
+          "type": "paragraph",
+          "text": "In a hypothetical wallet of R$100,000, with R$5,000 in Bitcoin, a 40% drop in that position removes R$2,000, or 2% of the initial total, if the rest remains stable. If the other R$95,000 also fall 10%, the joint loss goes to R$11,500. Compare combined scenarios: correlations change, and the currency effect can also change the return measured in real. The example is not a price projection or a allocation suggestion."
+        },
+        {
+          "type": "paragraph",
+          "text": "If BTC falls from US$60,000 to US$54,000, it is down 10% in dollars. If the dollar rises from R$5.00 to R$5.50 over the same period, the theoretical value of 1 BTC moves from R$300,000 to R$297,000, a decline of 1% before fees or differences between venues. Multiply 0.90 by 1.10 instead of adding the percentage changes. Track the portfolio in the currency of your goals and spending, and record currency exposure separately."
+        },
+        {
+          "type": "paragraph",
+          "text": "Interest, credit conditions and appetite for risk can simultaneously affect Bitcoin, shares and exchange. If the BTC and a technology index fell in the same week, it does not reveal, by itself, the reason or proof that they will always fall together. Harpia compares different windows and checks if the relationship reappears in stressful situations. It also separates a real event from the network from a change in the trading infrastructure: both can move in the quotation, but affect the ability to hold or convert by different paths."
+        },
+        {
+          "type": "paragraph",
+          "text": "Instead of choosing a size for the return promise, start with the loss that the asset can absorb. In this exercise, if the limit of loss attributed to the position is 2% of the portfolio and the shock considered is −40%, dividing 2% by 40% gives an initial weight of 5%, under the hypothesis that the rest remains stable. This result is not a guaranteed limit of loss: tariffs, worse prices, access problems and larger falls can change the end. The account serves to evaluate exposure, not to choose a percentage for other people."
+        },
+        {
+          "type": "heading",
+          "id": "formas-de-exposicao",
+          "level": 2,
+          "text": "5. Compare the investment vehicle before comparing returns"
+        },
+        {
+          "type": "paragraph",
+          "text": "Buying Bitcoin at the sight, using a stock marketed product that follows the price and trading a derivative are different ways to get exposure. The first case requires to decide who controls the keys and where to go in cash. A listed product can transfer the custody to a professional structure but adds administrative rate, trading rules and possible differences between the price of the product and the value of the asset. The liquidity of the product also depends on your own market and time, not only on the Bitcoin trading."
+        },
+        {
+          "type": "paragraph",
+          "text": "In a margin derivative, the value deposited as a guarantee is not necessarily the value exposed to the market. If a $5,000 hypothetical position uses $1,000 margin, a 10% fall generates a loss of $500, equivalent to half of the initial margin, before costs. The contract may require more guarantees or close the position before the investor can act. Check whether the instrument has a output, periodic funding payments or liquidation mechanisms: they are not points equivalent to the simple purchase of the asset."
+        },
+        {
+          "type": "paragraph",
+          "text": "Think of a simple personal comparison table: direct asset or vehicle, time and output destination, who holds, permanent costs, liquidation risk and available documentation. If a price difference cannot be explained by the book, check if you have compared the same asset, currency, time and modality. A contract with expiry, a product listed and the BTC at the sight may present different prices without one of them being necessarily wrong."
+        },
+        {
+          "type": "heading",
+          "id": "rotina",
+          "level": 2,
+          "text": "6. What to record before making a decision"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Formig: Identify if any nearby account depends on that money, and separate the emergency investment reserve subject to oscillations.",
+            "Wolf: Simulate the output with the real size of the position and note average price, rates and the worst deviation you can tolerate.",
+            "Harpia: map platform dependencies, custody, exchange and withdrawal time; review the plan when one of them changes."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "When you close the transaction, record the difference between the reference price, the average price executed and the net value available for use. If you miss a part, find out if you were pending in the book, in transit on the network or retained in the bank output. Compare the calculated loss in the portfolio test with the impact that actually occurred and note what chances failed. This gives the next decision a better measure than “successed or fell”: shows in which stage you managed or didn’t turn the position into cash."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Investor.gov (SEC): the foundations of the custody of cryptocurrencies",
+          "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/crypto-asset-custody-basics-retail-investors-investor-bulletin-0"
+        },
+        {
+          "label": "Coinbase: the order book",
+          "url": "https://www.coinbase.com/en-br/learn/advanced-trading/what-is-an-order-book"
+        },
+        {
+          "label": "Coinbase: Difference Between Expected Price and Execution Price",
+          "url": "https://help.coinbase.com/en/coinbase/trading-and-funding/advanced-trade/slippage"
+        },
+        {
+          "label": "Investor.gov (SEC): products traded on stock exhibition with Bitcoin and Ether",
+          "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/ETPBulletinSeptember2024"
+        },
+        {
+          "label": "Coinbase: Differences between market orders, limited and stop limited",
+          "url": "https://www.coinbase.com/en-br/learn/advanced-trading/order-types"
+        }
+      ],
+      "faq": [
+        {
+          "question": "Can I get out at any time just because Bitcoin trades around the clock?",
+          "answer": "Trading, network transfers, currency conversion and banking are separate steps, with different delays, limits and possible interruptions."
+        },
+        {
+          "question": "Does a limit order eliminate execution risk?",
+          "answer": "It limits the price you accept, but does not guarantee a fill. It may remain open, fill partially or never execute."
+        },
+        {
+          "question": "Does Bitcoin replace an emergency fund?",
+          "answer": "They serve different purposes. An emergency fund prioritizes quick access and stability in the currency of your expenses. Bitcoin volatility, fees and withdrawal times are separate considerations."
+        },
+        {
+          "question": "How do I tell spread, slippage and fees apart?",
+          "answer": "The spread is the difference between the best bid and ask. Slippage compares a fill with a reference set before the order. A fee is an explicit charge. State your reference to avoid counting the same effect twice."
+        },
+        {
+          "question": "Why can BTC/BRL and BTC/USD tell different stories?",
+          "answer": "The price in reais reflects both Bitcoin’s dollar price and USD/BRL. In addition, each pair has its own order book. Compare quotes at the same time and separate currency effects, venue differences and conversion costs."
+        },
+        {
+          "question": "Who is responsible for access if I use self-custody?",
+          "answer": "You are responsible for safekeeping and recovery. Never share the recovery phrase, even with someone claiming to be support."
+        }
+      ]
+    },
+    {
+      "slug": "ciclos-economicos-varejo",
+      "locale": "en",
+      "translationKey": "economic-cycles-retail",
+      "status": "published",
+      "title": "Why retail investors need to understand economic cycles",
+      "subtitle": "How economic activity, credit and inflation affect household budgets and portfolios",
+      "description": "Learn to distinguish the phases of an economic cycle and test how a household budget holds up if income falls.",
+      "category": "risk",
+      "author": "Varejo Investidor Research",
+      "personaLead": "formiga",
+      "datePublished": "2026-02-26",
+      "dateModified": "2026-12-08",
+      "image": "/banners/artes/formiga-harpia-v2.webp",
+      "imageAlt": "Formiga notes your accounts in front of currency batteries",
+      "imageCaption": "The cycle comes to the daily by the expenses, income and credit costs.",
+      "tags": [
+        "Cycles",
+        "Liquidity",
+        "Risk Management",
+        "by Macro",
+        "Heritage"
+      ],
+      "relatedPosts": [
+        "dolar-juros-e-mercado-global",
+        "etfs-acoes-globais-patrimonio",
+        "bitcoin-liquidez-e-risco"
+      ],
+      "seoTitle": "Why retail investors need to understand economic cycles | Varejo Investidor",
+      "seoDescription": "Learn to distinguish the phases of an economic cycle and test how a household budget holds up if income falls.",
+      "introduction": "A economy can continue to grow as long as credit is tight and families already feel the budget shrinking. Recognizing these differences helps the investor to test their security margin before the scenario changes. The goal is not to guess the next quarter: it is to understand what can reach income, debt and portfolio at the same time.",
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "fases",
+          "level": 2,
+          "text": "Four phases, no fixed timetable"
+        },
+        {
+          "type": "paragraph",
+          "text": "In expansion, production and demand grow. In slowdown, the economy can still grow, but at a lower pace. In contraction, the activity level falls in the observed cuts. In recovery, the activity again advances from a low point, without necessarily recovering the previous level. For example, passing from 100 to 103 and then to 104 is slowing, not sliding."
+        },
+        {
+          "type": "paragraph",
+          "text": "The phases do not come together to all sectors or countries. an exporter can get breath with external demand while funding-dependent stores suffer with expensive credit. It is the concrete exposure of the business that connects the macroeconomic data to the result."
+        },
+        {
+          "type": "figure",
+          "src": "/markets/card-art/acoes/04.webp",
+          "alt": "Forming in front of frameworks that represent different activities and sectors of the economy",
+          "caption": "Look what moves the income of each sector: consumption, credit and external demand do not necessarily evolve together."
+        },
+        {
+          "type": "heading",
+          "id": "ciclos-paralelos",
+          "level": 2,
+          "text": "Why credit and equity cycles can diverge"
+        },
+        {
+          "type": "paragraph",
+          "text": "The activity measures what people and companies produce and buy. Credit responds both to the willingness to borrow as well as to the desire to take the loaned money. As the price of an asset reflects expectations on future results, the cost of waiting for them and the reward required to take risk. Therefore, the stock exchange can react before production, and credit can remain expensive even when a sector begins to recover."
+        },
+        {
+          "type": "paragraph",
+          "text": "Think of a company that sells parceled households. The central bank can reduce the basic rate, but the bank can keep the cost to the consumer high if the inadimplency increases. The company can sell little in the present as its shares rise because the market expected a quarter even worse. Buying more households, expanding credit and reviewing the price of a shares are decisions of different agents, with different deadlines and information."
+        },
+        {
+          "type": "paragraph",
+          "text": "Comparison between countries also requires care. One country may be growing again after a contraction while another slows down from a high level of production. A currency or a action can respond to the difference between the observed situation and the expected situation, and not to the phase label. Before calling a movement of «global», specify the economy, the sector, the period and the indicator used."
+        },
+        {
+          "type": "heading",
+          "id": "indicadores",
+          "level": 2,
+          "text": "What to check before drawing a conclusion"
+        },
+        {
+          "type": "table",
+          "caption": "Three Signs to Compare Through Different Disclosures",
+          "headers": [
+            "Signal",
+            "Where to observe",
+            "Be careful with interpretation"
+          ],
+          "rows": [
+            [
+              "Activity",
+              "Real GDP, production and employment",
+              "Compare equivalent periods; a disclosure can be revised."
+            ],
+            [
+              "Inflation",
+              "IPCA and its components",
+              "A fall in inflation does not mean that prices have fallen."
+            ],
+            [
+              "credit",
+              "Taxes to the recipient, concessions and inadimplency",
+              "The basic rate is not the final rate of the loan."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The IBGE gathers Brazilian indicators; the Central Bank describes how interest, credit, exchange and expectations transmit monetary policy. The OECD publishes a pre-indicator that seeks to signal turn points in relation to the trend; it does not inform the size of the next move."
+        },
+        {
+          "type": "heading",
+          "id": "comparacoes-e-revisoes",
+          "level": 2,
+          "text": "Check the measurement period before reading the headline"
+        },
+        {
+          "type": "paragraph",
+          "text": "The quarterly comparison with seasonal adjustment helps to observe the latest movement without confusing it with recurring patterns, such as holidays or holidays. The comparison with the same quarter of the previous year responds to another question: how much has changed from a similar point of the calendar. The accumulated in four quarters already softenes short movements, but can react slowly to a turn."
+        },
+        {
+          "type": "paragraph",
+          "text": "A simplified example: if an adjusted indicator was 100 a year ago, 104 in the previous quarter and now in 103, the same disclosure shows 3% high in twelve months and approximately 1% falling compared to the previous quarter. The numbers do not contradict; the comparison window is different. If the series is nominal, part of the variation can still come from prices, not from greater production or greater purchasing power."
+        },
+        {
+          "type": "paragraph",
+          "text": "Keep the version released on the date you made the decision. Initial estimates incorporate information still incomplete; reviews can change the intensity or even the sign of a rate. When analyzing an old decision, compare what was known that day with the data revised later. A strategy that only seems to work when you receive, in the past, the review that would arrive months later has not been actually tested in conditions of use."
+        },
+        {
+          "type": "paragraph",
+          "text": "In employment, compare the unemployment rate with the participation in the labour force and with the real income. A lower rate can come from hiring or from fewer people seeking work, and these stories have different implications. It is also worth crossing sales volume with the industry inflation: billing more in current currency is not the same as having sold more units."
+        },
+        {
+          "type": "heading",
+          "id": "choques",
+          "level": 2,
+          "text": "Separate demand shocks, supply shocks and financial stress"
+        },
+        {
+          "type": "paragraph",
+          "text": "In a demand shock, families or companies go to spend less, and production can lose strength. In an supply shock, the restriction arises in the ability to produce or deliver: more expensive energy, a smaller harvest or a logistical route interrupted can raise costs even with weak activity. Since a financial stress can create difficulty to renew debt and maintain turn capital before the problem appears in the final demand."
+        },
+        {
+          "type": "paragraph",
+          "text": "Consider two stores with equal sales. The first purchase goods from local suppliers and receives the majority of the sales at the time; the second depends on imported input and only receives from customers after parceling. A disruption in supply or a exchange devaluation can increase the cost of the second store earlier, while a slowdown of consumption can reach both. Separating the shock channel helps to identify which box will be pressed first."
+        },
+        {
+          "type": "paragraph",
+          "text": "In the diagnosis, look for clues that weaken the dominant hypothesis. If volume sales weaken, but price pressure focuses on energy and transport, maybe the explanation is not warmed demand. If the basic rate falls, but deadlines shorten and the new credit becomes scarce, it is early to conclude that the financial conditions have improved for those who need to refinancing. Treat each hypothesis as a temporary reading, open to new data."
+        },
+        {
+          "type": "heading",
+          "id": "liquidez-comportamento",
+          "level": 2,
+          "text": "Cash-flow test: when an income shock changes the decision"
+        },
+        {
+          "type": "paragraph",
+          "text": "Imagine a family with R$6,000 monthly income, R$4,500 in essential expenses including shares, and R$9,000 in available reservation. If the income falls 30% and the expenses rise R$300, the income passes to R$4,200 before R$4,800 in accounts. The deficit of R$600 per month is different from losing the entire income: without any entrance, the same accounts would consume R$4,800 per month."
+        },
+        {
+          "type": "scene",
+          "kind": "flow",
+          "title": "3D scenario: household income, expenses and balance",
+          "summary": "Compare three hypothetical situations for one household, with no new expense shocks, contributions or interest on savings.",
+          "states": [
+            {
+              "label": "Normal income",
+              "description": "Income exceeds expenses, leaving room to build an emergency fund.",
+              "items": [
+                {
+                  "label": "Monthly income",
+                  "value": "R$6,000"
+                },
+                {
+                  "label": "Monthly expenses",
+                  "value": "R$4,500"
+                },
+                {
+                  "label": "Monthly balance",
+                  "value": "+R$1,500"
+                }
+              ]
+            },
+            {
+              "label": "Lower income",
+              "description": "A monthly deficit of R$600 would drain R$9,000 of savings in 15 months if nothing else changed.",
+              "items": [
+                {
+                  "label": "Monthly income",
+                  "value": "R$4,200"
+                },
+                {
+                  "label": "Monthly expenses",
+                  "value": "R$4,800"
+                },
+                {
+                  "label": "Monthly balance",
+                  "value": "−R$600"
+                }
+              ]
+            },
+            {
+              "label": "Loss of income",
+              "description": "Without new income, the same savings would cover less than two months of expenses.",
+              "items": [
+                {
+                  "label": "Monthly income",
+                  "value": "R$0"
+                },
+                {
+                  "label": "Monthly expenses",
+                  "value": "R$4,800"
+                },
+                {
+                  "label": "Monthly balance",
+                  "value": "−R$4,800"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "persona",
+          "persona": "formiga",
+          "title": "Formiga",
+          "text": "Note essential expenses and parcels, then simulate a partial loss and a total income loss. Compare the two deficits with the cash reserve that you can save within the necessary time."
+        },
+        {
+          "type": "heading",
+          "id": "divida-e-liquidez",
+          "level": 2,
+          "text": "Debt, timing and reserves: where fragility shows up"
+        },
+        {
+          "type": "paragraph",
+          "text": "A reservation should not be assessed only by the balance displayed in the application. Rescue time, liquidation time, possible price losses and availability in unusual days affect how much it reaches the account, and when. Separate this information from the value of the asset: an asset can maintain a significant part of the net asset and yet not pay accounts with expenditure tomorrow."
+        },
+        {
+          "type": "paragraph",
+          "text": "Map the debt by the expiry date and by the contracted rate. In a pre-fixed contract, the already defined share does not automatically increase when market interests rise, although a renewal may cost more. In an indexed or variable rate contract, the effect depends on the index, the form of re-adjustment and the date planned in the contract. Before estimating the impact, identify the rule instead of applying the variation of the basic rate to the whole share."
+        },
+        {
+          "type": "paragraph",
+          "text": "The above cash test presupposes constant expenses after the shock and reserves without income or new contributions. In practice, re-ajustments, possible expenses and irregular revenue change the trajectory. To measure the difference, apply a fictitious single expenses of R$ 2,400 to the reserves of R$ 9,000: exceeds R$ 6,600, which sustain 11 months of deficit of R$ 600, against 15 before the expenses. Simulating the calendar month-moon reveals why two budgets with the same annual average can have different risks."
+        },
+        {
+          "type": "heading",
+          "id": "negocios",
+          "level": 2,
+          "text": "Look at margins and cash, not just sales growth"
+        },
+        {
+          "type": "paragraph",
+          "text": "A business can keep sales despite the slowdown and still lose margin. Imagine a company with monthly sales of R$100,000, variable costs of R$60,000 and fixed operating costs of R$30,000. R$10,000 remains before interest and taxes. If sales fall 10% and variable costs remain 60% of the income, the result falls to R$6,000: a 40% reduction because the fixed expenses did not accompany sales."
+        },
+        {
+          "type": "paragraph",
+          "text": "Cash flow can tell a still different story. the stock purchased before the fall in sales takes money; customers who pay later extend the receipt period. Thus, a business can record accountable profits and face cash shortage. To know if the pressure is passive or structural, observe stocks, deadlines with customers and suppliers, short-term debt and the ability to repay costs without losing volume."
+        },
+        {
+          "type": "paragraph",
+          "text": "The sensitivity depends on the business structure. recurrent revenue does not guarantee protection; customers can cancel or re-deal. index-rejusted prices can protect the nominal income, but not necessarily the margin if wages, energy or financial expenses rise faster. Two companies in the same sector can react opposite because they have different contracts, debts and markets."
+        },
+        {
+          "type": "heading",
+          "id": "patrimonio-longo-prazo",
+          "level": 2,
+          "text": "From the economy to the portfolio"
+        },
+        {
+          "type": "paragraph",
+          "text": "The same shock can reduce corporate revenue, press salaries and incur refinancing. To search for dependence, link the sources of income, the debt that win and portfolio risks. Wages and investments concentrated in the same sector, for example, can suffer together even when there are several assets."
+        },
+        {
+          "type": "persona",
+          "persona": "lobo",
+          "title": "Lobo",
+          "text": "Write the hypothesis, the indicator that would weaken it and the date of the next review. A isolated data can change the interpretation without justifying an immediate change in the portfolio."
+        },
+        {
+          "type": "persona",
+          "persona": "harpia",
+          "title": "Harpia",
+          "text": "Compare where income, companies and investments depend on the same economy or currency. Separate reserve resources for commitments close to those that can cross a bad cycle without forced sale."
+        },
+        {
+          "type": "heading",
+          "id": "roteiro-de-acompanhamento",
+          "level": 2,
+          "text": "A routine for testing scenarios without reacting to every headline"
+        },
+        {
+          "type": "paragraph",
+          "text": "Start with a phrase that can be revised: “Sales lost pace because the consumer credit became more restricted.” Note the period and the cuts. Then, separate what would confirm it from what would weaken it: less concessions and less sales of funded goods would strengthen the reading; new credit in expansion and weak sales concentrated on items in sight would require another explanation."
+        },
+        {
+          "type": "paragraph",
+          "text": "Then turn the hypothesis into a question about your own box. What income would crush first? When you win the nearest bond? Some asset would need to be sold in that week? Choose a few variables that really change the answer. When the new data arrives, record the fact, the inference and the decision in different fields: an interpretation can change without which deadline, reservation or exposure need to change on the same day."
+        },
+        {
+          "type": "paragraph",
+          "text": "Analysis the portfolio for what your positions do together. Income, real estate and stock may seem three security sources, although they depend on the same city, the same sector or the same financing cost. Diversifying can reduce some dependence, but does not eliminate losses, costs or risks of currency and liquidity. The useful question is what commitments would continue to be covered if two sources fail together, not what asset usually rises in past photos."
+        },
+        {
+          "type": "paragraph",
+          "text": "Apply the same process at the right time. A promotion, a easier credit or months of valuation may seem permanent, but the extra income can be variable and the contractual debt usually continues after the change of scenario. Reavalie what the share is committed today and what margin would be left if the income fell. It is easier to review the plan when there are still options than when the next account date already determines the decision."
+        }
+      ],
+      "sources": [
+        {
+          "label": "IBGE: Panel of Indicators",
+          "url": "https://www.ibge.gov.br/indicadores.html"
+        },
+        {
+          "label": "Central Bank of Brazil: the monetary policy transition",
+          "url": "https://www.bcb.gov.br/controleinflacao/transmissaopoliticamonetaria"
+        },
+        {
+          "label": "OECD: Composite Preview Indicator",
+          "url": "https://www.oecd.org/en/data/indicators/composite-leading-indicator-cli.html"
+        }
+      ],
+      "faq": [
+        {
+          "question": "Is slowdown a recession?",
+          "answer": "A recession involves a wider decline in activity, observed in more than one indicator; its date depends on the methodology."
+        },
+        {
+          "question": "Is a reduction in interest confirming recovery?",
+          "answer": "No. Reduction can occur in response to the weakness of the economy. See how credit, activity, employment and inflation behave later."
+        },
+        {
+          "question": "Can I use the same month of reserve of the example?",
+          "answer": "The numbers only show how to calculate the duration in different scenarios. The need depends on the stability of income, expenses and rescue deadlines."
+        }
+      ]
+    },
+    {
+      "slug": "dolar-juros-e-mercado-global",
+      "locale": "en",
+      "translationKey": "dollar-global-markets",
+      "status": "published",
+      "featured": true,
+      "title": "What the dollar reveals about global markets",
+      "subtitle": "How interest-rate expectations, credit and exchange rates affect asset prices",
+      "description": "See how rate expectations and dollar funding affect exchange rates, credit and portfolio returns.",
+      "category": "monetary-policy",
+      "author": "Varejo Investidor Research",
+      "personaLead": "harpia",
+      "datePublished": "2026-02-10",
+      "dateModified": "2026-12-08",
+      "image": "/markets/card-art/forex/05.webp",
+      "imageAlt": "The Harpia mascot with a globe, scales and coins, illustrating foreign exchange and global credit.",
+      "imageCaption": "The exchange connects monetary decisions with credit, trade and portfolio.",
+      "tags": [
+        "by Dollar",
+        "Monetary policy",
+        "Liquidity",
+        "by Fed",
+        "Geopolitical financial"
+      ],
+      "relatedPosts": [
+        "forex-ouro-e-petroleo",
+        "ciclos-economicos-varejo",
+        "etfs-acoes-globais-patrimonio"
+      ],
+      "seoTitle": "What the dollar reveals about global markets | Varejo Investidor",
+      "seoDescription": "See how rate expectations and dollar funding affect exchange rates, credit and portfolio returns.",
+      "introduction": "The dollar can rise on the day the Federal Reserve cuts interest. This happens if the market expected a greater cuts or if investors go to search for cash in dollars. To interpret the movement, compare what has changed in expectations, what happened to the credit and what positions have revenue or debt in the U.S. currency.",
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "liquidez-e-juros",
+          "level": 2,
+          "text": "The current rate and what markets had priced in"
+        },
+        {
+          "type": "paragraph",
+          "text": "The US central bank, the Federal Reserve, defines a range for the short-term basic rate. Market prices incorporate expectations for the coming months and years. If the announced cut was already in the prices, the dollar can respond more to the announcement and future interest trajectory than to the cut itself. In addition, the U.S. rate is only one side of the comparison: it matters what happens with the expected rates in the other country."
+        },
+        {
+          "type": "paragraph",
+          "text": "The duration measures the approximate sensitivity of a share to a change in market revenues. A share with a modified duration of 6 can lose about 6% if the relevant income rises a percentage point before considering other changes. The example is an approximation: it is not a expected loss nor is valid for the same variation of the basic rate."
+        },
+        {
+          "type": "paragraph",
+          "text": "One way to organize the analysis is to record two things before the announcement: what seems precise for the meeting and what the market expects from the next meetings. Imagine that the central bank cuts the rate by 0.25 percentage points in two different meetings. In the first, the market already counted with that cutting and receives the indication that the next will depend on the data. In the second, the expectation was of a cutting of 0.50 points and the statement suggests a break. The observed decision is identical; the combination of surprise and trajectory is not. The reactions can diverg without contradiction."
+        },
+        {
+          "type": "paragraph",
+          "text": "The income of a two-year rate is usually more sensitive to the review of the monetary policy path in a short-term. A ten-year rate includes, among other factors, expectations of inflation and additional remuneration for taking a deadline risk. The income of two and ten years can go in different directions. A explanation that uses only the basic rate loses exactly the information about where the curve has changed."
+        },
+        {
+          "type": "paragraph",
+          "text": "The simplest approach to real interest is to remove the expected inflation from the nominal rate for the same period. A nominal rate of 4% with the expected inflation of 2% suggests about 2% real interest; if the expected inflation rises to 3% without change in the nominal rate, the approximation falls to 1%. Expectations are estimates, no inflation already occurred. Changes in real interest can change the cost of opportunity to keep assets that don't pay interest but do not summarize the behavior of these prices."
+        },
+        {
+          "type": "heading",
+          "id": "indice-dolar",
+          "level": 2,
+          "text": "A broad dollar index is not your local exchange rate"
+        },
+        {
+          "type": "paragraph",
+          "text": "The broad index of the Federal Reserve compares the dollar with a currency basket, using U.S. trade-related weights. It can rise even when your country’s currency is valued against the dollar. For those who will pay a specific expenditure, the rate of the currency pair of that obligation is worth. To understand a global change, it is worth comparing the basket, interest and credit indicators."
+        },
+        {
+          "type": "figure",
+          "src": "/banners/artes/corretora-forex-harpia-v1.webp",
+          "alt": "The Harpia of the Investor Varejo surrounded by symbols of coins and commodities",
+          "caption": "The price of the dollar in a wide basket and the quotation of a single pair respond to different forces."
+        },
+        {
+          "type": "heading",
+          "id": "par-e-cesta",
+          "level": 2,
+          "text": "The same move can tell different stories"
+        },
+        {
+          "type": "paragraph",
+          "text": "A broad index is useful to separate an international movement from another more localized. If the dollar rises against many currencies and the change coincides with a surprise on the U.S. rates, the external hypothesis gains strength. If the broad index becomes stable and only one currency falls quite, it is worth investigating local events, such as unexpected inflation, the central bank's report, the price change of a significant or worse export perceived in public accounts. No of these signals alone, proves the cause."
+        },
+        {
+          "type": "paragraph",
+          "text": "The share unit changes the interpretation. If the USD/BRL pair goes from 5.00 to 5.50, a dollar purchases 10% more real. The real, measured in dollar, goes from US$ 0.20 to around US$0,1818, falls from approximately 9.09%. The percentages are not symmetrical because the denominator changes. When comparing graphs, first define whether you are measured the value of the dollar in local currency or the value of the local currency in dollars."
+        },
+        {
+          "type": "paragraph",
+          "text": "The rate level and the speed of movement also say different things. A relatively stable currency at 5.50 can be compatible with contracts already adjusted to that level. A height from 5.00 to 5.50 in a short time can create cash shortage in companies that have not yet received in dollars or that need to repain stock quickly. In the transfer to prices, consider stocks, competition, delivery time, margin and cost repain ability. A currency variation does not automatically see the same variation in the store price."
+        },
+        {
+          "type": "heading",
+          "id": "credito-em-dolar",
+          "level": 2,
+          "text": "A fixed principal can still mean a changing local debt cost"
+        },
+        {
+          "type": "paragraph",
+          "text": "A company earns revenue in local currency and owes US$100,000. If the dollar rises from 5.00 to 5.50 units of local currency, the obligation rises from 500,000 to 550,000 units before interest and without a hedge. Dollar revenue can partly offset this change, but the amounts and dates must match: next year’s revenue cannot settle a debt due tomorrow."
+        },
+        {
+          "type": "scene",
+          "kind": "flow",
+          "title": "3D scenario: how the exchange rate affects cash needs",
+          "summary": "Compare two exchange rates for the same hypothetical dollar debt.",
+          "states": [
+            {
+              "label": "Initial exchange rate",
+              "description": "At 5.00 units per dollar, the debt equals 500,000 units of local currency.",
+              "items": [
+                {
+                  "label": "Principal",
+                  "value": "US$100,000"
+                },
+                {
+                  "label": "Exchange rate",
+                  "value": "5.00 per dollar"
+                },
+                {
+                  "label": "Local equivalent",
+                  "value": "500,000"
+                }
+              ]
+            },
+            {
+              "label": "Stronger dollar",
+              "description": "The dollar balance is unchanged. The company needs 50,000 additional units of local currency before interest or any hedge.",
+              "items": [
+                {
+                  "label": "Principal",
+                  "value": "US$100,000"
+                },
+                {
+                  "label": "Exchange rate",
+                  "value": "5.50 per dollar"
+                },
+                {
+                  "label": "Local equivalent",
+                  "value": "550,000 (+10%)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The risk does not end when the company compares its assets and liabilities in the same currency. A exporter can project US$200,000 in revenue for within six months and debt US$100,000 in 30 days. In the total of the semester there is more income than debt, but the cash first needs to cross the expenditure. See how much of the income is contracted, what risk of delay, if there is an immediate balance available and how much it costs to renew the debt in the period. Similar net flows can produce very different risks depending on the order of payments."
+        },
+        {
+          "type": "paragraph",
+          "text": "There are at least three prices that are worth seeing separately: the exchange at sight, the funding reference rate and the interest difference charged by the recipient in relation to that reference. Even if the main debt in dollar does not change, the total cost in local currency can rise by exchange devaluation, by the high reference rate, by worse in credit perception or by a combination of three. If the bond already has a fixed rate, new references do not change the contracted coupon, but may change the refinancing cost when it wins."
+        },
+        {
+          "type": "paragraph",
+          "text": "The BIS accompanies foreign currency credit for receivers outside the issuer jurisdiction through its global liquidity indicators. This measure is different from a trading liquidity, which relates to the possibility of buying or selling without moving much the price. More credit in dollars does not mean that every market has intradiary depth; little volume in a specific time also does not prove a lack of global financing. They are scales and different questions."
+        },
+        {
+          "type": "heading",
+          "id": "mercado-e-financiamento",
+          "level": 2,
+          "text": "When demand for cash matters more than interest-rate expectations"
+        },
+        {
+          "type": "paragraph",
+          "text": "In a stress phase, investors and companies can increase the demand for dollars to settle debt, cover margins or reduce positions. This can happen as the expectation of U.S. interests fall, for example because of fear of slowing. Noting only the apparent contradiction between interests and dollar loses the role of bonds: whoever needs to pay in dollars can buy it regardless of his own opinion about the U.S. economy."
+        },
+        {
+          "type": "paragraph",
+          "text": "The analysis can start with four observations. See if the dollar strengthens broadly or only in specific pairs. Compare the movement with the public securities income in more than one period. Check if the additional remuneration required in private credit has expanded. Finally, see if the signals appear at the same time or if the time of comparison changes the history. A day's correlation is a track; it's not an estimate of what would happen without the shock."
+        },
+        {
+          "type": "paragraph",
+          "text": "One year is to compare two chances to the same high in the dollar index. In the first, the expected interest rises after stronger American data and private credit remains relatively stable. In the second, the reference rates fall but credit spreads rise and there is demand for liquidity. The first description is more compatible with a interest review; the second, with increased risk aversion. In real cases, the mechanisms can coexist. Indicate which observations support the conclusion and which still lack."
+        },
+        {
+          "type": "table",
+          "caption": "Opportunities to investigate, not predictive rules",
+          "headers": [
+            "The Opportunity",
+            "Traces to be observed",
+            "What to check before completing"
+          ],
+          "rows": [
+            [
+              "Interest Surprise in the US",
+              "Short-term revenue rises and the dollar strengthens after the announcement.",
+              "The movement exceeds what was expected and appears in several pairs?"
+            ],
+            [
+              "Stress in credit",
+              "The difference in income between private debt and equivalent public bonds is greater.",
+              "Are there signs of cash demand and financial difficulties?"
+            ],
+            [
+              "Specific factors of a country",
+              "The local currency loses value while the wide basket changes little.",
+              "Is the movement coincides with the local event? other comparable coins did the same?"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "id": "implicacoes-patrimonio",
+          "level": 2,
+          "text": "Asset returns and the exchange-rate effect"
+        },
+        {
+          "type": "paragraph",
+          "text": "Imagine an asset that falls 8% in the dollar while the dollar rises 10% against your currency. The converted return is calculated by multiplying the factors: 0.92 × 1.10 − 1 = 1.2%, before costs and taxes. Summarizing −8% and 10% would give 2%, a wrong result. If the position has currency hedge, the currency effect may be different."
+        },
+        {
+          "type": "paragraph",
+          "text": "In the entire portfolio, the effect depends on the initial weight of each position. Suppose 40% in external assets that make 1.2% converted and 60% in local assets that lose 3% in the same period. Without contributions or rebalans, the external part contributes with 0.48 percentage points and the local part with −1.80 points, summing −1.32% for the portfolio. The example treats all assets of each group as if they had the same return, only to show how the contribution differs from the individual return."
+        },
+        {
+          "type": "paragraph",
+          "text": "There is exchange exposure to the extent where the extract does not show foreign currency. A transaction traded in local currency can represent a company with a good part of the income in dollars or with relevant external debt. On the other hand, buying a share traded in another currency does not determine, by itself, which currencies govern the result of the fund. What matters is the set of assets and liabilities, the currencies of the flows and the existence of protection. Differentiating currency traded, reference currency and economic risk avoids counting the same exposure twice."
+        },
+        {
+          "type": "paragraph",
+          "text": "Protection also has a deadline and cost, and can be partial. Covering 50% of an estimated expenditure reduces the exchange impact on the covered share in the contract conditions. It does not eliminate the risk of the remaining party nor guarantees that the covered value will remain appropriate if the expenditure becomes greater, lower or delayed. To analyze a product, read the document that explains the purpose of protection, the frequency of adjustments and which coins are covered. The result may be different from a position without protection even when the source asset is equal."
+        },
+        {
+          "type": "heading",
+          "id": "despesas-e-horizontes",
+          "level": 2,
+          "text": "Money has a deadline and a spending currency"
+        },
+        {
+          "type": "paragraph",
+          "text": "A family with real income and university monthly in dollars needs to look to the exchange with a different question than who invests for decades. For the family, the value in dollars and the output are known; the point to measure is how much real cash can be needed if the exchange varies. For those who have a long-term position, beyond the exchange, import the performance of the assets, the costs and the real horizon of use. Treating the two needs as a single bet on the direction of the dollar makes planning difficult."
+        },
+        {
+          "type": "paragraph",
+          "text": "Build a spreadsheet to test sensitivity, not forecast the rate. For a future US$2,000 expense, try R$4.75, R$5.00 and R$5.50 per dollar. That implies gross costs of R$9,500, R$10,000 and R$11,000. If disposable income in reais cannot cover the most expensive case, the test demonstrates the sensitivity of the obligation; it does not suggest the exchange rate will reach R$5.50. Compare actual conversion costs and when the money must be available."
+        },
+        {
+          "type": "paragraph",
+          "text": "In risk analysis, a small difference is important: having exposure to the dollar and depend on the dollar are different situations. A person may have a part of the portfolio exposed without having to use the resources in the short term. A company with a local currency payment sheet and a relevant share of debt in the dollar can depend on the relationship between price and deadline. List commitments before making a return projection. It is easier to define what risks need follow when you know what expenses each cash source should meet."
+        },
+        {
+          "type": "heading",
+          "id": "dados-e-limites",
+          "level": 2,
+          "text": "Build an analysis you can revisit"
+        },
+        {
+          "type": "paragraph",
+          "text": "If the dollar index uses closure at a given time and the local pair uses another reference, a news between these two samples may produce an artificial difference. Record the source, date, time and whether the data are of closure, average or intradiary quotation. When comparing a published value with a market series, leave explicit the moment to which each observation refers."
+        },
+        {
+          "type": "paragraph",
+          "text": "The diagnosis may be that the exposure to the dollar amortisates part of a fall in the local currency in that scenario. The decision also depends on liquidity, cost, target and loss tolerance, and does not automatically arise from that diagnosis. Defines what would change the hypothesis: for example, a fall of market rates accompanied by improvement in credit can weaken a narrative of stress, even if the dollar delays to react."
+        },
+        {
+          "type": "paragraph",
+          "text": "Finally, write the analysis in three phrases that can be confronted with the data: the observed fact, the hypothesis and what would refute it. Example: the dollar rose in the basket and the local pair; the US interest repairing seems to contribute; a short reversion of income without reversion of the dollar would require a look at credit or local factors. This record turns a generic opinion into something that can be updated with the next information."
+        },
+        {
+          "type": "heading",
+          "id": "roteiro-leitura",
+          "level": 2,
+          "text": "What to check before drawing a conclusion"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Compare the central bank ad with what the market expected, and not just with the previous decision.",
+            "Check if the movement appears on the wide index and the pair that affects your position.",
+            "Identify which currency are revenue, bonds and cash, and compare the deadlines.",
+            "Separate the change of the asset price from the currency effect on the converted return."
+          ]
+        },
+        {
+          "type": "persona",
+          "persona": "harpia",
+          "title": "Read the Harp",
+          "text": "What positions would depend on the same factor if the dollar rose and the credit was more expensive at the same time?This question reveals concentrations that don’t appear looking only at the name of each asset."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Federal Reserve – currency and monetary policy",
+          "url": "https://www.federalreserve.gov/faqs/economy_12763.htm"
+        },
+        {
+          "label": "Federal Reserve of St. Louis – USD (FRED)",
+          "url": "https://fred.stlouisfed.org/series/DTWEXBGS"
+        },
+        {
+          "label": "BIS – Global Liquidity Indicators",
+          "url": "https://www.bis.org/statistics/gli.htm"
+        }
+      ],
+      "faq": [
+        {
+          "question": "Does the dollar always rise when the Fed increases interest rates?",
+          "answer": "The move depends on the surprise with regard to what was already in prices, the expected interest in other countries and the willingness of investors to take risk."
+        },
+        {
+          "question": "Can I use the broad index to calculate the value of a spending?",
+          "answer": "The conversion uses the actual quotation of the currency pair of expenditure, as well as the tariffs or other applicable costs."
+        },
+        {
+          "question": "Does a dollar asset always preserve purchasing power?",
+          "answer": "The result depends on the price of the asset, exchange, costs and inflation in the currency you intend to spend on."
+        },
+        {
+          "question": "What is the difference between credit spread and exchange spread?",
+          "answer": "The credit spread is the difference in income compared to a comparable reference. The exchange spread, when trading, can be the difference between purchase and sale prices. The two can increase in stress, but measure different things."
+        },
+        {
+          "question": "Why can the dollar rise if the U.S. income falls?",
+          "answer": "Because cash demand and risk reduction can weigh more at that time than the interest difference. Compare the credit, the currency basket and the time of change before attributing the cause."
+        }
+      ]
+    },
+    {
+      "slug": "etfs-acoes-globais-patrimonio",
+      "locale": "en",
+      "translationKey": "etfs-global-wealth",
+      "status": "published",
+      "title": "Building wealth with ETFs and global stocks",
+      "subtitle": "How to combine a global core, individual holdings and currency exposure",
+      "description": "Learn how to identify overlapping holdings, measure the effect of exchange rates and set rules for rebalancing a global portfolio.",
+      "category": "wealth",
+      "author": "Varejo Investidor Research",
+      "personaLead": "formiga",
+      "datePublished": "2026-03-08",
+      "dateModified": "2026-12-08",
+      "image": "/mercados/editorial/etfs-v1.webp",
+      "imageAlt": "Harpia in Xylogravura observes two global asset cages",
+      "imageCaption": "The composition of the baskets reveals whether there are different risk sources or only two vehicles for the same assets.",
+      "tags": [
+        "The ETFs",
+        "International actions",
+        "Diversification",
+        "Heritage",
+        "The currency"
+      ],
+      "relatedPosts": [
+        "dolar-juros-e-mercado-global",
+        "ciclos-economicos-varejo",
+        "forex-ouro-e-petroleo"
+      ],
+      "seoTitle": "Building wealth with ETFs and global stocks | Varejo Investidor",
+      "seoDescription": "Learn how to identify overlapping holdings, measure the effect of exchange rates and set rules for rebalancing a global portfolio.",
+      "introduction": "A portfolio may have several tickers and remain dependent on a few companies, a sector or a currency. Before you choose an ETF or a foreign stock, set the function of each position and check what changes in the entire portfolio. The following numbers are hypothetical and serve to understand the method.",
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "etfs-papel",
+          "level": 2,
+          "text": "1. What role does an ETF play in the portfolio?"
+        },
+        {
+          "type": "paragraph",
+          "text": "A ETF is a fund whose quotas are traded on a stock. Many follow indices, but the index can cover several countries or focus on one sector. A broad ETF can form the core of the portfolio; a individual action or a thematic ETF can add a specific exposure, provided that it has a weight limit. Liquidity for short-term expenditure plays another role."
+        },
+        {
+          "type": "persona",
+          "persona": "formiga",
+          "title": "The formiga",
+          "text": "Before the first contribution, separate the money from the nearest expenses of the capital that can remain invested for longer."
+        },
+        {
+          "type": "paragraph",
+          "text": "Think of three buckets with different time horizons. A household that needs R$18,000 in six months cannot treat that commitment as a 15-year goal. Separating near-term needs reduces the risk of having to sell stocks in a downturn. Only after estimating how much capital can absorb losses should it decide the split between a global core and individual positions. If household income also depends on the same sector as the shares it buys, that concentration already exists outside the portfolio."
+        },
+        {
+          "type": "paragraph",
+          "text": "The index is a set of rules: which companies enter, how the weights are defined and when the composition is reviewed. In an index weighed by market value, the biggest companies tend to weigh more. A index of equal weights reduces this effect among the constituents, but may require more negotiations to keep the rule. A index that covers only developed markets is not exposed to emerging markets only because it takes the global word in the name. Read the methodology before you conclude that two funds perform the same function."
+        },
+        {
+          "type": "table",
+          "caption": "What each position needs to resolve",
+          "headers": [
+            "The layer",
+            "Function",
+            "Risk to watch"
+          ],
+          "rows": [
+            [
+              "Liquidity for Commitments",
+              "Pay for predictable expenses without selling volatile assets",
+              "Difference between time and currency of expenditure"
+            ],
+            [
+              "Global shareholders",
+              "Distributing exposure to companies and markets",
+              "Index concentration in few countries or groups"
+            ],
+            [
+              "Satellite Positions",
+              "Increasing intentional exposure to a thesis",
+              "Overload, specific loss and maintenance costs"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "id": "sobreposicao",
+          "level": 2,
+          "text": "2. How much diversification do you really have?"
+        },
+        {
+          "type": "paragraph",
+          "text": "If the global ETF occupies 80% of the portfolio and the Alfa company is worth 5% of it, Alfa already represents 4% of the portfolio. If the remaining 20% are the shares of the Alfa itself, the total exposure is 24%."
+        },
+        {
+          "type": "scene",
+          "kind": "balance",
+          "title": "3D map: the hidden weight of a company",
+          "summary": "Compare a portfolio consisting only of the global ETF with another that adds the Alfa share.",
+          "states": [
+            {
+              "label": "The Global ETF",
+              "description": "With 100% ETF, Alfa represents 5% of the portfolio.",
+              "items": [
+                {
+                  "label": "The Alpha via ETF",
+                  "value": "5%",
+                  "weight": 5
+                },
+                {
+                  "label": "Other companies",
+                  "value": "95%",
+                  "weight": 95
+                }
+              ]
+            },
+            {
+              "label": "ETF and Alpha Action",
+              "description": "Alpha sums 4% for ETF and 20% for direct share: 24% in total.",
+              "items": [
+                {
+                  "label": "The Alpha via ETF",
+                  "value": "4%",
+                  "weight": 4
+                },
+                {
+                  "label": "The Direct Alpha",
+                  "value": "20%",
+                  "weight": 20
+                },
+                {
+                  "label": "Other companies",
+                  "value": "76%",
+                  "weight": 76
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Apply the same reasoning to the industry, the country and the economic group. In another fictional example, R$60,000 are on an ETF with 25% in technology and R$40,000 on an integrally technological sector background. It is R$15,000 technology within the first vehicle and R$40,000 within the second, or 55% of the portfolio. Separate the products by broker does not change that account. Check also the date of the positions file: measuring today with the composition of months ago can hide changes in index and weight."
+        },
+        {
+          "type": "paragraph",
+          "text": "The company that appears more than once may have classes of shares or revenue traded on different shares. Add these positions by the issuer to assess concentration. Then separate two maps: the home of the companies and the economic origin of the revenue, when the reports disclose that opening. A company listed in the United States can sell in many countries; a portfolio of companies from several countries may depend on the same chain of semiconductors or the same final customer. No one of these maps replaces the other."
+        },
+        {
+          "type": "heading",
+          "id": "acoes-globais",
+          "level": 2,
+          "text": "3. What happens when exchange rates move?"
+        },
+        {
+          "type": "paragraph",
+          "text": "If an investment rises 10% in dollars and the dollar falls 8% in real, the gross return in real is 1.10 × 0.92 − 1 = 1.2%. This considers the conversion at the beginning and end, without costs or taxes. The currency used to trade a share does not reveal, by itself, all the exchange exposure: investigate the fund assets and the existence of hedge, or currency hedge."
+        },
+        {
+          "type": "paragraph",
+          "text": "Keep three columns on the table: the currency in which the share is traded, the reference currency of the fund report and the currencies or markets to which the assets expos the portfolio. A ETF traded in real can follow a foreign index without neutralizing the exchange. A ETF traded in dollars can hold shares with economic outcomes in iens, euros or other currencies. Knowing the share currency is indispensable to make the return account in the currency of your spending, but it is not enough to identify where the risk comes from."
+        },
+        {
+          "type": "paragraph",
+          "text": "Assume R$10,000 is converted at R$5.00 per dollar, giving US$2,000. After a 10% gain, the investment is worth US$2,200. At R$4.60 per dollar, it converts back to R$10,120; at R$5.40 per dollar, it converts to R$11,880. Both scenarios have the same asset and dollar return. The second change applies to an amount already altered by the first, so multiply the returns instead of adding them."
+        },
+        {
+          "type": "paragraph",
+          "text": "A class with currency hedge can reduce part of the exposure that the policy proposes to cover, but does not protect against the fall of shares. Explore which currency it tries to protect, whether the protection is integral or partial, how often it is adjusted and how much it costs. If the goal is to pay a future expenditure in another currency, compare the exposure with that obligation, not only with the balance converted into real in the application."
+        },
+        {
+          "type": "heading",
+          "id": "custos-e-execucao",
+          "level": 2,
+          "text": "4. Fees, market price and net asset value"
+        },
+        {
+          "type": "paragraph",
+          "text": "The share value per share is the share of the fund's net assets attributed to each share. The stock price may be above or below that value. Before comparing products, read the prospectus and check the recurrent rate, the spread between purchase and sale, the exchange costs and the return difference between the fund and its index. For individual shares, also examine income by region, margins and debt."
+        },
+        {
+          "type": "figure",
+          "src": "/markets/card-art/etfs/07.webp",
+          "alt": "Wolf weighs different asset groups in a balance",
+          "caption": "Rebalancing returns each position to the role set for it, without depending on a market forecast."
+        },
+        {
+          "type": "paragraph",
+          "text": "The fund fee recurs, reducing the value of each share over time. The spread is the difference between the best available bid and ask when an order is executed. A hypothetical bid of R$99.90 and ask of R$100.10 produce a spread of R$0.20, or 0.20% of the R$100.00 midpoint. Buying at the ask and immediately selling at the bid costs R$0.20 per share before other charges, assuming enough quantity and the same prices. A large order can trade at different prices."
+        },
+        {
+          "type": "paragraph",
+          "text": "The return difference in relation to the index should be measured in the same period, in the same currency and with the same treatment of dividends. If the total return index delivered 10.0% and the share on the same base delivered 9.6%, the difference was 0.4 percentage points in favor of the index. Taxes, cash, sampling, income tax and fund transactions can contribute. Since the follow-up error measures how much the return difference oscillates over time. A fund can systematically fall below the index for its costs and still monitor its behavior regularly."
+        },
+        {
+          "type": "heading",
+          "id": "criacoes-resgates",
+          "level": 2,
+          "text": "5. Why can an ETF trade above or below net asset value?"
+        },
+        {
+          "type": "paragraph",
+          "text": "The retail investor usually trades existing quotas on the stock exchange. The creation or rescue of large lots in transactions with the fund follows its own rules. When these mechanisms work and price difference compense costs, market participants can trade the quotas and assets of the basket, helping to approach the market price to the value of the assets. The adjustment is not automatic nor guaranteed: the basket can be expensive to trade, closed in another zone or with unreasonable prices."
+        },
+        {
+          "type": "paragraph",
+          "text": "If the share is R$102 and the last announced asset value is R$100, the apparent prize is 2%. If the underlying assets have already valued while the reference value has not yet been updated, part or all the deviation may be of time, and not of excess price. See the schedules, the methodology of the information value and the depth of the book. The volume traded on the screen is a track, not a complete liquidity measure: they also import the basket markets and the availability of counterparts."
+        },
+        {
+          "type": "heading",
+          "id": "selecao-veiculos",
+          "level": 2,
+          "text": "6. Why similar ETFs can produce different results"
+        },
+        {
+          "type": "paragraph",
+          "text": "To choose between two vehicles following a similar index, compare the list of positions and the replication method. The complete replication seeks to keep all the constituents; the sample uses a set that seeks to reproduce the index behavior. When the prospectus provides derivatives to obtain exposure, read how the counterpart is treated, the guarantees and the applicable limits. Also check if the fund distributes or accumulates revenues, the periodicity and the possibility of reinvestment. These details import more than small differences in the product name."
+        },
+        {
+          "type": "paragraph",
+          "text": "Test costs against your contribution schedule. A hypothetical fixed fee of R$20 costs 4% of a R$500 contribution and 0.4% of a R$5,000 contribution, before spreads and currency conversion. Combining contributions can reduce the relative fee but means some of the money stays uninvested longer. Compare those up-front costs with recurring costs, including any custody, remittance and reinvestment expenses. Tax treatment varies by fund domicile, account type and tax residence."
+        },
+        {
+          "type": "paragraph",
+          "text": "An individual action allows to examine demonstrations and build a own thesis, but adds risks that a broad index distributes: dependence on a line of income, debt refinancing, governance and company assessment. If the hypothesis is the growth of income, follow if the margins and cash flow confirm the thesis. To measure the weight, imagine a 40% fall in a position that represents 10% of the portfolio: isolated, it would reduce the total value by 4%, before considering changes in the other positions."
+        },
+        {
+          "type": "heading",
+          "id": "rebalanceamento",
+          "level": 2,
+          "text": "7. Rebalance by rule, not by forecast"
+        },
+        {
+          "type": "paragraph",
+          "text": "Suppose a R$100,000 portfolio has R$77,000 in the core and R$23,000 in satellite holdings. Assuming stable prices, a R$10,000 contribution to satellites takes the portfolio to R$110,000, with R$77,000 in the core and R$33,000 in satellites: exactly 70% and 30%. A R$5,000 contribution would bring the core to about 73.3%, inside the range but not back to target. Decide whether to target the midpoint or simply the permitted range before trading."
+        },
+        {
+          "type": "paragraph",
+          "text": "Imagine a target of 70% for the core and 30% for the satellites, with review when the core goes out of the range of 65% to 75%. If it reaches 77%, the rule signals a review. In some cases, directing new contributions to the satellites reduces the deviation without selling; if that is not enough, compare costs, taxes and the risk of leaving the portfolio out of the range."
+        },
+        {
+          "type": "persona",
+          "persona": "harpia",
+          "title": "Read the Harp",
+          "text": "In addition to looking at the weights, it records the jurisdiction of the fund, the custodian and the currency of the expenses that the property will need to fund."
+        },
+        {
+          "type": "heading",
+          "id": "teste-estresse",
+          "level": 2,
+          "text": "8. Stress-test and review the portfolio"
+        },
+        {
+          "type": "paragraph",
+          "text": "Imagine that 60% of the portfolio is in a global stock ETF, 20% in individual stock and 20% in cash, all the weights measured at the beginning of the scenario. If the ETF falls 15% and individual stock falls 30%, both in real while the cash remains stable, the portfolio loses 15%: 9 percent points of the ETF and 6 of the stock. If these returns have already been converted into real, apply again a drop of the dollar would double the currency effect."
+        },
+        {
+          "type": "paragraph",
+          "text": "Run another test with a bill, not just an asset price. If an emergency fund holds R$20,000 against expected expenses of R$18,000, R$2,000 is left over. An additional R$5,000 bill before the next contribution creates a R$3,000 shortfall, even if long-term holdings are still inside their allocation bands. This is a liquidity problem. Set the order of funding sources and review dates before an urgent expense forces a decision."
+        },
+        {
+          "type": "paragraph",
+          "text": "Register on a page the target, the currency of the expenses, the assets that make up the core, the maximum weight of each satellite, the rebalance range and the source used to update the positions. Re-cover this document when they change the horizon, income, bonds or the structure of the fund. A price high, by itself, does not make a thesis more solid; a fall by itself does not reveal if the original hypothesis has changed."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CVM: How to choose an ETF",
+          "url": "https://www.gov.br/investidor/pt-br/investir/tipos-de-investimentos/etfs/como-escolher-um-etf"
+        },
+        {
+          "label": "SEC: operation, costs and trading of ETFs",
+          "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-24"
+        },
+        {
+          "label": "SEC: fees and expenses of funds and ETFs",
+          "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/mutual-fund-and-etf-fees-and-expenses-investor-bulletin"
+        }
+      ],
+      "faq": [
+        {
+          "question": "How many ETFs are enough?",
+          "answer": "Compare the underlying assets, weights and the function of each fund before adding another."
+        },
+        {
+          "question": "Do two global ETFs always expand diversification?",
+          "answer": "If both companies carry the same companies in similar weights, the final exposure may change very little."
+        },
+        {
+          "question": "Does ETF trading in real eliminate exchange risk?",
+          "answer": "The trading currency indicates how you pay or receive on the stock exchange; the fund policy and its assets determine the exchange exposure."
+        },
+        {
+          "question": "When can a lower rate fund go more expensive?",
+          "answer": "When spread, the platform or exchange costs, taxation or tracking difference exceed the rate savings. Compare the costs for the transaction and the deadline you intend to use."
+        },
+        {
+          "question": "Why does a price below net asset value not guarantee opportunity?",
+          "answer": "The asset value may have been cut in another time, and trading the assets of the basket may have costs and restrictions. Compare updated references before interpreting the discount."
+        },
+        {
+          "question": "Can I use new contributions to rebalance?",
+          "answer": "Yes. Deposits directed to the bottom of the target can reduce the deviation without selling. If they are small in relation to the portfolio, the adjustment will be slower."
+        }
+      ]
+    },
+    {
+      "slug": "forex-ouro-e-petroleo",
+      "locale": "en",
+      "translationKey": "forex-gold-oil",
+      "status": "published",
+      "title": "Forex, gold and oil: how markets connect",
+      "subtitle": "How to distinguish a supply shock, a move in the dollar and a shift in demand",
+      "description": "Use an interactive scenario to see how exchange rates and international oil prices jointly affect the cost in Brazilian reais.",
+      "category": "forex",
+      "author": "Varejo Investidor Research",
+      "personaLead": "lobo",
+      "datePublished": "2026-02-18",
+      "dateModified": "2026-12-08",
+      "image": "/mercados/editorial/forex-v1.webp",
+      "imageAlt": "Wolf in Xylogravura observes trade routes on a globe next to currency pillars",
+      "imageCaption": "Lobo looks at where money and goods go before interpreting the price.",
+      "tags": [
+        "Forex",
+        "Gold",
+        "Oil",
+        "The goods",
+        "The exchange"
+      ],
+      "relatedPosts": [
+        "dolar-juros-e-mercado-global",
+        "bitcoin-liquidez-e-risco",
+        "ciclos-economicos-varejo"
+      ],
+      "seoTitle": "Forex, gold and oil: how markets connect | Varejo Investidor",
+      "seoDescription": "Use an interactive scenario to see how exchange rates and international oil prices jointly affect the cost in Brazilian reais.",
+      "introduction": "Brent rose, gold fell and the dollar advanced. These three headlines can coexist without contradiction: each market responds to its own forces. To connect the points, Lobo identifies what changed first, by which channel the shock can be transmitted and which data could contradict the hypothesis.",
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "eixo-dolar",
+          "level": 2,
+          "text": "1. Separate broad dollar moves from your local exchange rate"
+        },
+        {
+          "type": "paragraph",
+          "text": "Forex trading relative prices: in USD/BRL, the share indicates how many real buy a dollar. The exchange responds to expected interest, capital flows and local factors. Therefore, an index that measures the dollar against a basket can rise as the USD/BRL falls. To convert a spending into a dollar, use the currency pair in which the spending will be paid."
+        },
+        {
+          "type": "paragraph",
+          "text": "The headline can combine the opening of the dollar in Asia, the adjustment of a future of oil in Europe and the closure of the gold in New York. In this case, two highs that seem simultaneous may have different sources. Mark the time of dissemination of the news and use quotas before and after the event, observing which markets were open and if there was enough trading for the prices to represent a response."
+        },
+        {
+          "type": "paragraph",
+          "text": "A refinery may have trapped part of the exchange in a previous contract, even though the reference price of oil continues to flut. The USD/BRL variation helps to calculate the cost of a new purchase without protection, but does not automatically describe the cash of who has already fixed the currency. Before you find out the effect of a shock, find out what price is open, when it will be paid and how the transaction was hired."
+        },
+        {
+          "type": "heading",
+          "id": "ouro",
+          "level": 2,
+          "text": "2. Gold: watch the opportunity cost"
+        },
+        {
+          "type": "paragraph",
+          "text": "When the expected real interests rise, inflation-protected securities can become more attractive compared to the metal. However, demand for protection or purchases from central banks can sustain the gold. To understand a high, compare real interests, dollars and stress signs in the same period, without attributing everything to a single indicator."
+        },
+        {
+          "type": "figure",
+          "src": "/mercados/editorial/ouro-v1.webp",
+          "alt": "Harpia studies three gold-packed bars",
+          "caption": "A high gold can reflect demand for protection even when the dollar also rises."
+        },
+        {
+          "type": "paragraph",
+          "text": "Real market interest is not the US base rate less the last inflation disclosed. A observable approach is the real income of a US Treasury title protected from inflation, such as the TIPS. For a more informative comparison, choose a spending, for example ten years, and always follow the same. Comparing today’s short rate with the real long-term income blends horizons and can hide what expectations have actually changed."
+        },
+        {
+          "type": "paragraph",
+          "text": "Consider a fictional scenario: the real ten-year interest rises from 1.5% to 2.0%, while the gold falls 3%. The movement is compatible with the hypothesis that the paid alternative has gained attractiveness, but the numbers do not prove causality nor allow to use “each 0.5 point costs 3%” as a rule. If, in another episode, the same interest rises and the gold also rises, investigate if there has been demand for protection, central banks purchases, change in the dollar or a specific shock in the gold market."
+        },
+        {
+          "type": "paragraph",
+          "text": "The instrument changes what the position represents. Physical bars have custody and trading costs; a fund can charge administrative fees and use a own custody structure; a future involves margin and expenditure. The action of a mining company includes extract costs, debt, productivity and company decisions. See what price serves as a reference to the product and what part of the result comes from factors that do not belong to the gold."
+        },
+        {
+          "type": "heading",
+          "id": "energia",
+          "level": 2,
+          "text": "3. Oil: the same price rise can have two different causes"
+        },
+        {
+          "type": "paragraph",
+          "text": "In a breakdown of supply, the barrel can rise even with weak activity. What matters is how much oil stops to arrive on the market, how long and if stocks or other producers manage to cover the lack. In a recovery of demand, the high can come from increased industrial consumption and transport. Production, stocks and expectations help separate the two stories."
+        },
+        {
+          "type": "figure",
+          "src": "/mercados/editorial/petroleo-v1.webp",
+          "alt": "Wolf next to oil barries, industrial facilities and a tank ship",
+          "caption": "From the pool to the buyer, transport and storage influence the price that reaches each region."
+        },
+        {
+          "type": "heading",
+          "id": "qualidade-e-entrega",
+          "level": 2,
+          "text": "4. The headline benchmark is not the crude every refinery buys"
+        },
+        {
+          "type": "paragraph",
+          "text": "Brent and WTI are references of different markets, with different contracts and delivery points. A physical load can be traded with a prize or discount in relation to the reference index. Weigh the origin, the place of delivery and the characteristics of the oil. The density and sulfur content help to define which derivatives can be produced and how much processing will be needed. A refinery is not always able to exchange one type of oil for another without changing costs or revenue."
+        },
+        {
+          "type": "paragraph",
+          "text": "Suppose a suitable cargo costs Brent plus US$4 per barrel and freight costs another US$3. At US$80 Brent, the illustrative delivered cost is US$87 before taxes. After a logistics disruption, Brent drops to US$78, but the premium rises to US$7 and freight to US$6. The delivered cost rises to US$91. The apparent contradiction disappears when you compare the actual delivered price rather than the benchmark on its own."
+        },
+        {
+          "type": "table",
+          "caption": "Fictional Example: How the Cost Delivered Could Rise With Brent Falling",
+          "headers": [
+            "Component by barrel",
+            "before",
+            "afterwards"
+          ],
+          "rows": [
+            [
+              "International Reference",
+              "$80",
+              "$78 by"
+            ],
+            [
+              "The Charge Award",
+              "US$ 4",
+              "US$7"
+            ],
+            [
+              "Fret",
+              "US$ 3",
+              "$6 by"
+            ],
+            [
+              "Total delivery, without taxes",
+              "by $87",
+              "by US$91"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "That’s why headlines on “more global supply” deserve operational questions: what type of oil has increased, where it is, how it will be transported and how long can it replace the previous load? an unavailable route or a gap between the oil offered and the type of refinery buyer can push a regional market even when the global volume seems enough."
+        },
+        {
+          "type": "heading",
+          "id": "curva-e-estoques",
+          "level": 2,
+          "text": "5. What contract maturities reveal about near-term supply"
+        },
+        {
+          "type": "paragraph",
+          "text": "The curve is in cash when the most distant contracts analyzed cost more than the next, and in backwardation when the opposite happens. The form can change by traces: the first losses can indicate immediate shortcomings and the longest, expectation of normalization. The financing and storage costs and the benefit of having oil available today influence this relationship."
+        },
+        {
+          "type": "paragraph",
+          "text": "Suppose the next contract goes from $80 to $88 and the six-month contract, from $80 to $82. The difference between the two goes from zero to $6 per barrel, compatible with the highest delivery urgency. This is not enough to conclude that oil will be missing in the world. Search confirmation in stock and flow in the region and check the calendar: a move close to expiry can be related to the delivery and exchange of the most traded contract."
+        },
+        {
+          "type": "paragraph",
+          "text": "When analyzing stocks, don’t simply compare “sud” with “caiu”. A drop can come from smaller imports, larger exports, more intense refining or less production. Derivate and crude oil stocks do not need to react in the same direction. A refinery that increases processing tends to consume oil and can increase the supply of gasoline, depending on the sales and shipping rate. Also check if the data covers a region or the whole country."
+        },
+        {
+          "type": "paragraph",
+          "text": "The surprise is more important than the gross headline in many days. In a didactic example, the operators expected a fall of 5 million barrels, but the given recorded a fall of 2 million. The stock decreased, but the availability remained 3 million barrels above what was expected. The price may fall, and this does not contradict the fall observed in the stock."
+        },
+        {
+          "type": "heading",
+          "id": "simulacao-cambial",
+          "level": 2,
+          "text": "6. Simulate the cost of a barrel in local currency"
+        },
+        {
+          "type": "scene",
+          "kind": "flow",
+          "title": "From the dollar price of a barrel to the cost in reais",
+          "summary": "Compare three hypothetical cases with a R$400 reference cost, before freight and taxes.",
+          "states": [
+            {
+              "label": "Only the dollar strengthens",
+              "description": "Brent is unchanged in dollars, but each dollar costs more reais.",
+              "items": [
+                {
+                  "label": "Brent",
+                  "value": "US$80"
+                },
+                {
+                  "label": "USD/BRL",
+                  "value": "5.50"
+                },
+                {
+                  "label": "Cost per barrel",
+                  "value": "R$440 · +10%"
+                }
+              ]
+            },
+            {
+              "label": "Only Brent rises",
+              "description": "The exchange rate is unchanged, so the rise in the local-currency cost comes entirely from the international oil price.",
+              "items": [
+                {
+                  "label": "Brent",
+                  "value": "US$90"
+                },
+                {
+                  "label": "USD/BRL",
+                  "value": "5.00"
+                },
+                {
+                  "label": "Cost per barrel",
+                  "value": "R$450 · +12.5%"
+                }
+              ]
+            },
+            {
+              "label": "Both rise",
+              "description": "The factors multiply: 1.125 × 1.10 = 1.2375.",
+              "items": [
+                {
+                  "label": "Brent",
+                  "value": "US$90"
+                },
+                {
+                  "label": "USD/BRL",
+                  "value": "5.50"
+                },
+                {
+                  "label": "Cost per barrel",
+                  "value": "R$495 · +23.75%"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Multiply the international price by USD/BRL share: US$ 80 × R$5.00 = R$ 400; US$ 90 × R$5.50 = R$ 495. The result is the value of the convertible barrel, not the price of the liter in the place. Derivates, refining, stock, shipping, taxes and trade policy affect how much and when the shock reaches the consumer."
+        },
+        {
+          "type": "heading",
+          "id": "rolagem-e-instrumentos",
+          "level": 2,
+          "text": "7. Why crude oil and a futures fund can move differently"
+        },
+        {
+          "type": "paragraph",
+          "text": "A fund that accompanies oil with future contracts must replace those that approach the output. This exchange receives the name of rolling. The fund policy defines which output it uses and when it exchanges position. The performance results from the movements of the contracts effectively retained and can incorporate the cash income or guarantees, costs and management rate. Compare the fund with the index described in your official document, not only with the first future chart."
+        },
+        {
+          "type": "paragraph",
+          "text": "Imagine that a fund closes the position in the contract near $80 and passes to charge the next month, quoted at $83. There is no instant loss of $3 only by exchange: the new contract starts with a different price and exposure can be adjusted according to the fund rules. If then the $83 contract falls to $80 as the expiry approaches, the fall of that contract is about 3.61%, even with the price hypothesis at the sight stable in the period. This account is didactic and does not predict the return of a real fund."
+        },
+        {
+          "type": "paragraph",
+          "text": "A manufacturer can sell oil in advance at a fixed price, limiting the effect of an immediate high; a refinery purchases oil and sells derivatives, responding to the difference between the price of the raw material and the value of the final products. In a crisis that raises the price of the gross without valuing the derivatives in the same proportion, the refinery margin can be pressed."
+        },
+        {
+          "type": "heading",
+          "id": "leitura-intermercado",
+          "level": 2,
+          "text": "8. Compare all three markets without forcing one explanation"
+        },
+        {
+          "type": "paragraph",
+          "text": "In an energy supply shock, oil can rise and gold also, if demand for protection increases. The dollar can gain demand in moments of stress, but the reaction of each pair depends on the currency on the other side and the exposure of the economies involved. A net oil exporter can benefit from higher prices; this does not guarantee strengthening of your currency if, in the same event, the local risk grows or there is capital output."
+        },
+        {
+          "type": "paragraph",
+          "text": "In a economic slowdown without supply crisis, oil can fall with the lower consumption prospect. Liquidity demand can favour the dollar. Gold can receive demand for protection, but also suffer sales when investors need to raise cash. A correlation calculated on quiet weeks does not replace the analysis of how each asset behaves in the first days of a shock."
+        },
+        {
+          "type": "table",
+          "caption": "The way to compare chances, not forecasts",
+          "headers": [
+            "The Opportunity",
+            "What to give first",
+            "What would answer the reading"
+          ],
+          "rows": [
+            [
+              "Immediate oil shortage",
+              "Nearly Profits, Stock and Delivery Routes",
+              "Prices up without signals of physical tension; review region, times and data"
+            ],
+            [
+              "Stronger global demand",
+              "Consumption, industrial activity and transportation",
+              "High concentration in a corridory or in oil quality"
+            ],
+            [
+              "Change in the cost of the gold opportunity",
+              "Real, dollar and metal reaction in the same window",
+              "Gold resists real interest rate high; investigate other buyers and flows"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Keep the exposure size separate from the quality of the analysis. A consistent diagnosis may be wrong or already in the price. To assess the set, write how much each position depends on energy, exchange or real interest and where two positions share the same risk. A dollar oil fund and an action whose income also depends on oil can respond to the same news, even if the portfolio gives different names to the two investments."
+        },
+        {
+          "type": "heading",
+          "id": "caso-lobo",
+          "level": 2,
+          "text": "9. Case study: a global shock or a local logistics problem?"
+        },
+        {
+          "type": "paragraph",
+          "text": "In a fictitious morning, Lobo receives three warnings in fifteen minutes: the nearest delivery oil rises, the dollar advances against the currency used in the company’s budget, and the gold oscillates between high and low. A hurry summary would say that all markets anticipated inflation. Instead, Lobo sets a time line: the news about a transport interruption came first; the exchange adjustment coincided with a local disclosure; and the oscillation in gold occurred before any confirmation of loading delay appears."
+        },
+        {
+          "type": "paragraph",
+          "text": "The first hypothesis is regional stretch: the cost increases for buyers dependent on that route, but refineries capable of importing from other places adapt. The second is of lasting supply shock: other routes do not compensate the loss and stretch spreads to various types of oil. To distinguish these hypotheses, Lobo compares the charges of charges before and after the announcement, checks the distantest expenses and seeks data on the duration of the interruption. The speed of response to the headlines does not inform, by itself, which hypothesis better explains the costs of the coming months."
+        },
+        {
+          "type": "paragraph",
+          "text": "The exercise ends in the budget, not on a chart. Imagine buying 10,000 barrels at US$80 with the dollar at R$5.00. The reference cost is R$4 million. At US$88 per barrel and R$5.25 per dollar, the new estimate is R$4.62 million before other costs. The difference of R$620,000 is not necessarily the company’s loss: some purchases may already be fixed, and it may pass some of the increase through to customers. The calculation measures exposure that remains unhedged under these assumptions."
+        },
+        {
+          "type": "paragraph",
+          "text": "Suppose the company fixes the exchange rate on half of that future spending at R$5.00 per dollar and leaves half unhedged at R$5.25. The average conversion rate is R$5.125 before the cost of the hedge. At US$88 per barrel, the outlay is R$4.51 million. Currency hedging reduces the exchange-rate effect but does not remove exposure to the price of crude. Apply the same logic to gold by first defining the risk: purchasing power, foreign exchange or loss in a particular portfolio."
+        },
+        {
+          "type": "heading",
+          "id": "criterios-leitura",
+          "level": 2,
+          "text": "10. Test your hypothesis before connecting the price moves"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Fix the interval and the references: Brent to the future, for example, are not the same series.",
+            "Compare the asset in dollars and in the local currency to separate the currency effect.",
+            "Set two competitive explanations and indicate which data would distinguish one from another, such as stock or real interest.",
+            "Check out the instrument’s exposure: a foundation that uses futures, a oil action and the physical barrel don’t necessarily react the same way."
+          ]
+        },
+        {
+          "type": "persona",
+          "persona": "lobo",
+          "title": "Lobo Reading",
+          "text": "Write a testable hypothesis: “If a supply disruption is driving the rise and inventories do not make up the shortfall, near-dated futures may rise more than later ones.” If only the local exchange rate changes, much of the increase in local costs may disappear when you look at the dollar price."
+        }
+      ],
+      "sources": [
+        {
+          "label": "BIS: research on exchange markets",
+          "url": "https://data.bis.org/topics/DER"
+        },
+        {
+          "label": "World Gold Council: Factors That Affect the Gold Price",
+          "url": "https://www.gold.org/goldhub/research/gold-outlook-2026"
+        },
+        {
+          "label": "EIA: factors that influence oil prices",
+          "url": "https://www.eia.gov/finance/markets/crudeoil/"
+        },
+        {
+          "label": "World Bank: Historic series of commodities",
+          "url": "https://www.worldbank.org/en/research/commodity-markets"
+        },
+        {
+          "label": "US Treasury: Daily Curve of Real Interest",
+          "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_real_yield_curve"
+        },
+        {
+          "label": "ICE: Brent’s future specifications",
+          "url": "https://www.ice.com/products/219"
+        },
+        {
+          "label": "EIA: stock and balance between supply and demand",
+          "url": "https://www.eia.gov/finance/markets/crudeoil/balance.php"
+        }
+      ],
+      "faq": [
+        {
+          "question": "Could gold and dollar go up together?",
+          "answer": "Yes. In a risk aversion phase, there may be simultaneous demand for liquidity in dollars and gold. The ratio depends on the reason of the movement and the period analyzed."
+        },
+        {
+          "question": "If Brent rises 10%, the gasoline rises 10%.",
+          "answer": "Exchange, refining, distribution, taxes, stocks and price policy can change the intensity and time of refining."
+        },
+        {
+          "question": "Is a historical correlation guaranteed protection?",
+          "answer": "To evaluate a protection, define the loss you want to reduce and test how it would behave in different scenarios."
+        },
+        {
+          "question": "Is the backwardation a lack of oil?",
+          "answer": "It is compatible with the higher value attributed to the nearest delivery, but it needs to be read by stock, physical availability, delivery place and calendar."
+        },
+        {
+          "question": "Does the exchange of a cheap future for a more expensive generate immediate loss?",
+          "answer": "The difference between the prices of the two contracts is not an equivalent instant loss. The return depends on the price and exposure after the exchange, the evolution of each contract, the cash and the costs."
+        },
+        {
+          "question": "How to compare Brent with WTI?",
+          "answer": "Align the date and time of the quotations, use equivalent expenses when comparing future and remember that each reference has its own specifications and delivery conditions."
+        }
+      ]
+    }
+  ]
+}

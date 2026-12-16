@@ -1,0 +1,1673 @@
+{
+  "labels": {
+    "sceneLabel": "Interaktibong 3D na senaryo",
+    "choose": "Pumili ng senaryo",
+    "diagram": "Larawang paliwanag, hindi ayon sa sukat",
+    "breadcrumbs": "Landas ng nabigasyon",
+    "tags": "Mga tema",
+    "updated": "Huling na-update",
+    "sources": "Mga sanggunian",
+    "toc": "sa artikulong ito",
+    "share": "Mga bahagi",
+    "minutes": "Mga oras sa pag-aaral: XQ000QX min"
+  },
+  "records": [
+    {
+      "slug": "bitcoin-liquidez-e-risco",
+      "locale": "tl",
+      "translationKey": "bitcoin-liquidity-risk",
+      "status": "published",
+      "title": "Bitcoin, likididad at panganib: ano ang dapat bantayan?",
+      "subtitle": "Paano sukatin ang gastos sa pagbenta, epekto sa portfolio at panganib sa kustodiya",
+      "description": "Unawain ang order book ng Bitcoin, ihambing ang mga order at paraan ng kustodiya, at sukatin ang epekto ng pagbagsak ng presyo sa portfolio.",
+      "category": "crypto",
+      "author": "Varejo Investidor Research",
+      "personaLead": "lobo",
+      "datePublished": "2026-03-04",
+      "dateModified": "2026-12-08",
+      "image": "/markets/card-art/cripto/08.webp",
+      "imageAlt": "Si Lobo sa pagitan ng kaha at tsart ng presyo, bilang larawan ng kustodiya at paggalaw ng presyo.",
+      "imageCaption": "Ang nakalistang presyo ang nakikita sa screen; ang likididad at kustodiya ang tumutukoy kung maaari mong ipagpalit o ilipat ang iyong asset.",
+      "tags": [
+        "Bitcoin",
+        "Likididad",
+        "Panganib",
+        "Mga order",
+        "Kustodiya"
+      ],
+      "relatedPosts": [
+        "forex-ouro-e-petroleo",
+        "ciclos-economicos-varejo",
+        "dolar-juros-e-mercado-global"
+      ],
+      "seoTitle": "Bitcoin, likididad at panganib: ano ang dapat bantayan?",
+      "seoDescription": "Unawain ang order book ng Bitcoin, ihambing ang mga order at paraan ng kustodiya, at sukatin ang epekto ng pagbagsak ng presyo sa portfolio.",
+      "introduction": "Ipagpalagay na US$60,000 ang presyo ng Bitcoin ngunit maliit lamang ang order na bumili sa presyong iyon. Kung magbebenta ka ng mas malaking posisyon, maaaring US$60,000 ang unang bahagi at mas mababa ang natitira. Dito nagkakaiba ang presyong nakikita sa screen at ang aktuwal na resulta. Tatlong tanong ni Lobo: magkano ang gastos sa transaksyon, gaano kalaki ang bigat ng posisyon sa portfolio, at sino ang may kontrol sa paglipat ng asset?",
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "liquidez-24-7",
+          "level": 2,
+          "text": "1. Ang 24-oras na merkado ay hindi laging likido"
+        },
+        {
+          "type": "paragraph",
+          "text": "Nakalista sa order book ang mga gustong bumili at magbenta para sa isang pares sa isang platform. Ang spread ang pagitan ng pinakamataas na bid at pinakamababang ask. Ang lalim naman ay ang daming nasa bawat antas ng presyo. Maaaring pareho ang spread ng dalawang book ngunit magkaiba ang daming mahahawakan bago lumala ang karaniwang presyo. Ihambing ang parehong pares, oras at laki ng order. Hindi sapat ang dating volume para malaman kung anong dami ang maaari mong bilhin o ibenta ngayon."
+        },
+        {
+          "type": "figure",
+          "src": "/markets/card-art/cripto/09.webp",
+          "alt": "Si Harpia sa tabi ng mga patong ng bloke na kumakatawan sa antas ng mga order.",
+          "caption": "Basahin ang bawat antas: dami sa pinakamagandang presyo, dami sa mga kasunod na presyo at average para sa buong order."
+        },
+        {
+          "type": "paragraph",
+          "text": "Nakadepende ang likididad sa platform at pares. Ang aktibong BTC/USD sa isang platform ay hindi nangangahulugang malalim din ang BTC/BRL sa iba. Mahalaga rin kung anong pera ang kailangan sa huli. Ang pagbenta ng BTC para sa token na sumusunod sa dolyar at ang pagpapalit nito sa real ay dalawang transaksyon, na kapwa may spread, lalim, bayarin at oras ng pagproseso. Maaaring mas mahal ang kabuuan kahit mura ang unang order. Kung bank account sa BRL ang destinasyon, ihambing ang netong pumapasok sa account, hindi lamang ang gastos sa unang palitan."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa parehong oras, itala ang pinakamataas na bid, pinakamababang ask, kabuuang dami hanggang sa presyong tatanggapin mo, at pagitan ng tantiya sa average na presyo at iyong batayan. Ulitin sa iba’t ibang oras at araw para makita kung umaasa ang normal na pagbenta sa isang sesyon. Ang mga nakikitang order ay hindi pangako; maaaring matupad o kanselahin ng iba ang mga ito bago pumasok ang order mo."
+        },
+        {
+          "type": "paragraph",
+          "text": "Kung US$59,950 ang pinakamataas na bid at US$60,050 ang pinakamababang ask, US$100 ang spread, mga 0.17% ng presyong gitna na US$60,000. Ang agarang pagbili ng 0.1 BTC ay nagkakahalaga ng US$6,005. Kung hindi nagbago ang book at sapat ang dami, ang pagbenta kaagad ng 0.1 BTC ay magbibigay lamang ng US$5,995. Ang US$10 na diperensiya ay nariyan kahit hindi nagbago ang gitna, walang slippage lampas sa dalawang pinakamagandang presyo at wala pang bayarin. Hindi ito laging hiwalay na singil sa statement."
+        },
+        {
+          "type": "heading",
+          "id": "execucao",
+          "level": 2,
+          "text": "2. Mula sa nakalistang presyo hanggang sa aktuwal na natanggap"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ang market order ay kumukuha sa abot ng mga order na naghihintay. Sa limit sell, may pinakamababang presyong tatanggapin mo, ngunit maaaring bahagya lamang o hindi ito matupad. Ang slippage ay pagitan ng batayang presyo at aktuwal na presyo. Ibilang nang hiwalay ang bayad ng platform at anumang gastos o oras para sa pagpapalit at pag-withdraw."
+        },
+        {
+          "type": "scene",
+          "kind": "cards",
+          "title": "Parehong Bitcoin, dalawang order book",
+          "summary": "Halimbawang market sell ng 1 BTC. US$60,000 ang pinakamataas na bid sa dalawa. Wala pang bayarin; hindi ayon sa sukat ang larawan.",
+          "states": [
+            {
+              "label": "Malalim na book",
+              "description": "Sapat ang mga bibili sa pinakamagandang presyo para sa buong 1 BTC, kung hindi nagbago ang book bago matupad ang order.",
+              "items": [
+                {
+                  "label": "Dami sa pinakamataas na bid",
+                  "value": "1 BTC sa US$60,000"
+                },
+                {
+                  "label": "Average na presyo",
+                  "value": "US$60,000 bawat BTC"
+                },
+                {
+                  "label": "Layo sa batayan",
+                  "value": "US$0"
+                }
+              ]
+            },
+            {
+              "label": "Mababaw na book",
+              "description": "0.25 BTC lang ang mabibili sa US$60,000. Ang natitirang 0.75 BTC ay maibebenta sa US$59,600, kung available pa ang mga order.",
+              "items": [
+                {
+                  "label": "Dami sa pinakamataas na bid",
+                  "value": "0.25 BTC sa US$60,000"
+                },
+                {
+                  "label": "Average na presyo",
+                  "value": "US$59,700 bawat BTC"
+                },
+                {
+                  "label": "Layo sa batayan",
+                  "value": "US$300 na mas mababa (0.5%)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa senaryo, ang US$300 ay karagdagang gastos kumpara sa pagbenta ng buong BTC sa pinakamataas na bid. Kung may halimbawang bayad na 0.20% sa aktuwal na US$59,700 na transaksyon, US$119.40 pa ang mababawas. US$59,580.60 ang neto, mas mababa nang US$419.40 kaysa sa unang batayan. Nakasalalay sa platform ang taripa, paraan ng pagsingil at mga antas ayon sa volume. Ipagpareho ang pera ng lahat ng gastos bago magpasiyang mas mura ang isang opsyon."
+        },
+        {
+          "type": "table",
+          "caption": "Ano ang kontrolado ng bawat uri ng order?",
+          "headers": [
+            "Uri",
+            "Maaari mong itakda",
+            "Hindi pa tiyak"
+          ],
+          "rows": [
+            [
+              "Market",
+              "Dami o halagang ititrade, ayon sa platform",
+              "Average na presyo kung gumalaw ang book o maliit ang pinakamagandang order"
+            ],
+            [
+              "Limit",
+              "Pinakamataas na presyo sa pagbili o pinakamababa sa pagbenta",
+              "Kung, kailan at gaano karami ang matutupad"
+            ],
+            [
+              "Market stop",
+              "Presyo ng trigger, kung magagamit",
+              "Presyo kapag natupad matapos ang trigger"
+            ],
+            [
+              "Stop limit",
+              "Trigger at limitasyon, kung magagamit",
+              "Kung matutupad kapag tumawid ang presyo sa limitasyon"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Hindi garantiya ng presyo ng pagbenta ang presyo na nagpapasimula sa stop order. Kung US$58,000 ang trigger ng market stop sell ngunit US$57,400 lang ang pinakamataas na umiiral na bid, maaaring doon magsimulang matupad ang order o sa ibang available na presyo. Maaaring pigilan ng stop-limit ang pagbenta sa ibaba ng limitasyon, ngunit mananatili ang posisyon habang bumabagsak ang merkado kung hindi ito matupad. Alamin kung anong presyo ang trigger, ano ang mangyayari sa paghinto ng trading, at hanggang kailan balido ang order."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ang paghahati ng order ay nagpapaliit sa daming kailangan sa bawat transaksyon, hindi ginagarantiya ang mas magandang presyo. Kung bumababa ang merkado, maaaring mas malaki ang epekto ng presyo sa huling pagbenta; maaaring may minimum na bayad o hiwalay na kondisyon sa bawat order. Isama sa plano ang oras ng pag-execute, pagpapalit ng pera at pag-withdraw. Ang pinakamurang paraan kung walang deadline ay maaaring hindi sapat para sa bayaring dapat bayaran bukas."
+        },
+        {
+          "type": "heading",
+          "id": "custodia",
+          "level": 2,
+          "text": "3. Kustodiya: sino ang may kontrol sa paglipat ng asset?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa kustodiya ng ibang kumpanya, ang provider ang may kontrol sa mga susi. Suriin ang patakaran sa withdrawal, paghihiwalay ng asset, at mangyayari sa pagkaantala o pagkalugi ng provider. Sa sariling kustodiya, ikaw ang may kontrol sa mga susi at may pananagutan sa pagprotekta at pagbawi nito. Parehong may panganib. Subukan muna sa maliit na halaga, itama ang network at address at tiyaking natapos ang paglipat. Huwag ipamahagi ang private key o recovery phrase."
+        },
+        {
+          "type": "figure",
+          "src": "/markets/card-art/cripto/02.webp",
+          "alt": "Sinusuri ni Formiga sa magnifying glass ang mga ugnayan sa pagitan ng mga bloke.",
+          "caption": "Tatlong dapat tingnan sa paglipat: address, network at kumpirmasyon ng pagtanggap."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ang wallet ay humahawak sa mga susi o nag-aayos ng pag-access sa mga ito; ang network ang nagtatala ng balanse. Kapag nawala ang aparato, maaaring mabawi ng recovery phrase ang mga susi gamit ang angkop na wallet. Kapag nalantad naman ang phrase, maaaring makontrol ng iba ang pera. Hindi sapat ang pagbili ng aparato; kailangan pa ring protektahan ang backup at paghandaan ang pagkasira."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ihiwalay ang legal na pagmamay-ari, kustodiya, at mismong pagpapatupad ng transaksyon. Maaaring sa broker ka mag-trade ngunit sa ibang tagapag-ingat na kumpanya nakaimbak ang asset. Sa sariling wallet, kontrolado mo ang mga susi ngunit maaaring walang serbisyo para magbenta o mag-withdraw sa bangko. Alamin sino ang namamahala sa bawat hakbang, sino ang mananagot kung hindi ito magamit, at paano mo masusuri kung natapos na ang paglipat."
+        },
+        {
+          "type": "paragraph",
+          "text": "Basahin ang mga tuntunin tungkol sa legal na pagmamay-ari, limitasyon sa withdrawal, pahintulot na gamitin ng provider ang asset ng kliyente, at proseso kung hindi makabayad ang provider. Ang isang patunay ng reserba lamang ay hindi sumasagot sa lahat. Kahit nakikita ang mga asset, maaaring hindi mo makita ang lahat ng utang, ang ipinangakong collateral, at ang oras ng pagsasauli. Nagkakaiba ang mga proteksyon ayon sa hurisdiksiyon at kontrata."
+        },
+        {
+          "type": "paragraph",
+          "text": "Paghandaan ang sitwasyong nakikita pa ang balanse ngunit hinarang ang transfer habang may pagsusuri sa seguridad. May silbi lamang ang alternatibo kung nagagamit na ito at may balanse roong maaari mong ilipat; hindi malilipat sa bagong account ang pondong naiwan sa naunang platform. Itala ang petsa, dami, bayarin at transaction ID, ngunit huwag isama roon ang password o recovery phrase. Tiyakin muna kung ano ang lehitimong contact ng suporta."
+        },
+        {
+          "type": "heading",
+          "id": "macro-cripto",
+          "level": 2,
+          "text": "4. Paano tumatama sa portfolio ang pagbagsak?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa halimbawang portfolio na BRL 100,000, ipagpalagay na BRL 5,000 ang Bitcoin. Ang pagbagsak nito ng 40% ay katumbas ng BRL 2,000 na lugi, o 2% ng orihinal na portfolio, kung hindi nagbago ang iba. Kung ang natitirang BRL 95,000 ay bumagsak din ng 10%, BRL 11,500 ang pinagsamang lugi. Suriin ang sabay-sabay na senaryo: nagbabago ang ugnayan ng mga presyo at maaaring mag-iba ang balik na sinusukat sa BRL dahil sa palitan. Hindi ito pagtataya o mungkahi sa alokasyon."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ihiwalay ang pagbabago ng asset sa epekto ng palitan. Kung bumagsak ang BTC mula US$60,000 tungong US$54,000, −10% ang galaw sa USD. Kung kasabay na tumaas ang dolyar mula BRL 5.00 tungong BRL 5.50, ang 1 BTC ay teoretikal na bababa mula BRL 300,000 tungong BRL 297,000, o 1%, nang walang bayarin o diperensiya sa merkado. Hindi pinagdaragdag ang mga porsiyento: imumultiply ang 0.90 at 1.10. Sukatin ang portfolio sa perang ginagamit sa mga layunin at gastusin, at itala nang hiwalay ang panganib sa palitan."
+        },
+        {
+          "type": "paragraph",
+          "text": "Maaaring sabay-sabay na maapektuhan ang Bitcoin, mga stock at mga pera ng interes, kondisyon ng kredito at kagustuhang tumanggap ng panganib. Kung bumagsak ang BTC at ang technology index sa isang linggo, hindi pa nito ipinapakita ang dahilan o pinatutunayang lagi silang sabay. Tinitingnan ni Harpia ang iba’t ibang haba ng panahon at kung nauulit ang ugnayan sa panahon ng stress. Inihihiwalay din niya ang pangyayari sa network sa pagbabago sa pasilidad ng pangangalakal; parehong maaaring gumalaw ang presyo ngunit magkaiba ang epekto sa kustodiya o conversion."
+        },
+        {
+          "type": "paragraph",
+          "text": "Magsimula sa luging kayang pasanin, hindi sa inaasahang tubo. Kung hanggang 2% ng portfolio ang luging ikinakabit mo sa posisyon at −40% ang stress na ipinapalagay, 2% ÷ 40% = 5% na paunang bigat, kung matatag ang iba pang asset. Hindi ito garantiya sa pinakamalaking lugi; nagbabago ang resulta dahil sa bayarin, mas masamang presyo, pagkaantala sa pag-access at mas malaking pagbagsak. Ang kuwenta ay para sa pagsukat ng exposure, hindi para magreseta ng porsiyento."
+        },
+        {
+          "type": "heading",
+          "id": "formas-de-exposicao",
+          "level": 2,
+          "text": "5. Ihambing ang instrumento bago ikumpara ang balik"
+        },
+        {
+          "type": "paragraph",
+          "text": "Iba ang pagbili ng Bitcoin sa spot market, paggamit ng produktong nakalista sa palitan na sumusubaybay sa presyo, at paggamit ng derivative. Sa spot, piliin kung sino ang may kontrol sa mga susi at kung paano gagawing cash ang asset. Sa nakalistang produkto, maaaring propesyonal ang tagapag-ingat, pero may management fee, mga tuntunin ng kalakalan at posibleng paglihis sa presyo ng mismong asset. Nakadepende rin ang likididad ng produktong iyon sa sarili nitong merkado at oras ng kalakalan."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa derivative na may margin, hindi katumbas ng kabuuang exposure ang ginawang collateral. Halimbawa, kung US$5,000 ang posisyon at US$1,000 ang margin, ang 10% na kilos na salungat sa posisyon ay luging US$500, kalahati ng unang margin bago ang ibang gastos. Maaaring humingi ang kontrata ng dagdag na collateral o awtomatikong isara ang posisyon. Suriin ang expiry, regular na financing payments at patakaran ng liquidation, na wala sa karaniwang direktang pagbili."
+        },
+        {
+          "type": "paragraph",
+          "text": "Gumawa ng talahanayan: direktang asset o instrumento; oras ng pagbenta at destinasyon ng pera; kustodiya; paulit-ulit na gastos; panganib na ma-liquidate; at makukuhang dokumento. Kung hindi maipaliwanag ng order book ang diperensiya, tiyaking pareho ang asset, pera, oras at uri ng transaksyon. Maaaring magkaiba ang presyo ng kontratang may expiry, produktong nakalista at spot BTC nang walang maling presyo."
+        },
+        {
+          "type": "heading",
+          "id": "rotina",
+          "level": 2,
+          "text": "6. Ano ang itatala bago magpasiya?"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Formiga: tukuyin kung aling bayarin sa malapit na panahon ang aasa sa perang ito; ihiwalay ang emergency fund sa pabagu-bagong investment.",
+            "Lobo: subukang tantiyahin ang pagbenta sa aktuwal na laki ng posisyon; itala ang average na presyo, bayarin at pinakamasamang paglihis na kaya mo.",
+            "Harpia: tukuyin ang mga pagdepende sa platform, kustodiya, palitan at withdrawal; balikan ang plano kapag may nagbago."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa pagsasara ng transaksyon, itala ang pagkakaiba ng batayang presyo, aktuwal na average at netong halagang magagamit. Kapag may kulang, hanapin kung naiwan ang order, nasa network pa ang transfer, o nahinto ang withdrawal sa bangko. Ihambing ang inaasahang lugi sa stress test sa aktuwal at itala ang mga palagay na hindi tumugma. Mas kapaki-pakinabang ito kaysa sa “tumaas o bumaba” dahil malinaw kung saang yugto naging cash ang posisyon o kung bakit hindi."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Investor.gov (SEC): mga batayan ng kustodiya ng crypto",
+          "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/crypto-asset-custody-basics-retail-investors-investor-bulletin-0"
+        },
+        {
+          "label": "Coinbase: ano ang order book?",
+          "url": "https://www.coinbase.com/en-br/learn/advanced-trading/what-is-an-order-book"
+        },
+        {
+          "label": "Coinbase Support: slippage sa pagpapatupad",
+          "url": "https://help.coinbase.com/en/coinbase/trading-and-funding/advanced-trade/slippage"
+        },
+        {
+          "label": "Investor.gov (SEC): mga nakalistang produkto na may exposure sa Bitcoin at Ether",
+          "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/ETPBulletinSeptember2024"
+        },
+        {
+          "label": "Coinbase: market, limit at stop-limit orders",
+          "url": "https://www.coinbase.com/en-br/learn/advanced-trading/order-types"
+        }
+      ],
+      "faq": [
+        {
+          "question": "Kung 24 oras ang merkado, maaari ba akong mag-withdraw anumang oras?",
+          "answer": "Hindi palagi. Magkaibang hakbang ang kalakalan, network transfer, conversion at bank withdrawal, na may magkakaibang limitasyon, tagal at posibleng pagkaantala."
+        },
+        {
+          "question": "Tinatanggal ba ng limit order ang panganib na hindi matupad?",
+          "answer": "Hindi. Tinatakda nito ang katanggap-tanggap na presyo pero maaaring maghintay, bahagyang matupad, o hindi matupad ang order."
+        },
+        {
+          "question": "Puwede bang ipalit ang Bitcoin sa emergency fund?",
+          "answer": "Magkaiba ang tungkulin. Mahalaga sa emergency fund ang mabilis na pag-access at katatagan sa perang gamit sa gastusin. Iba ang volatility, gastos at tagal ng pagbenta ng Bitcoin."
+        },
+        {
+          "question": "Paano nagkakaiba ang spread, slippage at bayarin?",
+          "answer": "Ang spread ay pagitan ng pinakamagandang bid at ask. Ang slippage ay pagitan ng aktuwal na resulta at naunang batayan. Ang bayarin ay tahasang singil. Itala ang batayan para hindi madoble ang gastos."
+        },
+        {
+          "question": "Bakit maaaring magkaiba ang BTC/BRL at BTC/USD?",
+          "answer": "Ang presyo sa real ay nakadepende sa presyo ng Bitcoin sa dolyar at sa palitan ng USD/BRL. May sariling order book ang bawat pares. Ihambing ang pareho ang oras at ihiwalay ang palitan, diperensiya sa platform, at gastos sa conversion."
+        },
+        {
+          "question": "Sino ang mananagot sa access kung self-custody ang gamit ko?",
+          "answer": "Ikaw ang may pananagutan sa pagprotekta at pagbawi ng mga susi. Ingatan ang recovery phrase at huwag itong ibahagi kahit sa may nagsasabing bahagi sila ng suporta."
+        }
+      ]
+    },
+    {
+      "slug": "ciclos-economicos-varejo",
+      "locale": "tl",
+      "translationKey": "economic-cycles-retail",
+      "status": "published",
+      "title": "Bakit kailangang unawain ng retail investor ang siklo ng ekonomiya?",
+      "subtitle": "Paano nakaaapekto ang aktibidad, kredito at implasyon sa badyet at portfolio",
+      "description": "Tukuyin ang mga yugto ng siklo, unawain ang datos at subukin kung matatag ang badyet sa biglang pagbaba ng kita.",
+      "category": "risk",
+      "author": "Varejo Investidor Research",
+      "personaLead": "formiga",
+      "datePublished": "2026-02-26",
+      "dateModified": "2026-12-08",
+      "image": "/banners/artes/formiga-harpia-v2.webp",
+      "imageAlt": "Nagtatala si Formiga ng mga gastusin sa tabi ng mga tumpok ng barya.",
+      "imageCaption": "Nadarama ang siklo sa araw-araw na gastos, kita at halaga ng pangungutang.",
+      "tags": [
+        "Mga siklo",
+        "Aktibidad sa ekonomiya",
+        "Implasyon",
+        "Kredito",
+        "Badyet"
+      ],
+      "relatedPosts": [
+        "dolar-juros-e-mercado-global",
+        "etfs-acoes-globais-patrimonio",
+        "bitcoin-liquidez-e-risco"
+      ],
+      "seoTitle": "Bakit kailangang unawain ng retail investor ang siklo ng ekonomiya?",
+      "seoDescription": "Tukuyin ang mga yugto ng siklo, unawain ang datos at subukin kung matatag ang badyet sa biglang pagbaba ng kita.",
+      "introduction": "Maaaring lumago pa ang ekonomiya habang humihigpit ang kredito at nararamdaman na ng mga pamilya ang pagkipot ng badyet. Ang pagkilalang hindi laging sabay ang mga galaw ay tumutulong magsuri ng kaligtasan bago magbago ang sitwasyon. Ang layunin ay hindi hulaan ang susunod na quarter, kundi alamin kung ano ang sabay na tatama sa kita, utang at portfolio.",
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "fases",
+          "level": 2,
+          "text": "Apat na yugto, walang takdang iskedyul"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa paglago, lumalaki ang produksyon at demand. Sa pagbagal, maaari pang lumago ang ekonomiya ngunit mas mabagal. Sa pag-urong, bumababa ang aktibidad sa sinusukat na saklaw. Sa pagbangon, muling umaakyat mula sa mababang antas ngunit maaaring hindi pa maabot ang dating antas. Ang 100 tungong 103 at 104 ay pagbagal ng paglago, hindi pag-urong."
+        },
+        {
+          "type": "paragraph",
+          "text": "Hindi sabay-sabay ang mga yugto sa lahat ng sektor o bansa. Maaaring makinabang ang exporter sa dayuhang demand habang nahihirapan ang tindahang umaasa sa mahal na financing. Ang aktuwal na exposure ng negosyo ang nag-uugnay sa estadistika at resulta."
+        },
+        {
+          "type": "figure",
+          "src": "/markets/card-art/acoes/04.webp",
+          "alt": "Si Formiga sa harap ng mga larawang kumakatawan sa iba’t ibang sektor ng ekonomiya.",
+          "caption": "Tingnan ang nagtutulak sa kita ng bawat sektor: maaaring hindi sabay gumalaw ang pagkonsumo, kredito at dayuhang demand."
+        },
+        {
+          "type": "heading",
+          "id": "ciclos-paralelos",
+          "level": 2,
+          "text": "Bakit hindi sabay ang siklo ng kredito at stock market?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sinusukat ng aktibidad ang ginagawa at binibili ng mga tao at negosyo. Ang kredito ay nakasalalay sa gustong magpautang at gustong umutang. Ang presyo ng asset ay sumasalamin sa inaasahang kita, gastos ng paghihintay at dagdag na kabayaran sa panganib. Maaaring maunang gumalaw ang stock market bago pa gumalaw ang produksyon, habang mahal pa rin ang kredito kahit bumabangon ang isang sektor."
+        },
+        {
+          "type": "paragraph",
+          "text": "Isipin ang kumpanyang nagbebenta ng appliance na hulugan. Maaaring bumaba ang policy rate ngunit mataas pa rin ang singil sa mamimili kung dumarami ang hindi nakakabayad. Maaaring mahina ang benta ngayon ngunit tumataas ang stock dahil mas malalang quarter ang inaasahan. Magkaibang tao, iskedyul at impormasyon ang nasa likod ng pagbili, pagpapautang at presyo ng stock."
+        },
+        {
+          "type": "paragraph",
+          "text": "Mag-ingat sa paghahambing ng bansa. Maaaring nakakabangon ang isa mula sa pag-urong habang bumabagal ang isa mula sa mataas na antas. Maaaring tumugon ang pera o stock sa agwat ng aktuwal at inaasahan, hindi sa pangalan ng yugto. Tukuyin ang ekonomiya, industriya, panahon at indicator bago tawaging pandaigdigan ang galaw."
+        },
+        {
+          "type": "heading",
+          "id": "indicadores",
+          "level": 2,
+          "text": "Ano ang susuriin bago bumuo ng hinuha?"
+        },
+        {
+          "type": "table",
+          "caption": "Tatlong palatandaang ihahambing sa magkakasunod na paglalathala",
+          "headers": [
+            "Palatandaan",
+            "Titingnan",
+            "Pag-iingat"
+          ],
+          "rows": [
+            [
+              "Aktibidad",
+              "Totoong GDP, produksyon at trabaho",
+              "Parehong panahon ang paghahambing; maaaring baguhin ang paunang ulat."
+            ],
+            [
+              "Implasyon",
+              "IPCA at mga kategorya nito",
+              "Hindi ibig sabihin ng mas mababang implasyon na bumaba ang mga presyo."
+            ],
+            [
+              "Kredito",
+              "Interes ng borrower, bagong pautang at hindi pagbabayad",
+              "Hindi katumbas ng policy rate ang huling rate ng pautang."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Nagtitipon ang IBGE ng datos ng Brazil. Inilalarawan ng bangko sentral kung paano ipinadadala ng interes, kredito, palitan at inaasahan ang epekto ng patakaran. Naglalathala ang OECD ng leading indicator para tukuyin ang mga posibleng pagliko laban sa trend, hindi sukatin kung gaano kalaki ang susunod na galaw."
+        },
+        {
+          "type": "heading",
+          "id": "comparacoes-e-revisoes",
+          "level": 2,
+          "text": "Basahin ang batayang panahon bago ang pamagat ng balita"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa magkasunod na quarter, nakatutulong ang seasonal adjustment para maihiwalay ang bagong galaw sa mga paulit-ulit na kapaskuhan o bakasyon. Ang taon-sa-taong paghahambing ay mula sa parehong bahagi ng kalendaryo. Ang kabuuan ng apat na quarter ay nagpapakinis sa maiikling galaw ngunit maaaring mahuli sa biglang pagliko."
+        },
+        {
+          "type": "paragraph",
+          "text": "Halimbawa, 100 ang na-adjust na indicator isang taon na ang nakalipas, 104 sa naunang quarter, at 103 ngayon. Ang iisang ulat ay may +3% sa 12 buwan at tinatayang −1% laban sa nakaraang quarter. Magkaiba ang batayang panahon kaya walang kontradiksiyon. Kung nominal ang serye, maaaring presyo ang nagbago, hindi dami ng produksyon o kapangyarihang bumili."
+        },
+        {
+          "type": "paragraph",
+          "text": "Itago ang mismong bersiyon ng datos na alam sa araw ng desisyon. Kulang pa ang ilan sa maagang estima at maaaring mabago sa revision ang laki o direksiyon ng rate. Para repasuhin ang nakaraang desisyon, ikumpara ang nalalaman noon sa lumabas lamang pagkatapos. Hindi tunay na pagsubok kung nagtagumpay lang ang strategy sa paggamit ng datos na wala pa noong araw na iyon."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa trabaho, ihambing ang unemployment, paglahok sa labor force at totoong sahod. Maaaring mas kaunti ang walang trabaho dahil mas maraming nahire o dahil tumigil ang iba sa paghahanap. Sa benta, pagsamahin ang dami at implasyon sa sektor: mas mataas na nominal na kita ay hindi katumbas ng mas maraming naibenta."
+        },
+        {
+          "type": "heading",
+          "id": "choques",
+          "level": 2,
+          "text": "Ihiwalay ang pagkabigla sa demand, supply at financing"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa demand shock, mas kaunti ang gastos ng pamilya o negosyo at maaaring humina ang produksyon. Sa supply shock, ang limitasyon ay nasa paggawa o paghahatid: maaaring tumaas ang gastos dahil sa enerhiya, ani o naputol na ruta kahit mahina ang aktibidad. Sa financial tightening, mahirap nang mag-renew ng utang o panatilihin ang working capital bago pa humina ang huling demand."
+        },
+        {
+          "type": "paragraph",
+          "text": "Isipin ang dalawang tindahang pareho ang benta. Lokal ang supplier ng una at agarang nakakasingil; imported ang mga kailangan ng ikalawa at hulugan ang bayad ng kostumer. Kung maantala ang pagdating o humina ang lokal na pera, mas maagang tataas ang gastos ng ikalawa. Kung pagkonsumo ang bumagal, maaaring kapwa tamaan. Alamin ang pinagmulan upang matukoy kung saan unang kukulang ang cash."
+        },
+        {
+          "type": "paragraph",
+          "text": "Maghanap ng palatandaang kumokontra sa nangingibabaw na paliwanag. Kung humihina ang dami ng benta at nasa enerhiya at transportasyon lamang ang pagtaas ng presyo, baka hindi malakas na demand ang dahilan. Kung bumaba ang policy rate ngunit umikli ang termino at kumonti ang bagong pautang, hindi pa tiyak na mas madali ang refinancing. Pansamantala lamang ang bawat hinuha."
+        },
+        {
+          "type": "heading",
+          "id": "liquidez-comportamento",
+          "level": 2,
+          "text": "Pagsubok sa cash: ang pagkabiglang bumabago sa desisyon"
+        },
+        {
+          "type": "paragraph",
+          "text": "Halimbawa, BRL 6,000 ang buwanang kita, BRL 4,500 ang pangunahing gastusin kasama ang hulog, at BRL 9,000 ang magagamit na reserba. Kung bumaba nang 30% ang kita at tumaas nang BRL 300 ang gastos, BRL 4,200 ang kita laban sa BRL 4,800 na bayarin. Iba ang pagkukulang na BRL 600 kada buwan sa kawalan ng kita, kung kailan mauubos sa bayarin ang BRL 4,800 kada buwan."
+        },
+        {
+          "type": "scene",
+          "kind": "flow",
+          "title": "3D na senaryo: kita, gastusin at balanse",
+          "summary": "Tatlong sitwasyon ng iisang pamilya. Kathang-isip ang halaga; walang bagong gastos, dagdag na hulog o kita sa pondo.",
+          "states": [
+            {
+              "label": "Karaniwang buwan",
+              "description": "Kapag mas malaki ang kita kaysa gastos, may pandagdag sa reserba.",
+              "items": [
+                {
+                  "label": "Buwanang kita",
+                  "value": "BRL 6,000"
+                },
+                {
+                  "label": "Buwanang gastos",
+                  "value": "BRL 4,500"
+                },
+                {
+                  "label": "Buwanang balanse",
+                  "value": "+BRL 1,500"
+                }
+              ]
+            },
+            {
+              "label": "Bumaba ang kita",
+              "description": "Kung BRL 600 ang kulang kada buwan, mauubos ang BRL 9,000 sa 15 buwan kung pareho ang mga palagay.",
+              "items": [
+                {
+                  "label": "Buwanang kita",
+                  "value": "BRL 4,200"
+                },
+                {
+                  "label": "Buwanang gastos",
+                  "value": "BRL 4,800"
+                },
+                {
+                  "label": "Buwanang balanse",
+                  "value": "−BRL 600"
+                }
+              ]
+            },
+            {
+              "label": "Nawala ang kita",
+              "description": "Kung walang bagong kita, mas maikli sa dalawang buwan ang kaya ng pondo.",
+              "items": [
+                {
+                  "label": "Buwanang kita",
+                  "value": "BRL 0"
+                },
+                {
+                  "label": "Buwanang gastos",
+                  "value": "BRL 4,800"
+                },
+                {
+                  "label": "Buwanang balanse",
+                  "value": "−BRL 4,800"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "persona",
+          "persona": "formiga",
+          "title": "Formiga",
+          "text": "Ilista ang mahahalagang gastos at hulog, saka subukin ang bahagya at buong pagkawala ng kita. Ihambing ang dalawang kakulangan sa pondong maaaring makuha sa takdang oras."
+        },
+        {
+          "type": "heading",
+          "id": "divida-e-liquidez",
+          "level": 2,
+          "text": "Utang, iskedyul at reserba: saan madaling bumigay?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Hindi sapat ang balanse sa app. Mahalaga ang tagal ng withdrawal at settlement, maaaring pagkalugi sa presyo at kung makukuha sa araw na sarado ang negosyo. Ihiwalay ito sa netong yaman: maaaring malaking bahagi ng yaman ang bahay ngunit hindi makapagbabayad sa bukas na deadline."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ilista ang utang ayon sa takdang bayad at nakakontratang rate. Sa fixed-rate loan hindi awtomatikong tumataas ang dati nang hulog kapag umakyat ang market rate, bagaman maaaring magmahal sa pag-renew. Sa variable o indexed rate, nakadepende ang epekto sa index, paraan ng pag-adjust at petsa. Basahin ang tuntunin bago ikabit ang galaw ng policy rate sa buong hulog."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ang test sa itaas ay may pare-parehong gastos matapos ang shock at walang kita o dagdag na hulog sa reserba. Sa totoong buhay, pagbabago ng presyo, di-inaasahang gastos at pabagu-bagong kita ang gumagalaw sa iskedyul. Kung may minsanang gastos na BRL 2,400, BRL 6,600 na lamang mula sa BRL 9,000. Sapat iyon sa 11 buwan na BRL 600 ang deficit, hindi na 15. Ilista bawat buwan: maaaring magkapareho ang taunang average ngunit magkaiba ang panganib."
+        },
+        {
+          "type": "heading",
+          "id": "negocios",
+          "level": 2,
+          "text": "Tingnan ang margin at daloy ng pera, hindi lang ang paglago ng benta"
+        },
+        {
+          "type": "paragraph",
+          "text": "Isipin ang negosyong may buwang benta na BRL 100,000, variable na gastos na BRL 60,000 at fixed na gastos sa operasyon na BRL 30,000. BRL 10,000 ang natitira bago ang interes at buwis. Kung bumaba ang benta ng 10% at 60% pa rin ng kita sa benta ang variable na gastos, BRL 6,000 na lang ang resulta, 40% na baba. Hindi sumabay sa benta ang fixed na bahagi."
+        },
+        {
+          "type": "paragraph",
+          "text": "Maaaring iba ang kuwento ng cash flow. Nakakulong ang pera sa stock na binili bago bumaba ang benta; pinatatagal ng huling pagbabayad ng kostumer ang koleksiyon. Maaaring may tubo sa accounting ngunit kulang ang cash. Para malaman kung pansamantala, tingnan ang stock, takdang bayad sa kostumer at supplier, panandaliang utang at kakayahang magtaas ng presyo nang hindi nawawala ang dami ng benta."
+        },
+        {
+          "type": "paragraph",
+          "text": "Nakasalalay sa istruktura ng negosyo ang sensitibidad. Kahit umuulit ang kita, maaaring magkansela o makipagtawaran muli ang kostumer. Ang presyong naka-index ay maaaring magpanatili ng nominal na kita pero hindi ng margin kung mas mabilis tumaas ang sahod, enerhiya at financing. Maaaring salungat ang tugon ng magkasektor na negosyo dahil iba ang kontrata, utang at merkado."
+        },
+        {
+          "type": "heading",
+          "id": "patrimonio-longo-prazo",
+          "level": 2,
+          "text": "Mula sa ekonomiya patungo sa portfolio"
+        },
+        {
+          "type": "paragraph",
+          "text": "Maaaring sabay na bumaba ang kita ng negosyo, maipit ang sahod at magmahal ang refinancing sa iisang shock. Itapat ang pinanggagalingan ng kita, mga utang na malapit nang bayaran at panganib ng holdings. Maaaring sabay masaktan ang sahod at investment sa parehong industriya kahit maraming ticker."
+        },
+        {
+          "type": "persona",
+          "persona": "lobo",
+          "title": "Lobo",
+          "text": "Isulat ang hinuha, indicator na makapagpapahina rito, at petsa ng susunod na pagsusuri. Maaaring baguhin ng isang datos ang interpretasyon nang hindi kailangang baguhin agad ang portfolio."
+        },
+        {
+          "type": "persona",
+          "persona": "harpia",
+          "title": "Harpia",
+          "text": "Hanapin kung saan iisang ekonomiya o pera ang inaasahan ng kita, negosyo at investment. Ihiwalay ang sandaliang obligasyon sa kapital na makararating sa dulo ng masamang siklo nang walang sapilitang pagbenta."
+        },
+        {
+          "type": "heading",
+          "id": "roteiro-de-acompanhamento",
+          "level": 2,
+          "text": "Paraan para sumubok ng hinuha nang hindi tumutugon sa bawat balita"
+        },
+        {
+          "type": "paragraph",
+          "text": "Magsimula sa masusuring pahayag: “Bumagal ang benta dahil humigpit ang consumer credit.” Itala ang panahon at saklaw. Mas tugma ang kakaunting bagong pautang at mahina ang benta ng hulugang produkto. Kung lumalaki ang bagong kredito ngunit mahina lamang ang cash purchases, maghanap ng ibang paliwanag."
+        },
+        {
+          "type": "paragraph",
+          "text": "Iugnay ito sa cash mo. Aling kita ang unang bababa? Kailan ang pinakamalapit na obligasyon? Kailangan bang magbenta ng asset sa parehong linggo? Pumili ng iilang mahalagang salik. Itala sa magkakahiwalay na puwang ang obserbasyon, hinuha at desisyon. Puwedeng magbago ang paliwanag nang hindi binabago agad ang takdang panahon, reserba o exposure."
+        },
+        {
+          "type": "paragraph",
+          "text": "Isaalang-alang ang pinagsamang galaw ng hawak. Maaaring mukhang tatlong proteksyon ang kita, bahay at stock ngunit lahat ay umaasa sa iisang lungsod, industriya o financing. Nakababawas ang diversification sa ilang pagdepende ngunit hindi nito inaalis ang lugi, gastos, FX at liquidity risk. Itanong kung aling obligasyon ang bayad pa rin kung pumalya ang dalawang pinagmumulan."
+        },
+        {
+          "type": "paragraph",
+          "text": "Gawin din ito sa mabuting panahon. Maaaring magmukhang permanente ang promosyon, mas madaling pautang o sunod-sunod na pagtaas. Maaaring magbago ang dagdag na kita, ngunit hindi agad mawawala ang utang. Tantiyahin kung magkano sa kita ang nababawasan ng hulog at magkano ang matitira kung bumaba ang kita. Mas madali ang pagrerepaso habang may mapagpipilian pa."
+        }
+      ],
+      "sources": [
+        {
+          "label": "IBGE: talaan ng mga sukatan",
+          "url": "https://www.ibge.gov.br/indicadores.html"
+        },
+        {
+          "label": "Banco Central do Brasil: paghahatid ng patakarang pananalapi",
+          "url": "https://www.bcb.gov.br/controleinflacao/transmissaopoliticamonetaria"
+        },
+        {
+          "label": "OECD: composite leading indicator",
+          "url": "https://www.oecd.org/en/data/indicators/composite-leading-indicator-cli.html"
+        }
+      ],
+      "faq": [
+        {
+          "question": "Recession na ba kapag bumagal ang ekonomiya?",
+          "answer": "Hindi. Lumalaki pa rin ang ekonomiya kapag positibo ngunit mas mahina ang paglago. Ang recession ay mas malawak na pag-urong sa higit sa isang sukatan; depende sa pamamaraan ang pagtukoy ng petsa."
+        },
+        {
+          "question": "Patunay ba ng pagbangon ang pagbawas ng interes?",
+          "answer": "Hindi. Maaaring tugon ito sa kahinaan ng ekonomiya. Tingnan ang sumunod na kilos ng pautang, aktibidad, trabaho at implasyon."
+        },
+        {
+          "question": "Gagamitin ko rin ba ang bilang ng buwan sa halimbawa?",
+          "answer": "Ipinapakita lamang nito ang pagkukuwenta sa magkaibang sitwasyon. Nakadepende ang kailangan mo sa katatagan ng kita, mga bayarin at tagal bago makuha ang pondo."
+        }
+      ]
+    },
+    {
+      "slug": "dolar-juros-e-mercado-global",
+      "locale": "tl",
+      "translationKey": "dollar-global-markets",
+      "status": "published",
+      "featured": true,
+      "title": "Ano ang sinasabi ng dolyar tungkol sa pandaigdigang merkado?",
+      "subtitle": "Ano ang ipinaliliwanag ng inaasahang interes, kredito at palitan tungkol sa presyo ng mga asset",
+      "description": "Unawain kung paano naaapektuhan ng inaasahang interes at pangungutang sa dolyar ang palitan, kredito at balik ng portfolio.",
+      "category": "monetary-policy",
+      "author": "Varejo Investidor Research",
+      "personaLead": "harpia",
+      "datePublished": "2026-02-10",
+      "dateModified": "2026-12-08",
+      "image": "/markets/card-art/forex/05.webp",
+      "imageAlt": "Si Harpia sa larawang woodcut, kasama ang timbangan, barya at globo na sumasagisag sa palitan at pandaigdigang kredito.",
+      "imageCaption": "Iniuugnay ng palitan ang patakarang pananalapi sa kredito, kalakalan at portfolio.",
+      "tags": [
+        "Dolyar",
+        "Interes",
+        "Palitan",
+        "Kredito",
+        "Portfolio"
+      ],
+      "relatedPosts": [
+        "forex-ouro-e-petroleo",
+        "ciclos-economicos-varejo",
+        "etfs-acoes-globais-patrimonio"
+      ],
+      "seoTitle": "Ano ang sinasabi ng dolyar tungkol sa pandaigdigang merkado?",
+      "seoDescription": "Unawain kung paano naaapektuhan ng inaasahang interes at pangungutang sa dolyar ang palitan, kredito at balik ng portfolio.",
+      "introduction": "Maaaring tumaas ang dolyar kahit sa araw ng pagbababa ng interes ng Federal Reserve. Maaaring mas malaki ang bawas na inaasahan na ng merkado, o baka naghahanap ang mga mamumuhunan ng cash sa dolyar. Alamin kung paano nagbago ang mga inaasahan at kredito, at kung aling mga posisyon ang may kita o utang sa perang Amerikano.",
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "liquidez-e-juros",
+          "level": 2,
+          "text": "Ang kasalukuyang interes at ang inaasahan ng merkado"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ang Federal Reserve, sentral na bangko ng Estados Unidos, ang nagtatakda ng saklaw ng panandaliang policy rate. Kasama na sa presyo ng merkado ang mga inaasahan para sa susunod na buwan at taon. Kung inaasahan na ang pagbawas, maaaring mas tumugon ang dolyar sa pahayag at inaasahang landas ng mga susunod na rate kaysa sa mismong bawas. Ikumpara rin ang inaasahang interes sa kabilang bansa: kalahati lamang ng paghahambing ang nasa Estados Unidos."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sinusukat ng duration ang tinatayang sensitibidad ng presyo ng bond sa pagbabago ng yield. Ang bond na may modified duration na 6 ay maaaring bumaba nang humigit-kumulang 6% kung tataas nang isang puntong porsiyento ang kaugnay na yield, bago isaalang-alang ang ibang pagbabago. Pagtatantiya lamang ito, hindi tiyak na lugi o awtomatikong epekto ng pagbabago sa policy rate."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bago ang anunsiyo, itala ang nakikita nang nakapaloob sa presyo para sa pagpupulong at ang inaasahan para sa mga kasunod. Sabihing ibinaba ng sentral na bangko ang interes nang 0.25 puntong porsiyento sa dalawang magkaibang pulong. Sa una, inaasahan na ang bawas at nakasalalay sa datos ang mga susunod. Sa ikalawa, 0.50 punto ang inaasahang bawas ngunit ipinahiwatig ang paghinto. Pareho ang desisyon, ngunit magkaiba ang sorpresa at ang mensahe sa hinaharap, kaya maaaring magkaiba ang tugon."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ikumpara ang iba’t ibang maturity. Ang yield ng dalawang-taong bond ay karaniwang mas sensitibo sa inaasahang landas ng patakaran sa mas maikling panahon. Sa sampung-taong bond, kasama sa presyo ang inaasahang implasyon at dagdag na bayad para sa panganib ng mas mahabang termino. Maaaring magkasalungat ang galaw ng dalawang maturity. Kung policy rate lang ang titingnan, hindi makikita kung saan gumalaw ang yield curve."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ihiwalay ang nominal na interes at totoong interes. Mabilis na tantiya ng totoong rate ang nominal na rate minus ang inaasahang implasyon sa kaparehong panahon. Ang 4% nominal na rate at 2% inaasahang implasyon ay mga 2% totoong interes. Kapag umakyat sa 3% ang inaasahang implasyon at hindi nagbago ang nominal rate, mga 1% na lang ito. Tantiya ang inaasahan, hindi naobserbahang implasyon. Maaaring baguhin ng totoong interes ang opportunity cost ng paghawak ng asset na walang interes, ngunit hindi lamang iyon ang nagpapagalaw sa presyo."
+        },
+        {
+          "type": "heading",
+          "id": "indice-dolar",
+          "level": 2,
+          "text": "Hindi katumbas ng malawak na index ang palitan sa iyong bansa"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ikinukumpara ng malawak na dollar index ng Fed ang USD sa isang basket ng mga pera, na may timbang ayon sa kalakalan ng Estados Unidos. Maaari itong tumaas kahit lumakas ang pera ng sarili mong bansa laban sa dolyar. Para sa gastusing kailangang bayaran, ang mahalaga ay mismong pares ng pera ng obligasyon. Para sa pandaigdigang kilos, ikumpara ang basket, mga rate at mga palatandaan sa kredito."
+        },
+        {
+          "type": "figure",
+          "src": "/banners/artes/corretora-forex-harpia-v1.webp",
+          "alt": "Si Harpia ng Varejo Investidor, napaliligiran ng mga sagisag ng pera at kalakal.",
+          "caption": "Magkaibang puwersa ang maaaring magtakda sa dolyar laban sa basket at sa partikular na pares."
+        },
+        {
+          "type": "heading",
+          "id": "par-e-cesta",
+          "level": 2,
+          "text": "Maraming posibleng dahilan para sa parehong pagtaas"
+        },
+        {
+          "type": "paragraph",
+          "text": "Nakakatulong ang malawak na index sa paghihiwalay ng lokal at pandaigdigang galaw. Kung lumalakas ang dolyar laban sa maraming pera kasabay ng sorpresang pagbabago sa interes ng Estados Unidos, mas may batayan ang pandaigdigang paliwanag. Kung halos di gumalaw ang malawak na index at isang pera lang ang bumagsak, tingnan ang lokal na implasyon, pahayag ng bangko sentral, presyo ng mahalagang export o pangamba sa pampublikong pananalapi. Walang isa sa mga ito ang kusang nagpapatunay sa sanhi."
+        },
+        {
+          "type": "paragraph",
+          "text": "Nag-iiba ang interpretasyon ayon sa paraan ng pag-quote. Kapag tumaas ang USD/BRL mula 5.00 tungong 5.50, 10% pang real ang nabibili ng bawat dolyar. Ang isang real naman ay bumaba mula US$0.20 tungong mga US$0.1818, halos 9.09% na pagbaba. Hindi simetriko ang porsiyento dahil nagbago ang denominator. Sa pagbasa ng tsart, piliin kung sinusukat mo ang halaga ng dolyar sa lokal na pera o ang halaga ng lokal na pera sa dolyar."
+        },
+        {
+          "type": "paragraph",
+          "text": "Magkaiba ang antas at bilis ng paggalaw. Kung matagal nang matatag malapit sa 5.50 ang rate, maaaring naisaayos na roon ang mga kontrata. Ang mabilis na pag-akyat mula 5.00 tungong 5.50 ay maaaring lumikha ng kakulangan sa cash para sa negosyong hindi pa nakakasingil sa dolyar o kailangang mabilis na magdagdag ng stock. Sa paglipat ng gastos sa presyo, mahalaga ang stock, kompetisyon, oras ng delivery, margin at kakayahang maningil. Hindi eksaktong napapasa sa presyo sa tindahan ang galaw ng palitan."
+        },
+        {
+          "type": "heading",
+          "id": "credito-em-dolar",
+          "level": 2,
+          "text": "Nagbabago ang gastos sa utang kahit pareho ang prinsipal"
+        },
+        {
+          "type": "paragraph",
+          "text": "Kung lokal na pera ang kinikita ng negosyo ngunit may utang itong US$100,000, ang pagtaas mula 5.00 hanggang 5.50 na lokal na unit sa bawat dolyar ay magpapataas sa obligasyon mula 500,000 tungong 550,000 unit, hindi pa kasama ang interes o hedge. Maaaring bahagyang tumbasan ito ng kita sa dolyar, ngunit dapat magtugma ang halaga at petsa: hindi pambayad sa utang bukas ang kikitain sa susunod na taon."
+        },
+        {
+          "type": "scene",
+          "kind": "flow",
+          "title": "3D na senaryo: mula sa palitan hanggang sa cash",
+          "summary": "Ihambing ang dalawang rate sa parehong halimbawang utang na nasa dolyar.",
+          "states": [
+            {
+              "label": "Panimulang palitan",
+              "description": "Sa rate na 5.00, 500,000 unit ng lokal na pera ang katumbas ng utang.",
+              "items": [
+                {
+                  "label": "Prinsipal",
+                  "value": "US$100,000"
+                },
+                {
+                  "label": "Palitan",
+                  "value": "5.00 bawat dolyar"
+                },
+                {
+                  "label": "Lokal na katumbas",
+                  "value": "500,000"
+                }
+              ]
+            },
+            {
+              "label": "Mas mahal ang dolyar",
+              "description": "Pareho ang utang sa USD. Kailangan ng kumpanya ng dagdag na 50,000 unit ng lokal na pera, bago ang interes o hedge.",
+              "items": [
+                {
+                  "label": "Prinsipal",
+                  "value": "US$100,000"
+                },
+                {
+                  "label": "Palitan",
+                  "value": "5.50 bawat dolyar"
+                },
+                {
+                  "label": "Lokal na katumbas",
+                  "value": "550,000 (+10%)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Hindi natatapos ang panganib kapag iisa ang pera ng mga asset at obligasyon. Maaaring umasa ang exporter sa US$200,000 na kita makalipas ang anim na buwan, pero kailangang bayaran ang US$100,000 makalipas ang 30 araw. Mas malaki ang kabuuang kita sa anim na buwan ngunit kailangan muna ng cash sa pagdating ng bayarin. Tingnan kung gaano karaming kita ang nakakontrata, ang panganib ng pagkaantala, cash na magagamit agad, at gastos sa pag-renew ng utang. Magkaiba ang panganib ng magkaparehong netong daloy kung magkaiba ang pagkakasunod ng petsa."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ihiwalay ang kasalukuyang spot rate, benchmark rate ng financing at dagdag na interes na sinisingil sa borrower. Kahit pareho ang prinsipal sa dolyar, maaaring tumaas ang gastos sa lokal na pera dahil sa paghina ng lokal na pera, pagtaas ng benchmark o pagkasira ng tingin sa kredito. Kung nakapirmi na ang rate, hindi babaguhin ng bagong benchmark ang coupon na napagkasunduan, ngunit maaari nitong baguhin ang gastos sa refinancing pagdating ng maturity."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sinusubaybayan ng mga global liquidity indicator ng Bank for International Settlements (BIS) ang foreign-currency credit sa mga borrower sa labas ng hurisdiksiyong nag-iisyu ng perang iyon. Iba ito sa likididad ng transaksyon, ang kakayahang bumili o magbenta nang halos hindi gumagalaw ang presyo. Hindi ibig sabihin ng mas maraming pautang sa USD na laging may malalim na order book sa maghapon; hindi rin ebidensiya ng pandaigdigang kakulangan ng financing ang mababang volume sa isang oras."
+        },
+        {
+          "type": "heading",
+          "id": "mercado-e-financiamento",
+          "level": 2,
+          "text": "Kapag mas mahalaga sa galaw ang pangangailangan ng cash kaysa sa interes"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa panahon ng stress, maaaring maghanap ng dolyar ang negosyo at mamumuhunan para magbayad ng utang, magdagdag ng margin o magbawas ng posisyon. Puwedeng mangyari ito kasabay ng pagbaba ng inaasahang interes sa Amerika dahil sa pangambang bumagal ang ekonomiya. Kung kailangang magbayad sa USD, maaaring bumili ng dolyar ang isang kumpanya anuman ang tingin nito sa ekonomiya ng Amerika."
+        },
+        {
+          "type": "paragraph",
+          "text": "Magsimula sa apat na obserbasyon: lumakas ba ang dolyar laban sa maraming pera o sa ilang pares lang? Ano ang galaw ng yield ng government bonds sa higit sa isang maturity? Lumawak ba ang dagdag na yield sa pribadong utang? At sabay ba ang mga galaw kapag magkapareho ang oras ng obserbasyon? Ang isang araw na ugnayan ay pahiwatig, hindi tantiya ng mangyayari sana kung walang pagkabigla."
+        },
+        {
+          "type": "paragraph",
+          "text": "Subukin ang dalawang paliwanag sa parehong pagtaas ng dollar index. Una, mas malakas ang datos sa Estados Unidos, umaakyat ang inaasahang rate at nananatiling matatag ang pribadong kredito. Ikalawa, bumababa ang benchmark ngunit lumalawak ang credit spread at tumataas ang demand sa likididad. Mas tugma sa pagbabago ng inaasahang interes ang una at pag-iwas sa panganib ang ikalawa. Sa tunay na merkado, maaaring sabay ang pareho; itala kung ano ang sumusuporta sa hinuha at kung ano ang kulang."
+        },
+        {
+          "type": "table",
+          "caption": "Mga hinuha na susuriin, hindi mga tuntunin sa pagtataya",
+          "headers": [
+            "Hinuha",
+            "Pahiwatig",
+            "Susuriin bago magpasya"
+          ],
+          "rows": [
+            [
+              "Sorpresa sa interes ng Amerika",
+              "Umakyat ang maiikling yield at lumakas ang USD pagkatapos ng anunsiyo.",
+              "Higit ba ito sa inaasahan at laganap ba sa iba’t ibang pares?"
+            ],
+            [
+              "Stress sa kredito",
+              "Lumawak ang pagitan ng yield sa pribadong utang at katumbas na government bond.",
+              "May demand ba sa cash at hirap bang makakuha ng financing?"
+            ],
+            [
+              "Salik sa isang bansa",
+              "Humina ang lokal na pera kahit halos hindi gumalaw ang malawak na basket.",
+              "May kasabay bang lokal na pangyayari? Ganito rin ba ang nangyari sa maihahambing na pera?"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "id": "implicacoes-patrimonio",
+          "level": 2,
+          "text": "Balik ng asset at epekto ng palitan"
+        },
+        {
+          "type": "paragraph",
+          "text": "Kung bumaba ang isang asset nang 8% sa dolyar habang umakyat ang USD nang 10% laban sa iyong pera, ang na-convert na balik ay 0.92 × 1.10 − 1 = 1.2%, bago ang gastos at buwis. Mali ang simpleng pagdaragdag ng −8% at 10% para makuha ang 2%. Kung may currency hedge, maaaring iba ang epekto ng palitan."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa kabuuang portfolio, mahalaga ang panimulang timbang. Kung 40% ay dayuhang asset na may 1.2% na balik pagkatapos ng conversion, at 60% ay lokal na asset na bumagsak nang 3%, ang dalawang bahagi ay mag-aambag ng 0.48 at −1.80 puntong porsiyento, o −1.32% sa kabuuan kung walang bagong kontribusyon o rebalancing. Pinagpapalagay ng halimbawa na pare-pareho ang balik sa loob ng bawat grupo para ipakita ang pagkakaiba ng kontribusyon at indibidwal na balik."
+        },
+        {
+          "type": "paragraph",
+          "text": "Maaaring may panganib sa palitan kahit walang nakalistang dayuhang pera sa statement. Ang stock na binibili sa lokal na pera ay maaaring pag-aari ng kumpanyang kumikita sa USD o may malaking dayuhang utang. Hindi rin sapat ang trading currency ng fund share para malaman ang mga perang gumagabay sa balik nito. Tingnan ang mga asset at obligasyon, pera ng mga daloy at anumang hedge. Ihiwalay ang trading currency, reference currency at pang-ekonomiyang exposure para hindi mabilang nang dalawang beses."
+        },
+        {
+          "type": "paragraph",
+          "text": "May gastos at panahon ang hedge at maaaring bahagya lamang ang saklaw. Ang pagprotekta sa 50% ng inaasahang gastusin ay makababawas sa epekto ng palitan sa bahaging sakop ng kontrata. Hindi nito pinoprotektahan ang natitira o tinitiyak na sapat ang saklaw kung nagbago ang halaga o iskedyul ng gastusin. Basahin ang layunin, dalas ng pag-aayos at mga perang sakop bago ihambing sa posisyong walang hedge."
+        },
+        {
+          "type": "heading",
+          "id": "despesas-e-horizontes",
+          "level": 2,
+          "text": "May sariling petsa at pera ang bawat paggagamitan ng cash"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ibang tanong ang haharapin ng pamilyang kumikita sa real ngunit nagbabayad ng matrikula sa dolyar kaysa ng nag-iinvest ng ilang dekada. Alam na ng pamilya ang halagang USD at takdang bayad; dapat nitong sukatin kung ilang real ang kakailanganin kung nagbago ang palitan. Sa pangmatagalang posisyon, mahalaga rin ang performance, gastos at tunay na oras ng paggamit. Hindi nakatutulong na ituring ang parehong pangangailangan bilang isang taya sa direksiyon ng dolyar."
+        },
+        {
+          "type": "paragraph",
+          "text": "Gumawa ng spreadsheet para mag-test, hindi para manghula. Para sa darating na bayaring US$2,000, subukin ang 4.75, 5.00 at 5.50 na BRL kada USD. Ang gross na halaga ay BRL 9,500, BRL 10,000 at BRL 11,000. Kung hindi kaya ng perang BRL ang pinakagastos na senaryo, nakikita mo kung gaano kasensitibo ang obligasyon, hindi patunay na aabot sa 5.50. Isama ang tunay na gastos sa conversion at ang takdang araw na dapat magamit na ang pera."
+        },
+        {
+          "type": "paragraph",
+          "text": "Iba ang may exposure sa dolyar at ang umaasa sa dolyar. Ang mamumuhunang may dayuhang asset ay maaaring hindi kailangang kumuha ng pera sa maikling panahon. Sa negosyong lokal ang pasahod ngunit malaki ang utang sa dolyar, maaaring sabay na mahalaga ang presyo at deadline. Ilista ang mga obligasyon bago magtantiya ng balik. Mas madaling malaman ang panganib na susubaybayan kapag malinaw kung anong gastusin ang sasagutin ng bawat pinagmumulan ng cash."
+        },
+        {
+          "type": "heading",
+          "id": "dados-e-limites",
+          "level": 2,
+          "text": "Paano bumuo ng pagsusuring maaari mong balikan"
+        },
+        {
+          "type": "paragraph",
+          "text": "Gamitin ang parehong oras ng obserbasyon sa mga serye. Kung closing price sa isang oras ang isang index at ibang oras naman ang lokal na pares, maaaring magmukhang magkaiba dahil sa balitang lumabas sa pagitan. Itala ang pinagmulan, petsa, oras, at kung closing, average o intraday quote. Tukuyin kung anong sandali ang kinakatawan ng bawat datos."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ihiwalay ang pagsusuri at ang desisyon. Halimbawa, maaaring nabawasan ng USD exposure ang epekto ng paghina ng lokal na pera. Hindi ito awtomatikong nag-uutos ng hakbang: kasama pa rin ang likididad, gastos, layunin at kayang lugi. Tukuyin kung ano ang makapagpapabago sa hinuha. Ang pagbaba ng mga rate at pagganda ng kredito ay maaaring magpahina sa paliwanag na stress ang dahilan, kahit mabagal ang reaksyon ng USD."
+        },
+        {
+          "type": "paragraph",
+          "text": "Tapusin ang pagsusuri sa tatlong masusuring pangungusap: ano ang nakita, ano ang hinuha, at ano ang magpapabulaan dito. Halimbawa: tumaas ang dolyar sa basket at lokal na pares; maaaring may epekto ang pagbabago sa inaasahang rate sa Amerika; kung bumaligtad ang maikling yield ngunit hindi ang dolyar, kailangang suriin ang kredito o lokal na salik. Sa ganitong paraan, maaari mong i-update ang isang malinaw na pahayag kapag may bagong impormasyon."
+        },
+        {
+          "type": "heading",
+          "id": "roteiro-leitura",
+          "level": 2,
+          "text": "Ano ang iche-check bago magpasya?"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Ihambing ang pasya ng sentral na bangko sa inaasahan bago ang anunsiyo, hindi lamang sa nakaraang desisyon.",
+            "Tingnan kung makikita ang galaw sa malawak na index at sa mismong pares na tumatama sa posisyon mo.",
+            "Itala ang pera at petsa ng kita, obligasyon at cash.",
+            "Ihiwalay ang pagbabago ng presyo ng asset sa epekto ng palitan sa balik."
+          ]
+        },
+        {
+          "type": "persona",
+          "persona": "harpia",
+          "title": "Pananaw ni Harpia",
+          "text": "Aling mga posisyon ang sabay na maaapektuhan kung lumakas ang dolyar habang nagmamahal ang kredito? Nakikita rito ang konsentrasyong hindi lumilitaw sa pangalan ng bawat asset."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Federal Reserve — palitan at patakarang pananalapi",
+          "url": "https://www.federalreserve.gov/faqs/economy_12763.htm"
+        },
+        {
+          "label": "Federal Reserve Bank of St. Louis — malawak na dollar index (FRED)",
+          "url": "https://fred.stlouisfed.org/series/DTWEXBGS"
+        },
+        {
+          "label": "BIS — mga tagapagpahiwatig ng pandaigdigang likididad",
+          "url": "https://www.bis.org/statistics/gli.htm"
+        }
+      ],
+      "faq": [
+        {
+          "question": "Laging tumataas ang USD kapag nagtaas ng interes ang Fed?",
+          "answer": "Hindi. Nakadepende ito sa sorpresa laban sa presyong umiiral na, inaasahang interes sa mga ibang bansa at pagtanggap sa panganib."
+        },
+        {
+          "question": "Maaari bang gamitin ang malawak na index para kuwentahin ang bayarin?",
+          "answer": "Hindi direkta. Gamitin ang tunay na palitan para sa pares na kailangan, kasama ang bayarin sa conversion."
+        },
+        {
+          "question": "Laging napapanatili ba ng asset na nasa dolyar ang kapangyarihang bumili?",
+          "answer": "Hindi. Nakasalalay ito sa presyo ng asset, palitan, gastos at implasyon sa perang gagastusin."
+        },
+        {
+          "question": "Ano ang pagkakaiba ng credit spread at FX spread?",
+          "answer": "Ang credit spread ang dagdag na yield laban sa maihahambing na benchmark. Ang FX spread sa transaksyon ang pagitan ng presyong bili at benta. Kapwa maaaring lumaki sa stress ngunit magkaiba ang sinusukat."
+        },
+        {
+          "question": "Bakit maaaring tumaas ang USD kahit bumaba ang yield sa Amerika?",
+          "answer": "Maaaring mas mabigat ang pangangailangan sa cash at pagbawas ng panganib kaysa sa diperensiya sa interes. Tingnan ang kredito, basket ng pera at oras ng galaw bago tukuyin ang dahilan."
+        }
+      ]
+    },
+    {
+      "slug": "etfs-acoes-globais-patrimonio",
+      "locale": "tl",
+      "translationKey": "etfs-global-wealth",
+      "status": "published",
+      "title": "Mga ETF at dayuhang stock sa pagbuo ng yaman",
+      "subtitle": "Pagsamahin ang pandaigdigang pangunahing hawak, indibidwal na stock at panganib sa palitan",
+      "description": "Tukuyin ang magkakaparehong asset sa iba’t ibang hawak, kuwentahin ang epekto ng palitan at magtakda ng tuntunin sa rebalancing ng pandaigdigang portfolio.",
+      "category": "wealth",
+      "author": "Varejo Investidor Research",
+      "personaLead": "formiga",
+      "datePublished": "2026-03-08",
+      "dateModified": "2026-12-08",
+      "image": "/mercados/editorial/etfs-v1.webp",
+      "imageAlt": "Si Harpia sa larawang woodcut, tumitingin sa dalawang basket ng pandaigdigang asset.",
+      "imageCaption": "Makikita sa laman ng basket kung iba talaga ang panganib o magkaibang instrumento lang para sa parehong asset.",
+      "tags": [
+        "ETF",
+        "Mga dayuhang stock",
+        "Portfolio",
+        "Palitan",
+        "Rebalancing"
+      ],
+      "relatedPosts": [
+        "dolar-juros-e-mercado-global",
+        "ciclos-economicos-varejo",
+        "forex-ouro-e-petroleo"
+      ],
+      "seoTitle": "Mga ETF at dayuhang stock sa pagbuo ng yaman",
+      "seoDescription": "Tukuyin ang magkakaparehong asset sa iba’t ibang hawak, kuwentahin ang epekto ng palitan at magtakda ng tuntunin sa rebalancing ng pandaigdigang portfolio.",
+      "introduction": "Maaaring maraming ticker ang portfolio ngunit umaasa pa rin sa iilang kumpanya, industriya o pera. Bago pumili ng ETF o dayuhang stock, tukuyin ang tungkulin ng bawat posisyon at ang epekto nito sa kabuuan. Halimbawa lamang ang mga numero sa ibaba.",
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "etfs-papel",
+          "level": 2,
+          "text": "1. Ano ang silbi ng ETF sa portfolio?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ang ETF ay pondo na ang mga share ay ipinagpapalit sa stock exchange. Marami ang sumusunod sa index, na maaaring malawak sa iba’t ibang bansa o nakatuon sa isang industriya. Malawak na ETF ang maaaring magsilbing pundasyon; indibidwal na stock o thematic ETF naman ang maaaring magdagdag ng tiyak na exposure na may hangganan sa timbang. Iba ang tungkulin ng likidong pera para sa malalapit na bayarin."
+        },
+        {
+          "type": "persona",
+          "persona": "formiga",
+          "title": "Pananaw ni Formiga",
+          "text": "Bago maghulog sa investment, ihiwalay ang perang kailangan sa malapit sa kapital na kayang manatiling naka-invest nang mas matagal."
+        },
+        {
+          "type": "paragraph",
+          "text": "Isipin ang tatlong lalagyan na magkakaiba ang panahon. Ang pamilyang nangangailangan ng BRL 18,000 sa loob ng anim na buwan ay hindi dapat ituring itong layunin para sa loob ng 15 taon. Ang paghihiwalay ng malapit na bayarin ay nagpapababa sa posibilidad na sapilitang magbenta ng stock na bagsak. Saka pumili kung alin ang pangunahing hawak at alin ang tiyak na taya. Kung pareho ang sektor ng trabaho at stock, umiiral na ang panganib na iyon kahit labas ng portfolio."
+        },
+        {
+          "type": "paragraph",
+          "text": "May tuntunin ang index sa pagpili ng kumpanya, pagtatakda ng timbang at pagbabago ng komposisyon. Kapag nakabatay sa market capitalization, karaniwang mas mabigat ang malalaking kumpanya. Makababawas sa epekto ang pantay na timbang ngunit maaaring mangailangan ng mas madalas na transaksyon. Ang index na sumasaklaw lamang sa mauunlad na merkado ay hindi nagkakaroon ng exposure sa umuusbong na merkado dahil lang sa salitang “global.” Suriin ang metodolohiya."
+        },
+        {
+          "type": "table",
+          "caption": "Aling pangangailangan ang tinutugunan ng bawat bahagi?",
+          "headers": [
+            "Bahagi",
+            "Tungkulin",
+            "Panganib na bantayan"
+          ],
+          "rows": [
+            [
+              "Cash para sa obligasyon",
+              "Bayaran ang inaasahang gastusin nang hindi ibinebenta ang pabagu-bagong asset",
+              "Hindi tugma ang petsa o pera ng gastusin"
+            ],
+            [
+              "Pandaigdigang pangunahing hawak",
+              "Ipamahagi ang exposure sa mga kumpanya at merkado",
+              "Konsentrasyon sa iilang bansa o grupo"
+            ],
+            [
+              "Mga pantulong na posisyon",
+              "Sadyang dagdagan ang exposure sa isang hinuha",
+              "Magkakaparehong hawak, sariling lugi at gastos"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "id": "sobreposicao",
+          "level": 2,
+          "text": "2. Ilang natatanging asset talaga ang nasa portfolio?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pagsamahin ang timbang ng parehong kumpanya sa bawat pondo at direktang hawak. Kung 80% ng portfolio ang global ETF at 5% ng naturang ETF ang Alfa, 4% na ng portfolio ang exposure sa Alfa. Kung stock mismo ng Alfa ang natitirang 20%, 24% ang kabuuan. Dinagdagan ng ikalawang ticker ang konsentrasyon sa isang kumpanya."
+        },
+        {
+          "type": "scene",
+          "kind": "balance",
+          "title": "3D na mapa: nakatagong timbang ng isang kumpanya",
+          "summary": "Ihambing ang portfolio na puro global ETF sa portfolio na nagdagdag ng stock ng Alfa.",
+          "states": [
+            {
+              "label": "Global ETF lamang",
+              "description": "Kapag nasa ETF ang 100% ng portfolio, kumakatawan sa 5% ang Alfa.",
+              "items": [
+                {
+                  "label": "Alfa sa ETF",
+                  "value": "5%",
+                  "weight": 5
+                },
+                {
+                  "label": "Iba pang kumpanya",
+                  "value": "95%",
+                  "weight": 95
+                }
+              ]
+            },
+            {
+              "label": "ETF at stock ng Alfa",
+              "description": "4% ang Alfa sa pamamagitan ng ETF at 20% ang direkta, o 24% sa kabuuan.",
+              "items": [
+                {
+                  "label": "Alfa sa ETF",
+                  "value": "4%",
+                  "weight": 4
+                },
+                {
+                  "label": "Direktang Alfa",
+                  "value": "20%",
+                  "weight": 20
+                },
+                {
+                  "label": "Iba pang kumpanya",
+                  "value": "76%",
+                  "weight": 76
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Gawin din ito kada industriya, bansa at grupo ng kumpanya. Halimbawa, BRL 60,000 sa ETF na 25% teknolohiya ay may BRL 15,000 na teknolohiya; BRL 40,000 naman ang exposure ng pondong purong teknolohiya. Kabuuang BRL 55,000 iyon, o 55% ng portfolio. Hindi nagbabago ang kuwenta sa paggamit ng magkaibang broker. Tingnan din ang petsa ng komposisyon; maaaring hindi makita ng lumang tala ang pagbabago ng index at timbang."
+        },
+        {
+          "type": "paragraph",
+          "text": "Maaaring makita ang iisang kumpanya bilang magkakaibang share class o receipt sa iba’t ibang palitan. Pagsamahin ayon sa issuer. Pagkatapos, ihiwalay ang lokasyon ng pagpaparehistro ng kumpanya sa mga rehiyong pinagmumulan ng benta, kung iniulat. Maaaring nasa Amerika ang listing ngunit pandaigdigan ang kita. Maaari ring magkakaiba ang tahanan ng mga kumpanya ngunit iisa ang semiconductor supply chain o huling kostumer."
+        },
+        {
+          "type": "heading",
+          "id": "acoes-globais",
+          "level": 2,
+          "text": "3. Ano ang nagbabago kapag gumalaw ang palitan?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Kung tumaas nang 10% sa dolyar ang investment at bumaba nang 8% sa real ang dolyar, ang bruto sa lokal na pera ay 1.10 × 0.92 − 1 = 1.2%. Ipinapalagay ang conversion sa simula at dulo, walang gastos o buwis. Hindi sapat ang trading currency para malaman ang panganib; tingnan ang mga asset at kung may proteksyon sa palitan."
+        },
+        {
+          "type": "paragraph",
+          "text": "Magtala ng tatlong bagay: trading currency ng share, perang sanggunian sa ulat ng pondo, at mga pera o merkadong nakaaapekto sa aktuwal na hawak. Maaaring nakalista sa real ang ETF na sumusunod sa dayuhang index na walang hedge. Ang ETF na nakalista sa dolyar ay maaari ring humawak ng kumpanyang sensitibo sa yen o euro. Kailangan ang currency ng quote sa pagkukuwenta, ngunit hindi iyon mapa ng pinagmulan ng panganib."
+        },
+        {
+          "type": "paragraph",
+          "text": "Gawing dolyar ang BRL 10,000 sa palitang BRL 5.00 kada USD: US$2,000 ang simula. Pagkatapos ng 10% pagtaas, US$2,200 ang posisyon. Sa BRL 4.60 kada USD, BRL 10,120 ang katumbas; sa BRL 5.40, BRL 11,880. Pareho ang asset at balik sa USD. Huwag idagdag nang direkta ang mga pagbabago: ang palitan ay tumatama sa balanseng binago na ng unang galaw."
+        },
+        {
+          "type": "paragraph",
+          "text": "Maaaring bawasan ng hedged class ang bahagi ng FX risk na layon nitong saklawin, ngunit hindi nito protektado sa pagbagsak ang stock. Alamin ang perang pinoprotektahan, porsiyento ng hedge, dalas ng pag-aayos at gastos. Para sa obligasyon sa ibang pera, ihambing ang posisyon sa obligasyong iyon, hindi lang sa halagang nasa real na ipinapakita ng app."
+        },
+        {
+          "type": "heading",
+          "id": "custos-e-execucao",
+          "level": 2,
+          "text": "4. Gastos, presyo at halaga ng share"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ang net asset value o NAV bawat share ay bahagi ng netong halaga ng pondo. Maaaring nasa itaas o ibaba nito ang presyo sa palitan. Tingnan ang prospectus, regular na bayad, bid–ask spread, gastos sa conversion at pagitan ng balik ng pondo at index. Para sa stock, tingnan din ang kita bawat rehiyon, margin at utang."
+        },
+        {
+          "type": "figure",
+          "src": "/markets/card-art/etfs/07.webp",
+          "alt": "Tinitimbang ni Lobo ang magkakaibang grupo ng asset.",
+          "caption": "Ibinabalik ng rebalancing ang bawat hawak sa itinakdang papel nang hindi kailangan ng hula sa merkado."
+        },
+        {
+          "type": "paragraph",
+          "text": "Magkakaiba ang oras na lumilitaw ang gastos. Tuloy-tuloy ang fee ng pondo; ang spread naman ay agwat ng pinakamagandang bid at ask sa transaksyon. Sa halimbawang bid na BRL 99.90 at ask na BRL 100.10, BRL 0.20 ang spread, o 0.20% ng gitnang BRL 100. Kung bumili ka sa ask at agad nagbenta sa bid nang hindi nagbago ang orders at sapat ang dami, BRL 0.20 bawat share ang gastos bago ang iba pang bayarin. Maaaring ibang presyo ang maabot ng mas malaking order."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sukatin ang diperensiya sa balik laban sa index gamit ang parehong panahon, pera at pagtrato sa dividend. Kung 10.0% ang total return index at 9.6% ang share sa parehong batayan, 0.4 puntong porsiyento ang lamang ng index. Maaaring magmula ito sa fee, cash, sampling, buwis sa kinita at mga operasyon ng pondo. Hiwalay ang tracking error: sinusukat nito ang pag-alog ng diperensiya sa paglipas ng panahon. Puwedeng palagiang mas mababa ang balik dahil sa fee ngunit matatag ang pagsunod sa index."
+        },
+        {
+          "type": "heading",
+          "id": "criacoes-resgates",
+          "level": 2,
+          "text": "5. Bakit maaaring maiba ang presyo ng share sa NAV?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Karaniwang umiiral nang share ang ipinagpapalit ng retail investor. Hiwalay ang proseso para sa paglikha o pagtubos ng malalaking batch sa mismong pondo. Kung gumagana ito at mas malaki sa gastos ang agwat ng presyo, makatutulong ang mga kalahok na ilapit ang presyo sa NAV sa kalakalan ng share at basket. Hindi ito awtomatiko: maaaring mahal ikalakal ang basket, sarado sa kabilang time zone, o luma ang presyong batayan."
+        },
+        {
+          "type": "paragraph",
+          "text": "Kung BRL 102 ang share at BRL 100 ang pinakahuling NAV, 2% ang nakikitang premium. Kung tumaas na ang halaga ng basket bago ma-update ang NAV, maaaring resulta lamang ito ng oras at hindi totoong sobrang presyo. Suriin ang oras, paraan ng pagkukuwenta at order-book depth. Pahiwatig lamang ang volume sa screen: mahalaga rin ang merkado ng mga asset at ang mga maaaring makatransaksyon."
+        },
+        {
+          "type": "heading",
+          "id": "selecao-veiculos",
+          "level": 2,
+          "text": "6. Maaaring magkaiba ang balik ng dalawang mukhang magkatulad na ETF"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ihambing ang mga hawak at paraan ng replication. Sa full replication, tinatangkang hawakan ang buong index; sa sampling, pipili ng subset na inaasahang gagalaw nang katulad nito. Kung gumagamit ng derivative, basahin ang tuntunin sa counterparty, collateral at limitasyon. Suriin kung ipinamamahagi o iniipon ang kita, gaano kadalas at kung puwedeng muling i-invest. Mas mahalaga ito kaysa sa maliit na diperensiya ng pangalan."
+        },
+        {
+          "type": "paragraph",
+          "text": "Halimbawa, ang nakapirming bayad na BRL 20 ay 4% ng BRL 500 na hulog at 0.4% ng BRL 5,000, bago ang spread at palitan. Ang pagsasama-sama ng hulog ay maaaring magpaliit sa bahagi ng fee ngunit magpapatagal sa perang nasa labas ng investment. Ipagkumpara ang unang bayad, regular na fee, kustodiya, remittance at reinvestment. Maaaring magkaiba ang buwis ayon sa domicile ng fund, account at tax residency."
+        },
+        {
+          "type": "paragraph",
+          "text": "Hinahayaan kang siyasatin ang ulat at bumuo ng sariling hinuha ng indibidwal na stock, ngunit inaako mo ang panganib sa linya ng kita, refinancing, pamamahala at valuation na ipinamahagi sa malawak na index. Kung inaasahang tataas ang kita, tingnan kung sinusuportahan ito ng margin at cash flow. Kung 10% ng portfolio ang posisyon at bumagsak ito nang 40%, 4% ang kabawasan sa kabuuan kung hindi gagalaw ang iba."
+        },
+        {
+          "type": "heading",
+          "id": "rebalanceamento",
+          "level": 2,
+          "text": "7. Rebalancing ayon sa tuntunin, hindi hula"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa BRL 100,000 na may BRL 77,000 pangunahing hawak at BRL 23,000 na pantulong, ang pagdagdag ng BRL 10,000 sa pantulong lamang ay magbibigay ng kabuuang BRL 110,000, na hati sa BRL 77,000 at BRL 33,000, o eksaktong 70% at 30%. Sa pagdagdag ng BRL 5,000 lang, mga 73.3% ang pangunahing hawak: nasa saklaw pero hindi nasa target. Piliin nang maaga kung target o saklaw ang babalikan."
+        },
+        {
+          "type": "paragraph",
+          "text": "Kung target ang 70% pangunahing hawak at 30% pantulong, maaaring pag-aralan muli kapag lumabas ang pangunahing hawak sa 65%–75%. Nasa labas ang 77%. Maaaring bawasan ang paglihis sa bagong hulog na nakadirekta sa pantulong nang hindi nagbebenta. Kung kulang ito, ikumpara ang singil, buwis at panganib ng manatili sa labas ng saklaw."
+        },
+        {
+          "type": "persona",
+          "persona": "harpia",
+          "title": "Pananaw ni Harpia",
+          "text": "Bukod sa timbang, itala ang hurisdiksiyon ng pondo, kustodiya at perang kailangan para sa mga bayaring popondohan ng yaman."
+        },
+        {
+          "type": "heading",
+          "id": "teste-estresse",
+          "level": 2,
+          "text": "8. Stress test at pagrerepaso ng portfolio"
+        },
+        {
+          "type": "paragraph",
+          "text": "Subukan ang maraming pagkabigla at ilista ang mga palagay. Halimbawa, 60% ang global-stock ETF, 20% indibidwal na stock at 20% cash. Kung bumagsak sa BRL ang ETF nang 15%, ang indibidwal na stock nang 30% at hindi gumalaw ang cash, 15% ang lugi: 9 puntong porsiyento mula sa ETF at 6 mula sa stock. Kung na-convert na ang mga balik sa BRL, madodoble ang epekto kung ilalapat ulit ang pagbaba ng dolyar."
+        },
+        {
+          "type": "paragraph",
+          "text": "Subukan din ang obligasyon. Kung BRL 20,000 ang reserba at BRL 18,000 ang nakaplanong gastos, may BRL 2,000 pang sobra. Kung lumitaw ang BRL 5,000 na panibagong gastos bago ang susunod na hulog, BRL 3,000 ang kulang kahit maayos pa ang pangmatagalang timbang. Nakikita rito ang kakulangan sa likididad. Itakda kung alin ang unang gagamiting pondo at ang petsa ng pagsusuri bago mapilitang magdesisyon."
+        },
+        {
+          "type": "paragraph",
+          "text": "Itala sa isang pahina ang layunin, pera ng gastos, pangunahing hawak, pinakamataas na timbang ng pantulong, saklaw na pagbabatayan ng rebalancing at pinagmumulan ng tala ng asset. Balikan ito kapag nagbago ang takdang panahon, kita, obligasyon o istruktura ng pondo. Ang pagtaas ng presyo lamang ay hindi nagpapatibay sa hinuha; hindi rin sapat ang isang pagbagsak para sabihing nagbago na ang orihinal na dahilan ng investment."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CVM: pagpili ng ETF",
+          "url": "https://www.gov.br/investidor/pt-br/investir/tipos-de-investimentos/etfs/como-escolher-um-etf"
+        },
+        {
+          "label": "SEC: kung paano gumagana ang ETF at ano ang gastos sa pangangalakal",
+          "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-24"
+        },
+        {
+          "label": "SEC: mga singil at gastos ng pondo at ETF",
+          "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/mutual-fund-and-etf-fees-and-expenses-investor-bulletin"
+        }
+      ],
+      "faq": [
+        {
+          "question": "Ilang ETF ang sapat?",
+          "answer": "Walang iisang bilang. Tingnan ang mga underlying asset, timbang at tungkulin bago magdagdag."
+        },
+        {
+          "question": "Laging mas diversified ba ang dalawang global ETF?",
+          "answer": "Hindi. Kung halos parehong kumpanya at timbang ang laman, maliit lamang ang maaaring pagbabago sa aktuwal na exposure."
+        },
+        {
+          "question": "Nawawala ba ang FX risk kung reais ang trading currency?",
+          "answer": "Hindi kinakailangan. Ipinapakita nito ang pera ng transaksyon; sa patakaran at asset ng pondo nakasalalay ang exposure."
+        },
+        {
+          "question": "Kailan maaaring mas mahal ang pondong mas mababa ang regular na bayad?",
+          "answer": "Kapag mas malaki sa natipid ang spread, bayad sa platform o conversion, buwis o pagkakaiba ng tracking. Ihambing sa paraan ng transaksyon at panahong balak mong hawakan."
+        },
+        {
+          "question": "Bakit hindi siguradong pagkakataon ang presyo sa ibaba ng NAV?",
+          "answer": "Maaaring ibang oras ang pinagmulan ng NAV at may gastos o limitasyon sa kalakalan ng basket. Ihambing ang mga napapanahong sanggunian."
+        },
+        {
+          "question": "Maaari bang mag-rebalance sa bagong kontribusyon?",
+          "answer": "Oo. Ang bagong hulog sa bahaging nasa ibaba ng target ay maaaring magpaliit ng paglihis nang walang pagbebenta. Mas mabagal kung maliit ang kontribusyon."
+        }
+      ]
+    },
+    {
+      "slug": "forex-ouro-e-petroleo",
+      "locale": "tl",
+      "translationKey": "forex-gold-oil",
+      "status": "published",
+      "title": "Forex, ginto at langis: paano nag-uugnayan ang mga merkado?",
+      "subtitle": "Paghiwalayin ang pagkabigla ng supply, galaw ng dolyar at pagbabago sa demand",
+      "description": "Gamitin ang mga senaryo para maunawaan ang ugnayan ng mga pera, ginto at langis at maihiwalay ang presyo sa dolyar sa gastos sa real.",
+      "category": "forex",
+      "author": "Varejo Investidor Research",
+      "personaLead": "lobo",
+      "datePublished": "2026-02-18",
+      "dateModified": "2026-12-08",
+      "image": "/mercados/editorial/forex-v1.webp",
+      "imageAlt": "Pinagmamasdan ni Lobo ang mga ruta ng kalakalan sa globo sa tabi ng mga tumpok ng barya sa larawang woodcut.",
+      "imageCaption": "Sinusundan ni Lobo ang daloy ng pera at kalakal bago ipaliwanag ang presyo.",
+      "tags": [
+        "Forex",
+        "Ginto",
+        "Langis",
+        "Brent",
+        "Palitan"
+      ],
+      "relatedPosts": [
+        "dolar-juros-e-mercado-global",
+        "bitcoin-liquidez-e-risco",
+        "ciclos-economicos-varejo"
+      ],
+      "seoTitle": "Forex, ginto at langis: paano nag-uugnayan ang mga merkado?",
+      "seoDescription": "Gamitin ang mga senaryo para maunawaan ang ugnayan ng mga pera, ginto at langis at maihiwalay ang presyo sa dolyar sa gastos sa real.",
+      "introduction": "Tumaas ang Brent, bumagsak ang ginto at lumakas ang dolyar. Maaaring sabay na totoo ang tatlo dahil magkakaiba ang nagtutulak sa mga merkado. Para makita ang ugnayan, tinatanong ni Lobo kung ano ang unang nagbago, saan maaaring dumaan ang epekto, at aling datos ang magpapabulaan sa hinuha.",
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "eixo-dolar",
+          "level": 2,
+          "text": "1. Ihiwalay ang pandaigdigang dolyar sa palitan sa sariling bansa"
+        },
+        {
+          "type": "paragraph",
+          "text": "Relatibo ang presyo sa Forex. Sa USD/BRL, sinasabi ng quote kung ilang real ang kailangan para sa isang dolyar. Tumutugon ang palitan sa inaasahang interes, daloy ng kapital at lokal na salik. Maaari munang tumaas ang dollar index laban sa basket samantalang bumababa ang USD/BRL. Para i-convert ang bayarin sa dolyar, gamitin ang pares ng perang pambayad."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ihambing ang quotes sa magkakatulad na oras. Maaaring paghaluin sa isang balita ang pagbubukas ng dolyar sa Asya, pagbabago ng oil futures sa Europa at pagsasara ng ginto sa New York. Ang mukhang sabay na pagtaas ay maaaring may ibang pinagmulan. Itala ang oras ng balita at quotes bago at pagkatapos. Tingnan ang mga merkadong bukas at kung sapat ang transaksyon upang masabing tugon ang presyo."
+        },
+        {
+          "type": "paragraph",
+          "text": "Hindi katumbas ng spot quote ang gastos na nakakontrata. Maaaring naka-lock na ang palitan ng ilang bili ng refinery, kahit gumagalaw pa ang reference price ng langis. Nakakatulong ang USD/BRL sa pagtantiya ng bagong bili na walang proteksyon, ngunit iba ang daloy ng perang may naunang kontrata. Tukuyin kung anong presyo ang bukas pa, kailan ang takdang bayad at ano ang kondisyon ng kontrata."
+        },
+        {
+          "type": "heading",
+          "id": "ouro",
+          "level": 2,
+          "text": "2. Ginto: bantayan ang opportunity cost"
+        },
+        {
+          "type": "paragraph",
+          "text": "Walang coupon ang pisikal na ginto. Kung tumaas ang inaasahang totoong rate, maaaring maging mas kaakit-akit kaysa rito ang bond na protektado sa implasyon. Maaari pa ring suportahan ng demand para sa proteksyon o pagbili ng sentral na bangko ang ginto. Ikumpara sa parehong panahon ang totoong rate, dolyar at senyales ng stress, nang hindi isinisisi sa isang indicator ang lahat."
+        },
+        {
+          "type": "figure",
+          "src": "/mercados/editorial/ouro-v1.webp",
+          "alt": "Sinusuri ni Harpia ang tatlong nakapatong na bar ng ginto.",
+          "caption": "Maaaring magpakita ng demand sa proteksyon ang pagtaas ng ginto kahit lumalakas din ang USD."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ang totoong rate sa merkado ay hindi simpleng US policy rate minus ang huling implasyon. Isang sanggunian ang real yield ng US Treasury na protektado sa implasyon, gaya ng TIPS. Ihambing sa parehong maturity, halimbawa sampung taon. Pinaghahalo ng maikling rate ngayon at pangmatagalang real yield ang dalawang takdang panahon at maaaring matakpan kung aling inaasahan ang nagbago."
+        },
+        {
+          "type": "paragraph",
+          "text": "Kathang-isip na halimbawa: tumaas ang sampung-taong real yield mula 1.5% hanggang 2.0% habang bumaba ang ginto nang 3%. Tugma ito sa pagiging mas kaakit-akit ng alternatibong nagbibigay ng interes, pero hindi nito pinatutunayang iyon ang sanhi o lumilikha ng tuntuning “bawat 0.5 punto ay katumbas ng 3%.” Kung sa ibang pagkakataon parehong tumaas ang ginto at rate, siyasatin ang demand para sa proteksyon, pagbili ng sentral na bangko, dolyar at natatanging pangyayari sa ginto."
+        },
+        {
+          "type": "paragraph",
+          "text": "Nagbabago ang exposure depende sa instrumento. May gastos sa pag-iingat at transaksyon ang pisikal na gold bar; ang pondo ay maaaring may fee at sariling kustodiya; sa futures, may margin at maturity. Sa stock ng minahan, kasama ang gastos sa pagkuha, utang, produktibidad at desisyon ng kumpanya. Tingnan ang presyong batayan at ang bahaging nagmumula sa salik na hindi direktang presyo ng ginto."
+        },
+        {
+          "type": "heading",
+          "id": "energia",
+          "level": 2,
+          "text": "3. Langis: dalawang paliwanag sa parehong pagtaas"
+        },
+        {
+          "type": "paragraph",
+          "text": "Maaaring tumaas ang bariles kahit mahina ang ekonomiya kung naputol ang supply. Mahalaga kung gaano karami at katagal ang mawawala, at kung mapupunan ng stock o ibang producer. Sa pagbangon ng demand, maaaring magmula ang pagtaas sa industriya at transportasyon. Tingnan ang produksyon, imbentaryo at inaasahan para paghiwalayin ang dalawang kuwento."
+        },
+        {
+          "type": "figure",
+          "src": "/mercados/editorial/petroleo-v1.webp",
+          "alt": "Si Lobo sa tabi ng mga bariles, planta at tanker.",
+          "caption": "Mula balon hanggang mamimili, may epekto ang transportasyon at imbakan sa presyong dumarating sa rehiyon."
+        },
+        {
+          "type": "heading",
+          "id": "qualidade-e-entrega",
+          "level": 2,
+          "text": "4. Ang bariles sa balita ay hindi ang presyo ng bawat refinery"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ang Brent at WTI ay mga benchmark ng magkaibang merkado, kontrata at delivery point. Ang pisikal na kargamento ay maaaring may premium o diskuwento depende sa pinagmulan, destinasyon at uri ng langis. Ang density at sulfur content ay may kinalaman sa nalilikhang produkto at kailangang refining. Hindi laging mapapalitan ang uri ng crude nang hindi nagbabago ang gastos o ani ng refinery."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa halimbawang kargamento, US$4 bawat bariles ang premium sa Brent at US$3 ang freight. Kung US$80 ang Brent, US$87 ang delivered cost bago buwis. Matapos ang hadlang sa logistics, bumaba ang Brent sa US$78 ngunit tumaas ang premium sa US$7 at freight sa US$6. US$91 na ang delivered cost. Nawawala ang tila kontradiksiyon kapag aktuwal na halaga sa destinasyon ang tiningnan, hindi index lamang."
+        },
+        {
+          "type": "table",
+          "caption": "Halimbawa: maaaring tumaas ang delivered cost kahit bumaba ang Brent",
+          "headers": [
+            "Bahagi kada bariles",
+            "Bago",
+            "Pagkatapos"
+          ],
+          "rows": [
+            [
+              "Pandaigdigang benchmark",
+              "US$80",
+              "US$78"
+            ],
+            [
+              "Premium ng kargamento",
+              "US$4",
+              "US$7"
+            ],
+            [
+              "Freight",
+              "US$3",
+              "US$6"
+            ],
+            [
+              "Delivered cost bago buwis",
+              "US$87",
+              "US$91"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Kung balita ang “mas malaking pandaigdigang supply,” itanong kung anong uri ng langis, saan ito naroroon, paano ihahatid at kailan mapapalitan ang dating kargamento. Maaaring magipit ang rehiyon kahit sapat ang kabuuang dami dahil wala ang ruta o hindi angkop ang langis sa refinery."
+        },
+        {
+          "type": "heading",
+          "id": "curva-e-estoques",
+          "level": 2,
+          "text": "5. Ano ang sinasabi ng maturity tungkol sa kasalukuyang supply?"
+        },
+        {
+          "type": "paragraph",
+          "text": "May sariling presyo ang bawat maturity. Contango kapag mas mahal ang mas malayong kontrata kaysa sa mas malapit, backwardation kapag kabaligtaran. Maaaring magkaiba ang hugis sa bawat bahagi ng curve: gipit ngayon ngunit inaasahang gagaan kalaunan. Nakaaapekto ang financing, imbakan at halaga ng pagkakaroon ng langis ngayon sa pagitan ng mga presyo."
+        },
+        {
+          "type": "paragraph",
+          "text": "Kung ang malapit na kontrata ay umakyat mula US$80 tungong US$88 at ang anim na buwang kontrata ay mula US$80 tungong US$82, lumawak ang agwat mula zero hanggang US$6 bawat bariles. Tugma ito sa pangangailangan ng agarang delivery ngunit hindi patunay ng pandaigdigang kakulangan. Tingnan ang stock at daloy sa rehiyon at ang calendar: malapit sa maturity, maaaring may epekto ang delivery at paglipat sa mas aktibong kontrata."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa datos ng imbentaryo, huwag lang basahin kung tumaas o bumaba. Ang bawas ay maaaring dahil sa mas kaunting import, mas maraming export, mas matinding refining o mas mababang produksyon. Hindi laging sabay ang stock ng crude at refined product. Maaaring mas mabilis ubusin ng refinery ang crude habang dinaragdagan ang supply ng gasolina, depende sa benta at shipment. Tingnan kung isang rehiyon o buong bansa ang datos."
+        },
+        {
+          "type": "paragraph",
+          "text": "Kadalasang mas mahalaga ang sorpresa kaysa raw headline. Kung inaasahan ang bawas na 5 milyong bariles ngunit 2 milyon lamang ang naitalang bawas, nabawasan ang stock ngunit 3 milyong bariles pa ring mas mataas ang availability kaysa sa inaasahan. Maaari pa ring bumaba ang presyo nang walang kontradiksiyon."
+        },
+        {
+          "type": "heading",
+          "id": "simulacao-cambial",
+          "level": 2,
+          "text": "6. Itantiya ang halaga ng bariles sa lokal na pera"
+        },
+        {
+          "type": "scene",
+          "kind": "flow",
+          "title": "Mula sa bariles sa USD hanggang gastos sa BRL",
+          "summary": "Inihihiwalay ng tatlong kathang-isip na senaryo ang Brent, palitan at pinagsamang epekto. BRL 400 ang batayan, bago freight at buwis.",
+          "states": [
+            {
+              "label": "Palitan lang ang tumaas",
+              "description": "Pareho ang Brent sa USD ngunit mas maraming BRL ang kailangan kada dolyar.",
+              "items": [
+                {
+                  "label": "Brent",
+                  "value": "US$80"
+                },
+                {
+                  "label": "USD/BRL",
+                  "value": "5.50"
+                },
+                {
+                  "label": "Gastos kada bariles",
+                  "value": "BRL 440 · +10%"
+                }
+              ]
+            },
+            {
+              "label": "Langis lang ang tumaas",
+              "description": "Hindi gumalaw ang palitan; puro pandaigdigang presyo ang dahilan.",
+              "items": [
+                {
+                  "label": "Brent",
+                  "value": "US$90"
+                },
+                {
+                  "label": "USD/BRL",
+                  "value": "5.00"
+                },
+                {
+                  "label": "Gastos kada bariles",
+                  "value": "BRL 450 · +12.5%"
+                }
+              ]
+            },
+            {
+              "label": "Parehong tumaas",
+              "description": "Imultiply ang mga factor: 1.125 × 1.10 = 1.2375.",
+              "items": [
+                {
+                  "label": "Brent",
+                  "value": "US$90"
+                },
+                {
+                  "label": "USD/BRL",
+                  "value": "5.50"
+                },
+                {
+                  "label": "Gastos kada bariles",
+                  "value": "BRL 495 · +23.75%"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "I-multiply ang pandaigdigang presyo sa USD/BRL: US$80 × BRL 5.00 = BRL 400; US$90 × BRL 5.50 = BRL 495. Presyo ito ng na-convert na bariles, hindi presyo ng litro sa gasolinahan. Nakasalalay sa mga produktong pino, refining, imbentaryo, freight, buwis at patakaran sa presyo kung kailan at gaano kalaki ang epekto sa mamimili."
+        },
+        {
+          "type": "heading",
+          "id": "rolagem-e-instrumentos",
+          "level": 2,
+          "text": "7. Bakit hindi laging kasabay ng bariles ang futures fund?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Kailangang palitan ng pondong gumagamit ng oil futures ang kontratang malapit nang mag-expire. Tinatawag itong roll. Patakaran ng pondo ang nagtatakda ng maturity at timing. Ang performance ay mula sa aktuwal na kontratang hinawakan, at maaari pang kasama ang yield sa cash o collateral, gastos at management fee. Ihambing ang pondo sa index na nasa opisyal na dokumento, hindi lang sa tsart ng pinakamalapit na futures."
+        },
+        {
+          "type": "paragraph",
+          "text": "Kung isinara ng pondo ang kontrata sa US$80 at lumipat sa susunod na buwan sa US$83, hindi agad ito lugi ng US$3 dahil lamang sa palit; may sariling panimulang presyo ang bagong kontrata at maaaring ayusin ang exposure. Kung bumaba ito mula US$83 tungong US$80 habang papalapit ang maturity, humigit-kumulang 3.61% ang pagbaba ng kontrata kahit ipagpalagay na matatag ang spot. Hindi ito pagtataya ng tunay na pondo."
+        },
+        {
+          "type": "paragraph",
+          "text": "Iba rin ang producer, refinery at distributor stocks. Maaaring nakabenta na nang maaga sa fixed price ang producer kaya maliit ang agarang pakinabang mula sa pagtaas. Bumibili ng crude at nagbebenta ng refined product ang refinery; nakasalalay ito sa diperensiya. Maaaring lumiit ang refining margin kung mas mabilis tumaas ang crude kaysa sa produktong pino."
+        },
+        {
+          "type": "heading",
+          "id": "leitura-intermercado",
+          "level": 2,
+          "text": "8. Ihambing ang tatlo nang hindi pinipilit na iisa ang dahilan"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa energy supply shock, maaaring tumaas ang langis at pati ginto kung malakas ang paghahanap ng proteksyon. Maaaring lumakas ang demand sa USD kapag may stress ngunit bawat pares ay depende sa kabilang pera at mga ekonomiya. Maaaring makinabang ang net oil exporter sa mataas na presyo, pero hindi garantisadong lalakas ang pera kung lumaki rin ang lokal na panganib o lumabas ang kapital."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa pagbagal na walang kakulangan ng supply, maaaring bumaba ang langis dahil sa mas mahinang inaasahang demand. Maaaring pabor sa USD ang paghahanap ng likididad. Puwedeng bilhin ang ginto para sa proteksyon o ibenta para makalikom ng cash. Hindi kapalit ng pagsuri sa unang mga araw ng shock ang correlation na kinuha sa tahimik na mga linggo."
+        },
+        {
+          "type": "table",
+          "caption": "Mga pahiwatig para ihambing ang paliwanag, hindi mga hula",
+          "headers": [
+            "Hinuha",
+            "Unang susuriin",
+            "Ano ang makapagpapahina rito"
+          ],
+          "rows": [
+            [
+              "Agarang kakulangan ng langis",
+              "Malalapit na maturity, imbentaryo, ruta",
+              "Tumaas ang malapit na kontrata ngunit walang pisikal na paghigpit; suriin ang rehiyon, oras at datos."
+            ],
+            [
+              "Mas malakas na pandaigdigang demand",
+              "Pagkonsumo, industriya at transportasyon",
+              "Nakatutok ang pagtaas sa isang ruta o uri ng langis."
+            ],
+            [
+              "Nagbago ang opportunity cost ng ginto",
+              "Real yield, USD at ginto sa parehong panahon",
+              "Matatag ang ginto kahit tumaas ang real yield; suriin ang ibang buyer at daloy."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Ihiwalay ang laki ng exposure sa kalidad ng paliwanag. Maaaring mali na o nakapaloob na sa presyo kahit maayos ang hinuha. Itala kung gaano umaasa ang bawat hawak sa enerhiya, palitan at real yield at kung saan may parehong panganib ang dalawang posisyon. Maaaring sabay tumugon sa balita ang oil fund sa USD at stock na nakadepende rin ang kita sa langis, kahit magkaiba ang mga pangalan."
+        },
+        {
+          "type": "heading",
+          "id": "caso-lobo",
+          "level": 2,
+          "text": "9. Halimbawang kaso: pandaigdigan ba ang epekto o sa isang ruta lamang?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa kathang-isip na umaga, tatlong alerto sa loob ng 15 minuto ang natanggap ni Lobo: umakyat ang pinakamalapit na oil contract, lumakas ang dolyar laban sa perang gamit ng negosyo, at pabalik-balik ang ginto. Hindi niya agad tinawag itong iisang inflation trade. Nauna ang balita ng pagkaantala ng transportasyon, kasabay ng lokal na datos ang palitan, at gumalaw ang ginto bago pa nakumpirma ang atraso ng kargamento. Humihina ang paliwanag na iisa ang sanhi kapag tiningnan ang pagkakasunod."
+        },
+        {
+          "type": "paragraph",
+          "text": "Unang hinuha: rehiyonal na kakulangan; mas mahal para sa umaasang buyer ngunit makaaangkop ang refinery na may ibang mapagkukunan. Ikalawa: pangmatagalang supply shock na hindi kayang tumbasan ng ibang ruta at kumakalat sa iba’t ibang uri ng langis. Ikumpara ang premium bago at pagkatapos, mga malalayong maturity at datos kung gaano katagal ang pagkakaantala. Hindi sinasagot ng bilis ng headline kung alin ang mas makaaapekto sa susunod na mga buwan."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa badyet matatapos ang pagsusuri, hindi sa tsart. Sa 10,000 bariles na US$80 at BRL 5.00 bawat dolyar, BRL 4 milyon ang batayan. Kung US$88 ang langis at BRL 5.25 ang USD, BRL 4.62 milyon ang halaga bago iba pang gastos. Ang BRL 620,000 na pagitan ay hindi tiyak na lugi: maaaring nakapirmi na ang presyo ng ilang bahagi o maipasa ang gastos sa benta. Tantiya ito ng exposure na bukas pa sa ilalim ng mga palagay."
+        },
+        {
+          "type": "paragraph",
+          "text": "Kung na-lock ang palitan ng kalahati sa BRL 5.00 bawat USD at bukas ang kalahati, BRL 5.125 ang average conversion bago ang gastos sa hedge. Sa US$88 bawat bariles, BRL 4.51 milyon ang ilalabas. Nananatili ang panganib sa presyo ng langis: binabawasan ng FX hedge ang epekto ng USD, hindi ang pag-akyat ng raw material. Sa ginto, tukuyin muna ang pinoprotektahan: kapangyarihang bumili, panganib sa palitan o lugi sa partikular na portfolio."
+        },
+        {
+          "type": "heading",
+          "id": "criterios-leitura",
+          "level": 2,
+          "text": "10. Bago pag-ugnayin ang mga galaw, subukin ang hinuha"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Itakda ang panahon at batayan. Halimbawa, hindi pareho ang spot Brent at futures.",
+            "Tingnan ang asset sa USD at lokal na pera upang maihiwalay ang palitan.",
+            "Bumuo ng dalawang posibleng paliwanag at tukuyin kung anong datos, gaya ng stock o real yield, ang makapaghihiwalay sa kanila.",
+            "Suriin ang instrumento. Hindi laging sabay ang futures fund, stock ng producer at pisikal na bariles."
+          ]
+        },
+        {
+          "type": "persona",
+          "persona": "lobo",
+          "title": "Pananaw ni Lobo",
+          "text": "Isulat ang masusuring hinuha: “Kung ang pagtaas ay mula sa kakulangan ng supply at hindi ito napupunan ng imbentaryo, maaaring mas mabilis umakyat ang malalapit na kontrata.” Kapag hindi ito nangyari, balikang suriin ang paliwanag bago dagdagan ang exposure."
+        }
+      ],
+      "sources": [
+        {
+          "label": "BIS: pag-aaral sa mga pamilihan ng palitan",
+          "url": "https://data.bis.org/topics/DER"
+        },
+        {
+          "label": "World Gold Council: mga salik sa presyo ng ginto",
+          "url": "https://www.gold.org/goldhub/research/gold-outlook-2026"
+        },
+        {
+          "label": "EIA: mga salik sa presyo ng langis",
+          "url": "https://www.eia.gov/finance/markets/crudeoil/"
+        },
+        {
+          "label": "World Bank: makasaysayang datos sa mga kalakal",
+          "url": "https://www.worldbank.org/en/research/commodity-markets"
+        },
+        {
+          "label": "US Treasury: pang-araw-araw na real yield curve",
+          "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_real_yield_curve"
+        },
+        {
+          "label": "ICE: mga detalye ng Brent futures",
+          "url": "https://www.ice.com/products/219"
+        },
+        {
+          "label": "EIA: stock at balanse ng supply at demand",
+          "url": "https://www.eia.gov/finance/markets/crudeoil/balance.php"
+        }
+      ],
+      "faq": [
+        {
+          "question": "Puwede bang sabay tumaas ang ginto at dolyar?",
+          "answer": "Oo. Sa pag-iwas sa panganib, maaaring sabay na hanapin ang likididad sa USD at proteksyon sa ginto. Depende sa sanhi at panahong sinukat."
+        },
+        {
+          "question": "Kung tumaas ng 10% ang Brent, tataas din ba ng 10% ang gasolina?",
+          "answer": "Hindi kinakailangan. Palitan, refining, distribusyon, buwis, stock at patakaran sa presyo ang nakaaapekto sa lakas at bilis ng paglipat."
+        },
+        {
+          "question": "Garantiya ba ng proteksyon ang nakaraang correlation?",
+          "answer": "Hindi. Nagbabago ang relasyon sa iba’t ibang kalagayan. Tukuyin ang luging nais bawasan at subukan sa magkakaibang senaryo."
+        },
+        {
+          "question": "Patunay ba ng kakulangan ang backwardation?",
+          "answer": "Hindi. Tugma ito sa mas mataas na halaga ng malapit na delivery, ngunit basahin kasabay ng imbentaryo, aktuwal na supply, lugar at calendar."
+        },
+        {
+          "question": "Lugi ba agad kung lumipat mula sa murang futures patungo sa mas mahal?",
+          "answer": "Hindi agad katumbas ng agwat ang lugi. Ang balik ay nakadepende sa presyo at exposure pagkatapos mag-roll, galaw ng kontrata, cash at gastos."
+        },
+        {
+          "question": "Paano maayos na ikumpara ang Brent at WTI?",
+          "answer": "Itapat ang petsa at oras, ihambing ang katumbas na maturity ng futures, at tandaan ang natatanging kondisyon ng bawat benchmark at delivery."
+        }
+      ]
+    }
+  ]
+}

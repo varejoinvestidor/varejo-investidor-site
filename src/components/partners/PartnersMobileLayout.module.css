@@ -1,0 +1,37 @@
+/* Match the surrounding max-w-6xl sections; cap the logical dimension itself. */
+.roleComparison { inline-size:100%; max-inline-size:72rem; min-inline-size:0; margin-inline:auto; }
+.roleComparisonNote { max-inline-size:72ch; margin-block:1rem 0; color:#cbbca5; font-size:.875rem; line-height:1.6; }
+:global(html[data-site-theme="light"]) .roleComparisonNote { color:#554938; }
+.roleTable { text-align:start; font-size:.875rem; line-height:1.5; }
+.commercialGrid { grid-template-columns:minmax(0,1fr); min-inline-size:0; }
+.copy { min-inline-size:0; overflow-wrap:anywhere; }
+.desktopTable { display:none; min-inline-size:0; max-inline-size:100%; }
+.mobileList { display:grid; gap:.7rem; list-style:none; margin:1.25rem 0 0; padding:0; min-inline-size:0; }
+.mobileList li { min-inline-size:0; border:1px solid #655849; border-radius:.55rem; background:#171612; padding:.78rem; }
+.mobileList strong { display:block; margin-bottom:.55rem; color:#f7ebd5; font-weight:750; overflow-wrap:anywhere; }
+.mobileList small { display:block; color:#dbcab2; font-size:.73rem; margin-bottom:.2rem; }
+.mobileList dl { display:grid; gap:.46rem; margin:0; }
+.mobileList dl > div { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:.38rem .7rem; border-top:1px solid #514635; padding:.45rem 0 0; align-items:start; }
+.mobileList dt,.mobileList dd { margin:0; min-inline-size:0; overflow-wrap:anywhere; font-size:.85rem; }
+.mobileList dt { color:#d9c8b2; }
+.mobileList dd { color:#fff7eb; text-align:end; font-variant-numeric:tabular-nums; }
+:global(html[data-site-theme="light"]) .mobileList li { background:#fffdf8; border-color:#cfc1ab; }
+:global(html[data-site-theme="light"]) .mobileList strong,
+:global(html[data-site-theme="light"]) .mobileList dd { color:#231d13; }
+:global(html[data-site-theme="light"]) .mobileList dt,
+:global(html[data-site-theme="light"]) .mobileList small { color:#554938; }
+:global(html[data-site-theme="light"]) .mobileList dl > div { border-color:#ded2bf; }
+@media(min-width:900px) {
+  .mobileList { display:none; }
+  .desktopTable { display:block; }
+  .desktopTable table { width:100%; table-layout:fixed; }
+  .desktopTable :is(td,th) { overflow-wrap:anywhere; padding-inline:.35rem; }
+  .desktopTable .roleTable :is(td,th) { padding:.8rem clamp(.65rem, 1.4vw, 1.15rem); vertical-align:top; }
+  .roleTable th:nth-child(1), .roleTable th:nth-child(2), .roleTable th:nth-child(5) { inline-size:20%; }
+  .roleTable th:nth-child(3) { inline-size:26%; }
+  .roleTable th:nth-child(4) { inline-size:14%; }
+  .desktopTable .roleTable :is(th,td):first-child { padding-inline-start:0; }
+  .desktopTable .roleTable :is(th,td):last-child { padding-inline-end:0; }
+}
+@media(min-width:1024px) { .commercialGrid { grid-template-columns:minmax(0,15rem) minmax(0,1fr); } }
+@media(max-width:390px) { .mobileList dl > div { grid-template-columns:minmax(0,1fr); } .mobileList dd { text-align:start; } }

@@ -1,0 +1,3 @@
+export const SELECT_MANAGEMENT_FEE = 0.7;
+export const SELECT_REFERENCE_RATE = 14;
+export const SELECT_PERFORMANCE_RATE = 30;

@@ -1,0 +1,370 @@
+.language-gate-grid {
+  background-image:
+    linear-gradient(rgba(198, 153, 74, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(198, 153, 74, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at 50% 40%, black, transparent 78%);
+}
+
+.language-gate-panel {
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(198, 153, 74, 0.12);
+}
+
+.language-gate-mobile-mascots-image {
+  max-height: clamp(12rem, 58vw, 16.5rem);
+}
+
+@media (max-width: 767px) {
+  .language-gate-option {
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+  }
+
+  .language-gate-native-name {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+    font-size: 1.05rem;
+    line-height: 1.2;
+  }
+
+  .language-gate-suggested-badge {
+    background: rgba(198, 153, 74, 0.22) !important;
+    border-color: rgba(198, 153, 74, 0.72) !important;
+    color: #e8c778 !important;
+    box-shadow: 0 0 12px rgba(198, 153, 74, 0.2);
+  }
+
+  .language-gate-enter-label {
+    flex-shrink: 0;
+    margin-left: auto;
+    padding-left: 0.65rem;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+  }
+}
+
+.language-gate-option:focus-visible {
+  outline: 2px solid #c6994a;
+  outline-offset: 2px;
+}
+
+.language-gate-compact {
+  box-shadow:
+    0 16px 48px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(198, 153, 74, 0.14);
+}
+
+.language-gate-compact-trigger {
+  min-height: 3.25rem;
+}
+
+.language-gate-compact-menu {
+  max-height: min(42vh, 18.5rem);
+}
+
+.whatsapp-channel-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.whatsapp-channel-card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+}
+
+.whatsapp-channel-card-cta {
+  margin-top: auto;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .language-gate-glow {
+    display: none;
+  }
+}
+
+/* WhatsApp conversion path: free levels, then Elite and its checkout. */
+.whatsapp-channels-landing {
+  --journey-surface: #11100e;
+  --journey-rule: #514739;
+  --journey-accent: #e6c98a;
+  --journey-text: #f4f0e8;
+  --journey-muted: #ddd3c5;
+  --journey-primary: #0b6841;
+}
+html[data-site-theme="light"] .whatsapp-channels-landing {
+  --journey-surface: #fff;
+  --journey-rule: #d8cdc0;
+  --journey-accent: #745018;
+  --journey-text: #1a1612;
+  --journey-muted: #53483b;
+}
+.whatsapp-channels-landing .whatsapp-journey-back,
+.whatsapp-channels-landing .whatsapp-journey-plans {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: .5rem .85rem;
+  border: 1px solid var(--journey-rule);
+  color: var(--journey-text) !important;
+  font-size: .875rem;
+  font-weight: 650;
+}
+.whatsapp-channels-landing .whatsapp-journey-nav {
+  margin-block: 1.25rem;
+  text-align: center;
+}
+.whatsapp-channels-landing .whatsapp-journey-nav ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .55rem;
+  margin: .6rem auto 0;
+  max-width: 44rem;
+  list-style: none;
+  padding: 0;
+}
+.whatsapp-channels-landing .whatsapp-journey-nav a {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .35rem .5rem;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: .45rem;
+  background: var(--journey-surface);
+  border: 1px solid var(--journey-rule);
+  color: var(--journey-text) !important;
+  font-size: .875rem;
+  font-weight: 650;
+}
+.whatsapp-channels-landing .whatsapp-journey-nav a span,
+.whatsapp-channels-landing .whatsapp-journey-badge,
+.whatsapp-channels-landing .whatsapp-journey-label {
+  color: var(--journey-accent) !important;
+  font-size: .75rem;
+  font-weight: 750;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.whatsapp-channels-landing .whatsapp-journey-badge {
+  display: inline-block;
+  border: 1px solid var(--journey-rule);
+  padding: .25rem .65rem;
+  margin-bottom: .625rem;
+}
+.whatsapp-channels-landing .whatsapp-journey-receives {
+  color: var(--journey-muted);
+  border-top: 1px solid var(--journey-rule);
+  padding-top: .75rem;
+  padding-bottom: 1rem;
+}
+.whatsapp-channels-landing .whatsapp-journey-receives ul {
+  display: grid;
+  gap: .4rem;
+  list-style: disc;
+  padding-inline-start: 1.25rem;
+  margin-top: .5rem;
+  font-size: .9rem;
+  line-height: 1.55;
+}
+.whatsapp-channels-landing .whatsapp-journey-receives li {
+  color: var(--journey-muted) !important;
+}
+.whatsapp-channels-landing .whatsapp-journey-receives li::marker {
+  color: var(--journey-accent);
+}
+.whatsapp-channels-landing .whatsapp-journey-elite,
+.whatsapp-channels-landing .whatsapp-journey-checkout {
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+  background: var(--journey-surface) !important;
+  color: var(--journey-text) !important;
+  border: 1px solid var(--journey-rule);
+  padding: clamp(1.15rem, 3vw, 2rem);
+}
+.whatsapp-channels-landing .whatsapp-journey-elite {
+  border-top: 3px solid var(--journey-accent);
+}
+.whatsapp-channels-landing .whatsapp-journey-elite-image {
+  display: block;
+  margin-inline: auto;
+  object-fit: contain;
+  width: 100%;
+  max-height: 15rem;
+}
+.whatsapp-channels-landing .whatsapp-journey-checkout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+}
+.whatsapp-channels-landing a.whatsapp-journey-pay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .65rem 1rem;
+  min-height: 2.75rem;
+  background: var(--journey-primary) !important;
+  color: #fff !important;
+  font-weight: 750;
+}
+.whatsapp-channels-landing a.whatsapp-journey-pay:hover {
+  background: #085436 !important;
+}
+.whatsapp-channels-landing :is(#formiga, #lobo, #elite-harpia) {
+  scroll-margin-top: 1rem;
+}
+.whatsapp-channels-landing :is(.whatsapp-journey-back, .whatsapp-journey-plans, .whatsapp-journey-nav a):hover {
+  border-color: var(--journey-accent);
+}
+@media (min-width: 768px) {
+  .whatsapp-channels-landing .whatsapp-journey-elite {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+@media (min-width: 1024px) {
+  .whatsapp-channels-landing .whatsapp-journey-checkout {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+html[data-site-theme="light"] .whatsapp-channels-landing .whatsapp-journey-checkout {
+  background: var(--journey-surface) !important;
+}
+
+/* /idioma supports the same permanent appearance preference as the rest of the site. */
+main[data-language-gate-screen] {
+  --gate-bg: var(--vi-night-background);
+  --gate-surface: var(--vi-night-panel);
+  --gate-option: var(--vi-night-control);
+  --gate-ink: var(--vi-night-text);
+  --gate-muted: var(--vi-night-muted);
+  --gate-border: var(--vi-night-border);
+  --gate-accent: var(--vi-night-accent);
+  --gate-on-accent: #20190f;
+  --gate-selected: #393224;
+  background: var(--gate-bg) !important;
+  color: var(--gate-ink) !important;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html[data-site-theme="light"] main[data-language-gate-screen] {
+  --gate-bg: #f6f6f4;
+  --gate-surface: #fff;
+  --gate-option: #fff;
+  --gate-ink: #161920;
+  --gate-muted: #465165;
+  --gate-border: #aeb7c5;
+  --gate-accent: #514223;
+  --gate-on-accent: #fff;
+  --gate-selected: #f2ebda;
+  background: var(--gate-bg) !important;
+}
+
+main[data-language-gate-screen] > section,
+html[data-site-theme="light"] main[data-language-gate-screen] > section {
+  background: transparent !important;
+}
+
+main[data-language-gate-screen] h1,
+main[data-language-gate-screen] .language-gate-native-name,
+html[data-site-theme="light"] main[data-language-gate-screen] h1,
+html[data-site-theme="light"] main[data-language-gate-screen] .language-gate-native-name {
+  color: var(--gate-ink) !important;
+}
+
+main[data-language-gate-screen] .language-gate-muted,
+main[data-language-gate-screen] .language-gate-muted span,
+html[data-site-theme="light"] main[data-language-gate-screen] .language-gate-muted,
+html[data-site-theme="light"] main[data-language-gate-screen] .language-gate-muted span {
+  color: var(--gate-muted) !important;
+}
+
+main[data-language-gate-screen] :is(.language-gate-panel, .language-gate-callout),
+html[data-site-theme="light"] main[data-language-gate-screen] :is(.language-gate-panel, .language-gate-callout) {
+  border-color: var(--gate-border) !important;
+  background: var(--gate-surface) !important;
+  color: var(--gate-ink) !important;
+  box-shadow: 0 6px 24px rgb(0 0 0 / .07);
+}
+
+main[data-language-gate-screen] .language-gate-option,
+html[data-site-theme="light"] main[data-language-gate-screen] .language-gate-option {
+  border-color: var(--gate-border) !important;
+  background: var(--gate-option) !important;
+  color: var(--gate-ink) !important;
+}
+
+main[data-language-gate-screen] .language-gate-option:is([data-suggested], :hover),
+html[data-site-theme="light"] main[data-language-gate-screen] .language-gate-option:is([data-suggested], :hover) {
+  background: var(--gate-selected) !important;
+  border-color: var(--gate-accent) !important;
+}
+
+main[data-language-gate-screen] :is(.language-gate-logo,.language-gate-suggested-badge,.language-gate-enter-label),
+html[data-site-theme="light"] main[data-language-gate-screen] :is(.language-gate-logo,.language-gate-suggested-badge,.language-gate-enter-label) {
+  color: var(--gate-accent) !important;
+}
+main[data-language-gate-screen] .language-gate-suggested-badge,
+html[data-site-theme="light"] main[data-language-gate-screen] .language-gate-suggested-badge {
+  border-color: var(--gate-accent) !important;
+  background: var(--gate-selected) !important;
+  box-shadow: none;
+}
+main[data-language-gate-screen] .language-gate-enter-label {
+  text-shadow: none;
+  letter-spacing: .06em;
+  padding-inline-start: .3rem;
+  margin-inline-start: auto;
+  margin-left: unset;
+  padding-left: unset;
+}
+main[data-language-gate-screen] .language-gate-continue,
+html[data-site-theme="light"] main[data-language-gate-screen] .language-gate-continue {
+  background: var(--gate-accent) !important;
+  color: var(--gate-on-accent) !important;
+  border-color: var(--gate-accent) !important;
+}
+main[data-language-gate-screen] .site-theme-toggle-gate .site-theme-toggle-inner {
+  background: var(--gate-surface);
+  border-color: var(--gate-border);
+}
+main[data-language-gate-screen] .site-theme-toggle-gate .site-theme-toggle-btn {
+  min-height: 2.75rem;
+  min-width: 3rem;
+  color: var(--gate-ink);
+  padding: .35rem .65rem;
+  font-size: .8rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+main[data-language-gate-screen] .site-theme-toggle-gate button[aria-pressed="true"] {
+  background: var(--gate-accent);
+  color: var(--gate-on-accent);
+}
+main[data-language-gate-screen] button:focus-visible {
+  outline: 3px solid var(--gate-accent);
+  outline-offset: 2px;
+}
+main[data-language-gate-screen] .language-gate-mascot {
+  background: transparent !important;
+  max-height: clamp(8rem, 36vw, 18rem);
+  object-fit: contain;
+  object-position: center bottom;
+  filter: none !important;
+}
+html[data-site-theme="light"] main[data-language-gate-screen] .language-gate-glow { display: none; }
+
+.language-gate-loading {
+  background: #111318 !important;
+  color: #f2f3f6 !important;
+}
+html[data-site-theme="light"] .language-gate-loading {
+  background: #f6f6f4 !important;
+  color: #161920 !important;
+}

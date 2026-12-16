@@ -1,0 +1,17 @@
+node_modules/
+.npm-cache/
+.next/
+.next-build/
+.next-varejo/
+.vscode/
+.next-dev-job.txt
+.DS_Store
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.env
+.env.local
+.env.*.local
+.vercel
+.env*

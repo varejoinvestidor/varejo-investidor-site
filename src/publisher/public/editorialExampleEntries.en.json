@@ -1,0 +1,396 @@
+{
+  "the-architecture-of-a-multi-family-office": [
+    {
+      "title": "One family, several decision-makers",
+      "prompt": "A family uses separate teams for succession, custody and investments. What is the point of seeing those decisions together?",
+      "options": [
+        {
+          "label": "See who can decide and how one decision changes the others",
+          "correct": true,
+          "feedback": "A shared view makes conflicts visible without undoing the division of responsibilities."
+        },
+        {
+          "label": "Replace the existing specialists",
+          "correct": false,
+          "feedback": "Coordination does not replace legal, tax or investment expertise."
+        }
+      ],
+      "metrics": [],
+      "assumptions": "",
+      "id": "the-architecture-of-a-multi-family-office-1",
+      "kind": "visual"
+    },
+    {
+      "title": "Cash on paper, cash in reach",
+      "prompt": "Holding company A has R$700,000 in cash. Company B has R$200,000 and a R$350,000 bill due now. If transfers are unavailable, how large is B’s shortfall?",
+      "options": [
+        {
+          "label": "There is no shortfall",
+          "correct": false,
+          "feedback": "The group has enough in aggregate, but B cannot use A’s cash by the deadline."
+        },
+        {
+          "label": "R$150,000",
+          "correct": true,
+          "feedback": "R$350,000 minus R$200,000 leaves R$150,000 unfunded at B."
+        }
+      ],
+      "metrics": [
+        "Group cash: R$900,000",
+        "Cash available to the entity with the bill: R$200,000"
+      ],
+      "assumptions": "Fictional scenario in Brazilian reais. B has no new receipts, borrowing or intercompany transfers before the bill is due.",
+      "id": "the-architecture-of-a-multi-family-office-2",
+      "kind": "scenario"
+    },
+    {
+      "title": "Who can approve when the signatory is away?",
+      "prompt": "Before the only person who approves spending becomes unavailable, what should the family test?",
+      "options": [
+        {
+          "label": "A named deputy, documented authority and a record of approvals",
+          "correct": true,
+          "feedback": "The family can verify who is allowed to act and recover the decision trail."
+        },
+        {
+          "label": "Whether the team knows a shared password",
+          "correct": false,
+          "feedback": "Shared access is not delegated authority and makes accountability weaker."
+        }
+      ],
+      "metrics": [],
+      "assumptions": "",
+      "id": "the-architecture-of-a-multi-family-office-3",
+      "kind": "checkpoint"
+    }
+  ],
+  "forex-the-currency-market-and-the-invisible-dispute-between-economies": [
+    {
+      "title": "What does one euro cost?",
+      "prompt": "EUR/USD moves from 1.10 to 1.12 in this example. How should you read the new quote?",
+      "options": [
+        {
+          "label": "One dollar costs €1.12",
+          "correct": false,
+          "feedback": "That reverses the pair. The EUR/USD quote gives dollars per euro."
+        },
+        {
+          "label": "One euro costs US$1.12",
+          "correct": true,
+          "feedback": "The euro is the base currency; the dollar is the price per euro."
+        }
+      ],
+      "metrics": [],
+      "assumptions": "",
+      "id": "forex-the-currency-market-and-the-invisible-dispute-between-economies-1",
+      "kind": "visual"
+    },
+    {
+      "title": "Same invoice, different cost",
+      "prompt": "A fictional Brazilian importer owes US$10,000. The dollar moves from R$5.00 to R$5.30 before payment. How much more does the importer owe in reais?",
+      "options": [
+        {
+          "label": "R$3,000 more",
+          "correct": true,
+          "feedback": "US$10,000 × R$0.30 per dollar adds R$3,000 to the invoice."
+        },
+        {
+          "label": "R$300 more",
+          "correct": false,
+          "feedback": "The 30-cent difference applies to every one of the 10,000 dollars."
+        }
+      ],
+      "metrics": [
+        "Initial cost: R$50,000",
+        "Final cost: R$53,000"
+      ],
+      "assumptions": "Fictional rates. The dollar invoice is unchanged; ignore hedging, taxes and the exchange spread.",
+      "id": "forex-the-currency-market-and-the-invisible-dispute-between-economies-2",
+      "kind": "scenario"
+    },
+    {
+      "title": "Rates rise, but the currency falls",
+      "prompt": "A central bank raises its policy rate, yet its currency weakens. What should you check before attributing the move to the decision?",
+      "options": [
+        {
+          "label": "Only the size of the hike",
+          "correct": false,
+          "feedback": "One domestic rate change is not enough to identify the cause of a relative price move."
+        },
+        {
+          "label": "What was priced in, what the bank signalled next and what changed for the other currency",
+          "correct": true,
+          "feedback": "An expected hike can already be in the price. The other side of the pair matters as well."
+        }
+      ],
+      "metrics": [],
+      "assumptions": "",
+      "id": "forex-the-currency-market-and-the-invisible-dispute-between-economies-3",
+      "kind": "checkpoint"
+    }
+  ],
+  "india-the-new-frontier-of-global-capital": [
+    {
+      "title": "A growing economy and a falling fund",
+      "prompt": "Why do a country’s output and the return on a fund investing there belong on separate layers of the map?",
+      "options": [
+        {
+          "label": "A fund tracks the national GDP growth rate",
+          "correct": false,
+          "feedback": "A fund holds specific assets, not a share of every economic activity."
+        },
+        {
+          "label": "Output, company earnings, valuations and exchange rates measure different things",
+          "correct": true,
+          "feedback": "An economy can keep growing even when the listed companies in a fund fall in price."
+        }
+      ],
+      "metrics": [],
+      "assumptions": "",
+      "id": "india-the-new-frontier-of-global-capital-1",
+      "kind": "visual"
+    },
+    {
+      "title": "One return, two currencies",
+      "prompt": "In a fictional six-month period, an Indian holding gains 10% in rupees. The rupee loses 8% against your home currency. What is your return in your home currency?",
+      "options": [
+        {
+          "label": "+1.2%",
+          "correct": true,
+          "feedback": "Multiply the two factors: 1.10 × 0.92 − 1 = 1.2%."
+        },
+        {
+          "label": "+2%",
+          "correct": false,
+          "feedback": "Adding the percentages ignores that the FX move applies to the ending value in rupees."
+        }
+      ],
+      "metrics": [
+        "Local return: +10%",
+        "Currency move: −8%"
+      ],
+      "assumptions": "Fictional six-month example. No currency hedge, fees, taxes or additional distributions.",
+      "id": "india-the-new-frontier-of-global-capital-2",
+      "kind": "scenario"
+    },
+    {
+      "title": "Same country, different holdings",
+      "prompt": "Two funds both advertise exposure to India. What helps you distinguish their actual exposures?",
+      "options": [
+        {
+          "label": "The country name on the label",
+          "correct": false,
+          "feedback": "Both funds can use the same label while holding very different portfolios."
+        },
+        {
+          "label": "Index rules, sector weights, concentration, fees and currency exposure",
+          "correct": true,
+          "feedback": "The label tells you the country, not what the fund owns or how it assigns weights."
+        }
+      ],
+      "metrics": [],
+      "assumptions": "",
+      "id": "india-the-new-frontier-of-global-capital-3",
+      "kind": "checkpoint"
+    }
+  ],
+  "china-6000-years-building-a-system": [
+    {
+      "id": "china-6000-years-building-a-system-1",
+      "kind": "visual",
+      "title": "Two tracks through history",
+      "prompt": "Which comparison captures both political change and the persistence of economic networks?",
+      "options": [
+        {
+          "label": "Track institutions separately from trade and infrastructure",
+          "correct": true,
+          "feedback": "A canal may remain in use after a government changes, even when the rules change."
+        },
+        {
+          "label": "Treat every period as a single unbroken state",
+          "correct": false,
+          "feedback": "That erases changes in who governed and which rules applied."
+        }
+      ],
+      "assumptions": "Conceptual comparison. The map shows modern borders, not historical ones.",
+      "metrics": []
+    },
+    {
+      "id": "china-6000-years-building-a-system-2",
+      "kind": "scenario",
+      "title": "What can a better corridor carry?",
+      "prompt": "In a fictional canal system, 40 boats carry 20 tonnes each and make three trips a month. What is the new monthly volume if the same boats each make four trips?",
+      "options": [
+        {
+          "label": "2,400 tonnes, unchanged",
+          "correct": false,
+          "feedback": "That was the original volume at three trips per boat."
+        },
+        {
+          "label": "3,200 tonnes, up 800",
+          "correct": true,
+          "feedback": "40 boats × 4 trips × 20 tonnes equals 3,200 tonnes."
+        }
+      ],
+      "assumptions": "Imagined system, not a historical estimate. The boat count and load per trip stay constant.",
+      "metrics": [
+        "Before: 2,400 tonnes",
+        "After: 3,200 tonnes",
+        "Increase: 33.3%"
+      ]
+    },
+    {
+      "id": "china-6000-years-building-a-system-3",
+      "kind": "checkpoint",
+      "title": "A route outlasts a ruler",
+      "prompt": "A trade route remains in use after a change of government. What would show whether its economic role stayed the same?",
+      "options": [
+        {
+          "label": "Compare tolls, maintenance responsibilities and the goods carried",
+          "correct": true,
+          "feedback": "One route can serve a different set of producers and markets after a change in rules."
+        },
+        {
+          "label": "Check only whether it still follows the same path",
+          "correct": false,
+          "feedback": "That establishes physical continuity, not continuity of rules or trade."
+        }
+      ],
+      "assumptions": "Hypothetical historical comparison.",
+      "metrics": []
+    }
+  ],
+  "dollar-cycle-understand-how-it-works": [
+    {
+      "id": "dollar-cycle-understand-how-it-works-1",
+      "kind": "visual",
+      "title": "Three ways to read one dollar move",
+      "prompt": "Which clues help test why the dollar moved?",
+      "options": [
+        {
+          "label": "The oil price on its own",
+          "correct": false,
+          "feedback": "Oil can matter, but one price cannot distinguish a change in rates from a scramble for dollars."
+        },
+        {
+          "label": "Relative rates, demand for dollar liquidity and trade flows",
+          "correct": true,
+          "feedback": "These forces can reinforce or offset one another, so look for evidence on each channel."
+        }
+      ],
+      "assumptions": "Conceptual framework, not a diagnosis of a specific move.",
+      "metrics": []
+    },
+    {
+      "id": "dollar-cycle-understand-how-it-works-2",
+      "kind": "scenario",
+      "title": "Cheaper in dollars, dearer in reais",
+      "prompt": "A fictional component falls from US$100 to US$95 while the dollar rises from R$5.00 to R$5.50. What happens to its price in reais?",
+      "options": [
+        {
+          "label": "From R$500 to R$522.50, up 4.5%",
+          "correct": true,
+          "feedback": "The currency move outweighs the discount: 95 × 5.50 = R$522.50."
+        },
+        {
+          "label": "From R$500 to R$475, down 5%",
+          "correct": false,
+          "feedback": "That keeps the original exchange rate fixed and misses the higher cost of a dollar."
+        }
+      ],
+      "assumptions": "Illustrative Brazilian import; no freight, taxes or contract adjustment.",
+      "metrics": [
+        "Dollar price: −5%",
+        "Reais per dollar: +10%",
+        "Cost in reais: +4.5%"
+      ]
+    },
+    {
+      "id": "dollar-cycle-understand-how-it-works-3",
+      "kind": "checkpoint",
+      "title": "Two prices are not a causal test",
+      "prompt": "The dollar rises while an emerging-markets index falls. Which comparison helps isolate the exchange-rate effect?",
+      "options": [
+        {
+          "label": "Assume the dollar explains the whole fall",
+          "correct": false,
+          "feedback": "Two moves happening together do not reveal the mechanism."
+        },
+        {
+          "label": "Use the same index basket in local currency and dollars, then check other news and flows",
+          "correct": true,
+          "feedback": "This helps distinguish currency conversion from changes in local prices."
+        }
+      ],
+      "assumptions": "Fictional example; no trade signal.",
+      "metrics": [
+        "Use the same period and index constituents."
+      ]
+    }
+  ],
+  "the-cost-of-rushing-investments": [
+    {
+      "id": "the-cost-of-rushing-investments-1",
+      "kind": "visual",
+      "title": "Where haste turns into risk",
+      "prompt": "Which sequence shows how rushing can leave a household with less room to recover from a mistake?",
+      "options": [
+        {
+          "label": "An unrealistic deadline leads to a commitment beyond available cash",
+          "correct": true,
+          "feedback": "The cash commitment, not the feeling of urgency alone, reduces room for error."
+        },
+        {
+          "label": "A faster decision makes the return more certain",
+          "correct": false,
+          "feedback": "Speed does not make outcomes more predictable or increase available cash."
+        }
+      ],
+      "assumptions": "Illustrative mechanism, not a recommendation.",
+      "metrics": []
+    },
+    {
+      "id": "the-cost-of-rushing-investments-2",
+      "kind": "scenario",
+      "title": "A 20% loss takes more than 20% to undo",
+      "prompt": "A fictional investment falls from R$10,000 to R$8,000. How large a gain on R$8,000 gets back to the starting value?",
+      "options": [
+        {
+          "label": "20%",
+          "correct": false,
+          "feedback": "20% of R$8,000 is R$1,600, leaving a gap of R$400."
+        },
+        {
+          "label": "25%",
+          "correct": true,
+          "feedback": "The R$2,000 gap divided by the remaining R$8,000 equals 25%."
+        }
+      ],
+      "assumptions": "No fees, taxes or additional contributions.",
+      "metrics": [
+        "Loss: 20%",
+        "Required recovery: 25%"
+      ]
+    },
+    {
+      "id": "the-cost-of-rushing-investments-3",
+      "kind": "checkpoint",
+      "title": "Whose deadline is it?",
+      "prompt": "An offer gives you a few hours to evaluate a commitment that will tie up cash for years. Which question separates the seller’s deadline from your financial needs?",
+      "options": [
+        {
+          "label": "What does waiting cost compared with making a commitment I do not fully understand?",
+          "correct": true,
+          "feedback": "A sales deadline does not determine when you will need the cash."
+        },
+        {
+          "label": "How many others have already accepted?",
+          "correct": false,
+          "feedback": "Their choices do not reveal whether the terms fit your needs."
+        }
+      ],
+      "assumptions": "Fictional example; no real product.",
+      "metrics": []
+    }
+  ]
+}
