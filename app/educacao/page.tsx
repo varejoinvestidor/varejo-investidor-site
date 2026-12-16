@@ -597,7 +597,28 @@ export default function EducationPage() {
                 </div>
                 <h2 className="mt-5 font-serif text-4xl leading-[1.04] tracking-[-0.04em]">{track.name}</h2>
                 <p className="mt-5 text-[15px] leading-8 text-ink/[0.68]">{track.subtitle}</p>
-                <EditorialCardIllustration name={trackArt[track.id]} compact />
+                {locale === "pt" ? (
+                  <div className="mt-6 overflow-hidden border border-ink/[0.12] bg-[#f5efe4]">
+                    <Image
+                      src={`/formacao/${track.id}.webp`}
+                      alt=""
+                      width={640}
+                      height={640}
+                      sizes="(min-width: 1024px) 32vw, 90vw"
+                      className="aspect-[1.45] h-auto w-full object-contain"
+                    />
+                  </div>
+                ) : (
+                  <EditorialCardIllustration name={trackArt[track.id]} compact />
+                )}
+                {locale === "pt" ? (
+                  <a
+                    href={`/nivel-${track.id}`}
+                    className="mt-3 inline-flex min-h-11 items-center text-sm font-bold text-ink underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                  >
+                    Explorar a trilha {trackLabels[index]} →
+                  </a>
+                ) : null}
                 <div className="education-track-line mt-7 h-1 bg-ink/[0.28]">
                   <div className={`h-full ${track.tone === "rise" ? "bg-rise" : "bg-gold"}`} style={{ width: `${((index + 1) / copy.tracks.length) * 100}%` }} />
                 </div>

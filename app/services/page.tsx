@@ -921,6 +921,51 @@ export default function ServicesPage() {
                     </p>
                   ) : null}
 
+      {isPt ? (
+        <section id="palestras" className="border-y border-ink/[0.08] bg-paper px-5 py-16 md:px-8 md:py-24">
+          <div className="mx-auto max-w-7xl">
+            <SectionHeader
+              eyebrow="Serviços estratégicos"
+              title="Palestras"
+              text="Educação financeira, investimentos e mercados globais para empresas, instituições de ensino e eventos. O tema e a abordagem são definidos conforme o perfil do público."
+            />
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 md:gap-5">
+              <Image
+                src="/servicos/palestra-palco.webp"
+                alt="Palestrante no palco durante uma apresentação sobre blockchain"
+                width={1041}
+                height={1200}
+                sizes="(min-width: 1280px) 600px, (min-width: 640px) 48vw, 94vw"
+                className="aspect-square w-full border border-ink/[0.12] object-cover object-bottom"
+              />
+              <Image
+                src="/servicos/palestra-publico.webp"
+                alt="Público acompanhando a apresentação em uma sala de eventos"
+                width={1050}
+                height={1110}
+                sizes="(min-width: 1280px) 600px, (min-width: 640px) 48vw, 94vw"
+                className="aspect-square w-full border border-ink/[0.12] object-cover object-bottom"
+              />
+            </div>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border border-ink/[0.12] px-5 py-5">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-ink/[0.68]">Investimento</p>
+                <p className="mt-1 text-xl font-semibold text-ink">Preço a negociar</p>
+              </div>
+              <a
+                href="https://wa.me/5519983393147?text=Ol%C3%A1%21%20Gostaria%20de%20conversar%20sobre%20a%20contrata%C3%A7%C3%A3o%20de%20uma%20palestra%20do%20Varejo%20Investidor."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="premium-button-gold inline-flex min-h-11 items-center justify-center border border-gold bg-gold px-5 py-3 text-center text-sm font-black uppercase tracking-[0.12em] text-ink"
+              >
+                Falar com o suporte
+              </a>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+
                   <div className="mt-6 border border-gold/[0.22] bg-paper/[0.04] p-4">
                     <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold">Investimento</p>
                     <p className="mt-3 font-mono text-3xl font-bold tracking-[-0.04em] text-paper md:text-4xl">{service.price}</p>
