@@ -197,7 +197,7 @@ export function mergeWorldBankContext(countries: Map<string, GlobalPanelCountry>
 async function fetchVerifiedPanel(allowPartial = false): Promise<GlobalPanelData> {
   const now = new Date();
   const year = now.getUTCFullYear();
-  const signal = AbortSignal.timeout(allowPartial ? 9_000 : 15_000);
+  const signal = AbortSignal.timeout(allowPartial ? 12_000 : 15_000);
   const indicatorGroups: readonly (readonly string[])[] = allowPartial
     ? [globalPanelIndicators.gdp, globalPanelIndicators.population, globalPanelIndicators.inflation, globalPanelIndicators.unemployment].map(id => [id])
     : INDICATOR_GROUPS;
@@ -208,7 +208,7 @@ async function fetchVerifiedPanel(allowPartial = false): Promise<GlobalPanelData
   const [countryRows, groupedRows, fx, context] = await Promise.all([
     readWorldBank("/country", "format=json&per_page=400", signal),
     Promise.allSettled(indicatorGroups.map((ids) => readWorldBank(
-      `/country/all/indicator/${ids.join(";")}`, "source=2&format=json&mrnev=1&per_page=10000", signal,
+      `/country/all/indicator/${ids.join(";")}`, `source=2&format=json&mrnev=1&per_page=${allowPartial ? 400 : 10000}`, signal,
     ))),
     readEcbRates(now),
     contextRead,
