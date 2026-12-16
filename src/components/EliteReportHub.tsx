@@ -648,6 +648,31 @@ function localizedReportStatus(report: MonthlyReport, copy: ReturnType<typeof ar
   return /^(finalizado|finalized|completed|closed)$/i.test(report.status.trim()) ? copy.published : report.status;
 }
 
+const signalAuthorCredit: Readonly<Record<string, string>> = {
+  "pt": "Todos os sinais do Elite são analisados e enviados manualmente por Vinicius Pereira, fundador do Varejo Investidor.",
+  "en": "Every Elite signal is analyzed and sent manually by Vinicius Pereira, founder of Varejo Investidor.",
+  "es": "Vinicius Pereira, fundador de Varejo Investidor, analiza y envía manualmente todas las señales de Elite.",
+  "fr": "Chaque signal Elite est analysé et envoyé manuellement par Vinicius Pereira, fondateur de Varejo Investidor.",
+  "de": "Alle Elite-Signale werden von Vinicius Pereira, dem Gründer von Varejo Investidor, analysiert und manuell versendet.",
+  "it": "Tutti i segnali Elite sono analizzati e inviati manualmente da Vinicius Pereira, fondatore di Varejo Investidor.",
+  "ar": "يحلّل فينيسيوس بيريرا، مؤسس Varejo Investidor، جميع إشارات Elite ويرسلها يدويًا.",
+  "fa": "وینیسیوس پریرا، بنیان‌گذار Varejo Investidor، همه سیگنال‌های Elite را تحلیل و به‌صورت دستی ارسال می‌کند.",
+  "hi": "Varejo Investidor के संस्थापक विनीसियस परेरा Elite के सभी संकेतों का विश्लेषण करते हैं और उन्हें स्वयं भेजते हैं।",
+  "ur": "Varejo Investidor کے بانی وینیسیوس پریرا Elite کے تمام سگنلز کا تجزیہ کرتے ہیں اور انہیں خود بھیجتے ہیں۔",
+  "bn": "Varejo Investidor-এর প্রতিষ্ঠাতা ভিনিসিয়ুস পেরেইরা Elite-এর প্রতিটি সংকেত বিশ্লেষণ করেন এবং নিজে পাঠান।",
+  "tr": "Tüm Elite sinyallerini Varejo Investidor’un kurucusu Vinicius Pereira analiz eder ve manuel olarak gönderir.",
+  "ru": "Все сигналы Elite анализирует и отправляет вручную Винисиус Перейра, основатель Varejo Investidor.",
+  "id": "Setiap sinyal Elite dianalisis dan dikirim secara manual oleh Vinicius Pereira, pendiri Varejo Investidor.",
+  "vi": "Mọi tín hiệu Elite đều do Vinicius Pereira, nhà sáng lập Varejo Investidor, trực tiếp phân tích và gửi thủ công.",
+  "th": "วินิซิอุส เปเรรา ผู้ก่อตั้ง Varejo Investidor เป็นผู้วิเคราะห์และส่งสัญญาณ Elite ทุกสัญญาณด้วยตนเอง",
+  "tl": "Si Vinicius Pereira, tagapagtatag ng Varejo Investidor, mismo ang nagsusuri at mano-manong nagpapadala ng lahat ng signal ng Elite.",
+  "zh": "Elite 的每条信号均由 Varejo Investidor 创始人维尼修斯·佩雷拉分析并手动发送。",
+  "ja": "Eliteのシグナルはすべて、Varejo Investidorの創設者ヴィニシウス・ペレイラが分析し、本人が手動で配信しています。",
+  "ko": "모든 Elite 시그널은 Varejo Investidor 설립자인 비니시우스 페레이라가 분석하고 직접 발송합니다.",
+  "pl": "Każdy sygnał Elite analizuje i wysyła ręcznie Vinicius Pereira, założyciel Varejo Investidor.",
+  "he": "ויניסיוס פריירה, מייסד Varejo Investidor, מנתח ושולח ידנית את כל האותות של Elite."
+};
+
 export default function EliteReportHub({ initialLocale, hubData, historyOnly = false }: { initialLocale: Locale; hubData?: ElitePublicData; historyOnly?: boolean }) {
   const router = useRouter();
   const reduceMotion = useReducedMotion();
@@ -987,6 +1012,9 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
               <h1 className="mt-5 max-w-4xl font-serif text-5xl leading-[0.94] tracking-[-0.06em] text-paper md:text-7xl">{copy.heroTitle}</h1>
               <p className="mt-6 max-w-3xl text-lg leading-8 text-paper/72 md:text-xl">{copy.heroSubtitle}</p>
               <p className="mt-6 max-w-3xl text-base leading-8 text-paper/62">{copy.centralMessage}</p>
+              <p data-elite-signal-author className="mt-4 max-w-3xl text-sm font-semibold leading-6 text-paper/80 md:text-base">
+                {signalAuthorCredit[locale] ?? signalAuthorCredit.en}
+              </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a href="#historico-resultados" className="premium-button-gold inline-flex items-center justify-center bg-gold px-6 py-4 text-sm font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5">{copy.primaryButton}</a>
                 <a href={ctaHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center border border-gold/30 px-6 py-4 text-sm font-black uppercase tracking-[0.16em] text-paper transition hover:border-gold hover:text-gold">{copy.secondaryButton}</a>
