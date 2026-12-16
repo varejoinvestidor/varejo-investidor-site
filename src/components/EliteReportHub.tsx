@@ -1,5 +1,7 @@
 "use client";
 
+import { VarejoTimeline } from "./VarejoTimeline";
+
 import { motion, useReducedMotion } from "framer-motion";
 import { FinanceCardMark, type FinanceMark } from "./FinanceCardVisual";
 import { EditorialCardIllustration } from "./EditorialCardIllustration";
@@ -86,18 +88,6 @@ type Operation = {
   takePips?: number;
   stopPips?: number;
   signalTier?: EliteSignalTier;
-};
-
-type TimelineEvent = {
-  year: string;
-  title: string;
-  shortTitle: string;
-  summary: string;
-  marker: string;
-  context: string;
-  impact: string;
-  result: string;
-  tone: "gold" | "green";
 };
 
 type Copy = {
@@ -469,115 +459,6 @@ const activeOperationsState: Record<string, { empty: string; unavailable: string
   zh: { empty: "目前没有进行中的交易。", unavailable: "目前无法确认活跃信号。" },
 };
 
-const timelineStats = [
-  { value: "2018", label: "Início dos sinais" },
-  { value: "4.500+", label: "Sinais enviados" },
-  { value: "8 anos", label: "Histórico operacional" },
-  { value: "600 mil+", label: "Seguidores globais" },
-];
-
-const timelineEvents: TimelineEvent[] = [
-  {
-    year: "2018",
-    title: "Criação dos sinais Elite",
-    shortTitle: "Criação dos sinais Elite",
-    summary: "Março de 2018 marca o início dos sinais gratuitos do Varejo Investidor. Após meses de desenvolvimento da metodologia, em agosto de 2018 foi criado oficialmente o Canal Elite, estrutura paga de acompanhamento operacional, análises e sinais enviados ao vivo pelo WhatsApp.",
-    marker: "Nascimento da estrutura operacional que serviria de base para milhares de sinais enviados ao longo dos anos.",
-    context: "O mercado de educação financeira ainda era dominado por cursos gravados e promessas de resultado. A proposta do Canal Elite foi diferente: acompanhar mercados reais diariamente, compartilhar operações e construir um histórico público de longo prazo.",
-    impact: "Início da construção de um dos maiores históricos de sinais ao vivo enviados pelo WhatsApp para investidores de varejo.",
-    result: "Criação da metodologia operacional e início do histórico que mais tarde ultrapassaria 4.500 sinais enviados.",
-    tone: "gold",
-  },
-  {
-    year: "2019",
-    title: "Parceria com fundo de investimento",
-    shortTitle: "Parceria com fundo",
-    summary: "Primeiro contato com estruturas mais profissionais de gestão e acompanhamento de patrimônio.",
-    marker: "Participação em parceria ligada à gestão de aproximadamente R$ 900 mil em capital acompanhado.",
-    context: "A experiência permitiu contato com processos de risco, proteção patrimonial, acompanhamento de carteira e tomada de decisão voltada para preservação de capital.",
-    impact: "Mudança de visão. O foco deixa de ser apenas operação e passa a incluir gestão, patrimônio e construção de longo prazo.",
-    result: "Ampliação do conhecimento sobre estruturas profissionais de investimento.",
-    tone: "gold",
-  },
-  {
-    year: "2020",
-    title: "Fundo Europeu",
-    shortTitle: "Fundo Europeu",
-    summary: "Participação em estrutura ligada a fundo europeu com aproximadamente R$ 19 milhões em capital acompanhado.",
-    marker: "Primeira vivência relevante em ambiente internacional de gestão.",
-    context: "O contato com estruturas globais trouxe uma visão mais ampla sobre liquidez, diversificação, proteção patrimonial e comportamento institucional.",
-    impact: "Expansão da leitura sobre capital global e mercados internacionais.",
-    result: "Fortalecimento da visão macroeconômica e internacional que mais tarde se tornaria uma das bases do método Harpia.",
-    tone: "green",
-  },
-  {
-    year: "2021",
-    title: "Trader Nômade",
-    shortTitle: "Trader Nômade",
-    summary: "Período dedicado ao aprofundamento dos estudos, operação independente e experiência prática em diferentes ambientes.",
-    marker: "Fase sabática voltada para desenvolvimento pessoal e profissional.",
-    context: "Ao operar de forma independente e estudar mercados globais diariamente, surgem os conceitos que mais tarde evoluiriam para os níveis Formiga, Lobo e Harpia.",
-    impact: "Consolidação da filosofia de construção patrimonial baseada em visão global.",
-    result: "Fortalecimento da metodologia educacional que hoje sustenta toda a estrutura do Varejo Investidor.",
-    tone: "gold",
-  },
-  {
-    year: "2022",
-    title: "Parcerias com escritórios",
-    shortTitle: "Parcerias",
-    summary: "Construção de relacionamentos com escritórios, assessorias e profissionais do mercado financeiro.",
-    marker: "Expansão da presença institucional.",
-    context: "O período foi marcado por aproximação com estruturas comerciais, assessores, investidores e profissionais ligados ao setor financeiro.",
-    impact: "Aumento da compreensão sobre captação, relacionamento e posicionamento de mercado.",
-    result: "Ampliação da rede estratégica e fortalecimento institucional.",
-    tone: "gold",
-  },
-  {
-    year: "2023",
-    title: "Mesa Proprietária",
-    shortTitle: "Mesa Proprietária",
-    summary: "Participação na criação e estruturação de mesa proprietária.",
-    marker: "Contato direto com processos de avaliação, risco e performance de traders.",
-    context: "O ambiente de mesa proprietária exige disciplina operacional, controle emocional, métricas de desempenho e gestão rigorosa de risco.",
-    impact: "Maior profundidade em processos operacionais e acompanhamento de performance.",
-    result: "Experiência prática em estruturas profissionais de operação.",
-    tone: "green",
-  },
-  {
-    year: "2024",
-    title: "Banco + Estratégia LATAM",
-    shortTitle: "Estratégia LATAM",
-    summary: "Atuação em gestão bancária e posição de manager LATAM em corretora global.",
-    marker: "Responsável pela estratégia de introdução e expansão da corretora em toda a América Latina.",
-    context: "O trabalho envolveu desenvolvimento de mercado, posicionamento regional, relacionamento com parceiros e expansão comercial em múltiplos países.",
-    impact: "Ampliação da visão sobre bancos, corretoras, aquisição de clientes, regulação e expansão internacional.",
-    result: "Consolidação da experiência institucional em nível regional.",
-    tone: "gold",
-  },
-  {
-    year: "2025",
-    title: "100 Mil Seguidores",
-    shortTitle: "100 Mil Seguidores",
-    summary: "A comunidade Varejo Investidor ultrapassa a marca de 100 mil seguidores.",
-    marker: "Crescimento acelerado da presença digital.",
-    context: "Após anos produzindo conteúdo, relatórios e análises, a audiência passa a crescer de forma consistente.",
-    impact: "Maior alcance da metodologia Formiga, Lobo e Harpia.",
-    result: "Fortalecimento da autoridade digital e expansão da comunidade.",
-    tone: "green",
-  },
-  {
-    year: "2026",
-    title: "Expansão Internacional",
-    shortTitle: "Expansão Internacional",
-    summary: "O projeto alcança múltiplos idiomas e amplia sua presença para diferentes regiões do mundo.",
-    marker: "Mais de 4.500 sinais enviados ao vivo desde 2018 e aproximadamente 600 mil seguidores.",
-    context: "O conteúdo passa a ser distribuído em diversos idiomas, atingindo públicos da América Latina, Europa, Ásia e Oriente Médio.",
-    impact: "Transformação do Varejo Investidor em uma estrutura internacional de educação financeira, sinais e relatórios.",
-    result: "Consolidação da marca como plataforma global voltada ao investidor de varejo.",
-    tone: "green",
-  },
-];
-
 function formatMonthlyAssetsPreview(assets: string[], locale: Locale): string {
   if (!assets.length) return "—";
   const max = 4;
@@ -681,7 +562,6 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
   const [requestedYear, setSelectedYear] = useState<number | null>(null);
   const [checkedAt, setCheckedAt] = useState<number | null>(null);
   const [selectedMonthKey, setSelectedMonthKey] = useState("");
-  const [selectedTimelineYear, setSelectedTimelineYear] = useState("2026");
   const [filters, setFilters] = useState({ year: "Todos", month: "Todos", asset: "Todos", direction: "Todos", status: "Todos" });
   const [activeOpsPage, setActiveOpsPage] = useState(1);
   const [closedOpsPage, setClosedOpsPage] = useState(1);
@@ -765,7 +645,6 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
       : copy.heroStats.filter((_, index) => source.state === "current" || index !== 1);
 
   const monthlyReportsNewestFirst = useMemo(() => reportsData.slice().reverse(), [reportsData]);
-  const selectedTimelineEvent = timelineEvents.find((event) => event.year === selectedTimelineYear) ?? timelineEvents[timelineEvents.length - 1];
 
   const yearlyPerformance = useMemo(
     () => displayedData?.historyYearSeries?.filter((row) => availableYears.includes(row.year)) ??
@@ -1252,101 +1131,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
         </div>
       </section> : null}
 
-      <section className="border-y border-white/8 bg-white/[0.025] px-5 py-14 md:px-8 md:py-18">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeader eyebrow="2018 - 2026" title={copy.timelineTitle} text={copy.timelineText} />
-
-          <div className="mt-10 grid gap-4 md:grid-cols-4">
-            {timelineStats.map((stat) => (
-              <div key={stat.label} className="border border-gold/18 bg-black/45 p-5 shadow-[0_0_38px_rgba(201,155,62,0.05)]">
-                <p className="font-mono text-3xl font-black tracking-[-0.05em] text-gold md:text-4xl">{stat.value}</p>
-                <p className="mt-2 text-xs font-black uppercase tracking-[0.18em] text-paper/58">{stat.label}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-10 grid gap-8 lg:grid-cols-[0.4fr_0.6fr] lg:items-start">
-            <div className="relative border border-white/10 bg-black/35 p-5 md:p-6">
-              <div className="absolute bottom-8 left-[35px] top-8 w-px bg-gradient-to-b from-gold/70 via-gold/22 to-rise/65" />
-              <div className="relative grid gap-1">
-                {timelineEvents.map((item, index) => {
-                  const isActive = item.year === selectedTimelineEvent.year;
-                  const isLast = index === timelineEvents.length - 1;
-                  const dotClass = item.tone === "green" ? "border-rise bg-rise shadow-[0_0_22px_rgba(22,163,74,0.22)]" : "border-gold bg-gold shadow-[0_0_22px_rgba(201,155,62,0.22)]";
-                  const itemTone = item.tone === "green" ? "text-rise" : "text-gold";
-
-                  return (
-                    <button
-                      key={item.year}
-                      type="button"
-                      onClick={() => setSelectedTimelineYear(item.year)}
-                      className={["group relative grid w-full grid-cols-[38px_1fr] gap-4 py-3 text-left transition", isActive ? "translate-x-1" : "hover:translate-x-1"].join(" ")}
-                      aria-label={"Ver marco de " + item.year + ": " + item.title}
-                    >
-                      <span className={["relative z-10 mt-1 h-4 w-4 rounded-full border-2 transition", isActive ? dotClass : "border-gold/50 bg-black group-hover:border-gold"].join(" ")} />
-                      <span className="min-w-0 pb-4">
-                        <span className={["font-mono text-2xl font-black tracking-[-0.04em] transition", isActive ? itemTone : "text-paper/78 group-hover:text-gold"].join(" ")}>{item.year}</span>
-                        <span className="mt-1 block text-sm font-black uppercase leading-5 tracking-[0.12em] text-paper">{item.shortTitle}</span>
-                        {!isLast && <span className="mt-4 block h-px w-full bg-gradient-to-r from-white/14 to-transparent" />}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <motion.article
-              key={selectedTimelineEvent.year}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.28 }}
-              className="terminal-module sticky top-28 min-h-[520px] overflow-hidden border border-gold/22 bg-black/55 p-7 shadow-[0_0_80px_rgba(201,155,62,0.08)] md:p-10"
-            >
-              <div className="absolute -right-24 -top-28 h-72 w-72 rounded-full bg-gold/10 blur-3xl" />
-              <div className="absolute -bottom-28 left-8 h-64 w-64 rounded-full bg-rise/8 blur-3xl" />
-              <div className="relative flex min-h-[460px] flex-col justify-between">
-                <div>
-                  <p className={["font-mono text-6xl font-black tracking-[-0.06em] md:text-7xl", selectedTimelineEvent.tone === "green" ? "text-rise" : "text-gold"].join(" ")}>
-                    {selectedTimelineEvent.year}
-                  </p>
-                  <h3 className="mt-5 max-w-3xl font-serif text-4xl leading-[1.02] tracking-[-0.05em] text-paper md:text-6xl">{selectedTimelineEvent.title}</h3>
-                </div>
-
-                <div className="mt-8 grid gap-4">
-                  {[
-                    { label: "Resumo", value: selectedTimelineEvent.summary, icon: "01", tone: "gold" },
-                    { label: "Marco principal", value: selectedTimelineEvent.marker, icon: "02", tone: "gold" },
-                    { label: "Contexto", value: selectedTimelineEvent.context, icon: "03", tone: "neutral" },
-                    { label: "Impacto", value: selectedTimelineEvent.impact, icon: "04", tone: "green" },
-                    { label: "Resultado", value: selectedTimelineEvent.result, icon: "05", tone: "green" },
-                  ].map((block) => (
-                    <div
-                      key={block.label}
-                      className={[
-                        "grid gap-4 border p-5 md:grid-cols-[58px_1fr] md:p-6",
-                        block.tone === "green" ? "border-rise/18 bg-rise/[0.055]" : block.tone === "gold" ? "border-gold/18 bg-gold/[0.045]" : "border-white/10 bg-white/[0.028]",
-                      ].join(" ")}
-                    >
-                      <div className={["flex h-12 w-12 items-center justify-center border font-mono text-xs font-black", block.tone === "green" ? "border-rise/30 text-rise" : block.tone === "gold" ? "border-gold/30 text-gold" : "border-white/15 text-paper/62"].join(" ")}>{block.icon}</div>
-                      <div>
-                        <p className={["text-[10px] font-black uppercase tracking-[0.22em]", block.tone === "green" ? "text-rise" : block.tone === "gold" ? "text-gold" : "text-paper/58"].join(" ")}>{block.label}</p>
-                        <p className="mt-3 text-sm leading-7 text-paper/80 md:text-base md:leading-8">{block.value}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </motion.article>
-          </div>
-
-          <div className="mt-8 border border-gold/18 bg-black/45 p-6 shadow-[0_0_50px_rgba(201,155,62,0.05)] md:p-8">
-            <p className="text-xs font-black uppercase tracking-[0.24em] text-gold">De sinais ao vivo a uma estrutura global</p>
-            <p className="mt-4 max-w-5xl text-sm leading-8 text-paper/70 md:text-base">
-              {"A linha do tempo mostra a evolu\u00e7\u00e3o do Varejo Investidor desde o in\u00edcio dos sinais Elite em 2018 at\u00e9 a expans\u00e3o internacional. O hist\u00f3rico operacional, as experi\u00eancias institucionais, as parcerias e o crescimento da comunidade formam a base da metodologia atual."}
-            </p>
-          </div>
-        </div>
-      </section>
+      <VarejoTimeline locale={locale} />
 
       <section className="px-5 py-14 md:px-8 md:py-18">
         <div className="mx-auto max-w-7xl">

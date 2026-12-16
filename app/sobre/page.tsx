@@ -1,5 +1,7 @@
 "use client";
 
+import { VarejoTimeline } from "../../src/components/VarejoTimeline";
+
 import { motion } from "framer-motion";
 import { EditorialCardIllustration } from "../../src/components/EditorialCardIllustration";
 import Image from "next/image";
@@ -516,6 +518,8 @@ export default function SobrePage() {
           </div>
         </div>
       </section>
+
+      <VarejoTimeline locale={locale} />
 
       <EcosystemSection locale={locale} />
 
