@@ -2,9 +2,39 @@
 
 import { FormEvent, useState } from "react";
 import { ROLE_LABELS } from "../permissions";
-import { invitePublisherUser, updateUserRole } from "../settings/actions";
+import { invitePublisherUser, updatePublisherPortrait, updateUserRole } from "../settings/actions";
 import type { PublisherRole } from "../types";
 import { AdminPasswordDialog } from "./AdminPasswordDialog";
+
+const PORTRAIT_UPLOAD_LIMIT = 750 * 1024;
+
+async function preparePortrait(file: File): Promise<File> {
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || !file.size || file.size > 12 * 1024 * 1024) {
+    throw new Error("Selecione um JPG, PNG ou WebP de até 12 MB.");
+  }
+
+  const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+  try {
+    if (bitmap.width * bitmap.height > 32_000_000) throw new Error("A foto excede 32 megapixels.");
+    const side = Math.min(bitmap.width, bitmap.height);
+    const output = Math.min(side, 640);
+    const canvas = document.createElement("canvas");
+    canvas.width = output;
+    canvas.height = output;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("Não foi possível processar a foto.");
+    context.fillStyle = "#ffffff";
+    context.fillRect(0, 0, output, output);
+    context.drawImage(bitmap, (bitmap.width - side) / 2, (bitmap.height - side) / 2, side, side, 0, 0, output, output);
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.82));
+    if (!blob || blob.type !== "image/jpeg" || blob.size > PORTRAIT_UPLOAD_LIMIT) {
+      throw new Error("Não foi possível reduzir a foto para envio.");
+    }
+    return new File([blob], "portrait.jpg", { type: "image/jpeg" });
+  } finally {
+    bitmap.close();
+  }
+}
 
 type Row = {
   id: string;
@@ -12,16 +42,19 @@ type Row = {
   full_name: string | null;
   role: PublisherRole;
   created_at: string;
+  avatar_url?: string | null;
 };
 
 export function UsersManager({ rows }: { rows: Row[] }) {
   const [passwordOpen, setPasswordOpen] = useState(false);
   const [pending, setPending] = useState<
     | { kind: "role"; userId: string; role: string }
+    | { kind: "portrait"; userId: string; file: File }
     | { kind: "invite"; payload: Parameters<typeof invitePublisherUser>[0] }
     | null
   >(null);
   const [busy, setBusy] = useState(false);
+  const [preparingPortrait, setPreparingPortrait] = useState(false);
   const [inviteError, setInviteError] = useState<string | null>(null);
 
   function onRoleChange(userId: string, role: string) {
@@ -56,11 +89,30 @@ export function UsersManager({ rows }: { rows: Row[] }) {
     setPasswordOpen(true);
   }
 
+  async function onPortraitChange(userId: string, file: File) {
+    setPreparingPortrait(true);
+    try {
+      const prepared = await preparePortrait(file);
+      setPending({ kind: "portrait", userId, file: prepared });
+      setPasswordOpen(true);
+    } catch (error) {
+      alert(error instanceof Error ? error.message : "Não foi possível preparar a foto.");
+    } finally {
+      setPreparingPortrait(false);
+    }
+  }
+
   async function onPasswordConfirm(password: string) {
     if (!pending) return;
     setBusy(true);
     if (pending.kind === "role") {
       const result = await updateUserRole(pending.userId, pending.role, password);
+      if (!result.ok) alert(result.error);
+      else window.location.reload();
+    } else if (pending.kind === "portrait") {
+      const form = new FormData();
+      form.set("portrait", pending.file);
+      const result = await updatePublisherPortrait(pending.userId, password, form);
       if (!result.ok) alert(result.error);
       else window.location.reload();
     } else {
@@ -135,6 +187,7 @@ export function UsersManager({ rows }: { rows: Row[] }) {
               <th className="px-4 py-3 text-left">E-mail</th>
               <th className="px-4 py-3 text-left">Perfil</th>
               <th className="px-4 py-3 text-left">Desde</th>
+              <th className="px-4 py-3 text-left">Foto pública do autor</th>
             </tr>
           </thead>
           <tbody>
@@ -156,6 +209,24 @@ export function UsersManager({ rows }: { rows: Row[] }) {
                   </select>
                 </td>
                 <td className="px-4 py-3 text-paper/50">{new Date(row.created_at).toLocaleDateString("pt-BR")}</td>
+                <td className="px-4 py-3">
+                  <label className="block text-sm text-paper/75">
+                    {row.avatar_url ? "Trocar foto pública" : "Adicionar foto pública"}
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      className="mt-1 block w-full max-w-52 text-xs"
+                      aria-label={`Foto pública de ${row.full_name || row.email}`}
+                      disabled={preparingPortrait || busy || passwordOpen}
+                      onChange={(event) => {
+                        const file = event.currentTarget.files?.[0];
+                        event.currentTarget.value = "";
+                        if (!file) return;
+                        void onPortraitChange(row.id, file);
+                      }}
+                    />
+                  </label>
+                </td>
               </tr>
             ))}
           </tbody>

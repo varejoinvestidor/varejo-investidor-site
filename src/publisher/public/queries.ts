@@ -1,7 +1,9 @@
+import "server-only";
+import { createPublisherServiceClient } from "../supabase/service";
 import { unstable_cache } from "next/cache";
 import { absoluteSiteUrl } from "../../config/site";
 import { getPublisherArticlePath } from "./paths";
-import { createPublisherPublicClient } from "../supabase/public";
+import { createPublisherPublicClient, publicSourceFetch } from "../supabase/public";
 import { resolveArticleBannersList } from "../types/banner";
 import { emptyArticleVideos, resolveArticleVideos } from "../types/video";
 import type { PublicArticleDetail, PublicArticleSummary } from "./types";
@@ -282,7 +284,28 @@ export async function getPublishedArticleBySlug(slug: string, language = "pt", s
 
   const row = result.data as unknown as ArticleRow;
   const [summary] = await hydrateSummaries([row], strict ? client : undefined);
-  return mapDetail(row, summary);
+  const detail = mapDetail(row, summary);
+  // This lookup runs only after the anonymous client has verified the published article.
+  if (!row.author_id || !row.published_at || row.published_at > now) return detail;
+  try {
+    const service = createPublisherServiceClient({ fetch: publicSourceFetch });
+    if (!service) return detail;
+    const { data: author } = await service.from("profiles")
+      .select("avatar_url").eq("id", row.author_id).maybeSingle();
+    const avatar = author?.avatar_url ? new URL(author.avatar_url) : null;
+    const prefix = `/storage/v1/object/public/publisher-media/author-portraits/${row.author_id}/`;
+    const base = service.storage.from("publisher-media").getPublicUrl("author-portraits").data.publicUrl;
+    if (
+      avatar && avatar.origin === new URL(base).origin && avatar.pathname.startsWith(prefix)
+      && /^[a-f0-9-]{36}\.webp$/.test(avatar.pathname.slice(prefix.length))
+      && !avatar.search && !avatar.hash && !avatar.username && !avatar.password
+    ) {
+      return { ...detail, author_avatar_url: avatar.href };
+    }
+  } catch {
+    // A missing or unavailable portrait must not prevent the article from opening.
+  }
+  return detail;
 }
 
 class PublishedArticleNotFound extends Error {}

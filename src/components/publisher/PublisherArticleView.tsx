@@ -20,7 +20,7 @@ import { TipTapArticleBody } from "../../publisher/public/TipTapArticleBody";
 import { estimateReadingTimeMinutes } from "../../publisher/public/tiptapPlainText";
 import type { PublicArticleDetail, PublicArticleSummary } from "../../publisher/public/types";
 import { getPublisherArticlePath, getPublisherHubPath } from "../../publisher/public/paths";
-import { publisherArticleUrl } from "../../publisher/public/queries";
+import { absoluteSiteUrl } from "../../config/site";
 import { getSiteSocialLinksForLanguage, socialFollowLabel } from "../../config/siteSocialLinks";
 import { ArticleBannerBlock, PublisherArticleBanners } from "./PublisherArticleBanners";
 import { ArticleHeroVideo } from "./ArticleHeroVideo";
@@ -45,7 +45,7 @@ export function PublisherArticleView({
   const exercisePet = lang === "pt" && article.slug === "forex-o-mercado-das-moedas-e-a-disputa-invisivel-entre-economias" ? "lobo"
     : lang === "pt" && article.slug === "o-tamanho-da-sua-base-define-o-tamanho-da-sua-aposentadoria" ? "formiga" : undefined;
   const pageLang = lang === "en" ? "en" : lang === "es" ? "es" : "pt";
-  const url = publisherArticleUrl(article.slug, lang);
+  const url = absoluteSiteUrl(getPublisherArticlePath(lang, article.slug));
   const hubPath = getPublisherHubPath(lang);
   const articlePath = (slug: string) => getPublisherArticlePath(lang, slug);
   const hubLabel = pageLang === "en" ? "Articles" : pageLang === "es" ? "Artículos" : "Artigos";
@@ -195,7 +195,14 @@ export function PublisherArticleView({
               {article.subtitle ? (
                 <p className="mt-5 font-serif text-2xl leading-snug tracking-[-0.03em] text-gold md:text-3xl">{article.subtitle}</p>
               ) : null}
-              <p className="mt-5 text-sm text-paper/[0.52]">{article.author_name}</p>
+              <div className="mt-5 flex items-center justify-center gap-3 text-sm text-paper/[0.72]">
+                {article.author_avatar_url ? (
+                  // The server permits only publisher-media portraits bound to the article author's profile.
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={article.author_avatar_url} alt="" width={40} height={40} className="size-10 shrink-0 rounded-full object-cover" />
+                ) : null}
+                <span>{article.author_name}</span>
+              </div>
               </div>
 
             </div>
