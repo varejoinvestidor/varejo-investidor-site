@@ -116,6 +116,23 @@ export function PublisherArticleView({
           {article.references_text}
         </div>
       ) : null}
+      {article.author_card && article.author_avatar_url ? (
+        <section className="my-12 border-t border-gold/20 pt-8" aria-labelledby="article-author-heading">
+          <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-5 rounded-lg border border-gold/20 bg-paper/5 p-6 md:flex-nowrap">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={article.author_avatar_url} width={72} height={72} alt="" loading="lazy" decoding="async" className="size-[72px] shrink-0 rounded-full object-cover" />
+            <div className="min-w-0">
+              <h2 id="article-author-heading" className="text-sm font-bold text-gold">
+                {AUTHOR_CARD_TITLES[lang] ?? AUTHOR_CARD_TITLES.en}
+              </h2>
+              <p className="mt-1 break-words font-serif text-2xl text-paper">{article.author_card.name}</p>
+              {article.author_card.description ? (
+                <p className="mt-2 whitespace-pre-line break-words text-sm leading-6 text-paper/75">{article.author_card.description}</p>
+              ) : null}
+            </div>
+          </div>
+        </section>
+      ) : null}
       <PublisherArticleBanners banners={legacyBanners} placement="bottom" language={lang} />
       {!nativeBannerPresets.has("lobo") && <LoboChannelArticleBanner slug={article.slug} language={lang} banners={legacyBanners} />}
       <div className="insight-share mt-12">
@@ -275,6 +292,15 @@ export function PublisherArticleView({
     </>
   );
 }
+
+const AUTHOR_CARD_TITLES: Record<string, string> = {
+  pt: "Sobre o autor", en: "About the author", es: "Sobre el autor", fr: "À propos de l’auteur",
+  de: "Über den Autor", it: "Informazioni sull’autore", ar: "نبذة عن المؤلف", fa: "درباره نویسنده",
+  hi: "लेखक के बारे में", ur: "مصنف کے بارے میں", bn: "লেখক পরিচিতি", tr: "Yazar hakkında",
+  ru: "Об авторе", id: "Tentang penulis", vi: "Về tác giả", th: "เกี่ยวกับผู้เขียน",
+  tl: "Tungkol sa may-akda", zh: "关于作者", ja: "著者について", ko: "저자 소개",
+  pl: "O autorze", he: "על המחבר",
+};
 
 function relatedMedia(item: PublicArticleSummary) {
   const videoId = item.videos?.vertical || item.videos?.horizontal;

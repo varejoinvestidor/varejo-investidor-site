@@ -2,7 +2,8 @@
 
 import { FormEvent, useState } from "react";
 import { ROLE_LABELS } from "../permissions";
-import { invitePublisherUser, updatePublisherPortrait, updateUserRole } from "../settings/actions";
+import { SUPPORTED_LOCALES } from "../../i18n/locales";
+import { invitePublisherUser, savePublisherAuthorCard, updatePublisherPortrait, updateUserRole } from "../settings/actions";
 import type { PublisherRole } from "../types";
 import { AdminPasswordDialog } from "./AdminPasswordDialog";
 
@@ -49,6 +50,7 @@ export function UsersManager({ rows }: { rows: Row[] }) {
   const [passwordOpen, setPasswordOpen] = useState(false);
   const [pending, setPending] = useState<
     | { kind: "role"; userId: string; role: string }
+    | { kind: "author-card"; userId: string; language: string; name: string; description: string }
     | { kind: "portrait"; userId: string; file: File }
     | { kind: "invite"; payload: Parameters<typeof invitePublisherUser>[0] }
     | null
@@ -107,6 +109,10 @@ export function UsersManager({ rows }: { rows: Row[] }) {
     setBusy(true);
     if (pending.kind === "role") {
       const result = await updateUserRole(pending.userId, pending.role, password);
+      if (!result.ok) alert(result.error);
+      else window.location.reload();
+    } else if (pending.kind === "author-card") {
+      const result = await savePublisherAuthorCard(pending.userId, pending.language, pending.name, pending.description, password);
       if (!result.ok) alert(result.error);
       else window.location.reload();
     } else if (pending.kind === "portrait") {
@@ -188,6 +194,7 @@ export function UsersManager({ rows }: { rows: Row[] }) {
               <th className="px-4 py-3 text-left">Perfil</th>
               <th className="px-4 py-3 text-left">Desde</th>
               <th className="px-4 py-3 text-left">Foto pública do autor</th>
+              <th className="px-4 py-3 text-left">Cartão público do autor</th>
             </tr>
           </thead>
           <tbody>
@@ -226,6 +233,33 @@ export function UsersManager({ rows }: { rows: Row[] }) {
                       }}
                     />
                   </label>
+                </td>
+                <td className="px-4 py-3">
+                  <details>
+                    <summary className="cursor-pointer text-xs text-gold">Editar cartão do autor</summary>
+                    <form className="mt-2 grid min-w-52 gap-2" onSubmit={(event) => {
+                      event.preventDefault();
+                      const form = new FormData(event.currentTarget);
+                      setPending({
+                        kind: "author-card", userId: row.id, language: String(form.get("language") ?? ""),
+                        name: String(form.get("name") ?? ""), description: String(form.get("description") ?? ""),
+                      });
+                      setPasswordOpen(true);
+                    }}>
+                      <label className="grid gap-1 text-xs text-paper/75">Idioma
+                        <select className="rounded border border-line/15 bg-[#0a0a0a] p-1" name="language" defaultValue="pt">
+                          {SUPPORTED_LOCALES.map((item) => <option key={item} value={item}>{item.toUpperCase()}</option>)}
+                        </select>
+                      </label>
+                      <label className="grid gap-1 text-xs text-paper/75">Nome público
+                        <input name="name" required maxLength={100} defaultValue={row.full_name ?? ""} className="rounded border border-line/15 bg-[#0a0a0a] p-1" />
+                      </label>
+                      <label className="grid gap-1 text-xs text-paper/75">Descrição pública
+                        <textarea name="description" required maxLength={420} rows={2} className="rounded border border-line/15 bg-[#0a0a0a] p-1" />
+                      </label>
+                      <button type="submit" className="rounded border border-gold/40 p-1 text-xs text-gold">Salvar cartão</button>
+                    </form>
+                  </details>
                 </td>
               </tr>
             ))}
