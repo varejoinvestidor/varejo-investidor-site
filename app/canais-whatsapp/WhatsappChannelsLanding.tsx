@@ -19,7 +19,7 @@ import { isSupportedLocale, localeToHtmlLang, translations, type Locale } from "
 import { persistLanguageChoice } from "../../src/i18n/languageCatalog";
 import styles from "./whatsappChrome.module.css";
 import { localizedPath } from "../../src/i18n/routing";
-import { ELITE_LASTLINK_URL, whatsappFormigaBenefits, whatsappJourneyCopy } from "../../src/data/whatsappJourney";
+import { ELITE_LASTLINK_EN_URL, ELITE_LASTLINK_URL, whatsappFormigaBenefits, whatsappJourneyCopy } from "../../src/data/whatsappJourney";
 
 const WHATSAPP_CHARACTER_IMAGES: Record<WhatsAppChannelLevel, string> = {
   formiga: "/banners/artes/formiga-harpia-v2-dark.webp",
@@ -381,7 +381,7 @@ function EliteJourneyCard({ locale }: { locale: WhatsAppLandingLocale }) {
         </div>
         <div className="whatsapp-journey-checkout-actions">
           <a
-            href={ELITE_LASTLINK_URL}
+            href={locale === "en" ? ELITE_LASTLINK_EN_URL : ELITE_LASTLINK_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="whatsapp-journey-pay"
