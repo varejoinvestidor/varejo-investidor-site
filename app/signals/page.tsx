@@ -1918,6 +1918,16 @@ export default function SignalsPage() {
                 </div>
               </div>
             </div>
+          {locale === "en" ? (
+            <div className="mt-8 rounded border border-gold/[0.32] bg-ink p-6 text-paper">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold">Lastlink · Primary checkout</p>
+              <p className="mt-3">Choose a plan for the English-language Harpia Elite membership.</p>
+              <a {...eliteCta} className="premium-button-gold mt-4 inline-flex border border-gold bg-gold px-5 py-3 text-sm font-bold uppercase text-ink">
+                Subscribe via Lastlink
+              </a>
+            </div>
+          ) : null}
+          {locale === "en" ? <h3 className="mt-8 font-serif text-xl">Alternative checkout: Stripe</h3> : null}
           {isPt ? (
             <div className="mt-8">
               <ElitePaymentCards isPt />
