@@ -1,6 +1,7 @@
 import type { WhatsAppLandingLocale } from "./whatsappChannels";
 
 export const ELITE_LASTLINK_URL = "https://lastlink.com/p/CE761BB8E/checkout-payment/";
+export const ELITE_LASTLINK_EN_URL = "https://lastlink.com/p/CAA0B28A8/checkout-payment";
 
 type JourneyCopy = {
   back: string;
@@ -55,7 +56,7 @@ const en: JourneyCopy = {
   eliteBenefits: ["Signals with asset, direction, entry, target and stop.", "Analysis of the markets covered and context for execution.", "The full Harpy-level Research feed on WhatsApp."],
   risk: "100% refers to published Elite content, not the hit rate. Trading involves the risk of loss.",
   checkoutTitle: "Elite subscription via Lastlink",
-  checkoutDescription: "Lastlink is the Brazilian checkout. Check the price, subscription period and terms before paying.",
+  checkoutDescription: "Open the English-language Harpia Elite checkout. Review the price, billing period and terms before paying.",
   checkoutButton: "Open the Lastlink checkout",
   plans: "Explore Elite",
 };
