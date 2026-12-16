@@ -472,7 +472,7 @@ export default function SobrePage() {
           {copy.indicators.map((item) => (
             <li
               key={item}
-              className="flex min-h-[4.5rem] min-w-0 items-center justify-center rounded-md border border-ink/[0.16] bg-ink/[0.04] px-3 py-4 text-center text-sm font-semibold leading-snug text-ink [overflow-wrap:anywhere] sm:px-5 sm:py-5 md:text-base"
+              className="flex min-h-[4.5rem] min-w-0 items-center justify-center rounded-md border border-ink/[0.12] bg-paper/[0.04] px-3 py-4 text-center text-sm font-semibold leading-snug text-ink [overflow-wrap:anywhere] sm:px-5 sm:py-5 md:text-base"
             >
               {item}
             </li>
