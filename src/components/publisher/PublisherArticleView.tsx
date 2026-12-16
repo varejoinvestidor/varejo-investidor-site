@@ -16,13 +16,14 @@ import { MfoArticleExample } from "./MfoArticleExamples";
 import { IchimokuCandleArticle } from "./IchimokuCandleArticle";
 import { IchimokuCandleExercise } from "./IchimokuCandleExercises";
 import { ichimokuArticlePilot } from "../../publisher/public/ichimokuArticlePilot";
-import { TipTapArticleBody } from "../../publisher/public/TipTapArticleBody";
+import { getArticleSections, TipTapArticleBody } from "../../publisher/public/TipTapArticleBody";
 import { estimateReadingTimeMinutes } from "../../publisher/public/tiptapPlainText";
 import type { PublicArticleDetail, PublicArticleSummary } from "../../publisher/public/types";
 import { getPublisherArticlePath, getPublisherHubPath } from "../../publisher/public/paths";
 import { absoluteSiteUrl } from "../../config/site";
 import { getSiteSocialLinksForLanguage, socialFollowLabel } from "../../config/siteSocialLinks";
 import { ArticleBannerBlock, PublisherArticleBanners } from "./PublisherArticleBanners";
+import { PublisherArticleContents } from "./PublisherArticleContents";
 import { ArticleHeroVideo } from "./ArticleHeroVideo";
 import { hasArticleVideo, youtubePosterUrl } from "../../publisher/types/video";
 import { localizedPath } from "../../i18n/routing";
@@ -61,6 +62,10 @@ export function PublisherArticleView({
 
   const ichimoku = ichimokuArticlePilot(lang, article.slug, article.content, article.cover_image);
   const trio = editorialTrio(lang, article.slug, article.content, article.cover_image);
+  const displayDocument = ichimoku?.content ?? trio?.content ?? article.content;
+  const sections = getArticleSections(displayDocument);
+  const contents = <PublisherArticleContents sections={sections} language={lang} />;
+  const hasContents = sections.length >= 2;
   const nativeBannerPresets = inlineBannerPresetsInContent(article.content);
   const legacyBanners = article.banners.filter((banner) => {
     const preset = banner.preset ?? inferChannelBannerPreset(banner);
@@ -69,13 +74,15 @@ export function PublisherArticleView({
   // Banners explicitly placed within the text take precedence over duplicate legacy or fallback banners.
   const articleMain = (
     <>
+      <PublisherArticleContents sections={sections} language={lang} mobile />
       <PublisherArticleBanners banners={legacyBanners} placement="top" language={lang} />
       {article.excerpt ? (
         <p className="border-b border-gold/[0.12] pb-8 text-xl leading-[1.85] text-paper/[0.82]">{article.excerpt}</p>
       ) : null}
       <div className={article.excerpt ? "mt-8" : "mt-10"}>
         <TipTapArticleBody
-          document={ichimoku?.content ?? trio?.content ?? article.content}
+          document={displayDocument}
+          sections={hasContents ? sections : undefined}
           language={lang}
           exampleSlots={ichimoku?.examples.map(({anchor,kind}) => ({
             anchor, node:kind === "candles" ? <IchimokuCandleArticle /> : <IchimokuCandleExercise kind={kind} />,
@@ -228,7 +235,10 @@ export function PublisherArticleView({
           {verticalAside ? (
             <section className="px-5 pb-12 md:px-8 md:pb-16">
               <div className="article-split-main mx-auto grid max-w-7xl gap-8 pt-8 md:grid-cols-[minmax(260px,380px)_1fr] md:items-start">
-                <ArticleHeroVideo videos={article.videos} labels={videoLabels} layout="aside" />
+                <div className="min-w-0">
+                  <ArticleHeroVideo videos={article.videos} labels={videoLabels} layout="aside" />
+                  {hasContents && <aside className="mt-6 hidden xl:block">{contents}</aside>}
+                </div>
                 <div className="min-w-0 max-w-3xl md:max-w-none">{articleMain}</div>
               </div>
               {article.videos.horizontal ? (
@@ -243,7 +253,10 @@ export function PublisherArticleView({
 
           {!verticalAside ? (
             <section className="px-5 pb-12 md:px-8 md:pb-16">
-              <div className="mx-auto max-w-3xl">{articleMain}</div>
+              <div className={hasContents ? "mx-auto max-w-3xl xl:grid xl:max-w-6xl xl:grid-cols-[minmax(0,1fr)_15rem] xl:items-start xl:gap-10" : "mx-auto max-w-3xl"}>
+                <div className="min-w-0">{articleMain}</div>
+                {hasContents && <aside className="hidden xl:sticky xl:top-28 xl:block">{contents}</aside>}
+              </div>
             </section>
           ) : null}
 

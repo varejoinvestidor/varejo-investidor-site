@@ -186,3 +186,48 @@ html[data-site-theme="light"] .vi-public-articles section.vi-articles-post-intro
 .vi-editorial-headline > p[class*="text-gold"]:not(:first-child) { font-size:clamp(1.08rem,2vw,1.42rem); line-height:1.5; color:var(--article-muted) !important; letter-spacing:normal; }
 .vi-public-articles--post article > section.vi-articles-post-intro + section { padding-top:1.5rem; }
 @media(max-width:767px){ .vi-editorial-cover > img { max-height:none; } .vi-editorial-headline h1 { font-size:clamp(1.9rem,7.5vw,2.8rem) !important; } }
+
+/* Publisher article outline; keeps the existing editorial color tokens. */
+.vi-article-contents {
+  padding: 1rem;
+  border: 1px solid var(--article-line);
+  background: var(--article-bg);
+  color: var(--article-text);
+}
+.vi-article-contents:not(.vi-article-contents--compact) {
+  max-height: calc(100vh - 8rem);
+  max-height: calc(100dvh - 8rem);
+  overflow-y: auto;
+}
+.vi-article-contents :is(p, summary) {
+  margin: 0;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.vi-article-contents summary { cursor: pointer; }
+.vi-article-contents--compact { margin-block-end: 1.5rem; }
+.vi-article-contents-list {
+  display: grid;
+  gap: .3125rem;
+  margin-block-start: .75rem;
+  padding: 0;
+  list-style: none;
+}
+.vi-article-contents a {
+  display: block;
+  border-inline-start: 1px solid var(--article-line);
+  padding: .375rem .625rem;
+  color: var(--article-text);
+  font-size: .875rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.vi-article-contents :is(a:hover, a:focus-visible) {
+  color: var(--article-accent);
+  border-color: var(--article-accent);
+  text-decoration: underline;
+}
+.vi-article-contents :is(a, summary):focus-visible {
+  outline: 2px solid var(--article-accent);
+  outline-offset: 2px;
+}
