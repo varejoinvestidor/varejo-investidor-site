@@ -1624,7 +1624,13 @@ html[data-site-theme="light"] .signals-hero .operational-chip {
     background: var(--vi-desktop-dark-shell) !important;
   }
 
-  html[data-site-theme="dark"] main > :is(.home-hero, .signals-hero, .education-hero, .services-hero, .about-hero, .select-hero, .private-hero, .page-hero).premium-stage {
+  /* The shared MarketPage component uses page-hero without premium-stage. */
+  html[data-site-theme="dark"] main:has(> section.page-hero) {
+    background-color: var(--vi-desktop-dark-shell) !important;
+  }
+
+  html[data-site-theme="dark"] main > section.page-hero,
+  html[data-site-theme="dark"] main > :is(.home-hero, .signals-hero, .education-hero, .services-hero, .about-hero, .select-hero, .private-hero).premium-stage {
     background-color: var(--vi-desktop-dark-shell) !important;
     background-image: radial-gradient(ellipse at 50% 0%, #121212, var(--vi-desktop-dark-shell) 72%) !important;
   }
