@@ -1,3 +1,4 @@
+import { withEstablishedLocaleCopy, type EstablishedLocale } from "../i18n/locales";
 import type { SupportedLocale } from "../i18n/locales";
 
 export type SignalSelectBlockCopy = {
@@ -20,7 +21,7 @@ const signalSelectPt: SignalSelectBlockCopy = {
   ],
 };
 
-export const signalSelectCopyByLocale: Record<SupportedLocale, SignalSelectBlockCopy> = {
+export const signalSelectCopyByLocale: Record<SupportedLocale, SignalSelectBlockCopy> = withEstablishedLocaleCopy({
   pt: signalSelectPt,
   en: {
     title: "Already hold wealth above R$ 250,000?",
@@ -274,7 +275,7 @@ export const signalSelectCopyByLocale: Record<SupportedLocale, SignalSelectBlock
       },
     ],
   },
-};
+} satisfies Record<EstablishedLocale, SignalSelectBlockCopy>);
 
 export function getSignalSelectCopy(locale: string): SignalSelectBlockCopy {
   if (locale in signalSelectCopyByLocale) {

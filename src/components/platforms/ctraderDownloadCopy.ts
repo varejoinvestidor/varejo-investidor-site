@@ -1,4 +1,4 @@
-import { isSupportedLocale, type SupportedLocale } from "../../i18n/locales";
+import { establishedLocaleForContent, type EstablishedLocale } from "../../i18n/locales";
 
 const baseCopy = {
     pt: {
@@ -241,10 +241,10 @@ const rows = {
     "על מסחר אמיתי עשויים לחול מרווחים, עמלות ועלויות מימון לילה. מסחר ממונף בחוזי הפרשים (CFD) כרוך בסיכון להפסד.",
     "פתיחת חשבון FxPro", "קריאת ההוראות הרשמיות",
   ],
-} satisfies Record<Exclude<SupportedLocale, keyof typeof baseCopy>, LocalizedRow>;
+} satisfies Record<Exclude<EstablishedLocale, keyof typeof baseCopy>, LocalizedRow>;
 
-export function getCTraderDownloads(locale: string): { lang: SupportedLocale; copy: DownloadCopy } {
-  const lang = isSupportedLocale(locale) ? locale : "en";
+export function getCTraderDownloads(locale: string): { lang: EstablishedLocale; copy: DownloadCopy } {
+  const lang = establishedLocaleForContent(locale);
   if (lang === "pt" || lang === "es" || lang === "en") return { lang, copy: baseCopy[lang] };
   const [title, free, desktop, ios, android, web, connect, accountStep, signInStep, verifyStep, demo, risk, cta, guide] = rows[lang];
   return { lang, copy: { title, free, desktop, ios, android, web, connect, steps: [accountStep, signInStep, verifyStep], demo, risk, cta, guide } };

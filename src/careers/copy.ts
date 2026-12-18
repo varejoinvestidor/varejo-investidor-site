@@ -1,3 +1,4 @@
+import { withEstablishedLocaleCopy, type EstablishedLocale } from "../i18n/locales";
 import {
   APPLICATION_STAGES,
   DEPARTMENT_SLUGS,
@@ -915,7 +916,7 @@ const hi = overlay({
   mode: { onsite: "कार्यालय", hybrid: "हाइब्रिड", remote: "रिमोट", remote_international: "अंतरराष्ट्रीय रिमोट" },
 });
 
-const maps: Record<SupportedLocale, CareersCopy> = {
+const maps: Record<SupportedLocale, CareersCopy> = withEstablishedLocaleCopy({
   pt,
   en,
   es,
@@ -1130,7 +1131,7 @@ const maps: Record<SupportedLocale, CareersCopy> = {
     originalLanguage: "מוצג בשפת המקור",
     mode: { onsite: "במשרד", hybrid: "היברידי", remote: "מרחוק", remote_international: "מרחוק בינלאומי" },
   }),
-};
+} satisfies Record<EstablishedLocale, CareersCopy>);
 
 export function careersCopy(locale: string): CareersCopy {
   if (locale in maps) return maps[locale as SupportedLocale];

@@ -1,3 +1,4 @@
+import { withEstablishedLocaleCopy, type EstablishedLocale } from "../../src/i18n/locales";
 import { localeToHtmlLang, type SupportedLocale } from "../../src/i18n/locales";
 import { businessPt, type DeskBusinessCopy } from "./business-copy";
 import { businessEu } from "./business-eu";
@@ -5,7 +6,7 @@ import { businessAsia } from "./business-asia";
 import { businessOther } from "./business-other";
 import styles from "./prop-desk.module.css";
 
-export const businessCopy: Record<SupportedLocale, DeskBusinessCopy> = { pt: businessPt, ...businessEu, ...businessAsia, ...businessOther };
+export const businessCopy: Record<SupportedLocale, DeskBusinessCopy> = withEstablishedLocaleCopy({ pt: businessPt, ...businessEu, ...businessAsia, ...businessOther } satisfies Record<EstablishedLocale, DeskBusinessCopy>);
 
 const assessmentFee = 150;
 const eligibleSimulatedResult = 1200;

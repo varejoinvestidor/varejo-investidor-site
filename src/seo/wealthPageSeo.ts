@@ -1,9 +1,10 @@
+import { withEstablishedLocaleCopy, type EstablishedLocale } from "../i18n/locales";
 import type { SupportedLocale } from "../i18n/locales";
 
 export type WealthPath = "/select" | "/private";
 
 // These summaries are independent of client-side translation and are available to link crawlers.
-const summaries = {
+const summaries = withEstablishedLocaleCopy({
   pt: [
     "Exposição a mercados globais com operações automatizadas e acompanhamento profissional, sem precisar acompanhar cada operação diariamente.",
     "Estrutura patrimonial para alocação global, com acompanhamento estratégico, controle na instituição escolhida pelo cliente e relatórios mensais.",
@@ -92,7 +93,7 @@ const summaries = {
     "גישה לשווקים גלובליים באמצעות ביצוע אוטומטי של עסקאות ומעקב מקצועי, בלי צורך לעקוב אחר כל עסקה מדי יום.",
     "מבנה לניהול הון עם הקצאה גלובלית, ליווי אסטרטגי ודוחות חודשיים, כשהנכסים מוחזקים במוסד הפיננסי לבחירתכם.",
   ],
-} satisfies Record<SupportedLocale, readonly [string, string]>;
+} satisfies Record<EstablishedLocale, readonly [string, string]>);
 
 export function wealthPageSeo(path: string, locale: SupportedLocale) {
   if (path !== "/select" && path !== "/private") return null;

@@ -1,9 +1,10 @@
+import { withEstablishedLocaleCopy, type EstablishedLocale } from "../i18n/locales";
 import Image from "next/image";
 import { AdaptiveEditorialImage } from "./AdaptiveEditorialImage";
 import { INSTITUTIONAL_CHARACTER_ART } from "../data/institutionalCharacterArt";
 import { isRtlLocale, localeToHtmlLang, type Locale, type SupportedLocale } from "../i18n/locales";
 
-const timelineCopy = {
+const timelineCopy = withEstablishedLocaleCopy({
   "pt": [
     "Nossa trajetória",
     "Fundação em agosto: os seis meses de sinais gratuitos compartilhados com amigos deram origem ao Elite.",
@@ -268,9 +269,9 @@ const timelineCopy = {
     "Varejo Investidor הגיע ל־580 אלף עוקבים באינסטגרם, וויניסיוס דיבר על הבמה הרשמית של Binance.",
     "תוכנית הלימוד Varejo Investidor הושקה והאתר הבינלאומי הורחב ל־22 שפות."
   ]
-} satisfies Record<SupportedLocale, readonly string[]>;
+} satisfies Record<EstablishedLocale, readonly string[]>);
 
-const timelineSubtitle = {
+const timelineSubtitle = withEstablishedLocaleCopy({
   "pt": "Nossa trajetória também reflete a evolução dos níveis Formiga, Lobo e Harpia. Confira.",
   "en": "Our journey also reflects the evolution of the Formiga, Lobo and Harpia levels. Explore the milestones.",
   "es": "Nuestra trayectoria también refleja la evolución de los niveles Formiga, Lobo y Harpia. Descubre los hitos.",
@@ -293,9 +294,9 @@ const timelineSubtitle = {
   "ko": "우리의 여정에는 Formiga, Lobo, Harpia 단계의 발전도 담겨 있습니다. 주요 이정표를 확인해 보세요.",
   "pl": "Nasza historia odzwierciedla również rozwój poziomów Formiga, Lobo i Harpia. Poznaj najważniejsze etapy.",
   "he": "הדרך שלנו משקפת גם את התפתחות הרמות Formiga, Lobo ו־Harpia. הכירו את אבני הדרך."
-} satisfies Record<SupportedLocale, string>;
+} satisfies Record<EstablishedLocale, string>);
 
-const futureCopy = {
+const futureCopy = withEstablishedLocaleCopy({
   "pt": [
     "Metas futuras",
     "Escritórios físicos em países estratégicos",
@@ -428,11 +429,11 @@ const futureCopy = {
     "יעד: טריליון דולר אמריקאי",
     "המדד טרם נקבע: נכסים בניהול או נפח מסחר."
   ]
-} satisfies Record<SupportedLocale, readonly [string, string, string, string]>;
+} satisfies Record<EstablishedLocale, readonly [string, string, string, string]>);
 
 // Additional history restored from the earlier Elite timeline; no unpublished figures.
 const detailYears = [2018, 2019, 2023] as const;
-const timelineDetails = {
+const timelineDetails = withEstablishedLocaleCopy({
   "pt": [
     "O que começou como uma troca entre amigos virou acompanhamento pago: a proposta era conversar sobre as operações do dia e enviar os sinais ao vivo pelo WhatsApp, em vez de deixar o aprendizado só na teoria.",
     "A mudança para São Paulo aproximou Vinicius da rotina de acompanhar carteiras. Além de buscar oportunidades, passou a olhar para o risco de cada posição e para o que precisava ser preservado.",
@@ -543,7 +544,7 @@ const timelineDetails = {
     "בסאו פאולו ויניסיוס הכיר מקרוב את המעקב אחר תיקים, את הסיכון בפוזיציות ואת שמירת ההון.",
     "העבודה בדסק המסחר כללה קביעת מגבלות סיכון ואמות מידה להערכת ביצועי הסוחרים."
   ]
-} satisfies Record<SupportedLocale, readonly [string, string, string]>;
+} satisfies Record<EstablishedLocale, readonly [string, string, string]>);
 
 const firstYear = 2018;
 

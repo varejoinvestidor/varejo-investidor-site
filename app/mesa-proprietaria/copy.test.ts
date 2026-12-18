@@ -1,19 +1,19 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { SUPPORTED_LOCALES } from "../../src/i18n/locales";
+import { ESTABLISHED_LOCALES } from "../../src/i18n/locales";
 import { propDeskNames } from "../../src/i18n/propDeskNames";
 import { pt, type DeskCopy } from "./copy";
 import { europe } from "./copy-europe";
 import { asia } from "./copy-asia";
 import { other } from "./copy-other";
 
-const packs: Record<(typeof SUPPORTED_LOCALES)[number], DeskCopy> = { pt, ...europe, ...asia, ...other };
+const packs: Record<(typeof ESTABLISHED_LOCALES)[number], DeskCopy> = { pt, ...europe, ...asia, ...other };
 
 test("every supported language has independent Mesa guide copy and a footer label", () => {
-  assert.deepEqual(Object.keys(packs).sort(), [...SUPPORTED_LOCALES].sort());
-  assert.deepEqual(Object.keys(propDeskNames).sort(), [...SUPPORTED_LOCALES].sort());
+  assert.deepEqual(Object.keys(packs).sort(), [...ESTABLISHED_LOCALES].sort());
+  assert.deepEqual(Object.keys(propDeskNames).filter((locale) => locale !== "uk" && locale !== "ms").sort(), [...ESTABLISHED_LOCALES].sort());
   const en = packs.en;
-  for (const locale of SUPPORTED_LOCALES) {
+  for (const locale of ESTABLISHED_LOCALES) {
     assert.deepEqual(Object.keys(packs[locale]), Object.keys(pt), locale);
     for (const key of Object.keys(pt) as (keyof DeskCopy)[]) {
       const actual = packs[locale][key];

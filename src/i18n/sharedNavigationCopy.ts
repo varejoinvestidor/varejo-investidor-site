@@ -146,6 +146,18 @@ export const sharedNavigationCopy = {
     ["Kanały WhatsApp", "Współpraca", "Wydarzenia", "Wydarzenia stacjonarne", "Kontakt", "Kalkulator walutowy", "Kalkulator procentu składanego", "Analiza globalnego portfela", "Przewodnik po Ichimoku", "Globalny pulpit wskaźników"],
     ["Poziom Mrówka", "Poziom Wilk", "Poziom Harpia"], "Waluty | Kryptoaktywa | Surowce | Rynki światowe",
   ),
+  uk: navigation(
+    ["Меню", "Відкрити меню", "Закрити меню", "Навігація сайтом", "Мобільна навігація", "Мова", "Змінити мову", "Усі мови"],
+    ["Соціальні мережі", "Рівні", "Ринки", "Компанія", "Структура капіталу", "Платформи", "Інструменти", "Платформи та інструменти"],
+    ["Канали WhatsApp", "Партнерство", "Події", "Офлайн-події", "Контакти", "Калькулятор Форекс", "Калькулятор складних відсотків", "Аналіз глобального портфеля", "Посібник з Ichimoku", "Глобальна панель"],
+    ["Рівень «Мураха»", "Рівень «Вовк»", "Рівень «Гарпія»"], "Форекс | Криптоактиви | Сировина | Світові ринки",
+  ),
+  ms: navigation(
+    ["Menu", "Buka menu", "Tutup menu", "Navigasi laman web", "Navigasi mudah alih", "Bahasa", "Tukar bahasa", "Lihat semua bahasa"],
+    ["Media sosial", "Peringkat", "Pasaran", "Syarikat", "Struktur kekayaan", "Platform", "Alat", "Platform dan alat"],
+    ["Saluran WhatsApp", "Rakan kongsi", "Acara", "Acara bersemuka", "Hubungi kami", "Kalkulator Forex", "Kalkulator faedah kompaun", "Analisis portfolio global", "Panduan Ichimoku", "Papan pemuka global"],
+    ["Peringkat Semut", "Peringkat Serigala", "Peringkat Harpia"], "Forex | Kripto | Komoditi | Pasaran global",
+  ),
   he: navigation(
     ["תפריט", "פתיחת תפריט", "סגירת תפריט", "ניווט באתר", "ניווט בנייד", "שפה", "שינוי שפה", "הצגת כל השפות"],
     ["רשתות חברתיות", "רמות", "שווקים", "החברה", "מבנה ההון", "פלטפורמות", "כלים", "פלטפורמות וכלים"],
@@ -180,10 +192,14 @@ export const researchNavLabel = {
   ja: "市場分析",
   ko: "시장 분석",
   pl: "Analizy rynkowe",
+  uk: "Аналіз ринків",
+  ms: "Analisis pasaran",
   he: "ניתוח שווקים",
 } satisfies Record<SupportedLocale, string>;
 
 export const localizedHomeLabel: Partial<Record<SupportedLocale, string>> = {
+  uk: "Головна",
+  ms: "Laman utama",
   pt: "Início", it: "Inizio", tl: "Pangunahing pahina",
 };
 
@@ -192,6 +208,16 @@ export const footerEditorialCopy: Partial<Record<SupportedLocale, {
   support?: [title: string, button: string];
   disclaimer?: [title: string, text?: string];
 }>> = {
+  uk: {
+    description: "Глобальна платформа для фінансової освіти, аналізу ринків і планування для роздрібних інвесторів.",
+    support: ["Підтримка Varejo Investidor", "Зв’язатися з підтримкою"],
+    disclaimer: ["Попередження про ризики", "Матеріали мають освітній та інформаційний характер. Вони не є персональною інвестиційною рекомендацією чи гарантією результату. Торгівля на фінансових ринках пов’язана з ризиком збитків."],
+  },
+  ms: {
+    description: "Platform global untuk pendidikan kewangan, analisis pasaran dan perancangan pelabur runcit.",
+    support: ["Sokongan Varejo Investidor", "Hubungi khidmat sokongan"],
+    disclaimer: ["Amaran risiko", "Kandungan ini disediakan untuk tujuan pendidikan dan maklumat. Ia bukan nasihat pelaburan peribadi atau jaminan hasil. Dagangan di pasaran kewangan melibatkan risiko kerugian."],
+  },
   pt: { disclaimer: ["Aviso de risco"] },
   es: { disclaimer: ["Aviso de riesgo"] },
   de: { support: ["Kundendienst von Varejo Investidor", "Kundendienst kontaktieren"] },

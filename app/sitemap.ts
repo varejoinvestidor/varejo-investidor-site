@@ -3,7 +3,7 @@ import { absoluteSiteUrl } from "../src/config/site";
 import { eliteReportPaths } from "../src/data/eliteReportPaths";
 import { getInsightsPath, insightsBasePath } from "../src/data/insightsContent";
 import { getPlatformPath, indexablePlatformLocales, platformSlugs } from "../src/data/platformContent";
-import { SUPPORTED_LOCALES } from "../src/i18n/locales";
+import { isLimitedWebsiteLocale, isLimitedWebsitePath, SUPPORTED_LOCALES } from "../src/i18n/locales";
 import { marketSearchLocales, resourceSearchLocales } from "../src/seo/localizedSearch";
 import { localizedPath } from "../src/i18n/routing";
 import { allArchivePosts } from "../src/data/insights/contingencyArchive";
@@ -39,7 +39,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   };
 
   for (const locale of SUPPORTED_LOCALES) {
-    for (const page of localizedPages) add(localizedPath(page, locale));
+    for (const page of localizedPages) {
+      if (!isLimitedWebsiteLocale(locale) || isLimitedWebsitePath(page)) add(localizedPath(page, locale));
+    }
     const elite = eliteReportPaths[locale];
     if (elite) add(elite);
   }
@@ -74,7 +76,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const { listPublicJobs } = await import("../src/careers/queries");
     const bundle = await listPublicJobs();
     for (const job of bundle.jobs) {
-      for (const locale of SUPPORTED_LOCALES) add(localizedPath(`/careers/${job.slug}`, locale));
+      for (const locale of SUPPORTED_LOCALES) if (!isLimitedWebsiteLocale(locale)) add(localizedPath(`/careers/${job.slug}`, locale));
     }
   } catch {
     // O catálogo de vagas depende do Supabase. O sitemap institucional continua sem ele.

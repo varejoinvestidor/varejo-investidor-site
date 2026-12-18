@@ -1,9 +1,10 @@
+import { withEstablishedLocaleCopy, type EstablishedLocale } from "../../i18n/locales";
 import { isSupportedLocale, type SupportedLocale } from "../../i18n/locales";
 import { homePrivateCopyByLocale, homeSelectCopyByLocale } from "../../data/homeSelectPrivateCopy";
 import { withoutEmDash } from "./channelBannerText";
 import type { ChannelBannerCopy } from "./channelBannerCopy";
 
-const EDUCATION_BASE: Record<SupportedLocale, ChannelBannerCopy> = {
+const EDUCATION_BASE: Record<SupportedLocale, ChannelBannerCopy> = withEstablishedLocaleCopy({
   pt: {
     eyebrow: "Base educacional",
     title: "A metodologia começa na educação.",
@@ -139,7 +140,7 @@ const EDUCATION_BASE: Record<SupportedLocale, ChannelBannerCopy> = {
     subtitle: "Formiga, Lobo i Harpia pomagają zrozumieć ryzyko i analizować rynki globalne.",
     cta: "Poznaj program nauki",
   },
-};
+} satisfies Record<EstablishedLocale, ChannelBannerCopy>);
 
 function localeKey(language: string): SupportedLocale {
   const norm = language.trim().toLowerCase();

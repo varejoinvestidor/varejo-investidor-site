@@ -1,3 +1,4 @@
+import { withEstablishedLocaleCopy, type EstablishedLocale } from "../../i18n/locales";
 import type { SupportedLocale } from "../../i18n/locales";
 import type { SelectFaqCategoryId } from "./catalog";
 
@@ -81,7 +82,7 @@ function head(partial: Partial<SelectFaqChrome> & Pick<SelectFaqChrome, "title" 
   return { ...en, ...partial };
 }
 
-export const SELECT_FAQ_CHROME: Record<SupportedLocale, SelectFaqChrome> = {
+export const SELECT_FAQ_CHROME: Record<SupportedLocale, SelectFaqChrome> = withEstablishedLocaleCopy({
   pt,
   en,
   es: head({
@@ -122,7 +123,7 @@ export const SELECT_FAQ_CHROME: Record<SupportedLocale, SelectFaqChrome> = {
   zh: head({ title: "常见问题", categories: categories("关于 Select", "财富、托管与安全", "运作方式", "报酬、费用与成本", "策略与全球市场", "风险与表现", "流动性、入金与跟踪", "加入、监管与关系"), ctaPrimary: "预约机构沟通", ctaSecondary: "了解 Select 结构", search: "搜索问题", all: "全部问题", empty: "没有与此搜索匹配的问题。", count: "{n} 个问题", priority: "优先问题", share: "复制链接" }),
   ja: head({ title: "よくある質問", categories: categories("Select について", "資産、保管、安全", "運用の仕組み", "報酬、手数料、費用", "戦略とグローバル市場", "リスクと成果", "流動性、入金、フォロー", "参加、規制、関係"), ctaPrimary: "機関としての対話を予約", ctaSecondary: "Select の構造を見る", search: "質問を検索", all: "すべての質問", empty: "この検索に一致する質問はありません。", count: "{n} 件", priority: "優先する質問", share: "リンクをコピー" }),
   ko: head({ title: "자주 묻는 질문", categories: categories("Select 소개", "자산, 보관, 안전", "운영 방식", "보수, 수수료, 비용", "전략과 글로벌 시장", "위험과 성과", "유동성, 입금, 추적", "가입, 규제, 관계"), ctaPrimary: "기관 상담 예약", ctaSecondary: "Select 구조 보기", search: "질문 검색", all: "모든 질문", empty: "이 검색과 맞는 질문이 없습니다.", count: "{n}개 질문", priority: "우선 질문", share: "링크 복사" }),
-};
+} satisfies Record<EstablishedLocale, SelectFaqChrome>);
 
 export function selectFaqChrome(locale: string): SelectFaqChrome {
   if (locale in SELECT_FAQ_CHROME) return SELECT_FAQ_CHROME[locale as SupportedLocale];

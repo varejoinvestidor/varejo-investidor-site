@@ -1,8 +1,9 @@
+import { withEstablishedLocaleCopy, type EstablishedLocale } from "../i18n/locales";
 import type { Locale } from "../i18n";
 import type { SupportedLocale } from "../i18n/locales";
 
 /** Hero subtext (below H1) on the home page, all supported locales */
-export const homeHeroSubtext = {
+export const homeHeroSubtext = withEstablishedLocaleCopy({
   pt: "Conectamos conhecimento, oportunidades e mercados globais para ampliar sua visão financeira e construir caminhos para a evolução do seu patrimônio.",
   en: "We connect knowledge, opportunities, and global markets to broaden your financial perspective and build pathways for the evolution of your wealth.",
   es: "Conectamos conocimiento, oportunidades y mercados globales para ampliar tu visión financiera y construir caminos hacia la evolución de tu patrimonio.",
@@ -25,7 +26,7 @@ export const homeHeroSubtext = {
   ko: "지식, 기회, 글로벌 시장을 연결해 금융적 시야를 넓히고 자산 성장을 위한 길을 만들어 갑니다.",
   pl: "Łączymy wiedzę, możliwości i globalne rynki, aby poszerzyć Twoją perspektywę finansową i budować ścieżki rozwoju Twojego majątku.",
   he: "אנו מחברים ידע, הזדמנויות ושווקים גלובליים כדי להרחיב את הפרספקטיבה הפיננסית שלכם ולבנות נתיבים להתפתחות ההון.",
-} satisfies Record<SupportedLocale, string>;
+} satisfies Record<EstablishedLocale, string>);
 
 export function getHomeHeroSubtext(locale: Locale): string {
   const key = locale as SupportedLocale;

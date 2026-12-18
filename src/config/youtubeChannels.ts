@@ -1,4 +1,4 @@
-import type { Locale, SupportedLocale } from "../i18n";
+import type { Locale, EstablishedLocale } from "../i18n/locales";
 
 /** Default footer YouTube URL before per-locale channels (unchanged for unmapped locales). */
 export const LEGACY_YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@Varejoinvestidor";
@@ -26,7 +26,7 @@ export const LOCALIZED_YOUTUBE_CHANNEL_URLS = {
   zh: "https://www.youtube.com/@VarejoInvestidorChinese",
   pl: "https://www.youtube.com/@VarejoInvestidorPolska",
   he: "https://www.youtube.com/@VarejoInvestidorHebrew",
-} as const satisfies Record<SupportedLocale, string>;
+} as const satisfies Record<EstablishedLocale, string>;
 
 export function getYoutubeChannelUrl(locale: Locale): string {
   return LOCALIZED_YOUTUBE_CHANNEL_URLS[locale as keyof typeof LOCALIZED_YOUTUBE_CHANNEL_URLS] ?? LEGACY_YOUTUBE_CHANNEL_URL;

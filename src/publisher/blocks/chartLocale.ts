@@ -25,6 +25,8 @@ const CHART_COPY: Record<SupportedLocale, ChartCopy> = {
   ko: ["단위", "가로로 스크롤할 수 있는 차트", "범주 및 값"],
   pl: ["Jednostka", "Wykres przewijany w poziomie", "Kategorie i wartości"],
   he: ["יחידה", "תרשים שניתן לגלול אופקית", "קטגוריות וערכים"],
+  uk: ["Одиниця", "Графік із горизонтальним прокручуванням", "Категорії та значення"],
+  ms: ["Unit", "Carta boleh ditatal secara mendatar", "Kategori dan nilai"],
 };
 const formatters = new Map<SupportedLocale, ReturnType<typeof createFormatters>>();
 function createFormatters(locale: SupportedLocale) {

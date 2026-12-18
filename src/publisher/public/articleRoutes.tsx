@@ -2,6 +2,7 @@ import { cache } from "react";
 import { unstable_noStore } from "next/cache";
 import { serializeJsonLd } from "../../security/serializeJsonLd";
 import type { Metadata } from "next";
+import { isLimitedWebsiteLocale } from "../../i18n/locales";
 import { notFound } from "next/navigation";
 import { PublisherArtigosHub } from "../../components/publisher/PublisherArtigosHub";
 import { PublisherArticleViewCounter } from "../../components/publisher/PublisherArticleViewCounter";
@@ -87,7 +88,7 @@ export async function PublisherArticlesHubPage({
   pageLocale: Locale;
 }) {
   const catalog = await getPublicArticleCatalog(language);
-  const surface = catalog.status === "current" ? await loadPortalSurface(language) : null;
+  const surface = catalog.status === "current" && !isLimitedWebsiteLocale(language) ? await loadPortalSurface(language) : null;
   if (catalog.status !== "current") unstable_noStore();
   const articles = catalog.status === "unavailable" ? archivedSummaries(pageLocale) : catalog.articles;
   const notice = catalog.status === "current" ? undefined
@@ -116,7 +117,7 @@ export async function PublisherArticlesHubPage({
           banner: surface?.banner ?? null,
           bannerOff: !surface || surface.bannerOff,
           blocks: surface?.blocks ?? [],
-          loboHref: dedicatedLoboChannel(language),
+          loboHref: isLimitedWebsiteLocale(language) ? null : dedicatedLoboChannel(language),
         }}
       />
     </>

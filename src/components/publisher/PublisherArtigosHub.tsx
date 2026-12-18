@@ -9,6 +9,8 @@ import Image from "next/image";
 import { useMemo, useState, useCallback, useEffect } from "react";
 import { motion } from "framer-motion";
 import { SiteChrome, SupportFooter, fadeUp, useSiteLocale } from "../SiteSections";
+import { isLimitedWebsiteLocale } from "../../i18n/locales";
+import { WebsiteLanguageChannelLinks } from "../WebsiteLanguageChannelLinks";
 import { FormigaChannelBanner } from "../banners/FormigaChannelBanner";
 import type { Locale } from "../../i18n";
 import { INSTITUTIONAL_CHARACTER_ART } from "../../data/institutionalCharacterArt";
@@ -84,8 +86,8 @@ export function PublisherArtigosHub({
     for (const a of articles) {
       if (a.category_name?.trim()) set.add(a.category_name.trim());
     }
-    return Array.from(set).sort((a, b) => a.localeCompare(b, "pt-BR"));
-  }, [articles]);
+    return Array.from(set).sort((a, b) => a.localeCompare(b, dateLocaleForArticles(language)));
+  }, [articles, language]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -320,7 +322,9 @@ export function PublisherArtigosHub({
         ) : null}
 
         <section style={{ order: 40 }} className="mx-auto w-full max-w-7xl border-t border-gold/[0.14] px-5 py-12 md:px-8 md:py-14">
-          <FormigaChannelBanner language={locale.split("-")[0] || "pt"} className="w-full" />
+          {isLimitedWebsiteLocale(language)
+            ? <WebsiteLanguageChannelLinks locale={language} />
+            : <FormigaChannelBanner language={locale.split("-")[0] || "pt"} className="w-full" />}
         </section>
         <div style={{ order: 50 }}><SupportFooter t={t} locale={locale} onLocaleChange={changeLocale} /></div>
       </main>

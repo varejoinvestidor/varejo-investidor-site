@@ -1,4 +1,4 @@
-import { isSupportedLocale, type SupportedLocale } from "../i18n/locales";
+import { establishedLocaleForContent, type EstablishedLocale } from "../i18n/locales";
 import { brazilInstitutionBrands, globalInstitutionBrands, type InstitutionBrand } from "./institutionBrands";
 import { institutionLocalesAsia } from "./institutionLocalesAsia";
 import { institutionLocalesEurope } from "./institutionLocalesEurope";
@@ -14,7 +14,7 @@ const listing = {
   ...institutionLocalesWest,
   ...institutionLocalesMiddleEast,
   ...institutionLocalesSouth,
-} satisfies Record<SupportedLocale, LocalListing>;
+} satisfies Record<EstablishedLocale, LocalListing>;
 
 const globalLabelByLocale = {
   pt: "Instituições globais", en: "Global institutions", es: "Instituciones globales", fr: "Institutions internationales",
@@ -23,10 +23,10 @@ const globalLabelByLocale = {
   ru: "Международные финансовые организации", id: "Lembaga keuangan global", vi: "Tổ chức tài chính toàn cầu",
   th: "สถาบันการเงินระดับโลก", tl: "Mga pandaigdigang institusyong pinansyal", zh: "全球金融机构",
   ja: "グローバル金融機関", ko: "글로벌 금융기관", pl: "Międzynarodowe instytucje finansowe", he: "מוסדות פיננסיים גלובליים",
-} satisfies Record<SupportedLocale, string>;
+} satisfies Record<EstablishedLocale, string>;
 
 export function getInstitutionLocaleCatalog(locale: string) {
-  const lang = isSupportedLocale(locale) ? locale : "en";
+  const lang = establishedLocaleForContent(locale);
   const local = listing[lang];
   const shown = new Set<string>(local.brands.map(brand => brand.domain.toLowerCase().replace(/^www\./, "")));
   return {

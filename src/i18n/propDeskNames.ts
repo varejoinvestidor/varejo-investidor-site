@@ -10,4 +10,5 @@ export const propDeskNames: Record<SupportedLocale, string> = {
   vi: "Giao dịch bằng vốn của công ty", th: "การซื้อขายด้วยเงินทุนของบริษัท",
   tl: "Pangangalakal gamit ang kapital ng kompanya", ja: "自己勘定取引",
   ko: "자기자본 거래", zh: "自营交易",
+  uk: "Торгівля власним капіталом", ms: "Dagangan proprietari",
 };

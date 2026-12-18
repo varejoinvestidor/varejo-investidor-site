@@ -158,6 +158,20 @@ const languageCountCopy: Record<SupportedLocale, LanguageCountStrings> = {
     authorityText: "Międzynarodowa struktura dla inwestorów na całym świecie.",
     gateBadge: "22 języki",
   },
+  uk: {
+    heroLabel: "мови",
+    introStat: "22 мови",
+    authorityTitle: "22 доступні мови",
+    authorityText: "Міжнародна платформа для інвесторів з усього світу.",
+    gateBadge: "22 мови",
+  },
+  ms: {
+    heroLabel: "bahasa",
+    introStat: "22 bahasa",
+    authorityTitle: "22 bahasa tersedia",
+    authorityText: "Platform antarabangsa untuk pelabur di seluruh dunia.",
+    gateBadge: "22 bahasa",
+  },
   he: {
     heroLabel: "שפות",
     introStat: "22 שפות",
@@ -166,6 +180,8 @@ const languageCountCopy: Record<SupportedLocale, LanguageCountStrings> = {
     gateBadge: "22 שפות",
   },
 };
+
+const currentCount = (label: string) => label.replace(/^22/, String(SUPPORTED_LANGUAGE_COUNT));
 
 function resolveLocale(locale: string): SupportedLocale {
   return isSupportedLocale(locale) ? locale : "en";
@@ -177,17 +193,17 @@ export function getHomeHeroLanguageStat(locale: string): { value: string; label:
 }
 
 export function getIntroLanguageStat(locale: string): string {
-  return languageCountCopy[resolveLocale(locale)].introStat;
+  return currentCount(languageCountCopy[resolveLocale(locale)].introStat);
 }
 
 export function getAuthorityLanguageCard(locale: string): { title: string; text: string } {
   const loc = resolveLocale(locale);
   const { authorityTitle, authorityText } = languageCountCopy[loc];
-  return { title: authorityTitle, text: authorityText };
+  return { title: currentCount(authorityTitle), text: authorityText };
 }
 
 export function getLanguageGateBadge(locale: string): string {
-  return languageCountCopy[resolveLocale(locale)].gateBadge;
+  return currentCount(languageCountCopy[resolveLocale(locale)].gateBadge);
 }
 
 export function getIdiomaPageMetaDescription(): string {

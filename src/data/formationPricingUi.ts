@@ -1,3 +1,4 @@
+import { withEstablishedLocaleCopy, type EstablishedLocale } from "../i18n/locales";
 import type { Locale } from "../i18n";
 import type { SupportedLocale } from "../i18n/locales";
 
@@ -530,7 +531,7 @@ const he: FormationPricingUi = {
   completeBullets: ["✦ 5 רמות Formiga", "✦ 5 רמות Lobo", "✦ 5 רמות Harpia", "✦ 15 רמות הכשרה מתמשכת"],
 };
 
-const packs: Record<SupportedLocale, FormationPricingUi> = {
+const packs: Record<SupportedLocale, FormationPricingUi> = withEstablishedLocaleCopy({
   pt,
   en,
   es,
@@ -553,7 +554,7 @@ const packs: Record<SupportedLocale, FormationPricingUi> = {
   ko,
   pl,
   he,
-};
+} satisfies Record<EstablishedLocale, FormationPricingUi>);
 
 export function getFormationPricingUi(locale: Locale): FormationPricingUi {
   const key = locale as SupportedLocale;

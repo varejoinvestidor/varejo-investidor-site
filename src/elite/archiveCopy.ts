@@ -1,3 +1,4 @@
+import { withEstablishedLocaleCopy, type EstablishedLocale } from "../i18n/locales";
 import { isSupportedLocale, type SupportedLocale } from "../i18n/locales";
 
 const keys = [
@@ -10,7 +11,7 @@ const keys = [
 type ArchiveCopy = Record<(typeof keys)[number], string>;
 
 // Fields follow keys above. Use complete locale rows, with no English fallback for supported languages.
-const rows = {
+const rows = withEstablishedLocaleCopy({
   pt: "Última consulta confirmada|Histórico da última consulta confirmada (não está ao vivo)|Acervo histórico integrado ao site. Os meses exibidos são os documentados; lacunas não significam zero sinais. Não inclui operações ao vivo.|Não foi possível consultar a fonte. Não há histórico recente confirmado disponível.|meses documentados|operações históricas encerradas|Desde agosto de 2018|sinais enviados|pips públicos|Taxa de acerto (amostra)|Painel de resultados|Histórico de resultados|Explore os resultados por ano, a distribuição por ativo e os meses com relatórios disponíveis.|Sinais por ano|Resultado acumulado|Distribuição por ativo|Histórico mensal|Números = sinais do mês. +/− indica pips positivos ou negativos.|Ano selecionado|Mês selecionado|Sinais|Resultado consolidado|Meses disponíveis|Principais ativos|Situação|Ver relatório|Sem relatório para este ano.|Sem relatório|Finalizado|Outros ativos",
   en: "Last confirmed source check|History from the last confirmed source check (not live)|The site includes the documented historical archive. Missing months do not mean zero signals. Live operations are not included.|The source could not be reached. No recent confirmed history is available.|documented months|closed historical trades|Since August 2018|signals sent|public pips|Win rate (sample)|Results dashboard|Results history|Explore annual results, asset distribution and the months with available reports.|Signals by year|Cumulative result|Asset distribution|Monthly history|Numbers are monthly signal counts. +/− indicates positive or negative pips.|Selected year|Selected month|Signals|Consolidated result|Available months|Main assets|Status|View report|No report for this year.|No report|Finalized|Other assets",
   es: "Última consulta confirmada|Historial de la última consulta confirmada (no está en directo)|El sitio incluye el archivo histórico documentado. La ausencia de un mes no significa que no hubiera señales. No incluye operaciones en directo.|No se pudo consultar la fuente. No hay un historial reciente confirmado disponible.|meses documentados|operaciones históricas cerradas|Desde agosto de 2018|señales enviadas|pips públicos|Tasa de acierto (muestra)|Panel de resultados|Historial de resultados|Consulta los resultados por año, la distribución por activo y los meses con informes disponibles.|Señales por año|Resultado acumulado|Distribución por activo|Historial mensual|Los números indican las señales del mes. +/− indica pips positivos o negativos.|Año seleccionado|Mes seleccionado|Señales|Resultado consolidado|Meses disponibles|Activos principales|Estado|Ver informe|No hay informe para este año.|Sin informe|Finalizado|Otros activos",
@@ -33,7 +34,7 @@ const rows = {
   ko: "마지막으로 확인된 출처 조회|마지막으로 확인된 기록(실시간 아님)|이 사이트에는 문서로 확인된 과거 기록이 포함되어 있습니다. 누락된 달에 신호가 없었다는 뜻은 아닙니다. 진행 중인 거래는 포함되지 않습니다.|데이터 출처에 접근할 수 없습니다. 최근에 확인된 기록이 없습니다.|개월의 기록|건의 과거 종료 거래|2018년 8월부터|건의 발송된 신호|공개 핍|승률(표본)|결과 요약|결과 기록|연간 결과, 종목별 분포, 보고서가 있는 달을 확인하세요.|연도별 신호|누적 결과|종목별 분포|월별 기록|숫자는 해당 월의 신호 수입니다. +/−는 양수 또는 음수 핍을 뜻합니다.|선택한 연도|선택한 월|신호|종합 결과|보고서가 있는 월|주요 종목|상태|보고서 보기|이 연도의 보고서가 없습니다.|보고서 없음|확정됨|기타 종목",
   pl: "Ostatnia potwierdzona kontrola źródła|Historia z ostatniej potwierdzonej kontroli (nie na żywo)|W serwisie znajduje się udokumentowane archiwum. Brak miesiąca nie oznacza braku sygnałów. Archiwum nie obejmuje otwartych transakcji.|Nie udało się połączyć ze źródłem. Brak potwierdzonych nowszych danych.|udokumentowanych miesięcy|zamkniętych transakcji w archiwum|Od sierpnia 2018 r.|wysłanych sygnałów|pipsów w publicznych wynikach|Odsetek udanych transakcji (próba)|Panel wyników|Historia wyników|Sprawdź wyniki roczne, podział według aktywów i miesiące, dla których dostępne są raporty.|Sygnały według lat|Wynik skumulowany|Podział według aktywów|Historia miesięczna|Liczby oznaczają miesięczną liczbę sygnałów. +/− wskazuje dodatnie lub ujemne pipsy.|Wybrany rok|Wybrany miesiąc|Sygnały|Wynik zbiorczy|Miesiące z raportami|Główne aktywa|Stan|Zobacz raport|Brak raportu za ten rok.|Brak raportu|Zakończono|Pozostałe aktywa",
   he: "בדיקת המקור המאומתת האחרונה|היסטוריה מהבדיקה המאומתת האחרונה (לא בזמן אמת)|האתר כולל ארכיון היסטורי מתועד. היעדר תיעוד לחודש מסוים אינו מעיד על היעדר איתותים. עסקאות פתוחות אינן כלולות.|לא ניתן היה לגשת למקור. אין היסטוריה עדכנית ומאומתת.|חודשים מתועדים|עסקאות עבר שנסגרו|מאז אוגוסט 2018|איתותים שנשלחו|פיפסים שפורסמו|שיעור הצלחה (מדגם)|לוח תוצאות|היסטוריית תוצאות|אפשר לעיין בתוצאות השנתיות, בהתפלגות לפי נכס ובחודשים שעבורם קיים דוח.|איתותים לפי שנה|תוצאה מצטברת|התפלגות לפי נכס|היסטוריה חודשית|המספרים מציינים את כמות האיתותים בחודש. +/− מציין פיפסים חיוביים או שליליים.|שנה נבחרת|חודש נבחר|איתותים|תוצאה מסוכמת|חודשים עם דוחות|נכסים עיקריים|מצב|לצפייה בדוח|אין דוח לשנה זו.|אין דוח|הושלם|נכסים נוספים",
-} satisfies Record<SupportedLocale, string>;
+} satisfies Record<EstablishedLocale, string>);
 
 export function archiveCopyFor(locale: string): ArchiveCopy {
   const values = rows[isSupportedLocale(locale) ? locale : "en"].split("|");
@@ -41,7 +42,7 @@ export function archiveCopyFor(locale: string): ArchiveCopy {
   return Object.fromEntries(keys.map((key, index) => [key, values[index]])) as ArchiveCopy;
 }
 
-const listRows = {
+const listRows = withEstablishedLocaleCopy({
   pt: "Relatórios mensais|Histórico de resultados publicados no WhatsApp.|Exibindo {shown} de {total} relatórios.|Ver mais meses|Restam {remaining} relatórios|Pips",
   en: "Monthly reports|History of results published on WhatsApp.|Showing {shown} of {total} reports.|View more months|{remaining} reports remaining|Pips",
   es: "Informes mensuales|Historial de resultados publicados en WhatsApp.|Se muestran {shown} de {total} informes.|Ver más meses|Quedan {remaining} informes|Pips",
@@ -64,7 +65,7 @@ const listRows = {
   ko: "월간 보고서|WhatsApp에 공개된 결과 기록.|보고서 {total}개 중 {shown}개를 표시합니다.|더 많은 달 보기|남은 보고서 {remaining}개|핍",
   pl: "Raporty miesięczne|Historia wyników publikowanych w WhatsAppie.|Wyświetlono {shown} z {total} raportów.|Pokaż więcej miesięcy|Pozostało raportów: {remaining}|Pipsy",
   he: "דוחות חודשיים|היסטוריית התוצאות שפורסמו בוואטסאפ.|מוצגים {shown} מתוך {total} דוחות.|להצגת חודשים נוספים|דוחות שנותרו: {remaining}|פיפסים",
-} satisfies Record<SupportedLocale, string>;
+} satisfies Record<EstablishedLocale, string>);
 
 export function archiveListCopyFor(locale: string) {
   const [title, intro, showing, more, remaining, pips] = listRows[isSupportedLocale(locale) ? locale : "en"].split("|");

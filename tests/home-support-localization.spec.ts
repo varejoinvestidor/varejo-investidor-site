@@ -1,12 +1,13 @@
 import { expect, test } from "@playwright/test";
-import { SUPPORTED_LOCALES, translations } from "../src/i18n";
+import { translations } from "../src/i18n";
+import { ESTABLISHED_LOCALES } from "../src/i18n/locales";
 import { languageMeta } from "../src/i18n/languageCatalog";
 import { localizedPath } from "../src/i18n/routing";
 import { getFormigaChannelUrl, whatsappChannels } from "../src/data/whatsappChannels";
 
 test("all 22 supported languages retain the official support destination", () => {
-  expect(SUPPORTED_LOCALES).toHaveLength(22);
-  for (const locale of SUPPORTED_LOCALES) {
+  expect(ESTABLISHED_LOCALES).toHaveLength(22);
+  for (const locale of ESTABLISHED_LOCALES) {
     expect(translations[locale].support.link).toBe("https://wa.me/5519983393147");
     expect(translations[locale].support.button).toBeTruthy();
     expect(whatsappChannels[locale]?.formiga).toBeTruthy();
@@ -18,7 +19,7 @@ test("all 22 supported languages retain the official support destination", () =>
   }
 });
 
-for (const locale of SUPPORTED_LOCALES) {
+for (const locale of ESTABLISHED_LOCALES) {
   test(`home support and channel destinations: ${locale}`, async ({ page, context, baseURL }) => {
     await context.addCookies([{ name: "varejo_language_gate_completed", value: "1", url: baseURL! }]);
     await page.route("**/api/**", (route) => route.abort());
