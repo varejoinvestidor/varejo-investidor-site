@@ -26,6 +26,8 @@ export const siteSearchCopy = {
   ja: search("サイト内検索", "テーマ、記事、市場を検索…", "結果が見つかりませんでした。外国為替、Elite、研修、資産名などで検索してください。", "2文字以上入力してください", "検索中…", "検索を閉じる"),
   ko: search("사이트 검색", "주제, 글 또는 시장 검색…", "검색 결과가 없습니다. 외환, Elite, 교육 또는 자산 이름을 검색해 보세요.", "2자 이상 입력하세요", "검색 중…", "검색 닫기"),
   pl: search("Szukaj w witrynie", "Szukaj tematów, artykułów lub rynków…", "Brak wyników. Spróbuj wyszukać waluty, Elite, szkolenia lub nazwę aktywa.", "Wpisz co najmniej 2 znaki", "Wyszukiwanie…", "Zamknij wyszukiwanie"),
+  uk: search("Пошук на сайті", "Шукайте теми, статті або ринки…", "Нічого не знайдено. Спробуйте назву активу або запит про Форекс, Elite чи навчання.", "Введіть щонайменше 2 символи", "Пошук…", "Закрити пошук"),
+  ms: search("Cari di laman web", "Cari topik, artikel atau pasaran…", "Tiada hasil. Cuba Forex, Elite, latihan atau nama aset.", "Masukkan sekurang-kurangnya 2 aksara", "Sedang mencari…", "Tutup carian"),
   he: search("חיפוש באתר", "חיפוש נושאים, מאמרים או שווקים…", "לא נמצאו תוצאות. נסו לחפש מט״ח, Elite, הכשרה או שם של נכס.", "הזינו לפחות 2 תווים", "מתבצע חיפוש…", "סגירת החיפוש"),
 } satisfies Record<SupportedLocale, ReturnType<typeof search>>;
 
