@@ -7,6 +7,9 @@ import { EditorialCardIllustration } from "../../src/components/EditorialCardIll
 import Image from "next/image";
 import { EcosystemSection } from "./EcosystemSection";
 import { founderCopy } from "./founderCopy";
+import nativeAbout from "../../src/data/aboutRollout.json";
+import { verifiedLocalizedPath } from "../../src/i18n/routing";
+import { WebsiteLanguageChannelLinks } from "../../src/components/WebsiteLanguageChannelLinks";
 import {
   FreeChannelCTA,
   SiteChrome,
@@ -14,7 +17,7 @@ import {
   fadeUp,
   useSiteLocale,
 } from "../../src/components/SiteSections";
-import { isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
+import { isLimitedWebsiteLocale, isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
 
 const ecosystemSymbols = [
   "M3 5h5a4 4 0 0 1 4 4v11a4 4 0 0 0-4-4H3z M21 5h-5a4 4 0 0 0-4 4v11a4 4 0 0 1 4-4h5z",
@@ -421,8 +424,10 @@ const levelArt = ["formiga", "lobo", "strategy"] as const;
 
 export default function SobrePage() {
   const { locale, t, changeLocale } = useSiteLocale();
-  const copy = localizedAboutCopy[locale as keyof typeof localizedAboutCopy] ?? localizedAboutCopy.en;
-  const founder = founderCopy[locale as keyof typeof founderCopy] ?? founderCopy.en;
+  const rolloutLocale = isLimitedWebsiteLocale(locale) ? locale : null;
+  const copy = rolloutLocale ? nativeAbout[rolloutLocale].about : localizedAboutCopy[locale as keyof typeof localizedAboutCopy] ?? localizedAboutCopy.en;
+  const founder = rolloutLocale ? nativeAbout[rolloutLocale].founder : founderCopy[locale as keyof typeof founderCopy] ?? founderCopy.en;
+  const elitePath = rolloutLocale ? verifiedLocalizedPath("/sinais", rolloutLocale) : "/sinais";
 
   return (
     <main lang={localeToHtmlLang(locale)} dir={isRtlLocale(locale) ? "rtl" : "ltr"} className="min-h-screen overflow-hidden bg-paper text-ink">
@@ -669,28 +674,28 @@ export default function SobrePage() {
             <EditorialCardIllustration name="home-journey" />
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-paper/[0.72]">{copy.finalText}</p>
             <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-              <a
+              {!rolloutLocale ? <a
                 href={t.freeChannel.link}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="premium-button-gold border border-gold bg-gold px-7 py-4 text-center text-sm font-bold uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5"
               >
                 {copy.freeCta}
-              </a>
-              <a
-                href="/sinais"
+              </a> : null}
+              {elitePath ? <a
+                href={elitePath}
                 className="premium-button-ghost border border-paper/[0.25] bg-paper/[0.04] px-7 py-4 text-center text-sm font-bold uppercase tracking-[0.16em] text-paper transition hover:-translate-y-0.5"
               >
                 {copy.eliteCta}
-              </a>
+              </a> : null}
             </div>
           </div>
         </motion.div>
       </section>
 
-      <section className="px-5 py-10 md:px-8 md:py-12">
+      <section id="about-channels" className="scroll-mt-36 px-5 py-10 md:px-8 md:py-12">
         <div className="mx-auto max-w-7xl">
-          <FreeChannelCTA t={t} />
+          {rolloutLocale ? <WebsiteLanguageChannelLinks locale={rolloutLocale} /> : <FreeChannelCTA t={t} />}
         </div>
       </section>
 

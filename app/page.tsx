@@ -28,6 +28,11 @@ import {
 import { homeLiteCopyHe } from "../src/data/homeLiteCopyHe";
 import { homePrivateCopyByLocale, homeSelectCopyByLocale } from "../src/data/homeSelectPrivateCopy";
 import { isRtlLocale } from "../src/i18n";
+import { isLimitedWebsiteLocale } from "../src/i18n/locales";
+import { verifiedLocalizedPath } from "../src/i18n/routing";
+import { nativeHomePacks } from "../src/data/home-rollout";
+import { WebsiteLanguageChannelLinks, websiteLanguageChannelLinks } from "../src/components/WebsiteLanguageChannelLinks";
+import LocalizedLaunchHome from "../src/components/LocalizedLaunchHome";
 
 type HomeLiteLocaleCopy = {
   hero: { eyebrow: string; title: string; text: string; free: string; services: string };
@@ -1692,36 +1697,41 @@ const eliteMarks: readonly FinanceMark[] = ["pips", "liquidity", "risk", "resear
 
 export default function Home() {
   const { locale, t, changeLocale } = useSiteLocale();
-  const copy = isSupportedLocale(locale) ? getHomeLiteCopy(locale) : getHomeLiteCopy("en");
-  const heroStats = (homeHeroStats[locale] ?? homeHeroStats.en).map((stat, index) =>
+  const rolloutLocale = isLimitedWebsiteLocale(locale) ? locale : null;
+  const homeNative = rolloutLocale ? nativeHomePacks[rolloutLocale] : undefined;
+  if (rolloutLocale && !homeNative) return <LocalizedLaunchHome launchLocale={rolloutLocale} />;
+
+  const copy = homeNative?.homeLiteCopy ?? (isSupportedLocale(locale) ? getHomeLiteCopy(locale) : getHomeLiteCopy("en"));
+  const heroStats = (homeNative?.homeHeroStats ?? homeHeroStats[locale] ?? homeHeroStats.en).map((stat, index) =>
     index === 2 ? getHomeHeroLanguageStat(locale) : stat,
   );
   const languageAuthorityCard = getAuthorityLanguageCard(locale);
   const localizedCards = getHomeLocalizedCards(locale, languageAuthorityCard);
-  const journey = localizedCards?.journey ?? homeJourneyCopy[locale] ?? homeJourneyCopy.en;
-  const authorityBase = homeAuthorityCopy[locale] ?? homeAuthorityCopy.en;
+  const journey = homeNative?.homeJourneyCopy ?? localizedCards?.journey ?? homeJourneyCopy[locale] ?? homeJourneyCopy.en;
+  const authorityBase = homeNative?.homeAuthorityCopy ?? homeAuthorityCopy[locale] ?? homeAuthorityCopy.en;
   const authority = localizedCards?.authority ?? {
     ...authorityBase,
     cards: authorityBase.cards.map((card, index) => (index === 1 ? languageAuthorityCard : card)),
   };
   const introStats = copy.intro.stats.map((stat) =>
-    /^\d+\s+idiomas$/i.test(stat) || /^\d+\s+languages$/i.test(stat) ? getIntroLanguageStat(locale) : stat,
+    /^\d+\s+(?:idiomas|languages|мови|bahasa)$/iu.test(stat) ? getIntroLanguageStat(locale) : stat,
   );
-  const educationBase = localizedCards?.education ?? homeEducationBaseCopy[locale] ?? homeEducationBaseCopy.en;
-  const institutions = homeInstitutionsCopy[locale] ?? homeInstitutionsCopy.en;
-  const finalCtas = homeFinalCtas[locale] ?? homeFinalCtas.en;
-  const account = homeAccountCopy[locale] ?? homeAccountCopy.en;
-  const eliteHome = homeEliteCopy[locale] ?? homeEliteCopy.en;
-  const selectHome = isSupportedLocale(locale) ? homeSelectCopyByLocale[locale] : homeSelectCopyByLocale.en;
-  const privateHome = isSupportedLocale(locale) ? homePrivateCopyByLocale[locale] : homePrivateCopyByLocale.en;
+  const educationBase = homeNative?.homeEducationBaseCopy ?? localizedCards?.education ?? homeEducationBaseCopy[locale] ?? homeEducationBaseCopy.en;
+  const institutions = homeNative?.homeInstitutionsCopy ?? homeInstitutionsCopy[locale] ?? homeInstitutionsCopy.en;
+  const finalCtas = homeNative?.homeFinalCtas ?? homeFinalCtas[locale] ?? homeFinalCtas.en;
+  const account = homeNative?.homeAccountCopy ?? homeAccountCopy[locale] ?? homeAccountCopy.en;
+  const eliteHome = homeNative?.homeEliteCopy ?? homeEliteCopy[locale] ?? homeEliteCopy.en;
+  const selectHome = homeNative?.homeSelectCopyByLocale ?? (isSupportedLocale(locale) ? homeSelectCopyByLocale[locale] : homeSelectCopyByLocale.en);
+  const privateHome = homeNative?.baseHomePrivateCopyByLocale ?? (isSupportedLocale(locale) ? homePrivateCopyByLocale[locale] : homePrivateCopyByLocale.en);
   const finalText = "text" in copy.final ? copy.final.text : undefined;
-  const localizedPage = (path: string) => localizedPath(path, locale);
+  const localizedPage = (path: string) => verifiedLocalizedPath(path, locale) ?? undefined;
   const educationHref = localizedPage("/educacao");
-  const formigaHref = getFormigaChannelUrl(locale, t.freeChannel.link);
-  const loboHref = getLoboChannelUrl(locale);
-  const loboLabel = getLoboChannelButtonLabel(locale);
-  const formigaLanguageSuffix = locale !== "en" && formigaHref === getFormigaChannelUrl("en", "") ? " (EN)" : "";
-  const loboLanguageSuffix = locale !== "en" && loboHref === getLoboChannelUrl("en") ? " (EN)" : "";
+  const channelPair = rolloutLocale ? websiteLanguageChannelLinks(rolloutLocale).options : undefined;
+  const formigaHref = rolloutLocale ? channelPair?.[0]?.href : getFormigaChannelUrl(locale, t.freeChannel.link);
+  const loboHref = rolloutLocale ? channelPair?.[1]?.href : getLoboChannelUrl(locale);
+  const loboLabel = channelPair?.[1]?.label ?? getLoboChannelButtonLabel(locale);
+  const formigaLanguageSuffix = !rolloutLocale && locale !== "en" && formigaHref === getFormigaChannelUrl("en", "") ? " (EN)" : "";
+  const loboLanguageSuffix = !rolloutLocale && locale !== "en" && loboHref === getLoboChannelUrl("en") ? " (EN)" : "";
   const loboButtonClass =
     "premium-button-ghost border border-ink/[0.18] bg-paper/[0.03] px-7 py-4 text-center text-sm font-bold uppercase tracking-[0.18em] text-ink transition hover:-translate-y-0.5";
 
@@ -1748,7 +1758,7 @@ export default function Home() {
             <div className="hero-image-wrapper relative mx-auto flex min-h-[15rem] items-center justify-center sm:min-h-[24rem] md:min-h-[34rem] lg:min-h-[44rem] xl:min-h-[48rem]">
               <Image
                 {...INSTITUTIONAL_CHARACTER_ART.trio}
-                alt="Personagens oficiais Formiga, Lobo e Harpia do Varejo Investidor"
+                alt={homeNative?.staticA11y.heroTrioAlt ?? "Personagens oficiais Formiga, Lobo e Harpia do Varejo Investidor"}
                 priority
                 sizes="(min-width: 1536px) 720px, (min-width: 1024px) 640px, (min-width: 640px) 520px, 340px"
                 className="hero-main-image hero-mascot-image relative z-10 h-auto w-full object-contain"
@@ -1761,11 +1771,11 @@ export default function Home() {
               {copy.hero.title}
             </motion.h1>
             <motion.p variants={fadeUp} className="mt-7 max-w-2xl text-lg font-light leading-9 text-ink/[0.7] md:text-xl">
-              {getHomeHeroSubtext(locale)}
+              {homeNative?.homeHeroSubtext ?? getHomeHeroSubtext(locale)}
             </motion.p>
             <motion.div variants={fadeUp} className="mt-10 flex flex-col gap-3 sm:flex-row">
               <a href={formigaHref} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("home_formiga_click", { locale })} className="premium-button-gold border border-gold bg-gold px-7 py-4 text-center text-sm font-bold uppercase tracking-[0.18em] text-ink shadow-premium transition hover:-translate-y-0.5">
-                {copy.hero.free}{formigaLanguageSuffix}
+                {channelPair?.[0]?.label ?? copy.hero.free}{formigaLanguageSuffix}
               </a>
               {loboHref ? (
                 <a
@@ -1832,14 +1842,14 @@ export default function Home() {
                 const external = step.href === "formiga";
                 const mark = journeyMarks[step.href];
                 return (
-                <a key={step.title} href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} onClick={() => trackVarejoClick(`home_journey_${step.href}_click`, { locale })} className="level-card group relative block overflow-hidden [overflow-wrap:anywhere] border border-gold/[0.16] bg-paper p-5 shadow-fine transition duration-300 hover:-translate-y-1 hover:border-gold/[0.48] hover:shadow-premium">
+                <a key={step.title} href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} onClick={href ? () => trackVarejoClick(`home_journey_${step.href}_click`, { locale }) : undefined} className="level-card group relative block overflow-hidden [overflow-wrap:anywhere] border border-gold/[0.16] bg-paper p-5 shadow-fine transition duration-300 hover:-translate-y-1 hover:border-gold/[0.48] hover:shadow-premium">
                   <div className="absolute inset-0 luxury-grid opacity-25" />
                   <div className="relative">
                     {mark ? <FinanceCardMark kind={mark} className="mb-4 !size-9 [&>svg]:size-5" /> : null}
                     <h3 className="font-serif text-3xl leading-[1.04] tracking-[-0.035em]">{step.title}</h3>
                     <p className="mt-4 text-xs font-black uppercase tracking-[0.2em] text-gold">{step.wealth}</p>
                     <p className="mt-3 text-sm leading-7 text-ink/[0.64]">{step.goal}</p>
-                    <span className="mt-5 inline-flex text-[11px] font-black uppercase tracking-[0.16em] text-gold transition group-hover:translate-x-1">{step.cta}{step.href === "formiga" ? formigaLanguageSuffix : ""} &rarr;</span>
+                    {href ? <span className="mt-5 inline-flex text-[11px] font-black uppercase tracking-[0.16em] text-gold transition group-hover:translate-x-1">{step.href === "formiga" ? channelPair?.[0]?.label ?? step.cta : step.cta}{step.href === "formiga" ? formigaLanguageSuffix : ""} &rarr;</span> : null}
                   </div>
                 </a>
                 );
@@ -1947,9 +1957,9 @@ export default function Home() {
                 </article>
               ))}
             </div>
-            <a href={educationHref} onClick={() => trackVarejoClick("home_education_base_click", { locale })} className="premium-button-gold mt-5 inline-flex min-h-11 items-center border border-gold bg-gold px-5 py-3 text-xs font-black uppercase tracking-[0.14em] text-ink">
+            {educationHref ? <a href={educationHref} onClick={() => trackVarejoClick("home_education_base_click", { locale })} className="premium-button-gold mt-5 inline-flex min-h-11 items-center border border-gold bg-gold px-5 py-3 text-xs font-black uppercase tracking-[0.14em] text-ink">
               Conhecer a Formação completa →
-            </a>
+            </a> : null}
           </div>
         </section>
       ) : (
@@ -1957,7 +1967,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-[1280px] gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
           <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.55 }} className="section-team-stage relative mx-auto flex w-full max-w-[34rem] justify-center lg:max-w-none">
             <div className="section-team-depth absolute inset-0" />
-            <Image {...INSTITUTIONAL_CHARACTER_ART.trio} alt="Personagens Formiga, Lobo e Harpia do Varejo Investidor" sizes="(min-width: 1024px) 46vw, 92vw" className="relative z-10 block h-auto max-h-[620px] w-full object-contain" />
+            <Image {...INSTITUTIONAL_CHARACTER_ART.trio} alt={homeNative?.staticA11y.educationTrioAlt ?? "Personagens Formiga, Lobo e Harpia do Varejo Investidor"} sizes="(min-width: 1024px) 46vw, 92vw" className="relative z-10 block h-auto max-h-[620px] w-full object-contain" />
           </motion.div>
 
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ duration: 0.55 }} variants={fadeUp} className="level-card system-module relative overflow-hidden p-8 shadow-fine md:p-10">
@@ -1966,11 +1976,11 @@ export default function Home() {
               <p className="text-[10px] font-black uppercase tracking-[0.36em] text-gold">{educationBase.eyebrow}</p>
               <h2 className="mt-4 font-serif text-4xl leading-[1.04] tracking-[-0.04em] md:text-6xl">{educationBase.title}</h2>
               <p className="mt-5 text-base leading-8 text-ink/[0.66] md:text-lg">{educationBase.text}</p>
-              <a href={educationHref} onClick={() => trackVarejoClick("home_education_base_click", { locale })} className="premium-button-gold mt-8 inline-flex border border-gold bg-gold px-7 py-4 text-xs font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5">
+              {educationHref ? <a href={educationHref} onClick={() => trackVarejoClick("home_education_base_click", { locale })} className="premium-button-gold mt-8 inline-flex border border-gold bg-gold px-7 py-4 text-xs font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5">
                 {educationBase.cta}
-              </a>
+              </a> : null}
               <div className="mt-5 flex flex-wrap gap-3" data-investor-profile-links>
-                {(["formiga", "lobo", "harpia"] as const).map((level) => (
+                {(["formiga", "lobo", "harpia"] as const).filter((level) => localizedPage(`/nivel-${level}`)).map((level) => (
                   <a key={level} href={localizedPage(`/nivel-${level}`)} onClick={() => trackVarejoClick(`home_profile_${level}_click`, { locale })} className="inline-flex min-h-11 items-center border border-gold/30 px-4 py-2 text-sm font-semibold capitalize text-ink transition hover:border-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
                     {level}
                   </a>
@@ -2001,13 +2011,13 @@ export default function Home() {
             <p className="mt-6 max-w-3xl text-base leading-8 text-ink/[0.7] md:text-lg">
               {eliteHome.text}
             </p>
-            <a
+            {localizedPage("/sinais") ? <a
               href={localizedPage("/sinais")}
               onClick={() => trackVarejoClick("home_elite_section_click", { locale })}
               className="premium-button-gold mt-8 inline-flex border border-gold bg-gold px-7 py-4 text-center text-xs font-black uppercase tracking-[0.18em] text-ink transition hover:-translate-y-0.5"
             >
               {eliteHome.cta}
-            </a>
+            </a> : null}
           </div>
           <div className="min-w-0 space-y-6">
             <AdaptiveEditorialImage
@@ -2050,12 +2060,12 @@ export default function Home() {
             <p className="mt-6 max-w-3xl text-base leading-8 text-paper/[0.72] md:text-lg">
               {selectHome.text}
             </p>
-            <a
+            {localizedPage("/select") ? <a
               href={localizedPage("/select")}
               className="premium-button-gold mt-8 inline-flex border border-gold bg-gold px-7 py-4 text-center text-xs font-black uppercase tracking-[0.18em] text-ink transition hover:-translate-y-0.5"
             >
               {selectHome.cta}
-            </a>
+            </a> : null}
           </div>
           <div className="min-w-0 space-y-6">
             <Image
@@ -2113,12 +2123,12 @@ export default function Home() {
             <p className="mt-6 max-w-3xl text-base leading-8 text-paper/[0.72] md:text-lg">
               {privateHome.text}
             </p>
-            <a
+            {localizedPage("/private") ? <a
               href={localizedPage("/private")}
               className="premium-button-gold mt-8 inline-flex border border-gold bg-gold px-7 py-4 text-center text-xs font-black uppercase tracking-[0.18em] text-ink transition hover:-translate-y-0.5"
             >
               {privateHome.cta}
-            </a>
+            </a> : null}
           </div>
           <div className="min-w-0 space-y-6">
             <AdaptiveEditorialImage
@@ -2158,6 +2168,7 @@ export default function Home() {
         title={institutions.title}
         text={institutions.text}
         locale={locale}
+        hideCatalog={Boolean(rolloutLocale)}
       />
 
       <section className="home-global-account px-5 py-16 md:px-8 md:py-20 lg:px-12 xl:px-16">
@@ -2184,9 +2195,9 @@ export default function Home() {
                   <h3 className="font-serif text-3xl leading-[1.05] tracking-[-0.035em] md:text-4xl">{account.fxproTitle}</h3>
                   <p className="mt-5 max-w-xl flex-1 leading-8 text-ink/[0.64]">{account.fxproText}</p>
                 </div>
-                <a href={homeFxproLinks[locale]} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("fxpro_click", { locale, source: "home_account_card" })} className="premium-button-gold mt-8 w-full border border-gold bg-gold px-6 py-4 text-center text-xs font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5">
+                {!rolloutLocale ? <a href={homeFxproLinks[locale]} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("fxpro_click", { locale, source: "home_account_card" })} className="premium-button-gold mt-8 w-full border border-gold bg-gold px-6 py-4 text-center text-xs font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5">
                   {account.fxproCta}
-                </a>
+                </a> : null}
               </div>
             </article>
 
@@ -2201,21 +2212,21 @@ export default function Home() {
                   <h3 className="font-serif text-3xl leading-[1.05] tracking-[-0.035em] md:text-4xl">{account.binanceTitle}</h3>
                   <p className="mt-5 max-w-xl flex-1 leading-8 text-ink/[0.64]">{account.binanceText}</p>
                 </div>
-                <a href={binanceLink} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("binance_click", { locale, source: "home_account_card" })} className="premium-button-gold mt-8 w-full border border-gold bg-gold px-6 py-4 text-center text-xs font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5">
+                {!rolloutLocale ? <a href={binanceLink} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("binance_click", { locale, source: "home_account_card" })} className="premium-button-gold mt-8 w-full border border-gold bg-gold px-6 py-4 text-center text-xs font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5">
                   {account.binanceCta}
-                </a>
+                </a> : null}
               </div>
             </article>
           </div>
 
-          <div className="mt-10">
+          {!rolloutLocale ? <div className="mt-10">
             <div className="mx-auto max-w-3xl text-center">
               <p className="text-xs font-bold uppercase tracking-[0.32em] text-gold">{account.bannerLabel}</p>
               <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-ink/[0.62] md:text-base">
                 {account.bannerText}
               </p>
             </div>
-            <a href={homeFxproLinks[locale]} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("fxpro_click", { locale, source: "home_banner" })} className="group relative mx-auto mt-6 block w-full max-w-[1324px] overflow-hidden rounded-sm transition duration-300 hover:-translate-y-0.5">
+            {!rolloutLocale ? <a href={homeFxproLinks[locale]} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("fxpro_click", { locale, source: "home_banner" })} className="group relative mx-auto mt-6 block w-full max-w-[1324px] overflow-hidden rounded-sm transition duration-300 hover:-translate-y-0.5">
               <Image
                 src={homeFxproBanners[locale]}
                 alt="FxPro Banner"
@@ -2225,11 +2236,11 @@ export default function Home() {
                 loading="lazy"
                 className="block h-auto w-full transition duration-300 group-hover:scale-[1.006]"
               />
-            </a>
-          </div>
+            </a> : null}
+          </div> : null}
 
           <nav aria-label={account.ecosystemLabel} className="mt-8 flex flex-wrap justify-center gap-2">
-            {homeSeoLinks(locale).map((link) => (
+            {(rolloutLocale ? [{ href: `/${rolloutLocale}/artigos`, label: homeNative!.homeSeoLabels.articles }] : homeSeoLinks(locale)).map((link) => (
               <a key={link.href} href={link.href} className="border border-gold/[0.18] bg-white/[0.03] px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-ink/[0.72] transition hover:border-gold/[0.5] hover:text-gold">
                 {link.label}
               </a>
@@ -2240,7 +2251,7 @@ export default function Home() {
 
       <section className="home-channel-section px-5 py-12 md:px-8 md:py-14 lg:px-12 xl:px-16">
         <div className="mx-auto max-w-[1280px]">
-          <FormigaChannelBanner language={locale} href={formigaHref} />
+          {rolloutLocale ? <WebsiteLanguageChannelLinks locale={rolloutLocale} /> : <FormigaChannelBanner language={locale} href={formigaHref} />}
         </div>
       </section>
 
@@ -2261,31 +2272,31 @@ export default function Home() {
             ) : null}
             <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
               <a href={formigaHref} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("home_final_formiga_click", { locale })} className="premium-button-gold border border-gold bg-gold px-7 py-4 text-sm font-bold uppercase tracking-[0.16em] text-ink transition">
-                {copy.final.free}{formigaLanguageSuffix}
+                {channelPair?.[0]?.label ?? copy.final.free}{formigaLanguageSuffix}
               </a>
-              <a href={educationHref} onClick={() => trackVarejoClick("home_final_education_click", { locale })} className="premium-button-ghost border border-paper/[0.25] bg-paper/[0.04] px-7 py-4 text-sm font-bold uppercase tracking-[0.16em] text-paper transition">
+              {educationHref ? <a href={educationHref} onClick={() => trackVarejoClick("home_final_education_click", { locale })} className="premium-button-ghost border border-paper/[0.25] bg-paper/[0.04] px-7 py-4 text-sm font-bold uppercase tracking-[0.16em] text-paper transition">
                 {copy.hero.services}
-              </a>
+              </a> : null}
               <a data-home-support href={t.support.link} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("home_support_click", { locale, source: "final" })} className="premium-button-ghost border border-paper/[0.25] bg-paper/[0.04] px-7 py-4 text-sm font-bold uppercase tracking-[0.16em] text-paper transition">
                 {t.support.button}
               </a>
             </div>
-            <nav aria-label={locale === "pt" ? "Outros níveis do ecossistema" : "Other ecosystem levels"} className="relative mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-              <a href={localizedPage("/sinais")} onClick={() => trackVarejoClick("home_elite_click", { locale })} className="text-[11px] font-bold uppercase tracking-[0.14em] text-paper/[0.52] transition hover:text-gold">
+            <nav aria-label={homeNative?.homeAccountCopy.ecosystemLabel ?? (locale === "pt" ? "Outros níveis do ecossistema" : "Other ecosystem levels")} className="relative mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+              {localizedPage("/sinais") ? <a href={localizedPage("/sinais")} onClick={() => trackVarejoClick("home_elite_click", { locale })} className="text-[11px] font-bold uppercase tracking-[0.14em] text-paper/[0.52] transition hover:text-gold">
                 {copy.final.elite}
-              </a>
+              </a> : null}
               <span className="hidden text-paper/[0.25] sm:inline" aria-hidden="true">
                 ·
               </span>
-              <a href={localizedPage("/select")} onClick={() => trackVarejoClick("home_final_select_click", { locale })} className="text-[11px] font-bold uppercase tracking-[0.14em] text-paper/[0.52] transition hover:text-gold">
+              {localizedPage("/select") ? <a href={localizedPage("/select")} onClick={() => trackVarejoClick("home_final_select_click", { locale })} className="text-[11px] font-bold uppercase tracking-[0.14em] text-paper/[0.52] transition hover:text-gold">
                 {finalCtas.select}
-              </a>
+              </a> : null}
               <span className="hidden text-paper/[0.25] sm:inline" aria-hidden="true">
                 ·
               </span>
-              <a href={localizedPage("/private")} onClick={() => trackVarejoClick("home_final_private_click", { locale })} className="text-[11px] font-bold uppercase tracking-[0.14em] text-paper/[0.52] transition hover:text-gold">
+              {localizedPage("/private") ? <a href={localizedPage("/private")} onClick={() => trackVarejoClick("home_final_private_click", { locale })} className="text-[11px] font-bold uppercase tracking-[0.14em] text-paper/[0.52] transition hover:text-gold">
                 {finalCtas.private}
-              </a>
+              </a> : null}
             </nav>
           </div>
         </motion.div>

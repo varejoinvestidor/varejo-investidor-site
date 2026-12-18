@@ -62,7 +62,7 @@ export function buildHreflangMap(pathname: string): Record<string, string> {
 
   for (const locale of SUPPORTED_LOCALES) {
     const publicPath = localizedPath(normalized, "pt");
-    if (isLimitedWebsiteLocale(locale) && !isLimitedWebsitePath(publicPath)) continue;
+    if (isLimitedWebsiteLocale(locale) && !isLimitedWebsitePath(publicPath, locale)) continue;
     languages[hreflangKey(locale)] = localizedPath(normalized, locale);
   }
 

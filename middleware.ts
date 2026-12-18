@@ -97,8 +97,10 @@ export async function middleware(request: NextRequest) {
   const candidate = normalizeUrlLocaleSegment(prefix);
   if (isLimitedWebsiteLocale(candidate)) {
     const section = segments[0]?.toLowerCase();
-    const article = section === "articles" || section === "insights" || section === "artigos";
-    if (!isLimitedWebsitePath("/" + segments.join("/")) && !article && section !== "home") {
+    const pathnameInLocale = section === "home" && segments.length === 1 ? "/" :
+      "/" + (section === "articles" || section === "insights"
+        ? ["artigos", ...segments.slice(1)] : segments).join("/");
+    if (!isLimitedWebsitePath(pathnameInLocale, candidate)) {
       return new NextResponse(null, { status: 404 });
     }
   }
@@ -163,7 +165,9 @@ export async function middleware(request: NextRequest) {
         : urlLocale;
 
     if (firstPageSegment && localizedPageAliases[firstPageSegment]) {
-      targetPath = `/${[routeLocaleFolder, localizedPageAliases[firstPageSegment], ...rest.slice(1)].join("/")}`;
+      targetPath = isLimitedWebsiteLocale(urlLocale)
+        ? `/${rest.join("/")}`
+        : `/${[routeLocaleFolder, localizedPageAliases[firstPageSegment], ...rest.slice(1)].join("/")}`;
     } else if (firstPageSegment && articleAliasSegments.has(firstPageSegment)) {
       targetPath = `/${[routeLocaleFolder === "tl" && firstSegment === "fil" ? "fil" : routeLocaleFolder, "artigos", ...rest.slice(1)].join("/")}`;
     } else if (rest.length === 1 && (firstPageSegment === "plataformas" || firstPageSegment === "canais-whatsapp")) {

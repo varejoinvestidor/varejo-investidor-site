@@ -1,0 +1,251 @@
+{
+  "homeLiteCopy": {
+    "hero": {
+      "eyebrow": "Varejo Investidor",
+      "title": "Segala yang anda perlukan untuk melabur dan membina kekayaan di peringkat global.",
+      "text": "Kami menghubungkan pengetahuan, peluang dan pasaran global untuk meluaskan perspektif kewangan anda serta membantu anda membina kekayaan.",
+      "free": "SERTAI SALURAN FORMIGA",
+      "services": "TEROKAI PROGRAM PEMBELAJARAN"
+    },
+    "intro": {
+      "eyebrow": "Pengenalan",
+      "title": "Apakah Varejo Investidor?",
+      "manifesto": "Varejo Investidor ialah ekosistem kewangan global yang menyokong perkembangan pelabur, daripada asas pendidikan kewangan hingga pembinaan kekayaan di peringkat antarabangsa.",
+      "text": [
+        "Sejak 2018, kami membangunkan pendekatan yang menggabungkan pendidikan, isyarat dagangan, pengurusan dagangan dan penstrukturan aset. Setiap pelabur boleh bergerak mengikut keadaan kewangan masing-masing.",
+        "Formiga: pendidikan kewangan, pengurusan wang, disiplin dan asas pembinaan kekayaan.",
+        "Elite: analisis, isyarat dagangan dan pemantauan pasaran global.",
+        "Select: pelaksanaan dagangan automatik untuk pelabur yang mahukan pendedahan antarabangsa tanpa memantau dagangan setiap hari.",
+        "Private: penstrukturan aset antarabangsa untuk melindungi, mengurus, mengembangkan dan memelihara kekayaan dari semasa ke semasa."
+      ],
+      "stats": [
+        "Sejak 2018",
+        "Nilai transaksi berjuta-juta dolar",
+        "22 bahasa",
+        "Pasaran global"
+      ]
+    },
+    "cards": [
+      {
+        "code": "FORMIGA",
+        "title": "Asas kewangan",
+        "text": "Pembelajaran berperingkat untuk menguasai asas, mengurus risiko dan mula membina kekayaan.",
+        "href": "/nivel-formiga"
+      },
+      {
+        "code": "LOBO",
+        "title": "Strategi dan pengembangan",
+        "text": "Isyarat dagangan masa nyata, tafsiran pasaran dan proses membuat keputusan untuk berdagang secara berdisiplin.",
+        "href": "/nivel-lobo"
+      },
+      {
+        "code": "HARPIA",
+        "title": "Kekayaan global",
+        "text": "Perundingan strategik dengan perspektif antarabangsa untuk melindungi dan menyusun aset.",
+        "href": "/nivel-harpia"
+      }
+    ],
+    "cardCta": "Ketahui lebih lanjut",
+    "final": {
+      "title": "Pilih langkah seterusnya dalam membina kekayaan.",
+      "text": "Mulakan dengan pendidikan, ikuti analisis dan isyarat dagangan, beralih kepada Select atau susun kekayaan global anda dengan Private.",
+      "free": "SALURAN FORMIGA",
+      "elite": "SALURAN ELITE"
+    }
+  },
+  "homeHeroSubtext": "Kami menghubungkan pengetahuan, peluang dan pasaran global untuk meluaskan perspektif kewangan anda serta membantu anda membina kekayaan.",
+  "homeHeroStats": [
+    {
+      "value": "2018",
+      "label": "Sejak"
+    },
+    {
+      "value": "Berjuta-juta",
+      "label": "dolar dalam transaksi"
+    },
+    {
+      "value": "22",
+      "label": "bahasa"
+    },
+    {
+      "value": "Global",
+      "label": "Pasaran"
+    }
+  ],
+  "homeJourneyCopy": {
+    "eyebrow": "Perjalanan membina kekayaan",
+    "title": "Empat peringkat perkembangan kewangan anda",
+    "text": "Daripada pendidikan kewangan hingga penstrukturan aset antarabangsa.",
+    "cards": [
+      {
+        "title": "Formiga",
+        "wealth": "Langkah pertama",
+        "goal": "Pendidikan kewangan, asas pelaburan dan pengurusan wang.",
+        "cta": "Mula secara percuma",
+        "href": "formiga"
+      },
+      {
+        "title": "Elite",
+        "wealth": "Pelabur yang sedang berkembang",
+        "goal": "Terima isyarat dagangan dan analisis serta ikuti pergerakan pasaran global.",
+        "cta": "Kenali Elite",
+        "href": "elite"
+      },
+      {
+        "title": "Select",
+        "wealth": "US$50,000+",
+        "goal": "Strategi pengurusan aset dan pendedahan global tanpa perlu memantau pasaran setiap hari.",
+        "cta": "Kenali Select",
+        "href": "select"
+      },
+      {
+        "title": "Private",
+        "wealth": "US$1,000,000+",
+        "goal": "Penstrukturan aset antarabangsa, perlindungan dan kesinambungan kekayaan.",
+        "cta": "Kenali Private",
+        "href": "private"
+      }
+    ]
+  },
+  "homeAuthorityCopy": {
+    "eyebrow": "Pengalaman kami",
+    "title": "Ekosistem yang kami bina sejak 2018",
+    "text": "Varejo Investidor menghubungkan pendidikan, isyarat dagangan, pasaran global dan penyelesaian pengurusan aset untuk pelbagai peringkat perjalanan kewangan.",
+    "cards": [
+      {
+        "title": "Nilai transaksi berjuta-juta dolar",
+        "text": "Pengalaman operasi yang merangkumi pasaran dan struktur antarabangsa."
+      },
+      {
+        "title": "22 bahasa aktif",
+        "text": "Ekosistem antarabangsa untuk pelabur di seluruh dunia."
+      },
+      {
+        "title": "Pasaran global",
+        "text": "Forex, saham, ETF, aset kripto dan komoditi."
+      },
+      {
+        "title": "Pendidikan berstruktur",
+        "text": "Asas pembelajaran berteraskan kaedah Formiga, Lobo dan Harpia."
+      },
+      {
+        "title": "Sokongan pengurusan aset",
+        "text": "Select dan Private untuk pengurusan strategik aset antarabangsa."
+      }
+    ]
+  },
+  "homeEducationBaseCopy": {
+    "eyebrow": "Asas pendidikan",
+    "title": "Kaedah kami bermula dengan pendidikan.",
+    "text": "Formiga, Lobo dan Harpia membentuk asas pendidikan Varejo Investidor. Laluan ini membantu pelabur melangkaui asas, memahami risiko, mentafsir pasaran global dan merancang pembinaan kekayaan.",
+    "cta": "Terokai program pembelajaran"
+  },
+  "homeEliteCopy": {
+    "title": "Saluran Elite",
+    "subtitle": "Terima analisis dan isyarat dagangan terus melalui WhatsApp.",
+    "text": "Saluran Elite dibangunkan untuk pelabur yang ingin mengikuti pasaran global menerusi isyarat dagangan berstruktur, analisis dan tafsiran pasaran.",
+    "cards": [
+      "Isyarat dagangan masa nyata",
+      "Terus melalui WhatsApp",
+      "Harga masuk, sasaran dan henti rugi",
+      "Analisis pasaran",
+      "Pembelajaran berperingkat",
+      "Tinjauan pasaran global"
+    ],
+    "cta": "Kenali Saluran Elite"
+  },
+  "homeInstitutionsCopy": {
+    "eyebrow": "Institusi yang serasi",
+    "title": "Serasi dengan institusi kewangan utama.",
+    "text": "Pelanggan mengekalkan aset mereka di institusi yang sedang digunakan.",
+    "brazil": "Brazil",
+    "global": "Seluruh dunia"
+  },
+  "homeFinalCtas": {
+    "select": "KENALI SELECT",
+    "private": "KENALI PRIVATE"
+  },
+  "homeAccountCopy": {
+    "eyebrow": "AKAUN GLOBAL",
+    "title": "Buka akaun untuk mengakses pasaran global.",
+    "text": "Akses forex, emas, minyak, indeks, saham, ETF dan mata wang kripto menerusi platform utama di pasaran antarabangsa.",
+    "fxproLabel": "BROKER FOREX",
+    "fxproTitle": "Akses pasaran global melalui forex",
+    "fxproText": "Akses broker yang digunakan Varejo Investidor untuk mengikuti mata wang, emas, minyak, indeks dan pasaran antarabangsa.",
+    "fxproCta": "BUKA AKAUN FXPRO",
+    "binanceLabel": "BURSA KRIPTO",
+    "binanceTitle": "Aset kripto dengan akses antarabangsa",
+    "binanceText": "Beli, jual dan pantau mata wang kripto melalui salah satu bursa kripto terbesar di dunia.",
+    "binanceCta": "BUKA AKAUN BINANCE",
+    "bannerLabel": "BUKA AKAUN FOREX ANDA",
+    "bannerText": "Klik sepanduk untuk membuka laman broker dalam bahasa yang sesuai.",
+    "ecosystemLabel": "Terokai ekosistem"
+  },
+  "homeSeoLabels": {
+    "forex": "Forex",
+    "stocks": "Saham",
+    "crypto": "Mata wang kripto",
+    "etfs": "ETF",
+    "formiga": "Peringkat Formiga",
+    "lobo": "Peringkat Lobo",
+    "harpia": "Peringkat Harpia",
+    "articles": "Artikel"
+  },
+  "homeSelectCopyByLocale": {
+    "eyebrow": "VAREJO INVESTIDOR SELECT",
+    "title": "Membina kekayaan memerlukan strategi.",
+    "text": "Select dibangunkan untuk pelabur yang sudah mempunyai aset yang besar dan ingin menyusun pendedahan global, melindungi aset daripada risiko mata wang dan mengembangkan kekayaan dalam jangka panjang.",
+    "cta": "KENALI SELECT",
+    "cards": [
+      {
+        "label": "Aset minimum",
+        "value": "US$50,000"
+      },
+      {
+        "label": "Pasaran global"
+      },
+      {
+        "label": "Peruntukan dalam dolar AS"
+      },
+      {
+        "label": "Laporan berkala"
+      },
+      {
+        "label": "Kawalan di tangan pelanggan"
+      }
+    ]
+  },
+  "baseHomePrivateCopyByLocale": {
+    "eyebrow": "VAREJO INVESTIDOR PRIVATE",
+    "title": "Penstrukturan aset global.",
+    "subtitle": "Private untuk pelabur dengan aset melebihi US$1,000,000.",
+    "text": "Untuk pelabur, usahawan dan keluarga yang mahu melindungi, menyusun dan memelihara aset serta merancang kedudukannya di peringkat antarabangsa.",
+    "cta": "KENALI PRIVATE",
+    "cards": [
+      {
+        "label": "Ambang kemasukan",
+        "value": "US$1 juta+"
+      },
+      {
+        "label": "Peruntukan aset global"
+      },
+      {
+        "label": "Perlindungan aset"
+      },
+      {
+        "label": "Perspektif antarabangsa"
+      },
+      {
+        "label": "Laporan strategik"
+      },
+      {
+        "label": "Kawalan di tangan pelanggan"
+      }
+    ]
+  },
+  "staticA11y": {
+    "heroTrioAlt": "Watak rasmi Varejo Investidor: Formiga, Lobo dan Harpia",
+    "educationTrioAlt": "Watak Formiga, Lobo dan Harpia daripada Varejo Investidor",
+    "fxproBannerAlt": "Sepanduk FxPro"
+  }
+}

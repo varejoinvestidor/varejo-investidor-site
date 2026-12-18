@@ -9,7 +9,7 @@ import { useEffect, useMemo, useState } from "react";
 import { SUPPORTED_LOCALES, isRtlLocale, isSupportedLocale, localeToHtmlLang, translations, type Locale, type SupportedLocale } from "../i18n";
 import { footerEditorialCopy, getSharedNavigationCopy, localizedHomeLabel, researchNavLabel } from "../i18n/sharedNavigationCopy";
 import { useRequestLocale } from "../i18n/RequestLocale";
-import { localeFromPublicPath, localeToUrlSegment, localizedPath } from "../i18n/routing";
+import { localeFromPublicPath, localeToUrlSegment, localizedPath, verifiedLocalizedPath } from "../i18n/routing";
 import { fxproButtonLabels, fxproLinks } from "../data/fxproLinks";
 import { getMarketLabel, publicMarketSlugs, type MarketSlug } from "../data/marketContent";
 import { getInsightsPath, insightLabels, localeFromInsightsPath } from "../data/insightsContent";
@@ -27,6 +27,7 @@ import { WhatsAppSignalDemo } from "./signals/WhatsAppSignalDemo";
 import { GlobalMarketTicker } from "./GlobalMarketTicker";
 import { SiteSearchTrigger } from "./SiteSearch";
 import { SiteThemeToggle } from "./SiteThemeToggle";
+import { websiteLanguageChannelLinks } from "./WebsiteLanguageChannelLinks";
 import { HarpiaSupportPet } from "./HarpiaSupportPet";
 import { ELITE_LASTLINK_URL } from "../data/whatsappJourney";
 import { getLoboChannelButtonLabel, getLoboChannelUrlWithFallback } from "../data/whatsappChannels";
@@ -146,9 +147,11 @@ export function useSiteLocale() {
     applyDocumentLocale(nextLocale);
     persistLanguageChoice(nextLocale);
     const { pathname: publicPath, search, hash } = window.location;
-    const nextPath = isLimitedWebsiteLocale(nextLocale) && !/^\/(?:[a-z]{2,3}\/)?artigos\/?$/.test(publicPath)
-      ? localizedPath("/", nextLocale)
-      : localizedPath(publicPath, nextLocale) + search + hash;
+    const destination = verifiedLocalizedPath(publicPath, nextLocale);
+    const isArticleDetail = /^\/(?:[a-z]{2,3}\/)?artigos\/[^/]+\/?$/.test(publicPath);
+    const nextPath = !destination || (isLimitedWebsiteLocale(nextLocale) && isArticleDetail)
+      ? localizedPath(isArticleDetail ? "/artigos" : "/", nextLocale)
+      : destination + search + hash;
     const currentPath = publicPath + search + hash;
     if (nextPath !== currentPath) window.location.assign(nextPath);
   }
@@ -453,10 +456,14 @@ export function SiteChrome({
         href: localizedHref("about"),
         activePaths: ["/sobre", "/about", ...(localePrefix ? [`/${localePrefix}/sobre`, `/${localePrefix}/about`] : [])],
       },
-    ].filter((item) => !isLimitedWebsiteLocale(locale) || item.href === localizedHref("home") || item.href === getPublisherHubPath(locale)),
+    ].flatMap((item) => {
+      if (!isLimitedWebsiteLocale(locale)) return [item];
+      const href = verifiedLocalizedPath(item.activePaths[0] ?? item.href, locale);
+      return href ? [{ ...item, href, activePaths: [...item.activePaths, href] }] : [];
+    }),
     [locale, safeT, insightNavLabel, navCopy, navLocale],
   );
-  const isActivePath = (paths: string[]) => paths.some((path) => pathname === path || pathname?.startsWith(`${path}/`));
+  const isActivePath = (paths: string[], exact: boolean) => paths.some((path) => pathname === path || (!exact && pathname?.startsWith(`${path}/`)));
   const mobilePrimaryItems = firstNavItems;
   return (
     <>
@@ -500,7 +507,7 @@ export function SiteChrome({
             }}
           >
             {firstNavItems.map((item) => {
-              const isActive = isActivePath(item.activePaths);
+              const isActive = isActivePath(item.activePaths, item.href === localizedHref("home"));
               return (
                 <a key={item.label} href={item.href} className={`nav-link px-2 py-2 text-ink xl:px-2.5 ${isActive ? "active" : ""}`} aria-current={isActive ? "page" : undefined}>
                   {item.label}
@@ -551,13 +558,13 @@ export function SiteChrome({
 
           <nav className="mobile-drawer-nav" aria-label={navCopy.mobile}>
             {mobilePrimaryItems.slice(0, 7).map((item) => (
-              <a key={`${item.href}-${item.label}`} href={item.href} className={isActivePath(item.activePaths) ? "is-active" : ""}>
+              <a key={`${item.href}-${item.label}`} href={item.href} className={isActivePath(item.activePaths, item.href === localizedHref("home")) ? "is-active" : ""}>
                 <span>{item.label}</span>
               </a>
             ))}
 
             {mobilePrimaryItems.slice(7).map((item) => (
-              <a key={`${item.href}-${item.label}`} href={item.href} className={isActivePath(item.activePaths) ? "is-active" : ""}>
+              <a key={`${item.href}-${item.label}`} href={item.href} className={isActivePath(item.activePaths, item.href === localizedHref("home")) ? "is-active" : ""}>
                 <span>{item.label}</span>
               </a>
             ))}
@@ -572,11 +579,17 @@ export function SiteChrome({
           </div>
 
           <div className="mobile-drawer-actions">
-            <a href={safeT.freeChannel.link} target="_blank" rel="noopener noreferrer" className="is-primary">{isLimitedWebsiteLocale(locale) ? navCopy.channels : safeT.freeChannel.button}</a>
-            {!isLimitedWebsiteLocale(locale) && <a href={mobileLoboHref} target="_blank" rel="noopener noreferrer" className="is-channel" data-mobile-channel="lobo">
-              {getLoboChannelButtonLabel(locale)}{mobileLoboUsesEnglish ? " (EN)" : ""}
-            </a>}
-            {!isLimitedWebsiteLocale(locale) && <>
+            {isLimitedWebsiteLocale(locale) ? (
+              websiteLanguageChannelLinks(locale).options.map(({ href, label }, index) => (
+                <a key={href} href={href} target="_blank" rel="noopener noreferrer" className={index === 0 ? "is-primary" : "is-channel"}>
+                  {label}
+                </a>
+              ))
+            ) : <>
+              <a href={safeT.freeChannel.link} target="_blank" rel="noopener noreferrer" className="is-primary">{safeT.freeChannel.button}</a>
+              <a href={mobileLoboHref} target="_blank" rel="noopener noreferrer" className="is-channel" data-mobile-channel="lobo">
+                {getLoboChannelButtonLabel(locale)}{mobileLoboUsesEnglish ? " (EN)" : ""}
+              </a>
               <a href={localizedPage("/select")}>Select</a>
               <a href={localizedPage("/private")}>Private</a>
             </>}

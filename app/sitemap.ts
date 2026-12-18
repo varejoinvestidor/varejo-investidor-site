@@ -40,7 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const locale of SUPPORTED_LOCALES) {
     for (const page of localizedPages) {
-      if (!isLimitedWebsiteLocale(locale) || isLimitedWebsitePath(page)) add(localizedPath(page, locale));
+      if (!isLimitedWebsiteLocale(locale) || isLimitedWebsitePath(page, locale)) add(localizedPath(page, locale));
     }
     const elite = eliteReportPaths[locale];
     if (elite) add(elite);

@@ -1,4 +1,5 @@
-import { withEstablishedLocaleCopy, type EstablishedLocale } from "../i18n/locales";
+import nativeAbout from "../data/aboutRollout.json";
+import { isLimitedWebsiteLocale, withEstablishedLocaleCopy, type EstablishedLocale } from "../i18n/locales";
 import Image from "next/image";
 import { AdaptiveEditorialImage } from "./AdaptiveEditorialImage";
 import { INSTITUTIONAL_CHARACTER_ART } from "../data/institutionalCharacterArt";
@@ -555,15 +556,16 @@ const historicalStages = [
 ] as const;
 
 export function VarejoTimeline({ locale }: { locale: Locale }) {
-  const [title, ...events] = timelineCopy[locale as SupportedLocale] ?? timelineCopy.en;
-  const details = timelineDetails[locale as SupportedLocale] ?? timelineDetails.en;
-  const future = futureCopy[locale as SupportedLocale] ?? futureCopy.en;
+  const native = isLimitedWebsiteLocale(locale) ? nativeAbout[locale] : undefined;
+  const [title, ...events] = native?.timeline ?? timelineCopy[locale as SupportedLocale] ?? timelineCopy.en;
+  const details = native?.details ?? timelineDetails[locale as SupportedLocale] ?? timelineDetails.en;
+  const future = native?.future ?? futureCopy[locale as SupportedLocale] ?? futureCopy.en;
   return (
     <section id="linha-do-tempo" aria-labelledby="timeline-heading" lang={localeToHtmlLang(locale)} dir={isRtlLocale(locale) ? "rtl" : "ltr"} className="border-y border-current/10 px-5 py-14 md:px-8 md:py-20">
       <div className="mx-auto max-w-5xl">
         <p dir="ltr" className="mb-3 text-start font-mono text-sm font-semibold tracking-wide">2018–2026</p>
         <h2 id="timeline-heading" className="font-serif text-3xl leading-tight md:text-5xl">{title}</h2>
-        <p className="mt-3 max-w-3xl text-base leading-relaxed md:text-lg">{timelineSubtitle[locale as SupportedLocale] ?? timelineSubtitle.en}</p>
+        <p className="mt-3 max-w-3xl text-base leading-relaxed md:text-lg">{native?.subtitle ?? timelineSubtitle[locale as SupportedLocale] ?? timelineSubtitle.en}</p>
         <ul className="mt-7 grid gap-3 md:grid-cols-3">
           {historicalStages.map(({ name, year, art }) => (
             <li key={name} className="min-w-0">

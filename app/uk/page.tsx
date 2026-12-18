@@ -1,4 +1,4 @@
-import LocalizedLaunchHome from "../../src/components/LocalizedLaunchHome";
+import Home from "../page";
 import { buildPageMetadata } from "../../src/data/localeMetadata";
 
 export const metadata = buildPageMetadata("/", "uk", {
@@ -7,5 +7,5 @@ export const metadata = buildPageMetadata("/", "uk", {
 });
 
 export default function Page() {
-  return <LocalizedLaunchHome launchLocale="uk" />;
+  return <Home />;
 }
