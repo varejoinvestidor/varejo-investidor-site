@@ -17,6 +17,8 @@ import mobile from "./PartnersMobileLayout.module.css";
 import { PartnerForm } from "./PartnerForm";
 import { CommercialDonut, CommercialSimulator, EquitySimulator, PartnerFaq, exampleRows } from "./CommercialTools";
 
+const eliteBrazilAttribution = "No Elite Brasil, a indicação pelo link de afiliado na Lastlink vale por até 45 dias após o clique. Se o comprador clicar em links de mais de um afiliado, a comissão vai para o último clique elegível. Se houver cupom ativo, ele pode ser digitado no checkout: o cupom aplica o desconto, mas não identifica o afiliado.";
+
 const stages = [
   { src: "/characters/partners-etapa-formiga.webp", width: 1312, height: 1199, name: "Formiga", role: "Afiliado", rate: "affiliate" as const, phrase: "Construa sua própria operação comercial.", href: "#form-afiliado", cta: "Quero ser afiliado" },
   { src: "/characters/lobo-xilo-partner-wolf.webp", width: 904, height: 1000, name: "Lobo", role: "Líder", rate: "leader" as const, phrase: "Construa equipes. Desenvolva mercados.", href: "#form-lider", cta: "Quero liderar um mercado" },
@@ -36,6 +38,12 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
   const products = partnersCopyFor(locale).products;
   const formCopy = partnersCopyFor(locale);
   const rows = exampleRows(locale, settings.affiliate, settings.leader, settings.house);
+  const faq = settings.faq.length ? settings.faq : copy.faq;
+  const faqItems = locale === "pt" ? faq.map((item) =>
+    item.q.trim() === "Como são atribuídas as vendas?" && !item.a.includes(eliteBrazilAttribution)
+      ? { ...item, a: `${item.a.trim()} ${eliteBrazilAttribution}`.trim() }
+      : item,
+  ) : faq;
   const commercialHeaders = ["Receita elegível","Afiliado","Líder","Varejo Investidor"];
   const roleHeaders = ["Modalidade","Objetivo","Participação","Estrutura","Atuação"];
   const roles = [
@@ -318,7 +326,7 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
           </div>
         </section>
 
-        <PartnerFaq title={copy.faqTitle} items={settings.faq.length ? settings.faq : copy.faq} />
+        <PartnerFaq title={copy.faqTitle} items={faqItems} />
 
         <section className="border-t border-white/10 px-5 py-20 md:px-8">
           <div className="mx-auto grid max-w-6xl min-w-0 items-center gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10">
