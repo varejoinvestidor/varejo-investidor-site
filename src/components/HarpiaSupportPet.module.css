@@ -22,6 +22,55 @@
   border-radius: inherit;
   color: inherit;
   text-decoration: none;
+  inline-size: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.topics {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: calc(100% + 8px);
+  box-sizing: border-box;
+  inline-size: min(280px, calc(100vw - 24px));
+  max-block-size: min(320px, max(96px, calc(100vh - 126px)));
+  max-block-size: min(320px, max(96px, calc(100dvh - 126px - env(safe-area-inset-top) - env(safe-area-inset-bottom))));
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border: 1px solid #cfcac1;
+  border-radius: inherit;
+  background: #fffdf9;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 18%);
+}
+
+.topic + .topic { border-block-start: 1px solid rgb(110 103 90 / 25%); }
+
+.topicLink {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  border-radius: 9px;
+  padding: 5px 12px;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.4;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.topicLink:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+:global(html[data-site-theme="dark"]) .topics {
+  border-color: #4d4a44;
+  background: #131313;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 40%);
 }
 
 .pet {
@@ -86,7 +135,7 @@
   text-underline-offset: 3px;
 }
 
-.action:focus-visible, .dismiss:focus-visible {
+.action:focus-visible, .topicLink:focus-visible, .dismiss:focus-visible {
   outline: 2px solid #78613d;
   outline-offset: -3px;
 }
@@ -102,6 +151,7 @@
   color: #d3cec5;
 }
 :global(html[data-site-theme="dark"]) .action:focus-visible,
+:global(html[data-site-theme="dark"]) .topicLink:focus-visible,
 :global(html[data-site-theme="dark"]) .dismiss:focus-visible {
   outline-color: #e1d2af;
 }
