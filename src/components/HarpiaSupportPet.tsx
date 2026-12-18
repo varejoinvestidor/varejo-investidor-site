@@ -15,6 +15,8 @@ const dismissText: Record<SupportedLocale, string> = {
   th: "ปิดการช่วยเหลือ Harpia", tl: "Isara ang suporta ng Harpia", zh: "关闭 Harpia 客服",
   ja: "Harpia サポートを閉じる", ko: "Harpia 지원 닫기", pl: "Zamknij wsparcie Harpia",
   he: "סגירת התמיכה של Harpia",
+  uk: "Закрити панель підтримки Harpia",
+  ms: "Tutup bantuan Harpia",
 };
 
 type TopicCopy = readonly [string, string, string, string, string, string];
@@ -42,6 +44,8 @@ const topicCopy: Record<SupportedLocale, TopicCopy> = {
   ja: ["Elite シグナル", "学習コース", "支払いとアクセス", "提携・サービス", "その他", "こんにちは。%sについて相談したいです。"],
   ko: ["Elite 시그널", "교육 과정", "결제 및 이용 권한", "제휴 및 서비스", "기타 문의", "안녕하세요! 문의 주제는 %s입니다."],
   pl: ["Sygnały Elite", "Szkolenia", "Płatności i dostęp", "Partnerstwo i usługi", "Inna sprawa", "Dzień dobry! Potrzebuję pomocy. Temat: %s."],
+  uk: ["Сигнали Elite", "Навчання", "Оплата й доступ", "Партнерство та послуги", "Інше питання", "Вітаю! Потрібна допомога. Тема: %s."],
+  ms: ["Isyarat Elite", "Latihan", "Bayaran dan akses", "Perkongsian dan perkhidmatan", "Topik lain", "Hai! Saya perlukan bantuan. Topik: %s."],
   he: ["איתותי Elite", "הכשרה", "תשלומים וגישה", "שותפויות ושירותים", "נושא אחר", "שלום! אשמח לעזרה. הנושא: %s."],
 };
 
