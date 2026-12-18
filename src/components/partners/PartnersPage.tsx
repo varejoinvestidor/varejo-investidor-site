@@ -17,6 +17,8 @@ import mobile from "./PartnersMobileLayout.module.css";
 import { PartnerForm } from "./PartnerForm";
 import { CommercialDonut, CommercialSimulator, EquitySimulator, PartnerFaq, exampleRows } from "./CommercialTools";
 
+const eliteBrazilAttribution = "No Elite Brasil, a indicação pelo link de afiliado na Lastlink vale por até 45 dias após o clique. Se o comprador clicar em links de mais de um afiliado, a comissão vai para o último clique elegível. Se houver cupom ativo, ele pode ser digitado no checkout: o cupom aplica o desconto, mas não identifica o afiliado.";
+
 const stages = [
   { src: "/characters/partners-etapa-formiga.webp", width: 1312, height: 1199, name: "Formiga", role: "Afiliado", rate: "affiliate" as const, phrase: "Construa sua própria operação comercial.", href: "#form-afiliado", cta: "Quero ser afiliado" },
   { src: "/characters/lobo-xilo-partner-wolf.webp", width: 904, height: 1000, name: "Lobo", role: "Líder", rate: "leader" as const, phrase: "Construa equipes. Desenvolva mercados.", href: "#form-lider", cta: "Quero liderar um mercado" },
@@ -36,6 +38,12 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
   const products = partnersCopyFor(locale).products;
   const formCopy = partnersCopyFor(locale);
   const rows = exampleRows(locale, settings.affiliate, settings.leader, settings.house);
+  const faq = settings.faq.length ? settings.faq : copy.faq;
+  const faqItems = locale === "pt" ? faq.map((item) =>
+    item.q.trim() === "Como são atribuídas as vendas?" && !item.a.includes(eliteBrazilAttribution)
+      ? { ...item, a: `${item.a.trim()} ${eliteBrazilAttribution}`.trim() }
+      : item,
+  ) : faq;
   const commercialHeaders = ["Receita elegível","Afiliado","Líder","Varejo Investidor"];
   const roleHeaders = ["Modalidade","Objetivo","Participação","Estrutura","Atuação"];
   const roles = [
@@ -58,7 +66,7 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
               <p className="mt-4 max-w-3xl text-base leading-8 text-paper/60">{copy.heroBody}</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a href="#ecossistema" className={btn}>{copy.ctaEco}</a>
-                <a href="#form-afiliado" className={ghost}>{copy.ctaJoin}</a>
+                <a href={locale === "pt" ? "#afiliar-elite" : "#form-afiliado"} className={ghost}>{copy.ctaJoin}</a>
               </div>
               <ul className="mt-8 flex flex-wrap gap-6 text-sm text-paper/70">
                 <li>{copy.since}</li>
@@ -107,7 +115,26 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
             <div>
               <h2 className="font-serif text-4xl">{copy.affiliateTitle}</h2>
               <p className="mt-4 text-paper/70">{copy.affiliateText}</p>
-              <a href="#form-afiliado" className={`${btn} mt-8`}>{copy.affiliateAction}</a>
+              {locale === "pt" ? (
+                <div id="afiliar-elite" className="mt-8 scroll-mt-28 border border-white/10 p-5 sm:p-6" aria-labelledby="afiliar-elite-title">
+                  <h3 id="afiliar-elite-title" className="font-serif text-2xl">Como se afiliar ao Elite Brasil</h3>
+                  <p className="mt-2 text-sm leading-6 text-paper/75">
+                    Faça a afiliação diretamente na Lastlink. O link de convite é diferente do seu link pessoal de vendas.
+                  </p>
+                  <ol className="mt-4 list-decimal space-y-2 ps-5 text-sm leading-6 text-paper/80">
+                    <li>Abra o convite oficial e clique em <strong>Quero me afiliar</strong>.</li>
+                    <li>Entre ou crie sua conta na Lastlink. Leia e aceite os termos do programa.</li>
+                    <li>Selecione sua carteira para receber as comissões. Se ainda não tiver uma, siga as instruções da Lastlink para criá-la.</li>
+                    <li>Com a afiliação ativa, copie e divulgue o seu link pessoal de vendas.</li>
+                  </ol>
+                  <div className="mt-5 flex flex-col flex-wrap items-start gap-3 sm:flex-row sm:items-center">
+                    <a href="https://lastlink.com/p/CE761BB8E/affiliate" className={btn}>Afiliar-me ao Elite na Lastlink</a>
+                    <a href="#form-afiliado" className="text-sm font-semibold underline underline-offset-4">Falar com a equipe de parcerias</a>
+                  </div>
+                </div>
+              ) : (
+                <a href="#form-afiliado" className={`${btn} mt-8`}>{copy.affiliateAction}</a>
+              )}
             </div>
             <div>
               <ul className="space-y-5 text-sm leading-7 text-paper/75">
@@ -318,7 +345,7 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
           </div>
         </section>
 
-        <PartnerFaq title={copy.faqTitle} items={settings.faq.length ? settings.faq : copy.faq} />
+        <PartnerFaq title={copy.faqTitle} items={faqItems} />
 
         <section className="border-t border-white/10 px-5 py-20 md:px-8">
           <div className="mx-auto grid max-w-6xl min-w-0 items-center gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10">
