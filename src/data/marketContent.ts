@@ -303,6 +303,8 @@ const marketNamesByLocale = {
   ko: marketNames("외환", "주식", "암호화폐", "상장지수펀드", "금", "원유", "원자재", "부동산 펀드"),
   pl: marketNames("Waluty", "Akcje", "Kryptoaktywa", "ETF-y", "Złoto", "Ropa naftowa", "Surowce", "Fundusze nieruchomości"),
   he: marketNames("מט״ח", "מניות", "נכסי קריפטו", "קרנות סל", "זהב", "נפט", "סחורות", "קרנות נדל״ן"),
+  uk: marketNames("Валюти", "Акції", "Криптоактиви", "ETF", "Золото", "Нафта", "Сировинні товари", "Фонди нерухомості"),
+  ms: marketNames("Pertukaran asing", "Saham", "Aset kripto", "ETF", "Emas", "Minyak", "Komoditi", "Dana hartanah"),
 } satisfies Record<SupportedLocale, Record<MarketSlug, string>>;
 
 export function getMarketLabel(slug: MarketSlug, locale: Locale): string {

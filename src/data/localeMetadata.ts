@@ -4,6 +4,8 @@ import type { Locale } from "../i18n";
 import {
   DEFAULT_LOCALE,
   SUPPORTED_LOCALES,
+  isLimitedWebsiteLocale,
+  isLimitedWebsitePath,
   isSupportedLocale,
   type SupportedLocale,
 } from "../i18n/locales";
@@ -46,6 +48,8 @@ export const SITE_LANGUAGE_ALTERNATES: Record<string, string> = {
   ko: "/ko",
   pl: "/pl",
   he: "/he",
+  uk: "/uk",
+  ms: "/ms",
 };
 
 const hreflangKey = languageTag;
@@ -57,6 +61,8 @@ export function buildHreflangMap(pathname: string): Record<string, string> {
   };
 
   for (const locale of SUPPORTED_LOCALES) {
+    const publicPath = localizedPath(normalized, "pt");
+    if (isLimitedWebsiteLocale(locale) && !isLimitedWebsitePath(publicPath)) continue;
     languages[hreflangKey(locale)] = localizedPath(normalized, locale);
   }
 
@@ -83,7 +89,7 @@ function explicitAlternates(pathname: string, locale: Locale): { canonical: stri
       canonical: eliteReportPaths[reportLocale],
       languages: {
         "x-default": eliteReportPaths.pt,
-        ...Object.fromEntries(SUPPORTED_LOCALES.map((lang) => [hreflangKey(lang), eliteReportPaths[lang]])),
+        ...Object.fromEntries(SUPPORTED_LOCALES.filter((lang) => Boolean(eliteReportPaths[lang])).map((lang) => [hreflangKey(lang), eliteReportPaths[lang]])),
       },
     };
   }

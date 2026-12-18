@@ -1,3 +1,4 @@
+import { withEstablishedLocaleCopy, type EstablishedLocale } from "../../i18n/locales";
 import { privateTerms } from "../terms";
 import type { SupportedLocale } from "../../i18n/locales";
 import type { PrivateFaqCategoryId } from "./catalog";
@@ -119,7 +120,7 @@ function head(locale: Partial<PrivateFaqChrome> & Pick<PrivateFaqChrome, "title"
   return { ...en, ...locale };
 }
 
-export const PRIVATE_FAQ_CHROME: Record<SupportedLocale, PrivateFaqChrome> = {
+export const PRIVATE_FAQ_CHROME: Record<SupportedLocale, PrivateFaqChrome> = withEstablishedLocaleCopy({
   pt,
   en,
   es,
@@ -465,7 +466,7 @@ export const PRIVATE_FAQ_CHROME: Record<SupportedLocale, PrivateFaqChrome> = {
     share: "이 질문의 링크 복사",
     institutionNote: "표시된 기관은 이용 가능성, 적격성, 적용 조건에 따라 자산 구조에 들어갈 수 있는 금융 플랫폼의 참조입니다. 표시가 곧 상업적 제휴, 대리 또는 보증을 뜻하지는 않습니다.",
   }),
-};
+} satisfies Record<EstablishedLocale, PrivateFaqChrome>);
 
 export function privateFaqChrome(locale: string): PrivateFaqChrome {
   const chrome = PRIVATE_FAQ_CHROME[locale as SupportedLocale] ?? en;

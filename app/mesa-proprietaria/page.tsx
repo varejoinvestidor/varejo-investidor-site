@@ -1,10 +1,11 @@
+import { withEstablishedLocaleCopy, type EstablishedLocale } from "../../src/i18n/locales";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { headers } from "next/headers";
 import Link from "next/link";
 import { shareLocale } from "../../src/seo/shareLocale";
 import { absoluteSiteUrl, SITE_NAME } from "../../src/config/site";
-import { SUPPORTED_LOCALES, isSupportedLocale, isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
+import { ESTABLISHED_LOCALES, SupportedLocale, isSupportedLocale, isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
 import { localizedPath } from "../../src/i18n/routing";
 import { pt, type DeskCopy } from "./copy";
 import { europe } from "./copy-europe";
@@ -16,7 +17,7 @@ import { DeskLayoutShell } from "./layout-shell";
 import styles from "./prop-desk.module.css";
 
 const route = "/mesa-proprietaria";
-const copy: Record<(typeof SUPPORTED_LOCALES)[number], DeskCopy> = { pt, ...europe, ...asia, ...other };
+const copy: Record<SupportedLocale, DeskCopy> = withEstablishedLocaleCopy({ pt, ...europe, ...asia, ...other } satisfies Record<EstablishedLocale, DeskCopy>);
 const modelMarks: FinanceMark[] = ["reserve", "research"];
 const riskMarks: FinanceMark[] = ["risk", "balance", "time", "capital"];
 const art = "/markets/card-art/forex/08.webp";
@@ -38,7 +39,7 @@ export function generateMetadata(): Metadata {
       canonical,
       languages: {
         "x-default": absoluteSiteUrl(localizedPath(route, "en")),
-        ...Object.fromEntries(SUPPORTED_LOCALES.map((language) => [language === "tl" ? "fil" : localeToHtmlLang(language), absoluteSiteUrl(localizedPath(route, language))])),
+        ...Object.fromEntries(ESTABLISHED_LOCALES.map((language) => [language === "tl" ? "fil" : localeToHtmlLang(language), absoluteSiteUrl(localizedPath(route, language))])),
       },
     },
     openGraph: { title, description, url: canonical, siteName: SITE_NAME, type: "website", locale: shareLocale(locale), images: [absoluteSiteUrl(art)] },

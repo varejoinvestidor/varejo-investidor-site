@@ -1,5 +1,6 @@
 "use client";
 
+import { isLimitedWebsiteLocale } from "../i18n/locales";
 import { propDeskNames } from "../i18n/propDeskNames";
 import { motion } from "framer-motion";
 import { EditorialCardIllustration } from "./EditorialCardIllustration";
@@ -72,6 +73,8 @@ const brandTaglineByLocale: Record<SupportedLocale, string> = {
   ko: "개인 투자자를 위한 글로벌 시장",
   pl: "Globalne rynki dla inwestorów detalicznych",
   he: "שווקים גלובליים למשקיע הקמעונאי",
+  uk: "Світові ринки для роздрібних інвесторів",
+  ms: "Pasaran global untuk pelabur runcit",
 };
 
 function resolveLanguageMeta(locale: Locale) {
@@ -143,7 +146,9 @@ export function useSiteLocale() {
     applyDocumentLocale(nextLocale);
     persistLanguageChoice(nextLocale);
     const { pathname: publicPath, search, hash } = window.location;
-    const nextPath = localizedPath(publicPath, nextLocale) + search + hash;
+    const nextPath = isLimitedWebsiteLocale(nextLocale) && !/^\/(?:[a-z]{2,3}\/)?artigos\/?$/.test(publicPath)
+      ? localizedPath("/", nextLocale)
+      : localizedPath(publicPath, nextLocale) + search + hash;
     const currentPath = publicPath + search + hash;
     if (nextPath !== currentPath) window.location.assign(nextPath);
   }
@@ -310,7 +315,7 @@ export function SiteChrome({
 }) {
   const pathname = usePathname();
   const safeT = t ?? translations.en;
-  const insightNavLabel = insightLabels[locale]?.nav ?? insightLabels.en.nav;
+  const insightNavLabel = locale === "uk" ? "Статті" : locale === "ms" ? "Artikel" : insightLabels[locale]?.nav ?? insightLabels.en.nav;
 
   const navCopy = getSharedNavigationCopy(locale);
   const navLocale = isSupportedLocale(locale) ? locale : "en";
@@ -448,7 +453,7 @@ export function SiteChrome({
         href: localizedHref("about"),
         activePaths: ["/sobre", "/about", ...(localePrefix ? [`/${localePrefix}/sobre`, `/${localePrefix}/about`] : [])],
       },
-    ],
+    ].filter((item) => !isLimitedWebsiteLocale(locale) || item.href === localizedHref("home") || item.href === getPublisherHubPath(locale)),
     [locale, safeT, insightNavLabel, navCopy, navLocale],
   );
   const isActivePath = (paths: string[]) => paths.some((path) => pathname === path || pathname?.startsWith(`${path}/`));
@@ -567,12 +572,14 @@ export function SiteChrome({
           </div>
 
           <div className="mobile-drawer-actions">
-            <a href={safeT.freeChannel.link} target="_blank" rel="noopener noreferrer" className="is-primary">{safeT.freeChannel.button}</a>
-            <a href={mobileLoboHref} target="_blank" rel="noopener noreferrer" className="is-channel" data-mobile-channel="lobo">
+            <a href={safeT.freeChannel.link} target="_blank" rel="noopener noreferrer" className="is-primary">{isLimitedWebsiteLocale(locale) ? navCopy.channels : safeT.freeChannel.button}</a>
+            {!isLimitedWebsiteLocale(locale) && <a href={mobileLoboHref} target="_blank" rel="noopener noreferrer" className="is-channel" data-mobile-channel="lobo">
               {getLoboChannelButtonLabel(locale)}{mobileLoboUsesEnglish ? " (EN)" : ""}
-            </a>
-            <a href={localizedPage("/select")}>Select</a>
-            <a href={localizedPage("/private")}>Private</a>
+            </a>}
+            {!isLimitedWebsiteLocale(locale) && <>
+              <a href={localizedPage("/select")}>Select</a>
+              <a href={localizedPage("/private")}>Private</a>
+            </>}
           </div>
         </aside>
       </div>
@@ -914,7 +921,7 @@ export function SupportFooter({
     label: slug === "metatrader-5" ? "MetaTrader 5" : slug === "ctrader" ? "cTrader" : "TradingView",
   }));
   const facebookHref = getFacebookPageUrl(footerLocale);
-  const socials = [
+  const socials = isLimitedWebsiteLocale(locale) ? [] : [
     {
       label: "Instagram",
       href: "https://www.instagram.com/varejoinvestidorbrasil/",
@@ -991,7 +998,7 @@ export function SupportFooter({
         ]
       : []),
   ];
-  const insightNavLabel = insightLabels[locale]?.nav ?? insightLabels.en.nav;
+  const insightNavLabel = locale === "uk" ? "Статті" : locale === "ms" ? "Artikel" : insightLabels[locale]?.nav ?? insightLabels.en.nav;
   const mainFooterLinks = [
     { href: localizedFooterHref("home"), label: localizedHomeLabel[footerLocale] ?? t.nav.home },
     { href: getPublisherHubPath(locale), label: insightNavLabel },
@@ -1032,7 +1039,9 @@ export function SupportFooter({
     { href: localizedFooterPage("/ferramentas/painel-global"), label: footerLabels.globalDashboard },
     { href: localizedFooterPage("/eventos"), label: footerLabels.inPersonEvents },
   ];
-  const footerNavigationGroups = [
+  const footerNavigationGroups = isLimitedWebsiteLocale(locale) ? [
+    { title: footerLabels.menu, links: mainFooterLinks.slice(0, 2) },
+  ] : [
     { title: footerLabels.menu, links: mainFooterLinks },
     { title: footerLabels.wealth, links: structureFooterLinks },
     { title: footerLabels.company, links: companyFooterLinks },
@@ -1058,7 +1067,7 @@ export function SupportFooter({
                 </span>
               </a>
               <p className="mt-5 max-w-sm text-sm leading-7 text-paper/[0.62]">{footerEditorial?.description ?? t.footer}</p>
-              <div className="mt-6">
+              {socials.length > 0 && <div className="mt-6">
                 <p className="footer-heading">{footerLabels.social}</p>
                 <div className="mt-3 flex gap-2">
                   {socials.map((social) => (
@@ -1074,7 +1083,7 @@ export function SupportFooter({
                     </a>
                   ))}
                 </div>
-              </div>
+              </div>}
             </div>
 
             {footerNavigationGroups.map((group) => (
@@ -1126,7 +1135,7 @@ export function SupportFooter({
                 <LanguageSwitcher locale={locale} onChange={onLocaleChange} variant="footer" />
               </div>
               <a
-                href={localizedFooterPage("/idioma")}
+                href="/idioma"
                 className="mt-3 inline-block text-[11px] font-bold uppercase tracking-[0.14em] text-paper/[0.45] transition hover:text-gold"
               >
                 {footerLabels.allLanguages}

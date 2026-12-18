@@ -1,3 +1,4 @@
+import { withEstablishedLocaleCopy, type EstablishedLocale } from "../i18n/locales";
 import { isSupportedLocale, localeToHtmlLang, type SupportedLocale } from "../i18n/locales";
 // Private has its own commercial parameters. Keep changes to Select isolated.
 export const PRIVATE_MANAGEMENT_FEE = 0.7;
@@ -5,7 +6,7 @@ export const PRIVATE_REFERENCE_RATE = 14;
 export const PRIVATE_PERFORMANCE_RATE = 30;
 
 type TermsCopy = [title: string, minimum: string, brazil: string, international: string, or: string, management: string, annual: string, performance: string, excess: string, custody: string];
-const translations: Record<SupportedLocale, TermsCopy> = {
+const translations: Record<SupportedLocale, TermsCopy> = withEstablishedLocaleCopy({
   pt: ["Custos e aplicação mínima", "Aplicação mínima", "Investimento no Brasil", "Investimento internacional", "ou", "Taxa de gestão", "{n} ao ano", "Participação sobre o lucro excedente", "Incide somente sobre a parcela do lucro que exceder {n} ao ano.", "O cliente escolhe a instituição financeira onde mantém os recursos. Tarifas próprias dessa instituição, quando aplicáveis, são cobradas separadamente. Rentabilidade não é garantida."],
   en: ["Fees and minimum investment", "Minimum investment", "Investment in Brazil", "International investment", "or", "Management fee", "{n} per year", "Share of excess profit", "Applies only to the portion of profit above {n} per year.", "Clients choose the financial institution that holds their assets. That institution’s own fees, if applicable, are charged separately. Returns are not guaranteed."],
   es: ["Costes e inversión mínima", "Inversión mínima", "Inversión en Brasil", "Inversión internacional", "o", "Comisión de gestión", "{n} anual", "Participación en el beneficio excedente", "Solo se aplica a la parte del beneficio que supere el {n} anual.", "El cliente elige la entidad financiera donde mantiene sus activos. Las tarifas propias de esa entidad, si se aplican, se cobran aparte. La rentabilidad no está garantizada."],
@@ -28,7 +29,7 @@ const translations: Record<SupportedLocale, TermsCopy> = {
   ko: ["수수료 및 최소 투자금", "최소 투자금", "브라질 내 투자", "해외 투자", "또는", "관리 수수료", "연 {n}", "초과 수익에 대한 보수", "연 {n}를 초과하는 수익 부분에만 적용됩니다.", "고객이 자산을 보관할 금융기관을 선택합니다. 해당 기관의 자체 수수료가 있는 경우 별도로 부과됩니다. 수익은 보장되지 않습니다."],
   pl: ["Opłaty i minimalna inwestycja", "Minimalna inwestycja", "Inwestycja w Brazylii", "Inwestycja międzynarodowa", "lub", "Opłata za zarządzanie", "{n} rocznie", "Udział w nadwyżce zysku", "Dotyczy wyłącznie części zysku powyżej {n} rocznie.", "Klient wybiera instytucję finansową, w której przechowuje aktywa. Własne opłaty tej instytucji, jeśli mają zastosowanie, są naliczane osobno. Zwrot z inwestycji nie jest gwarantowany."],
   he: ["עמלות וסכום השקעה מינימלי", "סכום השקעה מינימלי", "השקעה בברזיל", "השקעה בינלאומית", "או", "דמי ניהול", "{n} לשנה", "השתתפות ברווח העודף", "חלה רק על החלק של הרווח שמעל {n} לשנה.", "הלקוח בוחר את המוסד הפיננסי שבו יוחזקו נכסיו. העמלות של אותו מוסד, אם ישנן, נגבות בנפרד. התשואה אינה מובטחת."],
-};
+} satisfies Record<EstablishedLocale, TermsCopy>);
 
 export function isPrivateTermsFaq(slug: string) {
   return slug === "patrimonio-minimo" || slug === "remuneracao";

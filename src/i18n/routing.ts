@@ -1,4 +1,4 @@
-import { DEFAULT_LOCALE, SUPPORTED_LOCALES, isSupportedLocale, type Locale, type SupportedLocale } from "./locales";
+import { isLimitedWebsiteLocale, isLimitedWebsitePath, DEFAULT_LOCALE, SUPPORTED_LOCALES, isSupportedLocale, type Locale, type SupportedLocale } from "./locales";
 
 const URL_LOCALE_ALIASES: Record<string, SupportedLocale> = {
   fil: "tl",
@@ -27,6 +27,8 @@ const PUBLIC_LOCALE_SEGMENTS: Record<SupportedLocale, string> = {
   ko: "ko",
   pl: "pl",
   he: "he",
+  uk: "uk",
+  ms: "ms",
 };
 
 const MAIN_PAGE_ALIASES: Record<string, string> = {
@@ -160,8 +162,8 @@ function canonicalizeFirstSegment(pathname: string) {
 }
 
 export function localizedPath(pathname: string | null | undefined, locale: Locale) {
-  const urlSegment = localeToUrlSegment(locale);
   const canonicalPath = canonicalizeFirstSegment(pathname || "/");
+  const urlSegment = localeToUrlSegment(isLimitedWebsiteLocale(locale) && !isLimitedWebsitePath(canonicalPath) ? DEFAULT_LOCALE : locale);
 
   if (!urlSegment) return canonicalPath === "/home" ? "/" : canonicalPath;
   if (canonicalPath === "/") return `/${urlSegment}`;

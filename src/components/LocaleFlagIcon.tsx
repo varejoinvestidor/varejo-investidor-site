@@ -3,6 +3,28 @@ import type { Locale } from "../i18n";
 export function LocaleFlagIcon({ locale, className }: { locale: Locale; className?: string }) {
   const common = className ?? "h-3 w-4 shrink-0 overflow-hidden rounded-[2px] shadow-[0_0_0_1px_rgba(255,255,255,0.14)]";
 
+  if (locale === "uk") {
+    return <svg viewBox="0 0 16 12" className={common} aria-hidden="true">
+      <rect width="16" height="6" fill="#0057b7" />
+      <rect y="6" width="16" height="6" fill="#ffd700" />
+    </svg>;
+  }
+
+  if (locale === "ms") {
+    const star = Array.from({ length: 28 }, (_, index) => {
+      const angle = index * Math.PI / 14 - Math.PI / 2;
+      const radius = index % 2 ? 0.8 : 1.8;
+      return `${5.8 + radius * Math.cos(angle)},${3.05 + radius * Math.sin(angle)}`;
+    }).join(" ");
+    return <svg viewBox="0 0 16 12" className={common} aria-hidden="true">
+      <rect width="16" height="12" fill="#fff" />
+      {Array.from({ length: 7 }, (_, row) => <rect key={row} y={row * 12 / 7} width="16" height={6 / 7} fill="#cc142b" />)}
+      <rect width="8.5" height="6" fill="#011e67" />
+      <path d="M5.5 1.16a2.32 2.32 0 1 0 0 3.78 2.05 2.05 0 1 1 0-3.78Z" fill="#ffd100" />
+      <polygon points={star} fill="#ffd100" />
+    </svg>;
+  }
+
   if (locale === "pt") {
     return (
       <svg viewBox="0 0 16 12" className={common} aria-hidden="true">

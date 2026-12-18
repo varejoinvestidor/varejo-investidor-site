@@ -58,6 +58,24 @@ function fill(patch: Partial<PortalCopy>): PortalCopy {
 const copy: Record<SupportedLocale, PortalCopy> = {
   pt,
   en,
+  uk: {
+    subtitle: "Фінансова освіта, аналітика й матеріали про світові ринки.",
+    videosTitle: "Вибрані матеріали", videosText: "Аналітика ринків і світової економіки.",
+    play: "Відтворити", watchOriginal: "Переглянути на платформі", duration: "Тривалість",
+    published: "Опубліковано", platform: "Джерело",
+    bannerEyebrow: "Varejo Investidor | Рівень Lobo", bannerTitle: "Наступний рівень: стратегія",
+    bannerSubtitle: "Навчіться глибше розуміти світові ринки.",
+    bannerCta: "Переглянути доступні канали", bannerExtra: "Розвивайте навички аналізу ринку.",
+  },
+  ms: {
+    subtitle: "Pendidikan kewangan, analisis dan bahan tentang pasaran global.",
+    videosTitle: "Kandungan pilihan", videosText: "Analisis pasaran dan ekonomi global.",
+    play: "Mainkan", watchOriginal: "Tonton di platform asal", duration: "Tempoh",
+    published: "Diterbitkan", platform: "Sumber",
+    bannerEyebrow: "Varejo Investidor | Tahap Lobo", bannerTitle: "Tahap seterusnya: strategi",
+    bannerSubtitle: "Fahami pasaran global dengan lebih mendalam.",
+    bannerCta: "Lihat saluran yang tersedia", bannerExtra: "Bina kemahiran menganalisis pasaran.",
+  },
   es: fill({
     subtitle: "Inteligencia financiera para comprender un mundo en transformación. Explora análisis, artículos, videos y contenidos especializados sobre economía global, geopolítica, inversiones y mercados financieros.",
     videosTitle: "Contenidos destacados",

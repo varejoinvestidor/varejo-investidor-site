@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { localeFromPublicPath, normalizeUrlLocaleSegment } from "./src/i18n/routing";
-import { isSupportedLocale } from "./src/i18n/locales";
+import { isLimitedWebsiteLocale, isLimitedWebsitePath, isSupportedLocale } from "./src/i18n/locales";
 import { localeFromAcceptLanguage } from "./src/i18n/suggestLocale";
 import { eliteReportPaths, getEliteReportLocale } from "./src/data/eliteReportPaths";
 import { refreshPublisherSession } from "./src/publisher/supabase/middleware";
@@ -92,6 +92,16 @@ function getLocaleFromRequest(request: NextRequest) {
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  const [prefix, ...segments] = pathname.split("/").filter(Boolean);
+  const candidate = normalizeUrlLocaleSegment(prefix);
+  if (isLimitedWebsiteLocale(candidate)) {
+    const section = segments[0]?.toLowerCase();
+    const article = section === "articles" || section === "insights" || section === "artigos";
+    if (!isLimitedWebsitePath("/" + segments.join("/")) && !article && section !== "home") {
+      return new NextResponse(null, { status: 404 });
+    }
+  }
 
   const canonicalRedirect = canonicalPublicRedirect(pathname);
   if (canonicalRedirect) {

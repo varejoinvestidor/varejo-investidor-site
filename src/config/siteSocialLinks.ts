@@ -1,4 +1,5 @@
 import type { Locale } from "../i18n";
+import { isLimitedWebsiteLocale } from "../i18n/locales";
 import { getYoutubeChannelUrl } from "./youtubeChannels";
 
 export type SiteSocialLink = {
@@ -29,6 +30,7 @@ export function socialFollowLabel(language: string): string {
 
 export function getSiteSocialLinksForLanguage(language: string): SiteSocialLink[] {
   const locale = articleLanguageToLocale(language);
+  if (isLimitedWebsiteLocale(locale)) return [];
 
   const links: SiteSocialLink[] = [
     {

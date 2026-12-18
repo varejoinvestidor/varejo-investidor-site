@@ -50,6 +50,16 @@ const UI: Record<string, Omit<PublisherHubCopy, "title" | "subtitle">> = {
     featured: "Destacado",
     loadMore: "Cargar más",
   },
+  uk: {
+    categories: "Категорії", all: "Усі", moreArticles: "Більше статей", editorial: "Редакція",
+    readingMinute: "хв читання", searchPlaceholder: "Шукати статті…",
+    empty: "Українською ще немає опублікованих статей.", featured: "Вибране", loadMore: "Показати більше",
+  },
+  ms: {
+    categories: "Kategori", all: "Semua", moreArticles: "Artikel lain", editorial: "Editorial",
+    readingMinute: "min bacaan", searchPlaceholder: "Cari artikel…",
+    empty: "Belum ada artikel yang diterbitkan dalam bahasa Melayu.", featured: "Pilihan", loadMore: "Muatkan lagi",
+  },
   ur: {
     categories: "زمرے",
     all: "تمام",
@@ -102,6 +112,16 @@ export function getPublisherHubCopy(language: string): PublisherHubCopy {
   const locale = language as Locale;
   const hero = insightsHero[locale] ?? insightsHero.en;
   const ui = UI[language] ?? DEFAULT_UI;
+  if (language === "uk") return {
+    title: "Статті про фінанси та інвестування",
+    subtitle: "Практичні матеріали про особисті фінанси, економіку та інвестування: від першого бюджету до управління капіталом.",
+    ...ui,
+  };
+  if (language === "ms") return {
+    title: "Artikel kewangan dan pelaburan",
+    subtitle: "Panduan praktikal tentang kewangan peribadi, ekonomi dan pelaburan, daripada bajet pertama hingga pengurusan modal.",
+    ...ui,
+  };
   return {
     title: hero.title,
     subtitle: portalCopy(language).subtitle,

@@ -1,3 +1,4 @@
+import { withEstablishedLocaleCopy, type EstablishedLocale } from "../../src/i18n/locales";
 import Link from "next/link";
 import { EditorialCardIllustration } from "../../src/components/EditorialCardIllustration";
 import { eliteReportPaths } from "../../src/data/eliteReportPaths";
@@ -8,7 +9,7 @@ import { eu } from "./ecosystem-eu";
 import { asia } from "./ecosystem-asia";
 import { other } from "./ecosystem-other";
 
-const copy: Record<SupportedLocale, AboutEcosystemCopy> = { pt, ...eu, ...asia, ...other };
+const copy: Record<SupportedLocale, AboutEcosystemCopy> = withEstablishedLocaleCopy({ pt, ...eu, ...asia, ...other } satisfies Record<EstablishedLocale, AboutEcosystemCopy>);
 const cards = [
   { href: "/educacao", art: "study" },
   { href: "/sinais", art: "analysis" },

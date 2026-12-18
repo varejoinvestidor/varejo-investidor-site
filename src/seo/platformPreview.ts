@@ -1,7 +1,8 @@
+import { withEstablishedLocaleCopy, type EstablishedLocale } from "../i18n/locales";
 import type { PlatformSlug } from "../data/platformContent";
 import type { SupportedLocale } from "../i18n/locales";
 
-const details = {
+const details = withEstablishedLocaleCopy({
  pt: "Ordens, conexão com corretoras e testes de estratégia|Profundidade de mercado, spreads e execução de ordens|Gráficos, listas de ativos e negociação simulada",
  en: "Orders, broker connections and strategy testing|Market depth, spreads and order execution|Charts, watchlists and paper trading",
  es: "Órdenes, conexión con brókeres y pruebas de estrategias|Profundidad de mercado, diferenciales y ejecución de órdenes|Gráficos, listas de seguimiento y operaciones simuladas",
@@ -24,7 +25,7 @@ const details = {
  ko: "주문 관리, 브로커 연동, 전략 테스트|시장 깊이, 스프레드, 주문 체결|차트, 관심 목록, 모의 거래",
  pl: "Zlecenia, połączenia z brokerami i testowanie strategii|Głębokość rynku, spready i realizacja zleceń|Wykresy, listy obserwacyjne i handel symulowany",
  he: "פקודות, חיבור לברוקרים ובדיקת אסטרטגיות|עומק שוק, מרווחים וביצוע פקודות|תרשימים, רשימות מעקב ומסחר מדומה",
-} satisfies Record<SupportedLocale, string>;
+} satisfies Record<EstablishedLocale, string>);
 
 export function platformPreviewDescription(slug: PlatformSlug, locale: SupportedLocale) {
  const i = slug === "metatrader-5" ? 0 : slug === "ctrader" ? 1 : 2;

@@ -42,6 +42,8 @@ const languageMetaRecord: Record<SupportedLocale, { code: string; nativeName: st
   pl: { code: "PL", nativeName: "Polski", englishName: "Polish" },
   tl: { code: "TL", nativeName: "Filipino", englishName: "Filipino" },
   he: { code: "HE", nativeName: "עברית", englishName: "Hebrew" },
+  uk: { code: "UK", nativeName: "Українська", englishName: "Ukrainian" },
+  ms: { code: "MS", nativeName: "Bahasa Melayu", englishName: "Malay" },
 };
 
 export const LANGUAGE_CATALOG: LanguageCatalogEntry[] = SUPPORTED_LOCALES.map((locale) => {

@@ -29,12 +29,14 @@ const LABELS: Record<string, Record<SiteThemePreference, string>> = {
   ko: { system: "시스템", light: "라이트", dark: "다크" },
   pl: { system: "System", light: "Jasny", dark: "Ciemny" },
   he: { system: "מערכת", light: "בהיר", dark: "כהה" },
+  uk: { system: "Як у системі", light: "Світла", dark: "Темна" },
+  ms: { system: "Sistem", light: "Cerah", dark: "Gelap" },
 };
 
 export function SiteThemeToggle({ locale, variant = "footer" }: { locale: Locale; variant?: "footer" | "mobile" | "gate" }) {
   const { pref, ready, setPref } = useSiteThemeState();
   const labels = LABELS[locale] ?? LABELS.en;
-  const label = ({ pt: "Tema", es: "Tema", fr: "Thème", de: "Farbschema", it: "Tema", ar: "المظهر", fa: "پوسته", hi: "थीम", ur: "تھیم", bn: "থিম", tr: "Tema", ru: "Тема", id: "Tema", vi: "Giao diện", th: "ธีม", tl: "Tema", zh: "主题", ja: "テーマ", ko: "테마", pl: "Motyw", he: "ערכת נושא" } as Record<string, string>)[locale] ?? "Theme";
+  const label = ({ pt: "Tema", es: "Tema", fr: "Thème", de: "Farbschema", it: "Tema", ar: "المظهر", fa: "پوسته", hi: "थीम", ur: "تھیم", bn: "থিম", tr: "Tema", ru: "Тема", id: "Tema", vi: "Giao diện", th: "ธีม", tl: "Tema", zh: "主题", ja: "テーマ", ko: "테마", pl: "Motyw", he: "ערכת נושא", uk: "Тема", ms: "Tema" } as Record<string, string>)[locale] ?? "Theme";
   return (
     <div className={`site-theme-toggle site-theme-toggle-${variant}`} role="group" aria-label={label}>
       {variant === "footer" ? <p className="footer-heading">{label}</p> : null}

@@ -1,3 +1,4 @@
+import { withEstablishedLocaleCopy, type EstablishedLocale } from "../i18n/locales";
 import { privateTerms } from "../private/terms";
 import type { SupportedLocale } from "../i18n/locales";
 
@@ -56,7 +57,7 @@ function mkPrivate(
   };
 }
 
-export const homeSelectCopyByLocale: Record<SupportedLocale, HomeSelectCardCopy> = {
+export const homeSelectCopyByLocale: Record<SupportedLocale, HomeSelectCardCopy> = withEstablishedLocaleCopy({
   pt: {
     eyebrow: "VAREJO INVESTIDOR SELECT",
     title: "Patrimônio em construção exige estratégia.",
@@ -191,9 +192,9 @@ export const homeSelectCopyByLocale: Record<SupportedLocale, HomeSelectCardCopy>
     "הכירו את Select",
     { min: "הקצאה מינימלית", intl: "משקיע בינלאומי", forex: "מט״ח", stocks: "מניות", crypto: "קריפטו" },
   ),
-};
+} satisfies Record<EstablishedLocale, HomeSelectCardCopy>);
 
-const baseHomePrivateCopyByLocale: Record<SupportedLocale, HomePrivateCardCopy> = {
+const baseHomePrivateCopyByLocale: Record<SupportedLocale, HomePrivateCardCopy> = withEstablishedLocaleCopy({
   pt: {
     eyebrow: "VAREJO INVESTIDOR PRIVATE",
     title: "Estrutura patrimonial global.",
@@ -448,7 +449,7 @@ const baseHomePrivateCopyByLocale: Record<SupportedLocale, HomePrivateCardCopy> 
       { label: "מבנה", value: "מוסדי" },
     ],
   ),
-};
+} satisfies Record<EstablishedLocale, HomePrivateCardCopy>);
 
 
 export const homePrivateCopyByLocale = Object.fromEntries(

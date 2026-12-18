@@ -1,8 +1,9 @@
+import { withEstablishedLocaleCopy, type EstablishedLocale } from "../../src/i18n/locales";
 import type { SupportedLocale } from "../../src/i18n/locales";
 
 type FounderBiography = readonly [heading: string, first: string, second: string, third: string];
 
-export const founderCopy = {
+export const founderCopy = withEstablishedLocaleCopy({
   "pt": [
     "Vinicius Pereira | Fundador do Varejo Investidor",
     "Antes de fundar o Varejo Investidor, Vinicius Pereira trabalhava como balconista em uma farmácia de bairro, numa cidade de 30 mil habitantes. Em agosto de 2018, fundou a marca. Durante seis meses, compartilhou sinais de mercado gratuitamente com um grupo de amigos. Os resultados chamaram a atenção do grupo, e foi dessa experiência que nasceu o Canal Elite.",
@@ -135,4 +136,4 @@ export const founderCopy = {
     "ב-2019 עבר ויניסיוס לסאו פאולו. הוא החל לנהל הון עבור חברות השקעה וקרנות אירופיות וברזילאיות, והיקף הכספים שניהל הגיע ל-3 מיליון אירו. הוא עבד גם בבנק, בחברות ברוקראז׳ ובחברות שסוחרות בהון שלהן. כל ניסיון הרחיב את נקודת המבט שלו על קריאת השוק, הערכת סיכונים וקבלת החלטות אחראית.",
     "המסלול הזה עיצב את Varejo Investidor כפי שהוא היום: תוכנית לימודים שנעה מהצעדים הראשונים בעולם הפיננסים ועד לניתוח שווקים וניהול הון. המטרה היא להסביר את מורכבות השוק כדי שיותר אנשים יבינו מה קורה ולמה זה חשוב."
   ]
-} satisfies Record<SupportedLocale, FounderBiography>;
+} satisfies Record<EstablishedLocale, FounderBiography>);

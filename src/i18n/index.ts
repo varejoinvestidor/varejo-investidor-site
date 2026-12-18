@@ -20,6 +20,8 @@ import { tl } from "./tl";
 import { tr } from "./tr";
 import { vi } from "./vi";
 import { he } from "./he";
+import { uk } from "./uk";
+import { ms } from "./ms";
 export {
   DEFAULT_LOCALE,
   RTL_LOCALES,
@@ -30,7 +32,7 @@ export {
   type Locale,
   type SupportedLocale,
 } from "./locales";
-import { SUPPORTED_LOCALES, type SupportedLocale } from "./locales";
+import { isLimitedWebsiteLocale, SUPPORTED_LOCALES, type SupportedLocale } from "./locales";
 import { getFormigaChannelUrl } from "../data/whatsappChannels";
 
 export type TranslationSchema = typeof en;
@@ -58,6 +60,8 @@ const translationMap = {
   pl,
   tl,
   he,
+  uk,
+  ms,
 } satisfies Record<SupportedLocale, TranslationSchema>;
 
 // Os botões de entrada gratuitos usam o mesmo diretório oficial de canais.
@@ -69,7 +73,7 @@ export const translations: Record<string, TranslationSchema> = Object.fromEntrie
       ...copy,
       freeChannel: {
         ...copy.freeChannel,
-        link: getFormigaChannelUrl(locale, copy.freeChannel.link),
+        link: isLimitedWebsiteLocale(locale) ? "/canais-whatsapp" : getFormigaChannelUrl(locale, copy.freeChannel.link),
       },
     }];
   }),

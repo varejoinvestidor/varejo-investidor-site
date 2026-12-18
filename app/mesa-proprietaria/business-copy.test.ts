@@ -1,17 +1,17 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { SUPPORTED_LOCALES } from "../../src/i18n/locales";
+import { ESTABLISHED_LOCALES } from "../../src/i18n/locales";
 import { businessPt, type DeskBusinessCopy } from "./business-copy";
 import { businessEu } from "./business-eu";
 import { businessAsia } from "./business-asia";
 import { businessOther } from "./business-other";
 
 test("business models and demonstratives are complete for every supported language", () => {
-  const texts: Record<(typeof SUPPORTED_LOCALES)[number], DeskBusinessCopy> = {
+  const texts: Record<(typeof ESTABLISHED_LOCALES)[number], DeskBusinessCopy> = {
     pt: businessPt, ...businessEu, ...businessAsia, ...businessOther,
   };
-  assert.deepEqual(Object.keys(texts).sort(), [...SUPPORTED_LOCALES].sort());
-  for (const lang of SUPPORTED_LOCALES) {
+  assert.deepEqual(Object.keys(texts).sort(), [...ESTABLISHED_LOCALES].sort());
+  for (const lang of ESTABLISHED_LOCALES) {
     const localized = texts[lang];
     assert.deepEqual(Object.keys(localized).sort(), Object.keys(businessPt).sort(), lang);
     for (const key of Object.keys(businessPt) as (keyof DeskBusinessCopy)[]) {

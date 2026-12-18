@@ -1,4 +1,4 @@
-import type { SupportedLocale } from "./locales";
+import type { EstablishedLocale } from "./locales";
 
 type Card = [label: string, description: string, action: string];
 type Feature = [title: string, description: string];
@@ -8,7 +8,7 @@ type HomeLocaleCards = {
   education: [eyebrow: string, title: string, description: string, action: string];
 };
 
-type ScreenshotLocale = Exclude<SupportedLocale, "pt" | "en" | "es">;
+type ScreenshotLocale = Exclude<EstablishedLocale, "pt" | "en" | "es">;
 
 // Product names, thresholds and CTA targets are kept; only the surrounding copy changes.
 const translations = {
