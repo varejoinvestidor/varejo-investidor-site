@@ -2,6 +2,8 @@ import type { PlatformSlug } from "../../data/platformContent";
 import type { Locale } from "../../i18n";
 import { localizedPath } from "../../i18n/routing";
 
+import { newPlatformLocaleCopy } from "../../data/newPlatformLocaleCopy";
+
 export const platformHubPath = (locale: Locale) => localizedPath("/plataformas", locale);
 
 export const platformSources: Record<PlatformSlug, string> = {
@@ -14,7 +16,7 @@ type Feature = {
   focus: string;
   use: string;
   caveat: string;
-  steps: [string, string, string];
+  steps: readonly [string, string, string];
 };
 type Copy = {
   heading: string;
@@ -133,6 +135,7 @@ const es: Copy = {
   },
 };
 
-export function getPlatformEditorial(locale: Locale): { copy: Copy; copyLocale: "pt" | "en" | "es" } {
+export function getPlatformEditorial(locale: Locale): { copy: Copy; copyLocale: "pt" | "en" | "es" | "uk" | "ms" } {
+  if (locale === "uk" || locale === "ms") return { copy: newPlatformLocaleCopy[locale].editorial, copyLocale: locale };
   return locale === "pt" ? { copy: pt, copyLocale: "pt" } : locale === "es" ? { copy: es, copyLocale: "es" } : { copy: en, copyLocale: "en" };
 }

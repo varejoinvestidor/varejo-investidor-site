@@ -33,6 +33,8 @@ const labels: Record<string, LabelTuple> = {
   ja: ["インタラクティブな3Dシナリオ","シナリオを選択","概念図（縮尺どおりではありません）","パンくずリスト","トピック","更新日","出典","この記事の目次","共有","読了目安：{n}分"],
   ko: ["인터랙티브 3D 시나리오","시나리오 선택","설명용 도식으로 실제 비율과 다릅니다","탐색 경로","주제","업데이트 날짜","출처","이 글의 목차","공유","읽는 시간: {n}분"],
   pl: ["Interaktywny scenariusz 3D","Wybierz scenariusz","Schemat poglądowy, bez zachowania skali","Ścieżka nawigacji","Tematy","Data aktualizacji","Źródła","W tym artykule","Udostępnij","Czas czytania: {n} min"],
+  uk: ["Інтерактивний 3D-сценарій","Виберіть сценарій","Схема для ілюстрації, не в масштабі","Навігаційний шлях","Теми","Оновлено","Джерела","У цій статті","Поділитися","{n} хв читання"],
+  ms: ["Senario 3D interaktif","Pilih senario","Gambar rajah ilustrasi, bukan mengikut skala","Laluan navigasi","Topik","Dikemas kini","Sumber","Dalam artikel ini","Kongsi","{n} minit bacaan"],
   he: ["תרחיש תלת־ממדי אינטראקטיבי","בחירת תרחיש","תרשים להמחשה, לא בקנה מידה","נתיב ניווט","נושאים","עודכן בתאריך","מקורות","במאמר זה","שיתוף","זמן קריאה: {n} דקות"],
 };
 

@@ -4,6 +4,8 @@ import { localeToUrlSegment } from "../i18n/routing";
 import { fxproButtonLabels, fxproLinks } from "./fxproLinks";
 import { getInsightsPath, insightLabels } from "./insightsContent";
 
+import { newPlatformLocaleCopy } from "./newPlatformLocaleCopy";
+
 export const platformSlugs = ["metatrader-5", "ctrader", "tradingview"] as const;
 export type PlatformSlug = (typeof platformSlugs)[number];
 
@@ -26,6 +28,8 @@ export function getPlatformPath(locale: Locale, slug: PlatformSlug) {
 }
 
 const sharedPlatformLabels: Record<Locale, { eyebrow: string; related: string; articles: string }> = {
+  uk: newPlatformLocaleCopy.uk.labels,
+  ms: newPlatformLocaleCopy.ms.labels,
   pt: { eyebrow: "Plataformas", related: "Conecte com mercados", articles: "Ler Artigos Globais" },
   en: { eyebrow: "Platforms", related: "Connect with markets", articles: "Read Global Articles" },
   es: { eyebrow: "Plataformas", related: "Conectar con mercados", articles: "Leer Art\u00EDculos Globales" },
@@ -163,6 +167,11 @@ const mt5: Record<Locale, Omit<PlatformContent, "slug" | "label" | "ctaLabel" | 
   },
 };
 
+for (const locale of ["uk", "ms"] as const) {
+  const source = newPlatformLocaleCopy[locale].mt5;
+  mt5[locale] = { ...source, sections: source.sections.map((section) => ({ ...section, bullets: [...section.bullets] })) };
+}
+
 // Variants with real translated body content rather than the English fallback.
 export const indexablePlatformLocales = SUPPORTED_LOCALES.filter((locale) => Object.prototype.hasOwnProperty.call(mt5, locale));
 
@@ -214,6 +223,17 @@ export const platformContent = Object.fromEntries(
 
 export function getPlatformContent(locale: Locale, slug: string): PlatformContent | null {
   if (!platformSlugs.includes(slug as PlatformSlug)) return null;
+  if (locale === "uk" || locale === "ms") {
+    const translated = newPlatformLocaleCopy[locale];
+    const platform = slug as PlatformSlug;
+    const original = platformContent[locale][platform];
+    if (platform === "metatrader-5") return { ...original, ctaLabel: locale === "uk" ? "Офіційне завантаження MT5" : "Muat turun rasmi MT5", ctaHref: "https://www.metatrader5.com/pt/download" };
+    const info = translated.editorial.cards[platform];
+    return { ...original, title: translated.seo[platform].title.split(" | ")[0], subtitle: info.use, intro: info.caveat,
+      metaDescription: translated.seo[platform].description, sections: [],
+      ctaLabel: platform === "tradingview" ? translated.labels.official : "",
+      ctaHref: platform === "tradingview" ? original.ctaHref : "" };
+  }
   return (platformContent[locale] ?? platformContent.en)[slug as PlatformSlug] ?? platformContent.en[slug as PlatformSlug];
 }
 

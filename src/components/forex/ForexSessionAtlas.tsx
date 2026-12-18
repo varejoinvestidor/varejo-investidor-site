@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { GlobalCountryGlobe, type GlobePoint } from "../atlas/GlobalCountryGlobe";
+import { forexSessionUkMs } from "../../data/forexSessionUkMs";
+import { isNativeMarketLocale } from "../../data/marketUkMsCopy";
 import { FaqEditorialHeading } from "../FaqEditorialArt";
 
 const sessions = [
@@ -10,6 +12,10 @@ const sessions = [
   { code: "GBR", name: ["Londres", "London"], center: [-0.13, 51.51], zone: "Europe/London", open: 8, close: 17, pairs: "EUR/USD · GBP/USD · EUR/GBP" },
   { code: "USA", name: ["Nova York", "New York"], center: [-74.01, 40.71], zone: "America/New_York", open: 8, close: 17, pairs: "EUR/USD · USD/CAD · GBP/USD" },
 ] satisfies (GlobePoint & { zone: string; open: number; close: number; pairs: string })[];
+const nativeSessions = Object.fromEntries((["uk", "ms"] as const).map((locale) =>
+  [locale, sessions.map((session, i) => ({
+    ...session, name: [forexSessionUkMs[locale].cities[i], forexSessionUkMs[locale].cities[i]] as [string,string],
+  }))])) as Record<"uk"|"ms", typeof sessions>;
 const codes = sessions.map(s => s.code);
 const bishref = "https://www.bis.org/publications/202509-commentary-otc-derivatives";
 const marketHoursHref = "https://www.oanda.com/us-en/skills-and-insights/education/trading-asset-classes/forex/when-is-the-best-time-for-forex-trading/";
@@ -43,7 +49,7 @@ const faq = {
   ],
 };
 
-export function ForexSessionAtlas({ lang }: { lang: "pt" | "en" }) {
+export function ForexSessionAtlas({ lang }: { lang: "pt" | "en" | "uk" | "ms" }) {
   const [country, setCountry] = useState("GBR");
   const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
@@ -53,7 +59,9 @@ export function ForexSessionAtlas({ lang }: { lang: "pt" | "en" }) {
     return () => window.clearInterval(timer);
   }, []);
   const pt = lang === "pt";
-  const selected = sessions.find(s => s.code === country) ?? sessions[2];
+  const native = isNativeMarketLocale(lang) ? forexSessionUkMs[lang] : null;
+  const shownSessions = isNativeMarketLocale(lang) ? nativeSessions[lang] : sessions;
+  const selected = shownSessions.find(s => s.code === country) ?? shownSessions[2];
   const timing = sessions.map(s => {
     if (!now) return null;
     const t = local(now, s.zone);
@@ -61,47 +69,48 @@ export function ForexSessionAtlas({ lang }: { lang: "pt" | "en" }) {
   });
   const activeCount = timing.filter(t => t?.active).length;
   return (
-    <div lang={pt ? "pt-BR" : "en"} dir="ltr">
+    <div lang={pt ? "pt-BR" : lang} dir="ltr">
       <section id="sessoes-forex" className="scroll-mt-24 px-4 py-12 md:px-8 md:py-16" aria-labelledby="forex-sessions-title">
         <div className="mx-auto max-w-7xl">
           <p className="text-xs font-bold uppercase tracking-widest text-gold">Forex · 24/5</p>
-          <h2 id="forex-sessions-title" className="mt-3 font-serif text-4xl tracking-tight md:text-6xl">{pt ? "O mapa das sessões de Forex" : "The Forex session map"}</h2>
-          <p className="mt-4 max-w-3xl text-base leading-7 text-paper/80">{pt ? "O câmbio funciona em rede. Quando a atividade desacelera em uma região, outras mesas continuam negociando. Gire o globo ou selecione uma cidade para ver o fuso local, a abertura, o fechamento e exemplos de pares." : "FX trades through a network of desks. As activity slows in one region, others can keep trading. Rotate the globe or select a city to see its local time, session window and example pairs."}</p>
+          <h2 id="forex-sessions-title" className="mt-3 font-serif text-4xl tracking-tight md:text-6xl">{(native?.title ?? (pt ? "O mapa das sessões de Forex" : "The Forex session map"))}</h2>
+          <p className="mt-4 max-w-3xl text-base leading-7 text-paper/80">{(native?.intro ?? (pt ? "O câmbio funciona em rede. Quando a atividade desacelera em uma região, outras mesas continuam negociando. Gire o globo ou selecione uma cidade para ver o fuso local, a abertura, o fechamento e exemplos de pares." : "FX trades through a network of desks. As activity slows in one region, others can keep trading. Rotate the globe or select a city to see its local time, session window and example pairs."))}</p>
           <div className="mt-7 grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-            <GlobalCountryGlobe country={country} onCountryChange={setCountry} availableCodes={codes} points={sessions} lang={lang} />
+            <GlobalCountryGlobe country={country} onCountryChange={setCountry} availableCodes={codes} points={shownSessions} lang={lang} />
             <div className="min-w-0 space-y-4">
               <article className="rounded-xl border border-paper/20 bg-white p-5">
                 <h3 className="text-xl font-bold">{selected.name[pt ? 0 : 1]}</h3>
-                <p className="mt-2">{pt ? "Pares para observar: " : "Example pairs: "}<strong>{selected.pairs}</strong></p>
-                <p className="mt-2 text-sm">{now ? pt ? `${activeCount} de 4 sessões dentro da janela padrão agora (horário local).` : `${activeCount} of 4 sessions are within their typical local window now.` : pt ? "Calculando horários locais…" : "Calculating local times…"}</p>
+                <p className="mt-2">{(native?.pairs ?? (pt ? "Pares para observar: " : "Example pairs: "))}<strong>{selected.pairs}</strong></p>
+                <p className="mt-2 text-sm">{native ? (now ? native.now.replace("{n}", String(activeCount)) : native.calculating)
+                  : (now ? pt ? `${activeCount} de 4 sessões dentro da janela padrão agora (horário local).` : `${activeCount} of 4 sessions are within their typical local window now.` : pt ? "Calculando horários locais…" : "Calculating local times…")}</p>
               </article>
-              <ul className="grid gap-3 sm:grid-cols-2" aria-label={pt ? "Horários de cada sessão" : "Hours by session"}>
-                {sessions.map((s, i) => (
+              <ul className="grid gap-3 sm:grid-cols-2" aria-label={(native?.hours ?? (pt ? "Horários de cada sessão" : "Hours by session"))}>
+                {shownSessions.map((s, i) => (
                   <li key={s.code}>
                     <button type="button" aria-pressed={country === s.code} onClick={() => setCountry(s.code)} className="flex min-h-24 w-full flex-col items-start gap-1 rounded-xl border border-paper/20 bg-white p-4 text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold aria-pressed:border-gold">
                       <strong>{s.name[pt ? 0 : 1]}</strong>
-                      <span className="text-sm tabular-nums">{clock(s.open)}:00 – {clock(s.close)}:00 {pt ? "local" : "local time"}</span>
-                      <span className="text-sm tabular-nums">{timing[i] ? `${timing[i]!.time} · ${timing[i]!.active ? (pt ? "Na janela" : "In window") : (pt ? "Fora da janela" : "Outside window")}` : "…"}</span>
+                      <span className="text-sm tabular-nums">{clock(s.open)}:00 – {clock(s.close)}:00 {(native?.local ?? (pt ? "local" : "local time"))}</span>
+                      <span className="text-sm tabular-nums">{timing[i] ? `${timing[i]!.time} · ${timing[i]!.active ? ((native?.inWindow ?? (pt ? "Na janela" : "In window"))) : ((native?.out ?? (pt ? "Fora da janela" : "Outside window")))}` : "…"}</span>
                     </button>
                   </li>
                 ))}
               </ul>
-              <p className="text-sm leading-6 text-paper/80">{pt ? "Horários típicos, com ajuste de horário de verão pelo fuso de cada cidade. O mapa não confirma feriados, pausas da corretora ou disponibilidade de um par. Na sobreposição Londres–Nova York, muitas mesas atuam ao mesmo tempo; isso não garante liquidez ou spread em cada operação." : "Typical windows, adjusted for daylight saving in each city. The map does not verify holidays, broker breaks or a pair's trading status. London and New York overlap, but more active desks do not guarantee liquidity or spreads on a trade."}{" "}<a className="underline" href={marketHoursHref}>{pt ? "Referência: OANDA" : "Source: OANDA"}</a></p>
+              <p className="text-sm leading-6 text-paper/80">{(native?.hint ?? (pt ? "Horários típicos, com ajuste de horário de verão pelo fuso de cada cidade. O mapa não confirma feriados, pausas da corretora ou disponibilidade de um par. Na sobreposição Londres–Nova York, muitas mesas atuam ao mesmo tempo; isso não garante liquidez ou spread em cada operação." : "Typical windows, adjusted for daylight saving in each city. The map does not verify holidays, broker breaks or a pair's trading status. London and New York overlap, but more active desks do not guarantee liquidity or spreads on a trade."))}{" "}{native ? "OANDA" : <a className="underline" href={marketHoursHref}>{pt ? "Referência: OANDA" : "Source: OANDA"}</a>}</p>
             </div>
           </div>
         </div>
       </section>
       <section className="px-4 py-8 md:px-8" aria-labelledby="forex-volume-title">
         <div className="mx-auto grid max-w-7xl gap-5 rounded-2xl border border-paper/20 bg-white p-5 md:grid-cols-[1fr_2fr] md:p-8">
-          <div><h2 id="forex-volume-title" className="font-serif text-3xl">{pt ? "Quanto o Forex movimenta?" : "How much trades in FX?"}</h2><p className="mt-3 text-3xl font-bold">{pt ? "US$ 9,6 trilhões/dia" : "US$9.6 trillion/day"}</p></div>
-          <p className="max-w-3xl leading-7">{pt ? "Média global de abril de 2025, segundo o BIS. O valor é o giro de balcão e inclui spot, swaps, forwards, opções e outros instrumentos de câmbio; não é volume em tempo real nem volume exclusivo do varejo. A mesma pesquisa coloca o dólar em um dos lados de aproximadamente 89% das transações." : "Worldwide April 2025 daily average from the BIS. This is OTC turnover across spot, swaps, forwards, options and other FX instruments, not a live volume figure or a retail-only measure. The US dollar was on one side of roughly 89% of trades."}{" "}<a className="underline" href={bishref}>{pt ? "Ver a pesquisa do BIS" : "See the BIS survey"}</a></p>
+          <div><h2 id="forex-volume-title" className="font-serif text-3xl">{(native?.volume ?? (pt ? "Quanto o Forex movimenta?" : "How much trades in FX?"))}</h2><p className="mt-3 text-3xl font-bold">{(native?.number ?? (pt ? "US$ 9,6 trilhões/dia" : "US$9.6 trillion/day"))}</p></div>
+          <p className="max-w-3xl leading-7">{(native?.context ?? (pt ? "Média global de abril de 2025, segundo o BIS. O valor é o giro de balcão e inclui spot, swaps, forwards, opções e outros instrumentos de câmbio; não é volume em tempo real nem volume exclusivo do varejo. A mesma pesquisa coloca o dólar em um dos lados de aproximadamente 89% das transações." : "Worldwide April 2025 daily average from the BIS. This is OTC turnover across spot, swaps, forwards, options and other FX instruments, not a live volume figure or a retail-only measure. The US dollar was on one side of roughly 89% of trades."))}{" "}{native ? null : <a className="underline" href={bishref}>{pt ? "Ver a pesquisa do BIS" : "See the BIS survey"}</a>}</p>
         </div>
       </section>
       <section id="forex-perguntas" className="scroll-mt-24 px-4 py-12 md:px-8 md:py-16">
         <div className="mx-auto max-w-7xl">
-          <FaqEditorialHeading art="lobo"><h2 className="font-serif text-4xl">{pt ? "Perguntas frequentes sobre Forex" : "Frequently asked questions about Forex"}</h2></FaqEditorialHeading>
+          <FaqEditorialHeading art="lobo"><h2 className="font-serif text-4xl">{(native?.faqTitle ?? (pt ? "Perguntas frequentes sobre Forex" : "Frequently asked questions about Forex"))}</h2></FaqEditorialHeading>
           <div className="mt-5 grid items-start gap-3 lg:grid-cols-2">
-            {faq[lang].map(([question, answer]) => (
+            {(native?.faq ?? faq[pt ? "pt" : "en"]).map(([question, answer]) => (
               <details key={question} className="rounded-xl border border-paper/20 bg-white px-5">
                 <summary className="min-h-12 cursor-pointer py-4 font-bold">{question}</summary>
                 <p className="pb-5 text-sm leading-7 text-paper/85">{answer}</p>

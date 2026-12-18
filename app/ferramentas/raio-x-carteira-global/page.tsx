@@ -1,5 +1,9 @@
 "use client";
 
+import { localeToHtmlLang } from "../../../src/i18n";
+import { verifiedLocalizedPath } from "../../../src/i18n/routing";
+import { portfolioRolloutCopy, portfolioDynamic, portfolioLabels } from "./rolloutCopy";
+
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { FinanceCardMark, FinanceCardScene, type FinanceMark } from "../../../src/components/FinanceCardVisual";
 import { EditorialCardIllustration, type CardIllustration } from "../../../src/components/EditorialCardIllustration";
@@ -723,14 +727,21 @@ const explanationsArt: Record<keyof Copy["cards"], CardIllustration> = {
 
 export default function PortfolioXRayPage() {
   const { locale, t, changeLocale } = useSiteLocale();
-  const copy = copyByLocale[locale] ?? copyByLocale.en;
-  const activeAssets = locale === "hi" ? portfolioXRayHiPack.assetDefinitions : assetDefinitions;
-  const activeCustodyLabels = locale === "hi" ? portfolioXRayHiPack.custodyCategoryLabels : custodyCategoryLabels;
-  const activeRegionNames = locale === "hi" ? portfolioXRayHiPack.regionNames : regionNames;
-  const activeCountries = locale === "hi" ? portfolioXRayHiPack.countries : countries;
+  const rollout = locale === "uk" || locale === "ms" ? locale : null;
+  const native = useMemo(() => rollout ? portfolioRolloutCopy(rollout) : null, [rollout]);
+  const names = useMemo(() => rollout ? new Intl.DisplayNames([rollout === "uk" ? "uk-UA" : "ms-MY"], { type: "region" }) : null, [rollout]);
+  const optionLabel = (value: string) => rollout ? portfolioLabels[rollout][value] ?? value : value;
+  const speak = (pt: string, en: string) => rollout ? portfolioLabels[rollout][pt.trim()] ?? pt : locale === "pt" ? pt : en;
+  const copy: Copy = native?.copy ?? copyByLocale[locale] ?? copyByLocale.en;
+  const localizedAssets = useMemo(() => native ? assetDefinitions.map((a,i)=>({ ...a, label:native.assets[i][0], description:native.assets[i][1] })) : null, [native]);
+  const activeAssets = localizedAssets ?? (locale === "hi" ? portfolioXRayHiPack.assetDefinitions : assetDefinitions);
+  const activeCustodyLabels = native?.custodyCategoryLabels ?? (locale === "hi" ? portfolioXRayHiPack.custodyCategoryLabels : custodyCategoryLabels);
+  const activeRegionNames = native?.regionNames ?? (locale === "hi" ? portfolioXRayHiPack.regionNames : regionNames);
+  const localizedCountries = useMemo(() => native && names ? countries.map(c => ({ ...c, name: c.code === "GL" ? native.global : names.of(c.code) ?? c.name })) : null, [native, names]);
+  const activeCountries = localizedCountries ?? (locale === "hi" ? portfolioXRayHiPack.countries : countries);
   const activeAssetTypeOptions = locale === "hi" ? portfolioXRayHiPack.assetTypeOptions : assetTypeOptions;
   const activeCustodyOptions = locale === "hi" ? portfolioXRayHiPack.custodyOptions : custodyOptions;
-  const hiRuntime = locale === "hi" ? portfolioXRayHiPack.runtime : null;
+  const hiRuntime = rollout ? portfolioDynamic[rollout].runtime : locale === "hi" ? portfolioXRayHiPack.runtime : null;
   const [baseChoice, setBaseChoice] = useState<CurrencyCode | null>(null);
   const [countryChoice, setCountryChoice] = useState<CountryCode | null>(null);
   const [currencyRates, setCurrencyRates] = useState<Partial<Record<CurrencyCode,string>>>({});
@@ -759,8 +770,9 @@ export default function PortfolioXRayPage() {
   const [expandedAssets, setExpandedAssets] = useState<AssetId[]>(["fixedIncome"]);
   const [storageReady, setStorageReady] = useState(false);
 
-  const formigaHref = getFormigaChannelUrl(locale, t.freeChannel.link);
-  const formTools =
+  const formigaHref = rollout ? null : getFormigaChannelUrl(locale, t.freeChannel.link);
+  const servicesHref = rollout ? verifiedLocalizedPath("/servicos", locale) : locale === "pt" ? "/servicos" : `/${locale}/services`;
+  const formTools = rollout ? portfolioDynamic[rollout].form :
     locale === "pt"
       ? {
           expand: "Expandir todas as classes",
@@ -1005,7 +1017,7 @@ export default function PortfolioXRayPage() {
   }));
 
   const assetTypeChartData = assetTypeGroups.slice(0, 6).map(([assetType, value], index) => ({
-    label: assetType,
+    label: optionLabel(assetType),
     value,
     color: colorScale[index % colorScale.length],
   }));
@@ -1034,7 +1046,7 @@ export default function PortfolioXRayPage() {
         : "ring-fall/45";
 
   return (
-    <main className="page-content min-h-screen bg-ink text-paper">
+    <main className="page-content min-h-screen bg-ink text-paper" lang={localeToHtmlLang(locale)}>
       <SiteChrome locale={locale} t={t} onLocaleChange={changeLocale} />
 
       {total > 0 ? (
@@ -1165,35 +1177,35 @@ export default function PortfolioXRayPage() {
             </div>
           </div>
           <fieldset className="mt-8 border border-gold/20 bg-white/[0.04] p-4 md:p-5">
-            <legend className="px-2 font-bold">{locale==="pt"?"Base para o diagnóstico":"Analysis base"}</legend>
+            <legend className="px-2 font-bold">{speak("Base para o diagnóstico", "Analysis base")}</legend>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label={locale==="pt"?"Moeda de referência":"Reporting currency"}>
+              <Field label={speak("Moeda de referência", "Reporting currency")}>
                 <select className="min-h-11 w-full border border-gold/25 bg-ink px-3 py-2 text-paper" value={referenceCurrency} onChange={e=>{setBaseChoice(e.target.value as CurrencyCode);setCurrencyRates({});setDemoRates(false);}}>
                   {currencies.map(c=><option key={c} value={c}>{c}</option>)}
                 </select>
               </Field>
-              <Field label={locale==="pt"?"País de referência para a exposição internacional":"Home country for exposure calculations"}>
+              <Field label={speak("País de referência para a exposição internacional", "Home country for exposure calculations")}>
                 <select className="min-h-11 w-full border border-gold/25 bg-ink px-3 py-2 text-paper" value={homeCountry} onChange={e=>setCountryChoice(e.target.value as CountryCode)}>
                   {activeCountries.filter(c=>c.code!=="GL").map(c=><option key={c.code} value={c.code}>{c.name}</option>)}
                 </select>
               </Field>
             </div>
-            <p className="mt-3 text-sm leading-6 text-paper/80">{locale==="pt"?"Informe cada valor na moeda original. Para calcular o total e a concentração em uma única moeda, use taxas do mesmo dia. As taxas são inseridas manualmente e não são cotações em tempo real.":"Enter each amount in its original currency. Use same-date rates to calculate the total and each share in one reporting currency. Rates are entered manually and are not live quotes."}</p>
+            <p className="mt-3 text-sm leading-6 text-paper/80">{speak("Informe cada valor na moeda original. Para calcular o total e a concentração em uma única moeda, use taxas do mesmo dia. As taxas são inseridas manualmente e não são cotações em tempo real.", "Enter each amount in its original currency. Use same-date rates to calculate the total and each share in one reporting currency. Rates are entered manually and are not live quotes.")}</p>
             {currenciesToConvert.length > 0 && <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-portfolio-fx>
               {currenciesToConvert.map(c=><Field key={c} label={`1 ${c} = ? ${referenceCurrency}`}>
                 <input className="min-h-11 w-full border border-gold/25 bg-ink px-3 py-2 text-paper" type="text" inputMode="decimal" value={currencyRates[c]??""} onChange={e=>{setCurrencyRates(prev=>({...prev,[c]:e.target.value}));}} />
               </Field>)}
             </div>}
-            {demoRates && <p className="mt-3 text-sm text-paper/85">{locale==="pt"?"Os valores e câmbios carregados no exemplo são ilustrativos. Revise as taxas antes de usar seus próprios dados.":"Loaded example amounts and exchange rates are illustrative. Check the rates before using your own data."}</p>}
-            {rateBlock && <p className="mt-3 font-semibold text-paper" role="status">{locale==="pt"?"Complete as taxas positivas para liberar o total e a análise.":"Enter positive exchange rates to calculate the total and analysis."} {conversion.missing.join(", ")}</p>}
+            {demoRates && <p className="mt-3 text-sm text-paper/85">{speak("Os valores e câmbios carregados no exemplo são ilustrativos. Revise as taxas antes de usar seus próprios dados.", "Loaded example amounts and exchange rates are illustrative. Check the rates before using your own data.")}</p>}
+            {rateBlock && <p className="mt-3 font-semibold text-paper" role="status">{speak("Complete as taxas positivas para liberar o total e a análise.", "Enter positive exchange rates to calculate the total and analysis.")} {conversion.missing.join(", ")}</p>}
           </fieldset>
           <div className="mt-8 grid gap-3 md:grid-cols-5">
             {[
-              [locale === "pt" ? "Capital total preenchido" : "Filled capital", totalText],
-              [locale === "pt" ? "Classes preenchidas" : "Filled classes", String(rawInputs.length)],
-              [locale === "pt" ? "Países diferentes" : "Different countries", String(new Set(rawInputs.filter(x=>x.country!=="GL").map(x=>x.country)).size)],
-              [locale === "pt" ? "Moedas diferentes" : "Different currencies", String(new Set(rawInputs.map(x=>x.currency)).size)],
-              [locale === "pt" ? "Instituições diferentes" : "Different institutions", String(new Set(rawInputs.map(x=>x.custody).filter(Boolean)).size)],
+              [speak("Capital total preenchido", "Filled capital"), totalText],
+              [speak("Classes preenchidas", "Filled classes"), String(rawInputs.length)],
+              [speak("Países diferentes", "Different countries"), String(new Set(rawInputs.filter(x=>x.country!=="GL").map(x=>x.country)).size)],
+              [speak("Moedas diferentes", "Different currencies"), String(new Set(rawInputs.map(x=>x.currency)).size)],
+              [speak("Instituições diferentes", "Different institutions"), String(new Set(rawInputs.map(x=>x.custody).filter(Boolean)).size)],
             ].map(([label, value]) => (
               <div key={label} className="border border-gold/14 bg-black/35 p-4">
                 <p className="text-[10px] font-black uppercase tracking-[0.2em] text-paper/52">{label}</p>
@@ -1226,7 +1238,7 @@ export default function PortfolioXRayPage() {
                       </div>
                     </div>
                     <div className="shrink-0 border border-white/10 bg-white/[0.03] px-4 py-3">
-                      <p className="text-[10px] font-black uppercase tracking-[0.2em] text-paper/48">{locale === "pt" ? "Valor total" : "Total value"}</p>
+                      <p className="text-[10px] font-black uppercase tracking-[0.2em] text-paper/48">{speak("Valor total", "Total value")}</p>
                       <p className="mt-1 text-lg font-black text-paper">{formatCurrency(item.value, item.currency, locale)}</p>
                     </div>
                   </button>
@@ -1245,7 +1257,7 @@ export default function PortfolioXRayPage() {
                               updateItem(asset.id, "value", parsePortfolioAmount(rawValue, locale));
                             }}
                             onBlur={() => { if(item.value>0 || !item.valueText.trim()) updateItem(asset.id, "valueText", formatMoneyInput(item.value, item.currency, locale)); }}
-                            placeholder={locale === "pt" ? "Ex.: 1.000,00" : "Ex: 1,000.00"}
+                            placeholder={speak("Ex.: 1.000,00", "Ex: 1,000.00")}
                             className="w-full border border-gold/22 bg-ink px-4 py-3 text-sm font-semibold text-paper outline-none transition placeholder:text-paper/28 focus:border-gold"
                           />
                         </Field>
@@ -1287,12 +1299,12 @@ export default function PortfolioXRayPage() {
                           >
                             {activeAssetTypeOptions[asset.id].map((option) => (
                               <option key={option} value={option}>
-                                {option}
+                                {optionLabel(option)}
                               </option>
                             ))}
                           </select>
                         </Field>
-                        <Field label={locale === "pt" ? "Onde está investido" : "Where it is held"}>
+                        <Field label={speak("Onde está investido", "Where it is held")}>
                           <select
                             value={item.custody}
                             onChange={(event) => updateItem(asset.id, "custody", event.target.value)}
@@ -1300,7 +1312,7 @@ export default function PortfolioXRayPage() {
                           >
                             {activeCustodyOptions[asset.id].map((option) => (
                               <option key={option} value={option}>
-                                {option}
+                                {optionLabel(option)}
                               </option>
                             ))}
                           </select>
@@ -1334,15 +1346,15 @@ export default function PortfolioXRayPage() {
             <ResultCard label={copy.topCountry} value={topCountry ? `${activeCountries.find((country) => country.code === topCountry[0])?.name} · ${formatPercent((topCountry[1] / total) * 100, locale)}` : copy.noData} />
             <ResultCard label={copy.topCurrency} value={topCurrency ? `${topCurrency[0]} · ${formatPercent((topCurrency[1] / total) * 100, locale)}` : copy.noData} />
             <ResultCard label={copy.topSector} value={topAssetType ? `${topAssetType[0]} · ${formatPercent((topAssetType[1] / total) * 100, locale)}` : copy.noData} />
-            <ResultCard label={locale === "pt" ? "Maior concentração por instituição" : "Largest concentration by institution"} value={topCustody ? `${topCustody[0]} · ${formatPercent((topCustody[1] / total) * 100, locale)}` : copy.noData} />
+            <ResultCard label={speak("Maior concentração por instituição", "Largest concentration by institution")} value={topCustody ? `${topCustody[0]} · ${formatPercent((topCustody[1] / total) * 100, locale)}` : copy.noData} />
             <ResultCard label={copy.internationalShare} value={shareText(internationalShare)} />
             <ResultCard label={copy.strongCurrencyShare} value={shareText(strongCurrencyShare)} />
             <ResultCard label={copy.riskAssetsShare} value={shareText(riskAssetShare)} />
-            <ResultCard label={locale === "pt" ? "Percentual em bancos" : "Share in banks"} value={shareText(bankShare)} />
-            <ResultCard label={locale === "pt" ? "Percentual em corretoras" : "Share in brokers"} value={shareText(brokerShare)} />
-            <ResultCard label={locale === "pt" ? "Percentual em exchanges" : "Share in exchanges"} value={shareText(exchangeShare)} />
-            <ResultCard label={locale === "pt" ? "Percentual em corretoras Forex" : "Share in Forex brokers"} value={shareText(forexBrokerShare)} />
-            <ResultCard label={locale === "pt" ? "Percentual em carteira própria" : "Share in self-custody"} value={shareText(selfCustodyShare)} />
+            <ResultCard label={speak("Percentual em bancos", "Share in banks")} value={shareText(bankShare)} />
+            <ResultCard label={speak("Percentual em corretoras", "Share in brokers")} value={shareText(brokerShare)} />
+            <ResultCard label={speak("Percentual em exchanges", "Share in exchanges")} value={shareText(exchangeShare)} />
+            <ResultCard label={speak("Percentual em corretoras Forex", "Share in Forex brokers")} value={shareText(forexBrokerShare)} />
+            <ResultCard label={speak("Percentual em carteira própria", "Share in self-custody")} value={shareText(selfCustodyShare)} />
             <ResultCard label={copy.diversificationLevel} value={total > 0 ? `${diversificationScore}/100` : copy.noData} />
             <ResultCard
               label={copy.varejoClassification}
@@ -1374,11 +1386,9 @@ export default function PortfolioXRayPage() {
             </InstitutionalChartFrame>
             <div className="xl:col-span-2">
               <InstitutionalChartFrame
-                title={locale === "pt" ? "Distribuição por local de custódia" : "Allocation by custody location"}
+                title={speak("Distribuição por local de custódia", "Allocation by custody location")}
                 footer={
-                  locale === "pt"
-                    ? "Mostra onde a carteira está guardada · diversificação em ativos não elimina concentração institucional."
-                    : "Shows where holdings are kept · asset diversification does not remove institutional concentration."
+                  speak("Mostra onde a carteira está guardada · diversificação em ativos não elimina concentração institucional.", "Shows where holdings are kept · asset diversification does not remove institutional concentration.")
                 }
               >
                 <Bars data={custodyChartData} total={total} locale={locale} />
@@ -1439,7 +1449,7 @@ export default function PortfolioXRayPage() {
               >
                 <p className={`text-xs font-black uppercase tracking-[0.24em] ${titleColor}`}>
                   {copy.levelNames[key]}
-                  {active ? (locale === "pt" ? " · sua classificação" : " · your level") : null}
+                  {active ? (speak(" · sua classificação", " · your level")) : null}
                 </p>
                 <p className="mt-4 text-base leading-8 text-paper/72">{copy.levelDescriptions[key]}</p>
               </div>
@@ -1468,7 +1478,7 @@ export default function PortfolioXRayPage() {
               </div>
               <div className="flex items-center justify-between border border-white/10 px-4 py-3 text-sm text-paper/74">
                 <span>{copy.monthlyReview}</span>
-                <span className="font-black text-paper">{locale === "pt" ? "Recomendado" : "Recommended"}</span>
+                <span className="font-black text-paper">{speak("Recomendado", "Recommended")}</span>
               </div>
             </div>
           </div>
@@ -1485,7 +1495,7 @@ export default function PortfolioXRayPage() {
                   ))
                 ) : (
                   <div className="border border-rise/22 bg-rise/[0.06] px-4 py-3 text-sm leading-6 text-paper/76">
-                    {locale === "pt" ? "Nenhum alerta forte de concentração foi identificado com os valores preenchidos." : "No major concentration alert was identified with the values provided."}
+                    {speak("Nenhum alerta forte de concentração foi identificado com os valores preenchidos.", "No major concentration alert was identified with the values provided.")}
                   </div>
                 )}
               </div>
@@ -1512,25 +1522,25 @@ export default function PortfolioXRayPage() {
           <p className="text-xs font-black uppercase tracking-[0.28em] text-gold">{copy.ctaTitle}</p>
           <p className="mt-4 max-w-4xl text-base leading-8 text-paper/68">{copy.ctaText}</p>
           <div className="mt-7 flex flex-col gap-3 md:flex-row">
-            <a
+            {formigaHref && <a
               href={formigaHref}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center bg-rise px-6 py-4 text-sm font-black uppercase tracking-[0.18em] text-ink transition hover:-translate-y-0.5 hover:bg-[#14aa6c]"
             >
               {copy.formigaButton}
-            </a>
-            <a
-              href={locale === "pt" ? "/servicos" : `/${locale}/services`}
+            </a>}
+            {servicesHref && <a
+              href={servicesHref}
               className="inline-flex items-center justify-center border border-gold/30 bg-transparent px-6 py-4 text-sm font-black uppercase tracking-[0.18em] text-paper transition hover:border-gold hover:text-gold"
             >
               {copy.servicesButton}
-            </a>
+            </a>}
           </div>
         </div>
       </section>
 
-      <FreeChannelCTA t={t} />
+      {!rollout && <FreeChannelCTA t={t} />}
       <SupportFooter t={t} locale={locale} onLocaleChange={changeLocale} />
     </main>
   );

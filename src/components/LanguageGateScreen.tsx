@@ -8,7 +8,7 @@ import { LocaleFlagIcon } from "./LocaleFlagIcon";
 import { LANGUAGE_CATALOG, persistLanguageChoice } from "../i18n/languageCatalog";
 import { getLanguageGateBadgeForUi, getLanguageGateCopy } from "../i18n/languageGateCopy";
 import { isRtlLocale, localeToHtmlLang, type SupportedLocale } from "../i18n/locales";
-import { localizedPath } from "../i18n/routing";
+import { localizedPath, verifiedLocalizedPath } from "../i18n/routing";
 import {
   detectLocaleFromNavigator,
   languageGateUiLocale,
@@ -27,6 +27,7 @@ type Props = {
   initial: SuggestedLocaleResult & { uiLocale: SupportedLocale };
   countryLabel: string | null;
   languageName: string;
+  fixedUiLocale?: "uk" | "ms";
 };
 
 function useCountryDisplayName(countryCode: string | null, uiLocale: SupportedLocale): string | null {
@@ -41,14 +42,14 @@ function useCountryDisplayName(countryCode: string | null, uiLocale: SupportedLo
   }, [countryCode, uiLocale]);
 }
 
-export function LanguageGateScreen({ initial, countryLabel, languageName: initialLanguageName }: Props) {
+export function LanguageGateScreen({ initial, countryLabel, languageName: initialLanguageName, fixedUiLocale }: Props) {
   const searchParams = useSearchParams();
   const [hovered, setHovered] = useState<SupportedLocale | null>(null);
 
   const [suggested, setSuggested] = useState(initial.locale);
   const [source, setSource] = useState<SuggestSource>(initial.source);
   const [countryCode, setCountryCode] = useState<string | null>(initial.countryCode);
-  const [uiLocale, setUiLocale] = useState(initial.uiLocale);
+  const [uiLocale, setUiLocale] = useState(fixedUiLocale ?? initial.uiLocale);
   const [languageName, setLanguageName] = useState(initialLanguageName);
 
   useEffect(() => {
@@ -65,7 +66,7 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
           setSuggested(data.locale);
           setSource(data.source);
           setCountryCode(data.countryCode);
-          setUiLocale(data.uiLocale ?? languageGateUiLocale(data.locale, data.source));
+          if (!fixedUiLocale) setUiLocale(data.uiLocale ?? languageGateUiLocale(data.locale, data.source));
           if (data.languageName) setLanguageName(data.languageName);
         }
       } catch {
@@ -74,7 +75,7 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
         if (!initial.countryCode) {
           setSuggested(nav);
           setSource("browser");
-          setUiLocale(languageGateUiLocale(nav, "browser"));
+          if (!fixedUiLocale) setUiLocale(languageGateUiLocale(nav, "browser"));
           const name = LANGUAGE_CATALOG.find((item) => item.locale === nav)?.nativeName;
           if (name) setLanguageName(name);
         }
@@ -85,12 +86,13 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
     return () => {
       cancelled = true;
     };
-  }, [initial.countryCode]);
+  }, [initial.countryCode, fixedUiLocale]);
 
   const localizedCountry = useCountryDisplayName(countryCode, uiLocale);
   const countryForHint = localizedCountry ?? countryLabel;
 
   const copy = getLanguageGateCopy(uiLocale);
+  const translatedLanguageNames = fixedUiLocale ? new Intl.DisplayNames(fixedUiLocale, { type: "language" }) : null;
   const [orderedCatalog, setOrderedCatalog] = useState(LANGUAGE_CATALOG);
 
   useEffect(() => {
@@ -112,9 +114,16 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
 
   function languageDestination(locale: SupportedLocale) {
     const returnTo = searchParams?.get("returnTo");
-    return returnTo && /^\/(?![\/\\])/.test(returnTo) && !returnTo.includes("\\") && !returnTo.startsWith("/idioma")
-      ? returnTo
-      : localizedPath("/", locale);
+    const valid = returnTo && /^\/(?![\/\\])/.test(returnTo) && !returnTo.includes("\\") && !/^\/(?:[a-z]{2,3}\/)?idioma(?:[/?#]|$)/i.test(returnTo);
+    if (fixedUiLocale && valid) {
+      const url = new URL(returnTo, "https://www.varejoinvestidor.com");
+      if (!/^\/(?:[a-z]{2,3}\/)?(?:admin|api|auth|sucesso|cancelado)(?:\/|$)/i.test(url.pathname)) {
+        const localized = verifiedLocalizedPath(url.pathname, locale);
+        if (localized) return localized + url.search + url.hash;
+      }
+      return localizedPath("/", locale);
+    }
+    return valid ? returnTo : localizedPath("/", locale);
   }
 
   function chooseLocale(event: MouseEvent<HTMLAnchorElement>, locale: SupportedLocale) {
@@ -129,7 +138,7 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
   const suggestedEntry = LANGUAGE_CATALOG.find((item) => item.locale === suggested);
 
   return (
-    <main data-language-gate-screen className="language-gate relative flex min-h-screen flex-col overflow-hidden">
+    <main lang={fixedUiLocale} data-language-gate-screen className="language-gate relative flex min-h-screen flex-col overflow-hidden">
       <div className="language-gate-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
       <div className="language-gate-glow pointer-events-none absolute -left-32 top-20 h-96 w-96 rounded-full bg-gold/[0.08] blur-3xl" aria-hidden="true" />
       <div className="language-gate-glow pointer-events-none absolute -right-20 bottom-0 h-[28rem] w-[28rem] rounded-full bg-rise/[0.06] blur-3xl" aria-hidden="true" />
@@ -233,7 +242,7 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
                         ) : null}
                       </span>
                       <span className="language-gate-muted mt-0.5 flex flex-wrap items-center gap-x-2 text-xs leading-5">
-                        <span>{item.englishName}</span>
+                        <span lang={fixedUiLocale}>{translatedLanguageNames?.of(item.locale === "tl" ? "fil" : item.locale) ?? item.englishName}</span>
                         {tier ? (
                           <>
                             <span aria-hidden="true">·</span>

@@ -1,3 +1,4 @@
+import { formationWebsiteRollout } from "../../data/formationWebsiteRollout";
 import Image from "next/image";
 import { FaqEditorialHeading } from "../FaqEditorialArt";
 
@@ -8,10 +9,12 @@ type FaqTrack = {
   levels: readonly (readonly [code: string, title: string, objective: string, progress: number])[];
 };
 
-type FaqLanguage = "pt" | "en" | "es";
+type FaqLanguage = "pt" | "en" | "es" | "uk" | "ms";
 type Question = { q: string; a: string; link?: { title: string; href: string } };
 
 const copy = {
+  uk: formationWebsiteRollout.uk.faq,
+  ms: formationWebsiteRollout.ms.faq,
   pt: {
     title: "Perguntas frequentes",
     intro: "Escolha uma trilha para consultar os temas e objetivos de cada nível, ou abra as dúvidas gerais para entender por onde começar.",
@@ -57,7 +60,7 @@ const copy = {
 } as const;
 
 export function formationFaqLanguage(locale: string): FaqLanguage {
-  return locale === "pt" || locale === "es" ? locale : "en";
+  return locale === "pt" || locale === "es" || locale === "uk" || locale === "ms" ? locale : "en";
 }
 
 export function formationFaqTitle(locale: string) {

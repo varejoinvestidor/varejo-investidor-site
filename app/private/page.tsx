@@ -1,5 +1,8 @@
 "use client";
 
+import { wealthUkMsCopy, type WealthUkMsLocale } from "../../src/data/copy/wealthUkMsCopy";
+import { NativeWealthFaq } from "../../src/components/NativeWealthFaq";
+
 import { motion } from "framer-motion";
 import { AdaptiveEditorialImage } from "../../src/components/AdaptiveEditorialImage";
 import Image from "next/image";
@@ -16,7 +19,7 @@ import { hiPrivateCopy } from "../../src/data/copy/privateCopyHi";
 import { InstitutionBrandGrid } from "../../src/components/institutions/InstitutionBrandGrid";
 import { EditorialCardIllustration, type CardIllustration } from "../../src/components/EditorialCardIllustration";
 import { PrivateFaq } from "../../src/components/private/PrivateFaq";
-import { privateTerms } from "../../src/private/terms";
+import { privateTerms, PRIVATE_MANAGEMENT_FEE, PRIVATE_REFERENCE_RATE, PRIVATE_PERFORMANCE_RATE } from "../../src/private/terms";
 import { privateFaqChrome } from "../../src/private/faq/chrome";
 import { INSTITUTIONAL_CHARACTER_ART } from "../../src/data/institutionalCharacterArt";
 import { isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
@@ -485,10 +488,12 @@ const labelsByLocale: Record<string, PrivateLabels> = {
 };
 
 function usePrivateCopy(locale: string) {
+  if (locale === "uk" || locale === "ms") return wealthUkMsCopy.private[locale] as PrivateCopy;
   return copyByLocale[locale] ?? enCopy;
 }
 
 function usePrivateLabels(locale: string) {
+  if (locale === "uk" || locale === "ms") return wealthUkMsCopy.aux[locale].privateLabels;
   return labelsByLocale[locale] ?? labelsByLocale.en;
 }
 
@@ -507,12 +512,29 @@ function AccentCard({ title, text, art }: { title: string; text: string; art?: C
   );
 }
 
+function localPrivateTerms(locale: WealthUkMsLocale, base: ReturnType<typeof privateTerms>): ReturnType<typeof privateTerms> {
+  const [title, minimum, brazil, international, or, management, annual, performance, excess, custody] = wealthUkMsCopy.aux[locale].terms;
+  const percent = (value: number, digits = 0) => new Intl.NumberFormat(locale === "uk" ? "uk-UA" : "ms-MY", {
+    style: "percent", minimumFractionDigits: digits, maximumFractionDigits: digits,
+  }).format(value / 100);
+  const summary = brazil + ": " + base.minimums[0][1] + " " + or + " " + international + ": " + base.minimums[1][1];
+  return { title, minimum, summary, custody, or, minimumSummary: minimum + ": " + summary,
+    minimums: [[brazil, base.minimums[0][1]], [international, base.minimums[1][1]]],
+    fees: [
+      [management, annual.replace("{n}", percent(PRIVATE_MANAGEMENT_FEE, 2)), ""],
+      [performance, percent(PRIVATE_PERFORMANCE_RATE), excess.replace("{n}", percent(PRIVATE_REFERENCE_RATE))],
+    ],
+  };
+}
+
 export default function PrivatePage() {
   const { locale, t, changeLocale } = useSiteLocale();
   const copy = usePrivateCopy(locale);
+  const localePack: WealthUkMsLocale | null = locale === "uk" || locale === "ms" ? locale : null;
   const labels = usePrivateLabels(locale);
   const isRtl = isRtlLocale(locale);
-  const terms = privateTerms(locale);
+  const existingTerms = privateTerms(locale);
+  const terms = localePack ? localPrivateTerms(localePack, existingTerms) : existingTerms;
   const minimumCard: [string, string] = [terms.minimum, terms.summary];
 
   return (
@@ -535,9 +557,9 @@ export default function PrivatePage() {
             </motion.p>
             <motion.div variants={fadeUp} className="mt-9">
               <a
-                href={PRIVATE_CONTACT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={localePack ? "#private-local-faq" : PRIVATE_CONTACT_URL}
+                target={localePack ? undefined : "_blank"}
+                rel={localePack ? undefined : "noopener noreferrer"}
                 onClick={() => trackVarejoClick("private_analysis_click", { locale })}
                 className="premium-button-gold inline-flex w-full items-center justify-center border border-gold bg-gold px-7 py-4 text-center text-xs font-black uppercase tracking-[0.18em] text-ink transition hover:-translate-y-0.5 sm:w-auto"
               >
@@ -644,8 +666,8 @@ export default function PrivatePage() {
 
           <EditorialCardIllustration name="institutions" />
           <div className="mt-8"><InstitutionBrandGrid locale={locale} /></div>
-          <p className="mt-8 max-w-4xl text-xs leading-6 text-paper/[0.48]">{privateFaqChrome(locale).institutionNote}</p>
-          <p className="mt-2 max-w-4xl text-xs leading-6 text-paper/[0.62]"><a className="underline underline-offset-2" href="https://www.ubs.com/global/en/media/display-page-ndp/en-20240531-pbm.html" target="_blank" rel="noopener noreferrer">{locale === "pt" ? "Credit Suisse: marca histórica, incorporada ao UBS em 2024." : locale === "es" ? "Credit Suisse: marca histórica, integrada en UBS en 2024." : "Credit Suisse is a legacy brand; Credit Suisse AG merged into UBS AG in 2024."}</a></p>
+          <p className="mt-8 max-w-4xl text-xs leading-6 text-paper/[0.48]">{localePack === "uk" ? "Наведені установи — приклади фінансових платформ, які можуть входити до структури капіталу залежно від доступності, критеріїв участі та відповідних умов. Їхня згадка не означає комерційного партнерства, представництва чи схвалення." : localePack === "ms" ? "Institusi yang dipaparkan ialah contoh platform kewangan yang boleh menjadi sebahagian daripada struktur kekayaan, tertakluk pada ketersediaan, kelayakan dan syarat yang berkenaan. Paparan tidak semestinya bermaksud perkongsian komersial, perwakilan atau sokongan rasmi." : privateFaqChrome(locale).institutionNote}</p>
+          <p className="mt-2 max-w-4xl text-xs leading-6 text-paper/[0.62]"><a className="underline underline-offset-2" href="https://www.ubs.com/global/en/media/display-page-ndp/en-20240531-pbm.html" target="_blank" rel="noopener noreferrer">{localePack ? wealthUkMsCopy.aux[localePack].creditSuisse : locale === "pt" ? "Credit Suisse: marca histórica, incorporada ao UBS em 2024." : locale === "es" ? "Credit Suisse: marca histórica, integrada en UBS en 2024." : "Credit Suisse is a legacy brand; Credit Suisse AG merged into UBS AG in 2024."}</a></p>
         </motion.div>
       </section>
 
@@ -749,7 +771,7 @@ export default function PrivatePage() {
         </div>
       </section>
 
-      <PrivateFaq locale={locale} contactUrl={PRIVATE_CONTACT_URL} />
+      {localePack ? <NativeWealthFaq locale={localePack} product="private" /> : <PrivateFaq locale={locale} contactUrl={PRIVATE_CONTACT_URL} />}
 
       <section className="relative overflow-hidden bg-ink px-5 py-16 text-center md:px-8 md:py-24 lg:px-12 xl:px-16">
         <div className="absolute left-1/2 top-0 h-80 w-80 -translate-x-1/2 rounded-full bg-gold/[0.1] blur-3xl" />
@@ -763,9 +785,9 @@ export default function PrivatePage() {
           </p>
           <div className="mt-9 flex justify-center">
             <a
-              href={PRIVATE_CONTACT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={localePack ? "#private-local-faq" : PRIVATE_CONTACT_URL}
+              target={localePack ? undefined : "_blank"}
+              rel={localePack ? undefined : "noopener noreferrer"}
               onClick={() => trackVarejoClick("private_final_analysis_click", { locale })}
               className="premium-button-gold inline-flex w-full max-w-md items-center justify-center border border-gold bg-gold px-7 py-4 text-center text-xs font-black uppercase tracking-[0.18em] text-ink transition hover:-translate-y-0.5 sm:w-auto"
             >

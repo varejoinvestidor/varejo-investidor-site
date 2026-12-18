@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import styles from "./IchimokuScenes.module.css";
 
-type Language = "pt" | "en";
+import type { IchimokuLang as Language } from "../../data/ichimokuRolloutUi";
 type Tone = "buy" | "sell" | "neutral";
 type Scenario = { tone: Tone; label: string; title: string; text: string; prices: number[]; cloud: number[] };
 type Module = { title: string; intro: string; options: Scenario[] };
@@ -57,6 +57,134 @@ const copy: Record<Language, { heading: string; lead: string; scenario: string; 
         ["neutral", "False breakout", "Price breaks out and returns", "The move beyond the edge is short-lived and candles return into the cloud. Chikou meets the historical candles, leaving the setup unconfirmed."],
       ] },
     ],
+  },
+  uk: {
+    "heading": "Ichimoku на практиці: сценарії в 3D",
+    "lead": "Перемикайте сценарії, щоб зіставити ціну, хмару й Chikou на одній схемі.",
+    "scenario": "Сценарій у 3D",
+    "choose": "Оберіть сценарій",
+    "fictitious": "Навчальна схема, а не шкала часу чи реальні котирування.",
+    "price": "Цінові свічки",
+    "chikou": "Chikou (закриття зі зсувом назад)",
+    "cloud": {
+      "buy": "Червона хмара · купівля",
+      "sell": "Синя хмара · продаж",
+      "neutral": "Нейтральна хмара · консолідація"
+    },
+    "modules": [
+      {
+        "title": "01. Де ціна?",
+        "intro": "Положення свічок допомагає відрізнити тренд від невизначеності.",
+        "options": [
+          [
+            "buy",
+            "Купівля",
+            "Ціна вище хмари",
+            "Ціна й Chikou вищі за відповідні орієнтири. Це підтримує висхідне прочитання, але колір хмари не є наказом."
+          ],
+          [
+            "sell",
+            "Продаж",
+            "Ціна нижче хмари",
+            "Свічки під синьою хмарою, а Chikou нижче свічок історичної ділянки. Це тиск продавців, а не сигнал для негайного продажу."
+          ],
+          [
+            "neutral",
+            "Консолідація",
+            "Ціна в хмарі",
+            "Свічки й Chikou перекривають свої орієнтири. Невеликий розрив ускладнює прочитання й підвищує ризик суперечливих сигналів."
+          ]
+        ]
+      },
+      {
+        "title": "02. Що стається після пробою?",
+        "intro": "Рух після пробою може підтримати або послабити гіпотезу.",
+        "options": [
+          [
+            "buy",
+            "Повторний тест після зростання",
+            "Ціна повертається до верхньої межі",
+            "Ціна наближається до червоної хмари, але не закріплюється в ній. Наступні свічки відновлюються й підтримують гіпотезу підтримки, не гарантуючи її."
+          ],
+          [
+            "sell",
+            "Повторний тест після падіння",
+            "Ціна тестує ділянку знизу",
+            "Відскок наближається до нижньої межі синьої хмари та слабшає. Приклад ілюструє опір, а не точку входу."
+          ],
+          [
+            "neutral",
+            "Хибний пробій",
+            "Ціна виходить і повертається",
+            "Ціна ненадовго виходить за межу, а потім свічки повертаються в хмару. Chikou зустрічає історичні свічки, і підтвердження немає."
+          ]
+        ]
+      }
+    ]
+  },
+  ms: {
+    "heading": "Ichimoku dalam amalan: senario 3D",
+    "lead": "Tukar senario untuk membandingkan harga, awan dan Chikou pada rajah yang sama.",
+    "scenario": "Senario 3D",
+    "choose": "Pilih senario",
+    "fictitious": "Rajah pendidikan, bukan skala masa atau sebut harga sebenar.",
+    "price": "Batang lilin harga",
+    "chikou": "Chikou (harga penutup dianjak ke belakang)",
+    "cloud": {
+      "buy": "Awan merah · belian",
+      "sell": "Awan biru · jualan",
+      "neutral": "Awan neutral · pengukuhan harga"
+    },
+    "modules": [
+      {
+        "title": "01. Di manakah harga?",
+        "intro": "Kedudukan batang lilin membantu membezakan trend daripada keadaan tidak menentu.",
+        "options": [
+          [
+            "buy",
+            "Belian",
+            "Harga di atas awan",
+            "Harga dan Chikou berada di atas rujukan masing-masing. Ini menyokong bacaan kenaikan, tetapi warna awan bukan arahan dagangan."
+          ],
+          [
+            "sell",
+            "Jualan",
+            "Harga di bawah awan",
+            "Batang lilin berada di bawah awan biru, dan Chikou di bawah batang lilin lampau pada kedudukannya. Ini menunjukkan tekanan jualan, bukan arahan jual serta-merta."
+          ],
+          [
+            "neutral",
+            "Pengukuhan harga",
+            "Harga di dalam awan",
+            "Batang lilin dan Chikou bertindih dengan rujukan masing-masing. Keadaan itu lebih sukar dibaca dan boleh memberikan isyarat bercanggah."
+          ]
+        ]
+      },
+      {
+        "title": "02. Apa berlaku selepas penembusan?",
+        "intro": "Pergerakan selepas penembusan awal boleh menyokong atau melemahkan hipotesis.",
+        "options": [
+          [
+            "buy",
+            "Ujian semula selepas kenaikan",
+            "Harga kembali ke sempadan atas",
+            "Harga menghampiri awan merah tanpa kekal di dalamnya. Batang lilin seterusnya pulih, menyokong hipotesis sokongan tanpa membuktikannya."
+          ],
+          [
+            "sell",
+            "Ujian semula selepas penurunan",
+            "Harga menguji kawasan dari bawah",
+            "Lantunan menghampiri sempadan bawah awan biru lalu lemah. Contoh ini menggambarkan rintangan tanpa mencadangkan aras masuk."
+          ],
+          [
+            "neutral",
+            "Penembusan palsu",
+            "Harga menembusi lalu kembali",
+            "Penembusan berakhir dengan cepat dan batang lilin kembali ke awan. Chikou bertemu batang lilin lampau, jadi hipotesis tidak disahkan."
+          ]
+        ]
+      }
+    ]
   },
 };
 

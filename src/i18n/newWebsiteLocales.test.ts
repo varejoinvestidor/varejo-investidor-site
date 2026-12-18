@@ -23,7 +23,7 @@ test("UK and MS have native LTR home and article catalog without aliases to Russ
 
 test("limited locales don't claim unavailable content and keep existing locale links stable", () => {
   for (const locale of ["uk", "ms"]) {
-    assert.equal(localizedPath("/sinais", locale), "/en/sinais");
+    assert.equal(localizedPath("/untranslated-page", locale), "/en/untranslated-page");
     assert.equal(localizedPath("/mercados", locale), "/en/mercados");
   }
   assert.equal(localizedPath("/sinais", "pt"), "/sinais");

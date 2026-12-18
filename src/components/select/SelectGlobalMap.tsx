@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type PointerEvent } from "react";
 import { buildGlobeModel } from "./selectGlobeMath";
 import { SELECT_GLOBE_VIEW, SELECT_MAP_HUB_LONLAT, flowsTouchingHub, type SelectMapHubId } from "./selectMapData";
+import { wealthUkMsCopy } from "../../data/copy/wealthUkMsCopy";
 import styles from "./SelectGlobalMap.module.css";
 
 export type SelectGlobalMapCopy = {
@@ -68,7 +69,7 @@ export function SelectGlobalMap({ copy, locale = "pt" }: { copy: SelectGlobalMap
   const model = useMemo(() => buildGlobeModel(rotation), [rotation]);
   const pins = useMemo(() => placeHubPins(model.hubs, activeHub), [model.hubs, activeHub]);
   const activeFlows = useMemo(() => activeHub ? new Set(flowsTouchingHub(activeHub)) : null, [activeHub]);
-  const hints = locale === "es"
+  const hints = locale === "uk" || locale === "ms" ? wealthUkMsCopy.aux[locale].map : locale === "es"
     ? { label: "Globo interactivo de exposición global", guide: "Arrastra para girar · Elige una región para centrarla", regions: "Regiones del globo", reset: "Restablecer vista" }
     : locale === "pt"
       ? { label: "Globo interativo de exposição global", guide: "Arraste para girar · Selecione uma região para centralizar", regions: "Regiões do globo", reset: "Restaurar vista" }

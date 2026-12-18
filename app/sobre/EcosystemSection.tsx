@@ -2,12 +2,14 @@ import { withEstablishedLocaleCopy, type EstablishedLocale } from "../../src/i18
 import Link from "next/link";
 import { EditorialCardIllustration } from "../../src/components/EditorialCardIllustration";
 import { eliteReportPaths } from "../../src/data/eliteReportPaths";
-import { isSupportedLocale, type SupportedLocale } from "../../src/i18n/locales";
-import { localizedPath } from "../../src/i18n/routing";
+import { isLimitedWebsiteLocale, isSupportedLocale, type SupportedLocale } from "../../src/i18n/locales";
+import { localizedPath, verifiedLocalizedPath } from "../../src/i18n/routing";
 import { pt, type AboutEcosystemCopy } from "./ecosystem-copy";
 import { eu } from "./ecosystem-eu";
 import { asia } from "./ecosystem-asia";
 import { other } from "./ecosystem-other";
+import nativeAbout from "../../src/data/aboutRollout.json";
+
 
 const copy: Record<SupportedLocale, AboutEcosystemCopy> = withEstablishedLocaleCopy({ pt, ...eu, ...asia, ...other } satisfies Record<EstablishedLocale, AboutEcosystemCopy>);
 const cards = [
@@ -19,7 +21,8 @@ const cards = [
 
 export function EcosystemSection({ locale }: { locale: string }) {
   const language = isSupportedLocale(locale) ? locale : "pt";
-  const t = copy[language];
+  const rolloutLocale = isLimitedWebsiteLocale(language) ? language : null;
+  const t = rolloutLocale ? nativeAbout[rolloutLocale].ecosystem : copy[language];
   return (
     <section id="ecossistema" aria-labelledby="ecossistema-title" className="border-y border-ink/[0.08] bg-paper px-5 py-16 md:px-8 md:py-24">
       <div className="mx-auto max-w-7xl">
@@ -30,12 +33,13 @@ export function EcosystemSection({ locale }: { locale: string }) {
         <ol className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {cards.map(({ href, art }, i) => {
             const [title, body, link] = t.steps[i];
+            const destination = verifiedLocalizedPath(href, language);
             return (
               <li key={href} className="terminal-module flex min-w-0 flex-col border border-ink/[0.1] bg-white p-5 shadow-fine">
                 <EditorialCardIllustration name={art} compact />
                 <h3 className="text-balance font-serif text-3xl leading-[1.05]">{title}</h3>
                 <p className="mb-5 mt-3 leading-7 text-ink/[0.74]">{body}</p>
-                <Link href={localizedPath(href, language)} className="mt-auto w-fit py-2 font-semibold text-ink underline decoration-gold underline-offset-4">{link}</Link>
+                {destination ? <Link href={destination} className="mt-auto w-fit py-2 font-semibold text-ink underline decoration-gold underline-offset-4">{link}</Link> : null}
               </li>
             );
           })}
@@ -47,14 +51,14 @@ export function EcosystemSection({ locale }: { locale: string }) {
           </article>
           <article className="min-w-0 border border-ink/[0.1] p-5 md:p-7">
             <h3 className="font-serif text-2xl leading-tight">
-              <Link href={eliteReportPaths[language]} className="text-ink underline decoration-gold underline-offset-4">{t.proofTitle}</Link>
+              {rolloutLocale ? t.proofTitle : <Link href={eliteReportPaths[language]} className="text-ink underline decoration-gold underline-offset-4">{t.proofTitle}</Link>}
             </h3>
             <p className="mt-3 leading-7 text-ink/[0.74]">{t.proof}</p>
           </article>
           <article className="min-w-0 border border-gold/[0.35] p-5 md:p-7">
             <h3 className="font-serif text-2xl leading-tight">{t.accessTitle}</h3>
             <p className="mt-3 leading-7 text-ink/[0.74]">{t.access}</p>
-            <Link href={localizedPath("/canais-whatsapp", language)} className="mt-3 inline-block py-2 font-semibold text-ink underline decoration-gold underline-offset-4">{t.accessCta}</Link>
+            {rolloutLocale ? <a href="#about-channels" className="mt-3 inline-block py-2 font-semibold text-ink underline decoration-gold underline-offset-4">{t.accessCta}</a> : <Link href={localizedPath("/canais-whatsapp", language)} className="mt-3 inline-block py-2 font-semibold text-ink underline decoration-gold underline-offset-4">{t.accessCta}</Link>}
           </article>
         </div>
       </div>

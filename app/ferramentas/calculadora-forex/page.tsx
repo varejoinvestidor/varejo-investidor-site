@@ -15,6 +15,8 @@ import { ForexBrokerBannerWide } from "../../../src/components/ForexBrokerBanner
 import { fxproButtonLabels, fxproLinks } from "../../../src/data/fxproLinks";
 import { forexCalculatorCopyHi } from "../../../src/data/forexCalculatorCopyHi";
 import type { Locale } from "../../../src/i18n";
+import { verifiedLocalizedPath } from "../../../src/i18n/routing";
+import { forexLocalizedCopy, forexRuntime, forexDetails } from "./rolloutCopy";
 
 type Currency =
   | "USD"
@@ -123,7 +125,9 @@ const currencySymbols: Record<Currency, string> = {
   BDT: "BDT",
 };
 
-const localeMap: Record<Locale, string> = {
+const localeMap: Partial<Record<Locale, string>> = {
+  uk: "uk-UA",
+  ms: "ms-MY",
   pt: "pt-BR",
   en: "en-US",
   es: "es-ES",
@@ -141,7 +145,7 @@ const localeMap: Record<Locale, string> = {
   ko: "ko-KR",
 };
 
-const defaultCurrencyByLocale: Record<Locale, Currency> = {
+const defaultCurrencyByLocale: Partial<Record<Locale, Currency>> = {
   pt: "BRL",
   en: "USD",
   es: "USD",
@@ -464,7 +468,12 @@ function resultTone(level: RiskLevel) {
 
 export default function ForexCalculatorPage() {
   const { locale, t, changeLocale } = useSiteLocale();
-  const copy = copyByLocale[locale] ?? enCopy;
+  const rollout = locale === "uk" || locale === "ms" ? locale : null;
+  const copy = rollout ? forexLocalizedCopy(rollout) : copyByLocale[locale] ?? enCopy;
+  const ui = (text: string) => rollout ? forexRuntime[rollout][text] ?? forexDetails[rollout][text] ?? text : text;
+  const compoundPath = rollout ? verifiedLocalizedPath("/ferramentas/calculadora-juros-compostos", locale) : "/ferramentas/calculadora-juros-compostos";
+  const pipWord = rollout === "uk" ? "пунктів" : rollout === "ms" ? "pip" : "pips";
+  const signLink = rollout ? verifiedLocalizedPath("/sinais", locale) : signalsPath[locale] ?? "/sinais";
   const [capital, setCapital] = useState(1000);
   const [capitalDraft, setCapitalDraft] = useState("1000");
   const [lot, setLot] = useState(0.1);
@@ -568,8 +577,8 @@ export default function ForexCalculatorPage() {
     { art: "balance" as const, label: copy.results.riskPercent, value: `${formatNumber(calculations.operationRiskPercent, locale)}%` },
     { art: "capital" as const, label: copy.results.resultBase, value: formatMoney(calculations.resultBase, accountCurrency, locale) },
     { art: "growth" as const, label: copy.results.impact, value: `${formatNumber(calculations.impactBase, locale)}%` },
-    { art: "growth" as const, label: copy.results.pipsToDouble, value: `${formatNumber(calculations.pipsToDouble, locale, 0)} pips` },
-    { art: "risk" as const, label: copy.results.pipsToZero, value: `${formatNumber(calculations.pipsToZero, locale, 0)} pips` },
+    { art: "growth" as const, label: copy.results.pipsToDouble, value: `${formatNumber(calculations.pipsToDouble, locale, 0)} ${pipWord}` },
+    { art: "risk" as const, label: copy.results.pipsToZero, value: `${formatNumber(calculations.pipsToZero, locale, 0)} ${pipWord}` },
     { art: "lots" as const, label: copy.results.wrongToZero, value: formatNumber(calculations.wrongTradesToZero, locale, 1) },
     { art: "risk" as const, label: copy.results.wrongToDrawdown, value: formatNumber(calculations.wrongTradesToDrawdown, locale, 1) },
   ];
@@ -590,7 +599,7 @@ export default function ForexCalculatorPage() {
   });
 
   return (
-    <main className="bg-ink text-paper">
+    <main className="bg-ink text-paper" lang={copy.lang}>
       <SiteChrome locale={locale} t={t} onLocaleChange={changeLocale} />
 
       <section className="relative overflow-hidden px-5 pb-14 pt-32 md:px-8 md:pb-20 md:pt-40">
@@ -605,20 +614,20 @@ export default function ForexCalculatorPage() {
             <p className="mt-6 max-w-2xl text-lg leading-8 text-paper/72">{copy.h2}</p>
             <p className="mt-5 max-w-2xl text-sm leading-7 text-paper/55">{copy.intro}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a
+              {!rollout && <a
                 href={t.freeChannel.link}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex justify-center border border-rise bg-rise px-6 py-4 text-xs font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5 hover:shadow-[0_0_28px_rgba(0,194,110,0.2)]"
               >
                 {copy.freeButton}
-              </a>
-              <a
-                href={signalsPath[locale] ?? "/sinais"}
+              </a>}
+              {signLink && <a
+                href={signLink}
                 className="inline-flex justify-center border border-gold/45 bg-gold px-6 py-4 text-xs font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5 hover:bg-[#d4a858]"
               >
                 {copy.signalsButton}
-              </a>
+              </a>}
             </div>
           </motion.div>
           <FinanceCardScene scene="forex" />
@@ -628,12 +637,8 @@ export default function ForexCalculatorPage() {
       <section className="px-5 py-12 md:px-8">
         <div className="mx-auto max-w-7xl">
           <p className="text-xs font-black uppercase tracking-[0.3em] text-gold">Forex</p>
-          <h2 className="mt-4 font-serif text-4xl tracking-[-0.05em] text-paper md:text-5xl">
-            Antes de abrir uma operação, entenda o Forex.
-          </h2>
-          <p className="mt-5 max-w-4xl text-sm leading-7 text-paper/62">
-            No Forex, o resultado de uma operação depende principalmente de três fatores: o capital que você tem na corretora, o lote que escolhe e a quantidade de pips que o mercado se movimenta. Quanto maior o lote, maior será o ganho em cada movimento favorável, mas também maior será a perda em cada movimento contra a operação.
-          </p>
+          <h2 className="mt-4 font-serif text-4xl tracking-[-0.05em] text-paper md:text-5xl">{ui("Antes de abrir uma operação, entenda o Forex.")}</h2>
+          <p className="mt-5 max-w-4xl text-sm leading-7 text-paper/62">{ui("No Forex, o resultado de uma operação depende principalmente de três fatores: o capital que você tem na corretora, o lote que escolhe e a quantidade de pips que o mercado se movimenta. Quanto maior o lote, maior será o ganho em cada movimento favorável, mas também maior será a perda em cada movimento contra a operação.")}</p>
         </div>
         <div className="mx-auto mt-8 grid max-w-7xl gap-5 lg:grid-cols-3">
           {copy.cards.map((card, index) => (
@@ -652,12 +657,10 @@ export default function ForexCalculatorPage() {
 
       <section className="px-5 py-12 md:px-8">
         <div className="mx-auto max-w-7xl border border-gold/18 bg-paper/[0.03] p-6 md:p-8">
-          <h2 className="font-serif text-4xl tracking-[-0.05em] text-paper">Fluxo do risco no Forex</h2>
-          <p className="mt-4 max-w-4xl text-sm leading-7 text-paper/62">
-            Esse fluxo mostra por que o lote não pode ser escolhido apenas pelo possível lucro. O mesmo lote pode ser moderado para uma conta grande e agressivo para uma conta pequena.
-          </p>
+          <h2 className="font-serif text-4xl tracking-[-0.05em] text-paper">{ui("Fluxo do risco no Forex")}</h2>
+          <p className="mt-4 max-w-4xl text-sm leading-7 text-paper/62">{ui("Esse fluxo mostra por que o lote não pode ser escolhido apenas pelo possível lucro. O mesmo lote pode ser moderado para uma conta grande e agressivo para uma conta pequena.")}</p>
           <ol className="mt-8 grid list-none gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7" data-forex-risk-flow>
-            {["Capital depositado", "Lote escolhido", "Valor por pip", "Stop loss", "Risco financeiro", "Resultado possível", "Sobrevivência da conta"].map((item, index) => (
+            {[ui("Capital depositado"), ui("Lote escolhido"), ui("Valor por pip"), ui("Stop loss"), ui("Risco financeiro"), ui("Resultado possível"), ui("Sobrevivência da conta")].map((item, index) => (
               <li key={item} className="relative flex min-w-0 items-center gap-3 rounded-md border border-gold/20 bg-paper/[0.04] p-3 xl:flex-col xl:items-start">
                 <FinanceCardMark kind={(["capital", "lots", "pips", "risk", "balance", "growth", "risk"] as const)[index]} className="!size-9 [&>svg]:size-6" />
                 <div className="min-w-0">
@@ -672,21 +675,17 @@ export default function ForexCalculatorPage() {
 
       <section className="px-5 py-12 md:px-8">
         <div className="mx-auto max-w-7xl border border-gold/22 bg-gold/[0.055] p-6 md:p-8">
-          <p className="text-xs font-black uppercase tracking-[0.3em] text-gold">Recomendação Varejo Investidor</p>
+          <p className="text-xs font-black uppercase tracking-[0.3em] text-gold">{ui("Recomendação Varejo Investidor")}</p>
           <div className="mt-5 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
             <div>
-              <h2 className="font-serif text-4xl tracking-[-0.05em] text-paper md:text-5xl">Base padrão de comparação</h2>
-              <p className="mt-4 max-w-4xl text-sm leading-7 text-paper/68">
-                Para facilitar a leitura do risco, usamos 100 pips como base padrão de cálculo. Assim, o investidor consegue comparar diferentes lotes e entender rapidamente quanto cada movimento pode representar na conta.
-              </p>
-              <p className="mt-3 max-w-4xl text-sm leading-7 text-paper/52">
-                A base de 100 pips não é promessa de ganho nem indicação fixa de stop. É apenas uma referência educacional para comparar lote, risco e impacto financeiro.
-              </p>
+              <h2 className="font-serif text-4xl tracking-[-0.05em] text-paper md:text-5xl">{ui("Base padrão de comparação")}</h2>
+              <p className="mt-4 max-w-4xl text-sm leading-7 text-paper/68">{ui("Para facilitar a leitura do risco, usamos 100 pips como base padrão de cálculo. Assim, o investidor consegue comparar diferentes lotes e entender rapidamente quanto cada movimento pode representar na conta.")}</p>
+              <p className="mt-3 max-w-4xl text-sm leading-7 text-paper/52">{ui("A base de 100 pips não é promessa de ganho nem indicação fixa de stop. É apenas uma referência educacional para comparar lote, risco e impacto financeiro.")}</p>
             </div>
             <div className="rounded-md border border-gold/45 bg-paper/[0.045] px-7 py-6 text-center">
               <FinanceCardMark kind="pips" className="mx-auto mb-3" />
-              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-paper/56">Base padrão</p>
-              <p className="mt-2 text-4xl font-black text-gold">100 pips</p>
+              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-paper/56">{ui("Base padrão")}</p>
+              <p className="mt-2 text-4xl font-black text-gold">{ui("100 pips")}</p>
             </div>
           </div>
         </div>
@@ -698,7 +697,7 @@ export default function ForexCalculatorPage() {
             <div className="flex flex-wrap items-center justify-between gap-3" data-forex-calculator-header>
               <div className="flex min-w-0 items-center gap-3">
                 <FinanceCardMark kind="risk" />
-                <p className="text-xs font-black uppercase tracking-[0.13em] text-gold">Calcule o risco da sua operação</p>
+                <p className="text-xs font-black uppercase tracking-[0.13em] text-gold">{ui("Calcule o risco da sua operação")}</p>
               </div>
               <CurrencyPairMark pair={pair} />
             </div>
@@ -726,16 +725,16 @@ export default function ForexCalculatorPage() {
                   ))}
                 </select>
               </Field>
-              <Field label={locale === "pt" ? "Par de moedas" : "Currency pair"} help={`1 pip = ${forexPairs[pair].pip} ${quote}`}>
+              <Field label={locale === "pt" || rollout ? ui("Par de moedas") : "Currency pair"} help={`1 ${rollout === "uk" ? "пункт" : "pip"} = ${forexPairs[pair].pip} ${quote}`}>
                 <select value={pair} onChange={event => { setPair(event.target.value as ForexPair); setQuoteRate(0); }} className="w-full border border-gold/20 bg-ink px-4 py-3 text-sm font-bold text-paper">
                   {Object.keys(forexPairs).map(item => <option key={item} value={item}>{item}</option>)}
                 </select>
               </Field>
-              <Field label={locale === "pt" ? "Unidades por lote" : "Units per lot"} help={locale === "pt" ? "Confira o tamanho de contrato na corretora. Apenas pares Forex; não se aplica a ouro, índices, petróleo ou cripto." : "Check the contract size with your broker. FX pairs only; this does not apply to gold, indices, oil or crypto."}>
+              <Field label={locale === "pt" || rollout ? ui("Unidades por lote") : "Units per lot"} help={locale === "pt" || rollout ? ui("Confira o tamanho de contrato na corretora. Apenas pares Forex; não se aplica a ouro, índices, petróleo ou cripto.") : "Check the contract size with your broker. FX pairs only; this does not apply to gold, indices, oil or crypto."}>
                 <NumberInput value={units} min={1} onChange={setUnits} />
               </Field>
               {quote !== accountCurrency && (
-                <Field label={`${quote} → ${accountCurrency}`} help={locale === "pt" ? `Informe quantas unidades de ${accountCurrency} equivalem a 1 ${quote}. Se tiver a taxa inversa, divida 1 por ela. Sem cotação automática.` : `Enter ${accountCurrency} per 1 ${quote}. If your rate is reversed, take its reciprocal. No live rate is applied.`}>
+                <Field label={`${quote} → ${accountCurrency}`} help={rollout === "uk" ? `Укажіть кількість одиниць ${accountCurrency} за 1 ${quote}. Для зворотного курсу поділіть 1 на його значення. Автоматичного курсу немає.` : rollout === "ms" ? `Masukkan jumlah ${accountCurrency} bagi 1 ${quote}. Jika kadar anda songsang, bahagikan 1 dengan kadar itu. Tiada kadar langsung digunakan.` : locale === "pt" ? `Informe quantas unidades de ${accountCurrency} equivalem a 1 ${quote}. Se tiver a taxa inversa, divida 1 por ela. Sem cotação automática.` : `Enter ${accountCurrency} per 1 ${quote}. If your rate is reversed, take its reciprocal. No live rate is applied.`}>
                   <NumberInput value={quoteRate} min={0} step={0.00000001} onChange={setQuoteRate} />
                 </Field>
               )}
@@ -743,6 +742,7 @@ export default function ForexCalculatorPage() {
                 <div className="flex gap-2">
                   <button
                     type="button"
+                    aria-label={rollout === "uk" ? "Зменшити лот" : rollout === "ms" ? "Kurangkan saiz lot" : "Diminuir lote"}
                     onClick={() => setLot((current) => Math.max(0.01, Number((current - 0.01).toFixed(2))))}
                     className="h-12 w-12 border border-gold/25 bg-ink text-xl font-black text-gold"
                   >
@@ -751,6 +751,7 @@ export default function ForexCalculatorPage() {
                   <NumberInput value={lot} step={0.01} min={0.01} onChange={setLot} />
                   <button
                     type="button"
+                    aria-label={rollout === "uk" ? "Збільшити лот" : rollout === "ms" ? "Tambah saiz lot" : "Aumentar lote"}
                     onClick={() => setLot((current) => Number((current + 0.01).toFixed(2)))}
                     className="h-12 w-12 border border-gold/25 bg-ink text-xl font-black text-gold"
                   >
@@ -776,20 +777,20 @@ export default function ForexCalculatorPage() {
                 <NumberInput value={stopPips} min={0} onChange={setStopPips} />
               </Field>
             </div>
-            <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-paper/50">Base de cálculo fixa: 100 pips</p>
+            <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-paper/50">{ui("Base de cálculo fixa: 100 pips")}</p>
           </div>
-          <p className="mt-3 text-sm text-paper/70"><a className="underline" href="https://www.oanda.com/us-en/skills-and-insights/education/introduction-to-trading/basics/what-is-a-pip/" target="_blank" rel="noopener noreferrer">Fonte técnica / Technical source: OANDA</a></p>
+          <p className="mt-3 text-sm text-paper/70"><a className="underline" href="https://www.oanda.com/us-en/skills-and-insights/education/introduction-to-trading/basics/what-is-a-pip/" target="_blank" rel="noopener noreferrer">{ui("Fonte técnica / Technical source: OANDA")}</a></p>
         </div>
       </section>
 
       <TableSection title={copy.sections.pipTable}>
         <thead>
           <tr>
-            <Th>Lote</Th>
+            <Th>{ui("Lote")}</Th>
             <Th>{copy.results.pipValue}</Th>
-            <Th>100 pips</Th>
-            <Th>500 pips</Th>
-            <Th>1.000 pips</Th>
+            <Th>{ui("100 pips")}</Th>
+            <Th>{ui("500 pips")}</Th>
+            <Th>{ui("1.000 pips")}</Th>
           </tr>
         </thead>
         <tbody>
@@ -810,7 +811,7 @@ export default function ForexCalculatorPage() {
 
       <section className="px-5 py-12 md:px-8">
         <div className="mx-auto max-w-7xl">
-          <p className="text-xs font-black uppercase tracking-[0.3em] text-gold">Resultado da operação</p>
+          <p className="text-xs font-black uppercase tracking-[0.3em] text-gold">{ui("Resultado da operação")}</p>
           <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {resultCards.map((card) => (
               <ResultCard key={card.label} art={card.art} label={card.label} value={card.value} />
@@ -821,7 +822,7 @@ export default function ForexCalculatorPage() {
                 <p className="min-w-0 break-words text-[10px] font-black uppercase tracking-[0.13em] text-gold">{copy.results.classification}</p>
               </div>
               <p className="mt-3 text-3xl font-black text-paper">{Number.isFinite(calculations.operationRiskPercent) ? activeLevel.label : "—"}</p>
-              <p className="mt-3 text-sm leading-6 text-paper/64">{Number.isFinite(calculations.operationRiskPercent) ? activeLevel.text : "Preencha o capital, o lote, o stop e a conversão, quando necessária."}</p>
+              <p className="mt-3 text-sm leading-6 text-paper/64">{Number.isFinite(calculations.operationRiskPercent) ? activeLevel.text : ui("Preencha o capital, o lote, o stop e a conversão, quando necessária.")}</p>
             </div>
           </div>
         </div>
@@ -829,21 +830,21 @@ export default function ForexCalculatorPage() {
 
       <TableSection
         title={copy.sections.lotSimulator}
-        subtitle="Esta tabela usa o capital informado na calculadora para mostrar como cada lote altera o risco, o valor por pip e o impacto do stop."
+        subtitle={ui("Esta tabela usa o capital informado na calculadora para mostrar como cada lote altera o risco, o valor por pip e o impacto do stop.")}
         topContent={
           <div className="grid gap-4 sm:grid-cols-2">
-            <ResultCard label="Capital usado na comparação" value={formatMoney(capital, accountCurrency, locale)} />
-            <ResultCard label="Stop usado" value={`${formatNumber(stopPips, locale, 0)} pips`} />
+            <ResultCard label={ui("Capital usado na comparação")} value={formatMoney(capital, accountCurrency, locale)} />
+            <ResultCard label={ui("Stop usado")} value={`${formatNumber(stopPips, locale, 0)} ${pipWord}`} />
           </div>
         }
       >
         <thead>
           <tr>
-            <Th>Lote</Th>
+            <Th>{ui("Lote")}</Th>
             <Th>{copy.results.pipValue}</Th>
             <Th>{copy.results.operationRisk}</Th>
             <Th>{copy.results.riskPercent}</Th>
-            <Th>100 pips</Th>
+            <Th>{ui("100 pips")}</Th>
             <Th>{copy.results.pipsToDouble}</Th>
             <Th>{copy.results.pipsToZero}</Th>
             <Th>{copy.results.classification}</Th>
@@ -872,18 +873,18 @@ export default function ForexCalculatorPage() {
       </TableSection>
 
       <TableSection
-        title="Tabela de recuperação de prejuízo"
-        subtitle="Quanto maior a perda, maior precisa ser o ganho para voltar ao capital inicial. Esta tabela mostra por que controlar risco é essencial antes de operar."
+        title={ui("Tabela de recuperação de prejuízo")}
+        subtitle={ui("Quanto maior a perda, maior precisa ser o ganho para voltar ao capital inicial. Esta tabela mostra por que controlar risco é essencial antes de operar.")}
         topContent={
-          <ResultCard label="Capital inicial" value={formatMoney(capital, accountCurrency, locale)} />
+          <ResultCard label={ui("Capital inicial")} value={formatMoney(capital, accountCurrency, locale)} />
         }
       >
         <thead>
           <tr>
-            <Th>Capital</Th>
-            <Th>Perda</Th>
-            <Th>Saldo restante</Th>
-            <Th>Ganho necessário para recuperar</Th>
+            <Th>{ui("Capital")}</Th>
+            <Th>{ui("Perda")}</Th>
+            <Th>{ui("Saldo restante")}</Th>
+            <Th>{ui("Ganho necessário para recuperar")}</Th>
           </tr>
         </thead>
         <tbody>
@@ -901,14 +902,10 @@ export default function ForexCalculatorPage() {
       <section className="px-5 py-12 md:px-8">
         <div className="mx-auto max-w-7xl border border-gold/18 bg-paper/[0.035] p-6 md:p-8">
           <p className="text-xs font-black uppercase tracking-[0.26em] text-gold">{copy.sections.objective}</p>
-          <h2 className="mt-4 font-serif text-4xl tracking-[-0.05em] text-paper md:text-5xl">
-            Calculadora de meta mensal
-          </h2>
-          <p className="mt-4 max-w-4xl text-sm leading-7 text-paper/62">
-            Informe uma meta mensal e veja se ela combina com o tamanho da sua conta, o stop médio e o risco assumido.
-          </p>
+          <h2 className="mt-4 font-serif text-4xl tracking-[-0.05em] text-paper md:text-5xl">{ui("Calculadora de meta mensal")}</h2>
+          <p className="mt-4 max-w-4xl text-sm leading-7 text-paper/62">{ui("Informe uma meta mensal e veja se ela combina com o tamanho da sua conta, o stop médio e o risco assumido.")}</p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
-            <Field label="Capital da conta" help="Base usada para calcular a compatibilidade da meta.">
+            <Field label={ui("Capital da conta")} help={ui("Base usada para calcular a compatibilidade da meta.")}>
               <MoneyInput
                 value={objectiveCapitalDraft}
                 currency={accountCurrency}
@@ -921,51 +918,47 @@ export default function ForexCalculatorPage() {
                 }}
               />
             </Field>
-            <Field label="Meta mensal desejada" help="Valor na moeda da conta que você deseja buscar no mês.">
+            <Field label={ui("Meta mensal desejada")} help={ui("Valor na moeda da conta que você deseja buscar no mês.")}>
               <NumberInput value={monthlyObjective} min={0} onChange={setMonthlyObjective} />
             </Field>
-            <Field label="Pips favoráveis por dia (cenário)" help="Hipótese separada do stop; usada para dimensionar o lote da simulação.">
+            <Field label={ui("Pips favoráveis por dia (cenário)")} help={ui("Hipótese separada do stop; usada para dimensionar o lote da simulação.")}>
               <NumberInput value={objectivePips} min={1} onChange={setObjectivePips} />
             </Field>
-            <Field label="Stop médio em pips" help="Distância média do stop usada para estimar risco.">
+            <Field label={ui("Stop médio em pips")} help={ui("Distância média do stop usada para estimar risco.")}>
               <NumberInput value={objectiveStop} min={1} onChange={setObjectiveStop} />
             </Field>
-            <Field label="Dias operados no mês" help="Quantidade média de dias de operação.">
+            <Field label={ui("Dias operados no mês")} help={ui("Quantidade média de dias de operação.")}>
               <NumberInput value={objectiveDays} min={1} max={31} onChange={setObjectiveDays} />
             </Field>
-            <ReadOnlyBox label="Moeda" value={accountCurrency} />
+            <ReadOnlyBox label={rollout === "uk" ? "Валюта" : rollout === "ms" ? "Mata wang" : "Moeda"} value={accountCurrency} />
           </div>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <ResultCard label="Pips por dia com 1 lote" value={`${formatNumber(calculations.objectivePipsPerDay, locale, 0)} pips`} />
-            <ResultCard label="Lote necessário" value={formatNumber(calculations.objectiveRequiredLot, locale, 3)} />
-            <ResultCard label="Risco estimado" value={`${formatNumber(calculations.objectiveRisk, locale)}%`} />
-            <ResultCard label="Compatibilidade da meta" value={calculations.objectiveRisk > 1 ? "Agressiva" : "Equilibrada"} />
+            <ResultCard label={ui("Pips por dia com 1 lote")} value={`${formatNumber(calculations.objectivePipsPerDay, locale, 0)} ${pipWord}`} />
+            <ResultCard label={ui("Lote necessário")} value={formatNumber(calculations.objectiveRequiredLot, locale, 3)} />
+            <ResultCard label={ui("Risco estimado")} value={`${formatNumber(calculations.objectiveRisk, locale)}%`} />
+            <ResultCard label={ui("Compatibilidade da meta")} value={calculations.objectiveRisk > 1 ? ui("Agressiva") : ui("Equilibrada")} />
           </div>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             <ResultCard
-              label="Capital sugerido Harpia"
+              label={ui("Capital sugerido Harpia")}
               value={formatMoney(calculations.suggestedCapitalHarpia, accountCurrency, locale)}
-              description="Referência conservadora: risco aproximado de 0,30% por operação."
+              description={ui("Referência conservadora: risco aproximado de 0,30% por operação.")}
             />
             <ResultCard
-              label="Capital sugerido Lobo"
+              label={ui("Capital sugerido Lobo")}
               value={formatMoney(calculations.suggestedCapitalLobo, accountCurrency, locale)}
-              description="Referência moderada: risco aproximado de 1,00% por operação."
+              description={ui("Referência moderada: risco aproximado de 1,00% por operação.")}
             />
             <ResultCard
-              label="Capital sugerido Formiga"
+              label={ui("Capital sugerido Formiga")}
               value={formatMoney(calculations.suggestedCapitalFormiga, accountCurrency, locale)}
-              description="Referência agressiva: risco aproximado de 3,00% por operação."
+              description={ui("Referência agressiva: risco aproximado de 3,00% por operação.")}
             />
           </div>
           {!Number.isFinite(calculations.objectiveRisk) ? null : calculations.objectiveRisk > 1 ? (
-            <div className="mt-6 border border-fall/35 bg-fall/[0.08] p-4 text-sm leading-6 text-paper/72">
-              A meta informada pode exigir risco elevado para o capital atual. Considere reduzir a meta, aumentar o capital ou diminuir a exposição.
-            </div>
+            <div className="mt-6 border border-fall/35 bg-fall/[0.08] p-4 text-sm leading-6 text-paper/72">{ui("A meta informada pode exigir risco elevado para o capital atual. Considere reduzir a meta, aumentar o capital ou diminuir a exposição.")}</div>
           ) : (
-            <div className="mt-6 border border-rise/30 bg-rise/[0.07] p-4 text-sm leading-6 text-paper/72">
-              A meta está mais compatível com o capital informado.
-            </div>
+            <div className="mt-6 border border-rise/30 bg-rise/[0.07] p-4 text-sm leading-6 text-paper/72">{ui("A meta está mais compatível com o capital informado.")}</div>
           )}
         </div>
       </section>
@@ -973,14 +966,10 @@ export default function ForexCalculatorPage() {
       <section className="px-5 py-12 md:px-8">
         <div className="mx-auto max-w-7xl border border-gold/18 bg-paper/[0.035] p-6 md:p-8">
           <p className="text-xs font-black uppercase tracking-[0.26em] text-gold">{copy.sections.evolution}</p>
-          <h2 className="mt-4 font-serif text-4xl tracking-[-0.05em] text-paper md:text-5xl">
-            Simulação de evolução da conta
-          </h2>
-          <p className="mt-4 max-w-4xl text-sm leading-7 text-paper/62">
-            Simulação educacional para visualizar metas acumuladas. Não representa promessa de resultado.
-          </p>
+          <h2 className="mt-4 font-serif text-4xl tracking-[-0.05em] text-paper md:text-5xl">{ui("Simulação de evolução da conta")}</h2>
+          <p className="mt-4 max-w-4xl text-sm leading-7 text-paper/62">{ui("Simulação educacional para visualizar metas acumuladas. Não representa promessa de resultado.")}</p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-6">
-            <Field label="Capital inicial" help="Base inicial da simulação.">
+            <Field label={ui("Capital inicial")} help={ui("Base inicial da simulação.")}>
               <MoneyInput
                 value={evolutionCapitalDraft}
                 currency={accountCurrency}
@@ -993,44 +982,44 @@ export default function ForexCalculatorPage() {
                 }}
               />
             </Field>
-            <Field label="Aporte mensal" help="Valor adicionado mensalmente.">
+            <Field label={ui("Aporte mensal")} help={ui("Valor adicionado mensalmente.")}>
               <NumberInput value={monthlyContribution} min={0} onChange={setMonthlyContribution} />
             </Field>
-            <Field label="Meta diária média" help="Meta educacional média por dia.">
+            <Field label={ui("Meta diária média")} help={ui("Meta educacional média por dia.")}>
               <NumberInput value={evolutionDailyTarget} min={0} onChange={setEvolutionDailyTarget} />
             </Field>
-            <Field label="Dias operados por mês" help="Dias considerados na simulação.">
+            <Field label={ui("Dias operados por mês")} help={ui("Dias considerados na simulação.")}>
               <NumberInput value={evolutionDays} min={1} max={31} onChange={setEvolutionDays} />
             </Field>
-            <Field label="Quantidade de meses" help="Horizonte da simulação.">
+            <Field label={ui("Quantidade de meses")} help={ui("Horizonte da simulação.")}>
               <NumberInput value={evolutionMonths} min={1} max={120} onChange={setEvolutionMonths} />
             </Field>
-            <ReadOnlyBox label="Moeda" value={accountCurrency} />
+            <ReadOnlyBox label={rollout === "uk" ? "Валюта" : rollout === "ms" ? "Mata wang" : "Moeda"} value={accountCurrency} />
           </div>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {evolutionPeriods.map((period) => (
               <div key={period.months} className="border border-gold/15 bg-paper/[0.035] p-5">
                 <p className="text-[10px] font-black uppercase tracking-[0.22em] text-gold">
-                  {period.months === 1 ? "1 mês" : period.months === 12 ? "1 ano" : period.months === 36 ? "3 anos" : period.months === 60 ? "5 anos" : `${period.months} meses`}
+                  {period.months === 1 ? ui("1 mês") : period.months === 12 ? ui("1 ano") : period.months === 36 ? ui("3 anos") : period.months === 60 ? ui("5 anos") : `${period.months} ${rollout === "uk" ? "міс." : rollout === "ms" ? "bulan" : "meses"}`}
                 </p>
                 <p className="mt-3 break-words text-xl font-black text-white [text-shadow:0_0_8px_rgba(255,255,255,0.15)] md:text-2xl">
                   {formatMoney(period.projectedBalance, accountCurrency, locale)}
                 </p>
                 <dl className="mt-4 space-y-2 text-xs leading-5 text-paper/66">
                   <div className="flex justify-between gap-3">
-                    <dt>Total aportado</dt>
+                    <dt>{ui("Total aportado")}</dt>
                     <dd className="text-right font-bold text-paper">{formatMoney(period.totalContributions, accountCurrency, locale)}</dd>
                   </div>
                   <div className="flex justify-between gap-3">
-                    <dt>Metas acumuladas</dt>
+                    <dt>{ui("Metas acumuladas")}</dt>
                     <dd className="text-right font-bold text-paper">{formatMoney(period.accumulatedTargets, accountCurrency, locale)}</dd>
                   </div>
                   <div className="flex justify-between gap-3">
-                    <dt>Crescimento sobre capital inicial</dt>
+                    <dt>{ui("Crescimento sobre capital inicial")}</dt>
                     <dd className="text-right font-bold text-rise">{formatNumber(period.growthOnInitial, locale)}%</dd>
                   </div>
                   <div className="flex justify-between gap-3">
-                    <dt>Crescimento com aportes</dt>
+                    <dt>{ui("Crescimento com aportes")}</dt>
                     <dd className="text-right font-bold text-gold">{formatNumber(period.growthWithContributions, locale)}%</dd>
                   </div>
                 </dl>
@@ -1044,11 +1033,11 @@ export default function ForexCalculatorPage() {
             />
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-3 text-[10px] font-black uppercase tracking-[0.16em] text-paper/55">
-            <span>Capital inicial</span>
+            <span>{ui("Capital inicial")}</span>
             <span className="text-gold">+</span>
-            <span>Aportes mensais</span>
+            <span>{ui("Aportes mensais")}</span>
             <span className="text-gold">+</span>
-            <span>Metas acumuladas</span>
+            <span>{ui("Metas acumuladas")}</span>
           </div>
         </div>
       </section>
@@ -1057,32 +1046,28 @@ export default function ForexCalculatorPage() {
         <div className="mx-auto max-w-7xl">
           <div className="border border-gold/18 bg-paper/[0.035] p-6 md:p-8">
             <p className="text-xs font-black uppercase tracking-[0.26em] text-gold">{copy.sections.currency}</p>
-            <h2 className="mt-4 font-serif text-4xl tracking-[-0.05em] text-paper md:text-5xl">
-              Metas e conversão
-            </h2>
-            <p className="mt-4 max-w-4xl text-sm leading-7 text-paper/62">
-              Informe uma meta diária em dólar e veja quanto ela representa na moeda da sua conta. Essa simulação é educacional e não representa promessa de resultado.
-            </p>
+            <h2 className="mt-4 font-serif text-4xl tracking-[-0.05em] text-paper md:text-5xl">{ui("Metas e conversão")}</h2>
+            <p className="mt-4 max-w-4xl text-sm leading-7 text-paper/62">{ui("Informe uma meta diária em dólar e veja quanto ela representa na moeda da sua conta. Essa simulação é educacional e não representa promessa de resultado.")}</p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              <Field label="Meta diária em dólar" help="">
+              <Field label={ui("Meta diária em dólar")} help="">
                 <NumberInput value={dailyGoal} min={0} onChange={setDailyGoal} />
               </Field>
               <Field label={copy.labels.tradingDays} help="">
                 <NumberInput value={tradingDays} min={1} max={31} onChange={setTradingDays} />
               </Field>
-              <ReadOnlyBox label="Moeda da conta" value={accountCurrency} />
-              <Field label="Cotação USD para moeda da conta" help={copy.helps.targetRate}>
+              <ReadOnlyBox label={ui("Moeda da conta")} value={accountCurrency} />
+              <Field label={ui("Cotação USD para moeda da conta")} help={copy.helps.targetRate}>
                 {accountCurrency === "USD" ? <p>1 USD = 1 USD</p> : <NumberInput value={targetRate} step={0.00000001} min={0} onChange={setTargetRate} />}
               </Field>
             </div>
           </div>
           <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            <ResultCard label="Meta diária em USD" value={formatMoney(dailyGoal, "USD", locale)} />
-            <ResultCard label="Meta diária na moeda da conta" value={formatMoney(calculations.dailyLocal, accountCurrency, locale)} />
-            <ResultCard label="Meta mensal em USD" value={formatMoney(dailyGoal * tradingDays, "USD", locale)} />
-            <ResultCard label="Meta mensal na moeda da conta" value={formatMoney(calculations.monthlyLocal, accountCurrency, locale)} />
-            <ResultCard label="Meta anual em USD" value={formatMoney(dailyGoal * tradingDays * 12, "USD", locale)} />
-            <ResultCard label="Meta anual na moeda da conta" value={formatMoney(calculations.yearlyLocal, accountCurrency, locale)} />
+            <ResultCard label={ui("Meta diária em USD")} value={formatMoney(dailyGoal, "USD", locale)} />
+            <ResultCard label={ui("Meta diária na moeda da conta")} value={formatMoney(calculations.dailyLocal, accountCurrency, locale)} />
+            <ResultCard label={ui("Meta mensal em USD")} value={formatMoney(dailyGoal * tradingDays, "USD", locale)} />
+            <ResultCard label={ui("Meta mensal na moeda da conta")} value={formatMoney(calculations.monthlyLocal, accountCurrency, locale)} />
+            <ResultCard label={ui("Meta anual em USD")} value={formatMoney(dailyGoal * tradingDays * 12, "USD", locale)} />
+            <ResultCard label={ui("Meta anual na moeda da conta")} value={formatMoney(calculations.yearlyLocal, accountCurrency, locale)} />
           </div>
         </div>
       </section>
@@ -1090,7 +1075,7 @@ export default function ForexCalculatorPage() {
       <TableSection title={copy.sections.dailyTargets}>
         <thead>
           <tr>
-            <Th>Pips</Th>
+            <Th>{ui("Pips")}</Th>
             {lotColumns.map((lotColumn) => <Th key={lotColumn}>{lotColumn.toFixed(2)}</Th>)}
           </tr>
         </thead>
@@ -1109,7 +1094,7 @@ export default function ForexCalculatorPage() {
       <TableSection title={copy.sections.monthlyTargets}>
         <thead>
           <tr>
-            <Th>Pips</Th>
+            <Th>{ui("Pips")}</Th>
             {lotColumns.map((lotColumn) => <Th key={lotColumn}>{lotColumn.toFixed(2)}</Th>)}
           </tr>
         </thead>
@@ -1136,10 +1121,10 @@ export default function ForexCalculatorPage() {
                 <p className="mt-4 text-sm leading-7 text-paper/62">{copy.levels[level].text}</p>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {(level === "formiga"
-                    ? ["pips", "lote", "stop", "capital", "alavancagem"]
+                    ? ["pips", ui("lote"), ui("stop"), "capital", ui("alavancagem")]
                     : level === "lobo"
-                      ? ["risco", "processo", "consistência", "meta", "mercado"]
-                      : ["preservação", "escala", "capital", "emoção", "estratégia"]
+                      ? [ui("risco"), ui("processo"), ui("consistência"), ui("meta"), ui("mercado")]
+                      : [ui("preservação"), ui("escala"), "capital", ui("emoção"), ui("estratégia")]
                   ).map((pillar) => (
                     <span key={pillar} className="border border-gold/15 bg-ink px-3 py-2 text-[10px] font-black uppercase tracking-[0.14em] text-paper/70">
                       {pillar}
@@ -1167,27 +1152,21 @@ export default function ForexCalculatorPage() {
 
       <section className="px-5 py-12 md:px-8">
         <div className="mx-auto max-w-7xl border border-gold/22 bg-gold/[0.055] p-6 md:p-8">
-          <p className="text-xs font-black uppercase tracking-[0.3em] text-gold">Juros compostos e construção patrimonial</p>
+          <p className="text-xs font-black uppercase tracking-[0.3em] text-gold">{ui("Juros compostos e construção patrimonial")}</p>
           <div className="mt-5 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
             <div>
-              <h2 className="font-serif text-4xl tracking-[-0.05em] text-paper md:text-5xl">
-                Depois do risco, pense na construção de patrimônio.
-              </h2>
-              <p className="mt-4 max-w-4xl text-sm leading-7 text-paper/68">
-                A Calculadora Forex mostra o impacto do lote, dos pips e do risco em cada operação. Para entender como aportes, tempo e juros compostos podem construir patrimônio no longo prazo, acesse a Calculadora de Juros e Construção de Patrimônio.
-              </p>
+              <h2 className="font-serif text-4xl tracking-[-0.05em] text-paper md:text-5xl">{ui("Depois do risco, pense na construção de patrimônio.")}</h2>
+              <p className="mt-4 max-w-4xl text-sm leading-7 text-paper/68">{ui("A Calculadora Forex mostra o impacto do lote, dos pips e do risco em cada operação. Para entender como aportes, tempo e juros compostos podem construir patrimônio no longo prazo, acesse a Calculadora de Juros e Construção de Patrimônio.")}</p>
             </div>
-            <a
-              href="/ferramentas/calculadora-juros-compostos"
+            {compoundPath && <a
+              href={compoundPath}
               className="inline-flex w-full justify-center border border-gold bg-gold px-6 py-4 text-center text-xs font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5 hover:bg-[#d4a858] lg:w-auto"
-            >
-              Ir para Calculadora de Juros Compostos
-            </a>
+            >{ui("Ir para Calculadora de Juros Compostos")}</a>}
           </div>
         </div>
       </section>
 
-      <section className="px-5 py-12 md:px-8">
+      {!rollout && <section className="px-5 py-12 md:px-8">
         <div className="mx-auto max-w-7xl border border-gold/18 bg-paper/[0.035] p-6 md:p-8">
           <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
             <div>
@@ -1206,13 +1185,13 @@ export default function ForexCalculatorPage() {
             <ForexBrokerBannerWide language={locale} />
           </div>
         </div>
-      </section>
+      </section>}
 
-      <section className="px-5 py-12 md:px-8">
+      {!rollout && <section className="px-5 py-12 md:px-8">
         <div className="mx-auto max-w-7xl">
           <FreeChannelCTA t={t} />
         </div>
-      </section>
+      </section>}
 
       <section className="px-5 py-12 md:px-8">
         <div className="mx-auto max-w-7xl border border-gold/18 bg-paper/[0.03] p-6 text-sm leading-7 text-paper/58">

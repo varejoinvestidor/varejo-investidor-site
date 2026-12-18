@@ -1,5 +1,8 @@
 "use client";
 
+import { publicCareerPath } from "./present";
+import { rolloutCareersUi } from "./rolloutCareersCopy";
+
 import { FinanceCardMark } from "../components/FinanceCardVisual";
 
 import { useMemo, useState } from "react";
@@ -7,7 +10,6 @@ import { DEPARTMENT_SLUGS, EMPLOYMENT_TYPES, SENIORITY_LEVELS, WORK_MODES } from
 import { careersCopy } from "./copy";
 import { countryName, flagEmoji } from "./iso3166";
 import { filterJobs, pageWindow, type PublicJob } from "./logic";
-import { localizedPath } from "../i18n/routing";
 import { INSTITUTIONAL_CHARACTER_ART } from "../data/institutionalCharacterArt";
 
 type CountryOption = { code: string; name: string; flag: string };
@@ -24,6 +26,7 @@ export function CareersHome({
   suggestedCountry: string | null;
 }) {
   const copy = careersCopy(locale);
+  const nativeUi = locale === "uk" || locale === "ms" ? rolloutCareersUi[locale] : null;
   const [filters, setFilters] = useState({
     country: "ALL",
     city: "",
@@ -43,7 +46,7 @@ export function CareersHome({
   const windowed = pageWindow(filtered, page, 9);
   const cities = useMemo(() => Array.from(new Set(jobs.map((job) => job.city).filter(Boolean))).sort(), [jobs]);
   const languages = useMemo(() => Array.from(new Set(jobs.flatMap((job) => job.languages))).sort(), [jobs]);
-  const href = (slug: string) => localizedPath(`/careers/${slug}`, locale);
+  const href = (slug: string) => publicCareerPath(locale, slug);
 
   function setFilter(key: keyof typeof filters, value: string) {
     setPage(1);
@@ -127,7 +130,7 @@ export function CareersHome({
           <div className="relative min-h-[280px]">
             <img
               {...INSTITUTIONAL_CHARACTER_ART.trio}
-              alt="Formiga, Lobo e Harpia"
+              alt={nativeUi?.trio ?? "Formiga, Lobo e Harpia"}
               className="mx-auto w-full max-w-md object-contain"
             />
           </div>
@@ -278,9 +281,9 @@ export function CareersHome({
               </div>
               {windowed.pages > 1 ? (
                 <div className="mt-6 flex items-center gap-3 text-sm">
-                  <button type="button" disabled={windowed.page === 1} onClick={() => setPage(windowed.page - 1)} className="border border-white/20 px-3 py-2 disabled:opacity-40">←</button>
+                  <button type="button" aria-label={nativeUi?.previous} disabled={windowed.page === 1} onClick={() => setPage(windowed.page - 1)} className="border border-white/20 px-3 py-2 disabled:opacity-40">←</button>
                   <span>{windowed.page} / {windowed.pages}</span>
-                  <button type="button" disabled={windowed.page === windowed.pages} onClick={() => setPage(windowed.page + 1)} className="border border-white/20 px-3 py-2 disabled:opacity-40">→</button>
+                  <button type="button" aria-label={nativeUi?.next} disabled={windowed.page === windowed.pages} onClick={() => setPage(windowed.page + 1)} className="border border-white/20 px-3 py-2 disabled:opacity-40">→</button>
                 </div>
               ) : null}
             </>
@@ -292,18 +295,18 @@ export function CareersHome({
         <div className="mx-auto max-w-3xl px-5 py-16">
           <h2 className="font-serif text-3xl text-white">{copy.talentTitle}</h2>
           <p className="mt-3 text-sm leading-7 text-white/70">{copy.talentText}</p>
-          {talentOk ? <p className="mt-6 text-[#3dce8a]">{copy.form.success}</p> : (
+          {talentOk ? <p role="status" className="mt-6 text-[#3dce8a]">{copy.form.success}</p> : (
             <form className="mt-8 grid gap-3" onSubmit={onTalent}>
               <input name="company_website" className="hidden" tabIndex={-1} autoComplete="off" />
-              <input required name="fullName" placeholder={copy.form.name} className="border border-white/15 bg-black px-3 py-3 text-sm" />
-              <input required type="email" name="email" placeholder={copy.form.email} className="border border-white/15 bg-black px-3 py-3 text-sm" />
-              <input name="phone" placeholder={copy.form.phone} className="border border-white/15 bg-black px-3 py-3 text-sm" />
-              <input name="residenceCountry" placeholder={copy.form.country} className="border border-white/15 bg-black px-3 py-3 text-sm" />
-              <input name="city" placeholder={copy.form.city} className="border border-white/15 bg-black px-3 py-3 text-sm" />
-              <input name="linkedin" placeholder={copy.form.linkedin} className="border border-white/15 bg-black px-3 py-3 text-sm" />
-              <input name="portfolio" placeholder={copy.form.portfolio} className="border border-white/15 bg-black px-3 py-3 text-sm" />
-              <textarea name="experience" placeholder={copy.form.experience} className="min-h-24 border border-white/15 bg-black px-3 py-3 text-sm" />
-              <textarea name="bio" placeholder={copy.form.presentation} className="min-h-24 border border-white/15 bg-black px-3 py-3 text-sm" />
+              <input required name="fullName" placeholder={copy.form.name} aria-label={copy.form.name} className="border border-white/15 bg-black px-3 py-3 text-sm" />
+              <input required type="email" name="email" placeholder={copy.form.email} aria-label={copy.form.email} className="border border-white/15 bg-black px-3 py-3 text-sm" />
+              <input name="phone" placeholder={copy.form.phone} aria-label={copy.form.phone} className="border border-white/15 bg-black px-3 py-3 text-sm" />
+              <input name="residenceCountry" placeholder={copy.form.country} aria-label={copy.form.country} className="border border-white/15 bg-black px-3 py-3 text-sm" />
+              <input name="city" placeholder={copy.form.city} aria-label={copy.form.city} className="border border-white/15 bg-black px-3 py-3 text-sm" />
+              <input name="linkedin" placeholder={copy.form.linkedin} aria-label={copy.form.linkedin} className="border border-white/15 bg-black px-3 py-3 text-sm" />
+              <input name="portfolio" placeholder={copy.form.portfolio} aria-label={copy.form.portfolio} className="border border-white/15 bg-black px-3 py-3 text-sm" />
+              <textarea name="experience" placeholder={copy.form.experience} aria-label={copy.form.experience} className="min-h-24 border border-white/15 bg-black px-3 py-3 text-sm" />
+              <textarea name="bio" placeholder={copy.form.presentation} aria-label={copy.form.presentation} className="min-h-24 border border-white/15 bg-black px-3 py-3 text-sm" />
               <label className="text-xs text-white/60">
                 {copy.filters.country}
                 <select multiple name="countries" className="mt-1 h-36 w-full border border-white/15 bg-black px-3 py-2 text-sm">
@@ -345,7 +348,7 @@ export function CareersHome({
                 <input required type="checkbox" name="talentConsent" className="mt-1" />
                 {copy.form.talentConsent}
               </label>
-              {talentError ? <p className="text-sm text-[#ff8d7a]">{talentError}</p> : null}
+              {talentError ? <p role="alert" className="text-sm text-[#ff8d7a]">{talentError}</p> : null}
               <button disabled={pending} className="min-h-12 bg-[#0f8f56] text-sm font-bold text-white disabled:opacity-60">
                 {pending ? copy.form.sending : copy.form.talentSubmit}
               </button>
@@ -353,6 +356,15 @@ export function CareersHome({
           )}
         </div>
       </section>
+      {nativeUi ? <section className="mx-auto max-w-3xl space-y-4 px-5 pb-16">
+        <h2 className="font-serif text-3xl">{nativeUi.faq}</h2>
+        {[ [nativeUi.q1, nativeUi.a1], [nativeUi.q2, nativeUi.a2] ].map(([question, answer]) => (
+          <details key={question} className="border border-white/15 p-4">
+            <summary className="cursor-pointer font-bold">{question}</summary>
+            <p className="pt-3 text-sm leading-7">{answer}</p>
+          </details>
+        ))}
+      </section> : null}
     </div>
   );
 }

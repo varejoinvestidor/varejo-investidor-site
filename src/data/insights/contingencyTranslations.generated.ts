@@ -20,5 +20,7 @@ import ja from "../../../content/insights/locales/ja.json";
 import ko from "../../../content/insights/locales/ko.json";
 import pl from "../../../content/insights/locales/pl.json";
 import he from "../../../content/insights/locales/he.json";
+import uk from "../../../content/insights/locales/uk.json";
+import ms from "../../../content/insights/locales/ms.json";
 
-export const archiveTranslations = { en, es, fr, de, it, ar, fa, hi, ur, bn, tr, ru, id, vi, th, tl, zh, ja, ko, pl, he };
+export const archiveTranslations = { en, es, fr, de, it, ar, fa, hi, ur, bn, tr, ru, id, vi, th, tl, zh, ja, ko, pl, he, uk, ms };

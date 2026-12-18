@@ -5,14 +5,14 @@ import { FinanceCardMark } from "../FinanceCardVisual";
 import { SiteChrome, SupportFooter, useSiteLocale } from "../SiteSections";
 import { getPlatformContent, getPlatformLabels, getPlatformPath, platformSlugs } from "../../data/platformContent";
 import { isRtlLocale, localeToHtmlLang } from "../../i18n";
-import { localizedPath } from "../../i18n/routing";
+import { verifiedLocalizedPath } from "../../i18n/routing";
 import { getPlatformEditorial } from "./platformEditorial";
 import s from "./platformEditorial.module.css";
 
 export function PlatformHub() {
   const { locale, t, changeLocale } = useSiteLocale();
   const { copy, copyLocale } = getPlatformEditorial(locale);
-  const toolsPath = localizedPath("/ferramentas", locale);
+  const toolsPath = verifiedLocalizedPath("/ferramentas", locale);
   return (
     <>
       <SiteChrome locale={locale} t={t} onLocaleChange={changeLocale} />
@@ -25,7 +25,7 @@ export function PlatformHub() {
               <p className={s.lead}>{copy.intro}</p>
               <div className={s.actions}>
                 <a className={s.button} href="#comparar">{copy.compare}</a>
-                <a className={s.secondary} href={toolsPath}>{copy.tools}</a>
+                {toolsPath ? <a className={s.secondary} href={toolsPath}>{copy.tools}</a> : null}
               </div>
             </div>
             <Image className={s.art} src="/banners/artes/lobo-harpia-v2-dark.webp" width={1080} height={720} sizes="(min-width: 780px) 416px, 90vw" alt="" priority />
@@ -58,7 +58,7 @@ export function PlatformHub() {
           <div className={s.callout}>
             <h2 className={`${s.heading} ${s.markedTitle}`}><FinanceCardMark kind="lots" className={s.financeMark} /><span>{copy.tools}</span></h2>
             <p className={s.copy}>{copy.toolIntro}</p>
-            <a href={toolsPath} className={s.link}>{copy.tools} →</a>
+            {toolsPath ? <a href={toolsPath} className={s.link}>{copy.tools} →</a> : null}
           </div>
         </section>
       </main>

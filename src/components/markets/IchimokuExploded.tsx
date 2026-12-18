@@ -3,7 +3,7 @@
 import { useId, useRef, useState, type PointerEvent } from "react";
 import s from "./IchimokuExploded.module.css";
 
-type Lang = "pt" | "en";
+import { ichimokuDiagram, ichimokuLayerText, isIchimokuRolloutLocale, type IchimokuLang as Lang } from "../../data/ichimokuRolloutUi";
 type Layer = "tenkan" | "kijun" | "spanA" | "spanB" | "chikou";
 type Point = [number, number];
 const last = 111;
@@ -79,9 +79,10 @@ export function IchimokuExploded({lang}: {lang: Lang}) {
   function endDrag(event: PointerEvent<SVGSVGElement>) {
     if (drag.current?.id === event.pointerId) drag.current = null;
   }
-  const pt = lang === "pt";
+  const rollout = isIchimokuRolloutLocale(lang) ? lang : null;
+  const label = (key: keyof typeof ichimokuDiagram.uk, pt: string, en: string) => rollout ? ichimokuDiagram[rollout][key] : lang === "pt" ? pt : en;
   const focus = selected ? byKey(selected) : null;
-  const title = pt ? "Ichimoku em perspectiva 3D" : "Ichimoku in 3D perspective";
+  const title = label("title", "Ichimoku em perspectiva 3D", "Ichimoku in 3D perspective");
   const cloudZ = offset("spanA", exploded);
   const activeCloud = !selected || selected === "spanA" || selected === "spanB";
   const current = project(last, 92, 0);
@@ -111,29 +112,29 @@ export function IchimokuExploded({lang}: {lang: Lang}) {
   const marker = `${id}-arrow`;
   return <section className={s.section} aria-labelledby={`${id}-title`}>
     <div className={s.header}>
-      <div><p className={s.kicker}>{pt ? "MODELO INTERATIVO" : "INTERACTIVE MODEL"}</p><h2 id={`${id}-title`}>{title}</h2></div>
-      <button type="button" className={s.toggle} aria-pressed={exploded} onClick={() => setExploded(v => !v)}>{pt ? (exploded ? "Separado em camadas" : "Mostrar camadas") : (exploded ? "Exploded view" : "Show layers")}</button>
+      <div><p className={s.kicker}>{label("kicker", "MODELO INTERATIVO", "INTERACTIVE MODEL")}</p><h2 id={`${id}-title`}>{title}</h2></div>
+      <button type="button" className={s.toggle} aria-pressed={exploded} onClick={() => setExploded(v => !v)}>{exploded ? label("separated", "Separado em camadas", "Exploded view") : label("showLayers", "Mostrar camadas", "Show layers")}</button>
     </div>
-    <p>{pt ? "Selecione um componente para ver seu cálculo e o sentido do deslocamento no eixo do tempo." : "Select a component to see how it is calculated and which way it shifts on the time axis."}</p>
-    <div className={s.viewControls} role="group" aria-label={pt ? "Controles da perspectiva" : "Perspective controls"}>
-      <label htmlFor={`${id}-heading`}><span>{pt ? "Rotação lateral" : "Side rotation"} <output htmlFor={`${id}-heading`}>{angle.heading}°</output></span>
+    <p>{label("intro", "Selecione um componente para ver seu cálculo e o sentido do deslocamento no eixo do tempo.", "Select a component to see how it is calculated and which way it shifts on the time axis.")}</p>
+    <div className={s.viewControls} role="group" aria-label={label("controls", "Controles da perspectiva", "Perspective controls")}>
+      <label htmlFor={`${id}-heading`}><span>{label("heading", "Rotação lateral", "Side rotation")} <output htmlFor={`${id}-heading`}>{angle.heading}°</output></span>
         <input id={`${id}-heading`} type="range" min={angleBounds.heading[0]} max={angleBounds.heading[1]} value={angle.heading} aria-valuetext={`${angle.heading}°`} onChange={e => setAngle(a => ({...a, heading: Number(e.target.value)}))} />
       </label>
-      <label htmlFor={`${id}-tilt`}><span>{pt ? "Inclinação" : "Tilt"} <output htmlFor={`${id}-tilt`}>{angle.tilt}°</output></span>
+      <label htmlFor={`${id}-tilt`}><span>{label("tilt", "Inclinação", "Tilt")} <output htmlFor={`${id}-tilt`}>{angle.tilt}°</output></span>
         <input id={`${id}-tilt`} type="range" min={angleBounds.tilt[0]} max={angleBounds.tilt[1]} value={angle.tilt} aria-valuetext={`${angle.tilt}°`} onChange={e => setAngle(a => ({...a, tilt: Number(e.target.value)}))} />
       </label>
       <div className={s.viewButtons}>
-        <button type="button" className={s.toggle} aria-pressed={dragEnabled} onClick={() => setDragEnabled(v => !v)}>{pt ? "Girar ao arrastar" : "Drag to rotate"}</button>
-        <button type="button" className={s.toggle} onClick={() => setAngle(defaultAngle)}>{pt ? "Restaurar ângulo" : "Reset angle"}</button>
+        <button type="button" className={s.toggle} aria-pressed={dragEnabled} onClick={() => setDragEnabled(v => !v)}>{label("drag", "Girar ao arrastar", "Drag to rotate")}</button>
+        <button type="button" className={s.toggle} onClick={() => setAngle(defaultAngle)}>{label("reset", "Restaurar ângulo", "Reset angle")}</button>
       </div>
     </div>
-    {dragEnabled && <p className={s.dragHelp} role="status">{pt ? "Arraste na figura para girar e inclinar. Desative “Girar ao arrastar” para voltar a rolar sobre a figura." : "Drag on the diagram to rotate and tilt. Turn off Drag to rotate to restore scrolling over the diagram."}</p>}
+    {dragEnabled && <p className={s.dragHelp} role="status">{label("dragHelp", "Arraste na figura para girar e inclinar. Desative “Girar ao arrastar” para voltar a rolar sobre a figura.", "Drag on the diagram to rotate and tilt. Turn off Drag to rotate to restore scrolling over the diagram.")}</p>}
     <div className={s.layout}>
       <figure className={s.chart}>
         <svg className={`${s.diagram} ${dragEnabled ? s.dragSurface : ""}`} viewBox={exploded ? "0 0 415 449" : "0 271 415 178"} role="img" aria-labelledby={`${id}-svg-title ${id}-svg-desc`}
           onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
           <title id={`${id}-svg-title`}>{title}</title>
-          <desc id={`${id}-svg-desc`}>{pt ? "Velas na base; Tenkan e Kijun no tempo atual, A e B avançados 26 períodos, Chikou recuado 26 períodos." : "Candles at the base; Tenkan and Kijun unshifted, A and B shifted 26 forward, Chikou shifted 26 back."}</desc>
+          <desc id={`${id}-svg-desc`}>{label("svgDescription", "Velas na base; Tenkan e Kijun no tempo atual, A e B avançados 26 períodos, Chikou recuado 26 períodos.", "Candles at the base; Tenkan and Kijun unshifted, A and B shifted 26 forward, Chikou shifted 26 back.")}</desc>
           <defs><marker id={marker} markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 6,3 0,6Z" className={s.arrowHead} /></marker></defs>
           {(exploded ? [0,69,132,195,258] : [0]).map(z => <g key={z}>
             <path d={plane(z)} className={s.plane} />
@@ -163,21 +164,21 @@ export function IchimokuExploded({lang}: {lang: Lang}) {
             <text x={project(last-26,92,0)[0] + 14} y={project(last-26,92,offset("chikou", exploded) + (exploded ? 51 : 37))[1]} className={s.annotation}>−26</text>
           </g>}
           <path className={s.arrow} d={asPath([[43,418],[370,418]])} markerEnd={`url(#${marker})`} />
-          <text x="43" y="438" className={s.annotation}>{pt ? "Passado" : "Past"}</text>
-          <text x={current[0] - 13} y="438" className={s.annotation}>{pt ? "Atual" : "Now"}</text>
-          <text x={Math.min(342,project(end,92,0)[0] - 15)} y="438" className={s.annotation}>{pt ? "À frente" : "Forward"}</text>
+          <text x="43" y="438" className={s.annotation}>{label("past", "Passado", "Past")}</text>
+          <text x={current[0] - 13} y="438" className={s.annotation}>{label("now", "Atual", "Now")}</text>
+          <text x={Math.min(342,project(end,92,0)[0] - 15)} y="438" className={s.annotation}>{label("future", "À frente", "Forward")}</text>
         </svg>
-        <figcaption>{pt ? "Velas fictícias na base. Vermelho: nuvem de compra (A ≥ B). Azul: nuvem de venda (A < B). O deslocamento é gráfico, não previsão de preço." : "Fictional candles at the base. Red: bullish cloud (A ≥ B). Blue: bearish cloud (A < B). The shift is a plotting technique, not a price forecast."}</figcaption>
+        <figcaption>{label("caption", "Velas fictícias na base. Vermelho: nuvem de compra (A ≥ B). Azul: nuvem de venda (A < B). O deslocamento é gráfico, não previsão de preço.", "Fictional candles at the base. Red: bullish cloud (A ≥ B). Blue: bearish cloud (A < B). The shift is a plotting technique, not a price forecast.")}</figcaption>
       </figure>
       <div>
-        <div className={s.legend} role="group" aria-label={pt ? "Realçar componente" : "Highlight a component"}>
+        <div className={s.legend} role="group" aria-label={label("highlight", "Realçar componente", "Highlight a component")}>
           {layers.map(({key,name,shift},i) => <button type="button" key={key} aria-pressed={selected === key} className={s[key]} onClick={() => setSelected(v => v === key ? null : key)}>
             <b>{i+1}</b><span>{name}</span><small>{shift === 0 ? (key === "tenkan" ? "9" : "26") : shift < 0 ? "−26" : "+26"}</small>
           </button>)}
         </div>
         <div className={s.explain} role="status">
-          <strong>{focus?.name || (pt ? "Como ler este modelo" : "How to read this model")}</strong>
-          <p>{focus ? focus[lang] : (pt ? "As camadas foram separadas na vertical só para facilitar a leitura. Junte-as para ver como as séries se sobrepõem ao preço." : "Vertical spacing only separates the layers for clarity. Rejoin them to see how the series overlap the price.")}</p>
+          <strong>{focus?.name || (label("helpTitle", "Como ler este modelo", "How to read this model"))}</strong>
+          <p>{focus ? (rollout ? ichimokuLayerText[rollout][layers.findIndex(x => x.key === focus.key)] : focus[lang === "pt" ? "pt" : "en"]) : (label("helpText", "As camadas foram separadas na vertical só para facilitar a leitura. Junte-as para ver como as séries se sobrepõem ao preço.", "Vertical spacing only separates the layers for clarity. Rejoin them to see how the series overlap the price."))}</p>
         </div>
       </div>
     </div>

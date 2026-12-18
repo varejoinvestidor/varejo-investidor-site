@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { NativeMarketGuide } from "../../../src/components/markets/NativeMarketGuide";
+import { isNativeMarketLocale, isNativeMarketSlug } from "../../../src/data/marketUkMsCopy";
 import { MarketPage } from "../../../src/components/MarketPage";
 import { createMarketMetadata } from "../../../src/data/marketMetadata";
 import type { Locale } from "../../../src/i18n";
@@ -216,7 +218,7 @@ function isLocale(value: string): value is Locale {
 function getMarketSlug(locale: string, market: string): MarketSlug | null {
   const normalizedMarket = market.toLowerCase();
   if ((CANONICAL_MARKET_SEGMENTS as readonly string[]).includes(normalizedMarket)) {
-    if (normalizedMarket === "fundos-imobiliarios" && locale !== "pt") return null;
+    if (normalizedMarket === "fundos-imobiliarios" && locale !== "pt" && !isNativeMarketLocale(locale)) return null;
     return normalizedMarket as MarketSlug;
   }
   if (!isLocale(locale)) return null;
@@ -229,7 +231,7 @@ export function generateStaticParams() {
     const urlLocale = localeToUrlSegment(locale) || locale;
     const localeAliases = marketAliasMap[locale] ?? marketAliasMap.en;
     const markets = new Set([
-      ...CANONICAL_MARKET_SEGMENTS.filter((m) => m !== "fundos-imobiliarios"),
+      ...CANONICAL_MARKET_SEGMENTS.filter((m) => m !== "fundos-imobiliarios" || isNativeMarketLocale(locale)),
       ...Object.keys(localeAliases),
     ]);
     return Array.from(markets).map((market) => ({ locale: urlLocale, market }));
@@ -249,5 +251,6 @@ export default function LocalizedMarketPage({ params }: { params: { locale: stri
   if (!locale) notFound();
   const slug = getMarketSlug(locale, params.market);
   if (!slug) notFound();
+  if (isNativeMarketLocale(locale) && isNativeMarketSlug(slug)) return <NativeMarketGuide slug={slug} locale={locale} />;
   return <MarketPage slug={slug} />;
 }

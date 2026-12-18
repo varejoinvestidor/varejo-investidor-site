@@ -1,6 +1,7 @@
 import { FaqEditorialHeading } from "../FaqEditorialArt";
-import { localizedPath } from "../../i18n/routing";
-import type { Locale } from "../../i18n/locales";
+import { localizedPath, verifiedLocalizedPath } from "../../i18n/routing";
+import { isLimitedWebsiteLocale, localeToHtmlLang, type Locale } from "../../i18n/locales";
+import { servicesLocaleCopy } from "./servicesLocaleCopy";
 
 type FaqGroup = {
   title: string;
@@ -144,10 +145,10 @@ const copy = {
 };
 
 export function ServicesFaq({ locale }: { locale: Locale }) {
-  const language = locale === "pt" || locale === "es" ? locale : "en";
-  const { heading, intro, groups } = copy[language];
+  const language = isLimitedWebsiteLocale(locale) || locale === "pt" || locale === "es" ? locale : "en";
+  const { heading, intro, groups } = isLimitedWebsiteLocale(language) ? servicesLocaleCopy[language].faq : copy[language];
   return (
-    <section id="perguntas-frequentes" aria-labelledby="services-faq-title" lang={language} dir="ltr" className="scroll-mt-28 border-y border-gold/[0.16] bg-ink px-5 py-14 text-paper md:px-8 md:py-20">
+    <section id="perguntas-frequentes" aria-labelledby="services-faq-title" lang={isLimitedWebsiteLocale(language) ? localeToHtmlLang(language) : language} dir="ltr" className="scroll-mt-28 border-y border-gold/[0.16] bg-ink px-5 py-14 text-paper md:px-8 md:py-20">
       <div className="mx-auto max-w-7xl">
         <FaqEditorialHeading art="trio">
           <h2 id="services-faq-title" className="font-serif text-3xl leading-tight md:text-5xl">{heading}</h2>
@@ -157,7 +158,10 @@ export function ServicesFaq({ locale }: { locale: Locale }) {
           {groups.map((group, index) => {
             const titleId = `services-faq-group-${index + 1}`;
             const [path, hash] = group.href.split("#");
-            const href = path && path !== "/canais-whatsapp" ? localizedPath(path, locale) + (hash ? `#${hash}` : "") : group.href;
+            const href = path && path !== "/canais-whatsapp"
+              ? isLimitedWebsiteLocale(locale) ? verifiedLocalizedPath(path, locale) : localizedPath(path, locale)
+              : group.href;
+            const linkWithAnchor = href && path && hash ? `${href}#${hash}` : href;
             return (
               <article key={group.title} aria-labelledby={titleId} className="min-w-0 border border-gold/[0.22] bg-paper/[0.03] px-4 py-5 sm:px-6">
                 <h3 id={titleId} className="font-serif text-2xl leading-tight">{group.title}</h3>
@@ -169,7 +173,7 @@ export function ServicesFaq({ locale }: { locale: Locale }) {
                     </details>
                   ))}
                 </div>
-                <a href={href} className="mt-2 inline-flex min-h-11 items-center py-2 text-sm font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">{group.link}</a>
+                {linkWithAnchor ? <a href={linkWithAnchor} className="mt-2 inline-flex min-h-11 items-center py-2 text-sm font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">{group.link}</a> : null}
               </article>
             );
           })}

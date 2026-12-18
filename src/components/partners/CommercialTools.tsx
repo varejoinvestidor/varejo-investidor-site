@@ -1,5 +1,6 @@
 "use client";
 
+import { localizedPartnersCopy } from "./localizedPartnersCopy";
 import { FaqEditorialHeading } from "../FaqEditorialArt";
 import { useEffect, useMemo, useState } from "react";
 import { ISO_COUNTRIES } from "../../careers/iso3166";
@@ -46,6 +47,7 @@ export function CommercialSimulator({
   title: string;
   disclaimer: string;
 }) {
+  const copy = locale === "uk" || locale === "ms" ? localizedPartnersCopy[locale] : null;
   const [currency, setCurrency] = useState("BRL");
   useEffect(() => setCurrency(currencyFromCookie()), []);
   const [mode, setMode] = useState<"total" | "clients">("total");
@@ -59,29 +61,29 @@ export function CommercialSimulator({
     <div className="mt-8 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 border border-white/10 p-4 sm:p-5 lg:grid-cols-2">
       <form className="grid min-w-0 gap-3" onSubmit={(event) => event.preventDefault()}>
         <h3 className="font-serif text-2xl">{title}</h3>
-        <select value={currency} onChange={(event) => setCurrency(event.target.value)} className="min-h-11 w-full min-w-0 border border-white/15 bg-transparent px-3 py-2" aria-label="Moeda">
+        <select value={currency} onChange={(event) => setCurrency(event.target.value)} className="min-h-11 w-full min-w-0 border border-white/15 bg-transparent px-3 py-2" aria-label={copy?.currency ?? "Moeda"}>
           {CURRENCIES.map((code) => <option key={code} value={code}>{code}</option>)}
         </select>
-        <select value={mode} onChange={(event) => setMode(event.target.value as "total" | "clients")} className="min-h-11 w-full min-w-0 border border-white/15 bg-transparent px-3 py-2">
-          <option value="total">Receita total</option>
-          <option value="clients">Clientes × valor médio</option>
+        <select aria-label={copy?.mode} value={mode} onChange={(event) => setMode(event.target.value as "total" | "clients")} className="min-h-11 w-full min-w-0 border border-white/15 bg-transparent px-3 py-2">
+          <option value="total">{copy?.total ?? "Receita total"}</option>
+          <option value="clients">{copy?.clientsValue ?? "Clientes × valor médio"}</option>
         </select>
         {mode === "total" ? (
-          <input type="number" min={0} value={revenue} onChange={(event) => setRevenue(Number(event.target.value))} className="min-h-11 w-full min-w-0 border border-white/15 bg-transparent px-3 py-2" aria-label="Receita mensal elegível" />
+          <input type="number" min={0} value={revenue} onChange={(event) => setRevenue(Number(event.target.value))} className="min-h-11 w-full min-w-0 border border-white/15 bg-transparent px-3 py-2" aria-label={copy?.eligible ?? "Receita mensal elegível"} />
         ) : (
           <div className="grid grid-cols-2 gap-2">
-            <input type="number" min={0} value={clients} onChange={(event) => setClients(Number(event.target.value))} className="min-h-11 w-full min-w-0 border border-white/15 bg-transparent px-3 py-2" aria-label="Clientes" />
-            <input type="number" min={0} value={average} onChange={(event) => setAverage(Number(event.target.value))} className="min-h-11 w-full min-w-0 border border-white/15 bg-transparent px-3 py-2" aria-label="Valor médio" />
+            <input type="number" min={0} value={clients} onChange={(event) => setClients(Number(event.target.value))} className="min-h-11 w-full min-w-0 border border-white/15 bg-transparent px-3 py-2" aria-label={copy?.clients ?? "Clientes"} />
+            <input type="number" min={0} value={average} onChange={(event) => setAverage(Number(event.target.value))} className="min-h-11 w-full min-w-0 border border-white/15 bg-transparent px-3 py-2" aria-label={copy?.average ?? "Valor médio"} />
           </div>
         )}
       </form>
       <dl className="grid gap-2 text-sm">
-        <Row label="Receita comercial" value={show(result.gross)} />
-        <Row label={`Afiliado ${affiliate}%`} value={show(result.affiliate)} />
-        <Row label={`Líder ${leader}%`} value={show(result.leader)} />
+        <Row label={copy?.gross ?? "Receita comercial"} value={show(result.gross)} />
+        <Row label={`${copy?.affiliate ?? "Afiliado"} ${affiliate}%`} value={show(result.affiliate)} />
+        <Row label={`${copy?.leader ?? "Líder"} ${leader}%`} value={show(result.leader)} />
         <Row label={`Varejo Investidor ${house}%`} value={show(result.house)} />
-        <Row label="Projeção mensal" value={show(result.monthly)} />
-        <Row label="Projeção anual" value={show(result.annual)} />
+        <Row label={copy?.monthly ?? "Projeção mensal"} value={show(result.monthly)} />
+        <Row label={copy?.annual ?? "Projeção anual"} value={show(result.annual)} />
         <p className="text-xs leading-6 text-paper/50">{disclaimer}</p>
       </dl>
     </div>
@@ -89,6 +91,7 @@ export function CommercialSimulator({
 }
 
 export function EquitySimulator({ locale, equity, enabled }: { locale: string; equity: number; enabled: boolean }) {
+  const copy = locale === "uk" || locale === "ms" ? localizedPartnersCopy[locale] : null;
   const [valuation, setValuation] = useState(100_000_000);
   const [individual, setIndividual] = useState(5);
   const [currency, setCurrency] = useState("BRL");
@@ -97,19 +100,19 @@ export function EquitySimulator({ locale, equity, enabled }: { locale: string; e
   const show = (value: number) => money(value, currency, locale);
   return (
     <div className="mt-8 border border-white/10 p-5">
-      <h3 className="font-serif text-2xl">Compreenda a arquitetura da participação societária.</h3>
-      <p className="mt-2 text-xs leading-6 text-paper/50">Valores hipotéticos. Não são avaliação atual, preço de aquisição, retorno ou liquidez.</p>
+      <h3 className="font-serif text-2xl">{copy?.equitySim ?? "Compreenda a arquitetura da participação societária."}</h3>
+      <p className="mt-2 text-xs leading-6 text-paper/50">{copy?.equityHypo ?? "Valores hipotéticos. Não são avaliação atual, preço de aquisição, retorno ou liquidez."}</p>
       <div className="mt-4 grid gap-3 md:grid-cols-3">
-        <select value={currency} onChange={(event) => setCurrency(event.target.value)} className="min-h-11 w-full min-w-0 border border-white/15 bg-transparent px-3 py-2" aria-label="Moeda">
+        <select value={currency} onChange={(event) => setCurrency(event.target.value)} className="min-h-11 w-full min-w-0 border border-white/15 bg-transparent px-3 py-2" aria-label={copy?.currency ?? "Moeda"}>
           {CURRENCIES.map((code) => <option key={code} value={code}>{code}</option>)}
         </select>
-        <input type="number" min={0} value={valuation} onChange={(event) => setValuation(Number(event.target.value))} className="min-h-11 w-full min-w-0 border border-white/15 bg-transparent px-3 py-2" aria-label="Valuation hipotético" />
-        <input type="number" min={0} max={100} value={individual} onChange={(event) => setIndividual(Number(event.target.value))} className="min-h-11 w-full min-w-0 border border-white/15 bg-transparent px-3 py-2" aria-label="Participação individual hipotética" />
+        <input type="number" min={0} value={valuation} onChange={(event) => setValuation(Number(event.target.value))} className="min-h-11 w-full min-w-0 border border-white/15 bg-transparent px-3 py-2" aria-label={copy?.valuation ?? "Valuation hipotético"} />
+        <input type="number" min={0} max={100} value={individual} onChange={(event) => setIndividual(Number(event.target.value))} className="min-h-11 w-full min-w-0 border border-white/15 bg-transparent px-3 py-2" aria-label={copy?.personal ?? "Participação individual hipotética"} />
       </div>
       <dl className="mt-4 grid gap-2 text-sm">
-        <Row label={`Sociedade independente ${equity}%`} value={show(result.companyValue)} />
-        <Row label="Participação indireta" value={`${result.indirectPercent.toLocaleString(locale === "pt" ? "pt-BR" : locale, { maximumFractionDigits: 2 })}%`} />
-        <Row label="Valor patrimonial proporcional hipotético" value={show(result.personalValue)} />
+        <Row label={`${copy?.company ?? "Sociedade independente"} ${equity}%`} value={show(result.companyValue)} />
+        <Row label={copy?.indirect ?? "Participação indireta"} value={`${result.indirectPercent.toLocaleString(locale === "pt" ? "pt-BR" : locale, { maximumFractionDigits: 2 })}%`} />
+        <Row label={copy?.proportional ?? "Valor patrimonial proporcional hipotético"} value={show(result.personalValue)} />
       </dl>
     </div>
   );

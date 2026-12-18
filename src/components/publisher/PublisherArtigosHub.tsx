@@ -30,6 +30,11 @@ import type { CatalogSearchArticle } from "../../publisher/public/catalogSearch"
 
 const PAGE_SIZE = 9;
 
+function formatPublishedDate(value: string, locale: string) {
+  const options = /^\d{4}-\d{2}-\d{2}$/.test(value) ? { timeZone: "UTC" } : undefined;
+  return new Date(value).toLocaleDateString(locale, options);
+}
+
 export function PublisherArtigosHub({
   articles,
   language,
@@ -246,7 +251,7 @@ export function PublisherArtigosHub({
                   <p className="mt-4 max-w-xl text-base leading-relaxed text-paper/65 md:text-lg">{featured.excerpt}</p>
                   <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.2em] text-paper/40">
                     {featured.category_name ? localizePublisherCategory(locale, featured.category_name) : copy.editorial} ·{" "}
-                    {new Date(featured.published_at).toLocaleDateString(dateLocale)}{featured.readingMinutes > 0 && ` · ${featured.readingMinutes} ${copy.readingMinute}`}
+                    {formatPublishedDate(featured.published_at, dateLocale)}{featured.readingMinutes > 0 && ` · ${featured.readingMinutes} ${copy.readingMinute}`}
                   </p>
                 </div>
               </Link>
@@ -298,7 +303,7 @@ export function PublisherArtigosHub({
                     ) : null}
                     <div className="flex flex-1 flex-col p-5 md:p-6">
                       <p className="text-[10px] font-bold uppercase tracking-widest text-gold/80">
-                        {post.category_name ? localizePublisherCategory(locale, post.category_name) : copy.editorial} · {new Date(post.published_at).toLocaleDateString(dateLocale)}{post.readingMinutes > 0 && ` · ${post.readingMinutes} ${copy.readingMinute}`}
+                        {post.category_name ? localizePublisherCategory(locale, post.category_name) : copy.editorial} · {formatPublishedDate(post.published_at, dateLocale)}{post.readingMinutes > 0 && ` · ${post.readingMinutes} ${copy.readingMinute}`}
                       </p>
                       <h3 className="mt-2 font-serif text-2xl tracking-tight group-hover:text-gold">{post.title}</h3>
                       <p className="mt-3 flex-1 text-sm leading-relaxed text-paper/60 line-clamp-4">{post.excerpt}</p>

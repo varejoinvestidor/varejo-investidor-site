@@ -161,9 +161,16 @@ function canonicalizeFirstSegment(pathname: string) {
   return `/${parts.join("/")}`;
 }
 
+/** Link to a verified localized public page, never silently point a menu at English. */
+export function verifiedLocalizedPath(pathname: string, locale: Locale): string | null {
+  const canonicalPath = canonicalizeFirstSegment(pathname);
+  if (isLimitedWebsiteLocale(locale) && !isLimitedWebsitePath(canonicalPath, locale)) return null;
+  return localizedPath(canonicalPath, locale);
+}
+
 export function localizedPath(pathname: string | null | undefined, locale: Locale) {
   const canonicalPath = canonicalizeFirstSegment(pathname || "/");
-  const urlSegment = localeToUrlSegment(isLimitedWebsiteLocale(locale) && !isLimitedWebsitePath(canonicalPath) ? DEFAULT_LOCALE : locale);
+  const urlSegment = localeToUrlSegment(isLimitedWebsiteLocale(locale) && !isLimitedWebsitePath(canonicalPath, locale) ? DEFAULT_LOCALE : locale);
 
   if (!urlSegment) return canonicalPath === "/home" ? "/" : canonicalPath;
   if (canonicalPath === "/") return `/${urlSegment}`;

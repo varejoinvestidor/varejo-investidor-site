@@ -1,3 +1,5 @@
+import { isVerifiedWebsiteLocaleRoute } from "./websiteLocaleRoutes";
+
 export const SUPPORTED_LOCALES = [
   "pt",
   "en",
@@ -50,8 +52,8 @@ export function isLimitedWebsiteLocale(locale: string | null | undefined): local
 }
 
 // Index only pages with matching copy; individual article alternates come from published translations.
-export function isLimitedWebsitePath(pathname: string) {
-  return pathname === "/" || pathname === "/artigos" || pathname.startsWith("/artigos/");
+export function isLimitedWebsitePath(pathname: string, locale: LimitedWebsiteLocale) {
+  return isVerifiedWebsiteLocaleRoute(locale, pathname);
 }
 
 

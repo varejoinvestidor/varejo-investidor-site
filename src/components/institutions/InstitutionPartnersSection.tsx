@@ -12,10 +12,11 @@ type Props = {
   title: string;
   text: string;
   locale: string;
+  hideCatalog?: boolean;
 };
 
 /** Use the same locale-specific catalog as Private. */
-export function InstitutionPartnersSection({ eyebrow, title, text, locale }: Props) {
+export function InstitutionPartnersSection({ eyebrow, title, text, locale, hideCatalog = false }: Props) {
   return (
     <section className="relative overflow-hidden border-b border-gold/[0.12] bg-ink px-5 py-16 text-paper md:px-8 md:py-20 lg:px-12 xl:px-16">
       <motion.div
@@ -39,10 +40,10 @@ export function InstitutionPartnersSection({ eyebrow, title, text, locale }: Pro
           />
         </div>
 
-        <div className="mt-12">
+        {!hideCatalog ? <div className="mt-12">
           <InstitutionBrandGrid locale={locale} />
           <p className="mt-6 text-xs leading-6 text-paper/70">{privateFaqChrome(locale).institutionNote}</p>
-        </div>
+        </div> : null}
       </motion.div>
     </section>
   );

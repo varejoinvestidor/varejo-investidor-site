@@ -9,6 +9,8 @@ import {
   useSiteLocale,
 } from "../../src/components/SiteSections";
 import { type Locale } from "../../src/i18n";
+import { rolloutEvents } from "./rolloutEvents";
+import { verifiedLocalizedPath } from "../../src/i18n/routing";
 import eventLight from "./eventsLight.module.css";
 import { FinanceCardMark, type FinanceMark } from "../../src/components/FinanceCardVisual";
 import { EditorialCardIllustration, type CardIllustration } from "../../src/components/EditorialCardIllustration";
@@ -676,8 +678,8 @@ function getCountryName(country: string) {
   return country;
 }
 
-function getCountryLabel(location: CountryLocation) {
-  const countryName = location.name ?? location.country;
+function getCountryLabel(location: CountryLocation, locale: Locale) {
+  const countryName = (locale === "uk" || locale === "ms") && location.code ? new Intl.DisplayNames(locale, { type: "region" }).of(location.code) ?? location.country : location.name ?? location.country;
 
   if (!location.code) {
     return countryName;
@@ -687,7 +689,7 @@ function getCountryLabel(location: CountryLocation) {
 }
 
 function getCountryGroups(locale: Locale) {
-  const primaryKeys = uniqueCountryKeys(primaryCountryKeysByLocale[locale] ?? primaryCountryKeysByLocale.en);
+  const primaryKeys = uniqueCountryKeys(locale === "ms" ? ["malaysia", "singapore"] : locale === "uk" ? ["poland", "germany", "czechRepublic"] : primaryCountryKeysByLocale[locale] ?? primaryCountryKeysByLocale.en);
   const preferredOtherKeys = uniqueCountryKeys(preferredOtherCountryKeysByLocale[locale] ?? preferredOtherCountryKeysByLocale.en);
   const otherKeys = uniqueCountryKeys([...preferredOtherKeys, ...allCountryKeys]).filter((key) => !primaryKeys.includes(key));
 
@@ -716,18 +718,21 @@ function SectionTitle({ eyebrow, title }: { eyebrow: string; title: string }) {
   );
 }
 
-function FormField({ label, name, type = "text", placeholder }: { label: string; name: string; type?: string; placeholder: string }) {
+function FormField({ label, name, type = "text", placeholder, required }: { label: string; name: string; type?: string; placeholder?: string; required?: boolean }) {
   return (
     <label className="block">
       <span className="text-[10px] font-black uppercase tracking-[0.18em] text-paper/82">{label}</span>
-      <input name={name} type={type} placeholder={placeholder} className="mt-2 w-full border border-gold/20 bg-ink px-4 py-3 text-sm font-bold text-paper outline-none transition placeholder:text-paper/35 focus:border-gold" />
+      <input name={name} type={type} required={required} placeholder={placeholder} className="mt-2 w-full border border-gold/20 bg-ink px-4 py-3 text-sm font-bold text-paper outline-none transition placeholder:text-paper/35 focus:border-gold" />
     </label>
   );
 }
 
-export default function EventsClient() {
-  const { locale, t, changeLocale } = useSiteLocale();
-  const copy = copyByLocale[locale] ?? copyByLocale.en;
+export default function EventsClient({ initialLocale }: { initialLocale?: "uk" | "ms" }) {
+  const { locale: detectedLocale, t, changeLocale } = useSiteLocale();
+  const locale = initialLocale ?? detectedLocale;
+  const localized = locale === "uk" || locale === "ms" ? rolloutEvents[locale] : null;
+  const copy: EventCopy = localized?.copy ?? copyByLocale[locale] ?? copyByLocale.en;
+  const directory = localized ? verifiedLocalizedPath("/canais-whatsapp", locale) : null;
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -735,9 +740,9 @@ export default function EventsClient() {
   const [utmParams, setUtmParams] = useState({ source: "", campaign: "", medium: "" });
   const signupDate = useMemo(() => new Date().toISOString(), []);
   const countryGroups = getCountryGroups(locale);
-  const countryLabels = countryGroupLabelsByLocale[locale] ?? countryGroupLabelsByLocale.en;
+  const countryLabels = localized ? { primary: localized.ui.primaryCountries, other: localized.ui.otherCountries } : countryGroupLabelsByLocale[locale] ?? countryGroupLabelsByLocale.en;
   const locations = [...countryGroups.primary, ...countryGroups.other];
-  const activeCountry = locations.find((item) => (item.name ?? item.country) === selectedCountry) ?? locations[0];
+  const activeCountry = locations.find((item) => (item.name ?? item.country) === selectedCountry) ?? (localized ? null : locations[0]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -751,6 +756,7 @@ export default function EventsClient() {
   return (
     <>
       <SiteChrome locale={locale} t={t} onLocaleChange={changeLocale} />
+      <main lang={initialLocale}>
       <section className="relative overflow-hidden px-5 pb-16 pt-24 md:px-8 md:pb-24 md:pt-32">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_20%_10%,rgba(201,155,62,0.16),transparent_32%),radial-gradient(circle_at_80%_20%,rgba(21,129,84,0.12),transparent_34%)]" />
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.02fr_0.78fr] lg:items-center">
@@ -763,7 +769,7 @@ export default function EventsClient() {
             </div>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a href="#convites" className="border border-gold bg-gold px-6 py-4 text-center text-xs font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5 hover:bg-[#d4a858]">{copy.primary}</a>
-              <a href="https://whatsapp.com/channel/0029Vb7ZJmPDeONG2GlkRb2Z" target="_blank" rel="noopener noreferrer" className="border border-rise/45 bg-rise/10 px-6 py-4 text-center text-xs font-black uppercase tracking-[0.16em] text-rise transition hover:-translate-y-0.5 hover:bg-rise/16">{copy.secondary}</a>
+              {localized ? (directory ? <a href={directory} className="border border-gold/30 px-6 py-4 text-center text-xs font-black uppercase text-paper">{copy.secondary}</a> : null) : <a href="https://whatsapp.com/channel/0029Vb7ZJmPDeONG2GlkRb2Z" target="_blank" rel="noopener noreferrer" className="border border-rise/45 bg-rise/10 px-6 py-4 text-center text-xs font-black uppercase tracking-[0.16em] text-rise transition hover:-translate-y-0.5 hover:bg-rise/16">{copy.secondary}</a>}
             </div>
           </motion.div>
 
@@ -804,7 +810,7 @@ export default function EventsClient() {
           <div className="mt-8 grid gap-4 lg:grid-cols-3">
             {copy.tracks.map((track, index) => (
               <div key={track.title} className={`border p-6 shadow-premium ${index === 0 ? "border-red-500/30 bg-red-500/[0.04]" : index === 1 ? "border-gold/30 bg-gold/[0.04]" : "border-rise/30 bg-rise/[0.04]"}`}>
-                <p className="text-[10px] font-black uppercase tracking-[0.22em] text-gold">Nível</p>
+                <p className="text-[10px] font-black uppercase tracking-[0.22em] text-gold">{localized?.ui.level ?? "Nível"}</p>
                 <h3 className="mt-3 text-2xl font-black uppercase text-paper">{track.title}</h3>
                 <div data-event-art="track"><EditorialCardIllustration name={trackArt[index] ?? "home-journey"} compact /></div>
                 <p className="mt-4 text-sm leading-7 text-paper/68">{track.text}</p>
@@ -819,7 +825,7 @@ export default function EventsClient() {
 
       <section className="px-5 py-14 md:px-8 md:py-20">
         <div className="mx-auto max-w-7xl">
-          <SectionTitle eyebrow="Agenda" title={copy.stepsTitle} />
+          <SectionTitle eyebrow={localized?.ui.agenda ?? "Agenda"} title={copy.stepsTitle} />
           <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {copy.steps.map((step, index) => (
               <div key={step.step} className="border border-gold/14 bg-paper/[0.03] p-5">
@@ -840,8 +846,8 @@ export default function EventsClient() {
           <div>
             <SectionTitle eyebrow={copy.formEyebrow} title={copy.formTitle} />
             <p className="mt-5 max-w-2xl text-sm leading-7 text-paper/64">{copy.formText}</p>
-            {submitted ? <div className="mt-6 border border-rise/35 bg-rise/[0.08] p-4 text-sm font-bold leading-6 text-paper">{copy.success}</div> : null}
-            {submitError ? <div className="mt-4 border border-bear/40 bg-bear/10 p-4 text-sm text-paper">{submitError}</div> : null}
+            {submitted ? <div role="status" className="mt-6 border border-rise/35 bg-rise/[0.08] p-4 text-sm font-bold leading-6 text-paper">{copy.success}</div> : null}
+            {submitError ? <div role="alert" className="mt-4 border border-bear/40 bg-bear/10 p-4 text-sm text-paper">{submitError}</div> : null}
           </div>
 
           <form
@@ -877,13 +883,13 @@ export default function EventsClient() {
                 });
                 const json = (await res.json().catch(() => ({}))) as { error?: string };
                 if (!res.ok) {
-                  setSubmitError(json.error ?? "Não foi possível enviar. Tente novamente.");
+                  setSubmitError(localized?.ui.error ?? json.error ?? "Não foi possível enviar. Tente novamente.");
                   return;
                 }
                 setSubmitted(true);
                 form.reset();
               } catch {
-                setSubmitError("Falha de conexão. Verifique a internet e tente de novo.");
+                setSubmitError(localized?.ui.connection ?? "Falha de conexão. Verifique a internet e tente de novo.");
               } finally {
                 setSubmitting(false);
               }
@@ -894,30 +900,32 @@ export default function EventsClient() {
             <input type="hidden" name="signupDate" value={signupDate} />
             <input type="hidden" name="date" value={signupDate} />
             <input type="hidden" name="origin" value="Pagina Eventos" />
-            <input type="hidden" name="continent" value={activeCountry.continent} />
-            <input type="hidden" name="countryCode" value={activeCountry.code ?? ""} />
+            <input type="hidden" name="continent" value={activeCountry?.continent ?? ""} />
+            <input type="hidden" name="countryCode" value={activeCountry?.code ?? ""} />
             <input type="hidden" name="utm_source" value={utmParams.source} />
             <input type="hidden" name="utm_campaign" value={utmParams.campaign} />
             <input type="hidden" name="utm_medium" value={utmParams.medium} />
             <div className="grid gap-4 sm:grid-cols-2">
-              <FormField label={copy.fields.name} name="name" placeholder={copy.fields.name} />
-              <FormField label={copy.fields.email} name="email" type="email" placeholder="email@email.com" />
-              <FormField label={copy.fields.whatsapp} name="whatsapp" placeholder="+55 11 90000-0000" />
+              <FormField label={copy.fields.name} name="name" placeholder={copy.fields.name} required={Boolean(localized)} />
+              <FormField label={copy.fields.email} name="email" type="email" placeholder={localized ? undefined : "email@email.com"} required={Boolean(localized)} />
+              <FormField label={copy.fields.whatsapp} name="whatsapp" type={localized ? "tel" : "text"} placeholder={localized ? undefined : "+55 11 90000-0000"} />
               <label className="block">
                 <span className="text-[10px] font-black uppercase tracking-[0.18em] text-paper/82">{copy.fields.country}</span>
-                <select name="country" className="mt-2 w-full border border-gold/20 bg-ink px-4 py-3 text-sm font-bold text-paper outline-none transition focus:border-gold" value={activeCountry.name ?? activeCountry.country} onChange={(event) => setSelectedCountry(event.target.value)}>
+                <select name="country" className="mt-2 w-full border border-gold/20 bg-ink px-4 py-3 text-sm font-bold text-paper outline-none transition focus:border-gold" required={Boolean(localized)} value={activeCountry?.name ?? activeCountry?.country ?? ""} onChange={(event) => setSelectedCountry(event.target.value)}>
+                  {localized ? <option value="">{copy.fields.country}</option> : null}
                   <optgroup label={countryLabels.primary}>
-                    {countryGroups.primary.map((location) => <option key={location.code ?? location.country} value={location.name ?? location.country} className="bg-ink text-paper">{getCountryLabel(location)}</option>)}
+                    {countryGroups.primary.map((location) => <option key={location.code ?? location.country} value={location.name ?? location.country} className="bg-ink text-paper">{getCountryLabel(location, locale)}</option>)}
                   </optgroup>
                   <optgroup label={countryLabels.other}>
-                    {countryGroups.other.map((location) => <option key={location.code ?? location.country} value={location.name ?? location.country} className="bg-ink text-paper">{getCountryLabel(location)}</option>)}
+                    {countryGroups.other.map((location) => <option key={location.code ?? location.country} value={location.name ?? location.country} className="bg-ink text-paper">{getCountryLabel(location, locale)}</option>)}
                   </optgroup>
                 </select>
               </label>
               <label className="block">
                 <span className="text-[10px] font-black uppercase tracking-[0.18em] text-paper/82">{copy.fields.city}</span>
-                <select name="city" className="mt-2 w-full border border-gold/20 bg-ink px-4 py-3 text-sm font-bold text-paper outline-none transition focus:border-gold">
-                  {activeCountry.cities.map((city) => <option key={city} value={city} className="bg-ink text-paper">{city}</option>)}
+                <select name="city" required={Boolean(localized)} disabled={Boolean(localized) && !activeCountry} key={activeCountry?.code ?? "empty"} className="mt-2 w-full border border-gold/20 bg-ink px-4 py-3 text-sm font-bold text-paper outline-none transition focus:border-gold">
+                  {localized ? <option value="">{copy.fields.city}</option> : null}
+                  {activeCountry?.cities.map((city) => <option key={city} value={city} className="bg-ink text-paper">{city}</option>)}
                 </select>
               </label>
             </div>
@@ -926,7 +934,7 @@ export default function EventsClient() {
               disabled={submitting}
               className="mt-5 w-full border border-gold bg-gold px-6 py-4 text-center text-xs font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5 hover:bg-[#d4a858] disabled:opacity-60"
             >
-              {submitting ? "Enviando…" : copy.formButton}
+              {submitting ? (localized?.ui.sending ?? "Enviando…") : copy.formButton}
             </button>
           </form>
         </div>
@@ -948,6 +956,16 @@ export default function EventsClient() {
           <a href="#convites" className="mt-6 inline-flex border border-gold bg-gold px-6 py-4 text-xs font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5 hover:bg-[#d4a858]">{copy.primary}</a>
         </div>
       </section>
+      {localized ? <section className="mx-auto max-w-7xl space-y-4 px-5 pb-16 md:px-8">
+        <h2 className="text-3xl font-black text-paper">{localized.ui.faqTitle}</h2>
+        {[[localized.ui.q1, localized.ui.a1], [localized.ui.q2, localized.ui.a2]].map(([question, answer]) => (
+          <details key={question} className="border border-gold/20 p-4 text-paper">
+            <summary className="cursor-pointer font-bold">{question}</summary>
+            <p className="pt-3 text-sm leading-7">{answer}</p>
+          </details>
+        ))}
+      </section> : null}
+      </main>
       <SupportFooter t={t} locale={locale} onLocaleChange={changeLocale} />
     </>
   );
