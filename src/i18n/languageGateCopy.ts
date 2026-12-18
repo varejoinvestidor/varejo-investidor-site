@@ -42,6 +42,24 @@ const en: LanguageGateUiCopy = {
 };
 
 const copyByLocale: Partial<Record<SupportedLocale, LanguageGateUiCopy>> = {
+  uk: {
+    platformTagline: "Глобальна фінансова платформа", eyebrow: "Varejo Investidor", title: "Виберіть мову",
+    subtitle: "Виберіть мову Varejo Investidor. Ми збережемо її для навігації, матеріалів і регіональних форматів під час наступних відвідувань.",
+    suggestedLead: "Рекомендуємо:", suggestedPending: "Підтвердьте вибір нижче.", suggestedBadge: "Рекомендовано", enter: "Увійти",
+    geoHint: (country, language) => `З огляду на ваше місцезнаходження (${country}) рекомендуємо мову: ${language}.`,
+    browserHint: (language) => `За налаштуваннями браузера рекомендуємо мову: ${language}.`,
+    defaultHint: "Не вдалося визначити регіон. Виберіть мову зі списку.", continueIn: (language) => `Продовжити: ${language}`,
+    expandingNote: "Ми поступово додаємо матеріали новими мовами.", listAria: "Доступні мови", tierGlobal: "Основні мови", tierExpanding: "Мови, якими сайт розширюється",
+  },
+  ms: {
+    platformTagline: "Platform kewangan global", eyebrow: "Varejo Investidor", title: "Pilih bahasa anda",
+    subtitle: "Pilih bahasa Varejo Investidor. Pilihan ini menentukan navigasi, kandungan dan pemformatan serantau pada setiap lawatan.",
+    suggestedLead: "Cadangan untuk anda:", suggestedPending: "Sahkan pilihan anda di bawah.", suggestedBadge: "Disyorkan", enter: "Masuk",
+    geoHint: (country, language) => `Berdasarkan lokasi anda (${country}), kami mengesyorkan ${language}.`,
+    browserHint: (language) => `Berdasarkan tetapan pelayar anda, kami mengesyorkan ${language}.`,
+    defaultHint: "Kami tidak dapat mengesan rantau anda. Pilih mana-mana bahasa dalam senarai.", continueIn: (language) => `Teruskan dalam ${language}`,
+    expandingNote: "Kami menambah kandungan dalam bahasa baharu secara berperingkat.", listAria: "Bahasa yang tersedia", tierGlobal: "Bahasa utama", tierExpanding: "Bahasa dalam peluasan",
+  },
   en,
   pt: {
     ...en,
