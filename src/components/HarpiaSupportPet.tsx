@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { INSTITUTIONAL_CHARACTER_ART } from "../data/institutionalCharacterArt";
-import { isSupportedLocale, type SupportedLocale } from "../i18n/locales";
+import { isRtlLocale, isSupportedLocale, type SupportedLocale } from "../i18n/locales";
 import styles from "./HarpiaSupportPet.module.css";
 
 const dismissText: Record<SupportedLocale, string> = {
@@ -17,6 +17,45 @@ const dismissText: Record<SupportedLocale, string> = {
   he: "סגירת התמיכה של Harpia",
 };
 
+type TopicCopy = readonly [string, string, string, string, string, string];
+
+// Five visible labels followed by one native-language WhatsApp message template.
+const topicCopy: Record<SupportedLocale, TopicCopy> = {
+  pt: ["Sinais Elite", "Formação", "Pagamentos e acesso", "Parcerias e serviços", "Outro assunto", "Olá! Preciso de ajuda. Assunto: %s."],
+  en: ["Elite signals", "Training", "Payments and access", "Partnerships and services", "Something else", "Hi! I need some help. Topic: %s."],
+  es: ["Señales Elite", "Formación", "Pagos y acceso", "Alianzas y servicios", "Otro asunto", "¡Hola! Necesito ayuda. Tema: %s."],
+  fr: ["Signaux Elite", "Formation", "Paiements et accès", "Partenariats et services", "Autre sujet", "Bonjour ! J’ai besoin d’aide. Sujet : %s."],
+  de: ["Elite-Signale", "Kurse", "Zahlung und Zugang", "Partnerschaften und Leistungen", "Anderes Anliegen", "Hallo! Ich brauche Hilfe. Thema: %s."],
+  it: ["Segnali Elite", "Formazione", "Pagamenti e accesso", "Partnership e servizi", "Altro argomento", "Ciao! Mi serve aiuto. Argomento: %s."],
+  ar: ["إشارات Elite", "التدريب", "الدفع والوصول", "الشراكات والخدمات", "موضوع آخر", "مرحبًا! أحتاج إلى المساعدة. الموضوع: %s."],
+  fa: ["سیگنال‌های Elite", "آموزش", "پرداخت و دسترسی", "همکاری‌ها و خدمات", "موضوع دیگر", "سلام! به کمک نیاز دارم. موضوع: %s."],
+  hi: ["एलीट सिग्नल", "प्रशिक्षण", "भुगतान और पहुँच", "साझेदारी और सेवाएँ", "कोई अन्य विषय", "नमस्ते! मुझे मदद चाहिए। विषय: %s।"],
+  ur: ["ایلیٹ سگنلز", "تربیت", "ادائیگی اور رسائی", "شراکت داری اور خدمات", "دیگر موضوع", "سلام! مجھے مدد چاہیے۔ موضوع: %s۔"],
+  bn: ["এলিট সিগন্যাল", "প্রশিক্ষণ", "পেমেন্ট ও প্রবেশাধিকার", "অংশীদারত্ব ও সেবা", "অন্য বিষয়", "নমস্কার! আমার সাহায্য দরকার। বিষয়: %s।"],
+  tr: ["Elite sinyalleri", "Eğitim", "Ödemeler ve erişim", "İş ortaklıkları ve hizmetler", "Diğer konular", "Merhaba! Yardıma ihtiyacım var. Konu: %s."],
+  ru: ["Сигналы Elite", "Обучение", "Оплата и доступ", "Партнёрство и услуги", "Другой вопрос", "Здравствуйте! Мне нужна помощь. Тема: %s."],
+  id: ["Sinyal Elite", "Pelatihan", "Pembayaran dan akses", "Kemitraan dan layanan", "Topik lain", "Halo! Saya perlu bantuan. Topik: %s."],
+  vi: ["Tín hiệu Elite", "Đào tạo", "Thanh toán và truy cập", "Đối tác và dịch vụ", "Chủ đề khác", "Xin chào! Tôi cần hỗ trợ. Chủ đề: %s."],
+  th: ["สัญญาณ Elite", "การเรียนรู้", "การชำระเงินและการเข้าถึง", "ความร่วมมือและบริการ", "เรื่องอื่น ๆ", "สวัสดี! ขอความช่วยเหลือในเรื่อง %s"],
+  tl: ["Mga signal ng Elite", "Pagsasanay", "Bayad at access", "Pakikipagsosyo at mga serbisyo", "Ibang paksa", "Kumusta! Kailangan ko ng tulong. Paksa: %s."],
+  zh: ["Elite 信号", "培训课程", "付款和访问权限", "合作与服务", "其他问题", "您好！我需要帮助。主题：%s。"],
+  ja: ["Elite シグナル", "学習コース", "支払いとアクセス", "提携・サービス", "その他", "こんにちは。%sについて相談したいです。"],
+  ko: ["Elite 시그널", "교육 과정", "결제 및 이용 권한", "제휴 및 서비스", "기타 문의", "안녕하세요! 문의 주제는 %s입니다."],
+  pl: ["Sygnały Elite", "Szkolenia", "Płatności i dostęp", "Partnerstwo i usługi", "Inna sprawa", "Dzień dobry! Potrzebuję pomocy. Temat: %s."],
+  he: ["איתותי Elite", "הכשרה", "תשלומים וגישה", "שותפויות ושירותים", "נושא אחר", "שלום! אשמח לעזרה. הנושא: %s."],
+};
+
+function whatsappHref(link: string, template: string, topic: string) {
+  try {
+    const url = new URL(link);
+    if (url.protocol === "https:" && ["wa.me", "api.whatsapp.com"].includes(url.hostname)) {
+      url.searchParams.set("text", template.replace("%s", topic));
+      return url.toString();
+    }
+  } catch { /* Preserve the configured support link if it cannot be parsed. */ }
+  return link;
+}
+
 const SESSION_KEY = "vi-harpia-support-dismissed";
 
 type Props = {
@@ -29,6 +68,10 @@ type Props = {
 export function HarpiaSupportPet({ locale, support, hidden = false, onContact }: Props) {
   const [dismissed, setDismissed] = useState(false);
   const activeLocale = isSupportedLocale(locale) ? locale : "en";
+  const [open, setOpen] = useState(false);
+  const pickerId = useId();
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const [elite, training, billing, partnership, other, message] = topicCopy[activeLocale];
 
   useEffect(() => {
     try {
@@ -37,6 +80,7 @@ export function HarpiaSupportPet({ locale, support, hidden = false, onContact }:
   }, []);
 
   function dismiss() {
+    setOpen(false);
     setDismissed(true);
     try {
       window.sessionStorage.setItem(SESSION_KEY, "1");
@@ -46,13 +90,25 @@ export function HarpiaSupportPet({ locale, support, hidden = false, onContact }:
   if (dismissed || hidden) return null;
 
   return (
-    <div data-harpia-support className={styles.widget}>
-      <a
+    <div
+      data-harpia-support
+      className={styles.widget}
+      dir={isRtlLocale(activeLocale) ? "rtl" : "ltr"}
+      onKeyDown={(event) => {
+        if (!open || event.key !== "Escape") return;
+        event.preventDefault();
+        event.stopPropagation();
+        setOpen(false);
+        triggerRef.current?.focus();
+      }}
+    >
+      <button
+        ref={triggerRef}
         className={styles.action}
-        href={support.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={onContact}
+        type="button"
+        aria-expanded={open}
+        aria-controls={pickerId}
+        onClick={() => setOpen((value) => !value)}
       >
         <span className={styles.pet} aria-hidden="true">
           <Image {...INSTITUTIONAL_CHARACTER_ART.harpia} alt="" sizes="72px" className={styles.portrait} />
@@ -61,7 +117,31 @@ export function HarpiaSupportPet({ locale, support, hidden = false, onContact }:
           <span className={styles.label}>{support.button}</span>
           <span className={styles.channel}>WhatsApp</span>
         </span>
-      </a>
+      </button>
+      <ul
+        id={pickerId}
+        className={styles.topics}
+        aria-label={support.button}
+        hidden={!open}
+      >
+        {[elite, training, billing, partnership, other].map((topic) => (
+          <li key={topic} className={styles.topic}>
+            <a
+              href={whatsappHref(support.link, message, topic)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.topicLink}
+              onClick={() => {
+                onContact?.();
+                setOpen(false);
+                triggerRef.current?.focus();
+              }}
+            >
+              {topic}
+            </a>
+          </li>
+        ))}
+      </ul>
       <button
         className={styles.dismiss}
         type="button"
