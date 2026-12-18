@@ -1,5 +1,6 @@
 import { EditorialCardIllustration } from "../../src/components/EditorialCardIllustration";
 import type { SupportedLocale } from "../../src/i18n";
+import { getNativeLevelLocale } from "../../src/data/nativeLevelLocale";
 import styles from "./formiga.module.css";
 
 type Copy = {
@@ -79,9 +80,10 @@ const realLife = {
 
 export function FormigaRealLife({ locale }: { locale: SupportedLocale }) {
   const language = locale === "pt" || locale === "es" ? locale : "en";
-  const copy = realLife[language];
+  const native = getNativeLevelLocale(locale);
+  const copy = native?.lifeFormiga ?? realLife[language];
   return (
-    <section id="formiga-vida-real" className={`${styles.content} ${styles.realLife}`} aria-labelledby="formiga-real-life-title" lang={language} dir="ltr">
+    <section id="formiga-vida-real" className={`${styles.content} ${styles.realLife}`} aria-labelledby="formiga-real-life-title" lang={native ? locale : language} dir="ltr">
       <div className={styles.wrap}>
         <div className={styles.realLifeIntro}>
           <div className={styles.sectionHeading}>

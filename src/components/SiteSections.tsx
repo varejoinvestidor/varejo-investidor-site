@@ -449,7 +449,7 @@ export function SiteChrome({
       ...(isLimitedWebsiteLocale(locale) ? [
         { label: navCopy.platforms, href: localizedPage("/plataformas"), activePaths: ["/plataformas", `/${locale}/platforms`] },
         { label: navCopy.tools, href: localizedPage("/ferramentas"), activePaths: ["/ferramentas", `/${locale}/ferramentas`] },
-        { label: navCopy.markets, href: localizedPage("/forex"), activePaths: ["/forex", ...publicMarketSlugs.map((slug) => `/${locale}/${slug}`)] },
+        { label: navCopy.markets, href: localizedPage("/forex"), activePaths: ["/forex", ...publicMarketSlugs.map((slug) => `/${locale}/${slug}`), `/${locale}/fundos-imobiliarios`] },
       ] : []),
       {
         label: navCopy.partners,
@@ -1031,6 +1031,9 @@ export function SupportFooter({
   ];
   const structureFooterLinks = [
     { href: localizedFooterPage("/sinais"), label: "Elite" },
+    ...(isLimitedWebsiteLocale(locale) && verifiedLocalizedPath("/elite-report", locale) ? [
+      { href: localizedFooterPage("/elite-report"), label: locale === "uk" ? "Про звіт Elite" : "Perihal laporan Elite" },
+    ] : []),
     { href: localizedFooterPage("/select"), label: "Select" },
     { href: localizedFooterPage("/private"), label: "Private" },
   ];
@@ -1161,7 +1164,7 @@ export function SupportFooter({
                 <LanguageSwitcher locale={locale} onChange={onLocaleChange} variant="footer" />
               </div>
               <a
-                href="/idioma"
+                href={verifiedLocalizedPath("/idioma", locale) ?? "/idioma"}
                 className="mt-3 inline-block text-[11px] font-bold uppercase tracking-[0.14em] text-paper/[0.45] transition hover:text-gold"
               >
                 {footerLabels.allLanguages}

@@ -1,14 +1,16 @@
 import Image from "next/image";
 import { formationPatrimonyArchitecture } from "../../data/formationPatrimonyArchitecture";
+import { getNativeLevelLocale } from "../../data/nativeLevelLocale";
 import styles from "./PatrimonyArchitecture.module.css";
 
 type Level = keyof typeof formationPatrimonyArchitecture;
 export function PatrimonyArchitecture({ level, locale }: {level:Level;locale:string}) {
   const lang=locale === "pt" || locale === "es" ? locale : "en";
-  const data=formationPatrimonyArchitecture[level][lang];
-  const layersTitle={pt:"Camadas da estrutura",en:"Layers of the structure",es:"Capas de la estructura"}[lang];
+  const native=getNativeLevelLocale(locale);
+  const data=native?.architecture[level] ?? formationPatrimonyArchitecture[level][lang];
+  const layersTitle=native?.ui.layersTitle ?? {pt:"Camadas da estrutura",en:"Layers of the structure",es:"Capas de la estructura"}[lang];
   return (
-    <section id="arquitetura-patrimonial" data-formation-architecture={level} className={styles.section} lang={lang === "pt" ? "pt-BR" : lang} dir="ltr" aria-labelledby={`patrimony-${level}`}>
+    <section id="arquitetura-patrimonial" data-formation-architecture={level} className={styles.section} lang={native ? locale : lang === "pt" ? "pt-BR" : lang} dir="ltr" aria-labelledby={`patrimony-${level}`}>
       <div className={styles.wrap}>
         <header className={styles.header}>
           <div>

@@ -61,6 +61,8 @@ export function GlobalCountryGlobe({
   availableCodes,
   highlightedCodes,
   lang = "pt",
+  countryNames,
+  localizedLabels,
   points = focusMarkets,
   variant = "market",
 }: {
@@ -68,7 +70,12 @@ export function GlobalCountryGlobe({
   onCountryChange: (country: string) => void;
   availableCodes: string[];
   highlightedCodes?: readonly string[];
-  lang?: "pt" | "en";
+  lang?: "pt" | "en" | "uk" | "ms";
+  countryNames?: Readonly<Record<string, string>>;
+  localizedLabels?: Readonly<Record<
+    "visual" | "dragWithCountries" | "dragWithoutCountries" | "markets" | "restore" | "go" |
+    "pause" | "rotateLabel" | "zoomIn" | "zoomOut" | "zoomReset" | "zoomLabel" | "unavailable", string
+  >>;
   points?: readonly GlobePoint[];
   variant?: "market" | "analytics";
 }) {
@@ -89,7 +96,19 @@ export function GlobalCountryGlobe({
   const gesture = useRef<{ pointer: number; x: number; y: number; moved: boolean; code: string | null }>();
   const selectedCenter = useMemo(() => centerFor(chosen, points), [chosen, points]);
 
-  const text = lang === "pt" ? {
+  const text = localizedLabels ? { ...localizedLabels, guide: supported.size ? localizedLabels.dragWithCountries : localizedLabels.dragWithoutCountries } : lang === "uk" ? {
+    visual: "Інтерактивний географічний глобус",
+    guide: supported.size ? "Перетягніть глобус або оберіть точку." : "Перетягніть глобус, щоб його дослідити.",
+    markets: "Позначені ринки", restore: "Центрувати точку", go: "Обертати", pause: "Призупинити",
+    rotateLabel: "Автоматичне обертання", zoomIn: "Наблизити", zoomOut: "Віддалити", zoomReset: "Скинути масштаб", zoomLabel: "Масштаб глобуса",
+    unavailable: "На цьому масштабі обрана точка недоступна.",
+  } : lang === "ms" ? {
+    visual: "Glob geografi interaktif",
+    guide: supported.size ? "Seret glob atau pilih lokasi." : "Seret glob untuk meneroka.",
+    markets: "Pasaran pilihan", restore: "Pusatkan lokasi", go: "Putar", pause: "Jeda",
+    rotateLabel: "Putaran automatik", zoomIn: "Zum masuk", zoomOut: "Zum keluar", zoomReset: "Tetapkan semula zum", zoomLabel: "Zum glob",
+    unavailable: "Lokasi dipilih tidak tersedia pada skala peta ini.",
+  } : lang === "pt" ? {
     visual: "Globo geográfico interativo",
     guide: supported.size ? "Arraste o globo ou selecione um país." : "Arraste o globo para explorar.",
     markets: "Mercados em destaque",
@@ -169,10 +188,10 @@ export function GlobalCountryGlobe({
       markers: points.flatMap((market) => {
         const point = visiblePin(market.center) && projection(market.center);
         if (!point || !supported.has(market.code) || market.code === chosen) return [];
-        return [{ code: market.code, name: market.name[lang === "pt" ? 0 : 1], point }];
+        return [{ code: market.code, name: (countryNames?.[market.code] ?? market.name[lang === "pt" ? 0 : 1]), point }];
       }),
     };
-  }, [chosen, lang, points, rotation, selectedCenter, supported]);
+  }, [chosen, countryNames, lang, points, rotation, selectedCenter, supported]);
 
   const select = (code: string) => {
     if (!supported.has(code)) return;
@@ -320,7 +339,7 @@ export function GlobalCountryGlobe({
           {points.filter((market) => supported.has(market.code)).map((market) => (
             <li key={market.code}>
               <button type="button" aria-pressed={chosen === market.code} onClick={() => select(market.code)}>
-                {market.name[lang === "pt" ? 0 : 1]}
+                {(countryNames?.[market.code] ?? market.name[lang === "pt" ? 0 : 1])}
               </button>
             </li>
           ))}

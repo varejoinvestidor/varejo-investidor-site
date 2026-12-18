@@ -1,5 +1,7 @@
 "use client";
 
+import { panelText, panelIntl, type PanelLanguage } from "./rolloutCopy";
+
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { globalPanelIndicators, type GlobalPanelMetric, type GlobalPanelObservation } from "../../../src/data/globalCountryPanelTypes";
 import styles from "./global-panel-history.module.css";
@@ -8,7 +10,7 @@ type Country = {code: string; name: string};
 type Series = Partial<Record<GlobalPanelMetric, GlobalPanelObservation[]>>;
 type History = {country: string; checkedAt: string; series: Series};
 type RequestState = {code: string; data?: History; error?: boolean};
-type Lang = "pt" | "en";
+type Lang = PanelLanguage;
 
 const metrics: Record<GlobalPanelMetric, [string, string, "usd" | "local" | "pct" | "count"]> = {
   gdp: ["PIB nominal (US$)", "Nominal GDP (US$)", "usd"],
@@ -85,9 +87,8 @@ export function GlobalPanelHistory({country, peer, lang}: {country: Country; pee
   const peerShown = local ? undefined : compare;
   const mainState = useHistory(country.code);
   const peerState = useHistory(compare?.code);
-  const pt = lang === "pt";
-  const locale = pt ? "pt-BR" : "en-US";
-  const label = metrics[metric][pt ? 0 : 1];
+  const locale = panelIntl[lang];
+  const label = panelText(lang, metrics[metric][0], metrics[metric][1]);
   const kind = metrics[metric][2];
   const rawMain = useMemo(() => observations(mainState?.data?.series, metric), [mainState, metric]);
   const rawPeer = useMemo(() => local ? [] : observations(peerState?.data?.series, metric), [peerState, metric, local]);
@@ -126,29 +127,29 @@ export function GlobalPanelHistory({country, peer, lang}: {country: Country; pee
     return kind === "usd" && !short ? `US$ ${formatted}` : formatted;
   };
   const countryStatus = (item: Country, state: RequestState | undefined, points: GlobalPanelObservation[]) => state?.error
-    ? (pt ? `Não foi possível carregar a série de ${item.name}.` : `Could not load the series for ${item.name}.`)
-    : !state ? (pt ? `Carregando a série de ${item.name}…` : `Loading the series for ${item.name}…`)
-      : !points.length ? (pt ? `Sem observações para ${item.name} no período selecionado.` : `No observations for ${item.name} in the selected period.`)
+    ? panelText(lang, "Não foi possível carregar a série de {name}.", "Could not load the series for {name}.").replace("{name}", item.name)
+    : !state ? panelText(lang, "Carregando a série de {name}…", "Loading the series for {name}…").replace("{name}", item.name)
+      : !points.length ? panelText(lang, "Sem observações para {name} no período selecionado.", "No observations for {name} in the selected period.").replace("{name}", item.name)
         : "";
-  const missing = pt ? "Sem dado" : "Not reported";
+  const missing = panelText(lang, "Sem dado", "Not reported");
 
   return <section aria-labelledby={`${id}-heading`} className={styles.panel}>
     <header className={styles.heading}>
       <div>
-        <p className={styles.kicker}>{pt ? "SÉRIES ANUAIS" : "ANNUAL SERIES"}</p>
-        <h3 id={`${id}-heading`}>{pt ? "Histórico dos indicadores" : "Indicator history"}</h3>
+        <p className={styles.kicker}>{panelText(lang, "SÉRIES ANUAIS", "ANNUAL SERIES")}</p>
+        <h3 id={`${id}-heading`}>{panelText(lang, "Histórico dos indicadores", "Indicator history")}</h3>
       </div>
-      <a href={`https://data.worldbank.org/indicator/${globalPanelIndicators[metric]}?locations=${[country.code, peerShown?.code].filter(Boolean).join("-")}`} target="_blank" rel="noopener noreferrer">{pt ? "Fonte: Banco Mundial ↗" : "Source: World Bank ↗"}</a>
+      <a href={`https://data.worldbank.org/indicator/${globalPanelIndicators[metric]}?locations=${[country.code, peerShown?.code].filter(Boolean).join("-")}`} target="_blank" rel="noopener noreferrer">{panelText(lang, "Fonte: Banco Mundial ↗", "Source: World Bank ↗")}</a>
     </header>
     <div className={styles.controls}>
-      <label>{pt ? "Indicador" : "Indicator"}
+      <label>{panelText(lang, "Indicador", "Indicator")}
         <select value={metric} onChange={(event) => setMetric(event.target.value as GlobalPanelMetric)}>
-          {(Object.keys(metrics) as GlobalPanelMetric[]).map((key) => <option key={key} value={key}>{metrics[key][pt ? 0 : 1]}</option>)}
+          {(Object.keys(metrics) as GlobalPanelMetric[]).map((key) => <option key={key} value={key}>{panelText(lang, metrics[key][0], metrics[key][1])}</option>)}
         </select>
       </label>
-      <label>{pt ? "Período" : "Period"}
+      <label>{panelText(lang, "Período", "Period")}
         <select value={period} onChange={(event) => setPeriod(Number(event.target.value) as typeof period)}>
-          {periods.map((years) => <option key={years} value={years}>{years} {pt ? "anos" : "years"}</option>)}
+          {periods.map((years) => <option key={years} value={years}>{years} {panelText(lang, "anos", "years")}</option>)}
         </select>
       </label>
     </div>
@@ -160,11 +161,11 @@ export function GlobalPanelHistory({country, peer, lang}: {country: Country; pee
       {countryStatus(country, mainState, main)}
       {peerShown && <p>{countryStatus(peerShown, peerState, other)}</p>}
     </div>
-    {compare && local && <p className={styles.note}>{pt ? "Séries em moedas locais não são comparadas no mesmo eixo." : "Local currency series aren't compared on the same axis."}</p>}
+    {compare && local && <p className={styles.note}>{panelText(lang, "Séries em moedas locais não são comparadas no mesmo eixo.", "Local currency series aren't compared on the same axis.")}</p>}
     <div ref={chartRef} className={styles.chart}>
       {!!axis && <svg width="100%" height={H} viewBox={`0 0 ${width} ${H}`} role="img" aria-labelledby={`${id}-graph-title ${id}-graph-description`}>
         <title id={`${id}-graph-title`}>{label} · {start}–{end}</title>
-        <desc id={`${id}-graph-description`}>{pt ? "As linhas são interrompidas nos anos sem dado. Valores disponíveis na tabela abaixo." : "Lines break in years with no observations. Values are available in the table below."}</desc>
+        <desc id={`${id}-graph-description`}>{panelText(lang, "As linhas são interrompidas nos anos sem dado. Valores disponíveis na tabela abaixo.", "Lines break in years with no observations. Values are available in the table below.")}</desc>
         {axis.ticks.map((tick) => <g key={tick}>
           <line x1={L} x2={R} y1={y(tick)} y2={y(tick)} className={tick === 0 ? styles.zero : styles.grid} />
           <text x={L - 7} y={y(tick)} textAnchor="end" dominantBaseline="middle">{format(tick, true)}</text>
@@ -177,13 +178,13 @@ export function GlobalPanelHistory({country, peer, lang}: {country: Country; pee
       </svg>}
     </div>
     {!!axis && <>
-      <p className={styles.note}>{pt ? "O intervalo termina no ano mais recente com dado entre as séries exibidas; as lacunas não são preenchidas." : "The window ends in the latest year with data among displayed series; gaps are not filled."}</p>
+      <p className={styles.note}>{panelText(lang, "O intervalo termina no ano mais recente com dado entre as séries exibidas; as lacunas não são preenchidas.", "The window ends in the latest year with data among displayed series; gaps are not filled.")}</p>
       <details className={styles.details}>
-        <summary>{pt ? "Ver valores por ano" : "See values by year"}</summary>
-        <div className={styles.tableScroll} tabIndex={0} role="region" aria-label={pt ? "Tabela de valores por ano" : "Table of annual values"}>
+        <summary>{panelText(lang, "Ver valores por ano", "See values by year")}</summary>
+        <div className={styles.tableScroll} tabIndex={0} role="region" aria-label={panelText(lang, "Tabela de valores por ano", "Table of annual values")}>
           <table>
             <caption>{label} · {start}–{end}</caption>
-            <thead><tr><th scope="col">{pt ? "Ano" : "Year"}</th><th scope="col">{country.name}</th>{peerShown && <th scope="col">{peerShown.name}</th>}</tr></thead>
+            <thead><tr><th scope="col">{panelText(lang, "Ano", "Year")}</th><th scope="col">{country.name}</th>{peerShown && <th scope="col">{peerShown.name}</th>}</tr></thead>
             <tbody>{Array.from({length: period}, (_, i) => end - i).map((year) => <tr key={year}>
               <th scope="row">{year}</th>
               <td>{mainByYear.has(year) ? format(mainByYear.get(year)!) : mainState?.data ? missing : "—"}</td>

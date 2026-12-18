@@ -6,6 +6,7 @@ import {
   useSiteLocale,
 } from "../../../src/components/SiteSections";
 import { FinanceCardMark } from "../../../src/components/FinanceCardVisual";
+import { calendarRolloutCopy } from "./rolloutCopy";
 import { isRtlLocale, localeToHtmlLang } from "../../../src/i18n/locales";
 
 const focusMarks = ["capital", "pips", "world", "volume"] as const;
@@ -24,6 +25,7 @@ type CalendarCopy = {
 };
 
 const calendarCopy: Record<string, CalendarCopy> = {
+  ...calendarRolloutCopy,
   pt: { eyebrow: "Macroeconomia global", title: "Calendário Econômico", subtitle: "Acompanhe eventos macroeconômicos, decisões de juros, inflação, emprego e indicadores que movimentam os mercados globais.", panelTitle: "Agenda econômica em tempo real", panelText: "Consulte horários, previsões, resultados anteriores e dados divulgados diretamente na agenda do Investing. O calendário abre em uma nova aba para preservar estabilidade, velocidade e segurança.", button: "Abrir calendário no Investing", source: "Fonte externa: Investing.com", focus: ["Decisões de juros", "Inflação", "Emprego", "Atividade econômica"] },
   en: { eyebrow: "Global macroeconomics", title: "Economic Calendar", subtitle: "Track macroeconomic events, interest-rate decisions, inflation, employment and indicators that move global markets.", panelTitle: "Real-time economic agenda", panelText: "Review schedules, forecasts, previous results and released data directly on Investing's calendar. It opens in a new tab for stability, speed and security.", button: "Open calendar on Investing", source: "External source: Investing.com", focus: ["Interest rates", "Inflation", "Employment", "Economic activity"] },
   es: { eyebrow: "Macroeconomía global", title: "Calendario económico", subtitle: "Sigue eventos macroeconómicos, decisiones de tipos de interés, inflación, empleo e indicadores que mueven los mercados globales.", panelTitle: "Agenda económica en tiempo real", panelText: "Consulta horarios, previsiones, resultados anteriores y datos publicados directamente en el calendario de Investing.", button: "Abrir calendario en Investing", source: "Fuente externa: Investing.com", focus: ["Tipos de interés", "Inflación", "Empleo", "Actividad económica"] },

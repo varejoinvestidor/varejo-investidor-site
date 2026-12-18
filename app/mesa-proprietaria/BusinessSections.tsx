@@ -4,9 +4,10 @@ import { businessPt, type DeskBusinessCopy } from "./business-copy";
 import { businessEu } from "./business-eu";
 import { businessAsia } from "./business-asia";
 import { businessOther } from "./business-other";
+import { rolloutDeskBusiness } from "./copy-rollout";
 import styles from "./prop-desk.module.css";
 
-export const businessCopy: Record<SupportedLocale, DeskBusinessCopy> = withEstablishedLocaleCopy({ pt: businessPt, ...businessEu, ...businessAsia, ...businessOther } satisfies Record<EstablishedLocale, DeskBusinessCopy>);
+export const businessCopy: Record<SupportedLocale, DeskBusinessCopy> = { ...withEstablishedLocaleCopy({ pt: businessPt, ...businessEu, ...businessAsia, ...businessOther } satisfies Record<EstablishedLocale, DeskBusinessCopy>), ...rolloutDeskBusiness };
 
 const assessmentFee = 150;
 const eligibleSimulatedResult = 1200;

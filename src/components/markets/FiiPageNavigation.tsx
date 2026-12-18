@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { fiiGalleryUkMs, localFiiScenes } from "../../data/fiiMarketUkMs";
+import type { NativeMarketLocale } from "../../data/marketUkMsCopy";
 import { fiiMarketScenes } from "../../data/fiiMarketScenes";
 import { MarketEditorialScene } from "./EtfEditorialScene";
 import styles from "./FiiPageNavigation.module.css";
@@ -33,23 +35,24 @@ export function FiiPageNavigation() {
 
 const scenarioLabels = ["Contrato e caixa", "Vacância", "Imóveis e recebíveis", "Concentração de risco"] as const;
 
-export function FiiScenarioGallery() {
+export function FiiScenarioGallery({ locale }: { locale?: NativeMarketLocale }) {
   const [active, setActive] = useState(0);
-  const scene = fiiMarketScenes[active];
+  const copy = locale ? fiiGalleryUkMs[locale] : null;
+  const scene = (locale ? localFiiScenes(locale) : fiiMarketScenes)[active];
   return (
     <section id="fii-experiencia" className={styles.gallery} aria-labelledby="fii-cenarios">
       <div className={styles.wrap}>
-        <p className={styles.kicker}>Aplicação prática</p>
-        <h2 id="fii-cenarios">Explore os cenários de FIIs</h2>
-        <p className={styles.intro}>Escolha um cenário para comparar situações do dia a dia de um fundo imobiliário.</p>
-        <div className={styles.scenarioPicker} role="group" aria-label="Escolher cenário">
-          {scenarioLabels.map((label, index) => (
+        <p className={styles.kicker}>{copy?.kicker ?? "Aplicação prática"}</p>
+        <h2 id="fii-cenarios">{copy?.title ?? "Explore os cenários de FIIs"}</h2>
+        <p className={styles.intro}>{copy?.intro ?? "Escolha um cenário para comparar situações do dia a dia de um fundo imobiliário."}</p>
+        <div className={styles.scenarioPicker} role="group" aria-label={copy?.group ?? "Escolher cenário"}>
+          {(copy?.labels ?? scenarioLabels).map((label, index) => (
             <button key={label} type="button" aria-pressed={active === index} aria-controls="fii-cenario-painel" onClick={() => setActive(index)}>{label}</button>
           ))}
         </div>
         <p className="sr-only" role="status">{scene.title}</p>
         <div id="fii-cenario-painel" className={styles.scenarioPanel}>
-          <MarketEditorialScene key={scene.title} scene={scene} index={active} locale="pt" slug="fundos-imobiliarios" />
+          <MarketEditorialScene key={scene.title} scene={scene} index={active} locale={locale ?? "pt"} slug="fundos-imobiliarios" copy={copy?.scene} />
         </div>
       </div>
     </section>

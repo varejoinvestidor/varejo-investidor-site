@@ -1,6 +1,6 @@
 import type { MarketSlug } from "./marketContent";
 
-export const nativeMarketSlugs = ["forex", "acoes", "cripto", "etfs", "ouro", "petroleo", "commodities"] as const satisfies readonly MarketSlug[];
+export const nativeMarketSlugs = ["forex", "acoes", "cripto", "etfs", "ouro", "petroleo", "commodities", "fundos-imobiliarios"] as const satisfies readonly MarketSlug[];
 export type NativeMarketSlug = typeof nativeMarketSlugs[number];
 export type NativeMarketLocale = "uk" | "ms";
 
@@ -35,6 +35,14 @@ export const marketGuideUi = {
 
 export const marketGuides = {
   uk: {
+    "fundos-imobiliarios": {
+      subtitle: "Бразильські фонди нерухомості (FII): паї, орендна виручка й кредитний ризик.",
+      definition: "Fundo de Investimento Imobiliário (FII) — бразильський інвестиційний фонд. Пай дає участь у портфелі, а не право власності на конкретну будівлю. Бразильський FII не слід автоматично прирівнювати до REIT або до місцевого фонду іншої країни.",
+      mechanism: "Фонди можуть володіти нерухомістю, інструментами кредитування нерухомості (зокрема CRI) або паями інших фондів. На первинному ринку гроші від підписки на нові паї надходять до фонду; на вторинному ринку покупець платить попередньому власникові. Прибуток, грошові надходження й сума розподілу — різні показники.",
+      risks: ["Незайняті площі та залежність від орендарів", "Кредитний ризик позичальників і ліквідність", "Зміна процентних ставок і ціни паю"],
+      levels: ["Прочитати політику фонду та визначити, звідки він отримує дохід.", "Порівняти регулярні надходження й разові виплати за однаковий період.", "Перевірити концентрацію в орендарях, боржниках, сегментах і валютах."],
+      faq: [["Чи гарантує FII щомісячний дохід?", "Ні. Виплати залежать від результатів, витрат, умов портфеля й правил фонду."], ["Чи можна переносити бразильські правила FII на інші ринки?", "Ні. Перед порівнянням перевірте юрисдикцію, правову форму й документацію продукту."]],
+    },
     forex: {
       subtitle: "Валютні пари, торгові сесії та ризик зміни обмінного курсу.",
       definition: "На ринку Forex одну валюту обмінюють на іншу. Курс EUR/USD показує, скільки доларів США коштує один євро. Це співвідношення двох валют, а не самостійна ціна однієї з них.",
@@ -93,6 +101,14 @@ export const marketGuides = {
     },
   },
   ms: {
+    "fundos-imobiliarios": {
+      subtitle: "Dana hartanah Brazil (FII): unit, hasil sewa dan risiko kredit.",
+      definition: "Fundo de Investimento Imobiliário (FII) ialah struktur dana pelaburan Brazil. Pemegang unit menerima pendedahan kepada portfolio, bukan hak milik ke atas bangunan tertentu. FII Brazil tidak semestinya setara dengan REIT atau dana domestik negara lain.",
+      mechanism: "Dana boleh memegang hartanah, instrumen pembiayaan hartanah seperti CRI atau unit dana lain. Di pasaran primer, wang langganan bagi unit baharu masuk kepada dana; di pasaran sekunder, pembeli membayar pemegang unit yang menjual. Keuntungan perakaunan, aliran tunai dan agihan ialah ukuran berbeza.",
+      risks: ["Kekosongan dan kebergantungan kepada penyewa", "Risiko kredit peminjam dan kecairan", "Perubahan kadar faedah dan harga unit"],
+      levels: ["Semak dasar dana dan kenal pasti punca pendapatannya.", "Bandingkan hasil berulang dan agihan sekali sahaja bagi tempoh yang sama.", "Periksa kepekatan pada penyewa, peminjam, jenis aset dan mata wang."],
+      faq: [["Adakah FII menjamin pendapatan bulanan?", "Tidak. Agihan bergantung pada prestasi, perbelanjaan, keadaan portfolio dan peraturan dana."], ["Bolehkah peraturan FII Brazil digunakan terus untuk pasaran lain?", "Tidak. Bandingkan bidang kuasa, bentuk undang-undang dan dokumen produk terlebih dahulu."]],
+    },
     forex: {
       subtitle: "Pasangan mata wang, sesi dagangan dan risiko kadar pertukaran.",
       definition: "Dalam pasaran forex, satu mata wang ditukar dengan mata wang lain. Kadar EUR/USD menunjukkan berapa dolar AS untuk satu euro. Ia ialah nisbah antara dua mata wang, bukan harga satu mata wang secara berasingan.",

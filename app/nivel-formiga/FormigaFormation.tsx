@@ -15,6 +15,7 @@ import { getLevelCharacterCopy, getLevelPageUi } from "../../src/data/institutio
 import { getFormigaChannelUrl } from "../../src/data/whatsappChannels";
 import { isRtlLocale, localeToHtmlLang, translations, type SupportedLocale } from "../../src/i18n";
 import { localeFromPublicPath, localizedPath } from "../../src/i18n/routing";
+import { getNativeLevelLocale } from "../../src/data/nativeLevelLocale";
 import { formigaCopy } from "./formigaCopy";
 import { FormigaRealLife } from "./FormigaRealLife";
 import styles from "./formiga.module.css";
@@ -36,21 +37,22 @@ export function FormigaFormation({ locale: initialLocale }: { locale: SupportedL
     document.documentElement.dir = isRtlLocale(routed) ? "rtl" : "ltr";
   }, [initialLocale, pathname]);
   const t = translations[locale];
-  const custom = formigaCopy[locale];
+  const native = getNativeLevelLocale(locale);
+  const custom = native?.formiga ?? formigaCopy[locale];
   const language = localeToHtmlLang(locale);
   const direction = isRtlLocale(locale) ? "rtl" : "ltr";
-  const characterLanguage = characterLocales.has(locale) ? language : "en";
-  const roadmapLanguage = trackLocales.has(locale) ? language : "en";
-  const copy = getLevelCharacterCopy("formiga", locale);
-  const ui = getLevelPageUi(locale);
+  const characterLanguage = native || characterLocales.has(locale) ? language : "en";
+  const roadmapLanguage = native || trackLocales.has(locale) ? language : "en";
+  const copy = { ...getLevelCharacterCopy("formiga", locale), ...native?.principles.formiga };
+  const ui = native?.ui ?? getLevelPageUi(locale);
   const pricing = getFormationPricingUi(locale);
   const track = getEducationTrack(locale, "formiga");
   const ctaLabel = custom?.close.cta ?? t.freeChannel.button;
-  const channelHref = getFormigaChannelUrl(locale, t.freeChannel.link);
+  const channelHref = native ? localizedPath("/canais-whatsapp", locale) : getFormigaChannelUrl(locale, t.freeChannel.link);
   const educationHref = localizedPath("/educacao", locale);
   const money = (brl: number, usd: number) => formatFormationPrice(locale === "pt" ? brl : usd, locale);
   const exerciseNumber = new Intl.NumberFormat(language, {
-    ...(locale === "pt" ? { style: "currency", currency: "BRL" } : locale === "en" ? { style: "currency", currency: "USD" } : {}),
+    ...(native || locale === "pt" ? { style: "currency", currency: "BRL" } : locale === "en" ? { style: "currency", currency: "USD" } : {}),
     maximumFractionDigits: 0,
   });
 
@@ -65,9 +67,9 @@ export function FormigaFormation({ locale: initialLocale }: { locale: SupportedL
               <h1 id="formiga-title" lang={characterLanguage} dir="auto">{custom?.title ?? copy.heroTitle}</h1>
               <p className={styles.lead} lang={characterLanguage} dir="auto">{custom?.intro ?? copy.heroSubtitle}</p>
               <div className={styles.actions}>
-                <a className={styles.primary} href={channelHref} target="_blank" rel="noopener noreferrer"><WhatsAppMark />{ctaLabel}</a>
-                <a className={styles.secondary} href="#arquitetura-patrimonial" lang={locale === "pt" || locale === "es" ? locale : "en"}>{locale === "pt" ? "Arquitetura patrimonial" : locale === "es" ? "Arquitectura patrimonial" : "Wealth architecture"}</a>
-                <a className={styles.secondary} href="#trilha-formiga">{locale === "pt" ? "Ver as cinco etapas" : custom ? copy.secondaryCta : ui.formationTitle}</a>
+                <a className={styles.primary} href={channelHref} target={native ? undefined : "_blank"} rel={native ? undefined : "noopener noreferrer"}><WhatsAppMark />{ctaLabel}</a>
+                <a className={styles.secondary} href="#arquitetura-patrimonial" lang={native ? language : locale === "pt" || locale === "es" ? locale : "en"}>{native?.ui.wealthArchitecture ?? (locale === "pt" ? "Arquitetura patrimonial" : locale === "es" ? "Arquitectura patrimonial" : "Wealth architecture")}</a>
+                <a className={styles.secondary} href="#trilha-formiga">{native?.ui.fiveStages ?? (locale === "pt" ? "Ver as cinco etapas" : custom ? copy.secondaryCta : ui.formationTitle)}</a>
               </div>
             </div>
             <figure className={styles.portrait} aria-hidden="true">
@@ -112,22 +114,23 @@ export function FormigaFormation({ locale: initialLocale }: { locale: SupportedL
         <div className={styles.wrap}>
           <div className={styles.sectionHeading}>
             <p className={styles.eyebrow}><span aria-hidden="true" />{ui.formationTitle}</p>
-            <h2 id="formiga-roadmap">{custom?.formationTitle ?? pricing.levelsCount}</h2>
+            <h2 id="formiga-roadmap">{custom?.formationTitle ?? native?.ui.levelsCount ?? pricing.levelsCount}</h2>
             <p lang={custom ? language : characterLanguage} dir="auto">{custom?.formationIntro ?? copy.conceptIntro}</p>
           </div>
           <ol className={styles.stages} aria-labelledby="formiga-roadmap">
             {track.levels.map(([code, phase, objective], index) => {
               const product = assets[index];
+              const [phaseLabel, objectiveLabel] = native?.tracks.formiga.levels[index] ?? [phase, objective];
               return (
                 <li className={styles.stage} key={code}>
                   <span className={styles.stageIndex} aria-hidden="true">{code}</span>
-                  <h3 lang={roadmapLanguage} dir="auto">{phase}</h3>
-                  <p lang={roadmapLanguage} dir="auto">{objective}</p>
+                  <h3 lang={roadmapLanguage} dir="auto">{phaseLabel}</h3>
+                  <p lang={roadmapLanguage} dir="auto">{objectiveLabel}</p>
                   {custom?.takeaways[index] ? <p className={styles.takeaway}>{custom.takeaways[index]}</p> : null}
                   {product ? (
                     <div className={styles.stagePrice}>
                       <span>{money(product.priceCents, product.priceUsdCents)}</span>
-                      {product.checkoutUrl ? <a href={product.checkoutUrl} target="_blank" rel="noopener noreferrer">{pricing.buyLevel}</a> : null}
+                      {!native && product.checkoutUrl ? <a href={product.checkoutUrl} target="_blank" rel="noopener noreferrer">{pricing.buyLevel}</a> : null}
                     </div>
                   ) : null}
                 </li>
@@ -136,9 +139,9 @@ export function FormigaFormation({ locale: initialLocale }: { locale: SupportedL
           </ol>
           {fullTrack ? (
             <div className={styles.package}>
-              <div className="flex min-w-0 items-center gap-3"><FinanceCardMark kind={formationTrackMarks["formiga"]} className="!size-9 [&>svg]:size-5" /><div><p className={styles.eyebrow}>{pricing.levelsCount}</p><p>{ui.levelFormiga}</p></div></div>
+              <div className="flex min-w-0 items-center gap-3"><FinanceCardMark kind={formationTrackMarks["formiga"]} className="!size-9 [&>svg]:size-5" /><div><p className={styles.eyebrow}>{native?.ui.levelsCount ?? pricing.levelsCount}</p><p>{ui.levelFormiga}</p></div></div>
               <strong>{money(fullTrack.priceCents, fullTrack.priceUsdCents)}</strong>
-              {fullTrack.checkoutUrl ? (
+              {!native && fullTrack.checkoutUrl ? (
                 <a className={styles.secondary} href={fullTrack.checkoutUrl} target="_blank" rel="noopener noreferrer">{pricing.buyPackage}</a>
               ) : <Link className={styles.secondary} href={educationHref}>{ui.viewEducation}</Link>}
             </div>
@@ -171,7 +174,7 @@ export function FormigaFormation({ locale: initialLocale }: { locale: SupportedL
       ) : (
         <section className={styles.content} aria-labelledby="formiga-competencies">
           <div className={styles.wrap}>
-            <h2 id="formiga-competencies">{ui.competenciesTitle}</h2>
+            <h2 id="formiga-competencies">{getLevelPageUi(locale).competenciesTitle}</h2>
             <ul className={styles.competencies} lang={characterLanguage} dir="auto">
               {copy.competencies.map((item) => <li key={item}>{item}</li>)}
             </ul>
@@ -182,12 +185,12 @@ export function FormigaFormation({ locale: initialLocale }: { locale: SupportedL
       <section className={styles.closer} aria-labelledby="formiga-whatsapp">
         <div className={`${styles.wrap} ${styles.closeGrid}`}>
           <div>
-            <p className={styles.eyebrow}><span aria-hidden="true" />{t.freeChannel.eyebrow}</p>
+            <p className={styles.eyebrow}><span aria-hidden="true" />{native?.ui.channelEyebrow ?? t.freeChannel.eyebrow}</p>
             <h2 id="formiga-whatsapp">{custom?.close.title ?? t.freeChannel.title}</h2>
             <p>{custom?.close.text ?? t.freeChannel.text}</p>
           </div>
           <div className={styles.actions}>
-            <a className={styles.primary} href={channelHref} target="_blank" rel="noopener noreferrer"><WhatsAppMark />{ctaLabel}</a>
+            <a className={styles.primary} href={channelHref} target={native ? undefined : "_blank"} rel={native ? undefined : "noopener noreferrer"}><WhatsAppMark />{ctaLabel}</a>
             <Link className={styles.secondary} href={localizedPath("/nivel-lobo", locale)}>{ui.levelLobo}</Link>
           </div>
         </div>

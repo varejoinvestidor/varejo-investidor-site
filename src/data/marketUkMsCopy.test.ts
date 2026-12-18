@@ -3,8 +3,8 @@ import { createMarketMetadata } from "./marketMetadata";
 import { isNativeMarketSlug, marketGuides, marketGuideUi, nativeMarketSlugs } from "./marketUkMsCopy";
 import { getMarketLabel } from "./marketContent";
 
-assert.equal(nativeMarketSlugs.length, 7);
-assert.equal(isNativeMarketSlug("fundos-imobiliarios"), false);
+assert.equal(nativeMarketSlugs.length, 8);
+assert.equal(isNativeMarketSlug("fundos-imobiliarios"), true);
 for (const locale of ["uk", "ms"] as const) {
   for (const slug of nativeMarketSlugs) {
     const guide = marketGuides[locale][slug];
@@ -20,4 +20,4 @@ for (const locale of ["uk", "ms"] as const) {
     if (locale === "uk") assert.ok(/\p{Script=Cyrillic}/u.test(guide.subtitle));
   }
 }
-console.log("14 native market guide + canonical checks passed; FII unchanged.");
+console.log("16 native market guide + canonical checks passed; FII framed as Brazil.");

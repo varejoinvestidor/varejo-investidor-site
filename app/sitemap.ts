@@ -45,8 +45,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const elite = eliteReportPaths[locale];
     if (elite) add(elite);
   }
-  add("/fundos-imobiliarios"); // Portuguese-only market guide.
+  add("/fundos-imobiliarios"); // Brazilian funds; archive the Portuguese reference and reviewed native guides.
   for (const page of markets) for (const locale of marketSearchLocales) add(localizedPath(page, locale));
+  for (const locale of ["uk", "ms"] as const) {
+    const canonicalNativePages = [
+      ...markets, "/fundos-imobiliarios", "/plataformas", "/ferramentas", "/ferramentas/calculadora-forex",
+      "/ferramentas/calculadora-juros-compostos", "/ferramentas/raio-x-carteira-global", "/ferramentas/ichimoku",
+      "/ferramentas/calendario-economico", "/ferramentas/painel-global",
+    ];
+    for (const path of canonicalNativePages) {
+      if (isLimitedWebsitePath(path, locale)) add(localizedPath(path, locale));
+    }
+  }
   for (const [page, locales] of Object.entries(resourceSearchLocales)) {
     for (const locale of locales) add(localizedPath(page, locale));
   }

@@ -39,6 +39,8 @@ function canonicalPublicRedirect(pathname: string) {
   const pageIndex = locale ? 1 : 0;
   const segment = parts[pageIndex]?.toLowerCase() ?? "";
   if (locale && parts.length === 2 && ["relatorio-elite", "elite-report", "reporte-elite", "elite-report-hi"].includes(segment)) {
+    // The new locale pages are standalone, public informational shells only.
+    if (isLimitedWebsiteLocale(locale)) return null;
     const target = eliteReportPaths[locale];
     return target === pathname ? null : target;
   }
@@ -97,10 +99,6 @@ export async function middleware(request: NextRequest) {
   const candidate = normalizeUrlLocaleSegment(prefix);
   const canonicalRedirect = canonicalPublicRedirect(pathname);
   if (isLimitedWebsiteLocale(candidate)) {
-    const requestedPath = "/" + segments.join("/");
-    if (["/calculadora-de-risco", "/ferramentas/lote-correto-forex"].includes(requestedPath.toLowerCase())) {
-      return new NextResponse(null, { status: 404 });
-    }
     const section = segments[0]?.toLowerCase();
     const pathnameInLocale = section === "home" && segments.length === 1 ? "/" :
       "/" + (section === "articles" || section === "insights"
