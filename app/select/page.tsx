@@ -1,5 +1,8 @@
 "use client";
 
+import { wealthUkMsCopy, type WealthUkMsLocale } from "../../src/data/copy/wealthUkMsCopy";
+import { NativeWealthFaq } from "../../src/components/NativeWealthFaq";
+
 import { SELECT_MANAGEMENT_FEE, SELECT_REFERENCE_RATE, SELECT_PERFORMANCE_RATE } from "../../src/select/fees";
 import { motion } from "framer-motion";
 import Image from "next/image";
@@ -462,11 +465,25 @@ const localizedCopy: Partial<Record<string, Copy>> = {
 const rtlLocales = new Set(["ar", "ur", "fa", "he"]);
 
 function getCopy(locale: string): Copy {
+  if (locale === "uk" || locale === "ms") {
+    const native = wealthUkMsCopy.select[locale];
+    return {
+      ...native,
+      architecture: {
+        ...native.architecture,
+        layers: ptCopy.architecture.layers.map((layer, index) => ({ ...layer, ...native.architecture.layers[index] })),
+      },
+      markets: {
+        title: native.markets.title,
+        cards: ptCopy.markets.cards.map(([, assets], index) => [native.markets.labels[index], assets]),
+      },
+    } as Copy;
+  }
   return localizedCopy[locale] ?? enCopy;
 }
 
-function formatMoney(value: number, currency: "BRL" | "USD") {
-  return new Intl.NumberFormat(currency === "BRL" ? "pt-BR" : "en-US", {
+function formatSelectMoney(value: number, currency: "BRL" | "USD", locale?: string) {
+  return new Intl.NumberFormat(locale ?? (currency === "BRL" ? "pt-BR" : "en-US"), {
     style: "currency",
     currency,
     minimumFractionDigits: 2,
@@ -474,8 +491,8 @@ function formatMoney(value: number, currency: "BRL" | "USD") {
   }).format(value);
 }
 
-function formatPercent(value: number) {
-  return new Intl.NumberFormat("pt-BR", {
+function formatSelectPercent(value: number, locale?: string) {
+  return new Intl.NumberFormat(locale ?? "pt-BR", {
     style: "percent",
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
@@ -524,6 +541,11 @@ function PremiumCard({ children, className = "" }: { children: ReactNode; classN
 export default function SelectPage() {
   const { locale, t, changeLocale } = useSiteLocale();
   const copy = getCopy(locale);
+  const localePack: WealthUkMsLocale | null = locale === "uk" || locale === "ms" ? locale : null;
+  const native = localePack ? wealthUkMsCopy.aux[localePack] : null;
+  const formatLang = localePack === "uk" ? "uk-UA" : localePack === "ms" ? "ms-MY" : undefined;
+  const formatMoney = (value: number, currency: "BRL" | "USD") => formatSelectMoney(value, currency, formatLang);
+  const formatPercent = (value: number) => formatSelectPercent(value, formatLang);
   const isBrazilian = locale === "pt";
   const currency = "BRL";
   const minimumCapital = 250000;
@@ -561,7 +583,7 @@ export default function SelectPage() {
   const grossBarWidth = Math.min(100, Math.max(0, (simulation.grossResult / Math.max(simulation.grossResult, simulation.netResult, 1)) * 100));
   const netBarWidth = Math.min(100, Math.max(0, (simulation.netResult / Math.max(simulation.grossResult, simulation.netResult, 1)) * 100));
   const feeThresholdPosition = (SELECT_REFERENCE_RATE / 40) * 100;
-  const simulatorNotes = isBrazilian
+  const simulatorNotes = native?.selectNotes ?? (isBrazilian
     ? {
         fixedTitle: "Parâmetros fixos da estrutura Select",
         capitalHint: "Valor mínimo: R$ 250.000",
@@ -601,15 +623,15 @@ export default function SelectPage() {
         exampleTwoText: "The first 14% belongs fully to the client. The participation applies only to the 6% excess.",
         exampleSimpleTitle: "Simplified example",
         referenceSimple: "Range without performance",
-      };
-  const fixedParameterHints =
+      });
+  const fixedParameterHints = native?.fixedHints ?? (
     locale === "ja"
       ? ["モニタリングとサポート", "この水準までは成功報酬なし", "超過利益に対する報酬"]
       : locale === "hi"
         ? ["निगरानी और सहयोग", "इस सीमा तक प्रदर्शन शुल्क नहीं", "अधिशेष लाभ पर शुल्क"]
       : isBrazilian
         ? ["Acompanhamento e suporte", "Sem performance até essa faixa", "Sobre lucro excedente"]
-        : ["Monitoring and support", "No performance up to this range", "On excess profit"];
+        : ["Monitoring and support", "No performance up to this range", "On excess profit"]);
   const fixedParameters = [
     [copy.simulator.managementFee, formatPercent(SELECT_MANAGEMENT_FEE), fixedParameterHints[0]],
     [copy.simulator.referenceRate, formatPercent(SELECT_REFERENCE_RATE), fixedParameterHints[1]],
@@ -625,7 +647,7 @@ export default function SelectPage() {
     [copy.simulator.performanceRate, formatMoney(simulation.performance, currency), "-"],
     [copy.simulator.managementFee, formatMoney(simulation.management, currency), "-"],
   ];
-  const brokerCopy = isBrazilian
+  const brokerCopy = native?.brokers ?? (isBrazilian
     ? {
         eyebrow: "Corretoras utilizadas na estrutura",
         title: "A conta continua em seu nome.",
@@ -659,7 +681,7 @@ export default function SelectPage() {
         fxproButton: fxproButtonLabels[locale],
         binanceButton: "Open Binance Account",
         notice: "Select uses partner brokers for operational execution. Availability may vary according to country, profile, and broker rules.",
-      };
+      });
 
   return (
     <main lang={isBrazilian ? "pt-BR" : locale === "ja" ? "ja" : locale} dir={rtlLocales.has(locale) ? "rtl" : "ltr"} className="select-page min-h-screen overflow-hidden bg-ink text-paper">
@@ -683,9 +705,9 @@ export default function SelectPage() {
             <p className="mt-8 max-w-3xl text-base leading-[1.85] text-paper/[0.72] md:text-lg">{copy.hero.text}</p>
             <div className="mt-10">
               <a
-                href={SELECT_CONTACT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={native ? "#select-local-faq" : SELECT_CONTACT_URL}
+                target={native ? undefined : "_blank"}
+                rel={native ? undefined : "noopener noreferrer"}
                 className="inline-flex w-full items-center justify-center border border-gold bg-gold px-8 py-4 text-xs font-black uppercase tracking-[0.2em] text-ink shadow-[0_0_32px_rgba(201,155,62,0.22)] transition hover:-translate-y-1 hover:bg-[#d8ad52] sm:w-auto"
               >
                 {copy.hero.cta}
@@ -810,7 +832,7 @@ export default function SelectPage() {
               },
               {
                 title: brokerCopy.cryptoTitle,
-                tag: "Crypto",
+                tag: localePack === "uk" ? "Криптоактиви" : localePack === "ms" ? "Aset kripto" : "Crypto",
                 text: brokerCopy.cryptoText,
                 button: brokerCopy.binanceButton,
                 href: BINANCE_URL,
@@ -833,14 +855,14 @@ export default function SelectPage() {
                   </div>
                   <h3 className="mt-7 font-serif text-4xl leading-[1.02] tracking-[-0.05em] text-paper">{broker.title}</h3>
                   <p className="mt-5 max-w-xl text-base leading-8 text-paper/[0.66]">{broker.text}</p>
-                  <a
+                  {!native && <a
                     href={broker.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-auto inline-flex w-full items-center justify-center border border-gold bg-gold px-6 py-4 text-center text-xs font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5 hover:bg-[#d8ad52] md:w-fit"
                   >
                     {broker.button}
-                  </a>
+                  </a>}
                 </div>
               </motion.article>
             ))}
@@ -879,7 +901,7 @@ export default function SelectPage() {
       <section className="bg-paper px-5 py-16 text-ink md:px-8 md:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.4fr_0.6fr] lg:items-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.55 }} variants={fadeUp}>
-            <p className="text-xs font-black uppercase tracking-[0.28em] text-gold">Exposição global</p>
+            <p className="text-xs font-black uppercase tracking-[0.28em] text-gold">{localePack === "uk" ? "Глобальна експозиція" : localePack === "ms" ? "Pendedahan global" : "Exposição global"}</p>
             <h2 className="mt-4 font-serif text-4xl leading-[1] tracking-[-0.045em] md:text-6xl">{copy.global.title}</h2>
             <p className="mt-6 text-base leading-8 text-ink/[0.68] md:text-lg">{copy.global.text}</p>
           </motion.div>
@@ -1183,7 +1205,7 @@ export default function SelectPage() {
         </div>
       </section>
 
-      <SelectFaq locale={locale} contactUrl={SELECT_CONTACT_URL} />
+      {localePack ? <NativeWealthFaq locale={localePack} product="select" /> : <SelectFaq locale={locale} contactUrl={SELECT_CONTACT_URL} />}
 
       <section className="bg-ink px-5 py-16 md:px-8 md:py-24">
         <div className="select-cta-slab relative mx-auto max-w-5xl p-7 text-center md:p-12">
@@ -1193,9 +1215,9 @@ export default function SelectPage() {
             <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-paper/[0.68] md:text-lg">{copy.cta.text}</p>
             <div className="mt-10 flex justify-center">
               <a
-                href={SELECT_CONTACT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={native ? "#select-local-faq" : SELECT_CONTACT_URL}
+                target={native ? undefined : "_blank"}
+                rel={native ? undefined : "noopener noreferrer"}
                 className="inline-flex w-full max-w-md items-center justify-center border border-gold bg-gold px-8 py-4 text-xs font-black uppercase tracking-[0.2em] text-ink shadow-[0_0_32px_rgba(201,155,62,0.2)] transition hover:-translate-y-1 hover:bg-[#d8ad52] sm:w-auto"
               >
                 {copy.hero.cta}

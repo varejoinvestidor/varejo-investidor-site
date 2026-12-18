@@ -446,6 +446,11 @@ export function SiteChrome({
       { label: "Select", href: localizedPage("/select"), activePaths: ["/select", ...(localePrefix ? [`/${localePrefix}/select`] : []), "/servicos/select"] },
       { label: "Private", href: localizedPage("/private"), activePaths: ["/private", ...(localePrefix ? [`/${localePrefix}/private`] : [])] },
       { label: safeT.nav.services, href: localizedHref("services"), activePaths: ["/servicos", "/services", `/${locale}/services`] },
+      ...(isLimitedWebsiteLocale(locale) ? [
+        { label: navCopy.platforms, href: localizedPage("/plataformas"), activePaths: ["/plataformas", `/${locale}/platforms`] },
+        { label: navCopy.tools, href: localizedPage("/ferramentas"), activePaths: ["/ferramentas", `/${locale}/ferramentas`] },
+        { label: navCopy.markets, href: localizedPage("/forex"), activePaths: ["/forex", ...publicMarketSlugs.map((slug) => `/${locale}/${slug}`)] },
+      ] : []),
       {
         label: navCopy.partners,
         href: localizedPage("/partners"),
@@ -1052,9 +1057,7 @@ export function SupportFooter({
     { href: localizedFooterPage("/ferramentas/painel-global"), label: footerLabels.globalDashboard },
     { href: localizedFooterPage("/eventos"), label: footerLabels.inPersonEvents },
   ];
-  const footerNavigationGroups = isLimitedWebsiteLocale(locale) ? [
-    { title: footerLabels.menu, links: mainFooterLinks.slice(0, 2) },
-  ] : [
+  const allFooterGroups = [
     { title: footerLabels.menu, links: mainFooterLinks },
     { title: footerLabels.wealth, links: structureFooterLinks },
     { title: footerLabels.company, links: companyFooterLinks },
@@ -1062,6 +1065,16 @@ export function SupportFooter({
     { title: footerLabels.markets, links: marketFooterLinks },
     { title: footerLabels.platformsAndTools, links: platformsAndToolsFooterLinks },
   ];
+  const footerNavigationGroups = isLimitedWebsiteLocale(locale)
+    ? allFooterGroups.flatMap((group) => {
+      const links = group.links.flatMap((item) => {
+        if (!item.href.startsWith("/")) return [];
+        const href = verifiedLocalizedPath(item.href, locale);
+        return href ? [{ ...item, href }] : [];
+      });
+      return links.length ? [{ ...group, links }] : [];
+    })
+    : allFooterGroups;
 
   return (
       <footer className="institutional-footer border-t border-paper/[0.1] bg-ink px-5 py-10 text-paper md:px-8 md:py-12">

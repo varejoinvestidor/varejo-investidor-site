@@ -1,0 +1,5 @@
+import { careerJobMetadata, renderCareerJob } from "../../../careers/[slug]/CareerJobPageView";
+
+export const revalidate = 60;
+export const generateMetadata = ({ params }: { params: { slug: string } }) => careerJobMetadata("uk", params.slug);
+export default function Page({ params }: { params: { slug: string } }) { return renderCareerJob("uk", params.slug); }

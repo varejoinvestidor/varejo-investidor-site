@@ -97,6 +97,10 @@ export async function middleware(request: NextRequest) {
   const candidate = normalizeUrlLocaleSegment(prefix);
   const canonicalRedirect = canonicalPublicRedirect(pathname);
   if (isLimitedWebsiteLocale(candidate)) {
+    const requestedPath = "/" + segments.join("/");
+    if (["/calculadora-de-risco", "/ferramentas/lote-correto-forex"].includes(requestedPath.toLowerCase())) {
+      return new NextResponse(null, { status: 404 });
+    }
     const section = segments[0]?.toLowerCase();
     const pathnameInLocale = section === "home" && segments.length === 1 ? "/" :
       "/" + (section === "articles" || section === "insights"

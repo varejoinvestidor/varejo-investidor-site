@@ -1,6 +1,6 @@
 import styles from "./IchimokuCrossExample.module.css";
 
-type Language = "pt" | "en";
+import type { IchimokuLang as Language } from "../../data/ichimokuRolloutUi";
 
 const copy = {
   pt: {
@@ -32,6 +32,66 @@ const copy = {
     ],
     risk: "Before costs: 4 points of risk (104 − 100) and 8 points of potential reward (100 − 92), or 2:1 reward to risk.",
     caveat: "A crossover inside the cloud is less clear and can fail; spread, gaps or slippage can affect fills. A stop does not guarantee the exit price.",
+  },
+  uk: {
+    "kicker": "Навчальний приклад · Продаж",
+    "title": "Червона Tenkan перетинає синю Kijun згори вниз",
+    "intro": "В умовному сценарії перетин відбувається під синьою хмарою. Tenkan переходить із положення над Kijun під неї. Для оцінки гіпотези чекаємо закриття свічки, а не трактуємо перетин як наказ.",
+    "lines": [
+      "Tenkan (червона)",
+      "Kijun (синя)",
+      "Ціна закриття",
+      "Хмара продажу (синя)",
+      "Chikou (жовта)"
+    ],
+    "crossing": "Перетин",
+    "caption": "Схематичне зображення без реальних котирувань і шкали часу. Chikou переносить закриття в попередні позиції; зсув зменшено для наочності.",
+    "levels": [
+      [
+        "104 · Зона стопа",
+        "Опір над входом. Рух за межі зони спростовує гіпотезу продажу в цьому прикладі."
+      ],
+      [
+        "100 · Умовний вхід",
+        "Нижче перетину після закриття. Це точка відліку, а не універсальна умова входу."
+      ],
+      [
+        "92 · Зона фіксації прибутку",
+        "Підтримка під входом, де падіння може сповільнитися. Можлива зона виходу, а не гарантована ціль."
+      ]
+    ],
+    "risk": "До витрат: 4 пункти ризику (104 − 100), 8 пунктів потенційної винагороди (100 − 92). Співвідношення 2:1.",
+    "caveat": "Перетин усередині хмари менш однозначний і може не спрацювати. Спред, розриви та прослизання впливають на виконання. Стоп не гарантує ціну виходу."
+  },
+  ms: {
+    "kicker": "Contoh pendidikan · Jualan",
+    "title": "Tenkan merah bersilang ke bawah Kijun biru",
+    "intro": "Dalam senario rekaan ini, persilangan berlaku di bawah awan biru. Tenkan bergerak dari atas ke bawah Kijun. Contoh menunggu harga penutup untuk menilai hipotesis, bukan menganggap persilangan sebagai arahan dagangan.",
+    "lines": [
+      "Tenkan (merah)",
+      "Kijun (biru)",
+      "Harga penutup",
+      "Awan jualan (biru)",
+      "Chikou (kuning)"
+    ],
+    "crossing": "Persilangan",
+    "caption": "Rajah skematik tanpa sebut harga sebenar atau skala masa. Chikou memplot harga penutup pada kedudukan lampau; anjakan dipendekkan untuk memudahkan bacaan.",
+    "levels": [
+      [
+        "104 · Kawasan henti rugi",
+        "Rintangan di atas aras masuk. Pergerakan melepasi kawasan ini menafikan hipotesis jualan dalam contoh."
+      ],
+      [
+        "100 · Aras masuk hipotetikal",
+        "Di bawah persilangan selepas penutupan. Aras rujukan untuk mengukur jarak, bukan pencetus sejagat."
+      ],
+      [
+        "92 · Kawasan ambil untung",
+        "Sokongan di bawah aras masuk, tempat tekanan jualan mungkin lemah. Kawasan keluar yang mungkin, bukan sasaran terjamin."
+      ]
+    ],
+    "risk": "Sebelum kos: risiko 4 mata (104 − 100) dan ganjaran berpotensi 8 mata (100 − 92), iaitu nisbah ganjaran kepada risiko 2:1.",
+    "caveat": "Persilangan dalam awan kurang jelas dan boleh gagal. Jurang bida-tawar, jurang harga atau gelinciran harga boleh mempengaruhi pelaksanaan. Arahan henti rugi tidak menjamin harga keluar."
   },
 } as const;
 

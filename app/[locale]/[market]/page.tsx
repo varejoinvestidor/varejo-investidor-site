@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { NativeMarketGuide } from "../../../src/components/markets/NativeMarketGuide";
+import { isNativeMarketLocale, isNativeMarketSlug } from "../../../src/data/marketUkMsCopy";
 import { MarketPage } from "../../../src/components/MarketPage";
 import { createMarketMetadata } from "../../../src/data/marketMetadata";
 import type { Locale } from "../../../src/i18n";
@@ -249,5 +251,6 @@ export default function LocalizedMarketPage({ params }: { params: { locale: stri
   if (!locale) notFound();
   const slug = getMarketSlug(locale, params.market);
   if (!slug) notFound();
+  if (isNativeMarketLocale(locale) && isNativeMarketSlug(slug)) return <NativeMarketGuide slug={slug} locale={locale} />;
   return <MarketPage slug={slug} />;
 }

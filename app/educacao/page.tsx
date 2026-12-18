@@ -19,7 +19,10 @@ import { ResearchCardSwitch } from "../../src/components/elite/ResearchCardSwitc
 import { FormationFaq, formationFaqTitle } from "../../src/components/education/FormationFaq";
 import { FormationPricingSection } from "../../src/components/FormationPricingSection";
 import { INSTITUTIONAL_CHARACTER_ART } from "../../src/data/institutionalCharacterArt";
-import { isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
+import { isLimitedWebsiteLocale, isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
+import { formationWebsiteRollout } from "../../src/data/formationWebsiteRollout";
+import { verifiedLocalizedPath } from "../../src/i18n/routing";
+import { WebsiteLanguageChannelLinks } from "../../src/components/WebsiteLanguageChannelLinks";
 import { formationCourseJsonLd } from "../../src/seo/pageSeo";
 import { tracksHe } from "../../src/data/educationTracks";
 
@@ -502,7 +505,11 @@ function ProgressMarks({ value }: { value: number }) {
 
 export default function EducationPage() {
   const { locale, t, changeLocale } = useSiteLocale();
-  const copy = localizedEducationCopy[locale as keyof typeof localizedEducationCopy] ?? localizedEducationCopy.en;
+  const launchLocale = isLimitedWebsiteLocale(locale) ? locale : null;
+  const native = launchLocale ? formationWebsiteRollout[launchLocale] : undefined;
+  const copy = native?.education ?? localizedEducationCopy[locale as keyof typeof localizedEducationCopy] ?? localizedEducationCopy.en;
+  const pageSchema = formationCourseJsonLd(locale);
+  const structuredData = native ? { ...pageSchema, name: native.seo.title, description: native.seo.description, teaches: native.teaches } : pageSchema;
   const trackLabels = copy.tracks.map(({ id }) => ({ formiga: "Formiga", lobo: "Lobo", harpia: "Harpia" })[id]);
   const formationRows = copy.tracks.flatMap((track) =>
     track.levels.map(([code, title, objective, progress]) => ({
@@ -516,7 +523,7 @@ export default function EducationPage() {
 
   return (
     <main lang={localeToHtmlLang(locale)} dir={isRtlLocale(locale) ? "rtl" : "ltr"} className="min-h-screen overflow-hidden bg-paper text-ink">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(formationCourseJsonLd(locale)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
       <SiteChrome locale={locale} t={t} onLocaleChange={changeLocale} />
 
       <section id="topo" className="education-hero premium-stage px-5 pb-8 pt-32 md:px-8 md:pb-10 md:pt-40">
@@ -551,7 +558,7 @@ export default function EducationPage() {
           <div className="education-levels-floor" />
           <AdaptiveEditorialImage
             {...INSTITUTIONAL_CHARACTER_ART.study}
-            alt="Varejo Investidor education characters"
+            alt={native?.alt ?? "Varejo Investidor education characters"}
             sizes="(min-width: 1024px) 1120px, 96vw"
             className="education-levels-image education-levels-image-portrait relative z-10"
           />
@@ -611,12 +618,12 @@ export default function EducationPage() {
                 ) : (
                   <EditorialCardIllustration name={trackArt[track.id]} compact />
                 )}
-                {locale === "pt" ? (
+                {locale === "pt" || (launchLocale && verifiedLocalizedPath(`/nivel-${track.id}`, launchLocale)) ? (
                   <a
-                    href={`/nivel-${track.id}`}
+                    href={launchLocale ? verifiedLocalizedPath(`/nivel-${track.id}`, launchLocale) ?? undefined : `/nivel-${track.id}`}
                     className="mt-3 inline-flex min-h-11 items-center text-sm font-bold text-ink underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
                   >
-                    Explorar a trilha {trackLabels[index]} →
+                    {native?.levelCta ?? "Explorar a trilha"} {trackLabels[index]} →
                   </a>
                 ) : null}
                 <div className="education-track-line mt-7 h-1 bg-ink/[0.28]">
@@ -661,10 +668,13 @@ export default function EducationPage() {
           </div>
 
           <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {copy.nextSteps.map((step) => (
-              <a
+            {copy.nextSteps.map((step) => {
+              const dest = launchLocale ? verifiedLocalizedPath(step.href, launchLocale) : step.href;
+              const Card = dest ? "a" : "article";
+              return (
+              <Card
                 key={step.name}
-                href={step.href}
+                href={dest ?? undefined}
                 className="group flex min-h-40 flex-col justify-between border border-gold/[0.2] bg-paper/[0.035] p-6 transition duration-300 hover:-translate-y-1 hover:border-gold/[0.55] hover:bg-paper/[0.06]"
               >
                 <div>
@@ -672,11 +682,12 @@ export default function EducationPage() {
                   <p className="mt-4 text-sm leading-7 text-paper/[0.65]">{step.description}</p>
                   <EditorialCardIllustration name={nextStepArt[step.href] ?? "study"} compact />
                 </div>
-                <span className="mt-6 text-right text-xl text-gold transition-transform group-hover:translate-x-1" aria-hidden="true">
+                {dest ? <span className="mt-6 text-right text-xl text-gold transition-transform group-hover:translate-x-1" aria-hidden="true">
                   →
-                </span>
-              </a>
-            ))}
+                </span> : null}
+              </Card>
+              );
+            })}
           </div>
         </motion.section>
 
@@ -995,7 +1006,7 @@ export default function EducationPage() {
 
         <FormationFaq locale={locale} tracks={copy.tracks} />
 
-        <FormationPricingSection locale={locale} />
+        {native ? <p className="mx-auto max-w-7xl px-5 py-4 text-sm" role="status">{native.checkoutUnavailable}</p> : <FormationPricingSection locale={locale} />}
 
         {false && locale === "pt" ? (
           <div className="mx-auto mt-6 max-w-7xl">
@@ -1020,11 +1031,11 @@ export default function EducationPage() {
         ) : null}
       </section>
 
-      {locale !== "pt" ? <ForexBrokerBannerWide language={locale} /> : null}
+      {locale !== "pt" && !launchLocale ? <ForexBrokerBannerWide language={locale} /> : null}
 
       <section className="px-5 py-12 md:px-8 md:py-16">
         <div className="mx-auto max-w-7xl">
-          <FreeChannelCTA t={t} />
+          {launchLocale ? <WebsiteLanguageChannelLinks locale={launchLocale} /> : <FreeChannelCTA t={t} />}
         </div>
       </section>
 

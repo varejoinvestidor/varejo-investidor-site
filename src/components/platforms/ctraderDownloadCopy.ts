@@ -1,5 +1,7 @@
 import { establishedLocaleForContent, type EstablishedLocale } from "../../i18n/locales";
 
+import { newPlatformLocaleCopy } from "../../data/newPlatformLocaleCopy";
+
 const baseCopy = {
     pt: {
       title: "Baixe o FxPro cTrader",
@@ -243,7 +245,11 @@ const rows = {
   ],
 } satisfies Record<Exclude<EstablishedLocale, keyof typeof baseCopy>, LocalizedRow>;
 
-export function getCTraderDownloads(locale: string): { lang: EstablishedLocale; copy: DownloadCopy } {
+export function getCTraderDownloads(locale: string): { lang: EstablishedLocale | "uk" | "ms"; copy: DownloadCopy } {
+  if (locale === "uk" || locale === "ms") {
+    const copy = newPlatformLocaleCopy[locale].download;
+    return { lang: locale, copy: { ...copy, steps: [...copy.steps] } };
+  }
   const lang = establishedLocaleForContent(locale);
   if (lang === "pt" || lang === "es" || lang === "en") return { lang, copy: baseCopy[lang] };
   const [title, free, desktop, ios, android, web, connect, accountStep, signInStep, verifyStep, demo, risk, cta, guide] = rows[lang];

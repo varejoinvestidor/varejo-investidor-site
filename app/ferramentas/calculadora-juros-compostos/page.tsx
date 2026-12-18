@@ -12,6 +12,8 @@ import { FinanceCardMark, FinanceCardScene, type FinanceMark } from "../../../sr
 import { EditorialCardIllustration, type CardIllustration } from "../../../src/components/EditorialCardIllustration";
 import { annualRateLimits, calculateYear, clampFinite, inflationLimits, moneyLimit, monthlyFactors, realAnnualRate, retirementPlan, safeAnnualPercent, safeInflationPercent, yearsLimit, type ContributionTiming } from "./compoundMath";
 import { fxproButtonLabels, fxproLinks } from "../../../src/data/fxproLinks";
+import { compoundRolloutCopy } from "./compoundRolloutCopy";
+import { verifiedLocalizedPath } from "../../../src/i18n/routing";
 import type { Locale } from "../../../src/i18n";
 
 type Currency = "BRL" | "USD" | "EUR" | "GBP" | "INR" | "TRY" | "IDR" | "VND" | "THB" | "RUB" | "PKR" | "BDT" | "JPY" | "KRW";
@@ -546,6 +548,8 @@ function getLevel(usdValue: number): WealthLevel {
 function formatMoney(value: number, currency: Currency, locale: Locale) {
   const localeMap: Record<string, string> = {
     pt: "pt-BR",
+    uk: "uk-UA",
+    ms: "ms-MY",
     en: "en-US",
     es: "es-ES",
     fr: "fr-FR",
@@ -623,7 +627,7 @@ function ageLabel(age: number, labels: ReturnType<typeof getEnhancedLabels>) {
 }
 
 function ageInYearLabel(age: number, year: number, locale: Locale, labels: ReturnType<typeof getEnhancedLabels>) {
-  const connector = locale === "pt" ? "em" : "in";
+  const connector = locale === "uk" ? "у" : locale === "ms" ? "pada" : locale === "pt" ? "em" : "in";
   return `${ageLabel(age, labels)} ${connector} ${year}`;
 }
 
@@ -674,6 +678,7 @@ function MoneyField({
 }
 
 function getEnhancedLabels(locale: Locale) {
+  if (locale === "uk" || locale === "ms") return compoundRolloutCopy[locale].enhanced;
   const labels = {
     pt: {
       inflation: "Inflação projetada ao ano",
@@ -1222,10 +1227,12 @@ function RetirementChart({
 
 export default function CompoundInterestCalculatorPage() {
   const { locale, t, changeLocale } = useSiteLocale();
-  const copy = copyByLocale[locale] ?? copyByLocale.en;
+  const native = locale === "uk" || locale === "ms" ? compoundRolloutCopy[locale] : null;
+  const copy: CompoundCopy = native ? { ...native.copy, how: { ...native.copy.how, cards: native.copy.how.cards.map(([title, text]): [string, string] => [title, text]) } } : copyByLocale[locale] ?? copyByLocale.en;
   const enhanced = getEnhancedLabels(locale);
-  const methodology = modelCopy[locale === "pt" || locale === "es" ? locale : "en"];
-  const educationHref = locale === "hi" ? "/hi/education" : locale === "pt" ? "/educacao" : "/en/education";
+  const methodology = native?.methodology ?? modelCopy[locale === "pt" || locale === "es" ? locale : "en"];
+  const educationHref = native ? verifiedLocalizedPath("/educacao", locale) : locale === "hi" ? "/hi/education" : locale === "pt" ? "/educacao" : "/en/education";
+  const formigaHref = native ? verifiedLocalizedPath("/canais-whatsapp", locale) : t.freeChannel.link;
   const globalAccountEyebrow = locale === "hi" ? "वैश्विक खाता" : locale === "pt" ? "Conta global" : "Global account";
   const currentYear = new Date().getFullYear();
   const maxYears = Math.max(1, Math.min(yearsLimit, 2100 - currentYear));
@@ -1728,7 +1735,7 @@ export default function CompoundInterestCalculatorPage() {
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.24em] text-gold">Aposentadoria</p>
+              <p className="text-xs font-black uppercase tracking-[0.24em] text-gold">{native ? enhanced.retirementTitle : "Aposentadoria"}</p>
               <h2 className="mt-4 font-serif text-4xl tracking-[-0.04em] md:text-5xl">{enhanced.retirementTitle}</h2>
               <p className="mt-5 text-lg leading-8 text-paper/[0.72]">{enhanced.retirementIntro}</p>
               <div className="mt-6 border border-gold/[0.16] bg-paper/[0.035] p-5">
@@ -1866,17 +1873,18 @@ export default function CompoundInterestCalculatorPage() {
               <p className="mt-4 max-w-3xl text-base leading-7 text-paper/[0.72]">{enhanced.retirementCtaText}</p>
             </div>
             <div className="mt-6 flex shrink-0 flex-col gap-3 md:mt-0">
-              <a href={t.freeChannel.link} target="_blank" rel="noopener noreferrer" className="bg-rise px-5 py-4 text-center text-xs font-black uppercase tracking-[0.14em] text-ink transition hover:bg-paper">
+              {formigaHref ? <a href={formigaHref} target={native ? undefined : "_blank"} rel={native ? undefined : "noopener noreferrer"} className="bg-rise px-5 py-4 text-center text-xs font-black uppercase tracking-[0.14em] text-ink transition hover:bg-paper">
                 {copy.formigaButton}
-              </a>
-              <a href={educationHref} className="border border-gold/[0.35] px-5 py-4 text-center text-xs font-black uppercase tracking-[0.14em] text-gold transition hover:border-gold hover:bg-gold hover:text-ink">
+              </a> : null}
+              {educationHref ? <a href={educationHref} className="border border-gold/[0.35] px-5 py-4 text-center text-xs font-black uppercase tracking-[0.14em] text-gold transition hover:border-gold hover:bg-gold hover:text-ink">
                 {copy.educationButton}
-              </a>
+              </a> : null}
             </div>
           </div>
         </div>
       </section>
 
+      {!native && (
       <section className="px-5 py-12 md:px-8">
         <div className="mx-auto max-w-7xl border border-gold/[0.2] bg-paper/[0.04] p-6 md:p-8">
           <p className="text-xs font-black uppercase tracking-[0.22em] text-gold">{globalAccountEyebrow}</p>
@@ -1892,7 +1900,9 @@ export default function CompoundInterestCalculatorPage() {
           </div>
         </div>
       </section>
+      )}
 
+      {(!native || formigaHref || educationHref) && (
       <section className="px-5 py-12 md:px-8 md:py-16">
         <div className="mx-auto max-w-7xl border border-rise/[0.28] bg-rise/[0.07] p-6 md:flex md:items-center md:justify-between md:gap-8 md:p-8">
           <div>
@@ -1901,15 +1911,16 @@ export default function CompoundInterestCalculatorPage() {
             <p className="mt-4 max-w-3xl text-base leading-7 text-paper/[0.72]">{copy.ctaText}</p>
           </div>
           <div className="mt-6 flex shrink-0 flex-col gap-3 md:mt-0">
-            <a href={t.freeChannel.link} target="_blank" rel="noopener noreferrer" className="bg-rise px-5 py-4 text-center text-xs font-black uppercase tracking-[0.14em] text-ink transition hover:bg-paper">
+            {formigaHref ? <a href={formigaHref} target={native ? undefined : "_blank"} rel={native ? undefined : "noopener noreferrer"} className="bg-rise px-5 py-4 text-center text-xs font-black uppercase tracking-[0.14em] text-ink transition hover:bg-paper">
               {copy.formigaButton}
-            </a>
-            <a href={educationHref} className="border border-gold/[0.35] px-5 py-4 text-center text-xs font-black uppercase tracking-[0.14em] text-gold transition hover:border-gold hover:bg-gold hover:text-ink">
+            </a> : null}
+            {educationHref ? <a href={educationHref} className="border border-gold/[0.35] px-5 py-4 text-center text-xs font-black uppercase tracking-[0.14em] text-gold transition hover:border-gold hover:bg-gold hover:text-ink">
               {copy.educationButton}
-            </a>
+            </a> : null}
           </div>
         </div>
       </section>
+      )}
 
       <section className="px-5 pb-14 md:px-8">
         <div className="mx-auto max-w-7xl border-t border-paper/[0.1] pt-6">

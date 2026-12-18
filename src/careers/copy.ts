@@ -1,3 +1,4 @@
+import { rolloutCareersCopy } from "./rolloutCareersCopy";
 import { withEstablishedLocaleCopy, type EstablishedLocale } from "../i18n/locales";
 import {
   APPLICATION_STAGES,
@@ -1134,13 +1135,14 @@ const maps: Record<SupportedLocale, CareersCopy> = withEstablishedLocaleCopy({
 } satisfies Record<EstablishedLocale, CareersCopy>);
 
 export function careersCopy(locale: string): CareersCopy {
+  if (locale === "uk" || locale === "ms") return rolloutCareersCopy[locale];
   if (locale in maps) return maps[locale as SupportedLocale];
   return en;
 }
 
 export function assertCareersLocales() {
   for (const locale of SUPPORTED_LOCALES) {
-    if (!maps[locale]?.footer || !maps[locale]?.heroTitle) {
+    if (!careersCopy(locale).footer || !careersCopy(locale).heroTitle) {
       throw new Error(`Missing careers copy for ${locale}`);
     }
   }

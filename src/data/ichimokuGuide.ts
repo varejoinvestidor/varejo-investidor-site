@@ -1,3 +1,5 @@
+import type { IchimokuLang } from "./ichimokuRolloutUi";
+
 type GuideSection = { title: string; text: string };
 type GuideCopy = {
   components: GuideSection[];
@@ -10,7 +12,7 @@ type GuideCopy = {
 
 export const ichimokuFormulaSource = "https://www.tradingview.com/support/solutions/43000589152-ichimoku-cloud/";
 
-export const ichimokuGuide: Record<"pt" | "en", GuideCopy> = {
+export const ichimokuGuide: Record<IchimokuLang, GuideCopy> = {
   pt: {
     components: [
       { title: "Tenkan-sen · conversão (9)", text: "Some a máxima mais alta e a mínima mais baixa dos últimos 9 candles e divida por dois. É a referência mais rápida de equilíbrio, não uma média de fechamentos." },
@@ -110,5 +112,319 @@ export const ichimokuGuide: Record<"pt" | "en", GuideCopy> = {
       "Cloud boundaries are not guaranteed floors or ceilings, and the indicator does not estimate the probability of a successful trade.",
       "Only use data that would have been known at the time of a backtested decision: visual displacement is not future information.",
     ],
+  },
+  uk: {
+    "components": [
+      {
+        "title": "Tenkan-sen · лінія перетворення (9)",
+        "text": "Додайте найвищий максимум і найнижчий мінімум за останні 9 свічок і поділіть на два. Це найшвидший орієнтир рівноваги, а не середнє цін закриття."
+      },
+      {
+        "title": "Kijun-sen · базова лінія (26)",
+        "text": "Це середина між найвищим максимумом і найнижчим мінімумом за останні 26 свічок. Вона допомагає оцінити, як далеко ціна від рівноваги за довший період."
+      },
+      {
+        "title": "Senkou Span A · межа хмари",
+        "text": "Середнє Tenkan і Kijun, відкладене на 26 періодів уперед. Утворює одну межу хмари Kumo."
+      },
+      {
+        "title": "Senkou Span B · межа хмари (52)",
+        "text": "Середина між найвищим максимумом і найнижчим мінімумом за 52 свічки, відкладена на 26 періодів уперед. Разом зі Span A окреслює хмару."
+      },
+      {
+        "title": "Chikou Span · жовта лінія",
+        "text": "Ціна поточного закриття, відкладена на 26 періодів назад. Це не ковзна середня і не ціна закриття 26 свічок тому. Порівнюйте цю лінію з історичною ціною в тій самій точці часу."
+      }
+    ],
+    "workflow": [
+      {
+        "title": "1. Визначте положення ціни",
+        "text": "Порівняйте ціну закриття з хмарою в тій самій точці графіка. Над хмарою можливий висхідний контекст, під хмарою — низхідний, усередині — перехід або невизначеність."
+      },
+      {
+        "title": "2. Перевірте легенду хмари",
+        "text": "У Varejo Investidor синій колір означає контекст продажу, а червоний — купівлі. Інші платформи можуть мати іншу палітру. Колір не є наказом."
+      },
+      {
+        "title": "3. Зіставте орієнтири",
+        "text": "Порівняйте Tenkan і Kijun, щоб оцінити рівновагу. Зверніть увагу, чи є простір між Chikou й історичними цінами. Один перетин не підтверджує гіпотезу."
+      },
+      {
+        "title": "4. Визначте, що спростує припущення",
+        "text": "Урахуйте інтервал графіка, ліквідність, події й витрати. Якщо після пробою ціна повертається в хмару, перегляньте гіпотезу, а не покладайтеся на колір."
+      }
+    ],
+    "markets": [
+      {
+        "title": "Акції та ETF",
+        "text": "Використовуйте свічки визначеної сесії й перевіряйте обсяг торгів та ліквідність. Звіт після закриття може спричинити розрив на відкритті й перенести ціну через межу хмари без проміжних угод.",
+        "href": "/acoes"
+      },
+      {
+        "title": "Forex",
+        "text": "Ліквідність залежить від сесії й валютної пари. Пробій за активної торгівлі й пробій наприкінці сесії з широким спредом мають різні умови виконання. Хмара цих витрат не показує.",
+        "href": "/forex"
+      },
+      {
+        "title": "Криптоактиви",
+        "text": "Ринок працює цілодобово, але обсяг і спред залежать від пари й майданчика. Довга тінь свічки на неліквідному майданчику може змінити її максимум і лінії індикатора, хоча на інших біржах такого руху немає.",
+        "href": "/cripto"
+      },
+      {
+        "title": "Індекси та сировинні товари",
+        "text": "Перевірте, чи графік показує спотовий індекс, ф’ючерс або інший продукт. Наприклад, на безперервному графіку нафти заміна контракту може створити розрив, якого не було в межах одного контракту.",
+        "href": "/commodities"
+      }
+    ],
+    "uses": [
+      {
+        "title": "Formiga · основи",
+        "text": "Почніть зі свічок, тренду, підтримки й опору. Мета — навчитися читати графік, а не торгувати за кольором.",
+        "href": "/nivel-formiga"
+      },
+      {
+        "title": "Lobo · метод роботи",
+        "text": "Порівнюйте гіпотези на різних інтервалах і відпрацьовуйте підтвердження, умови спростування та управління ризиком до ухвалення рішення.",
+        "href": "/nivel-lobo"
+      },
+      {
+        "title": "Harpia · поглиблений рівень",
+        "text": "Зіставляйте технічну картину з ліквідністю, макроекономікою та ризиками портфеля. Графік допомагає ставити запитання, а не замінює стратегію управління капіталом.",
+        "href": "/nivel-harpia"
+      },
+      {
+        "title": "Research і Elite · контекст ринку",
+        "text": "Ichimoku може пояснити технічний контекст аналізу. Це не єдина основа сценарію, і не слід вважати його джерелом кожного сигналу.",
+        "href": "/sinais"
+      },
+      {
+        "title": "Select · організація торгівлі",
+        "text": "Індикатор допомагає зрозуміти оцінку тренду й ризику. Правила виконання залежать від стратегії та умов послуги.",
+        "href": "/select"
+      },
+      {
+        "title": "Private · управління капіталом",
+        "text": "Технічна картина може доповнити спостереження за активом. Розподіл і захист капіталу визначають цілі, горизонт, ліквідність і ризик, а не колір хмари.",
+        "href": "/private"
+      },
+      {
+        "title": "Наставництво й консультування · практикум",
+        "text": "Індикатор можна використовувати як навчальний приклад для читання графіків і перегляду рішень залежно від мети й меж консультації.",
+        "href": "/servicos"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Чи потрібен інший індикатор разом з Ichimoku?",
+        "a": "Ні. У методиці Varejo Investidor це самодостатня технічна система. Ціна й хмара показують контекст тренду, підтримки та опору. Tenkan і Kijun показують рівновагу на двох відрізках, а Chikou порівнює поточне закриття з історичною ціною. Контекст і управління ризиком залишаються необхідними."
+      },
+      {
+        "q": "Чим ковзна середня відрізняється від індикатора?",
+        "a": "Індикатор — розрахунок на ринкових даних. Ковзна середня — один із таких індикаторів, який згладжує ряд, зазвичай ціни закриття. Ichimoku поєднує орієнтири рівноваги й зсуви в часі."
+      },
+      {
+        "q": "Чим відрізняються проста й експоненціальна ковзні середні?",
+        "a": "Проста надає однакову вагу всім даним у вікні. Експоненціальна надає більшу вагу новим даним і зазвичай реагує швидше. Жодна з них не потрібна для обчислення Ichimoku."
+      },
+      {
+        "q": "Чи Tenkan і Kijun є звичайними ковзними середніми?",
+        "a": "Ні. Червона Tenkan — середина між максимумом і мінімумом за 9 свічок, синя Kijun бере крайні значення за 26. Жодна не усереднює ціни закриття; обидві можуть бути пласкими, поки межі діапазону не змінюються."
+      },
+      {
+        "q": "Що означає пласка Kijun?",
+        "a": "Середина діапазону не змінилася. Це орієнтир рівноваги, а не гарантія повернення ціни."
+      },
+      {
+        "q": "Чим синя Kijun відрізняється від синьої хмари?",
+        "a": "Kijun — одна лінія, розрахована за 26 свічками. Хмара — ділянка між Senkou Span A і B, що в палітрі Varejo стає синьою за контексту продажу."
+      },
+      {
+        "q": "Який інтервал графіка обрати?",
+        "a": "Налаштування рахують свічки: 26 годинних і 26 денних свічок — різні горизонти. Оберіть інтервал за метою й за потреби перевірте ширший контекст на довшому інтервалі."
+      },
+      {
+        "q": "Що означає налаштування 9/26/52/26?",
+        "a": "Tenkan розрахована за 9, Kijun за 26 і Span B за 52 свічками. Зсув становить 26 періодів: Span A і B уперед, Chikou назад. Періоди — свічки, а не обов’язково дні."
+      },
+      {
+        "q": "Чи синя хмара наказує продавати, а червона купувати?",
+        "a": "Ні. Це кольори для контексту продажу й купівлі відповідно. Інші палітри можливі, а сам колір не визначає входу чи виходу."
+      },
+      {
+        "q": "Чи хмара попереду прогнозує ціну?",
+        "a": "Ні. Зсув змінює місце відображення, а розрахунок використовує тільки поточні та історичні дані."
+      },
+      {
+        "q": "Чи Chikou є ковзною середньою?",
+        "a": "Ні. Жовта лінія показує поточне закриття, відкладене на 26 періодів назад. Порівняйте його з історичною структурою ціни в цій точці."
+      },
+      {
+        "q": "Чому мій графік інший?",
+        "a": "Перевірте актив, інтервал, джерело цін, сесію, параметри, зсув і легенду. Зміна кольорів не змінює формул."
+      }
+    ],
+    "limits": [
+      "У боковому ринку повторні перетини можуть змінювати прочитання без формування тренду.",
+      "Після цінового розриву або новини лінії можуть реагувати із запізненням. Ураховуйте витрати, ліквідність і ризик виконання угод.",
+      "Межі хмари не гарантують підтримку чи опір, і індикатор не обчислює ймовірність успіху угоди.",
+      "Перевіряючи правило на історії, використовуйте тільки відомі на момент рішення дані. Зсув на графіку не дає інформації про майбутнє."
+    ]
+  },
+  ms: {
+    "components": [
+      {
+        "title": "Tenkan-sen · garis penukaran (9)",
+        "text": "Jumlahkan harga tertinggi dan terendah dalam 9 batang lilin terakhir, kemudian bahagi dua. Ini rujukan keseimbangan yang paling pantas, bukan purata harga penutup."
+      },
+      {
+        "title": "Kijun-sen · garis asas (26)",
+        "text": "Titik tengah antara harga tertinggi dan terendah dalam 26 batang lilin terakhir. Ia membantu mengukur jarak harga daripada keseimbangan bagi tempoh lebih panjang."
+      },
+      {
+        "title": "Senkou Span A · sempadan awan",
+        "text": "Purata Tenkan dan Kijun diplot 26 tempoh ke hadapan. Ia membentuk satu sempadan awan Kumo."
+      },
+      {
+        "title": "Senkou Span B · sempadan awan (52)",
+        "text": "Titik tengah antara harga tertinggi dan terendah dalam 52 batang lilin terakhir, diplot 26 tempoh ke hadapan. Bersama Span A, ia membentuk julat awan."
+      },
+      {
+        "title": "Chikou Span · garis kuning",
+        "text": "Harga penutup semasa diplot 26 tempoh ke belakang. Ini bukan purata bergerak atau harga penutup 26 batang lilin yang lalu. Bandingkan dengan harga lampau pada titik masa yang sama."
+      }
+    ],
+    "workflow": [
+      {
+        "title": "1. Lihat kedudukan harga",
+        "text": "Bandingkan harga penutup dengan awan pada titik masa yang sama. Di atas awan mencadangkan konteks kenaikan; di bawah, penurunan; di dalam, peralihan atau ketidakpastian."
+      },
+      {
+        "title": "2. Rujuk petunjuk warna awan",
+        "text": "Dalam panduan Varejo Investidor, biru menandakan konteks jualan dan merah konteks belian. Platform lain mungkin menggunakan warna berbeza. Warna semata-mata bukan arahan dagangan."
+      },
+      {
+        "title": "3. Bandingkan rujukan",
+        "text": "Bandingkan Tenkan dan Kijun untuk menilai keseimbangan. Lihat juga sama ada Chikou terpisah daripada harga lampau. Satu persilangan tidak mengesahkan hipotesis."
+      },
+      {
+        "title": "4. Tentukan perkara yang menafikan hipotesis",
+        "text": "Ambil kira tempoh carta, kecairan, peristiwa dan kos. Jika harga menembusi awan lalu masuk semula, nilai semula hipotesis dan jangan bergantung pada warna sahaja."
+      }
+    ],
+    "markets": [
+      {
+        "title": "Saham dan ETF",
+        "text": "Gunakan batang lilin bagi sesi yang jelas dan semak volum serta kecairan. Laporan pendapatan selepas penutupan boleh menyebabkan jurang harga pada pembukaan berikutnya hingga harga melepasi awan tanpa urus niaga di aras pertengahan.",
+        "href": "/acoes"
+      },
+      {
+        "title": "Forex",
+        "text": "Kecairan berubah mengikut sesi dan pasangan. Penembusan ketika dagangan aktif dan ketika jurang bida-tawar melebar sebelum sesi tamat mempunyai keadaan pelaksanaan yang berbeza. Awan tidak menunjukkan kos tersebut.",
+        "href": "/forex"
+      },
+      {
+        "title": "Aset kripto",
+        "text": "Dagangan berjalan sepanjang masa, tetapi volum dan jurang harga berbeza mengikut pasangan serta platform. Sumbu pada platform yang kurang cair boleh mengubah harga tertinggi dan garis penunjuk walaupun pergerakan itu tidak muncul pada platform utama.",
+        "href": "/cripto"
+      },
+      {
+        "title": "Indeks dan komoditi",
+        "text": "Semak sama ada carta menunjukkan indeks lani, kontrak niaga hadapan atau produk lain. Untuk minyak, pertukaran kontrak pada carta berterusan boleh menghasilkan jurang yang tidak mencerminkan perubahan setara dalam kontrak yang sama.",
+        "href": "/commodities"
+      }
+    ],
+    "uses": [
+      {
+        "title": "Formiga · asas",
+        "text": "Mulakan dengan batang lilin, trend, sokongan dan rintangan. Matlamatnya membaca carta, bukan berdagang mengikut warna.",
+        "href": "/nivel-formiga"
+      },
+      {
+        "title": "Lobo · kaedah dagangan",
+        "text": "Bandingkan hipotesis antara tempoh carta dan latih penilaian pengesahan, syarat pembatalan serta pengurusan risiko sebelum membuat keputusan.",
+        "href": "/nivel-lobo"
+      },
+      {
+        "title": "Harpia · perspektif lanjutan",
+        "text": "Hubungkan bacaan teknikal dengan kecairan, keadaan makro dan pendedahan portfolio. Carta membantu membentuk soalan, bukan menggantikan strategi kekayaan.",
+        "href": "/nivel-harpia"
+      },
+      {
+        "title": "Penyelidikan dan Elite · konteks pasaran",
+        "text": "Ichimoku boleh membantu menjelaskan konteks teknikal analisis. Ia bukan satu-satunya asas senario, dan tidak semestinya mencetuskan setiap isyarat.",
+        "href": "/sinais"
+      },
+      {
+        "title": "Select · struktur dagangan",
+        "text": "Jika menilai perkhidmatan dagangan, penunjuk boleh membantu menerangkan trend dan risiko. Peraturan pelaksanaan bergantung pada strategi dan syarat perkhidmatan.",
+        "href": "/select"
+      },
+      {
+        "title": "Private · pengurusan kekayaan",
+        "text": "Analisis teknikal boleh melengkapkan pemantauan aset. Peruntukan dan perlindungan kekayaan bergantung pada sasaran, tempoh, kecairan dan risiko, bukan warna awan.",
+        "href": "/private"
+      },
+      {
+        "title": "Bimbingan dan perundingan · latihan berpandu",
+        "text": "Penunjuk ini boleh dijadikan kajian kes untuk melatih bacaan carta dan semakan keputusan mengikut tujuan serta skop perkhidmatan.",
+        "href": "/servicos"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Adakah Ichimoku memerlukan penunjuk lain?",
+        "a": "Tidak. Dalam pendekatan Varejo Investidor, Ichimoku ialah satu sistem teknikal tersendiri. Harga dan awan memberi konteks trend, sokongan dan rintangan; Tenkan dan Kijun menunjukkan keseimbangan dua tempoh; Chikou membandingkan harga penutup semasa dengan harga lampau. Konteks pasaran dan pengurusan risiko tetap penting."
+      },
+      {
+        "q": "Apakah perbezaan antara purata bergerak dengan penunjuk?",
+        "a": "Penunjuk ialah pengiraan pada data pasaran. Purata bergerak ialah sejenis penunjuk yang melicinkan siri, lazimnya harga penutup. Ichimoku menggabungkan beberapa rujukan keseimbangan dan anjakan masa."
+      },
+      {
+        "q": "Apakah bezanya purata bergerak mudah dan eksponen?",
+        "a": "Purata mudah memberi pemberat yang sama kepada semua nilai. Purata eksponen memberi pemberat lebih kepada data terkini dan lazimnya bertindak lebih pantas. Kedua-duanya tidak diperlukan untuk mengira Ichimoku."
+      },
+      {
+        "q": "Adakah Tenkan dan Kijun purata bergerak tradisional?",
+        "a": "Tidak. Tenkan merah menggunakan titik tengah harga tertinggi dan terendah 9 batang lilin; Kijun biru menggunakan 26. Kedua-duanya bukan purata harga penutup dan boleh mendatar selagi had julat tidak berubah."
+      },
+      {
+        "q": "Apakah maksud Kijun mendatar?",
+        "a": "Titik tengah julat belum berubah. Ini rujukan keseimbangan, bukan jaminan harga akan kembali ke aras itu."
+      },
+      {
+        "q": "Apakah bezanya Kijun biru dengan awan biru?",
+        "a": "Kijun ialah satu garis yang dikira bagi 26 batang lilin. Awan ialah kawasan antara Senkou Span A dan B. Dalam palet Varejo, warna biru menandakan konteks jualan."
+      },
+      {
+        "q": "Tempoh carta mana patut digunakan?",
+        "a": "Tetapan mengira batang lilin: 26 batang lilin sejam meliputi tempoh berbeza daripada 26 batang lilin harian. Pilih mengikut tujuan dan semak tempoh lebih panjang jika perlu melihat konteks."
+      },
+      {
+        "q": "Apakah maksud tetapan 9/26/52/26?",
+        "a": "Ini ialah tetingkap Tenkan (9), Kijun (26) dan Span B (52), serta anjakan 26 tempoh. Span A dan B diplot ke hadapan, manakala Chikou ke belakang. Tempoh merujuk batang lilin, bukan semestinya hari."
+      },
+      {
+        "q": "Adakah awan biru bermaksud perlu menjual dan awan merah perlu membeli?",
+        "a": "Tidak. Dalam panduan ini, biru menggambarkan konteks jualan dan merah konteks belian. Platform lain mungkin menggunakan warna lain. Warna sahaja tidak menentukan kemasukan atau keluar."
+      },
+      {
+        "q": "Bolehkah awan yang diplot ke hadapan meramal harga?",
+        "a": "Tidak. Anjakan hanya mengubah tempat titik dipaparkan. Pengiraan tetap menggunakan data semasa dan lampau."
+      },
+      {
+        "q": "Adakah Chikou purata bergerak?",
+        "a": "Tidak. Garis kuning menunjukkan harga penutup semasa 26 tempoh ke belakang. Bandingkan harga penutup semasa dengan struktur harga lampau pada kedudukan itu."
+      },
+      {
+        "q": "Mengapakah carta saya berbeza?",
+        "a": "Semak aset, tempoh, sumber data, sesi, tetapan, anjakan dan petunjuk. Warna tersuai boleh mengubah rupa tanpa mengubah formula."
+      }
+    ],
+    "limits": [
+      "Dalam pasaran mendatar, persilangan berulang boleh menukar bacaan tanpa membentuk trend.",
+      "Selepas jurang harga atau berita, garis mungkin lambat bertindak. Ambil kira kos, kecairan dan risiko pelaksanaan.",
+      "Sempadan awan bukan sokongan atau rintangan yang terjamin, dan penunjuk tidak menganggarkan kebarangkalian kejayaan urus niaga.",
+      "Apabila menguji peraturan pada data lampau, gunakan maklumat yang sudah tersedia pada masa keputusan. Anjakan pada carta bukan maklumat masa depan."
+    ]
   },
 };

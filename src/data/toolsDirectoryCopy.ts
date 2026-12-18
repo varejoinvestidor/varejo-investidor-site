@@ -7,7 +7,7 @@ type Copy = {
   events: string; eventsText: string;
 };
 
-export const toolsDirectoryCopy: Record<"pt" | "en" | "es", Copy> = {
+export const toolsDirectoryCopy: Record<"pt" | "en" | "es" | "uk" | "ms", Copy> = {
   pt: {
     kicker: "Varejo Investidor · Central de ferramentas",
     title: "O que você quer calcular ou analisar?",
@@ -85,5 +85,57 @@ export const toolsDirectoryCopy: Record<"pt" | "en" | "es", Copy> = {
       ["¿En qué se diferencian las herramientas de las plataformas?", "Las herramientas ayudan a calcular, simular y organizar datos. Las plataformas pueden servir para analizar gráficos o ejecutar órdenes según el bróker y la integración."],
     ],
     events: "Eventos presenciales", eventsText: "Consulta la página de eventos de Varejo Investidor para ver las sesiones disponibles.",
+  },
+  uk: {
+    kicker: "Varejo Investidor · Інструменти інвестора",
+    title: "Що ви хочете розрахувати чи проаналізувати?",
+    intro: "Змоделюйте угоду, перевірте економічний календар, спроєктуйте внески або з’ясуйте, де зосереджені активи вашого портфеля.",
+    explore: "Переглянути інструменти", platforms: "Порівняти платформи", flow: "Перш ніж ухвалити рішення",
+    steps: [
+      ["Визначте мету", "Для торгівлі, спостереження за ринком і фінансового планування потрібні різні дані."],
+      ["Спробуйте на власних цифрах", "Змінюйте по одному припущенню, щоб зрозуміти, що найбільше впливає на результат."],
+      ["Перевірте перед дією", "Звірте одиниці виміру, час і, за потреби, умови брокера."],
+    ],
+    catalog: "Інструменти за метою", check: "Перед використанням:", open: "Відкрити",
+    cards: [
+      ["Торгівля · Форекс", "Калькулятор Форекс", "Оцініть вартість пункту, розмір позиції, ризик, конвертацію і цільові показники.", "Звірте валютну пару, валюту рахунку та розмір контракту."],
+      ["Ринки · Календар", "Економічний календар", "Знайдіть публікації, які можуть вплинути на ринки, за якими ви стежите.", "Перевірте часовий пояс і підтвердьте час у джерелі."],
+      ["Капітал · Планування", "Калькулятор складних відсотків", "Оцініть вплив внесків, строку, очікуваної дохідності та інфляції.", "Перевірте різні ставки й розрізняйте номінальні суми та купівельну спроможність."],
+      ["Капітал · Аналіз портфеля", "Аналіз глобального портфеля", "Оцініть концентрацію портфеля за валютою, ринком і класом активів.", "Візьміть оцінки на одну дату й розрізняйте валюту торгівлі та економічну експозицію."],
+      ["Технічний аналіз · Індикатори", "Посібник з Ішимоку", "Досліджуйте хмару, Чікоу та підхід Varejo Investidor на прикладах і в 3D-сценаріях.", "Колір хмари показує контекст, а не сигнал до угоди."],
+      ["Ринки · Країни", "Глобальна панель", "Досліджуйте країни, порівнюйте економічні й бюджетні показники та перевіряйте джерела.", "Дата перевірки даних відрізняється від періоду спостереження."],
+    ],
+    faqTitle: "Запитання щодо використання",
+    faq: [
+      ["Чи гарантований результат симуляції?", "Ні. Результат відображає ваші припущення. Витрати, валютні курси й ринкові умови можуть змінити фактичний результат."],
+      ["Чим інструмент відрізняється від платформи?", "Інструмент допомагає розраховувати, моделювати й упорядковувати дані. Платформа може підтримувати аналіз графіків і виконання заявок залежно від брокера та інтеграції."],
+    ],
+    events: "Очні заходи", eventsText: "Доступні заходи дивіться на сторінці подій Varejo Investidor.",
+  },
+  ms: {
+    kicker: "Varejo Investidor · Hab alat pelabur",
+    title: "Apakah yang ingin anda kira atau analisis?",
+    intro: "Simulasikan dagangan, semak kalendar ekonomi, unjur caruman atau kenal pasti tumpuan dalam portfolio anda.",
+    explore: "Terokai alat", platforms: "Bandingkan platform", flow: "Sebelum membuat keputusan",
+    steps: [
+      ["Tetapkan matlamat", "Dagangan, pemantauan pasaran dan perancangan kekayaan memerlukan data yang berbeza."],
+      ["Buat simulasi dengan angka sendiri", "Ubah satu andaian pada satu masa untuk melihat faktor yang paling mempengaruhi hasil."],
+      ["Semak sebelum bertindak", "Semak unit, masa rujukan dan syarat broker jika berkenaan."],
+    ],
+    catalog: "Alat mengikut matlamat", check: "Sebelum menggunakan alat:", open: "Buka",
+    cards: [
+      ["Dagangan · Forex", "Kalkulator Forex", "Anggar nilai pip, saiz kedudukan, risiko, penukaran dan sasaran.", "Semak pasangan mata wang, mata wang akaun dan saiz kontrak."],
+      ["Pasaran · Kalendar", "Kalendar ekonomi", "Kenal pasti pengumuman yang mungkin mempengaruhi pasaran yang anda ikuti.", "Semak zon waktu dan sahkan masa pengumuman dengan sumber asal."],
+      ["Kekayaan · Perancangan", "Kalkulator faedah kompaun", "Unjur kesan caruman, tempoh, anggaran pulangan dan inflasi terhadap kekayaan anda.", "Cuba beberapa kadar dan bezakan nilai nominal daripada kuasa beli."],
+      ["Kekayaan · Semakan portfolio", "Analisis portfolio global", "Semak tumpuan dalam portfolio mengikut mata wang, pasaran dan kelas aset.", "Gunakan satu tarikh penilaian dan bezakan mata wang dagangan daripada pendedahan ekonomi."],
+      ["Analisis teknikal · Penunjuk", "Panduan Ichimoku", "Terokai awan, Chikou dan kaedah bacaan Varejo Investidor melalui contoh dan senario 3D.", "Warna awan menerangkan keadaan pasaran, bukan arahan untuk berdagang."],
+      ["Pasaran · Negara", "Papan pemuka global", "Terokai negara, bandingkan penunjuk ekonomi dan fiskal, dan semak sumbernya.", "Tarikh semakan data tidak sama dengan tempoh rujukan."],
+    ],
+    faqTitle: "Soalan tentang penggunaan",
+    faq: [
+      ["Adakah hasil simulasi terjamin?", "Tidak. Hasilnya mencerminkan andaian yang anda masukkan. Kos, kadar pertukaran dan keadaan pasaran boleh mengubah hasil sebenar."],
+      ["Apakah beza antara alat dengan platform?", "Alat membantu anda mengira, membuat simulasi dan menyusun data. Platform boleh menyokong analisis carta atau pelaksanaan pesanan, bergantung pada broker dan penyepaduan."],
+    ],
+    events: "Acara bersemuka", eventsText: "Lihat jadual yang tersedia pada halaman acara Varejo Investidor.",
   },
 };

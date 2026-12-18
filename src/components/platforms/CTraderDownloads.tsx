@@ -1,10 +1,12 @@
 import { isRtlLocale, localeToHtmlLang, translations, type Locale } from "../../i18n";
+import { platformSources } from "./platformEditorial";
 import { getCTraderDownloads } from "./ctraderDownloadCopy";
 import s from "./platformEditorial.module.css";
 
 export function CTraderDownloads({ locale }: { locale: Locale }) {
   const { lang, copy } = getCTraderDownloads(locale);
-  const fxpro = translations[lang].brokers.forex.link;
+  const isRollout = lang === "uk" || lang === "ms";
+  const fxpro = isRollout ? null : translations[lang].brokers.forex.link;
   const desktop = `https://${lang === "pt" || lang === "es" ? lang : "www"}.fxpro.com/trading-platforms/ctrader`;
   const devices = [
     { name: "Windows / macOS", label: copy.desktop, href: desktop, path: "M3 4h18v12H3z M12 16v4 M8 20h8 M12 7v5 M9 10l3 3 3-3" },
@@ -20,11 +22,11 @@ export function CTraderDownloads({ locale }: { locale: Locale }) {
           <article className={s.card} key={name}>
             <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={path} /></svg>
             <h3 className={s.cardTitle}>{name}</h3>
-            <div className={s.actions}><a href={href} target="_blank" rel="noopener noreferrer" className={s.button}>{label} <span aria-hidden="true">↗</span></a></div>
+            {!isRollout ? <div className={s.actions}><a href={href} target="_blank" rel="noopener noreferrer" className={s.button}>{label} <span aria-hidden="true">↗</span></a></div> : null}
           </article>
         ))}
       </div>
-      <a className={`${s.link} mt-4 inline-block`} href="https://ct.fxpro.com/" target="_blank" rel="noopener noreferrer">{copy.web} <span aria-hidden="true">↗</span></a>
+      {!isRollout ? <a className={`${s.link} mt-4 inline-block`} href="https://ct.fxpro.com/" target="_blank" rel="noopener noreferrer">{copy.web} <span aria-hidden="true">↗</span></a> : null}
       <h3 className={`${s.cardTitle} mt-8`}>{copy.connect}</h3>
       <ol role="list" className={`${s.grid} ${s.steps} mt-4`}>
         {copy.steps.map(step => <li key={step} className={s.callout}>{step}</li>)}
@@ -32,8 +34,8 @@ export function CTraderDownloads({ locale }: { locale: Locale }) {
       <p className={`${s.copy} mt-4`}>{copy.demo}</p>
       <p className={`${s.copy} mt-2`}>{copy.risk}</p>
       <div className={s.actions}>
-        <a href={fxpro} target="_blank" rel="noopener noreferrer sponsored" className={s.button}>{copy.cta} <span aria-hidden="true">↗</span></a>
-        <a href="https://www.fxpro.com/help-section/faq" target="_blank" rel="noopener noreferrer" className={s.secondary}>{copy.guide} <span aria-hidden="true">↗</span></a>
+        {fxpro && <a href={fxpro} target="_blank" rel="noopener noreferrer sponsored" className={s.button}>{copy.cta} <span aria-hidden="true">↗</span></a>}
+        <a href={isRollout ? platformSources.ctrader : "https://www.fxpro.com/help-section/faq"} target="_blank" rel="noopener noreferrer" className={s.secondary}>{copy.guide} <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   );

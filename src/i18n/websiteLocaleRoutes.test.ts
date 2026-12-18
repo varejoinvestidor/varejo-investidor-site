@@ -11,11 +11,26 @@ test("UK/MS rollout checks the exact path, not the translated first segment only
     assert.equal(verifiedLocalizedPath("/canais-whatsapp", locale), `/${locale}/canais-whatsapp`);
     assert.equal(verifiedLocalizedPath("/en/signals", locale), `/${locale}/sinais`);
     assert.equal(verifiedLocalizedPath("/en/services", locale), `/${locale}/servicos`);
+    assert.equal(verifiedLocalizedPath("/en/education", locale), `/${locale}/educacao`);
+    assert.equal(verifiedLocalizedPath("/plataformas", locale), `/${locale}/plataformas`);
+    assert.equal(verifiedLocalizedPath("/platforms/ctrader", locale), `/${locale}/platforms/ctrader`);
+    assert.equal(verifiedLocalizedPath("/platforms/unknown", locale), null);
+    for (const market of ["forex", "acoes", "cripto", "etfs", "ouro", "petroleo", "commodities"]) {
+      assert.equal(verifiedLocalizedPath("/" + market, locale), `/${locale}/${market}`);
+    }
+    assert.equal(verifiedLocalizedPath("/fundos-imobiliarios", locale), null);
+    assert.equal(verifiedLocalizedPath("/eventos", locale), `/${locale}/eventos`);
+    assert.equal(verifiedLocalizedPath("/careers", locale), `/${locale}/careers`);
+    assert.equal(verifiedLocalizedPath("/careers/slug", locale), `/${locale}/careers/slug`);
+    assert.equal(verifiedLocalizedPath("/careers/slug/invalid", locale), null);
+    for (const path of ['/select', '/private', '/ferramentas', '/ferramentas/calculadora-forex', '/ferramentas/calculadora-juros-compostos', '/ferramentas/raio-x-carteira-global', '/ferramentas/ichimoku']) { assert.equal(verifiedLocalizedPath(path, locale), `/${locale}${path}`); }
+    assert.equal(verifiedLocalizedPath("/ferramentas/painel-global", locale), null);
+    assert.equal(verifiedLocalizedPath("/ferramentas/calendario-economico", locale), null);
     for (const path of ["/admin", "/artigos/sample/stale", "/artigos-english", "/ferramentas/ip", "/auth/login"]) {
       assert.equal(isVerifiedWebsiteLocaleRoute(locale, path), false);
       assert.equal(verifiedLocalizedPath(path, locale), null);
     }
-    for (const path of WEBSITE_LOCALE_ROUTE_GROUPS.principal.filter((item) => !["/", "/artigos", "/sobre", "/canais-whatsapp", "/sinais", "/servicos"].includes(item))) {
+    for (const path of WEBSITE_LOCALE_ROUTE_GROUPS.principal.filter((item) => !["/", "/artigos", "/sobre", "/canais-whatsapp", "/sinais", "/servicos", "/educacao", "/select", "/private"].includes(item))) {
       assert.equal(verifiedLocalizedPath(path, locale), null);
     }
   }

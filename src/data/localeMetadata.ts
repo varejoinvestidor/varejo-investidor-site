@@ -11,6 +11,7 @@ import {
 } from "../i18n/locales";
 import { languageTag, resourceSearchLocales, searchAlternates } from "../seo/localizedSearch";
 import { pageSeoCopy } from "../seo/pageSeo";
+import { newPlatformLocaleCopy } from "./newPlatformLocaleCopy";
 import { publicPreviewCopy } from "../seo/publicPreviewCopy";
 import { platformPreviewDescription } from "../seo/platformPreview";
 import { shareLocale } from "../seo/shareLocale";
@@ -126,12 +127,15 @@ export function buildPageMetadata(pathname: string, locale: Locale, overrides?: 
   const gate = publicPath === "/idioma" ? sharedNavigationCopy[safeLocale] : null;
   const editorial = platform ? getPlatformEditorial(safeLocale) : null;
   const copy = platform && editorial
-    ? { title: `${platform.label} | Varejo Investidor`, description:
+    ? safeLocale === "uk" || safeLocale === "ms"
+      ? { title: `${platform.title} | Varejo Investidor`, description: platform.metaDescription }
+      : { title: `${platform.label} | Varejo Investidor`, description:
       platform.slug === "metatrader-5" && indexablePlatformLocales.includes(safeLocale)
         ? platform.metaDescription
         : editorial.copyLocale === safeLocale
           ? editorial.copy.cards[platform.slug].use
           : `${platform.label}: ${platformPreviewDescription(platform.slug, safeLocale)}` }
+    : publicPath === "/plataformas" && (safeLocale === "uk" || safeLocale === "ms") ? newPlatformLocaleCopy[safeLocale].seo.hub
     : gate ? { title: `${gate.changeLanguage} | ${SITE_NAME}`, description: gate.allLanguages }
     : wealthPageSeo(publicPath, safeLocale) ?? publicPreviewCopy(publicPath, safeLocale) ??
       resourcePageSeo(publicPath, safeLocale) ?? pageSeoCopy(pathname, safeLocale) ?? publicPreviewCopy("/", safeLocale);

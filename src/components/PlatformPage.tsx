@@ -13,11 +13,15 @@ import {
 } from "../data/platformContent";
 import { isRtlLocale, isSupportedLocale, localeToHtmlLang, translations, type Locale } from "../i18n";
 import { persistLanguageChoice } from "../i18n/languageCatalog";
-import { localizedPath } from "../i18n/routing";
+import { localizedPath, verifiedLocalizedPath } from "../i18n/routing";
+import { isLimitedWebsiteLocale } from "../i18n/locales";
+import { WebsiteLanguageChannelLinks } from "./WebsiteLanguageChannelLinks";
 import { getPlatformEditorial, platformHubPath, platformSources } from "./platforms/platformEditorial";
 import { CTraderDownloads } from "./platforms/CTraderDownloads";
 import { getCTraderDownloads } from "./platforms/ctraderDownloadCopy";
 import s from "./platforms/platformEditorial.module.css";
+
+import { newPlatformLocaleCopy } from "../data/newPlatformLocaleCopy";
 
 const relatedMarkets: MarketSlug[] = ["forex", "ouro", "petroleo", "commodities"];
 
@@ -202,6 +206,18 @@ export function PlatformPage({ pageLocale, slug }: { pageLocale: Locale; slug: s
   const editorLang = localeToHtmlLang(copyLocale);
   const nativeLang = localeToHtmlLang(locale);
   const platform = content.slug;
+  const rolloutLocale = isLimitedWebsiteLocale(locale) ? locale : null;
+  const rollout = rolloutLocale ? newPlatformLocaleCopy[rolloutLocale] : undefined;
+  const toolsPath = verifiedLocalizedPath("/ferramentas", locale);
+
+  const internalPath = (path: string) => rollout ? verifiedLocalizedPath(path, locale) : localizedPath(path, locale);
+  const marketLinks = relatedMarkets.flatMap((market) => {
+    const href = internalPath("/" + market);
+    const label = (rollout?.markets as Partial<Record<MarketSlug, string>> | undefined)?.[market] ?? getMarketLabel(market, locale);
+    return href ? [{ market, href, label }] : [];
+  });
+  const toolsHref = internalPath("/ferramentas");
+  const channelsHref = internalPath("/canais-whatsapp");
 
   function changeLocale(nextLocale: Locale) {
     if (!isSupportedLocale(nextLocale)) return;
@@ -281,21 +297,25 @@ export function PlatformPage({ pageLocale, slug }: { pageLocale: Locale; slug: s
 
         <section aria-labelledby="plataforma-proximos" className={[s.wrap, s.section, s.rule].join(" ")}>
           <h2 id="plataforma-proximos" className={`${s.heading} ${s.markedTitle}`}><FinanceCardMark kind="world" className={s.financeMark} /><span>{labels.related}</span></h2>
-          <div className={s.links}>
-            {relatedMarkets.map((market) => (
-              <a key={market} href={localizedPath("/" + market, locale)} className={s.secondary}>{getMarketLabel(market, locale)}</a>
+          {marketLinks.length > 0 && <div className={s.links}>
+            {marketLinks.map(({ market, href, label }) => (
+              <a key={market} href={href} className={s.secondary}>{label}</a>
             ))}
-          </div>
+          </div>}
           <div className={s.actions}>
-            <a href={content.ctaHref} target="_blank" rel="noopener noreferrer" className={s.button}>{content.ctaLabel} ↗</a>
+            {!rolloutLocale && content.ctaHref && <a href={content.ctaHref} target="_blank" rel="noopener noreferrer" className={s.button}>{content.ctaLabel} ↗</a>}
             <a href={labels.articlesHref} className={s.secondary}>{labels.articles}</a>
-            <a href={localizedPath("/ferramentas", locale)} lang={editorLang} className={s.secondary}>{copy.tools}</a>
+            {toolsHref && <a href={toolsHref} lang={editorLang} className={s.secondary}>{copy.tools}</a>}
             {platformSlugs.filter((item) => item !== content.slug).map((item) => (
               <a key={item} href={getPlatformPath(locale, item)} className={s.secondary}>{getPlatformContent(locale, item)?.label}</a>
             ))}
           </div>
         </section>
-        <section className={s.wrap + " " + s.section}><FreeChannelCTA t={t} /></section>
+        {!rollout ? <section className={s.wrap + " " + s.section}>{rolloutLocale ? <WebsiteLanguageChannelLinks locale={rolloutLocale} /> : <FreeChannelCTA t={t} locale={locale} />}</section> : channelsHref && (
+          <section className={s.wrap + " " + s.section}>
+            <a className={s.secondary} href={channelsHref}>{locale === "uk" ? "Офіційні канали WhatsApp" : "Saluran WhatsApp rasmi"}</a>
+          </section>
+        )}
       </main>
       <SupportFooter t={t} locale={locale} onLocaleChange={changeLocale} />
     </>
