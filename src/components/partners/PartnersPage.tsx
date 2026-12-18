@@ -7,14 +7,13 @@ import { SiteChrome, SupportFooter, useSiteLocale } from "../SiteSections";
 import { LANGUAGE_CATALOG } from "../../i18n/languageCatalog";
 import { isRtlLocale } from "../../i18n/locales";
 import { localizedPath } from "../../i18n/routing";
-import { partnersCopyFor } from "../../partners/copy";
+import { partnersCopyFor, type PartnerCategory } from "../../partners/copy";
 import { portalCopy } from "../../partners/portalCopy";
 import { DEFAULT_PARTNERS_PUBLIC, type PartnersPublicSettings } from "../../partners/publicSettings";
 import { INSTITUTIONAL_CHARACTER_ART } from "../../data/institutionalCharacterArt";
 import { PartnersFeatureArt } from "./PartnersFeatureArt";
 import { PartnerEditorialVisuals } from "./PartnerEditorialVisuals";
 import mobile from "./PartnersMobileLayout.module.css";
-import { PartnerForm } from "./PartnerForm";
 import { CommercialDonut, CommercialSimulator, EquitySimulator, PartnerFaq, exampleRows } from "./CommercialTools";
 
 const eliteBrazilAttribution = "No Elite Brasil, a indicação pelo link de afiliado na Lastlink vale por até 45 dias após o clique. Se o comprador clicar em links de mais de um afiliado, a comissão vai para o último clique elegível. Se houver cupom ativo, ele pode ser digitado no checkout: o cupom aplica o desconto, mas não identifica o afiliado.";
@@ -37,6 +36,18 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
   const copy = portalCopy(locale);
   const products = partnersCopyFor(locale).products;
   const formCopy = partnersCopyFor(locale);
+  const contactCopy: Record<PartnerCategory, { label: string; message: string }> = {
+    affiliate: { label: formCopy.affiliateCta, message: locale === "pt" ? "Olá! Quero ser afiliado do Varejo Investidor Elite." : `${formCopy.affiliateCta} — Varejo Investidor Elite.` },
+    leader: { label: formCopy.leaderCta, message: locale === "pt" ? "Olá! Quero ser líder comercial do Varejo Investidor." : `${formCopy.leaderCta} — Varejo Investidor.` },
+    economic: { label: locale === "pt" ? "Tenho interesse em ser sócio" : formCopy.economicCta, message: locale === "pt" ? "Olá! Tenho interesse na estrutura societária do Varejo Investidor." : `${formCopy.economicCta}: ${formCopy.economicTitle} — Varejo Investidor.` },
+    office: { label: formCopy.officesCta, message: locale === "pt" ? "Olá! Quero apresentar um projeto de escritório para o Varejo Investidor." : `${formCopy.officesCta} — Varejo Investidor.` },
+    analyst: { label: formCopy.deskCta, message: locale === "pt" ? "Olá! Quero ser analista do Elite Research Desk do Varejo Investidor." : `${formCopy.deskCta} — Varejo Investidor.` },
+  };
+  const contactHref = (role: PartnerCategory) => {
+    const url = new URL(t.support.link);
+    url.searchParams.set("text", contactCopy[role].message);
+    return url.toString();
+  };
   const rows = exampleRows(locale, settings.affiliate, settings.leader, settings.house);
   const faq = settings.faq.length ? settings.faq : copy.faq;
   const faqItems = locale === "pt" ? faq.map((item) =>
@@ -66,7 +77,7 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
               <p className="mt-4 max-w-3xl text-base leading-8 text-paper/60">{copy.heroBody}</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a href="#ecossistema" className={btn}>{copy.ctaEco}</a>
-                <a href={locale === "pt" ? "#afiliar-elite" : "#form-afiliado"} className={ghost}>{copy.ctaJoin}</a>
+                <a href={contactHref("affiliate")} className={ghost}>{copy.ctaJoin}</a>
               </div>
               <ul className="mt-8 flex flex-wrap gap-6 text-sm text-paper/70">
                 <li>{copy.since}</li>
@@ -102,7 +113,7 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
                     <Image src={stage.src} unoptimized={stage.rate === "leader"} alt={stage.name} width={stage.width} height={stage.height} className="max-h-[300px] w-auto max-w-full object-contain object-bottom" />
                   </div>
                   <p className="mt-4 min-h-[3.5rem] text-sm leading-7 text-paper/75">{stage.phrase}</p>
-                  <a href={stage.href} className={`${btn} mt-auto`}>{stage.cta}</a>
+                  <a href={stage.rate === "equity" ? stage.href : contactHref(stage.rate)} className={`${btn} mt-auto`}>{stage.cta}</a>
                 </article>
               ))}
             </div>
@@ -140,10 +151,10 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
                       </li>
                     ))}
                   </ol>
-                  <a href="#form-afiliado" className="mt-5 inline-block text-sm font-semibold underline underline-offset-4">Falar com a equipe de parcerias</a>
+                  <a href={contactHref("affiliate")} className="mt-5 inline-block text-sm font-semibold underline underline-offset-4">Falar com a equipe de parcerias</a>
                 </div>
               ) : (
-                <a href="#form-afiliado" className={`${btn} mt-8`}>{copy.affiliateAction}</a>
+                <a href={contactHref("affiliate")} className={`${btn} mt-8`}>{copy.affiliateAction}</a>
               )}
             </div>
             <div>
@@ -176,7 +187,7 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
               <p className="mt-4 max-w-3xl text-paper/70">{copy.leaderText}</p>
               <p className="mt-4 max-w-3xl text-sm text-paper/50">{copy.leaderNote}</p>
               <p className="mt-6 font-serif text-2xl">O afiliado desenvolve clientes. O líder desenvolve operações.</p>
-              <a href="#form-lider" className={`${btn} mt-8`}>Quero desenvolver um mercado</a>
+              <a href={contactHref("leader")} className={`${btn} mt-8`}>Quero desenvolver um mercado</a>
             </div>
             <EditorialCardIllustration name="lobo" />
           </div>
@@ -236,7 +247,7 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
               </div>
               <p className="mt-6 max-w-3xl text-sm leading-7 text-paper/55">{copy.equityNo}</p>
               <EquitySimulator locale={locale} equity={settings.equity} enabled={settings.equitySimulator} />
-              <a href="#form-sociedade" className={`${btn} mt-8`}>Conhecer a estrutura societária</a>
+              <a href={contactHref("economic")} className={`${btn} mt-8`}>Conhecer a estrutura societária</a>
             </div>
           </section>
         ) : null}
@@ -293,7 +304,9 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
             <h2 className="max-w-3xl font-serif text-4xl">{copy.officesTitle}</h2>
             <p className="mt-4 max-w-3xl text-paper/70">{copy.officesText}</p>
             <p className="mt-3 text-xs text-paper/45">{copy.officesNote}</p>
-            <PartnerForm id="form-escritorio" category="office" copy={formCopy} locale={locale} extra={["whatsapp", "city", "experience", "structure", "market", "proposal"]} />
+            <div id="form-escritorio" className="mt-5 scroll-mt-28">
+                <a href={contactHref("office")} className={`${btn} max-w-full rounded-md px-3 text-center sm:px-5`}>{contactCopy.office.label} · WhatsApp</a>
+              </div>
           </div>
         </section>
 
@@ -339,17 +352,23 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
           <div className="mx-auto grid max-w-6xl gap-10">
             <div>
               <h2 className="font-serif text-3xl">Afiliado</h2>
-              <PartnerForm id="form-afiliado" category="affiliate" copy={formCopy} locale={locale} extra={["whatsapp", "city", "links", "experience", "audience", "area", "presentation"]} />
+              <div id="form-afiliado" className="mt-5 scroll-mt-28">
+                <a href={contactHref("affiliate")} className={`${btn} max-w-full rounded-md px-3 text-center sm:px-5`}>{contactCopy.affiliate.label} · WhatsApp</a>
+              </div>
             </div>
             <div>
               <h2 className="font-serif text-3xl">Líder</h2>
-              <PartnerForm id="form-lider" category="leader" copy={formCopy} locale={locale} extra={["whatsapp", "city", "experience", "structure", "market", "team", "proposal"]} />
+              <div id="form-lider" className="mt-5 scroll-mt-28">
+                <a href={contactHref("leader")} className={`${btn} max-w-full rounded-md px-3 text-center sm:px-5`}>{contactCopy.leader.label} · WhatsApp</a>
+              </div>
             </div>
             {settings.equitySection ? (
               <div>
                 <h2 className="font-serif text-3xl">Estrutura societária</h2>
                 <p className="mt-2 text-sm text-paper/55">Manifestação de interesse. Sem pagamento, aporte ou compromisso financeiro.</p>
-                <PartnerForm id="form-sociedade" category="economic" copy={formCopy} locale={locale} extra={["whatsapp", "city", "experience", "specialty", "goals", "presentation", "linkedin"]} />
+                <div id="form-sociedade" className="mt-5 scroll-mt-28">
+                <a href={contactHref("economic")} className={`${btn} max-w-full rounded-md px-3 text-center sm:px-5`}>{contactCopy.economic.label} · WhatsApp</a>
+              </div>
               </div>
             ) : null}
           </div>
@@ -364,15 +383,17 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
               <p className="mt-4 max-w-2xl text-paper/70">{copy.finalText}</p>
               <p className="mt-6 font-serif text-3xl text-[#3dce8a]">{copy.finalLine}</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <a href="#form-afiliado" className={btn}>Quero ser afiliado</a>
-                <a href="#form-lider" className={ghost}>Quero ser líder</a>
+                <a href={contactHref("affiliate")} className={btn}>Quero ser afiliado</a>
+                <a href={contactHref("leader")} className={ghost}>Quero ser líder</a>
                 <a href="#estrutura" className={ghost}>Conhecer a estrutura societária</a>
-                <a href="#form-escritorio" className={ghost}>Apresentar um projeto de expansão</a>
+                <a href={contactHref("office")} className={ghost}>Apresentar um projeto de expansão</a>
               </div>
               <details className="mt-10 max-w-3xl">
                 <summary className="cursor-pointer text-sm text-paper/60">Elite Research Desk</summary>
                 <p className="mt-3 text-sm text-paper/55">{copy.careers}</p>
-                <PartnerForm id="form-analista" category="analyst" copy={formCopy} locale={locale} extra={["specialty", "history", "links", "presentation"]} />
+                <div id="form-analista" className="mt-5 scroll-mt-28">
+                <a href={contactHref("analyst")} className={`${btn} max-w-full rounded-md px-3 text-center sm:px-5`}>{contactCopy.analyst.label} · WhatsApp</a>
+              </div>
               </details>
               <p className="mt-6 text-sm text-paper/55"><a className="text-[#3dce8a]" href={localizedPath("/careers", locale)}>Trabalhe Conosco</a></p>
             </div>
