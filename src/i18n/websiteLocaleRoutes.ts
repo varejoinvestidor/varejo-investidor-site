@@ -14,8 +14,8 @@ export type WebsiteRolloutLocale = "uk" | "ms";
 // Matches UI, metadata, sitemap and middleware. Add a route ONLY after reviewing
 // its full native UI, metadata, child widgets, links and behavior in this locale.
 const verifiedRoutes: Record<WebsiteRolloutLocale, readonly WebsiteRoute[]> = {
-  uk: ["/", "/artigos", "/sobre"],
-  ms: ["/", "/artigos", "/sobre"],
+  uk: ["/", "/artigos", "/sobre", "/canais-whatsapp", "/sinais", "/servicos"],
+  ms: ["/", "/artigos", "/sobre", "/canais-whatsapp", "/sinais", "/servicos"],
 };
 
 export function isVerifiedWebsiteLocaleRoute(locale: WebsiteRolloutLocale, pathname: string) {

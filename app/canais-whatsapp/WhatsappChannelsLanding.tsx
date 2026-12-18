@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { LocaleFlagIcon } from "../../src/components/LocaleFlagIcon";
-import { SiteChrome, SupportFooter } from "../../src/components/SiteSections";
+import { SiteChrome, SupportFooter, useSiteLocale } from "../../src/components/SiteSections";
 
 import {
   whatsappChannels,
@@ -18,6 +18,9 @@ import {
 import { isSupportedLocale, localeToHtmlLang, translations, type Locale } from "../../src/i18n";
 import { persistLanguageChoice } from "../../src/i18n/languageCatalog";
 import styles from "./whatsappChrome.module.css";
+import { nativeDirectory, type NativeChannelCard } from "./nativeChannels";
+import { websiteLanguageChannelLinks } from "../../src/components/WebsiteLanguageChannelLinks";
+import type { LimitedWebsiteLocale } from "../../src/i18n/locales";
 import { localizedPath } from "../../src/i18n/routing";
 import { ELITE_LASTLINK_URL, whatsappFormigaBenefits, whatsappJourneyCopy } from "../../src/data/whatsappJourney";
 
@@ -54,27 +57,33 @@ function ChannelCard({
   level,
   locale,
   reduceMotion,
+  native,
 }: {
   level: WhatsAppChannelLevel;
   locale: WhatsAppLandingLocale;
   reduceMotion: boolean | null;
+  native?: { card: NativeChannelCard; href?: string; label?: string; interfaceLocale: LimitedWebsiteLocale };
 }) {
   const copy = whatsappLandingCopy[locale];
-  const levelCopy = copy[level];
-  const href = whatsappChannels[locale]?.[level];
+  const levelCopy = native?.card ?? copy[level];
+  const href = native ? native.href : whatsappChannels[locale]?.[level];
   const available = Boolean(href);
   const isLobo = level === "lobo";
 
   function handleClick() {
     dispatchLandingEvent(level === "formiga" ? "formiga_click" : "lobo_click", {
       language: locale,
+      ...(native ? { interfaceLanguage: native.interfaceLocale } : {}),
       level,
     });
   }
 
   const characterSrc = WHATSAPP_CHARACTER_IMAGES[level];
   const { copy: journey, lang } = whatsappJourneyCopy(locale);
-  const benefits = isLobo ? { heading: journey.receives, items: journey.lobo, lang } : whatsappFormigaBenefits(locale);
+  const nativeCopy = native ? nativeDirectory[native.interfaceLocale] : undefined;
+  const benefits = native && nativeCopy
+    ? { heading: nativeCopy.receives, items: native.card.items, lang: native.interfaceLocale }
+    : isLobo ? { heading: journey.receives, items: journey.lobo, lang } : whatsappFormigaBenefits(locale);
 
   return (
     <motion.article
@@ -93,7 +102,7 @@ function ChannelCard({
         className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent ${isLobo ? "via-[#c6994a]/55" : "via-[#26c76f]/45"} to-transparent`}
       />
       <div className="whatsapp-channel-card-body text-center">
-        <span lang={lang} className="whatsapp-journey-badge">{isLobo ? "02" : "01"} · {journey.free}</span>
+        <span lang={native?.interfaceLocale ?? lang} className="whatsapp-journey-badge">{isLobo ? "02" : "01"} · {nativeCopy?.free ?? journey.free}</span>
         <div className="whatsapp-channel-figure relative mx-auto w-full max-w-[10.5rem] sm:max-w-[13rem] lg:max-w-[14rem]">
           <Image
             src={characterSrc}
@@ -125,7 +134,7 @@ function ChannelCard({
               isLobo ? "bg-[#c6994a] text-black hover:bg-[#d8ad52]" : "bg-[#0f8f56] hover:bg-[#16a767]"
             }`}
           >
-            {levelCopy.button}
+            {native ? native.label : copy[level].button}
           </a>
         ) : (
           <div className="whatsapp-channel-card-cta whatsapp-channel-unavailable mt-5 max-w-sm border border-[#c6994a]/20 bg-[#c6994a]/8 px-5 py-4 text-sm font-semibold text-[#e6d5b5]">
@@ -562,6 +571,53 @@ export default function WhatsAppChannelsLanding() {
       </div>
       </main>
       <SupportFooter locale={chromeLocale} t={chromeCopy} onLocaleChange={handleLanguageSelect} />
+    </>
+  );
+}
+
+
+/** Native website view: exact approved cross-language destinations, not the general directory. */
+export function NativeWhatsAppChannelsLanding({ locale }: { locale: LimitedWebsiteLocale }) {
+  const reduceMotion = useReducedMotion();
+  const { t, changeLocale } = useSiteLocale();
+  const copy = nativeDirectory[locale];
+  const channelPair = websiteLanguageChannelLinks(locale);
+  const channelLocale = locale === "uk" ? "en" : "id";
+
+  return (
+    <>
+      <SiteChrome locale={locale} t={t} onLocaleChange={changeLocale} />
+      <main lang={localeToHtmlLang(locale)} dir="ltr" className={`whatsapp-channels-landing relative min-h-screen overflow-hidden bg-[#050505] text-white ${styles.main}`}>
+        <div className="language-gate-grid pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
+        <div className="language-gate-glow pointer-events-none absolute -left-32 top-16 h-96 w-96 rounded-full bg-gold/[0.08] blur-3xl" aria-hidden="true" />
+        <div className="language-gate-glow pointer-events-none absolute -right-24 bottom-0 h-[26rem] w-[26rem] rounded-full bg-[#128c4a]/[0.07] blur-3xl" aria-hidden="true" />
+        <div className="relative mx-auto flex w-full max-w-6xl flex-col px-5 sm:px-8 lg:px-10">
+          <section className="flex flex-1 flex-col py-6 sm:py-8">
+            <div className="mx-auto mt-6 w-full max-w-6xl sm:mt-8">
+              <div className="mb-5 text-center sm:mb-6">
+                <p className="whatsapp-landing-accent text-xs font-black uppercase tracking-[0.28em] text-[#c6994a]">Formiga / Lobo</p>
+                <h1 className="mt-2 font-serif text-2xl tracking-[-0.04em] text-white sm:mt-3 sm:text-3xl lg:text-4xl">{copy.title}</h1>
+                <p className="whatsapp-landing-muted mx-auto mt-2 max-w-2xl text-sm leading-7 text-white/58 sm:mt-3 sm:text-base">{copy.subtitle}</p>
+              </div>
+              <nav aria-label={copy.navigation} className="whatsapp-journey-navigation mx-auto mb-4 flex flex-wrap justify-center gap-2">
+                <a href="#formiga" className="inline-flex min-h-11 items-center border border-gold/40 px-4 text-sm font-semibold">01 · Formiga</a>
+                <a href="#lobo" className="inline-flex min-h-11 items-center border border-gold/40 px-4 text-sm font-semibold">02 · Lobo</a>
+              </nav>
+              <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-2 lg:items-stretch lg:gap-6">
+                {(["formiga", "lobo"] as const).map((level) => (
+                  <ChannelCard key={level} locale={channelLocale} level={level} reduceMotion={reduceMotion} native={{
+                    card: copy.cards[level],
+                    interfaceLocale: locale,
+                    href: channelPair.options.find((option) => option.level === level)?.href,
+                    label: channelPair.options.find((option) => option.level === level)?.label,
+                  }} />
+                ))}
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+      <SupportFooter locale={locale} t={t} onLocaleChange={changeLocale} />
     </>
   );
 }

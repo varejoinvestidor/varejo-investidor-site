@@ -1,4 +1,5 @@
 import { localizedPath } from "../i18n/routing";
+import { signalsPublicRolloutSeo } from "../data/signalsPublicRolloutSeo";
 
 type SeoCopy = { title: string; description: string };
 
@@ -266,6 +267,7 @@ export function pageSeoKey(pathname: string) {
 
 export function pageSeoCopy(pathname: string, locale: string): SeoCopy | null {
   const key = pageSeoKey(pathname);
+  if (key === "/sinais" && (locale === "uk" || locale === "ms")) return signalsPublicRolloutSeo[locale];
   const table = locale === "pt" || locale === "es" ? byLocale[locale] : byLocale.en;
   return (table as Record<string, SeoCopy>)[key] ?? null;
 }

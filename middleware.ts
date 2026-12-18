@@ -95,17 +95,20 @@ export async function middleware(request: NextRequest) {
 
   const [prefix, ...segments] = pathname.split("/").filter(Boolean);
   const candidate = normalizeUrlLocaleSegment(prefix);
+  const canonicalRedirect = canonicalPublicRedirect(pathname);
   if (isLimitedWebsiteLocale(candidate)) {
     const section = segments[0]?.toLowerCase();
     const pathnameInLocale = section === "home" && segments.length === 1 ? "/" :
       "/" + (section === "articles" || section === "insights"
         ? ["artigos", ...segments.slice(1)] : segments).join("/");
-    if (!isLimitedWebsitePath(pathnameInLocale, candidate)) {
+    const localizedCanonical = canonicalRedirect?.startsWith(`/${candidate}/`)
+      ? canonicalRedirect.slice(candidate.length + 1)
+      : canonicalRedirect === `/${candidate}` ? "/" : undefined;
+    if (!isLimitedWebsitePath(localizedCanonical ?? pathnameInLocale, candidate)) {
       return new NextResponse(null, { status: 404 });
     }
   }
 
-  const canonicalRedirect = canonicalPublicRedirect(pathname);
   if (canonicalRedirect) {
     const url = request.nextUrl.clone();
     url.pathname = canonicalRedirect;
@@ -125,7 +128,7 @@ export async function middleware(request: NextRequest) {
   const firstSegment = parts[0];
   const urlLocale = normalizeUrlLocaleSegment(firstSegment);
 
-  if (urlLocale) {
+  if (urlLocale && !isLimitedWebsiteLocale(urlLocale)) {
     const rest = parts.slice(1);
     const firstPageSegment = rest[0]?.toLowerCase();
     const targetUrl = request.nextUrl.clone();
@@ -165,9 +168,7 @@ export async function middleware(request: NextRequest) {
         : urlLocale;
 
     if (firstPageSegment && localizedPageAliases[firstPageSegment]) {
-      targetPath = isLimitedWebsiteLocale(urlLocale)
-        ? `/${rest.join("/")}`
-        : `/${[routeLocaleFolder, localizedPageAliases[firstPageSegment], ...rest.slice(1)].join("/")}`;
+      targetPath = `/${[routeLocaleFolder, localizedPageAliases[firstPageSegment], ...rest.slice(1)].join("/")}`;
     } else if (firstPageSegment && articleAliasSegments.has(firstPageSegment)) {
       targetPath = `/${[routeLocaleFolder === "tl" && firstSegment === "fil" ? "fil" : routeLocaleFolder, "artigos", ...rest.slice(1)].join("/")}`;
     } else if (rest.length === 1 && (firstPageSegment === "plataformas" || firstPageSegment === "canais-whatsapp")) {

@@ -10,10 +10,11 @@ const websiteChannelFallbacks = {
 export function websiteLanguageChannelLinks(locale: LimitedWebsiteLocale) {
   const copy = websiteChannelFallbacks[locale];
   const channels = whatsappChannels[copy.channels];
-  const options = [
-    { href: channels?.formiga, label: `Formiga (${copy.label})` },
-    { href: channels?.lobo, label: `Lobo (${copy.label})` },
-  ].filter((option): option is { href: string; label: string } => Boolean(option.href?.startsWith("https://whatsapp.com/channel/")));
+  const candidates = [
+    { level: "formiga", href: channels?.formiga, label: `Formiga (${copy.label})` },
+    { level: "lobo", href: channels?.lobo, label: `Lobo (${copy.label})` },
+  ] as const;
+  const options = candidates.filter((option): option is typeof option & { href: string } => Boolean(option.href?.startsWith("https://whatsapp.com/channel/")));
   return { options, description: copy.description };
 }
 

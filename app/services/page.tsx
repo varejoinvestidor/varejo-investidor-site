@@ -8,6 +8,8 @@ import { ELITE_LASTLINK_EN_URL } from "../../src/data/whatsappJourney";
 import { INSTITUTIONAL_CHARACTER_ART } from "../../src/data/institutionalCharacterArt";
 import { ElitePaymentCards } from "../../src/components/ElitePaymentCards";
 import { ServicesFaq } from "../../src/components/services/ServicesFaq";
+import { servicesLocaleCopy } from "../../src/components/services/servicesLocaleCopy";
+import { WebsiteLanguageChannelLinks } from "../../src/components/WebsiteLanguageChannelLinks";
 import { EditorialCardIllustration } from "../../src/components/EditorialCardIllustration";
 import { FinanceCardMark } from "../../src/components/FinanceCardVisual";
 import { InstitutionalServiceCard } from "../../src/components/InstitutionalServiceCard";
@@ -23,7 +25,8 @@ import {
 import { FormigaChannelBanner } from "../../src/components/banners/FormigaChannelBanner";
 import { getFormigaChannelUrl } from "../../src/data/whatsappChannels";
 import { ForexBrokerBannerWide } from "../../src/components/ForexBrokerBannerWide";
-import { isRtlLocale, localeToHtmlLang, type Locale } from "../../src/i18n/locales";
+import { isLimitedWebsiteLocale, isRtlLocale, localeToHtmlLang, type Locale } from "../../src/i18n/locales";
+import { verifiedLocalizedPath } from "../../src/i18n/routing";
 
 const ICHIMOKU_PRODUCT_URL = "https://lastlink.com/p/C1EE3F8C4/checkout-payment";
 const FORMIGA_CHANNEL_FALLBACK = "https://whatsapp.com/channel/0029Va9J7SAAO7R8cN76Ib13";
@@ -701,11 +704,14 @@ const servicesIntlSections: Partial<
 export default function ServicesPage() {
   const { locale, t, changeLocale } = useSiteLocale();
   const isPt = locale === "pt";
-  const intlSections = servicesIntlSections[locale];
-  const servicesIntro =
+  const newLocale = isLimitedWebsiteLocale(locale) ? locale : null;
+  const localServices = newLocale ? servicesLocaleCopy[newLocale] : null;
+  const intlSections = localServices?.sections ?? servicesIntlSections[locale];
+  const servicesIntro = localServices?.hero ?? (
     isPt || locale === "he" || locale === "hi"
       ? t.servicesPage.text
-      : internationalServicesIntro[locale as keyof typeof internationalServicesIntro] ?? internationalServicesIntro.en;
+      : internationalServicesIntro[locale as keyof typeof internationalServicesIntro] ?? internationalServicesIntro.en
+  );
   const formigaHref = getFormigaChannelUrl(locale, FORMIGA_CHANNEL_FALLBACK);
   const productLabel =
     locale === "en"
@@ -742,7 +748,7 @@ export default function ServicesPage() {
             <div className="services-hero-floor" />
             <Image
               {...INSTITUTIONAL_CHARACTER_ART.servicesAgreement}
-              alt={t.servicesPage.title}
+              alt={localServices?.sections.heroAlt ?? t.servicesPage.title}
               sizes="(min-width: 1280px) 50vw, (min-width: 1024px) 48vw, 96vw"
               priority
               className="services-hero-image"
@@ -772,7 +778,23 @@ export default function ServicesPage() {
           </div>
 
           <div className="mt-10">
-            <ElitePaymentCards isPt={isPt} primaryCheckoutUrl={locale === "en" ? ELITE_LASTLINK_EN_URL : undefined} />
+            {localServices ? (
+              <div className="mx-auto max-w-3xl" data-services-regional-plans={newLocale}>
+                <h3 className="mb-4 font-serif text-2xl">{localServices.plansTitle}</h3>
+                <ul className="grid gap-3 sm:grid-cols-2">
+                  {localServices.plans.map(([period, price, badge]) => (
+                    <li key={period} className="border border-gold/[0.24] bg-paper p-5">
+                      <span className="block font-semibold">{period}</span>
+                      <span className="mt-2 block font-mono text-xl">{price}</span>
+                      {badge ? <span className="mt-2 block text-xs font-semibold">{badge}</span> : null}
+                    </li>
+                  ))}
+                </ul>
+                <a href="#contato" className="mt-4 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">{t.support.button}</a>
+              </div>
+            ) : (
+              <ElitePaymentCards isPt={isPt} primaryCheckoutUrl={locale === "en" ? ELITE_LASTLINK_EN_URL : undefined} />
+            )}
           </div>
         </div>
       </section>
@@ -796,7 +818,7 @@ export default function ServicesPage() {
           </div>
 
           <div className="mt-10 grid gap-5 lg:grid-cols-2">
-            {(wealthServicesByLocale[locale] ?? wealthServicesByLocale.en).map((service, index) => (
+            {(localServices?.wealth ?? wealthServicesByLocale[locale] ?? wealthServicesByLocale.en).map((service, index) => (
               <InstitutionalServiceCard
                 key={service.href}
                 tone={service.href === "/private" ? "platinum" : "select"}
@@ -818,12 +840,14 @@ export default function ServicesPage() {
                   ))}
                 </div>
 
-                <a
-                  href={service.href}
-                  className="premium-button-gold mt-6 inline-flex w-full items-center justify-center border border-gold bg-gold px-7 py-4 text-center text-xs font-black uppercase tracking-[0.18em] text-ink transition hover:-translate-y-0.5 hover:bg-[#d8ad52]"
-                >
-                  {service.cta}
-                </a>
+                {(!newLocale || verifiedLocalizedPath(service.href, newLocale)) ? (
+                  <a
+                    href={newLocale ? verifiedLocalizedPath(service.href, newLocale)! : service.href}
+                    className="premium-button-gold mt-6 inline-flex w-full items-center justify-center border border-gold bg-gold px-7 py-4 text-center text-xs font-black uppercase tracking-[0.18em] text-ink transition hover:-translate-y-0.5 hover:bg-[#d8ad52]"
+                  >
+                    {service.cta}
+                  </a>
+                ) : null}
               </InstitutionalServiceCard>
             ))}
           </div>
@@ -1112,19 +1136,42 @@ export default function ServicesPage() {
         </section>
       ) : null}
 
-      <section className="border-y border-ink/[0.08] bg-white px-5 py-14 md:px-8">
+      <section id={newLocale ? "canais-disponiveis" : undefined} className="border-y border-ink/[0.08] bg-white px-5 py-14 md:px-8">
         <div className="mx-auto max-w-7xl">
-          <FormigaChannelBanner language={locale} href={formigaHref} className="w-full" />
+          {localServices && newLocale ? (
+            <>
+              <SectionHeader eyebrow={t.servicesPage.eyebrow} title={localServices.channels.title} text={localServices.channels.body} />
+              <WebsiteLanguageChannelLinks locale={newLocale} />
+            </>
+          ) : (
+            <FormigaChannelBanner language={locale} href={formigaHref} className="w-full" />
+          )}
         </div>
       </section>
 
       <ServicesFaq locale={locale} />
 
-      <BrokerBanners t={t} />
+      {newLocale ? (
+        <section className="px-5 py-14 md:px-8 md:py-16">
+          <div className="mx-auto max-w-7xl">
+            <SectionHeader eyebrow={t.brokers.eyebrow} title={t.brokers.title} text={t.brokers.text} />
+            <div className="mt-8 grid gap-4 lg:grid-cols-2">
+              {([["broker-forex", t.brokers.forex], ["broker-cripto", t.brokers.crypto]] as const).map(([art, broker]) => (
+                <article key={art} className="terminal-module border border-ink/[0.1] bg-white p-6">
+                  <p className="text-xs font-bold uppercase tracking-[0.26em]">{broker.label}</p>
+                  <EditorialCardIllustration name={art} compact />
+                  <h3 className="font-serif text-3xl">{broker.title}</h3>
+                  <p className="mt-4 leading-7">{broker.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : <BrokerBanners t={t} />}
 
       <ContactSection t={t} illustrated />
 
-      <ForexBrokerBannerWide language={locale} />
+      {newLocale ? null : <ForexBrokerBannerWide language={locale} />}
 
       <SupportFooter t={t} locale={locale} onLocaleChange={changeLocale} />
     </main>

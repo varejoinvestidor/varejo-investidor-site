@@ -27,7 +27,9 @@ import { ResearchCardSwitch } from "../../src/components/elite/ResearchCardSwitc
 import { SelectEditorialArt } from "../../src/components/select/SelectEditorialArt";
 import { ResearchPrintGallery } from "../../src/components/elite/ResearchPrintGallery";
 import { ResearchEliteFaq } from "../../src/components/elite/research-faq/ResearchEliteFaq";
-import { isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
+import { isLimitedWebsiteLocale, isLimitedWebsitePath, isRtlLocale, localeToHtmlLang } from "../../src/i18n/locales";
+import { limitedSignalsCopy } from "../../src/data/signalsPublicRolloutCopy";
+import { NativeResearchFaq, NativeSignalExample, verifiedNativeLoboHref } from "./NativeSignalsWidgets";
 import { ElitePaymentCards } from "../../src/components/ElitePaymentCards";
 import { getLoboChannelUrlWithFallback, whatsappChannels } from "../../src/data/whatsappChannels";
 import { getSignalSelectCopy } from "../../src/data/signalsResearchCopy";
@@ -1402,9 +1404,12 @@ const reportCtaLabels = {
 
 export default function SignalsPage() {
   const { locale, t, changeLocale } = useSiteLocale();
-  const eliteCta = eliteLinkProps(locale, "/sinais");
-  const freeSignalsTestUrl = getLoboChannelUrlWithFallback(locale);
-  const signalSelectCopy = getSignalSelectCopy(locale);
+  const nativeLocale = isLimitedWebsiteLocale(locale) ? locale : null;
+  const native = nativeLocale && limitedSignalsCopy[nativeLocale];
+  const nativeLoboHref = nativeLocale ? verifiedNativeLoboHref(nativeLocale) : undefined;
+  const eliteCta = native ? {} : eliteLinkProps(locale, "/sinais");
+  const freeSignalsTestUrl = native ? nativeLoboHref ?? "" : getLoboChannelUrlWithFallback(locale);
+  const signalSelectCopy = native ? native.select : getSignalSelectCopy(locale);
   const selectPageHref = localizedPath("/select", locale);
   const shouldScrollToPackages = locale !== "pt";
   const scrollToPackages = () => {
@@ -1418,7 +1423,7 @@ export default function SignalsPage() {
   };
   const isHi = locale === "hi";
   const signalPageCopy: any =
-    signalCopyByLocale[locale as keyof typeof signalCopyByLocale] ?? signalCopyByLocale.en;
+    native ? native.copy : signalCopyByLocale[locale as keyof typeof signalCopyByLocale] ?? signalCopyByLocale.en;
   const howItems: string[] = signalPageCopy?.howItems ?? howItWorks;
   const ichimokuItems: string[] = signalPageCopy?.ichimokuItems ?? ichimokuPoints;
   const freeItems: string[] = signalPageCopy?.formigaItems ?? formigaBullets;
@@ -1431,7 +1436,7 @@ export default function SignalsPage() {
   const isPt = locale === "pt";
   const ptHeroSubtitle =
     "Nossa equipe acompanha os mercados globais diariamente para identificar oportunidades em Forex, ouro, petróleo, índices, criptomoedas e moedas globais. Você recebe as análises e sinais diretamente no WhatsApp com todas as informações necessárias para execução na sua própria conta.";
-  const displayPrices: string[][] = locale === "en"
+  const displayPrices: string[][] = native ? native.prices : locale === "en"
     ? [
         ["MONTHLY", "US$ 30", ""],
         ["3 MONTHS", "US$ 80", ""],
@@ -1595,14 +1600,14 @@ export default function SignalsPage() {
                 </div>
               ))}
             </div>
-            <a
+            {(!native || nativeLoboHref) && <a
               href={freeSignalsTestUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="premium-button-gold mt-8 inline-block border border-gold bg-gold px-6 py-4 text-sm font-bold uppercase tracking-[0.18em] text-ink transition hover:-translate-y-0.5"
             >
-              {isPt ? "Conhecer o Lobo gratuito" : t.signalBlock.cta}
-            </a>
+              {native ? native.directCta : isPt ? "Conhecer o Lobo gratuito" : t.signalBlock.cta}
+            </a>}
           </div>
 
           <motion.div
@@ -1611,7 +1616,7 @@ export default function SignalsPage() {
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="glass-panel signal-terminal-wrap p-3"
           >
-            <SignalTicket t={t} />
+            {nativeLocale ? <NativeSignalExample locale={nativeLocale} t={t} brief /> : <SignalTicket t={t} />}
           </motion.div>
         </div>
       </section>
@@ -1725,7 +1730,7 @@ export default function SignalsPage() {
         </div>
       </section>
 
-      <WhatsAppSignalExample t={t} locale={locale} whatsappHref={freeSignalsTestUrl} />
+      {nativeLocale ? <NativeSignalExample locale={nativeLocale} t={t} /> : <WhatsAppSignalExample t={t} locale={locale} whatsappHref={freeSignalsTestUrl} />}
 
       <section className="px-5 py-16 md:px-8 md:py-20">
         <div className="mx-auto max-w-7xl">
@@ -1741,18 +1746,18 @@ export default function SignalsPage() {
                     : signalPageCopy?.historyText ?? "Follow the Elite Channel history, active operations, sent reports, and consolidated results since August 2018."
                 }
               />
-              <a
+              {!native && <a
                 href={eliteReportPaths[locale] ?? eliteReportPaths.en}
                 className="premium-button-gold inline-block border border-gold bg-gold px-6 py-4 text-center text-xs font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5 lg:min-w-[260px]"
               >
                 {reportCtaLabels[locale as keyof typeof reportCtaLabels] ?? reportCtaLabels.en}
-              </a>
+              </a>}
             </div>
           </div>
         </div>
       </section>
 
-      <EliteHistoryPanel locale={locale} initialData={getBundledEliteDashboard()} />
+      {native ? <p className="mx-auto max-w-7xl px-6 py-5" role="status">{native.reportUnavailable}</p> : <EliteHistoryPanel locale={locale} initialData={getBundledEliteDashboard()} />}
 
       <section id="estrutura-de-envio" className="border-y border-ink/[0.08] bg-white px-5 py-16 md:px-8 md:py-20">
         <div className="mx-auto max-w-7xl">
@@ -1761,7 +1766,7 @@ export default function SignalsPage() {
             title={signalPageCopy?.docsTitle ?? "Estrutura real de envio"}
             text={signalPageCopy?.docsText ?? "Sinais enviados ao vivo diretamente no WhatsApp desde 2018."}
           />
-          <ResearchPrintGallery locale={locale} />
+          {native ? <p className="mt-5">{native.docsUnavailable}</p> : <ResearchPrintGallery locale={locale} />}
         </div>
       </section>
 
@@ -1789,14 +1794,14 @@ export default function SignalsPage() {
                   </p>
                 ))}
               </div>
-              <a
-                href={t.freeChannel.link}
+              {(!native || nativeLoboHref) && <a
+                href={native ? nativeLoboHref : t.freeChannel.link}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-8 block border border-rise bg-rise px-5 py-4 text-center text-sm font-bold uppercase tracking-[0.16em] text-paper"
               >
-                {signalPageCopy?.freeButton ?? "Entrar no Canal Lobo"}
-              </a>
+                {native ? native.directCta : signalPageCopy?.freeButton ?? "Entrar no Canal Lobo"}
+              </a>}
             </article>
 
             <article className="terminal-module relative overflow-hidden border border-gold bg-ink p-6 text-paper shadow-premium md:p-8">
@@ -1812,7 +1817,7 @@ export default function SignalsPage() {
                     </p>
                   ))}
                 </div>
-                {shouldScrollToPackages ? (
+                {native ? null : shouldScrollToPackages ? (
                   <button
                     type="button"
                     onClick={scrollToPackages}
@@ -1851,12 +1856,12 @@ export default function SignalsPage() {
               <div className="mt-4">
                 <SelectEditorialArt kind="select" size="feature" />
               </div>
-              <a
+              {(!nativeLocale || isLimitedWebsitePath("/select", nativeLocale)) && <a
                 href={selectPageHref}
                 className="premium-button-gold mt-8 inline-flex border border-gold bg-gold px-7 py-4 text-center text-xs font-black uppercase tracking-[0.18em] text-ink transition hover:-translate-y-0.5"
               >
                 {signalSelectCopy.cta}
-              </a>
+              </a>}
             </motion.div>
             <ResearchCardSwitch
               name="comparison"
@@ -1894,7 +1899,7 @@ export default function SignalsPage() {
                         </li>
                       ))}
                     </ol>
-                    {cardIndex === 0 ? (
+                    {cardIndex === 0 && !native ? (
                       <a
                         {...eliteCta}
                         className="premium-button-gold mt-8 flex w-full items-center justify-center border border-gold bg-gold px-5 py-4 text-center text-xs font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5"
@@ -1943,6 +1948,7 @@ export default function SignalsPage() {
                 </div>
               </div>
             </div>
+          {native && <p className="mt-6" role="status">{native.paymentsUnavailable}</p>}
           {isPt ? (
             <div className="mt-8">
               <ElitePaymentCards isPt />
@@ -1962,14 +1968,14 @@ export default function SignalsPage() {
                   <p className="text-xs font-bold uppercase tracking-[0.24em] text-gold">{period}</p>
                   <p className="mt-5 font-serif text-4xl tracking-[-0.05em]">{price}</p>
                   {usd ? <p className="mt-2 font-mono text-sm uppercase tracking-[0.16em] text-ink/[0.48]">{usd}</p> : null}
-                  <a
+                  {!native && <a
                     href={getElitePlanHref(locale, index)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`mt-8 block border px-4 py-3 text-center text-xs font-bold uppercase tracking-[0.16em] ${index === 3 ?"border-gold bg-gold text-ink" : "border-ink bg-ink text-paper"}`}
                   >
                     {signalPageCopy?.now ?? "Entrar agora"}
-                  </a>
+                  </a>}
                 </article>
               ))}
             </div>
@@ -2021,17 +2027,17 @@ export default function SignalsPage() {
         </section>
       ) : null}
 
-      <section className="border-y border-ink/[0.08] bg-white px-5 py-14 md:px-8">
+      {!native && <section className="border-y border-ink/[0.08] bg-white px-5 py-14 md:px-8">
         <div className="mx-auto max-w-7xl">
           <FreeChannelCTA t={t} />
         </div>
-      </section>
+      </section>}
 
-      {isPt && <ResearchEliteFaq freeUrl={freeSignalsTestUrl} reportUrl={eliteReportPaths.pt} />}
+      {nativeLocale ? <NativeResearchFaq locale={nativeLocale} /> : isPt && <ResearchEliteFaq freeUrl={freeSignalsTestUrl} reportUrl={eliteReportPaths.pt} />}
 
-      <BrokerBanners t={t} />
+      {!native && <><BrokerBanners t={t} />
 
-      <ForexBrokerBannerWide language={locale} />
+      <ForexBrokerBannerWide language={locale} /></>}
 
       <SupportFooter t={t} locale={locale} onLocaleChange={changeLocale} />
     </main>
