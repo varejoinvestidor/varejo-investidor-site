@@ -121,16 +121,26 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
                   <p className="mt-2 text-sm leading-6 text-paper/75">
                     Faça a afiliação diretamente na Lastlink. O link de convite é diferente do seu link pessoal de vendas.
                   </p>
-                  <ol className="mt-4 list-decimal space-y-2 ps-5 text-sm leading-6 text-paper/80">
-                    <li>Abra o convite oficial e clique em <strong>Quero me afiliar</strong>.</li>
-                    <li>Entre ou crie sua conta na Lastlink. Leia e aceite os termos do programa.</li>
-                    <li>Selecione sua carteira para receber as comissões. Se ainda não tiver uma, siga as instruções da Lastlink para criá-la.</li>
-                    <li>Com a afiliação ativa, copie e divulgue o seu link pessoal de vendas.</li>
+                  <ol className="mt-5 space-y-3">
+                    {[
+                      { title: "Abra o convite oficial", text: 'Na Lastlink, toque em “Quero me afiliar”.' },
+                      { title: "Entre na sua conta", text: "Se for sua primeira vez, crie a conta e aceite os termos do Elite." },
+                      { title: "Escolha a carteira", text: "Selecione onde receber as comissões. Se precisar, configure a carteira na Lastlink." },
+                      { title: "Divulgue seu link pessoal", text: "Depois de ativar a afiliação, copie o seu link de vendas. É ele que identifica a indicação; o cupom só aplica o desconto." },
+                    ].map((step, index) => (
+                      <li key={step.title} className="flex min-w-0 items-start gap-3 rounded-lg border border-white/10 px-3 py-3 sm:gap-4 sm:px-4">
+                        <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#0f8f56] text-sm font-bold text-white">{index + 1}</span>
+                        <div className="min-w-0">
+                          <p className="text-sm font-bold text-paper">{step.title}</p>
+                          <p className="mt-1 text-sm leading-6 text-paper/75">{step.text}</p>
+                          {index === 0 && (
+                            <a href="https://lastlink.com/p/CE761BB8E/affiliate" className={`${btn} mt-3 max-w-full rounded-md px-3 text-center sm:px-5`}>Abrir convite na Lastlink</a>
+                          )}
+                        </div>
+                      </li>
+                    ))}
                   </ol>
-                  <div className="mt-5 flex flex-col flex-wrap items-start gap-3 sm:flex-row sm:items-center">
-                    <a href="https://lastlink.com/p/CE761BB8E/affiliate" className={btn}>Afiliar-me ao Elite na Lastlink</a>
-                    <a href="#form-afiliado" className="text-sm font-semibold underline underline-offset-4">Falar com a equipe de parcerias</a>
-                  </div>
+                  <a href="#form-afiliado" className="mt-5 inline-block text-sm font-semibold underline underline-offset-4">Falar com a equipe de parcerias</a>
                 </div>
               ) : (
                 <a href="#form-afiliado" className={`${btn} mt-8`}>{copy.affiliateAction}</a>
