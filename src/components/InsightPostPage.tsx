@@ -17,7 +17,7 @@ import { InsightArticleBody } from "./insights/InsightArticleBody";
 import { InsightShare } from "./insights/InsightShare";
 import type { Locale } from "../i18n";
 import { persistLanguageChoice } from "../i18n/languageCatalog";
-import { isSupportedLocale } from "../i18n/locales";
+import { isLimitedWebsiteLocale, isSupportedLocale } from "../i18n/locales";
 import { isRtlLocale, localeToHtmlLang } from "../i18n/locales";
 import { absoluteSiteUrl } from "../config/site";
 import { getCategoryLabel } from "../data/insights/categories";
@@ -27,6 +27,7 @@ import {
   insightLabels,
   type InsightPost,
 } from "../data/insightsContent";
+import { WebsiteLanguageChannelLinks } from "./WebsiteLanguageChannelLinks";
 import type { ArchiveLabels } from "../data/insights/archiveLabels";
 import type { InsightContentBlock } from "../data/insights/types";
 
@@ -114,7 +115,14 @@ function SchemaScripts({ post, hubTitle }: { post: InsightPost; hubTitle: string
 export function InsightPostPage({ pageLocale, post, related, archiveCopy, archiveLanguages }: { pageLocale: Locale; post: InsightPost; related: Pick<InsightPost, "slug" | "title" | "description" | "image" | "imageAlt" | "category">[]; archiveCopy?: ArchiveLabels; archiveLanguages?: Record<string, string> }) {
   const { locale, t, changeLocale } = useSiteLocale();
   const labels = insightLabels[pageLocale] ?? insightLabels.en;
+  const limited = isLimitedWebsiteLocale(pageLocale) ? pageLocale : null;
+  const local = limited === "uk"
+    ? { hub: "Статті про фінанси та інвестування", faq: "Поширені запитання", related: "Пов’язані статті" }
+    : limited === "ms"
+      ? { hub: "Artikel kewangan dan pelaburan", faq: "Soalan lazim", related: "Artikel berkaitan" }
+      : null;
   const hub = insightsHero[pageLocale] ?? insightsHero.en;
+  const hubTitle = local?.hub ?? hub.title;
 
   const url = absoluteSiteUrl(getInsightsPath(pageLocale, post.slug));
   const toc = tableOfContents(post);
@@ -138,7 +146,7 @@ export function InsightPostPage({ pageLocale, post, related, archiveCopy, archiv
   return (
     <>
       <SiteChrome t={t} locale={locale} onLocaleChange={changeArticleLanguage} />
-      <SchemaScripts post={post} hubTitle={hub.title} />
+      <SchemaScripts post={post} hubTitle={hubTitle} />
       <main
         lang={localeToHtmlLang(pageLocale)}
         dir={isRtlLocale(pageLocale) ? "rtl" : "ltr"}
@@ -148,12 +156,12 @@ export function InsightPostPage({ pageLocale, post, related, archiveCopy, archiv
           <section className="vi-articles-post-intro relative overflow-hidden border-b border-gold/[0.14] px-5 pb-12 pt-28 md:px-8 md:pb-16 md:pt-36">
             <div className="relative mx-auto max-w-5xl">
               <nav aria-label={archiveCopy?.breadcrumbs ?? "Breadcrumb"} className="text-[10px] font-bold uppercase tracking-[0.16em] text-paper/[0.45]">
-                <a href="/" className="transition hover:text-gold">
+                <a href={limited ? `/${limited}` : "/"} className="transition hover:text-gold">
                   Varejo Investidor
                 </a>
                 <span className="mx-2 text-gold/60">/</span>
                 <a href={getInsightsPath(pageLocale)} className="transition hover:text-gold">
-                  {hub.title}
+                  {hubTitle}
                 </a>
               </nav>
               <figure data-editorial-top-cover className="vi-editorial-cover relative mt-5">
@@ -206,7 +214,7 @@ export function InsightPostPage({ pageLocale, post, related, archiveCopy, archiv
                 {post.faq && post.faq.length ? (
                   <div className="mt-14 border-t border-gold/[0.14] pt-10">
                     <FaqEditorialHeading art="formiga">
-                      <h2 className="font-serif text-3xl tracking-[-0.04em]">{labels.faq}</h2>
+                      <h2 className="font-serif text-3xl tracking-[-0.04em]">{local?.faq ?? labels.faq}</h2>
                     </FaqEditorialHeading>
                     <div className="mt-6 space-y-4">
                       {post.faq.map((item) => (
@@ -248,11 +256,17 @@ export function InsightPostPage({ pageLocale, post, related, archiveCopy, archiv
                     ))}
                   </div>
                 </div>
-                <InsightShare post={post} url={url} label={archiveCopy?.share ?? labels.share ?? "Share"} />
+                {!limited && <InsightShare post={post} url={url} label={archiveCopy?.share ?? labels.share ?? "Share"} />}
               </aside>
             </div>
           </section>
 
+          {limited ? (
+            <section className="mx-auto max-w-7xl px-5 py-12 md:px-8">
+              <WebsiteLanguageChannelLinks locale={limited} />
+            </section>
+          ) : (
+            <>
           <section className="border-y border-gold/[0.12] px-5 py-12 md:px-8 md:py-16">
             <div className="mx-auto max-w-7xl">
               <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold">{labels.levelBlockTitle}</p>
@@ -284,10 +298,12 @@ export function InsightPostPage({ pageLocale, post, related, archiveCopy, archiv
               <FreeChannelCTA t={t} variant="dark" />
             </div>
           </section>
+            </>
+          )}
 
           <section className="px-5 py-12 md:px-8 md:pb-20">
             <div className="mx-auto max-w-7xl">
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold">{labels.related}</p>
+              <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold">{local?.related ?? labels.related}</p>
               <div className="mt-6 grid gap-4 lg:grid-cols-3">
                 {fallbackRelated.map((related) => (
                   <a

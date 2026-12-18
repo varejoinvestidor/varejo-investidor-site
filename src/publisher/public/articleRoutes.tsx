@@ -13,6 +13,7 @@ import type { Locale } from "../../i18n";
 import { getPost, getPostsByLocale, getInsightsPath, getCategoryLabel } from "../../data/insightsContent";
 import { archiveLabels, archivePosts } from "../../data/insights/contingencyArchive";
 import { localeToHtmlLang, SUPPORTED_LOCALES } from "../../i18n/locales";
+import { prioritizeFixedLocalArticles } from "./fixedLocalArticles";
 import { emptyArticleVideos, hasArticleVideo, primaryVideoId } from "../types/video";
 import type { PublicArticleSummary } from "./types";
 import { createInsightPostMetadata } from "../../data/insightsMetadata";
@@ -90,7 +91,11 @@ export async function PublisherArticlesHubPage({
   const catalog = await getPublicArticleCatalog(language);
   const surface = catalog.status === "current" && !isLimitedWebsiteLocale(language) ? await loadPortalSurface(language) : null;
   if (catalog.status !== "current") unstable_noStore();
-  const articles = catalog.status === "unavailable" ? archivedSummaries(pageLocale) : catalog.articles;
+  const limited = isLimitedWebsiteLocale(language);
+  const archive = catalog.status === "unavailable" || limited ? archivedSummaries(pageLocale) : [];
+  const articles = limited
+    ? prioritizeFixedLocalArticles(language, archive, catalog.articles)
+    : catalog.status === "unavailable" ? archive : catalog.articles;
   const notice = catalog.status === "current" ? undefined
     : catalog.status === "snapshot" ? { kind: "snapshot" as const, capturedAt: catalog.capturedAt }
     : articles.length ? undefined : { kind: "unavailable" as const };
@@ -139,6 +144,8 @@ function decodedArticleRouteSlug(slug: string): string | null {
 export async function createPublisherSlugMetadata(language: string, pageLocale: Locale, routeSlug: string): Promise<Metadata> {
   const slug = decodedArticleRouteSlug(routeSlug);
   if (!slug) return { title: "Artigo não encontrado", robots: { index: false, follow: true } };
+  const fixed = isLimitedWebsiteLocale(language) ? archiveArticle(pageLocale, slug) : null;
+  if (fixed) return createInsightPostMetadata(pageLocale, slug, { post: fixed, alternates: archiveAlternates(fixed.translationKey) });
   const { article, unavailable } = await getRouteArticle(language, slug);
   if (article) return publisherArticleMetadata(article);
   const archived = archiveArticle(pageLocale, slug);
@@ -154,7 +161,8 @@ export async function createPublisherSlugMetadata(language: string, pageLocale: 
 
 export async function staticParamsForPublisherAndLegacy(language: string, pageLocale: Locale) {
   const [publisher, legacy] = await Promise.all([getPublishedArticleIndex(language), Promise.resolve(getPostsByLocale(pageLocale))]);
-  const slugs = new Set<string>([...publisher.map((a) => a.slug), ...legacy.map((p) => p.slug)]);
+  const verified = isLimitedWebsiteLocale(language) ? publicArchive(pageLocale) : [];
+  const slugs = new Set<string>([...publisher.map((a) => a.slug), ...legacy.map((p) => p.slug), ...verified.map((p) => p.slug)]);
   return Array.from(slugs).map((slug) => ({ slug }));
 }
 
@@ -169,6 +177,10 @@ export async function PublisherArticleSlugPage({
 }) {
   const slug = decodedArticleRouteSlug(routeSlug);
   if (!slug) notFound();
+  if (isLimitedWebsiteLocale(language)) {
+    const fixedView = archiveArticleView(pageLocale, slug);
+    if (fixedView) return fixedView;
+  }
   const { article, unavailable } = await getRouteArticle(language, slug);
   if (article) {
     const related = await getRelatedPublishedArticles(article);
