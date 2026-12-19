@@ -150,3 +150,72 @@
     line-height: 1.1;
   }
 }
+
+/* Long UK/MS labels must not turn desktop navigation into a horizontal strip. */
+@media (min-width: 1280px) {
+  .site-header .site-header-menu[data-compact-locale-nav] {
+    position: relative;
+    z-index: 1;
+    overflow: visible;
+    flex-wrap: wrap;
+    gap: 0.08rem !important;
+  }
+
+  .site-header .site-header-menu[data-compact-locale-nav] > .nav-link,
+  .site-header [data-compact-locale-nav] .compact-locale-nav-more > summary {
+    padding-inline: 0.27rem !important;
+    font-size: 0.8rem;
+  }
+
+  .compact-locale-nav-more { display: none; }
+
+  .compact-locale-nav-more > summary::-webkit-details-marker { display: none; }
+
+  .site-header [data-compact-locale-nav] .compact-locale-nav-more > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    min-block-size: 39px;
+    list-style: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .compact-locale-nav-panel {
+    position: absolute;
+    inset-block-start: calc(100% + 0.25rem);
+    inset-inline-end: 0;
+    min-inline-size: 11rem;
+    padding: 0.3rem;
+    border: 1px solid #d9d1c4;
+    background: #fbfaf7;
+    box-shadow: 0 0.5rem 1.5rem #0003;
+  }
+
+  .site-header .compact-locale-nav-panel > .nav-link {
+    display: block;
+    padding: 0.65rem !important;
+    white-space: normal;
+    color: #201a11 !important;
+  }
+
+  html[data-site-theme="dark"] .compact-locale-nav-panel {
+    background: #161411;
+    border-color: #756447;
+  }
+
+  html[data-site-theme="dark"] .site-header .compact-locale-nav-panel > .nav-link {
+    color: #f4eee2 !important;
+  }
+
+  .site-header [data-compact-locale-nav] .compact-locale-nav-more :is(summary, a):focus-visible {
+    outline: 2px solid #c6994a;
+    outline-offset: -2px;
+  }
+}
+
+@media (1280px <= width < 1440px) {
+  .site-header .site-header-menu[data-compact-locale-nav] > .compact-locale-nav-secondary { display: none; }
+
+  .compact-locale-nav-more { display: block; }
+}

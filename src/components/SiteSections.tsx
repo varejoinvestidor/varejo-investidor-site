@@ -470,6 +470,21 @@ export function SiteChrome({
   );
   const isActivePath = (paths: string[], exact: boolean) => paths.some((path) => pathname === path || (!exact && pathname?.startsWith(`${path}/`)));
   const mobilePrimaryItems = firstNavItems;
+  const desktopShortCopy = locale === "uk" ? {
+    more: "Ще", labels: { "/canais-whatsapp": "WhatsApp", "/sinais": "Аналіз", "/educacao": "Освіта", "/servicos": "Послуги", "/plataformas": "Платформи", "/ferramentas": "Інструменти", "/forex": "Ринки", "/partners": "Партнери", "/sobre": "Про нас" } as Record<string, string>,
+  } : locale === "ms" ? {
+    more: "Lagi", labels: { "/canais-whatsapp": "WhatsApp", "/sinais": "Analisis", "/educacao": "Pendidikan", "/servicos": "Servis", "/plataformas": "Platform", "/ferramentas": "Alat", "/forex": "Pasaran", "/partners": "Rakan", "/sobre": "Tentang kami" } as Record<string, string>,
+  } : null;
+  const secondaryDesktopPaths = ["/plataformas", "/ferramentas", "/partners", "/sobre"];
+  const secondaryDesktopItems = desktopShortCopy
+    ? firstNavItems.filter((item) => secondaryDesktopPaths.includes(item.activePaths[0]))
+    : [];
+  function renderDesktopNavLink(item: typeof firstNavItems[number], className = "") {
+    const active = isActivePath(item.activePaths, item.href === localizedHref("home"));
+    const label = desktopShortCopy?.labels[item.activePaths[0]] ?? item.label;
+    return <a key={item.href} href={item.href} className={`nav-link px-2 py-2 text-ink xl:px-2.5 ${active ? "active" : ""} ${className}`}
+      aria-current={active ? "page" : undefined} title={label !== item.label ? item.label : undefined}>{label}</a>;
+  }
   return (
     <>
     <div className="site-chrome fixed left-0 right-0 top-0 z-50">
@@ -501,7 +516,9 @@ export function SiteChrome({
 
           <div
             className="desktop-main-menu site-header-menu hidden min-w-0 flex-1 items-center justify-center gap-0.5 border border-ink/[0.08] bg-white p-1 text-sm text-ink/[0.66] shadow-fine xl:flex"
+            data-compact-locale-nav={desktopShortCopy ? locale : undefined}
             onFocusCapture={(event) => {
+              if (desktopShortCopy) return;
               const menu = event.currentTarget;
               if (menu.scrollWidth <= menu.clientWidth) return;
               const link = event.target.getBoundingClientRect();
@@ -511,14 +528,29 @@ export function SiteChrome({
               else if (link.right > viewport.right - inset) menu.scrollLeft += link.right - viewport.right + inset;
             }}
           >
-            {firstNavItems.map((item) => {
-              const isActive = isActivePath(item.activePaths, item.href === localizedHref("home"));
-              return (
-                <a key={item.label} href={item.href} className={`nav-link px-2 py-2 text-ink xl:px-2.5 ${isActive ? "active" : ""}`} aria-current={isActive ? "page" : undefined}>
-                  {item.label}
-                </a>
-              );
-            })}
+            {firstNavItems.map((item) => renderDesktopNavLink(item,
+              secondaryDesktopItems.includes(item) ? "compact-locale-nav-secondary" : ""))}
+            {desktopShortCopy && secondaryDesktopItems.length > 0 && (
+              <details
+                className="compact-locale-nav-more"
+                onKeyDown={(event) => {
+                  if (event.key !== "Escape" || !event.currentTarget.open) return;
+                  event.preventDefault();
+                  event.currentTarget.open = false;
+                  event.currentTarget.querySelector("summary")?.focus();
+                }}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+                }}
+              >
+                <summary className="nav-link">
+                  {desktopShortCopy.more}<span aria-hidden="true">▾</span>
+                </summary>
+                <div className="compact-locale-nav-panel">
+                  {secondaryDesktopItems.map((item) => renderDesktopNavLink(item))}
+                </div>
+              </details>
+            )}
           </div>
 
           <div className="site-header-actions ml-auto flex shrink-0 items-center gap-2">
