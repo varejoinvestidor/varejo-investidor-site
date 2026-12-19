@@ -1,3 +1,4 @@
+import { elitePartnerPriceSummary } from "../data/eliteLastlinkPricingPt";
 import { applyFlat } from "./applyFlat";
 import { localePack } from "./packs";
 
@@ -234,7 +235,7 @@ export const partnersCopy: Record<"pt" | "en" | "es", PartnersCopy> = {
       {
         title: "Elite",
         text: "Inteligência de mercado, análises, conteúdos e acompanhamento dos mercados financeiros.",
-        price: "Mensal R$ 149,90 (US$ 30). Trimestral R$ 397,90 (US$ 80). Semestral R$ 697,90 (US$ 145). Anual R$ 1.197,90 (US$ 240).",
+        price: "Referência Brasil, sem cupom: " + elitePartnerPriceSummary(["Mensal", "Trimestral", "Semestral", "Anual"]) + ". Confira o total atualizado no checkout.",
         cta: "Conhecer o Elite",
         href: "/sinais",
       },
@@ -358,7 +359,7 @@ export const partnersCopy: Record<"pt" | "en" | "es", PartnersCopy> = {
     productsEyebrow: "Lastlink",
     productsTitle: "Our product structure",
     products: [
-      { title: "Elite", text: "Market intelligence, analysis, content and market monitoring.", price: "Monthly R$ 149.90 (US$ 30). Quarterly R$ 397.90 (US$ 80). Semiannual R$ 697.90 (US$ 145). Annual R$ 1,197.90 (US$ 240).", cta: "See Elite", href: "/sinais" },
+      { title: "Elite", text: "Market intelligence, analysis, content and market monitoring.", price: "Brazil checkout reference, before coupons: " + elitePartnerPriceSummary(["Monthly", "Quarterly", "Semiannual", "Annual"], "en-US") + ". Check the current total before paying.", cta: "See Elite", href: "/sinais" },
       {
         title: "Education",
         text: "Three levels: Formiga, Lobo and Harpia, for progressive financial knowledge.",
@@ -447,7 +448,7 @@ export const partnersCopy: Record<"pt" | "en" | "es", PartnersCopy> = {
     productsEyebrow: "Lastlink",
     productsTitle: "Nuestra estructura de productos",
     products: [
-      { title: "Elite", text: "Inteligencia de mercado, análisis y seguimiento.", price: "Mensual R$ 149,90 (US$ 30). Trimestral R$ 397,90 (US$ 80). Semestral R$ 697,90 (US$ 145). Anual R$ 1.197,90 (US$ 240).", cta: "Ver Elite", href: "/sinais" },
+      { title: "Elite", text: "Inteligencia de mercado, análisis y seguimiento.", price: "Referencia del checkout brasileño, sin cupón: " + elitePartnerPriceSummary(["Mensual", "Trimestral", "Semestral", "Anual"]) + ". Confirma el total actualizado antes de pagar.", cta: "Ver Elite", href: "/sinais" },
       { title: "Formación", text: "Tres niveles: Formiga, Lobo y Harpia.", price: "Formación completa R$ 7.997. Formiga R$ 2.197. Lobo R$ 2.997. Harpia R$ 3.997.", cta: "Ver formación", href: "/educacao" },
       { title: "Consultoría", text: "Servicios con alcance según autorizaciones aplicables.", price: "Mentoría 4 horas R$ 4.000. Mentoría 10 horas R$ 7.000. Gold R$ 18.000. Platinum R$ 29.000.", cta: "Ver servicios", href: "/servicos" },
     ],

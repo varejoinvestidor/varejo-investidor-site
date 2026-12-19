@@ -1,3 +1,5 @@
+import { elitePartnerPriceSummary } from "../../data/eliteLastlinkPricingPt";
+
 export const localizedPartnersCopy = {
   "uk": {
     "badge": "Партнерська програма Varejo Investidor",
@@ -54,7 +56,7 @@ export const localizedPartnersCopy = {
     "equityRisk": "Немає гарантій дивідендів, зростання вартості чи ліквідності.",
     "allEquity": "Загальний капітал Varejo Investidor",
     "eliteCopy": "Розвідка ринку, аналітика, матеріали й супровід.",
-    "elitePrice": "1 місяць R$ 149,90 (US$ 30); 3 місяці R$ 397,90 (US$ 80); 6 місяців R$ 697,90 (US$ 145); 12 місяців R$ 1.197,90 (US$ 240).",
+    "elitePrice": "Ціни для Бразилії без купона: " + elitePartnerPriceSummary(["1 місяць", "3 місяці", "6 місяців", "12 місяців"]) + ". Перевірте актуальну суму під час оплати.",
     "formation": "Навчальна програма",
     "formationCopy": "Послідовне навчання на рівнях Formiga, Lobo та Harpia.",
     "formationPrice": "Повна програма R$ 7.997; Formiga R$ 2.197; Lobo R$ 2.997; Harpia R$ 3.997.",
@@ -232,7 +234,7 @@ export const localizedPartnersCopy = {
     "equityRisk": "Tiada jaminan dividen, peningkatan nilai atau kecairan.",
     "allEquity": "Jumlah ekuiti Varejo Investidor",
     "eliteCopy": "Risikan pasaran, analisis, kandungan dan pemantauan.",
-    "elitePrice": "1 bulan R$ 149,90 (US$ 30); 3 bulan R$ 397,90 (US$ 80); 6 bulan R$ 697,90 (US$ 145); 12 bulan R$ 1.197,90 (US$ 240).",
+    "elitePrice": "Harga rujukan Brazil tanpa kupon: " + elitePartnerPriceSummary(["1 bulan", "3 bulan", "6 bulan", "12 bulan"]) + ". Semak jumlah terkini semasa pembayaran.",
     "formation": "Program pembelajaran",
     "formationCopy": "Pendidikan berperingkat melalui Formiga, Lobo dan Harpia.",
     "formationPrice": "Program lengkap R$ 7.997; Formiga R$ 2.197; Lobo R$ 2.997; Harpia R$ 3.997.",

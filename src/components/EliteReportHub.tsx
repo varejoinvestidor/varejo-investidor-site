@@ -25,7 +25,6 @@ import { fxproButtonLabels, fxproLinks } from "../data/fxproLinks";
 import { eliteReportCopyJa } from "../data/eliteReportCopyJa";
 import { eliteReportCopyHi } from "../data/eliteReportCopyHi";
 import {
-  ELITE_HISTORIC_SIGNALS_SENT,
   ELITE_MONTHLY_INITIAL_VISIBLE,
   ELITE_MONTHLY_LOAD_MORE,
 } from "../elite/constants";
@@ -182,11 +181,11 @@ const copyByLocale: Record<Locale, Copy> = {
   pt: {
     label: "Histórico Elite",
     heroTitle: "8 anos de sinais ao vivo no WhatsApp",
-    heroSubtitle: "Acompanhe a evolução histórica do Canal Elite desde agosto de 2018, com 4.419 sinais enviados, relatórios mensais e resultados consolidados.",
+    heroSubtitle: "Acompanhe a evolução histórica do Canal Elite desde agosto de 2018, com relatórios mensais e resultados consolidados.",
     centralMessage: "Desde agosto de 2018, o Varejo Investidor acompanha mercados globais e envia sinais ao vivo diretamente no WhatsApp. Esta página organiza o histórico público, os relatórios mensais e a evolução dos resultados ao longo dos anos.",
     primaryButton: "VER HISTÓRICO DE RESULTADOS",
     secondaryButton: "ENTRAR NO CANAL ELITE",
-    heroStats: ["Desde agosto de 2018", "4.419 sinais enviados", "Forex, ouro, petróleo, índices, cripto e moedas globais", "Relatórios mensais consolidados"],
+    heroStats: ["Desde agosto de 2018", "Forex, ouro, petróleo, índices, cripto e moedas globais", "Relatórios mensais consolidados"],
     authorityTitle: "O diferencial está no histórico",
     authorityText: "Poucas estruturas educacionais mantêm um histórico público tão longo de acompanhamento operacional. O Canal Elite nasceu em 2018 e evoluiu com sinais, análises, leitura de mercado e relatórios mensais. Esta central foi criada para organizar o passado e preparar o acompanhamento futuro com mais transparência, contexto e leitura visual.",
     dashboardTitle: "Painel histórico do Canal Elite",
@@ -259,11 +258,11 @@ const copyByLocale: Record<Locale, Copy> = {
   en: {
     label: "Elite History",
     heroTitle: "8 years of live WhatsApp signals",
-    heroSubtitle: "Follow the historical evolution of the Elite Channel since August 2018, with more than 4,500 signals sent, monthly reports, and consolidated results.",
+    heroSubtitle: "Follow the historical evolution of the Elite Channel since August 2018, with monthly reports and consolidated results.",
     centralMessage: "Since August 2018, Varejo Investidor has monitored global markets and sent live signals directly on WhatsApp. This page organizes the public history, monthly reports, and result evolution over the years.",
     primaryButton: "VIEW RESULTS HISTORY",
     secondaryButton: "JOIN ELITE CHANNEL",
-    heroStats: ["Since August 2018", "+4,500 signals sent", "Forex, gold, oil, indices, crypto, and global currencies", "Consolidated monthly reports"],
+    heroStats: ["Since August 2018", "Forex, gold, oil, indices, crypto, and global currencies", "Consolidated monthly reports"],
     authorityTitle: "The difference is in the history",
     authorityText: "Few educational structures keep such a long public record of operational monitoring. The Elite Channel started in 2018 and evolved with signals, analysis, market reading, and monthly reports. This center was created to organize the past and prepare future monitoring with more transparency, context, and visual reading.",
     dashboardTitle: "Elite Channel historical dashboard",
@@ -336,11 +335,11 @@ const copyByLocale: Record<Locale, Copy> = {
   es: {
     label: "Histórico Elite",
     heroTitle: "8 años de señales en vivo por WhatsApp",
-    heroSubtitle: "Sigue la evolución histórica del Canal Elite desde agosto de 2018, con más de 4.500 señales enviadas, reportes mensuales y resultados consolidados.",
+    heroSubtitle: "Sigue la evolución histórica del Canal Elite desde agosto de 2018, con reportes mensuales y resultados consolidados.",
     centralMessage: "Desde agosto de 2018, Varejo Investidor acompaña los mercados globales y envía señales en vivo directamente por WhatsApp. Esta página organiza el histórico público, los reportes mensuales y la evolución de los resultados.",
     primaryButton: "VER HISTÓRICO DE RESULTADOS",
     secondaryButton: "ENTRAR AL CANAL ELITE",
-    heroStats: ["Desde agosto de 2018", "+4.500 señales enviadas", "Forex, oro, petróleo, índices, cripto y monedas globales", "Reportes mensuales consolidados"],
+    heroStats: ["Desde agosto de 2018", "Forex, oro, petróleo, índices, cripto y monedas globales", "Reportes mensuales consolidados"],
     authorityTitle: "El diferencial está en el historial",
     authorityText: "Pocas estructuras educativas mantienen un historial público tan largo de seguimiento operativo. El Canal Elite nació en 2018 y evolucionó con señales, análisis, lectura de mercado y reportes mensuales.",
     dashboardTitle: "Panel histórico del Canal Elite",
@@ -482,7 +481,8 @@ function getYearSummary(year: number, reportSource: MonthlyReport[], completed: 
     const parts = op.reportMonth.split("/");
     return parts.length === 2 && Number(parts[1]) === year;
   });
-  const signals = yearOps.length > 0 ? yearOps.length : signalsFromReports;
+  // Match the monthly and archive counters; closed rows alone omit active and summary-only months.
+  const signals = signalsFromReports;
   const pipsFromOps = yearOps.reduce((sum, op) => sum + (op.pips ?? 0), 0);
   const pips = pipsFromOps > 0 ? pipsFromOps : pipsFromReports;
   const percentReports = yearReports.filter((report) => report.result.includes("%"));
@@ -625,24 +625,20 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
   const selectedMonth =
     reportsData.find((report) => report.year === selectedYear && `${report.year}-${report.monthIndex}` === selectedMonthKey) ??
     selectedYearSummary.reports.at(-1);
-  const publicSignalsHighlight = useMemo(() => {
-    const fromDb = displayedData?.stats?.totalSignals ?? 0;
-    return Math.max(ELITE_HISTORIC_SIGNALS_SENT, fromDb);
-  }, [displayedData?.stats?.totalSignals]);
+  const recordedSignals = reportsData.length ? reportsData.reduce((total, report) => total + report.signals, 0) : null;
 
-  const archiveOnly = source.state === "archive" || historyOnly;
-  const firstArchiveYear = availableYears[0], lastArchiveYear = availableYears.at(-1);
+  const firstArchiveYear = reportsData[0]?.year, lastArchiveYear = reportsData.at(-1)?.year;
   const archiveRange = firstArchiveYear === lastArchiveYear ? String(firstArchiveYear ?? "") : `${firstArchiveYear}–${lastArchiveYear}`;
   const archiveScope = `${formatNumber(reportsData.length, locale)} ${historyCopy.months} · ${archiveRange}`;
   const heroStats =
-    displayedData?.stats && displayedData.stats.closedCount > 0
+    displayedData?.stats && recordedSignals != null
       ? [
-          archiveOnly ? archiveScope : historyCopy.since,
-          `${formatNumber(archiveOnly ? displayedData.stats.closedCount : publicSignalsHighlight, locale)} ${archiveOnly ? historyCopy.closed : historyCopy.sent}`,
+          archiveScope,
+          `${formatNumber(recordedSignals, locale)} ${historyCopy.signals}`,
           `${displayedData.stats.totalPips >= 0 ? "+" : ""}${formatNumber(displayedData.stats.totalPips, locale)} ${historyCopy.publicPips}`,
           `${historyCopy.winRate}: ${displayedData.stats.winRate}`,
         ]
-      : copy.heroStats.filter((_, index) => source.state === "current" || index !== 1);
+      : copy.heroStats;
 
   const monthlyReportsNewestFirst = useMemo(() => reportsData.slice().reverse(), [reportsData]);
 
@@ -657,7 +653,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
       const summary = getYearSummary(row.year, reportsData, completedOperationsData);
       return {
         year: row.year,
-        signals: row.signals > 0 ? row.signals : summary.signals,
+        signals: summary.reports.length ? summary.signals : row.signals,
         assets: summary.assets,
       };
     });
@@ -843,7 +839,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
               </div>
               <h3 className="mt-3 font-mono text-4xl font-black text-[color:var(--chart-text)]">{selectedYear}</h3>
               <dl className="mt-4 grid min-w-0 grid-cols-[repeat(2,minmax(0,1fr))] gap-2">
-                <HistoryMetric label={historyCopy.signals} value={formatNumber(selectedYearSummary.signals, locale)} />
+                <HistoryMetric label={historyCopy.signals} value={selectedYearSummary.reports.length ? formatNumber(selectedYearSummary.signals, locale) : "—"} />
                 <HistoryMetric signed label={historyCopy.result} value={localizedPipResult(selectedYearSummary.result || "—", selectedYearSummary.pips, locale, archiveList.pips)} />
                 <HistoryMetric label={historyCopy.availableMonths} value={formatNumber(selectedYearSummary.reports.length, locale)} />
                 <HistoryMetric label={historyCopy.assets} value={selectedYearSummary.assets.join(", ") || "—"} />
@@ -1075,10 +1071,10 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
         <div className="mx-auto max-w-7xl">
           <SectionHeader eyebrow="Elite" title={archiveList.title} text={archiveList.intro} />
           <div className="mt-6 rounded-xl border border-gold/18 bg-black/30 px-4 py-4 md:flex md:items-center md:justify-between md:gap-6">
-            {displayedData.stats ? <p className="font-serif text-2xl tracking-tight text-paper md:text-3xl">
-              {formatNumber(publicSignalsHighlight, locale)}{" "}
+            {recordedSignals != null ? <p className="font-serif text-2xl tracking-tight text-paper md:text-3xl">
+              {formatNumber(recordedSignals, locale)}{" "}
               <span className="text-lg text-paper/70">
-                {historyCopy.sent}
+                {historyCopy.signals} · {archiveScope}
               </span>
             </p> : null}
             <p className="mt-2 max-w-md text-sm leading-6 text-paper/55 md:mt-0">
