@@ -224,6 +224,32 @@
           "text": "Begin with how much the portfolio could lose in a scenario. In this exercise, if the maximum modeled contribution to loss is 2% of the portfolio and the Bitcoin shock is −40%, 2% divided by 40% implies an initial weight of 5%, assuming everything else stays flat. That is not a guaranteed loss limit: fees, poor fills, access restrictions and larger losses can change the outcome. The calculation is a way to interrogate exposure, not to choose an allocation for someone else."
         },
         {
+          "type": "table",
+          "caption": "Illustrative portfolio check before a price drop",
+          "headers": [
+            "What changes",
+            "What to calculate",
+            "What the result tells you"
+          ],
+          "rows": [
+            [
+              "Bitcoin falls; the other holdings are flat",
+              "Bitcoin’s starting weight × its percentage price change",
+              "The position’s direct contribution to the portfolio move"
+            ],
+            [
+              "Bitcoin falls and other holdings fall too",
+              "Add each holding’s weighted move",
+              "The total loss can exceed the Bitcoin-only estimate"
+            ],
+            [
+              "A large sale moves through the order book",
+              "Compare average execution with the reference quote",
+              "The effective exit can differ from the mark on screen"
+            ]
+          ]
+        },
+        {
           "type": "heading",
           "id": "formas-de-exposicao",
           "level": 2,
@@ -551,6 +577,32 @@
         {
           "type": "paragraph",
           "text": "The cash-flow example holds expenses fixed after the shock and assumes no interest or new contributions. In real life, irregular income, price increases and one-off bills can change the path. A hypothetical R$2,400 expense reduces R$9,000 of savings to R$6,600. At a monthly deficit of R$600, that means 11 months of coverage instead of 15. A month-by-month schedule makes visible what an annual average conceals: the timing of the first cash shortage."
+        },
+        {
+          "type": "table",
+          "caption": "An illustrative household cash-flow stress test",
+          "headers": [
+            "Change",
+            "What to compare",
+            "Decision it helps you make"
+          ],
+          "rows": [
+            [
+              "Lower or delayed income",
+              "Cash available before fixed bills fall due",
+              "Which gap has to be covered first"
+            ],
+            [
+              "Debt reprices",
+              "Old and new instalments, plus fees",
+              "Whether the monthly payment still fits"
+            ],
+            [
+              "A reserve would need to be used",
+              "Amount accessible today versus money tied up",
+              "How long the household can cover essentials"
+            ]
+          ]
         },
         {
           "type": "heading",
