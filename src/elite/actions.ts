@@ -99,8 +99,13 @@ export async function upsertEliteOperation(input: EliteOperationInput) {
   if ("error" in ctx) return { ok: false as const, error: ctx.error };
 
   const row = buildOperationRow(input);
+  let previousReportMonth: string | undefined;
 
   if (input.id) {
+    const { data: previous, error: readError } = await ctx.supabase
+      .from("elite_operations").select("report_month").eq("id", input.id).maybeSingle();
+    if (readError) return { ok: false as const, error: eliteSaveErrorMessage(readError.message) };
+    previousReportMonth = previous?.report_month;
     const { error } = await ctx.supabase.from("elite_operations").update(row).eq("id", input.id);
     if (error) {
       return {
@@ -118,9 +123,11 @@ export async function upsertEliteOperation(input: EliteOperationInput) {
     }
   }
 
-  const sync = await syncEliteMonthlyForReportMonth(ctx.supabase, row.report_month);
-  if (!sync.ok) {
-    return { ok: false as const, error: eliteSaveErrorMessage(sync.error ?? "Falha ao consolidar mês.") };
+  const months = new Set([row.report_month, previousReportMonth].filter((value): value is string => Boolean(value)));
+  let syncError: string | undefined;
+  for (const month of months) {
+    const sync = await syncEliteMonthlyForReportMonth(ctx.supabase, month);
+    if (!sync.ok) syncError ??= sync.error ?? "Falha ao consolidar mês.";
   }
 
   revalidateTag(ELITE_PUBLIC_CACHE_TAG);
@@ -129,6 +136,7 @@ export async function upsertEliteOperation(input: EliteOperationInput) {
   revalidatePath("/elite-report");
   revalidatePath("/admin/relatorio-elite");
   revalidatePath("/admin/relatorio-elite/desempenho");
+  if (syncError) return { ok: false as const, error: `Sinal salvo, mas a consolidação falhou: ${eliteSaveErrorMessage(syncError)}. Não cadastre novamente.` };
   return { ok: true as const };
 }
 
