@@ -2,10 +2,9 @@
 
 import { EditorialCardIllustration } from "../EditorialCardIllustration";
 import { serializeJsonLd } from "../../security/serializeJsonLd";
-import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { PRIVATE_FAQ_CATEGORIES, type PrivateFaqCategoryId, type PrivateFaqItem } from "../../private/faq/catalog";
 import { privateFaqChrome } from "../../private/faq/chrome";
-import { privateFaqBaseItems, privateFaqItems } from "../../private/faq/resolve";
 import { trackVarejoClick } from "../SiteSections";
 
 const ICONS: Record<string, string> = {
@@ -36,10 +35,13 @@ function postEvent(body: Record<string, string>) {
   void fetch("/api/private/faq-event", { method: "POST", headers: { "content-type": "application/json" }, body: payload, keepalive: true });
 }
 
-export function PrivateFaq({ locale, contactUrl }: { locale: string; contactUrl: string }) {
+export function PrivateFaq(props: { locale: string; contactUrl: string }) {
+  return <PublishedPrivateFaq key={props.locale} {...props} />;
+}
+
+function PublishedPrivateFaq({ locale, contactUrl }: { locale: string; contactUrl: string }) {
   const chrome = privateFaqChrome(locale);
-  const base = useMemo(() => privateFaqBaseItems(locale).items, [locale]);
-  const [items, setItems] = useState(base);
+  const [items, setItems] = useState<PrivateFaqItem[]>([]);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<PrivateFaqCategoryId | "all">("all");
   const [open, setOpen] = useState<string | null>(null);
@@ -47,18 +49,14 @@ export function PrivateFaq({ locale, contactUrl }: { locale: string; contactUrl:
   const searchId = useId();
 
   useEffect(() => {
-    setItems(base);
-  }, [base]);
-
-  useEffect(() => {
     const controller = new AbortController();
-    void fetch(`/api/private/faq?locale=${encodeURIComponent(locale)}`, { signal: controller.signal })
+    void fetch(`/api/private/faq?locale=${encodeURIComponent(locale)}`, { signal: controller.signal, cache: "no-store" })
       .then((response) => (response.ok ? response.json() : null))
       .catch(() => null)
-      .then(async (data: { items?: PrivateFaqItem[] } | null) => {
-        if (controller.signal.aborted) return;
-        const next = data?.items?.length ? data.items : (await privateFaqItems(locale)).items;
-        if (!controller.signal.aborted) setItems(next);
+      .then((data: { source?: string; items?: PrivateFaqItem[] } | null) => {
+        if (!controller.signal.aborted && data?.source === "database" && Array.isArray(data.items)) {
+          setItems(data.items);
+        }
       })
       .catch(() => undefined);
     return () => controller.abort();
@@ -81,8 +79,8 @@ export function PrivateFaq({ locale, contactUrl }: { locale: string; contactUrl:
   }, [items, locale]);
 
   useEffect(() => {
-    postEvent({ kind: "view", locale });
-  }, [locale]);
+    if (items.length) postEvent({ kind: "view", locale });
+  }, [items.length, locale]);
 
   const normalized = query.trim().toLocaleLowerCase();
   const filtered = items.filter((item) => {
@@ -124,6 +122,9 @@ export function PrivateFaq({ locale, contactUrl }: { locale: string; contactUrl:
       postEvent({ kind: hits.length ? "search" : "search_empty", locale, query: term });
     }, 400);
   }
+
+  // An empty or unavailable authoritative response must not render the catalog or FAQPage schema.
+  if (!items.length) return null;
 
   return (
     <section id="perguntas-frequentes" className="private-faq w-full min-w-0 scroll-mt-24 break-words border-y border-white/10 bg-[#070807] px-4 py-12 text-[#f4f1ea] sm:px-5 md:px-8 md:py-24 [overflow-wrap:anywhere]">

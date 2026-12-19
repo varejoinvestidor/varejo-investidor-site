@@ -18,7 +18,7 @@ export default async function PrivateFaqOverviewPage() {
   return (
     <div className="space-y-6">
       <h2 className="font-serif text-3xl">Private · perguntas frequentes</h2>
-      <p className="max-w-3xl text-sm leading-7 text-paper/70">O conteúdo público usa o conjunto institucional do código quando não há tradução publicada neste idioma. Select e Private não compartilham perguntas. As condições comerciais do Private continuam individuais e não herdam taxas do Select.</p>
+      <p className="max-w-3xl text-sm leading-7 text-paper/70">Apenas perguntas publicadas aparecem no site. Se não houver tradução cadastrada no idioma, o catálogo institucional pode complementá-la. Traduções em rascunho, desativadas ou sinalizadas para revisão não aparecem. Select e Private não compartilham perguntas. As condições comerciais do Private continuam individuais e não herdam taxas do Select.</p>
       <p className="text-sm">Perguntas cadastradas: {questions?.count ?? 0}</p>
       <div className="flex flex-wrap gap-3 text-sm">
         <Link href="/admin/private/perguntas" className="border border-white/15 px-3 py-2">Perguntas</Link>
