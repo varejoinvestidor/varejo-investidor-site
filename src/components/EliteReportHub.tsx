@@ -481,7 +481,8 @@ function getYearSummary(year: number, reportSource: MonthlyReport[], completed: 
     const parts = op.reportMonth.split("/");
     return parts.length === 2 && Number(parts[1]) === year;
   });
-  const signals = yearOps.length > 0 ? yearOps.length : signalsFromReports;
+  // Match the monthly and archive counters; closed rows alone omit active and summary-only months.
+  const signals = signalsFromReports;
   const pipsFromOps = yearOps.reduce((sum, op) => sum + (op.pips ?? 0), 0);
   const pips = pipsFromOps > 0 ? pipsFromOps : pipsFromReports;
   const percentReports = yearReports.filter((report) => report.result.includes("%"));
@@ -626,7 +627,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
     selectedYearSummary.reports.at(-1);
   const recordedSignals = reportsData.length ? reportsData.reduce((total, report) => total + report.signals, 0) : null;
 
-  const firstArchiveYear = availableYears[0], lastArchiveYear = availableYears.at(-1);
+  const firstArchiveYear = reportsData[0]?.year, lastArchiveYear = reportsData.at(-1)?.year;
   const archiveRange = firstArchiveYear === lastArchiveYear ? String(firstArchiveYear ?? "") : `${firstArchiveYear}–${lastArchiveYear}`;
   const archiveScope = `${formatNumber(reportsData.length, locale)} ${historyCopy.months} · ${archiveRange}`;
   const heroStats =
@@ -652,7 +653,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
       const summary = getYearSummary(row.year, reportsData, completedOperationsData);
       return {
         year: row.year,
-        signals: row.signals > 0 ? row.signals : summary.signals,
+        signals: summary.reports.length ? summary.signals : row.signals,
         assets: summary.assets,
       };
     });
@@ -838,7 +839,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
               </div>
               <h3 className="mt-3 font-mono text-4xl font-black text-[color:var(--chart-text)]">{selectedYear}</h3>
               <dl className="mt-4 grid min-w-0 grid-cols-[repeat(2,minmax(0,1fr))] gap-2">
-                <HistoryMetric label={historyCopy.signals} value={formatNumber(selectedYearSummary.signals, locale)} />
+                <HistoryMetric label={historyCopy.signals} value={selectedYearSummary.reports.length ? formatNumber(selectedYearSummary.signals, locale) : "—"} />
                 <HistoryMetric signed label={historyCopy.result} value={localizedPipResult(selectedYearSummary.result || "—", selectedYearSummary.pips, locale, archiveList.pips)} />
                 <HistoryMetric label={historyCopy.availableMonths} value={formatNumber(selectedYearSummary.reports.length, locale)} />
                 <HistoryMetric label={historyCopy.assets} value={selectedYearSummary.assets.join(", ") || "—"} />
