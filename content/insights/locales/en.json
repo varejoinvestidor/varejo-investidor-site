@@ -660,13 +660,13 @@
       "dateModified": "2026-12-08",
       "image": "/markets/card-art/forex/05.webp",
       "imageAlt": "The Harpia mascot with a globe, scales and coins, illustrating foreign exchange and global credit.",
-      "imageCaption": "The exchange connects monetary decisions with credit, trade and portfolio.",
+      "imageCaption": "Exchange rates connect monetary policy with credit, trade and portfolio returns.",
       "tags": [
-        "by Dollar",
+        "US dollar",
         "Monetary policy",
         "Liquidity",
-        "by Fed",
-        "Geopolitical financial"
+        "Federal Reserve",
+        "Global markets"
       ],
       "relatedPosts": [
         "forex-ouro-e-petroleo",
@@ -675,7 +675,7 @@
       ],
       "seoTitle": "What the dollar reveals about global markets | Varejo Investidor",
       "seoDescription": "See how rate expectations and dollar funding affect exchange rates, credit and portfolio returns.",
-      "introduction": "The dollar can rise on the day the Federal Reserve cuts interest. This happens if the market expected a greater cuts or if investors go to search for cash in dollars. To interpret the movement, compare what has changed in expectations, what happened to the credit and what positions have revenue or debt in the U.S. currency.",
+      "introduction": "The dollar can rise on a day when the Federal Reserve cuts interest rates. Markets may have expected a bigger cut, or borrowers may be looking for dollar cash. To tell those explanations apart, check what changed in rate expectations, how credit markets responded and who still owes money in dollars. All numerical scenarios below are illustrative, not current quotes.",
       "blocks": [
         {
           "type": "heading",
@@ -685,23 +685,23 @@
         },
         {
           "type": "paragraph",
-          "text": "The US central bank, the Federal Reserve, defines a range for the short-term basic rate. Market prices incorporate expectations for the coming months and years. If the announced cut was already in the prices, the dollar can respond more to the announcement and future interest trajectory than to the cut itself. In addition, the U.S. rate is only one side of the comparison: it matters what happens with the expected rates in the other country."
+          "text": "The Federal Reserve sets a target range for the federal funds rate. Financial markets also price in what they expect that rate to be months or years from now. If a cut was widely expected, investors may react more to the statement and the implied path of future rates than to the cut itself. And the US rate is only one side of the comparison: expectations for rates in the other country matter too."
         },
         {
           "type": "paragraph",
-          "text": "The duration measures the approximate sensitivity of a share to a change in market revenues. A share with a modified duration of 6 can lose about 6% if the relevant income rises a percentage point before considering other changes. The example is an approximation: it is not a expected loss nor is valid for the same variation of the basic rate."
+          "text": "Modified duration estimates how sensitive a bond’s price is to a change in its yield. A bond with a modified duration of 6 could lose about 6% if its yield rose by one percentage point, before accounting for other changes. This is an approximation, not a forecast. A one-point change in the Fed’s policy rate does not mean the bond’s yield will move by the same amount."
         },
         {
           "type": "paragraph",
-          "text": "One way to organize the analysis is to record two things before the announcement: what seems precise for the meeting and what the market expects from the next meetings. Imagine that the central bank cuts the rate by 0.25 percentage points in two different meetings. In the first, the market already counted with that cutting and receives the indication that the next will depend on the data. In the second, the expectation was of a cutting of 0.50 points and the statement suggests a break. The observed decision is identical; the combination of surprise and trajectory is not. The reactions can diverg without contradiction."
+          "text": "Before an announcement, write down what investors expect from this meeting and from the next few. Suppose a central bank cuts by 0.25 percentage points at two different meetings. The first cut is expected, and the next move is left open. At the second meeting, markets had expected a 0.50-point cut, but officials signal a pause. The announced cut is the same. The surprise and the message about what comes next are not."
         },
         {
           "type": "paragraph",
-          "text": "The income of a two-year rate is usually more sensitive to the review of the monetary policy path in a short-term. A ten-year rate includes, among other factors, expectations of inflation and additional remuneration for taking a deadline risk. The income of two and ten years can go in different directions. A explanation that uses only the basic rate loses exactly the information about where the curve has changed."
+          "text": "The two-year government bond yield is usually more sensitive to changes in the near-term policy outlook. The ten-year yield reflects, among other things, expectations for future inflation and the extra compensation investors demand for holding longer-term debt. Those yields can move in opposite directions. Looking only at the policy rate misses where the yield curve actually changed."
         },
         {
           "type": "paragraph",
-          "text": "The simplest approach to real interest is to remove the expected inflation from the nominal rate for the same period. A nominal rate of 4% with the expected inflation of 2% suggests about 2% real interest; if the expected inflation rises to 3% without change in the nominal rate, the approximation falls to 1%. Expectations are estimates, no inflation already occurred. Changes in real interest can change the cost of opportunity to keep assets that don't pay interest but do not summarize the behavior of these prices."
+          "text": "A simple estimate of the real interest rate subtracts expected inflation from a nominal rate over the same period. A nominal rate of 4% and expected inflation of 2% imply a real rate of about 2%. If expected inflation rises to 3% while the nominal rate stays put, the estimate falls to about 1%. Expected inflation is not the inflation already recorded. Real rates help explain the opportunity cost of holding assets that pay no interest, but cannot explain their price on their own."
         },
         {
           "type": "heading",
@@ -711,13 +711,13 @@
         },
         {
           "type": "paragraph",
-          "text": "The broad index of the Federal Reserve compares the dollar with a currency basket, using U.S. trade-related weights. It can rise even when your country’s currency is valued against the dollar. For those who will pay a specific expenditure, the rate of the currency pair of that obligation is worth. To understand a global change, it is worth comparing the basket, interest and credit indicators."
+          "text": "The Federal Reserve’s broad dollar index compares the dollar with a trade-weighted basket of currencies. The index can rise even as your own currency appreciates against the dollar. If you need to pay a bill, check the exchange rate for that specific currency pair. To see whether the move is global, compare the broad basket, government bond yields and credit indicators."
         },
         {
           "type": "figure",
           "src": "/banners/artes/corretora-forex-harpia-v1.webp",
-          "alt": "The Harpia of the Investor Varejo surrounded by symbols of coins and commodities",
-          "caption": "The price of the dollar in a wide basket and the quotation of a single pair respond to different forces."
+          "alt": "Harpia surrounded by symbols of currencies and commodities",
+          "caption": "A broad dollar basket and a single currency pair can move differently."
         },
         {
           "type": "heading",
@@ -727,15 +727,15 @@
         },
         {
           "type": "paragraph",
-          "text": "A broad index is useful to separate an international movement from another more localized. If the dollar rises against many currencies and the change coincides with a surprise on the U.S. rates, the external hypothesis gains strength. If the broad index becomes stable and only one currency falls quite, it is worth investigating local events, such as unexpected inflation, the central bank's report, the price change of a significant or worse export perceived in public accounts. No of these signals alone, proves the cause."
+          "text": "A broad index helps separate an international move from a local one. If the dollar strengthens against many currencies alongside a surprise in US rates, the global explanation becomes more plausible. If the index barely moves and just one currency falls sharply, check local inflation, central-bank statements, the price of a major export or concerns about public finances. No single clue proves what caused the move."
         },
         {
           "type": "paragraph",
-          "text": "The share unit changes the interpretation. If the USD/BRL pair goes from 5.00 to 5.50, a dollar purchases 10% more real. The real, measured in dollar, goes from US$ 0.20 to around US$0,1818, falls from approximately 9.09%. The percentages are not symmetrical because the denominator changes. When comparing graphs, first define whether you are measured the value of the dollar in local currency or the value of the local currency in dollars."
+          "text": "The quote convention matters. In this Brazilian example, if USD/BRL rises from 5.00 to 5.50, one dollar buys 10% more reais. Viewed the other way, a real falls from US$0.20 to about US$0.1818, a decline of approximately 9.09%. Those percentages differ because the starting values differ. Before comparing charts, check whether they show reais per dollar or dollars per real."
         },
         {
           "type": "paragraph",
-          "text": "The rate level and the speed of movement also say different things. A relatively stable currency at 5.50 can be compatible with contracts already adjusted to that level. A height from 5.00 to 5.50 in a short time can create cash shortage in companies that have not yet received in dollars or that need to repain stock quickly. In the transfer to prices, consider stocks, competition, delivery time, margin and cost repain ability. A currency variation does not automatically see the same variation in the store price."
+          "text": "The level of the exchange rate and the speed of a move tell you different things. At a steady 5.50, businesses may already have adjusted contracts and prices. A quick jump from 5.00 to 5.50 can squeeze companies that need to replenish imported stock or are still waiting for dollar revenues. Inventory, competition, lead times and margins affect how much of a currency move reaches shoppers, and how soon."
         },
         {
           "type": "heading",
@@ -793,15 +793,15 @@
         },
         {
           "type": "paragraph",
-          "text": "The risk does not end when the company compares its assets and liabilities in the same currency. A exporter can project US$200,000 in revenue for within six months and debt US$100,000 in 30 days. In the total of the semester there is more income than debt, but the cash first needs to cross the expenditure. See how much of the income is contracted, what risk of delay, if there is an immediate balance available and how much it costs to renew the debt in the period. Similar net flows can produce very different risks depending on the order of payments."
+          "text": "That timing issue remains even if assets and liabilities are in the same currency. An exporter might expect US$200,000 in revenue within six months and owe US$100,000 in 30 days. Forecast revenue exceeds the debt, but the payment may come first. Check how much revenue is contractually committed, how late it could arrive, what cash is available today and what renewing the debt would cost. Similar net cash flows can carry very different risks depending on which payment comes first."
         },
         {
           "type": "paragraph",
-          "text": "There are at least three prices that are worth seeing separately: the exchange at sight, the funding reference rate and the interest difference charged by the recipient in relation to that reference. Even if the main debt in dollar does not change, the total cost in local currency can rise by exchange devaluation, by the high reference rate, by worse in credit perception or by a combination of three. If the bond already has a fixed rate, new references do not change the contracted coupon, but may change the refinancing cost when it wins."
+          "text": "Separate three prices: the spot exchange rate, the benchmark borrowing rate and the credit spread the borrower pays above it. Even if the dollar principal stays unchanged, the cost in local currency may rise because the local currency weakens, the benchmark rate climbs or lenders demand a higher spread. An existing fixed-rate bond’s coupon does not change when benchmark rates move, but refinancing the bond at maturity may cost more."
         },
         {
           "type": "paragraph",
-          "text": "The BIS accompanies foreign currency credit for receivers outside the issuer jurisdiction through its global liquidity indicators. This measure is different from a trading liquidity, which relates to the possibility of buying or selling without moving much the price. More credit in dollars does not mean that every market has intradiary depth; little volume in a specific time also does not prove a lack of global financing. They are scales and different questions."
+          "text": "The Bank for International Settlements tracks foreign-currency credit to borrowers outside the issuing currency area in its global liquidity indicators. Funding liquidity is not the same as trading liquidity, which is the ability to buy or sell without moving the price much. An increase in dollar credit does not make every order book deeper. A quiet trading session does not, by itself, signal a global shortage of dollar funding."
         },
         {
           "type": "heading",
@@ -811,39 +811,39 @@
         },
         {
           "type": "paragraph",
-          "text": "In a stress phase, investors and companies can increase the demand for dollars to settle debt, cover margins or reduce positions. This can happen as the expectation of U.S. interests fall, for example because of fear of slowing. Noting only the apparent contradiction between interests and dollar loses the role of bonds: whoever needs to pay in dollars can buy it regardless of his own opinion about the U.S. economy."
+          "text": "In a period of stress, investors and companies may need more dollars to repay debt, meet margin calls or unwind positions, even as expectations for US interest rates fall. There is no contradiction if those borrowers need dollars now: the payment is due whether or not they are optimistic about the US economy."
         },
         {
           "type": "paragraph",
-          "text": "The analysis can start with four observations. See if the dollar strengthens broadly or only in specific pairs. Compare the movement with the public securities income in more than one period. Check if the additional remuneration required in private credit has expanded. Finally, see if the signals appear at the same time or if the time of comparison changes the history. A day's correlation is a track; it's not an estimate of what would happen without the shock."
+          "text": "Start with four observations. Is the dollar rising broadly or in just a few pairs? How did government yields move across maturities? Did private borrowers have to pay a wider spread over government bonds? Did those moves happen at the same time? A one-day correlation is a clue, not a measure of what would have happened without the shock."
         },
         {
           "type": "paragraph",
-          "text": "One year is to compare two chances to the same high in the dollar index. In the first, the expected interest rises after stronger American data and private credit remains relatively stable. In the second, the reference rates fall but credit spreads rise and there is demand for liquidity. The first description is more compatible with a interest review; the second, with increased risk aversion. In real cases, the mechanisms can coexist. Indicate which observations support the conclusion and which still lack."
+          "text": "Compare two situations in which the dollar index rises. In the first, expected rates rise after stronger US data while credit spreads stay broadly stable. In the second, government yields fall, credit spreads widen and demand for cash rises. The first fits a reassessment of the rate outlook; the second fits a retreat from risk. Real markets can show both. Say which observations fit your explanation and what evidence you still lack."
         },
         {
           "type": "table",
-          "caption": "Opportunities to investigate, not predictive rules",
+          "caption": "Three explanations to test, not rules for predicting prices",
           "headers": [
-            "The Opportunity",
-            "Traces to be observed",
-            "What to check before completing"
+            "Possible driver",
+            "What you might observe",
+            "What to check"
           ],
           "rows": [
             [
-              "Interest Surprise in the US",
-              "Short-term revenue rises and the dollar strengthens after the announcement.",
-              "The movement exceeds what was expected and appears in several pairs?"
+              "US rate surprise",
+              "Short-term yields and the dollar rise after an announcement.",
+              "Did the decision or guidance differ from expectations? Did several pairs move?"
             ],
             [
-              "Stress in credit",
-              "The difference in income between private debt and equivalent public bonds is greater.",
-              "Are there signs of cash demand and financial difficulties?"
+              "Credit stress",
+              "Private debt yields climb relative to comparable government bonds.",
+              "Is there corroborating evidence of stronger demand for cash?"
             ],
             [
-              "Specific factors of a country",
-              "The local currency loses value while the wide basket changes little.",
-              "Is the movement coincides with the local event? other comparable coins did the same?"
+              "Country-specific factors",
+              "The local currency weakens while the broad dollar index barely moves.",
+              "Did a local event coincide with the move? How did comparable currencies react?"
             ]
           ]
         },
@@ -855,19 +855,49 @@
         },
         {
           "type": "paragraph",
-          "text": "Imagine an asset that falls 8% in the dollar while the dollar rises 10% against your currency. The converted return is calculated by multiplying the factors: 0.92 × 1.10 − 1 = 1.2%, before costs and taxes. Summarizing −8% and 10% would give 2%, a wrong result. If the position has currency hedge, the currency effect may be different."
+          "text": "Imagine an asset falls 8% in US dollars while the dollar rises 10% against your spending currency. Multiply the two return factors: 0.92 × 1.10 − 1 = 1.2%, before costs and taxes. Adding −8% and 10% gives 2%, which is wrong. If the investment is currency-hedged, the result may differ."
         },
         {
           "type": "paragraph",
-          "text": "In the entire portfolio, the effect depends on the initial weight of each position. Suppose 40% in external assets that make 1.2% converted and 60% in local assets that lose 3% in the same period. Without contributions or rebalans, the external part contributes with 0.48 percentage points and the local part with −1.80 points, summing −1.32% for the portfolio. The example treats all assets of each group as if they had the same return, only to show how the contribution differs from the individual return."
+          "text": "Across a portfolio, the starting weights matter. Suppose foreign assets make up 40% and return 1.2% after conversion, while local assets make up 60% and lose 3% over the same period. Without contributions or rebalancing, those parts contribute 0.48 and −1.80 percentage points respectively. The portfolio return is −1.32%. A holding’s return is not the same as its contribution to the portfolio."
+        },
+        {
+          "type": "table",
+          "caption": "Illustrative portfolio attribution over the same period",
+          "headers": [
+            "Holdings",
+            "Starting weight",
+            "Return in spending currency",
+            "Contribution"
+          ],
+          "rows": [
+            [
+              "Foreign assets",
+              "40%",
+              "+1.2%",
+              "+0.48 pp"
+            ],
+            [
+              "Local assets",
+              "60%",
+              "−3.0%",
+              "−1.80 pp"
+            ],
+            [
+              "Total",
+              "100%",
+              "−1.32%",
+              "−1.32 pp"
+            ]
+          ]
         },
         {
           "type": "paragraph",
-          "text": "There is exchange exposure to the extent where the extract does not show foreign currency. A transaction traded in local currency can represent a company with a good part of the income in dollars or with relevant external debt. On the other hand, buying a share traded in another currency does not determine, by itself, which currencies govern the result of the fund. What matters is the set of assets and liabilities, the currencies of the flows and the existence of protection. Differentiating currency traded, reference currency and economic risk avoids counting the same exposure twice."
+          "text": "Currency exposure can be present even when your statement is entirely in local currency. A locally listed company may earn a large share of its revenue in dollars or carry a substantial foreign debt. Likewise, the currency an ETF trades in does not tell you which currencies drive the returns of its holdings. Look at underlying assets and liabilities, the currencies of their cash flows and any hedging. Distinguish the trading currency, the reporting currency and the actual economic exposure."
         },
         {
           "type": "paragraph",
-          "text": "Protection also has a deadline and cost, and can be partial. Covering 50% of an estimated expenditure reduces the exchange impact on the covered share in the contract conditions. It does not eliminate the risk of the remaining party nor guarantees that the covered value will remain appropriate if the expenditure becomes greater, lower or delayed. To analyze a product, read the document that explains the purpose of protection, the frequency of adjustments and which coins are covered. The result may be different from a position without protection even when the source asset is equal."
+          "text": "A hedge has a term and a cost, and it can cover only part of the exposure. Hedging 50% of an estimated expense reduces the currency impact on the covered portion according to the contract. It leaves the other half exposed, and the amount hedged may no longer fit if the bill or due date changes. Check which currencies are covered and how often the hedge is adjusted before comparing a hedged product with an unhedged one."
         },
         {
           "type": "heading",
@@ -877,15 +907,41 @@
         },
         {
           "type": "paragraph",
-          "text": "A family with real income and university monthly in dollars needs to look to the exchange with a different question than who invests for decades. For the family, the value in dollars and the output are known; the point to measure is how much real cash can be needed if the exchange varies. For those who have a long-term position, beyond the exchange, import the performance of the assets, the costs and the real horizon of use. Treating the two needs as a single bet on the direction of the dollar makes planning difficult."
+          "text": "For a family that earns Brazilian reais and pays tuition in dollars, the immediate question is how many reais the bill might require on the due date. For someone investing over decades, long-term asset returns, costs and when the money will be spent also matter. Planning for the upcoming bill and evaluating a long-term investment are different tasks, not one bet on the dollar."
         },
         {
           "type": "paragraph",
           "text": "Build a spreadsheet to test sensitivity, not forecast the rate. For a future US$2,000 expense, try R$4.75, R$5.00 and R$5.50 per dollar. That implies gross costs of R$9,500, R$10,000 and R$11,000. If disposable income in reais cannot cover the most expensive case, the test demonstrates the sensitivity of the obligation; it does not suggest the exchange rate will reach R$5.50. Compare actual conversion costs and when the money must be available."
         },
         {
+          "type": "table",
+          "caption": "Illustrative US$2,000 bill: same payment, three exchange rates",
+          "headers": [
+            "Reais per US dollar",
+            "Amount in dollars",
+            "Cost in reais before fees"
+          ],
+          "rows": [
+            [
+              "R$4.75",
+              "US$2,000",
+              "R$9,500"
+            ],
+            [
+              "R$5.00",
+              "US$2,000",
+              "R$10,000"
+            ],
+            [
+              "R$5.50",
+              "US$2,000",
+              "R$11,000"
+            ]
+          ]
+        },
+        {
           "type": "paragraph",
-          "text": "In risk analysis, a small difference is important: having exposure to the dollar and depend on the dollar are different situations. A person may have a part of the portfolio exposed without having to use the resources in the short term. A company with a local currency payment sheet and a relevant share of debt in the dollar can depend on the relationship between price and deadline. List commitments before making a return projection. It is easier to define what risks need follow when you know what expenses each cash source should meet."
+          "text": "Exposure and dependence are not the same. Part of a personal portfolio may be exposed to the dollar even if none of that money is needed soon. A company that pays wages in local currency but must refinance substantial dollar debt has a different problem. List the obligations and their due dates first. That makes it easier to see which cash flows must be available, in which currency, and when."
         },
         {
           "type": "heading",
@@ -895,15 +951,15 @@
         },
         {
           "type": "paragraph",
-          "text": "If the dollar index uses closure at a given time and the local pair uses another reference, a news between these two samples may produce an artificial difference. Record the source, date, time and whether the data are of closure, average or intradiary quotation. When comparing a published value with a market series, leave explicit the moment to which each observation refers."
+          "text": "A dollar index and a local currency pair may use different closing times. News between those two observations can make them appear to diverge. Record the source, date and time, and identify whether the figure is a close, an average or an intraday quote. Compare the same window whenever possible."
         },
         {
           "type": "paragraph",
-          "text": "The diagnosis may be that the exposure to the dollar amortisates part of a fall in the local currency in that scenario. The decision also depends on liquidity, cost, target and loss tolerance, and does not automatically arise from that diagnosis. Defines what would change the hypothesis: for example, a fall of market rates accompanied by improvement in credit can weaken a narrative of stress, even if the dollar delays to react."
+          "text": "Dollar exposure may offset part of a decline in the local currency in a particular scenario. That observation does not determine what to do: liquidity, costs, goals and capacity to absorb losses also matter. Write down what would change the interpretation. Falling market yields alongside an improvement in credit, for example, would weaken a funding-stress explanation even if the dollar had not yet reacted."
         },
         {
           "type": "paragraph",
-          "text": "Finally, write the analysis in three phrases that can be confronted with the data: the observed fact, the hypothesis and what would refute it. Example: the dollar rose in the basket and the local pair; the US interest repairing seems to contribute; a short reversion of income without reversion of the dollar would require a look at credit or local factors. This record turns a generic opinion into something that can be updated with the next information."
+          "text": "End with three sentences you can check: what you observed, your working explanation, and what would make you revise it. For example: the dollar rose across the basket and against the local currency. Rising US yields may have contributed. If yields reverse but the dollar does not, check credit conditions and local developments. That record makes the analysis easier to update as new information arrives."
         },
         {
           "type": "heading",
@@ -915,17 +971,17 @@
           "type": "list",
           "ordered": true,
           "items": [
-            "Compare the central bank ad with what the market expected, and not just with the previous decision.",
-            "Check if the movement appears on the wide index and the pair that affects your position.",
-            "Identify which currency are revenue, bonds and cash, and compare the deadlines.",
-            "Separate the change of the asset price from the currency effect on the converted return."
+            "Compare what the central bank said with what markets had expected, not just with the previous decision.",
+            "Check the broad index and the specific pair that affects the position or payment.",
+            "Note the currencies and due dates of revenues, debts and available cash.",
+            "Separate the asset’s own price change from the currency effect on the converted return."
           ]
         },
         {
           "type": "persona",
           "persona": "harpia",
-          "title": "Read the Harp",
-          "text": "What positions would depend on the same factor if the dollar rose and the credit was more expensive at the same time?This question reveals concentrations that don’t appear looking only at the name of each asset."
+          "title": "Harpia’s risk check",
+          "text": "Which positions would come under the same pressure if the dollar strengthened while borrowing costs rose? The answer can reveal concentration that a list of holdings misses."
         }
       ],
       "sources": [
@@ -945,23 +1001,23 @@
       "faq": [
         {
           "question": "Does the dollar always rise when the Fed increases interest rates?",
-          "answer": "The move depends on the surprise with regard to what was already in prices, the expected interest in other countries and the willingness of investors to take risk."
+          "answer": "No. The reaction depends on what was already priced in, how expectations for foreign rates changed and whether investors are seeking safety or cash."
         },
         {
-          "question": "Can I use the broad index to calculate the value of a spending?",
-          "answer": "The conversion uses the actual quotation of the currency pair of expenditure, as well as the tariffs or other applicable costs."
+          "question": "Can a broad dollar index tell me how much an overseas bill will cost?",
+          "answer": "Not directly. Use the quoted exchange rate for the currency of the bill, together with the actual conversion fees and the payment date."
         },
         {
           "question": "Does a dollar asset always preserve purchasing power?",
-          "answer": "The result depends on the price of the asset, exchange, costs and inflation in the currency you intend to spend on."
+          "answer": "No. The asset price, the exchange rate, costs and inflation in the currency you spend in all matter."
         },
         {
-          "question": "What is the difference between credit spread and exchange spread?",
-          "answer": "The credit spread is the difference in income compared to a comparable reference. The exchange spread, when trading, can be the difference between purchase and sale prices. The two can increase in stress, but measure different things."
+          "question": "How is a credit spread different from a trading spread?",
+          "answer": "A credit spread is the extra yield over a comparable benchmark. A trading spread is the gap between bid and ask prices. Both can widen under stress, but they measure different costs."
         },
         {
-          "question": "Why can the dollar rise if the U.S. income falls?",
-          "answer": "Because cash demand and risk reduction can weigh more at that time than the interest difference. Compare the credit, the currency basket and the time of change before attributing the cause."
+          "question": "Why can the dollar rise when US government bond yields fall?",
+          "answer": "In a period of stress, borrowers may still need dollars to repay debt or meet margin calls. Check funding conditions and the breadth and timing of the move before attributing a cause."
         }
       ]
     },
