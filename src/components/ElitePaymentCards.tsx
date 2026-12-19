@@ -5,7 +5,7 @@ import {
   ELITE_LASTLINK_URL,
   ELITE_STRIPE_LINKS,
 } from "./SiteSections";
-import { ELITE_LASTLINK_HERO_MONTHLY_PT, ELITE_LASTLINK_PLANS_PT } from "../data/eliteLastlinkPricingPt";
+import { ELITE_LASTLINK_HERO_MONTHLY_PT, ELITE_LASTLINK_PLANS_PT, ELITE_LASTLINK_REFERENCE_DATE_BR } from "../data/eliteLastlinkPricingPt";
 
 const INTERNATIONAL_ELITE_PRICES = [
   ["Monthly", "Mensal", "US$ 30"],
@@ -39,8 +39,8 @@ export function ElitePaymentCards({ isPt, internationalSubscribeLabel, primaryCh
               Assine o Canal Elite em reais, com checkout nacional seguro pela Lastlink.
             </p>
             <p className="mt-3 border-l-2 border-gold/40 pl-3 text-xs leading-relaxed text-paper/55">
-              Pagamento em reais (BRL) sujeito à variação cambial do dólar (USD) no momento da cobrança. O valor final pode
-              ser ajustado conforme a cotação vigente na Lastlink.
+              Valores de referência da Lastlink em {ELITE_LASTLINK_REFERENCE_DATE_BR}, sem cupom. A referência internacional é em dólar.
+              O valor em reais pode mudar com o câmbio; confirme o total e os descontos aplicáveis no checkout.
             </p>
             <p className="mt-6 font-serif text-3xl tracking-[-0.04em] text-gold">A partir de {ELITE_LASTLINK_HERO_MONTHLY_PT}</p>
             <p className="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-paper/[0.48]">no plano anual</p>
