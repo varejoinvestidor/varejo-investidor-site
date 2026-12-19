@@ -31,6 +31,7 @@ import { isLimitedWebsiteLocale, isLimitedWebsitePath, isRtlLocale, localeToHtml
 import { limitedSignalsCopy } from "../../src/data/signalsPublicRolloutCopy";
 import { NativeResearchFaq, NativeSignalExample, verifiedNativeLoboHref } from "./NativeSignalsWidgets";
 import { ElitePaymentCards } from "../../src/components/ElitePaymentCards";
+import { ELITE_LASTLINK_PLANS_PT, ELITE_PRICE_REFERENCE } from "../../src/data/eliteLastlinkPricingPt";
 import { getLoboChannelUrlWithFallback, whatsappChannels } from "../../src/data/whatsappChannels";
 import { getSignalSelectCopy } from "../../src/data/signalsResearchCopy";
 import { localizedPath } from "../../src/i18n/routing";
@@ -81,12 +82,9 @@ const eliteBullets = [
   "acesso ao Elite",
 ];
 
-const prices = [
-  ["MENSAL", "R$ 149,90", "US$ 30"],
-  ["TRIMESTRAL", "R$ 397,90", "US$ 80"],
-  ["SEMESTRAL", "R$ 697,90", "US$ 145"],
-  ["ANUAL", "R$ 1.197,90", "US$ 240"],
-];
+const prices = ELITE_LASTLINK_PLANS_PT.map((plan, index) => [
+  plan.period.toLocaleUpperCase("pt-BR"), plan.total, `US$ ${ELITE_PRICE_REFERENCE[index].usd}`,
+]);
 
 const eliteBenefits = [
   "100% dos sinais",
@@ -1795,7 +1793,7 @@ export default function SignalsPage() {
                 ))}
               </div>
               {(!native || nativeLoboHref) && <a
-                href={native ? nativeLoboHref : t.freeChannel.link}
+                href={native ? nativeLoboHref : isPt ? freeSignalsTestUrl : t.freeChannel.link}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-8 block border border-rise bg-rise px-5 py-4 text-center text-sm font-bold uppercase tracking-[0.16em] text-paper"
