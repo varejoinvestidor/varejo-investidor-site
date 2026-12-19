@@ -7,34 +7,41 @@ export type EliteLastlinkPlanPt = {
   featured?: boolean;
 };
 
-/** Tabela Lastlink (Canal Elite), somente exibição PT-BR em /servicos e /sinais. */
-export const ELITE_LASTLINK_PLANS_PT: EliteLastlinkPlanPt[] = [
-  {
-    period: "Mensal",
-    validity: "1 mês de assinatura",
-    total: "R$ 157,50",
-    monthlyEquivalent: "R$ 157,50/mês",
-  },
-  {
-    period: "Trimestral",
-    validity: "3 meses de assinatura",
-    total: "R$ 420,00",
-    monthlyEquivalent: "R$ 140,00/mês",
-  },
-  {
-    period: "Semestral",
-    validity: "6 meses de assinatura",
-    total: "R$ 761,25",
-    monthlyEquivalent: "R$ 126,88/mês",
-  },
-  {
-    period: "Anual",
-    validity: "12 meses de assinatura",
-    total: "R$ 1.260,00",
-    monthlyEquivalent: "R$ 105,00/mês",
-    badge: "MAIOR ECONOMIA",
-    featured: true,
-  },
-];
+/** Referência do checkout Lastlink CE761BB8E, antes de cupons.
+ * Atualize os quatro totais na mesma edição após conferir a oferta.
+ * USD indica a tabela internacional, não uma cotação implícita do checkout nacional.
+ */
+export const ELITE_LASTLINK_REFERENCE_DATE_BR = "19/12/2026";
 
-export const ELITE_LASTLINK_HERO_MONTHLY_PT = "R$ 105,00/mês";
+export const ELITE_PRICE_REFERENCE = [
+  { months: 1, periodPt: "Mensal", validityPt: "1 mês de assinatura", totalBrlCents: 16400, usd: 30 },
+  { months: 3, periodPt: "Trimestral", validityPt: "3 meses de assinatura", totalBrlCents: 43700, usd: 80 },
+  { months: 6, periodPt: "Semestral", validityPt: "6 meses de assinatura", totalBrlCents: 80500, usd: 145 },
+  { months: 12, periodPt: "Anual", validityPt: "12 meses de assinatura", totalBrlCents: 133500, usd: 240 },
+] as const;
+
+export function eliteBrl(cents: number, locale: "pt-BR" | "en-US" = "pt-BR") {
+  return "R$ " + new Intl.NumberFormat(locale, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(cents / 100);
+}
+
+export const ELITE_LASTLINK_PLANS_PT: EliteLastlinkPlanPt[] = ELITE_PRICE_REFERENCE.map(plan => ({
+  period: plan.periodPt,
+  validity: plan.validityPt,
+  total: eliteBrl(plan.totalBrlCents),
+  monthlyEquivalent: `${eliteBrl(Math.round(plan.totalBrlCents / plan.months))}/mês`,
+  ...(plan.months === 12 ? { badge: "MAIOR ECONOMIA", featured: true } : {}),
+}));
+
+export const ELITE_LASTLINK_HERO_MONTHLY_PT = ELITE_LASTLINK_PLANS_PT[3].monthlyEquivalent;
+
+export function elitePartnerPriceSummary(
+  periods: readonly [string, string, string, string],
+  locale: "pt-BR" | "en-US" = "pt-BR",
+) {
+  return ELITE_PRICE_REFERENCE.map((plan, index) =>
+    `${periods[index]} ${eliteBrl(plan.totalBrlCents, locale)} (US$ ${plan.usd})`,
+  ).join(" · ");
+}
