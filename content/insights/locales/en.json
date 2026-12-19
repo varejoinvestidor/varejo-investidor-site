@@ -27,13 +27,13 @@
       "dateModified": "2026-12-08",
       "image": "/markets/card-art/cripto/08.webp",
       "imageAlt": "Wolf between a box and a price chart, representing custody and volatility",
-      "imageCaption": "The rating shows how much the asset is worth on the screen; liquidity and custody determine if you can trade it and move it.",
+      "imageCaption": "A quote shows the price on the screen. Liquidity and custody determine whether you can trade and transfer the asset.",
       "tags": [
         "Bitcoin",
         "Cryptocurrencies",
         "Liquidity",
         "Risk",
-        "The custody"
+        "Custody"
       ],
       "relatedPosts": [
         "forex-ouro-e-petroleo",
@@ -52,21 +52,21 @@
         },
         {
           "type": "paragraph",
-          "text": "The order book brings together the intentions of purchase and sale on a particular pair and platform. The difference between the best bid and the best ask is the spread. The depth is the amount available in each price range. Two books may have the same spread, but involve very different orders before the average price deteriorates. Compare platforms using the same pair, time and order size. Historic volume alone, doesn't say how much is available now."
+          "text": "An order book shows the buy and sell orders available for a specific trading pair on a specific venue. The highest price someone is willing to pay is the best bid; the lowest price someone is willing to accept is the best ask. Their difference is the spread. Depth is the amount available at each price. Two books can have the same spread but very different capacity to absorb an order before the average price worsens. Compare the same pair, time and order size. Historical volume tells you what traded earlier, not what is available now."
         },
         {
           "type": "figure",
           "src": "/markets/card-art/cripto/09.webp",
-          "alt": "Harpia next to blocks layers, representing supply levels",
-          "caption": "Read the book by layers: quantity at the best price, quantity at the following levels and average price for the whole order."
+          "alt": "Harpia beside stacked blocks representing price levels",
+          "caption": "Read the order book in layers: size at the best price, size at the next levels, and the average price for the full order."
         },
         {
           "type": "paragraph",
-          "text": "Liquidity is local: if a pair of BTC/USD is moving on one platform, this does not mean that BTC/BRL has a comparable depth in another. The currency in which you intend to finish the transaction is part of the problem. Selling BTC for a token that accompanies the dollar and then exchanging that token for real are two transactions, each subject to spread, depth, rates and deadlines. The additional conversion can worsen the result even when the first order seems cheap. If the destination is a real account, compare the net value that comes in it, not just the cost of the first transaction."
+          "text": "Liquidity is specific to the pair and the venue. A busy BTC/USD market on one exchange does not mean BTC/BRL is equally deep on another. Think in the currency you ultimately need. Selling Bitcoin for a dollar-linked token and then converting that token to Brazilian reais are two trades, each with its own spread, depth, fees and timing. A dollar-linked token is not the same as dollars in a bank account. If the money ultimately needs to reach a bank account in reais, use the net amount credited there for your comparison."
         },
         {
           "type": "paragraph",
-          "text": "Instead of comparing the daily volume, observe four records at the same time: best bid, best ask, amount accumulated to the price you accept and difference between the estimated average price and reference. Repeat in different hours and days to find out if the normal output depends on a specific period. Do this without confusing orders displayed with firm commitment: negotiations from other participants and cancellations can change the book before your order arrives."
+          "text": "Record four things at the same instant: the best bid, the best ask, the total size available up to the worst price you would accept, and the estimated average fill against your reference price. Repeat at different times to see whether your ability to exit depends on a particular window. Other traders can absorb the displayed orders, and orders can be canceled before yours arrives. An estimate makes the risk visible; it does not lock in an execution price. Keep the size fixed across venues so you are comparing like with like. A screenshot of the best bid at different times is not enough if the order itself would take out several price levels."
         },
         {
           "type": "paragraph",
@@ -80,7 +80,7 @@
         },
         {
           "type": "paragraph",
-          "text": "A market order seeks execution against the available offers. A limit order of sale defines a minimum price, but can run in part or not execute. Slippage is the difference between the reference price and the price obtained. Some separately the platform rates and, if you need to extract or convert the result, consider the cost and the deadline of this stage."
+          "text": "A market order seeks an immediate fill against the available orders; it does not promise a price. A sell limit order defines the lowest acceptable price, but it may fill only partially or not at all. Slippage is the difference between the reference price and the price you actually get. Account for explicit trading fees, plus any additional costs and delays if you need to convert or withdraw the proceeds."
         },
         {
           "type": "scene",
@@ -132,42 +132,42 @@
         },
         {
           "type": "table",
-          "caption": "What every type of order controls",
+          "caption": "What each order type lets you control",
           "headers": [
-            "Type of Order",
-            "What you can define",
+            "Order type",
+            "What you can specify",
             "What remains uncertain"
           ],
           "rows": [
             [
-              "The market",
-              "The amount or value to be traded according to the platform",
-              "The average price if the book changes or if the best offer is small"
+              "Market",
+              "Order size or notional amount, depending on the venue",
+              "The average fill price and whether the available depth can absorb the order"
             ],
             [
-              "limited",
-              "Maximum purchase price or minimum sale price",
-              "When and in what amount the order will be executed"
+              "Limit",
+              "Maximum buy price or minimum sell price",
+              "When and how much of the order will fill"
             ],
             [
-              "Stop the market",
-              "The price of the shooting is available",
-              "Execution after the shooting"
+              "Stop-market",
+              "Trigger price, where available",
+              "The execution price after triggering"
             ],
             [
-              "Limited stop",
-              "Disappearance and price limit, when available",
-              "Execution after the shooting if the price exceeds the limit"
+              "Stop-limit",
+              "Trigger and limit prices, where available",
+              "Whether the order will fill once triggered"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "If a stop order is shot at $58,000 and the best purchaser available is $57,400, the execution can start in this offer or another available. A limited stop can prevent a sale below the limit but leave the investor with the position during a fall. It is worth confirming what price activates the stop, what happens if the trading is stopped and if the order is valid during the entire session available on the platform."
+          "text": "Suppose a sell stop triggers at $58,000 and the best available bid is $57,400. A stop-market order may start filling at $57,400 or use lower bids if the available size is insufficient. A stop-limit order will not sell below its limit, but it can leave you holding the position in a falling market. Check what triggers the order, whether it remains active across the full session, and what happens if the venue pauses trading. A trigger and an execution are two distinct events."
         },
         {
           "type": "paragraph",
-          "text": "Dividing the order can reduce the amount you require at once, but does not guarantee a better price. A market that falls during execution can make the last part more expensive to liquidate, and the platform can apply minimum fees or different conditions per order. If there is a time in which money needs to be available, include the execution time, conversion and withdrawal on the plan. The cheapest method with unlimited time may not serve for a debt with expiry tomorrow."
+          "text": "Dividing an order can reduce the depth you need at any one moment, but it does not guarantee a better price. In a falling market, subsequent pieces can sell for less; the venue may also charge minimum fees or apply different terms to separate orders. Plan backward from when the cash must be available. Allow for execution, conversion and withdrawal. A cheaper approach that takes several days may be useless for a bill due tomorrow. A second choice is to decide which requirement matters more for this order: getting most of the position out promptly or refusing a price below your limit. An order type can favor one goal, but it cannot guarantee both when the book is thin."
         },
         {
           "type": "heading",
@@ -177,29 +177,29 @@
         },
         {
           "type": "paragraph",
-          "text": "In third-party custody, the provider controls the keys: evaluates the rules of withdrawal, asset segregation and what happens in case of interruption or insolvency. In self- custody, the investor controls the keys and assumes responsibility for recovery and security. No option eliminates risk. One way to test the process is to transfer a small amount, confirm the network and address and confirm if the movement has been completed. Never reveal the private key or the recovery phrase."
+          "text": "With third-party custody, the provider controls the keys. Ask how it segregates customer assets and what happens to withdrawals during an outage or if the provider becomes insolvent. With self-custody, you control the keys and take responsibility for security and recovery. Neither option removes risk. If you test a transfer, use a small amount, confirm the address and network, and check that the funds reached the destination before moving more. Never share a private key or recovery phrase."
         },
         {
           "type": "figure",
           "src": "/markets/card-art/cripto/02.webp",
-          "alt": "The formiga inspects the elos between blocks with a lupa",
-          "caption": "Transfer has three check points: address, network and receipt confirmation."
+          "alt": "Formiga examines links between blocks with a magnifying glass",
+          "caption": "Check the address, the network and confirmation at the destination."
         },
         {
           "type": "paragraph",
-          "text": "A portfolio keeps or manages access to the keys that allow to authorize movements; the balance is recorded on the network. The recovery phrase of a compatible portfolio can return access to the keys in case of loss of the device, but it can also allow another person to control the funds if exposed. The investment and the device are different things: buying a equipment does not solve, by itself, the recovery guard or continuity in case of failure."
+          "text": "A wallet stores or manages access to the keys that authorize transactions; the network records the balance. A recovery phrase can restore access in a compatible wallet if the device is lost. Anyone who obtains the phrase may also be able to control the funds. Buying a device does not, by itself, create a recovery plan or make it safe to store all recovery information in the same place."
         },
         {
           "type": "paragraph",
-          "text": "Distinguishing ownership, custody and execution avoids a common confusion. A broker can concentrate the trading and keep the assets with another custody; a self- custody portfolio can save the keys but does not provide market or banking. Ask who operates each stage, who responds for a unavailability and how you identify that the movement has been completed. The idea that two different services are replaced must be demonstrated with these flows, not presumed."
+          "text": "Ownership, custody and execution are separate. An exchange may handle the trade while another entity holds the assets. A self-custody wallet may manage your keys without providing an order book or a bank connection. Identify who performs each step, who is accountable if something stops working, and what evidence confirms completion. Two services are substitutes only if they can handle the steps you actually need."
         },
         {
           "type": "paragraph",
-          "text": "When comparing providers, look according to the legal ownership of the assets, the withdrawal limits, the possibility of use of the customer’s assets and the treatment provided in case of insolvency. A reservation statement, in isolation, does not answer all of these questions: see assets is not enough to know all the liabilities of the provider, its guarantees to third parties or the deadlines of return. The protections and procedures may vary according to jurisdiction and the contract."
+          "text": "When comparing custodians, look for the terms on legal ownership, withdrawal restrictions, use of customer assets and treatment in insolvency. A proof-of-reserves report cannot answer every question in isolation. Evidence of assets is not necessarily a full picture of liabilities, collateral pledged to others or when customers can recover their holdings. Protections depend on the jurisdiction and the contract."
         },
         {
           "type": "paragraph",
-          "text": "Planning also the case where the platform still shows the balance but blocks the transfer for security review. An alternative is only useful if it is already accessible and there is moving balance in it; having registered elsewhere does not transfer the asset caught in the first. Save the record of date, amount, fees and identificator of each transaction, without saving passwords or recovery phrases in this inventory. Check in advance which support contacts are legitimate."
+          "text": "Plan for the possibility that the venue still shows your balance while blocking transfers for a security review. A backup venue helps only if you can access it and already have funds you can move there; opening another account does not release assets held at the first one. Keep a record of the date, amount, fees and transaction identifier without storing passwords or recovery phrases in that record. Verify official support contacts in advance. A practical rehearsal is to walk through the route from holding Bitcoin to spending the proceeds. Identify the step that needs the exchange, the step that needs the network and the step that needs a bank. Write down what would show that each step had completed. A sale confirmation, a network confirmation and a bank credit are different records."
         },
         {
           "type": "heading",
@@ -209,7 +209,7 @@
         },
         {
           "type": "paragraph",
-          "text": "In a hypothetical wallet of R$100,000, with R$5,000 in Bitcoin, a 40% drop in that position removes R$2,000, or 2% of the initial total, if the rest remains stable. If the other R$95,000 also fall 10%, the joint loss goes to R$11,500. Compare combined scenarios: correlations change, and the currency effect can also change the return measured in real. The example is not a price projection or a allocation suggestion."
+          "text": "In a hypothetical R$100,000 portfolio with R$5,000 in Bitcoin, a 40% drop in Bitcoin removes R$2,000, or 2% of the starting portfolio, if everything else is unchanged. If the remaining R$95,000 also declines by 10%, the combined loss is R$11,500. Test joint moves rather than assuming stable correlations. Currency movements may also change the return measured in reais. This is a stress-test example, not a forecast or an allocation recommendation."
         },
         {
           "type": "paragraph",
@@ -217,11 +217,37 @@
         },
         {
           "type": "paragraph",
-          "text": "Interest, credit conditions and appetite for risk can simultaneously affect Bitcoin, shares and exchange. If the BTC and a technology index fell in the same week, it does not reveal, by itself, the reason or proof that they will always fall together. Harpia compares different windows and checks if the relationship reappears in stressful situations. It also separates a real event from the network from a change in the trading infrastructure: both can move in the quotation, but affect the ability to hold or convert by different paths."
+          "text": "Interest rates, credit conditions and risk appetite can affect Bitcoin, equities and exchange rates at the same time. If Bitcoin and a technology index fall in the same week, that does not establish a common cause or tell you that they will always move together. The Harpia approach compares different time windows, including stress periods. It also distinguishes a change to the Bitcoin network from a disruption at a trading venue. Both can move prices, but only the second may directly prevent you from placing an order at that venue."
         },
         {
           "type": "paragraph",
-          "text": "Instead of choosing a size for the return promise, start with the loss that the asset can absorb. In this exercise, if the limit of loss attributed to the position is 2% of the portfolio and the shock considered is −40%, dividing 2% by 40% gives an initial weight of 5%, under the hypothesis that the rest remains stable. This result is not a guaranteed limit of loss: tariffs, worse prices, access problems and larger falls can change the end. The account serves to evaluate exposure, not to choose a percentage for other people."
+          "text": "Begin with how much the portfolio could lose in a scenario. In this exercise, if the maximum modeled contribution to loss is 2% of the portfolio and the Bitcoin shock is −40%, 2% divided by 40% implies an initial weight of 5%, assuming everything else stays flat. That is not a guaranteed loss limit: fees, poor fills, access restrictions and larger losses can change the outcome. The calculation is a way to interrogate exposure, not to choose an allocation for someone else."
+        },
+        {
+          "type": "table",
+          "caption": "Illustrative portfolio check before a price drop",
+          "headers": [
+            "What changes",
+            "What to calculate",
+            "What the result tells you"
+          ],
+          "rows": [
+            [
+              "Bitcoin falls; the other holdings are flat",
+              "Bitcoin’s starting weight × its percentage price change",
+              "The position’s direct contribution to the portfolio move"
+            ],
+            [
+              "Bitcoin falls and other holdings fall too",
+              "Add each holding’s weighted move",
+              "The total loss can exceed the Bitcoin-only estimate"
+            ],
+            [
+              "A large sale moves through the order book",
+              "Compare average execution with the reference quote",
+              "The effective exit can differ from the mark on screen"
+            ]
+          ]
         },
         {
           "type": "heading",
@@ -231,15 +257,15 @@
         },
         {
           "type": "paragraph",
-          "text": "Buying Bitcoin at the sight, using a stock marketed product that follows the price and trading a derivative are different ways to get exposure. The first case requires to decide who controls the keys and where to go in cash. A listed product can transfer the custody to a professional structure but adds administrative rate, trading rules and possible differences between the price of the product and the value of the asset. The liquidity of the product also depends on your own market and time, not only on the Bitcoin trading."
+          "text": "Buying spot Bitcoin, using an exchange-traded product that tracks Bitcoin, and trading a derivative are different forms of exposure. Spot ownership means deciding who controls the keys and how you will convert your holding into cash. An exchange-traded product generally places custody within the fund or issuer structure but introduces fees, trading-session constraints and potential differences between the product price and the value of its holdings. Its own market depth matters; Bitcoin trading around the clock does not make the product trade around the clock."
         },
         {
           "type": "paragraph",
-          "text": "In a margin derivative, the value deposited as a guarantee is not necessarily the value exposed to the market. If a $5,000 hypothetical position uses $1,000 margin, a 10% fall generates a loss of $500, equivalent to half of the initial margin, before costs. The contract may require more guarantees or close the position before the investor can act. Check whether the instrument has a output, periodic funding payments or liquidation mechanisms: they are not points equivalent to the simple purchase of the asset."
+          "text": "The margin posted as collateral for a derivative is not the same as its market exposure. In a hypothetical $5,000 long position backed by $1,000 of initial margin, a 10% decline would be a $500 loss before costs, equal to half the initial margin, assuming the position tracks the move linearly. The contract can require more collateral or close the position before the investor can act. Check expiry, funding payments and liquidation rules rather than treating the derivative like a spot purchase."
         },
         {
           "type": "paragraph",
-          "text": "Think of a simple personal comparison table: direct asset or vehicle, time and output destination, who holds, permanent costs, liquidation risk and available documentation. If a price difference cannot be explained by the book, check if you have compared the same asset, currency, time and modality. A contract with expiry, a product listed and the BTC at the sight may present different prices without one of them being necessarily wrong."
+          "text": "Make a comparison table with the form of exposure, who has custody, recurring costs, liquidation risk, exit route, time until cash is usable and the documents you can verify. If two quotes differ, check that you are comparing the same asset, currency, time and product. A contract with an expiry, an exchange-traded product and spot Bitcoin can all show different prices without any of the quotes being wrong."
         },
         {
           "type": "heading",
@@ -251,35 +277,35 @@
           "type": "list",
           "ordered": true,
           "items": [
-            "Formig: Identify if any nearby account depends on that money, and separate the emergency investment reserve subject to oscillations.",
-            "Wolf: Simulate the output with the real size of the position and note average price, rates and the worst deviation you can tolerate.",
-            "Harpia: map platform dependencies, custody, exchange and withdrawal time; review the plan when one of them changes."
+            "Formiga: Identify which upcoming bills depend on this money. Keep an emergency fund separate from holdings with volatile prices.",
+            "Lobo: Estimate an exit for the actual size of your position. Record the average fill, fees and how much deviation you can tolerate.",
+            "Harpia: Map the dependencies linking the venue, custodian, currency conversion and withdrawal. Review the plan when one changes."
           ]
         },
         {
           "type": "paragraph",
-          "text": "When you close the transaction, record the difference between the reference price, the average price executed and the net value available for use. If you miss a part, find out if you were pending in the book, in transit on the network or retained in the bank output. Compare the calculated loss in the portfolio test with the impact that actually occurred and note what chances failed. This gives the next decision a better measure than “successed or fell”: shows in which stage you managed or didn’t turn the position into cash."
+          "text": "After a sale, compare the reference price, the average fill and the net amount you can actually use. If part of the money is missing, distinguish an unfilled order from a transfer still on the network or a withdrawal still with the bank or venue. Compare the result with your stress test and note which assumption failed. That tells you more than tracking whether the quoted price rose or fell. When a transfer is delayed, first identify the stage rather than submitting a second withdrawal. The venue’s withdrawal status, the network transaction record and the destination’s deposit history answer different questions. Save the references in one place so you can compare them before taking another action."
         }
       ],
       "sources": [
         {
-          "label": "Investor.gov (SEC): the foundations of the custody of cryptocurrencies",
+          "label": "Investor.gov (SEC): Crypto asset custody basics for retail investors",
           "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/crypto-asset-custody-basics-retail-investors-investor-bulletin-0"
         },
         {
-          "label": "Coinbase: the order book",
+          "label": "Coinbase: What is an order book?",
           "url": "https://www.coinbase.com/en-br/learn/advanced-trading/what-is-an-order-book"
         },
         {
-          "label": "Coinbase: Difference Between Expected Price and Execution Price",
+          "label": "Coinbase: Slippage",
           "url": "https://help.coinbase.com/en/coinbase/trading-and-funding/advanced-trade/slippage"
         },
         {
-          "label": "Investor.gov (SEC): products traded on stock exhibition with Bitcoin and Ether",
+          "label": "Investor.gov (SEC): Spot Bitcoin and Ether exchange-traded products",
           "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/ETPBulletinSeptember2024"
         },
         {
-          "label": "Coinbase: Differences between market orders, limited and stop limited",
+          "label": "Coinbase: Market, limit and stop-limit orders",
           "url": "https://www.coinbase.com/en-br/learn/advanced-trading/order-types"
         }
       ],
@@ -324,14 +350,14 @@
       "datePublished": "2026-02-26",
       "dateModified": "2026-12-08",
       "image": "/banners/artes/formiga-harpia-v2.webp",
-      "imageAlt": "Formiga notes your accounts in front of currency batteries",
-      "imageCaption": "The cycle comes to the daily by the expenses, income and credit costs.",
+      "imageAlt": "Formiga notes household expenses beside stacks of coins",
+      "imageCaption": "Economic cycles reach households through prices, income and the cost of borrowing.",
       "tags": [
-        "Cycles",
+        "Economic cycles",
         "Liquidity",
-        "Risk Management",
-        "by Macro",
-        "Heritage"
+        "Risk management",
+        "Macroeconomics",
+        "Wealth"
       ],
       "relatedPosts": [
         "dolar-juros-e-mercado-global",
@@ -340,7 +366,7 @@
       ],
       "seoTitle": "Why retail investors need to understand economic cycles | Varejo Investidor",
       "seoDescription": "Learn to distinguish the phases of an economic cycle and test how a household budget holds up if income falls.",
-      "introduction": "A economy can continue to grow as long as credit is tight and families already feel the budget shrinking. Recognizing these differences helps the investor to test their security margin before the scenario changes. The goal is not to guess the next quarter: it is to understand what can reach income, debt and portfolio at the same time.",
+      "introduction": "The economy can still be growing while credit tightens and households feel their budgets shrink. Economic activity, inflation and financing costs do not always move together. Knowing which one changed helps you identify what could affect your income, debt and portfolio at the same time. Rather than predicting the next quarter, use the cycle to test how much room you have to respond.",
       "blocks": [
         {
           "type": "heading",
@@ -350,17 +376,17 @@
         },
         {
           "type": "paragraph",
-          "text": "In expansion, production and demand grow. In slowdown, the economy can still grow, but at a lower pace. In contraction, the activity level falls in the observed cuts. In recovery, the activity again advances from a low point, without necessarily recovering the previous level. For example, passing from 100 to 103 and then to 104 is slowing, not sliding."
+          "text": "During an expansion, production and demand grow. In a slowdown, activity can still rise, but more slowly. During a contraction, activity falls over the period you are measuring. In a recovery, it starts growing from a low point without necessarily returning to its previous peak. An index that moves from 100 to 103 and then to 104 is slowing, not falling. Start by distinguishing changes in the level from changes in the growth rate."
         },
         {
           "type": "paragraph",
-          "text": "The phases do not come together to all sectors or countries. an exporter can get breath with external demand while funding-dependent stores suffer with expensive credit. It is the concrete exposure of the business that connects the macroeconomic data to the result."
+          "text": "Sectors and countries do not move through the cycle together. Exporters can benefit from stronger demand abroad while stores that depend on customer financing struggle with expensive credit. The connection between economic data and company results depends on where a business earns its revenue, what its customers can afford and how it finances its costs."
         },
         {
           "type": "figure",
           "src": "/markets/card-art/acoes/04.webp",
-          "alt": "Forming in front of frameworks that represent different activities and sectors of the economy",
-          "caption": "Look what moves the income of each sector: consumption, credit and external demand do not necessarily evolve together."
+          "alt": "Formiga compares panels representing different sectors of the economy",
+          "caption": "Look at what drives sector revenue: domestic spending, credit and demand abroad can move in different directions."
         },
         {
           "type": "heading",
@@ -370,15 +396,15 @@
         },
         {
           "type": "paragraph",
-          "text": "The activity measures what people and companies produce and buy. Credit responds both to the willingness to borrow as well as to the desire to take the loaned money. As the price of an asset reflects expectations on future results, the cost of waiting for them and the reward required to take risk. Therefore, the stock exchange can react before production, and credit can remain expensive even when a sector begins to recover."
+          "text": "Activity measures what households and businesses produce and buy. Credit depends on both borrowers' willingness to borrow and lenders' willingness to lend. Asset prices reflect expectations for future results, the cost of waiting for those results and the compensation investors require for bearing risk. Stocks can therefore react before production changes, while credit can remain expensive in a sector that is already recovering."
         },
         {
           "type": "paragraph",
-          "text": "Think of a company that sells parceled households. The central bank can reduce the basic rate, but the bank can keep the cost to the consumer high if the inadimplency increases. The company can sell little in the present as its shares rise because the market expected a quarter even worse. Buying more households, expanding credit and reviewing the price of a shares are decisions of different agents, with different deadlines and information."
+          "text": "Think about a retailer that sells appliances in installments. The central bank can lower its policy rate, but lenders may keep financing expensive if more borrowers miss payments. The retailer can report weak sales while its shares rise because investors expected an even worse quarter. Buying appliances, extending credit and pricing the retailer's shares are decisions made by different people with different information and time horizons."
         },
         {
           "type": "paragraph",
-          "text": "Comparison between countries also requires care. One country may be growing again after a contraction while another slows down from a high level of production. A currency or a action can respond to the difference between the observed situation and the expected situation, and not to the phase label. Before calling a movement of «global», specify the economy, the sector, the period and the indicator used."
+          "text": "One country may be growing again after a contraction while another slows down from a much higher level of output. A currency or a stock can react to a surprise relative to expectations rather than to the name of the phase. Before calling a move global, specify the country or region, the sector, the time period and the indicator. If different series disagree, state which one speaks most directly to the question you are answering."
         },
         {
           "type": "heading",
@@ -388,33 +414,33 @@
         },
         {
           "type": "table",
-          "caption": "Three Signs to Compare Through Different Disclosures",
+          "caption": "Three signals to compare across releases",
           "headers": [
             "Signal",
-            "Where to observe",
-            "Be careful with interpretation"
+            "Where to look",
+            "What to check"
           ],
           "rows": [
             [
               "Activity",
               "Real GDP, production and employment",
-              "Compare equivalent periods; a disclosure can be revised."
+              "Compare equivalent periods and note revisions."
             ],
             [
               "Inflation",
-              "IPCA and its components",
-              "A fall in inflation does not mean that prices have fallen."
+              "IPCA, Brazil’s consumer price index, and its components",
+              "Slower inflation does not mean the price level fell."
             ],
             [
-              "credit",
-              "Taxes to the recipient, concessions and inadimplency",
-              "The basic rate is not the final rate of the loan."
+              "Credit",
+              "Borrower rates, new lending and delinquencies",
+              "The policy rate is not the final loan rate."
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "The IBGE gathers Brazilian indicators; the Central Bank describes how interest, credit, exchange and expectations transmit monetary policy. The OECD publishes a pre-indicator that seeks to signal turn points in relation to the trend; it does not inform the size of the next move."
+          "text": "IBGE publishes Brazil's economic indicators. The Central Bank of Brazil describes how changes in monetary policy reach the economy through interest rates, credit, the exchange rate and expectations. The OECD's Composite Leading Indicator is designed to signal potential turning points relative to trend. It is not a forecast of the size of the next move."
         },
         {
           "type": "heading",
@@ -424,19 +450,19 @@
         },
         {
           "type": "paragraph",
-          "text": "The quarterly comparison with seasonal adjustment helps to observe the latest movement without confusing it with recurring patterns, such as holidays or holidays. The comparison with the same quarter of the previous year responds to another question: how much has changed from a similar point of the calendar. The accumulated in four quarters already softenes short movements, but can react slowly to a turn."
+          "text": "A seasonally adjusted comparison with the previous quarter helps you see recent changes without confusing them with recurring patterns such as holidays. Comparing the same quarter a year earlier answers a different question: how much changed from a comparable point in the calendar? A rolling four-quarter measure smooths short swings but may take longer to register a turning point. Use the comparison that matches your time horizon."
         },
         {
           "type": "paragraph",
-          "text": "A simplified example: if an adjusted indicator was 100 a year ago, 104 in the previous quarter and now in 103, the same disclosure shows 3% high in twelve months and approximately 1% falling compared to the previous quarter. The numbers do not contradict; the comparison window is different. If the series is nominal, part of the variation can still come from prices, not from greater production or greater purchasing power."
+          "text": "Suppose a seasonally adjusted index was 100 a year ago, 104 last quarter and 103 today. The same release can show growth of 3% over twelve months and a decline of about 1% from the previous quarter. The figures do not contradict each other: the windows differ. A nominal series also includes changes in prices, so it does not necessarily show that people produced more or gained purchasing power."
         },
         {
           "type": "paragraph",
-          "text": "Keep the version released on the date you made the decision. Initial estimates incorporate information still incomplete; reviews can change the intensity or even the sign of a rate. When analyzing an old decision, compare what was known that day with the data revised later. A strategy that only seems to work when you receive, in the past, the review that would arrive months later has not been actually tested in conditions of use."
+          "text": "Keep the release that was available when you made a decision. Initial estimates use incomplete information; later revisions can change the size of a move or even turn reported growth into a decline. Evaluate old decisions with the data that existed at the time before looking at the revisions. A decision rule that only works using revisions released months later has not passed a real-time test."
         },
         {
           "type": "paragraph",
-          "text": "In employment, compare the unemployment rate with the participation in the labour force and with the real income. A lower rate can come from hiring or from fewer people seeking work, and these stories have different implications. It is also worth crossing sales volume with the industry inflation: billing more in current currency is not the same as having sold more units."
+          "text": "Read the unemployment rate alongside labor-force participation and real earnings. The unemployment rate can fall because employers hired more people, or because fewer people are actively looking for work. Those explanations matter differently to a household. In retail, compare the value of sales with their volume and the prices of what is sold. Invoicing more in current currency is not the same as selling more units."
         },
         {
           "type": "heading",
@@ -446,15 +472,15 @@
         },
         {
           "type": "paragraph",
-          "text": "In a demand shock, families or companies go to spend less, and production can lose strength. In an supply shock, the restriction arises in the ability to produce or deliver: more expensive energy, a smaller harvest or a logistical route interrupted can raise costs even with weak activity. Since a financial stress can create difficulty to renew debt and maintain turn capital before the problem appears in the final demand."
+          "text": "In a demand shock, households or businesses spend less and output can weaken. A supply shock makes goods harder or more expensive to produce or deliver: costly energy, a smaller harvest or a disrupted shipping route can push prices up even when demand is weak. Financial stress can make it hard to refinance debt or fund day-to-day operations before the impact shows up in final demand."
         },
         {
           "type": "paragraph",
-          "text": "Consider two stores with equal sales. The first purchase goods from local suppliers and receives the majority of the sales at the time; the second depends on imported input and only receives from customers after parceling. A disruption in supply or a exchange devaluation can increase the cost of the second store earlier, while a slowdown of consumption can reach both. Separating the shock channel helps to identify which box will be pressed first."
+          "text": "Consider two stores with the same sales. One buys from local suppliers and usually receives payment at the point of sale. The other uses imported inputs and collects customer payments in installments. A supply disruption or weaker local currency can raise the second store's costs before the first feels much pressure. A decline in consumer spending can hurt both. Identify the channel of the shock before deciding whose cash flow is at risk first."
         },
         {
           "type": "paragraph",
-          "text": "In the diagnosis, look for clues that weaken the dominant hypothesis. If volume sales weaken, but price pressure focuses on energy and transport, maybe the explanation is not warmed demand. If the basic rate falls, but deadlines shorten and the new credit becomes scarce, it is early to conclude that the financial conditions have improved for those who need to refinancing. Treat each hypothesis as a temporary reading, open to new data."
+          "text": "Look for evidence against your first explanation. If unit sales are falling but prices are rising mainly in energy and transport, demand may not be the main source of inflation. If the policy rate falls while new loans become harder to obtain or maturities shorten, do not assume refinancing has become easier. Treat each diagnosis as provisional and decide what new observation would persuade you to revise it."
         },
         {
           "type": "heading",
@@ -464,7 +490,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Imagine a family with R$6,000 monthly income, R$4,500 in essential expenses including shares, and R$9,000 in available reservation. If the income falls 30% and the expenses rise R$300, the income passes to R$4,200 before R$4,800 in accounts. The deficit of R$600 per month is different from losing the entire income: without any entrance, the same accounts would consume R$4,800 per month."
+          "text": "Consider a family with monthly income of R$6,000, R$4,500 in essential expenses including installment payments, and R$9,000 in accessible savings. If income falls 30% while expenses rise by R$300, R$4,200 in income must cover R$4,800 in bills. That is a monthly shortfall of R$600. A total loss of income is a different case: the same bills would use R$4,800 in savings each month."
         },
         {
           "type": "scene",
@@ -532,7 +558,7 @@
           "type": "persona",
           "persona": "formiga",
           "title": "Formiga",
-          "text": "Note essential expenses and parcels, then simulate a partial loss and a total income loss. Compare the two deficits with the cash reserve that you can save within the necessary time."
+          "text": "Write down essential bills and installment payments. Test both a partial and a complete loss of income. Compare the monthly shortfalls with the savings you can actually access before the payments fall due."
         },
         {
           "type": "heading",
@@ -542,15 +568,41 @@
         },
         {
           "type": "paragraph",
-          "text": "A reservation should not be assessed only by the balance displayed in the application. Rescue time, liquidation time, possible price losses and availability in unusual days affect how much it reaches the account, and when. Separate this information from the value of the asset: an asset can maintain a significant part of the net asset and yet not pay accounts with expenditure tomorrow."
+          "text": "Do not judge an emergency fund by the balance on an app alone. Redemption deadlines, settlement times, potential losses on sale and access on weekends or holidays can change how much reaches your account and when. An asset can represent a meaningful share of net worth and still be unsuitable for a bill due tomorrow. Match available cash and realistic settlement dates to the dates of the obligations."
         },
         {
           "type": "paragraph",
-          "text": "Map the debt by the expiry date and by the contracted rate. In a pre-fixed contract, the already defined share does not automatically increase when market interests rise, although a renewal may cost more. In an indexed or variable rate contract, the effect depends on the index, the form of re-adjustment and the date planned in the contract. Before estimating the impact, identify the rule instead of applying the variation of the basic rate to the whole share."
+          "text": "List each debt by due date and rate type. Market rates do not automatically change the scheduled payment on an existing fixed-rate loan, though refinancing might cost more. For variable-rate or indexed debt, check the benchmark, adjustment formula and reset date in the contract. Do not apply the change in the central bank's policy rate directly to the whole payment."
         },
         {
           "type": "paragraph",
-          "text": "The above cash test presupposes constant expenses after the shock and reserves without income or new contributions. In practice, re-ajustments, possible expenses and irregular revenue change the trajectory. To measure the difference, apply a fictitious single expenses of R$ 2,400 to the reserves of R$ 9,000: exceeds R$ 6,600, which sustain 11 months of deficit of R$ 600, against 15 before the expenses. Simulating the calendar month-moon reveals why two budgets with the same annual average can have different risks."
+          "text": "The cash-flow example holds expenses fixed after the shock and assumes no interest or new contributions. In real life, irregular income, price increases and one-off bills can change the path. A hypothetical R$2,400 expense reduces R$9,000 of savings to R$6,600. At a monthly deficit of R$600, that means 11 months of coverage instead of 15. A month-by-month schedule makes visible what an annual average conceals: the timing of the first cash shortage."
+        },
+        {
+          "type": "table",
+          "caption": "An illustrative household cash-flow stress test",
+          "headers": [
+            "Change",
+            "What to compare",
+            "Decision it helps you make"
+          ],
+          "rows": [
+            [
+              "Lower or delayed income",
+              "Cash available before fixed bills fall due",
+              "Which gap has to be covered first"
+            ],
+            [
+              "Debt reprices",
+              "Old and new instalments, plus fees",
+              "Whether the monthly payment still fits"
+            ],
+            [
+              "A reserve would need to be used",
+              "Amount accessible today versus money tied up",
+              "How long the household can cover essentials"
+            ]
+          ]
         },
         {
           "type": "heading",
@@ -560,15 +612,15 @@
         },
         {
           "type": "paragraph",
-          "text": "A business can keep sales despite the slowdown and still lose margin. Imagine a company with monthly sales of R$100,000, variable costs of R$60,000 and fixed operating costs of R$30,000. R$10,000 remains before interest and taxes. If sales fall 10% and variable costs remain 60% of the income, the result falls to R$6,000: a 40% reduction because the fixed expenses did not accompany sales."
+          "text": "A company can post only a modest decline in sales and still lose a large share of operating profit. Suppose monthly sales are R$100,000, variable costs are R$60,000 and fixed operating costs are R$30,000. Profit before interest and taxes is R$10,000. If sales fall 10% and variable costs remain 60% of revenue, operating profit drops to R$6,000. That is a 40% decline because fixed costs did not fall with sales."
         },
         {
           "type": "paragraph",
-          "text": "Cash flow can tell a still different story. the stock purchased before the fall in sales takes money; customers who pay later extend the receipt period. Thus, a business can record accountable profits and face cash shortage. To know if the pressure is passive or structural, observe stocks, deadlines with customers and suppliers, short-term debt and the ability to repay costs without losing volume."
+          "text": "Cash can tell a different story from profit. Inventory bought before demand weakened ties up money; customers who pay later stretch the time until cash comes in. A company can therefore report an accounting profit while struggling to meet a payment. To distinguish a temporary squeeze from a persistent problem, look at inventory, customer and supplier payment terms, short-term debt and whether the company can pass on costs without losing customers."
         },
         {
           "type": "paragraph",
-          "text": "The sensitivity depends on the business structure. recurrent revenue does not guarantee protection; customers can cancel or re-deal. index-rejusted prices can protect the nominal income, but not necessarily the margin if wages, energy or financial expenses rise faster. Two companies in the same sector can react opposite because they have different contracts, debts and markets."
+          "text": "Recurring revenue is not immunity: customers can cancel or renegotiate. Prices indexed to inflation can support nominal sales without preserving margins if wages, energy costs or financing expenses rise faster. These differences explain why two companies in the same sector can respond in opposite ways to a shared shock. Compare their contracts and balance sheets before assuming one company is a proxy for another."
         },
         {
           "type": "heading",
@@ -578,19 +630,19 @@
         },
         {
           "type": "paragraph",
-          "text": "The same shock can reduce corporate revenue, press salaries and incur refinancing. To search for dependence, link the sources of income, the debt that win and portfolio risks. Wages and investments concentrated in the same sector, for example, can suffer together even when there are several assets."
+          "text": "The same shock can cut company sales, put pressure on wages and make refinancing more expensive. Connect the sources of household income, upcoming debt maturities and portfolio exposures. A person employed by a company in the same industry as several of their investments may face losses on two fronts. Several positions are not necessarily several independent sources of resilience."
         },
         {
           "type": "persona",
           "persona": "lobo",
           "title": "Lobo",
-          "text": "Write the hypothesis, the indicator that would weaken it and the date of the next review. A isolated data can change the interpretation without justifying an immediate change in the portfolio."
+          "text": "Write down the hypothesis, what would weaken it and when you will review it. A single release can change your interpretation without justifying an immediate change to the portfolio."
         },
         {
           "type": "persona",
           "persona": "harpia",
           "title": "Harpia",
-          "text": "Compare where income, companies and investments depend on the same economy or currency. Separate reserve resources for commitments close to those that can cross a bad cycle without forced sale."
+          "text": "Compare how income, businesses and investments depend on the same economy or currency. Separate money needed for near-term obligations from assets that can ride out a downturn without a forced sale."
         },
         {
           "type": "heading",
@@ -600,47 +652,47 @@
         },
         {
           "type": "paragraph",
-          "text": "Start with a phrase that can be revised: “Sales lost pace because the consumer credit became more restricted.” Note the period and the cuts. Then, separate what would confirm it from what would weaken it: less concessions and less sales of funded goods would strengthen the reading; new credit in expansion and weak sales concentrated on items in sight would require another explanation."
+          "text": "Start with a claim you can test: “Retail sales slowed because consumer credit tightened.” Record the period and the segments you examined. Then list what would support the claim and what would weaken it. Fewer new loans and weaker sales of financed goods would support your reading; more new credit and weakness concentrated in goods normally bought outright would push you to look elsewhere."
         },
         {
           "type": "paragraph",
-          "text": "Then turn the hypothesis into a question about your own box. What income would crush first? When you win the nearest bond? Some asset would need to be sold in that week? Choose a few variables that really change the answer. When the new data arrives, record the fact, the inference and the decision in different fields: an interpretation can change without which deadline, reservation or exposure need to change on the same day."
+          "text": "Turn that hypothesis into a question about your own cash flow. Which part of your income would come under pressure first? When is the next payment due? Would you need to sell anything that week? Track the few variables that affect your answer. When new data arrives, keep the observation, the interpretation and the decision separate. A new interpretation does not always require a same-day change to your reserve or exposures."
         },
         {
           "type": "paragraph",
-          "text": "Analysis the portfolio for what your positions do together. Income, real estate and stock may seem three security sources, although they depend on the same city, the same sector or the same financing cost. Diversifying can reduce some dependence, but does not eliminate losses, costs or risks of currency and liquidity. The useful question is what commitments would continue to be covered if two sources fail together, not what asset usually rises in past photos."
+          "text": "Review the portfolio as a whole. Income, property and equities may look like three separate sources of security while depending on the same city, industry or cost of financing. Diversification can reduce a shared dependency, but it cannot remove losses, costs, exchange-rate risk or liquidity risk. Ask which commitments you would still be able to meet if two income sources weakened together."
         },
         {
           "type": "paragraph",
-          "text": "Apply the same process at the right time. A promotion, a easier credit or months of valuation may seem permanent, but the extra income can be variable and the contractual debt usually continues after the change of scenario. Reavalie what the share is committed today and what margin would be left if the income fell. It is easier to review the plan when there are still options than when the next account date already determines the decision."
+          "text": "Run the same exercise in good times. A promotion, easier credit or several months of gains can feel permanent, but variable income may disappear while contractual repayments continue. Review how much of your income already goes to fixed obligations and how much would remain if earnings fell. The right time to make adjustments is when you still have options, not when the next payment sets the deadline for you. At the next review, compare the actual budget with the stress test. If the first gap came from the date of a payment rather than an annual income shortfall, fix the timing mismatch first. If several sources weakened together, revisit the shared exposure instead of treating each loss as a separate surprise."
         }
       ],
       "sources": [
         {
-          "label": "IBGE: Panel of Indicators",
+          "label": "IBGE: Economic indicators",
           "url": "https://www.ibge.gov.br/indicadores.html"
         },
         {
-          "label": "Central Bank of Brazil: the monetary policy transition",
+          "label": "Central Bank of Brazil: Monetary policy transmission",
           "url": "https://www.bcb.gov.br/controleinflacao/transmissaopoliticamonetaria"
         },
         {
-          "label": "OECD: Composite Preview Indicator",
+          "label": "OECD: Composite Leading Indicator",
           "url": "https://www.oecd.org/en/data/indicators/composite-leading-indicator-cli.html"
         }
       ],
       "faq": [
         {
-          "question": "Is slowdown a recession?",
-          "answer": "A recession involves a wider decline in activity, observed in more than one indicator; its date depends on the methodology."
+          "question": "Is a slowdown the same as a recession?",
+          "answer": "No. Growth can slow while activity still increases. Recession generally involves a broader decline across several indicators; the timing depends on the methodology."
         },
         {
-          "question": "Is a reduction in interest confirming recovery?",
-          "answer": "No. Reduction can occur in response to the weakness of the economy. See how credit, activity, employment and inflation behave later."
+          "question": "Does a cut in interest rates confirm a recovery?",
+          "answer": "No. A central bank may cut rates in response to weakness. Watch how credit, activity, jobs and inflation behave afterward."
         },
         {
-          "question": "Can I use the same month of reserve of the example?",
-          "answer": "The numbers only show how to calculate the duration in different scenarios. The need depends on the stability of income, expenses and rescue deadlines."
+          "question": "Should I keep the same number of months in savings as the example?",
+          "answer": "The example shows how to calculate coverage, not how much to keep. Your needs depend on income stability, expenses, obligations and how soon you can access the money."
         }
       ]
     },
