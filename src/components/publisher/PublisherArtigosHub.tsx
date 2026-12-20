@@ -50,6 +50,7 @@ export function PublisherArtigosHub({
   notice?: PublisherCatalogNoticeState;
   portal?: {
     videos: PortalVideo[];
+    gallery?: PortalVideo[];
     banner: PortalBanner | null;
     bannerOff?: boolean;
     blocks: PortalBlock[];
@@ -141,7 +142,7 @@ export function PublisherArtigosHub({
         </section>
         ) : null}
 
-        {show("videos") ? <div style={{ order: blocks.indexOf("videos") }}><FeaturedVideos language={language} videos={portal?.videos ?? []} /></div> : null}
+        {show("videos") ? <div style={{ order: blocks.indexOf("videos") }}><FeaturedVideos language={language} videos={portal?.videos ?? []} gallery={portal?.gallery ?? []} /></div> : null}
         {show("banner") && !portal?.bannerOff ? (
           <div style={{ order: blocks.indexOf("banner") }}>
             <LoboPortalBanner language={language} banner={portal?.banner ?? null} href={portal?.banner ? null : portal?.loboHref ?? null} />
