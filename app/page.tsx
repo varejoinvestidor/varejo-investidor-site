@@ -33,6 +33,7 @@ import { getSharedNavigationCopy, researchNavLabel } from "../src/i18n/sharedNav
 import { getPublisherHubPath } from "../src/publisher/public/paths";
 import { nativeHomePacks } from "../src/data/home-rollout";
 import { WebsiteLanguageChannelLinks, websiteLanguageChannelLinks } from "../src/components/WebsiteLanguageChannelLinks";
+import { homeHeadline } from "../src/i18n/homeHeadline";
 import LocalizedLaunchHome from "../src/components/LocalizedLaunchHome";
 
 type HomeLiteLocaleCopy = {
@@ -1778,7 +1779,7 @@ export default function Home() {
 
           <motion.div className="order-1 lg:order-1" initial="hidden" animate="visible" transition={{ staggerChildren: 0.08 }}>
             <motion.h1 variants={fadeUp} className="hero-headline max-w-5xl text-balance font-serif text-[clamp(1.875rem,7.8vw,2.375rem)] leading-[1.05] tracking-[-0.03em] text-ink md:text-[4.55rem] md:leading-[1.04] md:tracking-[-0.045em] xl:text-[5.4rem]">
-              {locale === "pt" ? "Invista e construa patrimônio global." : copy.hero.title}
+              {homeHeadline[isSupportedLocale(locale) ? locale : "en"]}
             </motion.h1>
             <motion.p variants={fadeUp} className="mt-7 max-w-2xl text-lg font-light leading-9 text-ink/[0.7] md:text-xl">
               {homeNative?.homeHeroSubtext ?? getHomeHeroSubtext(locale)}

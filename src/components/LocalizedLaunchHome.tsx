@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { WebsiteLanguageChannelLinks } from "./WebsiteLanguageChannelLinks";
+import { homeHeadline } from "../i18n/homeHeadline";
 import type { LimitedWebsiteLocale } from "../i18n/locales";
 import { getPublisherHubPath } from "../publisher/public/paths";
 import { SiteChrome, SupportFooter, useSiteLocale } from "./SiteSections";
@@ -32,7 +33,7 @@ export default function LocalizedLaunchHome({ launchLocale }: { launchLocale: Li
       <main className="page-content px-5 pb-20 pt-36 md:px-8">
         <section className="mx-auto max-w-4xl">
           <p className="text-sm font-bold">Varejo Investidor</p>
-          <h1 className="mt-4 font-serif text-4xl md:text-6xl">{copy.title}</h1>
+          <h1 className="mt-4 font-serif text-4xl md:text-6xl">{homeHeadline[launchLocale]}</h1>
           <p className="mt-5 max-w-2xl text-lg">{copy.description}</p>
           <p className="mt-4 max-w-2xl text-sm">{copy.notice}</p>
           <div className="mt-8 flex flex-wrap gap-4">
