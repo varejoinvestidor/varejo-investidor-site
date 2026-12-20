@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { portalCopy } from "./copy";
 import { resolvePlayback, type PortalVideo } from "./playback";
 
@@ -76,6 +76,7 @@ const moreVideos: Record<string, string> = {"pt":"Mais vídeos","en":"More video
 
 export function FeaturedVideos({ language, videos, gallery = [] }: { language: string; videos: PortalVideo[]; gallery?: PortalVideo[] }) {
   const copy = portalCopy(language);
+  const galleryHeadingId = useId();
   const horizontal = videos.find((video) => video.format === "horizontal");
   const vertical = videos.find((video) => video.format === "vertical");
   if (!horizontal && !vertical && !gallery.length) return null;
@@ -90,8 +91,8 @@ export function FeaturedVideos({ language, videos, gallery = [] }: { language: s
           {vertical ? <Card video={vertical} language={language} /> : null}
         </div>
         </> : null}
-        {gallery.length ? <section className={horizontal || vertical ? "mt-12" : ""} aria-labelledby="portal-more-videos">
-          <h2 id="portal-more-videos" className="font-serif text-3xl text-white">{moreVideos[language] ?? moreVideos.en}</h2>
+        {gallery.length ? <section className={horizontal || vertical ? "mt-12" : ""} aria-labelledby={galleryHeadingId}>
+          <h2 id={galleryHeadingId} className="font-serif text-3xl text-white">{moreVideos[language] ?? moreVideos.en}</h2>
           <div className="mt-6 grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {gallery.map((video) => <Card key={video.id} video={video} language={language} wide gallery />)}
           </div>
