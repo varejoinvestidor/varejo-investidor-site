@@ -119,6 +119,7 @@ export async function PublisherArticlesHubPage({
         notice={notice}
         portal={{
           videos: visibleVideos,
+          gallery: surface?.gallery ?? [],
           banner: surface?.banner ?? null,
           bannerOff: !surface || surface.bannerOff,
           blocks: surface?.blocks ?? [],

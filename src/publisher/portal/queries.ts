@@ -4,6 +4,7 @@ import { whatsappChannels, siteLocaleToWhatsAppLocale } from "../../data/whatsap
 import { createPublisherServiceClient } from "../supabase/service";
 import { DEFAULT_PORTAL_BLOCKS, type PortalBlock } from "./copy";
 import type { PortalVideo } from "./playback";
+import { galleryVideos, type GalleryCandidate } from "./gallery";
 
 export type PortalBanner = {
   id: string;
@@ -44,7 +45,11 @@ type WindowedVideo = PortalVideo & { starts_at?: string | null; ends_at?: string
 const readPortalSurface = unstable_cache(async (language: string) => {
   const client = createPublisherServiceClient({ fetch: publicSourceFetch });
   if (!client) throw new Error("Publisher portal source unavailable");
-  const [videosRes, bannersRes, settingsRes] = await Promise.all([
+  const queryGallery = (format: "horizontal" | "vertical") => client.from("article_featured_videos")
+    .select("id, language, format, platform, source_url, title, description, category, duration_label, published_on, status, pinned, show_in_gallery, starts_at, ends_at")
+    .eq("language", language).eq("format", format).eq("status", "published").eq("pinned", false).eq("show_in_gallery", true).eq("platform", "youtube")
+    .order("published_on", { ascending: false, nullsFirst: false }).order("id").limit(16);
+  const [videosRes, bannersRes, settingsRes, horizontalGallery, verticalGallery] = await Promise.all([
     client
       .from("article_featured_videos")
       .select("id, language, format, platform, source_url, embed_url, title, description, thumbnail_url, category, duration_label, published_on, status, pinned, starts_at, ends_at")
@@ -53,19 +58,21 @@ const readPortalSurface = unstable_cache(async (language: string) => {
       .eq("pinned", true),
     client.from("article_portal_banners").select("id, language, title, subtitle, extra, cta, href, image_desktop, image_mobile, background, open_new_tab, character_image, status, starts_at, ends_at").eq("language", language).eq("position", "lobo"),
     client.from("article_page_settings").select("blocks, status").eq("language", language).maybeSingle(),
+    queryGallery("horizontal"), queryGallery("vertical"),
   ]);
   if (videosRes.error || bannersRes.error || settingsRes.error) throw new Error("Publisher portal source unavailable");
   const allBanners = (bannersRes.data ?? []) as WindowedBanner[];
   const settings = settingsRes.data as { blocks?: { key: PortalBlock; enabled: boolean }[]; status?: string } | null;
   return {
     videos: (videosRes.data ?? []) as WindowedVideo[],
+    gallery: [...(horizontalGallery.data ?? []), ...(verticalGallery.data ?? [])] as GalleryCandidate[],
     banners: allBanners.filter((row) => row.status === "published"),
     hasBannerRows: allBanners.length > 0,
     blocks: settings?.status === "published" && Array.isArray(settings.blocks) && settings.blocks.length
       ? settings.blocks.filter((block) => block.enabled).map((block) => block.key)
       : [...DEFAULT_PORTAL_BLOCKS],
   };
-}, ["publisher-public-portal-v1"], { revalidate: 300, tags: [PUBLISHER_PORTAL_TAG] });
+}, ["publisher-public-portal-v2"], { revalidate: 300, tags: [PUBLISHER_PORTAL_TAG] });
 
 export async function loadPortalSurface(language: string) {
   try {
@@ -73,8 +80,10 @@ export async function loadPortalSurface(language: string) {
     // Activation/expiry must follow the clock even when the rows came from cache.
     const now = Date.now();
     const banner = surface.banners.find((row) => activeWindow(row, now)) ?? null;
+    const videos = surface.videos.filter((row) => activeWindow(row, now));
     return {
-      videos: surface.videos.filter((row) => activeWindow(row, now)),
+      videos,
+      gallery: galleryVideos(surface.gallery, videos, language, now),
       banner,
       bannerOff: !banner && surface.hasBannerRows,
       blocks: surface.blocks,
@@ -83,6 +92,7 @@ export async function loadPortalSurface(language: string) {
   } catch {
     return {
       videos: [] as PortalVideo[],
+      gallery: [] as PortalVideo[],
       banner: null as PortalBanner | null,
       bannerOff: false,
       blocks: [...DEFAULT_PORTAL_BLOCKS] as PortalBlock[],
