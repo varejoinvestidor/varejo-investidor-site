@@ -7,9 +7,9 @@ export default async function ResearchDeskPage() {
   const signals = await listRows("partnership_desk_signals");
   return (
     <div className="space-y-8">
-      <h2 className="font-serif text-3xl text-paper">Elite Research Desk</h2>
+      <h2 className="font-serif text-3xl text-paper">Research Desk · analistas e versões</h2>
       <p className="text-sm text-paper/60">
-        Cadastro inicial de 3 a 5 analistas. Estes registros não substituem o relatório de sinais já existente.
+        Cadastre analistas e registre versões de sinais do desk. O Relatório Elite é a área separada para os sinais oficiais e seus resultados.
       </p>
       <section className="admin-panel p-5">
         <ActionForm action={saveAnalyst}>

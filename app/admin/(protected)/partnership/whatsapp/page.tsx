@@ -7,9 +7,9 @@ export default async function WhatsappPage() {
   const materials = await listRows("partnership_materials");
   return (
     <div className="space-y-8">
-      <h2 className="font-serif text-3xl text-paper">WhatsApp Operations</h2>
+      <h2 className="font-serif text-3xl text-paper">Cadastro de canais e materiais</h2>
       <p className="text-sm text-paper/60">
-        Estar em um canal não atribui venda. A atribuição segue o identificador da plataforma de vendas.
+        Cadastre canais e materiais do WhatsApp. Esta área não gerencia a fila de publicação nem confirma envios. Estar em um canal não atribui venda. A atribuição segue o identificador da plataforma de vendas.
       </p>
       {channels.error ? <p className="text-sm text-fall">{channels.error}</p> : null}
       <section className="admin-panel p-5">

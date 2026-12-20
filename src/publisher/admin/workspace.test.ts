@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { areaForPath, canOpenArea, type AdminFunction } from "./access";
 import type { PublisherRole } from "../types";
-import { adminWorkspaces, missingAdminWorkspaceDestinations, workspaceActiveHref } from "./workspace";
+import { ADMIN_QUICK_TASKS, adminWorkspaces, missingAdminWorkspaceDestinations, workspaceActiveHref } from "./workspace";
 
 function urls(role: PublisherRole, view: AdminFunction | null) {
   return adminWorkspaces(role, view).flatMap(({ items }) => items.map(({ href }) => href));
@@ -46,4 +46,17 @@ test("nested detail links keep only the most specific workspace destination acti
   assert.equal(workspaceActiveHref("/admin/relatorio-elite/meses/2026-12"), "/admin/relatorio-elite");
   assert.equal(workspaceActiveHref("/admin/relatorio-elite/desempenho"), "/admin/relatorio-elite/desempenho");
   assert.equal(workspaceActiveHref("/admin/partnership/lastlink/id"), "/admin/partnership/lastlink");
+});
+
+test("WhatsApp registry has one navigation entry and is not a duplicated quick task", () => {
+  const href = "/admin/partnership/whatsapp";
+  const groups = adminWorkspaces("admin", "socio");
+  assert.deepEqual(groups.flatMap(({ items }) => items.filter((item) => item.href === href)), [
+    { href, label: "Cadastro de canais e materiais" },
+  ]);
+  assert.ok(!ADMIN_QUICK_TASKS.some((item) => item.href === href));
+  assert.equal(workspaceActiveHref(href), href);
+  const research = groups.find(({ id }) => id === "research")!;
+  assert.ok(research.items.some((item) => item.href === "/admin/relatorio-elite" && item.label === "Relatório Elite"));
+  assert.ok(research.items.some((item) => item.href === "/admin/partnership/research" && item.label.includes("analistas")));
 });
