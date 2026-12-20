@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { motion } from "framer-motion";
+import { HomeMethodology } from "../src/components/HomeMethodology";
 import { AdaptiveEditorialImage } from "../src/components/AdaptiveEditorialImage";
 import Image from "next/image";
 import { EditorialCardIllustration } from "../src/components/EditorialCardIllustration";
@@ -1368,39 +1369,6 @@ const homeAuthorityCopy: Record<string, {
   },
 };
 
-const homeEducationBaseCopy: Record<string, { eyebrow: string; title: string; text: string; cta: string }> = {
-  pt: {
-    eyebrow: "Base educacional",
-    title: "A metodologia começa na educação.",
-    text: "Formiga, Lobo e Harpia organizam a base educacional do Varejo Investidor. Essa trilha ajuda o investidor a sair do básico, entender risco, ler mercados globais e construir visão patrimonial.",
-    cta: "Conhecer Formação",
-  },
-  en: {
-    eyebrow: "Educational base",
-    title: "The methodology starts with education.",
-    text: "Formiga, Lobo, and Harpia organize Varejo Investidor's educational base, helping investors understand risk, read global markets, and build a wealth mindset.",
-    cta: "View Formation",
-  },
-  es: {
-    eyebrow: "Base educativa",
-    title: "La metodología comienza con educación.",
-    text: "Formiga, Lobo y Harpia organizan la base educativa de Varejo Investidor para ayudar al inversor a entender riesgo, mercados globales y visión patrimonial.",
-    cta: "Ver Formación",
-  },
-  hi: {
-    eyebrow: "शैक्षिक आधार",
-    title: "पद्धति शिक्षा से शुरू होती है।",
-    text: "चींटी, भेड़िया और गरुड़ शैक्षिक आधार व्यवस्थित करते हैं · जोखिम, वैश्विक बाजार और संपत्ति दृष्टि समझने में मदद करते हैं।",
-    cta: "प्रशिक्षण कार्यक्रम देखें",
-  },
-  ja: {
-    eyebrow: "教育の基盤",
-    title: "方法論は教育から始まります。",
-    text: "アリ、オオカミ、ハーピーが教育基盤を組み立て、リスク、世界市場、資産視座の理解を支えます。",
-    cta: "教育プログラムを見る",
-  },
-};
-
 const homeInstitutionsCopy: Record<
   string,
   { eyebrow: string; title: string; text: string; brazil: string; global: string }
@@ -1716,7 +1684,6 @@ export default function Home() {
     ...authorityBase,
     cards: authorityBase.cards.map((card, index) => (index === 1 ? languageAuthorityCard : card)),
   };
-  const educationBase = homeNative?.homeEducationBaseCopy ?? localizedCards?.education ?? homeEducationBaseCopy[locale] ?? homeEducationBaseCopy.en;
   const institutions = homeNative?.homeInstitutionsCopy ?? homeInstitutionsCopy[locale] ?? homeInstitutionsCopy.en;
   const finalCtas = homeNative?.homeFinalCtas ?? homeFinalCtas[locale] ?? homeFinalCtas.en;
   const account = homeNative?.homeAccountCopy ?? homeAccountCopy[locale] ?? homeAccountCopy.en;
@@ -1929,80 +1896,7 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {locale === "pt" ? (
-        <section id="formacao" className="home-levels-section px-5 py-12 md:px-8 md:py-16 lg:px-12 xl:px-16">
-          <div className="mx-auto max-w-[1280px]">
-            <p className="text-[10px] font-black uppercase tracking-[0.36em] text-gold">{educationBase.eyebrow}</p>
-            <h2 className="mt-3 font-serif text-4xl leading-[1.04] tracking-[-0.04em] md:text-5xl">{educationBase.title}</h2>
-            <p className="mt-3 max-w-3xl text-base leading-7 text-ink/[0.72]">
-              Três trilhas, 15 níveis. Da organização financeira à construção de patrimônio global.
-            </p>
-            <div className="mt-6 grid gap-4 sm:grid-cols-3">
-              {([
-                ["formiga", "Formiga", "Base financeira", "Organize o orçamento, monte uma reserva e dê os primeiros passos nos investimentos."],
-                ["lobo", "Lobo", "Mercado e carteira", "Leia o mercado, compare ativos e avalie o risco antes de posicionar a carteira."],
-                ["harpia", "Harpia", "Patrimônio global", "Entenda proteção, diversificação e estrutura patrimonial para o longo prazo."],
-              ] as const).map(([level, label, eyebrow, description], index) => (
-                <article key={level} className="level-card system-module flex flex-col overflow-hidden border border-ink/[0.12] bg-paper">
-                  <div className="overflow-hidden border-b border-ink/[0.08] bg-[#f5efe4] [html[data-site-theme=dark]_&]:bg-transparent">
-                    <AdaptiveEditorialImage
-                      src={`/formacao/${level}.webp`}
-                      alt=""
-                      width={640}
-                      height={640}
-                      sizes="(min-width: 640px) 32vw, 90vw"
-                      className="aspect-[1.6] h-auto w-full object-contain"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-4 md:p-5">
-                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-ink/[0.72]">0{index + 1} / {eyebrow}</p>
-                    <h3 className="mt-2 text-2xl font-bold text-ink">{label}</h3>
-                    <p className="mt-2 flex-1 text-sm leading-6 text-ink/[0.72]">{description}</p>
-                    <a
-                      href={localizedPage(`/nivel-${level}`)}
-                      onClick={() => trackVarejoClick(`home_profile_${level}_click`, { locale })}
-                      className="mt-1 inline-flex min-h-11 items-center text-sm font-bold text-ink underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
-                    >
-                      Explorar {label} →
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </div>
-            {educationHref ? <a href={educationHref} onClick={() => trackVarejoClick("home_education_base_click", { locale })} className="premium-button-gold vi-site-btn vi-site-btn-primary mt-5 inline-flex min-h-11 items-center border px-5 py-3 text-xs font-black uppercase tracking-[0.14em]">
-              Conhecer a Formação completa →
-            </a> : null}
-          </div>
-        </section>
-      ) : (
-      <section className="home-levels-section px-5 py-20 md:px-8 md:py-24 lg:px-12 xl:px-16">
-        <div className="mx-auto grid max-w-[1280px] gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
-          <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.55 }} className="section-team-stage relative mx-auto flex w-full max-w-[34rem] justify-center lg:max-w-none">
-            <div className="section-team-depth absolute inset-0" />
-            <Image {...INSTITUTIONAL_CHARACTER_ART.trio} alt={homeNative?.staticA11y.educationTrioAlt ?? "Personagens Formiga, Lobo e Harpia do Varejo Investidor"} sizes="(min-width: 1024px) 46vw, 92vw" className="relative z-10 block h-auto max-h-[620px] w-full object-contain" />
-          </motion.div>
-
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ duration: 0.55 }} variants={fadeUp} className="level-card system-module relative overflow-hidden p-8 shadow-fine md:p-10">
-            <div className="absolute inset-0 luxury-grid opacity-25" />
-            <div className="relative">
-              <p className="text-[10px] font-black uppercase tracking-[0.36em] text-gold">{educationBase.eyebrow}</p>
-              <h2 className="mt-4 font-serif text-4xl leading-[1.04] tracking-[-0.04em] md:text-6xl">{educationBase.title}</h2>
-              <p className="mt-5 text-base leading-8 text-ink/[0.66] md:text-lg">{educationBase.text}</p>
-              {educationHref ? <a href={educationHref} onClick={() => trackVarejoClick("home_education_base_click", { locale })} className="premium-button-gold vi-site-btn vi-site-btn-primary mt-8 inline-flex border px-7 py-4 text-xs font-black uppercase tracking-[0.16em] transition hover:-translate-y-0.5">
-                {educationBase.cta}
-              </a> : null}
-              <div className="mt-5 flex flex-wrap gap-3" data-investor-profile-links>
-                {(["formiga", "lobo", "harpia"] as const).filter((level) => localizedPage(`/nivel-${level}`)).map((level) => (
-                  <a key={level} href={localizedPage(`/nivel-${level}`)} onClick={() => trackVarejoClick(`home_profile_${level}_click`, { locale })} className="inline-flex min-h-11 items-center border border-gold/30 px-4 py-2 text-sm font-semibold capitalize text-ink transition hover:border-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
-                    {level}
-                  </a>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-      )}
+      <HomeMethodology locale={locale} />
 
       <section className="relative overflow-hidden border-y border-gold/[0.12] bg-paper px-5 py-16 md:px-8 md:py-20 lg:px-12 xl:px-16">
         <div className="absolute inset-0 terminal-grid opacity-20" />
