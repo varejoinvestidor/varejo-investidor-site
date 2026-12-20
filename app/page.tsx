@@ -1687,6 +1687,7 @@ const homeFlowCopy: Record<Locale, {
 // Matches the stable product hrefs across locale-specific copy.
 const journeyMarks: Readonly<Partial<Record<string, FinanceMark>>> = {
   formiga: "research",
+  lobo: "world",
   elite: "pips",
   select: "basket",
   private: "reserve",
@@ -1730,6 +1731,10 @@ export default function Home() {
   const formigaHref = rolloutLocale ? channelPair?.[0]?.href : getFormigaChannelUrl(locale, t.freeChannel.link);
   const loboHref = rolloutLocale ? channelPair?.[1]?.href : getLoboChannelUrl(locale);
   const loboLabel = channelPair?.[1]?.label ?? getLoboChannelButtonLabel(locale);
+  const showLoboJourney = locale === "pt" && Boolean(loboHref);
+  const journeyCards = showLoboJourney ? journey.cards.flatMap((step) => step.href === "formiga" ? [step, {
+    title: "Lobo", wealth: "Canal gratuito", goal: "Acompanhe análises selecionadas e aprenda a ler o mercado na prática.", cta: "Conhecer o Lobo", href: "lobo",
+  }] : [step]) : journey.cards;
   const formigaLanguageSuffix = !rolloutLocale && locale !== "en" && formigaHref === getFormigaChannelUrl("en", "") ? " (EN)" : "";
   const loboLanguageSuffix = !rolloutLocale && locale !== "en" && loboHref === getLoboChannelUrl("en") ? " (EN)" : "";
   const loboButtonClass =
@@ -1832,14 +1837,14 @@ export default function Home() {
             <div>
               <p className="text-xs font-black uppercase tracking-[0.34em] text-gold">{journey.eyebrow}</p>
               <h2 className="mt-4 font-serif text-4xl leading-[1.04] tracking-[-0.04em] md:text-5xl">
-                {journey.title}
+                {showLoboJourney ? "Sua jornada financeira, passo a passo" : journey.title}
               </h2>
               <p className="mt-5 text-base leading-8 text-ink/[0.68]">{journey.text}</p>
             </div>
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-              {journey.cards.map((step) => {
-                const href = step.href === "formiga" ? formigaHref : step.href === "elite" ? localizedPage("/sinais") : localizedPage(`/${step.href}`);
-                const external = step.href === "formiga";
+            <div className={`grid gap-4 md:grid-cols-2 ${showLoboJourney ? "xl:grid-cols-3" : "xl:grid-cols-4"}`}>
+              {journeyCards.map((step) => {
+                const href = step.href === "formiga" ? formigaHref : step.href === "lobo" ? loboHref : step.href === "elite" ? localizedPage("/sinais") : localizedPage(`/${step.href}`);
+                const external = step.href === "formiga" || step.href === "lobo";
                 const mark = journeyMarks[step.href];
                 return (
                 <a key={step.title} href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} onClick={href ? () => trackVarejoClick(`home_journey_${step.href}_click`, { locale }) : undefined} className="level-card group relative block overflow-hidden [overflow-wrap:anywhere] border border-gold/[0.16] bg-paper p-5 shadow-fine transition duration-300 hover:-translate-y-1 hover:border-gold/[0.48] hover:shadow-premium">

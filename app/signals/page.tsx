@@ -1559,6 +1559,19 @@ export default function SignalsPage() {
                 {ptHeroSubtitle}
               </p>
             ) : null}
+            {isPt ? (
+              <dl className="mt-5 grid gap-3 sm:grid-cols-2">
+                <div className="min-w-0 rounded-lg border border-gold/[0.25] bg-paper/[0.06] p-4">
+                  <dt className="font-semibold text-gold">Lobo gratuito</dt>
+                  <dd className="mt-1 text-sm leading-6 text-paper/80">Análises selecionadas e explicações de mercado no WhatsApp, sem assinatura.</dd>
+                </div>
+                <div className="min-w-0 rounded-lg border border-gold/[0.25] bg-paper/[0.06] p-4">
+                  <dt className="font-semibold text-gold">Sinais Elite por assinatura</dt>
+                  <dd className="mt-1 text-sm leading-6 text-paper/80">Sinais ao vivo com entrada, alvo e stop, além de aulas sobre as operações do Elite.</dd>
+                  <a href="#elite-packages" className="vi-site-btn vi-site-btn-secondary mt-3 inline-flex border px-3 py-2 text-sm font-semibold">Ver planos do Elite</a>
+                </div>
+              </dl>
+            ) : null}
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
               {(t.signalBlock.stats as string[]).filter((item) => !/[4৪][\s.,\u00a0\u202f]?[5৫][0০]{2}/.test(item)).map((item) => (
                 <div key={item} className="operational-chip border-l-2 border-rise bg-white p-4 shadow-fine">

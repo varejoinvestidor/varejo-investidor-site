@@ -6,7 +6,7 @@ import "./publisherPublicTheme.css";
 import Link from "next/link";
 import { PublisherCatalogNotice, type PublisherCatalogNoticeState } from "./PublisherCatalogNotice";
 import Image from "next/image";
-import { useMemo, useState, useCallback, useEffect } from "react";
+import { Fragment, useMemo, useState, useCallback, useEffect } from "react";
 import { motion } from "framer-motion";
 import { SiteChrome, SupportFooter, fadeUp, useSiteLocale } from "../SiteSections";
 import { isLimitedWebsiteLocale } from "../../i18n/locales";
@@ -50,6 +50,7 @@ export function PublisherArtigosHub({
   notice?: PublisherCatalogNoticeState;
   portal?: {
     videos: PortalVideo[];
+    gallery?: PortalVideo[];
     banner: PortalBanner | null;
     bannerOff?: boolean;
     blocks: PortalBlock[];
@@ -106,10 +107,26 @@ export function PublisherArtigosHub({
 
   const completeMatches = archiveMatches?.filter((match) => !category
     || (match.category && localizePublisherCategory(pageLocale, match.category).toLowerCase() === localizePublisherCategory(pageLocale, category).toLowerCase()));
-  const visiblePosts = completeMatches ? [] : filtered.slice(0, visible);
+  const gallery = portal?.gallery ?? [];
+  const articlesWithVideo = !completeMatches && !term && !category && gallery.length === 0
+    && (portal?.blocks?.length ? portal.blocks.includes("videos") : DEFAULT_PORTAL_BLOCKS.includes("videos"))
+    ? filtered.find((post) => hasArticleVideo(post.videos)) : undefined;
+  const orderedPosts = articlesWithVideo
+    ? (() => {
+        const rest = filtered.filter((post) => post.id !== articlesWithVideo.id);
+        return [...rest.slice(0, 3), articlesWithVideo, ...rest.slice(3)];
+      })()
+    : filtered;
+  const visiblePosts = completeMatches ? [] : orderedPosts.slice(0, visible);
   const dateLocale = dateLocaleForArticles(language);
-  const blocks = portal?.blocks?.length ? portal.blocks : [...DEFAULT_PORTAL_BLOCKS];
+  const configuredBlocks = portal?.blocks?.length ? portal.blocks : [...DEFAULT_PORTAL_BLOCKS];
+  const beforeVideos: PortalBlock[] = ["categories", "search"];
+  const blocks = configuredBlocks.includes("videos")
+    ? configuredBlocks.filter((block) => !beforeVideos.includes(block)).flatMap((block) => block === "videos" ? [...beforeVideos.filter((item) => configuredBlocks.includes(item)), block] : [block])
+    : configuredBlocks;
   const show = (key: PortalBlock) => blocks.includes(key);
+  const placeVideoInFeed = show("videos") && show("list") && !term && !category && visiblePosts.length > 0 && gallery.length > 0;
+  const galleryAfterIndex = Math.min(3, visiblePosts.length) - 1;
 
   return (
     <>
@@ -139,13 +156,6 @@ export function PublisherArtigosHub({
             </div>
           </motion.div>
         </section>
-        ) : null}
-
-        {show("videos") ? <div style={{ order: blocks.indexOf("videos") }}><FeaturedVideos language={language} videos={portal?.videos ?? []} /></div> : null}
-        {show("banner") && !portal?.bannerOff ? (
-          <div style={{ order: blocks.indexOf("banner") }}>
-            <LoboPortalBanner language={language} banner={portal?.banner ?? null} href={portal?.banner ? null : portal?.loboHref ?? null} />
-          </div>
         ) : null}
 
         {show("categories") ? (
@@ -204,6 +214,13 @@ export function PublisherArtigosHub({
               ) : null}
             </div>
           </section>
+        ) : null}
+
+        {show("videos") ? <div style={{ order: blocks.indexOf("videos") }}><FeaturedVideos language={language} videos={portal?.videos ?? []} gallery={show("list") ? [] : gallery} /></div> : null}
+        {show("banner") && !portal?.bannerOff ? (
+          <div style={{ order: blocks.indexOf("banner") }}>
+            <LoboPortalBanner language={language} banner={portal?.banner ?? null} href={portal?.banner ? null : portal?.loboHref ?? null} />
+          </div>
         ) : null}
 
         {show("featured") && featured ? (
@@ -272,8 +289,8 @@ export function PublisherArtigosHub({
                 const verticalCard = hasVideo && articleUsesVerticalLayout(post.videos);
                 const landscapeCard = hasVideo && !verticalCard;
                 return (
+                  <Fragment key={post.id}>
                   <Link
-                    key={post.id}
                     prefetch={false}
                     href={getPublisherArticlePath(language, post.slug)}
                     className={`insight-editorial-card group overflow-hidden border border-gold/[0.14] bg-paper/[0.02] transition hover:border-gold/35 ${
@@ -309,6 +326,12 @@ export function PublisherArtigosHub({
                       <p className="mt-3 flex-1 text-sm leading-relaxed text-paper/60 line-clamp-4">{post.excerpt}</p>
                     </div>
                   </Link>
+                  {placeVideoInFeed && index === galleryAfterIndex ? (
+                    <div className="col-span-full min-w-0" data-portal-video-in-feed>
+                      <FeaturedVideos language={language} videos={[]} gallery={gallery.slice(0, 1)} />
+                    </div>
+                  ) : null}
+                  </Fragment>
                 );
               })}
             </div>
@@ -321,6 +344,9 @@ export function PublisherArtigosHub({
               >
                 {copy.loadMore}
               </button>
+            ) : null}
+            {show("videos") && !term && !category && gallery.length > (placeVideoInFeed ? 1 : 0) ? (
+              <FeaturedVideos language={language} videos={[]} gallery={placeVideoInFeed ? gallery.slice(1) : gallery} />
             ) : null}
           </div>
         </section>

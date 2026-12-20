@@ -65,6 +65,7 @@ export async function saveFeaturedVideo(formData: FormData) {
     published_on: String(formData.get("published_on") ?? "").trim() || null,
     status: status === "published" || status === "archived" ? status : "draft",
     pinned,
+    ...(formData.has("gallery_enabled") ? { show_in_gallery: formData.get("show_in_gallery") === "on" } : {}),
     starts_at: String(formData.get("starts_at") ?? "").trim() || null,
     ends_at: String(formData.get("ends_at") ?? "").trim() || null,
     updated_at: new Date().toISOString(),
@@ -89,7 +90,7 @@ export async function saveFeaturedVideo(formData: FormData) {
     .map((item) => item.trim())
     .filter((item) => SUPPORTED_LOCALES.includes(item as (typeof SUPPORTED_LOCALES)[number]) && item !== language);
   for (const target of copyTo) {
-    await client.from("article_featured_videos").insert({ ...row, language: target, pinned: false, status: "draft" });
+    await client.from("article_featured_videos").insert({ ...row, language: target, pinned: false, status: "draft", ...(formData.has("gallery_enabled") ? { show_in_gallery: false } : {}) });
   }
   refreshHubs();
 }

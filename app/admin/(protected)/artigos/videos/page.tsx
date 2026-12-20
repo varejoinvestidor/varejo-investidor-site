@@ -8,6 +8,7 @@ export default async function AdminFeaturedVideosPage({ searchParams }: { search
   await requirePublisherManagerPage();
   const db = createPublisherServiceClient();
   const videos = db ? (await db.from("article_featured_videos").select("*").order("updated_at", { ascending: false }).limit(80)).data ?? [] : [];
+  const galleryReady = db ? !(await db.from("article_featured_videos").select("show_in_gallery").limit(1)).error : false;
   const current = videos.find((video) => video.id === searchParams?.id);
   const history = db && current
     ? (await db.from("article_media_history").select("action, created_at").eq("entity", "video").eq("entity_id", current.id).order("created_at", { ascending: false }).limit(8)).data ?? []
@@ -43,6 +44,10 @@ export default async function AdminFeaturedVideosPage({ searchParams }: { search
         <input name="starts_at" type="datetime-local" defaultValue={current?.starts_at?.slice(0, 16) ?? ""} className="border border-white/15 bg-transparent px-3 py-2" />
         <input name="ends_at" type="datetime-local" defaultValue={current?.ends_at?.slice(0, 16) ?? ""} className="border border-white/15 bg-transparent px-3 py-2" />
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="pinned" defaultChecked={current?.pinned ?? true} /> Fixar neste idioma</label>
+        {galleryReady ? <>
+          <input type="hidden" name="gallery_enabled" value="yes" />
+          <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="show_in_gallery" defaultChecked={current?.show_in_gallery === true} /> Incluir em Mais vídeos deste idioma, quando não estiver fixado</label>
+        </> : <p className="text-sm text-paper/60">A galeria ainda não está habilitada no banco.</p>}
         <input name="copy_to" placeholder="Duplicar para idiomas, separados por vírgula" className="border border-white/15 bg-transparent px-3 py-2" />
         <button className="bg-white px-4 py-2 text-sm font-bold text-black md:col-span-2">Salvar</button>
       </form>
@@ -53,7 +58,7 @@ export default async function AdminFeaturedVideosPage({ searchParams }: { search
       <ul className="space-y-2 text-sm">
         {videos.map((video) => (
           <li key={video.id}>
-            <a href={`/admin/artigos/videos?id=${video.id}`} className="underline">{video.language} · {video.format} · {video.status}{video.pinned ? " · fixado" : ""} · {video.title}</a>
+            <a href={`/admin/artigos/videos?id=${video.id}`} className="underline">{video.language} · {video.format} · {video.status}{video.pinned ? " · fixado" : ""}{video.show_in_gallery ? " · autorizado para a galeria" : ""} · {video.title}</a>
           </li>
         ))}
       </ul>
