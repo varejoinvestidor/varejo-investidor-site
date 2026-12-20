@@ -116,13 +116,6 @@ function ChannelCard({
         </div>
         <p className="whatsapp-landing-accent mt-3 text-[10px] font-black uppercase tracking-[0.28em] text-[#c6994a]">Varejo Investidor</p>
         <h2 id={level + "-title"} className="mt-2 font-serif text-3xl leading-none tracking-[-0.045em] text-white sm:text-[2rem] lg:text-4xl">{levelCopy.title}</h2>
-        <p className="whatsapp-landing-muted mt-3 max-w-md text-sm leading-7 text-white/68 sm:text-base sm:leading-8">{levelCopy.description}</p>
-        <div lang={benefits.lang} className="whatsapp-journey-receives mt-4 w-full flex-1 text-start">
-          <h3 className="whatsapp-journey-label">{benefits.heading}</h3>
-          <ul>
-            {benefits.items.map((item) => <li key={item}>{item}</li>)}
-          </ul>
-        </div>
         {available ? (
           <a
             href={href}
@@ -141,6 +134,13 @@ function ChannelCard({
             {levelCopy.unavailable}
           </div>
         )}
+        <p className="whatsapp-landing-muted mt-3 max-w-md text-sm leading-7 text-white/68 sm:text-base sm:leading-8">{levelCopy.description}</p>
+        <div lang={benefits.lang} className="whatsapp-journey-receives mt-4 w-full flex-1 text-start">
+          <h3 className="whatsapp-journey-label">{benefits.heading}</h3>
+          <ul>
+            {benefits.items.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </div>
       </div>
     </motion.article>
   );
@@ -299,7 +299,10 @@ function CompactLanguageSelector({
               locale={flagLocale(activeMeta.locale)}
               className="h-5 w-6 shrink-0 overflow-hidden rounded-[2px] shadow-[0_0_0_1px_rgba(255,255,255,0.14)]"
             />
-            <span className="min-w-0 flex-1 truncate text-sm font-semibold text-white">{activeMeta.label}</span>
+            <span className="min-w-0 flex-1">
+              <span className="whatsapp-landing-muted block text-xs">{flagLocale(activeLocale) === "pt" ? "Idioma do canal" : gateTitle}</span>
+              <span className="block truncate text-sm font-semibold text-white">{activeMeta.label}</span>
+            </span>
             <span className="whatsapp-landing-code shrink-0 text-[10px] font-black uppercase tracking-[0.2em] text-gold/80">{activeMeta.short}</span>
           </>
         ) : null}

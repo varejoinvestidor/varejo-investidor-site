@@ -1744,7 +1744,7 @@ export default function Home() {
     <main lang={locale === "pt" ? "pt-BR" : locale} dir={isRtlLocale(locale) ? "rtl" : "ltr"} className="min-h-screen overflow-hidden bg-paper text-ink">
       <SiteChrome locale={locale} t={t} onLocaleChange={changeLocale} />
 
-      <section id="home" className="home-hero premium-stage relative px-5 pb-16 pt-8 md:px-8 md:pb-28 md:pt-48 lg:px-12 xl:px-16">
+      <section id="home" className={`home-hero premium-stage relative px-5 pb-16 pt-8 md:px-8 md:pb-28 lg:px-12 xl:px-16 ${locale === "pt" ? "md:pt-36" : "md:pt-48"}`}>
         <div className="cinematic-noise" />
         <div className="finance-particles" />
         <div className="absolute right-[7%] top-24 h-[34rem] w-[34rem] rounded-full bg-gold/[0.08] blur-3xl" />
@@ -1773,12 +1773,12 @@ export default function Home() {
 
           <motion.div className="order-1 lg:order-1" initial="hidden" animate="visible" transition={{ staggerChildren: 0.08 }}>
             <motion.h1 variants={fadeUp} className="hero-headline max-w-5xl text-balance font-serif text-[clamp(1.875rem,7.8vw,2.375rem)] leading-[1.05] tracking-[-0.03em] text-ink md:text-[4.55rem] md:leading-[1.04] md:tracking-[-0.045em] xl:text-[5.4rem]">
-              {copy.hero.title}
+              {locale === "pt" ? "Invista e construa patrimônio global." : copy.hero.title}
             </motion.h1>
             <motion.p variants={fadeUp} className="mt-7 max-w-2xl text-lg font-light leading-9 text-ink/[0.7] md:text-xl">
               {homeNative?.homeHeroSubtext ?? getHomeHeroSubtext(locale)}
             </motion.p>
-            <motion.div variants={fadeUp} className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <motion.div variants={fadeUp} className="mt-6 flex flex-col gap-3 sm:flex-row md:mt-8">
               <a href={formigaHref} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("home_formiga_click", { locale })} className="premium-button-gold vi-site-btn vi-site-btn-primary border px-7 py-4 text-center text-sm font-bold uppercase tracking-[0.18em] shadow-premium transition hover:-translate-y-0.5">
                 {channelPair?.[0]?.label ?? copy.hero.free}{formigaLanguageSuffix}
               </a>

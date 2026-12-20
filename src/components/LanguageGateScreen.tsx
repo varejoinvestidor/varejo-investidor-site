@@ -250,8 +250,8 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
                         ) : null}
                       </span>
                       {item.locale === "uk" ? (
-                        <span className="language-gate-muted block text-xs leading-5" lang={fixedUiLocale === "pt" ? "pt-BR" : "uk"}>
-                          {fixedUiLocale === "pt" ? "Canais em inglês" : "Канали англійською"}
+                        <span className="language-gate-muted block text-xs leading-5" lang={uiLocale === "pt" ? "pt-BR" : "uk"}>
+                          {uiLocale === "pt" ? "Canais em inglês" : "Канали англійською"}
                         </span>
                       ) : null}
                     </span>

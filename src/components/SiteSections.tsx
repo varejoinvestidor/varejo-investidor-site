@@ -647,16 +647,14 @@ export function SignalTicket({ t }: { t: (typeof translations)[Locale] }) {
   const isHindi = t.locale === "HI";
   const isIndonesian = t.locale === "ID";
   const isVietnamese = t.locale === "VI";
-  const extraLabels =
-    isHindi
-      ? { timeframe: "\u0938\u092E\u092F \u0905\u0935\u0927\u093F", risk: "\u091C\u094B\u0916\u093F\u092E", riskValue: "\u092E\u0927\u094D\u092F\u092E", signal: "\u0938\u093F\u0917\u094D\u0928\u0932", time: "\u0938\u092E\u092F", live: "\u0932\u093E\u0907\u0935", copy: "\u0938\u0940\u0927\u0947 WHATSAPP \u092A\u0930 \u092D\u0947\u091C\u093E \u0917\u092F\u093E" }
-      : isSpanish
-        ? { timeframe: "TEMPORALIDAD", risk: "RIESGO", riskValue: "MODERADO", signal: "SE\u00D1AL", time: "HORARIO", live: "EN VIVO", copy: "ENVIADA DIRECTAMENTE EN WHATSAPP" }
-        : isArabic
-          ? { timeframe: "الإطار الزمني", risk: "المخاطر", riskValue: "متوسطة", signal: "الإشارة", time: "الوقت", live: "مباشر", copy: "أرسلت مباشرة داخل قناة النخبة" }
-          : isTurkish
-            ? { timeframe: "ZAMAN DİLİMİ", risk: "RİSK", riskValue: "ORTA", signal: "SİNYAL", time: "SAAT", live: "CANLI", copy: "DOĞRUDAN ELITE KANALINDA GÖNDERİLDİ" }
-            : { timeframe: "TIMEFRAME", risk: isPortuguese ? "RISCO" : "RISK", riskValue: isPortuguese ? "MODERADO" : "MODERATE", signal: isPortuguese ? "SINAL" : "SIGNAL", time: isPortuguese ? "HOR\u00C1RIO" : "TIME", live: isPortuguese ? "AO VIVO" : "LIVE", copy: isPortuguese ? "ENVIADO DIRETAMENTE NO WHATSAPP" : "SENT DIRECTLY ON WHATSAPP" };
+  const exampleBadge = isPortuguese ? "EXEMPLO DE SINAL"
+    : isSpanish ? "EJEMPLO DE SEÑAL"
+    : isArabic ? "مثال لإشارة"
+    : isHindi ? "सिग्नल का उदाहरण"
+    : isTurkish ? "SİNYAL ÖRNEĞİ"
+    : isIndonesian ? "CONTOH SINYAL"
+    : isVietnamese ? "VÍ DỤ TÍN HIỆU"
+    : "SIGNAL EXAMPLE";
   const ex = t.signalBlock.example;
   const vals = ex.values;
   const exampleEyebrow = isPortuguese
@@ -697,10 +695,9 @@ export function SignalTicket({ t }: { t: (typeof translations)[Locale] }) {
           <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-gold">{exampleEyebrow}</p>
           <h3 className="mt-1 font-serif text-2xl tracking-[-0.04em] sm:text-3xl text-paper">{ex.title}</h3>
         </div>
-        <div className="flex items-center gap-2 border border-rise/[0.26] bg-rise/[0.08] px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-rise">
-          <span className="live-dot h-2.5 w-2.5 rounded-full bg-rise" />
-          {extraLabels.live}
-        </div>
+        <span className="border border-gold/[0.26] bg-gold/[0.08] px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-gold">
+          {exampleBadge}
+        </span>
       </div>
       <WhatsAppPhoneSignal3D
         className="mt-2"
