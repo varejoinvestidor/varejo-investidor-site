@@ -1,1 +1,57 @@
-aW1wb3J0IExpbmsgZnJvbSAibmV4dC9saW5rIjsKaW1wb3J0IHsgY29va2llcyB9IGZyb20gIm5leHQvaGVhZGVycyI7CmltcG9ydCB7IHJlZGlyZWN0IH0gZnJvbSAibmV4dC9uYXZpZ2F0aW9uIjsKaW1wb3J0IHsgY3JlYXRlUHVibGlzaGVyU2VydmVyQ2xpZW50IH0gZnJvbSAiLi4vLi4vLi4vLi4vLi4vc3JjL3B1Ymxpc2hlci9zdXBhYmFzZS9zZXJ2ZXIiOwppbXBvcnQgeyBBRE1JTl9QUkVWSUVXX0NPT0tJRSwgZWZmZWN0aXZlQWRtaW5GdW5jdGlvbiB9IGZyb20gIi4uLy4uLy4uLy4uLy4uL3NyYy9wdWJsaXNoZXIvYWRtaW4vYWNjZXNzIjsKaW1wb3J0IHsgZ2V0U29jaWFsRXZpZGVuY2UsIHNvY2lhbFByb2ZpbGVzLCB0eXBlIFBsYXRmb3JtIH0gZnJvbSAiLi4vLi4vLi4vLi4vLi4vc3JjL2FuYWx5dGljcy9hZG1pbi9zb2NpYWwvcmVnaXN0cnkiOwoKY29uc3Qgcm93czogeyB0aXRsZTogc3RyaW5nOyBwbGF0Zm9ybXM6IFBsYXRmb3JtW107IHNjb3BlOiBzdHJpbmcgfVtdID0gWwogIHsgdGl0bGU6ICJuOG4iLCBwbGF0Zm9ybXM6IFtdLCBzY29wZTogIlNlbSByZWdpc3RybyBkZSBleGVjdcOnw6NvIHZpbmN1bGFkYSBhbyBkZXN0aW5vIG5lc3RlIHBhaW5lbC4iIH0sCiAgeyB0aXRsZTogIldoYXRzQXBwIiwgcGxhdGZvcm1zOiBbIldoYXRzQXBwIl0sIHNjb3BlOiAiQ29uc3VsdGEgYSBjYW5haXMgcMO6YmxpY29zIG7Do28gY29uZmlybWEgYSBzZXNzw6NvIGRlIGVudmlvLiIgfSwKICB7IHRpdGxlOiAiTWV0YSIsIHBsYXRmb3JtczogWyJGYWNlYm9vayIsICJJbnN0YWdyYW0iLCAiVGhyZWFkcyJdLCBzY29wZTogIlVtIGNvbXByb3ZhbnRlIGRlIHVtYSBjb250YSBuw6NvIHZlcmlmaWNhIGFzIG91dHJhcy4iIH0sCiAgeyB0aXRsZTogIkJpbmFuY2UgU3F1YXJlIiwgcGxhdGZvcm1zOiBbIkJpbmFuY2UgU3F1YXJlIl0sIHNjb3BlOiAiQ29udGFkb3IgaW5kZXhhZG8gbsOjbyBjb25maXJtYSBwdWJsaWNhw6fDo28gb3UgY3JlZGVuY2lhbC4iIH0sCiAgeyB0aXRsZTogIlN1cGFiYXNlIiwgcGxhdGZvcm1zOiBbXSwgc2NvcGU6ICJBIHZhbGlkYcOnw6NvIGFiYWl4byDDqSBhcGVuYXMgZGEgc2Vzc8OjbyBlIGRvIHBlcmZpbCBkZXN0ZSBBZG1pbjsgbsOjbyDDqSB1bWEgdmVyaWZpY2HDp8OjbyBkYSBpbmZyYWVzdHJ1dHVyYS4iIH0sCiAgeyB0aXRsZTogIkxhc3RsaW5rIiwgcGxhdGZvcm1zOiBbXSwgc2NvcGU6ICJTZW0gY29tcHJvdmFudGUgZGUgY29udGEgb3UgcHJvY2Vzc2FtZW50byBkaXNwb27DrXZlbCBuZXN0ZSBwYWluZWwuIiB9LApdOwoKY29uc3QgZGF0ZUxhYmVsID0gKGRheTogc3RyaW5nKSA9PiBkYXkuc2xpY2UoMCwgMTApLnNwbGl0KCItIikucmV2ZXJzZSgpLmpvaW4oIi8iKTsKY29uc3QgbG9jYWxpemVkID0gbmV3IEludGwuRGF0ZVRpbWVGb3JtYXQoInB0LUJSIiwgeyBkYXRlU3R5bGU6ICJzaG9ydCIsIHRpbWVTdHlsZTogInNob3J0IiwgdGltZVpvbmU6ICJBbWVyaWNhL1Nhb19QYXVsbyIgfSk7CgpleHBvcnQgZGVmYXVsdCBhc3luYyBmdW5jdGlvbiBDb25uZWN0aW9uc1BhZ2UoKSB7CiAgY29uc3QgZGIgPSBjcmVhdGVQdWJsaXNoZXJTZXJ2ZXJDbGllbnQoKTsKICBpZiAoIWRiKSByZWRpcmVjdCgiL2FkbWluL2xvZ2luIik7CiAgY29uc3QgeyBkYXRhOiB7IHVzZXIgfSB9ID0gYXdhaXQgZGIuYXV0aC5nZXRVc2VyKCk7CiAgaWYgKCF1c2VyKSByZWRpcmVjdCgiL2FkbWluL2xvZ2luP3JldHVyblRvPS9hZG1pbi92aS1hZG1pbmlzdHJhZG9yL2NvbmV4b2VzIik7CiAgY29uc3QgeyBkYXRhOiBwcm9maWxlIH0gPSBhd2FpdCBkYi5mcm9tKCJwcm9maWxlcyIpLnNlbGVjdCgicm9sZSIpLmVxKCJpZCIsIHVzZXIuaWQpLm1heWJlU2luZ2xlKCk7CiAgaWYgKHByb2ZpbGU/LnJvbGUgIT09ICJhZG1pbiIgfHwgZWZmZWN0aXZlQWRtaW5GdW5jdGlvbigiYWRtaW4iLCBjb29raWVzKCkuZ2V0KEFETUlOX1BSRVZJRVdfQ09PS0lFKT8udmFsdWUpICE9PSAiZXF1aXBlIikgewogICAgcmVkaXJlY3QoIi9hZG1pbi9hY2Vzc28tYmxvcXVlYWRvIik7CiAgfQogIGNvbnN0IGNoZWNrZWRBdCA9IG5ldyBEYXRlKCk7CgogIHJldHVybiA8bWFpbiBjbGFzc05hbWU9Im14LWF1dG8gbWF4LXctNnhsIHNwYWNlLXktNiI+CiAgICA8aGVhZGVyIGNsYXNzTmFtZT0ic3BhY2UteS0yIj4KICAgICAgPExpbmsgY2xhc3NOYW1lPSJ0ZXh0LXNtIHRleHQtcGFwZXIgdW5kZXJsaW5lIHVuZGVybGluZS1vZmZzZXQtNCIgaHJlZj0iL2FkbWluL3ZpLWFkbWluaXN0cmFkb3IiPlZvbHRhciDDoCB2aXPDo28gZ2VyYWw8L0xpbms+CiAgICAgIDxoMSBjbGFzc05hbWU9ImZvbnQtc2VyaWYgdGV4dC0zeGwgdGV4dC1wYXBlciI+U2HDumRlIGRhcyBjb25leMO1ZXM8L2gxPgogICAgICA8cCBjbGFzc05hbWU9InRleHQtc20gdGV4dC1wYXBlci83NSI+U29tZW50ZSBsZWl0dXJhLiBOL0Qgc2lnbmlmaWNhIHNlbSBldmlkw6puY2lhIGRpc3BvbsOtdmVsLCBuw6NvIGZhbGhhLiBQdWJsaWNhw6fDo28gY29uZmlybWFkYSBuw6NvIGNvbXByb3ZhIHF1ZSBhIGNyZWRlbmNpYWwgYWluZGEgZnVuY2lvbmEgbmVtIHF1ZSBhIGVudHJlZ2Egb2NvcnJldSBwZWxvIG44bi48L3A+CiAgICA8L2hlYWRlcj4KICAgIDxzZWN0aW9uIGFyaWEtbGFiZWw9IlNlcnZpw6dvcyIgY2xhc3NOYW1lPSJncmlkIG1pbi13LTAgZ2FwLTQgc206Z3JpZC1jb2xzLTIgbGc6Z3JpZC1jb2xzLTMiPgogICAgICB7cm93cy5tYXAoKHJvdykgPT4gewogICAgICAgIGNvbnN0IHN1cGFiYXNlID0gcm93LnRpdGxlID09PSAiU3VwYWJhc2UiOwogICAgICAgIGNvbnN0IHByb2ZpbGVzID0gc29jaWFsUHJvZmlsZXMuZmlsdGVyKChpdGVtKSA9PiByb3cucGxhdGZvcm1zLmluY2x1ZGVzKGl0ZW0ucGxhdGZvcm0pKTsKICAgICAgICBjb25zdCBldmlkZW5jZSA9IHByb2ZpbGVzLm1hcCgoaXRlbSkgPT4gZ2V0U29jaWFsRXZpZGVuY2UoaXRlbS5pZCkpOwogICAgICAgIGNvbnN0IGxhc3RDaGVja2VkID0gZXZpZGVuY2UuZmxhdE1hcCgoaXRlbSkgPT4gaXRlbS5zdGF0dXMgPyBbaXRlbS5zdGF0dXMuZGF5XSA6IFtdKS5zb3J0KCkucG9wKCk7CiAgICAgICAgY29uc3QgbGFzdFB1Ymxpc2hlZCA9IGV2aWRlbmNlLmZsYXRNYXAoKGl0ZW0pID0+IGl0ZW0ucHVibGljYXRpb24gPyBbaXRlbS5wdWJsaWNhdGlvbi5kYXldIDogW10pLnNvcnQoKS5wb3AoKTsKICAgICAgICByZXR1cm4gPGFydGljbGUga2V5PXtyb3cudGl0bGV9IGNsYXNzTmFtZT0ibWluLXctMCByb3VuZGVkLXhsIGJvcmRlciBib3JkZXItbGluZS8yNSBiZy1wYXBlci9bMC4wMl0gcC00Ij4KICAgICAgICAgIDxoMiBjbGFzc05hbWU9InRleHQtbGcgZm9udC1zZW1pYm9sZCB0ZXh0LXBhcGVyIj57cm93LnRpdGxlfTwvaDI+CiAgICAgICAgICA8ZGwgY2xhc3NOYW1lPSJtdC0zIGdyaWQgZ2FwLTIgYnJlYWstd29yZHMgdGV4dC1zbSB0ZXh0LXBhcGVyIj4KICAgICAgICAgICAgPGRpdj48ZHQgY2xhc3NOYW1lPSJ0ZXh0LXBhcGVyLzc1Ij5Db250YSBvdSBkZXN0aW5vPC9kdD48ZGQ+e3N1cGFiYXNlID8gIlBlcmZpbCBkZSBkaXJlw6fDo28gdmFsaWRhZG8iIDogcHJvZmlsZXMubGVuZ3RoID8gYCR7cHJvZmlsZXMubGVuZ3RofSBubyBpbnZlbnTDoXJpbyBww7pibGljb2AgOiAiTi9EIn08L2RkPjwvZGl2PgogICAgICAgICAgICA8ZGl2PjxkdCBjbGFzc05hbWU9InRleHQtcGFwZXIvNzUiPkNyZWRlbmNpYWwgb3Ugc2Vzc8OjbzwvZHQ+PGRkPntzdXBhYmFzZSA/ICJTZXNzw6NvIGRvIEFkbWluIHZlcmlmaWNhZGEiIDogIk4vRCJ9PC9kZD48L2Rpdj4KICAgICAgICAgICAgPGRpdj48ZHQgY2xhc3NOYW1lPSJ0ZXh0LXBhcGVyLzc1Ij7Dmmx0aW1hIHZlcmlmaWNhw6fDo28gcmVnaXN0cmFkYTwvZHQ+PGRkPntzdXBhYmFzZSA/IDx0aW1lIGRhdGVUaW1lPXtjaGVja2VkQXQudG9JU09TdHJpbmcoKX0+e2xvY2FsaXplZC5mb3JtYXQoY2hlY2tlZEF0KX0gQlJUPC90aW1lPiA6IGxhc3RDaGVja2VkID8gPHRpbWUgZGF0ZVRpbWU9e2xhc3RDaGVja2VkfT57ZGF0ZUxhYmVsKGxhc3RDaGVja2VkKX0gwrcgcmVnaXN0cm8gc29jaWFsPC90aW1lPiA6ICJOL0QifTwvZGQ+PC9kaXY+CiAgICAgICAgICAgIDxkaXY+PGR0IGNsYXNzTmFtZT0idGV4dC1wYXBlci83NSI+w5psdGltYSBlbnRyZWdhIHJlYWwgY29uZmlybWFkYTwvZHQ+PGRkPntsYXN0UHVibGlzaGVkID8gPHRpbWUgZGF0ZVRpbWU9e2xhc3RQdWJsaXNoZWR9PntkYXRlTGFiZWwobGFzdFB1Ymxpc2hlZCl9IMK3IHJlZ2lzdHJvIHNvY2lhbDwvdGltZT4gOiAiTi9EIn08L2RkPjwvZGl2PgogICAgICAgICAgPC9kbD4KICAgICAgICAgIDxwIGNsYXNzTmFtZT0ibXQtMyB0ZXh0LXhzIHRleHQtcGFwZXIvNzUiPntyb3cuc2NvcGV9PC9wPgogICAgICAgIDwvYXJ0aWNsZT47CiAgICAgIH0pfQogICAgPC9zZWN0aW9uPgogIDwvbWFpbj47Cn0K
+import Link from "next/link";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { createPublisherServerClient } from "../../../../../src/publisher/supabase/server";
+import { ADMIN_PREVIEW_COOKIE, effectiveAdminFunction } from "../../../../../src/publisher/admin/access";
+import { getSocialEvidence, socialProfiles, type Platform } from "../../../../../src/analytics/admin/social/registry";
+
+const rows: { title: string; platforms: Platform[]; scope: string }[] = [
+  { title: "n8n", platforms: [], scope: "Sem registro de execução vinculada ao destino neste painel." },
+  { title: "WhatsApp", platforms: ["WhatsApp"], scope: "Consulta a canais públicos não confirma a sessão de envio." },
+  { title: "Meta", platforms: ["Facebook", "Instagram", "Threads"], scope: "Um comprovante de uma conta não verifica as outras." },
+  { title: "Binance Square", platforms: ["Binance Square"], scope: "Contador indexado não confirma publicação ou credencial." },
+  { title: "Supabase", platforms: [], scope: "A validação abaixo é apenas da sessão e do perfil deste Admin; não é uma verificação da infraestrutura." },
+  { title: "Lastlink", platforms: [], scope: "Sem comprovante de conta ou processamento disponível neste painel." },
+];
+
+const dateLabel = (day: string) => day.slice(0, 10).split("-").reverse().join("/");
+const localized = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: "America/Sao_Paulo" });
+
+export default async function ConnectionsPage() {
+  const db = createPublisherServerClient();
+  if (!db) redirect("/admin/login");
+  const { data: { user } } = await db.auth.getUser();
+  if (!user) redirect("/admin/login?returnTo=/admin/vi-administrador/conexoes");
+  const { data: profile } = await db.from("profiles").select("role").eq("id", user.id).maybeSingle();
+  if (profile?.role !== "admin" || effectiveAdminFunction("admin", cookies().get(ADMIN_PREVIEW_COOKIE)?.value) !== "equipe") {
+    redirect("/admin/acesso-bloqueado");
+  }
+  const checkedAt = new Date();
+
+  return <div className="mx-auto max-w-6xl space-y-6">
+    <header className="space-y-2">
+      <Link className="text-sm text-paper underline underline-offset-4" href="/admin/vi-administrador">Voltar à visão geral</Link>
+      <h1 className="font-serif text-3xl text-paper">Saúde das conexões</h1>
+      <p className="text-sm text-paper/75">Somente leitura. N/D significa sem evidência disponível, não falha. Publicação confirmada não comprova que a credencial ainda funciona nem que a entrega ocorreu pelo n8n.</p>
+    </header>
+    <section aria-label="Serviços" className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {rows.map((row) => {
+        const supabase = row.title === "Supabase";
+        const profiles = socialProfiles.filter((item) => row.platforms.includes(item.platform));
+        const evidence = profiles.map((item) => getSocialEvidence(item.id));
+        const lastChecked = evidence.flatMap((item) => item.status ? [item.status.day] : []).sort().pop();
+        const lastPublished = evidence.flatMap((item) => item.publication ? [item.publication.day] : []).sort().pop();
+        return <article key={row.title} className="min-w-0 rounded-xl border border-line/25 bg-paper/[0.02] p-4">
+          <h2 className="text-lg font-semibold text-paper">{row.title}</h2>
+          <dl className="mt-3 grid gap-2 break-words text-sm text-paper">
+            <div><dt className="text-paper/75">Conta ou destino</dt><dd>{supabase ? "Perfil de direção validado" : profiles.length ? `${profiles.length} no inventário público` : "N/D"}</dd></div>
+            <div><dt className="text-paper/75">Credencial ou sessão</dt><dd>{supabase ? "Sessão do Admin verificada" : "N/D"}</dd></div>
+            <div><dt className="text-paper/75">Última verificação registrada</dt><dd>{supabase ? <time dateTime={checkedAt.toISOString()}>{localized.format(checkedAt)} BRT</time> : lastChecked ? <time dateTime={lastChecked}>{dateLabel(lastChecked)} · registro social</time> : "N/D"}</dd></div>
+            <div><dt className="text-paper/75">Última entrega real confirmada</dt><dd>{lastPublished ? <time dateTime={lastPublished}>{dateLabel(lastPublished)} · registro social</time> : "N/D"}</dd></div>
+          </dl>
+          <p className="mt-3 text-xs text-paper/75">{row.scope}</p>
+        </article>;
+      })}
+    </section>
+  </div>;
+}
