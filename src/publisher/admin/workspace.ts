@@ -35,9 +35,9 @@ const WORKSPACES: readonly Workspace[] = [
     link(`${publisher}/configuracoes`, "Página de artigos"), link(`${publisher}/destaques`, "Artigos em destaque"),
     link(`${publisher}/videos`, "Vídeos em destaque"), link(`${publisher}/banners`, "Banners"), link(`${publisher}/relatorios`, "Relatórios dos artigos"),
   ] },
-  { id: "research", label: "Research e sinais", description: "Acompanhe o Elite, os resultados e a operação dos canais.", items: [
+  { id: "research", label: "Research e sinais", description: "Consulte o relatório oficial do Elite e gerencie, separadamente, o cadastro do Research Desk.", items: [
     link(elite, "Relatório Elite"), link(`${elite}/desempenho`, "Desempenho e lotes"),
-    link(`${partnership}/research`, "Elite Research Desk"), link(`${partnership}/whatsapp`, "Operação WhatsApp"),
+    link(`${partnership}/research`, "Research Desk · analistas e versões"),
   ] },
   { id: "partners", label: "Parcerias e expansão", description: "Acompanhe afiliados, solicitações, mercados e a página Partners.", items: [
     link(partnership, "Visão geral · Partnership"), link(`${partnership}/solicitacoes`, "Solicitações"),
@@ -45,6 +45,7 @@ const WORKSPACES: readonly Workspace[] = [
     link(`${partnership}/escritorios`, "Escritórios globais"), link(`${partnership}/rewards`, "Recompensas"),
     link(`${partnership}/conteudo`, "Conteúdo da página"), link(`${partnership}/faq`, "Perguntas frequentes"),
     link(`${partnership}/relatorios`, "Relatórios de parcerias"),
+    link(`${partnership}/whatsapp`, "Cadastro de canais e materiais"),
   ] },
   { id: "commissions", label: "Comercial e governança", description: "Consulte produtos, comissões, integrações e estrutura societária.", items: [
     link(`${partnership}/comissoes`, "Produtos e comissões"), link(`${partnership}/lastlink`, "Lastlink"),
@@ -62,6 +63,7 @@ const WORKSPACES: readonly Workspace[] = [
   { id: "analytics", label: "Dados do site", description: "Consulte tráfego, cliques, regiões e relatórios de acesso.", items: [
     link(analytics, "Visão geral · Dados do site"), link(`${analytics}/relatorios`, "Relatórios de tráfego"),
     link(`${analytics}/paginas`, "Páginas"), link(`${analytics}/cliques`, "Cliques e CTAs"), link(`${analytics}/regioes`, "Regiões e países"), link(`${analytics}/redes-sociais`, "Redes sociais"),
+    link(`${analytics}/conexoes`, "Saúde das conexões"),
   ] },
   { id: "settings", label: "Equipe e configurações", description: "Encontre categorias, tags, autores e gestão de usuários.", items: [
     link("/admin/configuracoes", "Configurações"), link("/admin/usuarios", "Usuários"),
@@ -72,7 +74,6 @@ export const ADMIN_QUICK_TASKS = [
   link(`${publisher}/novo`, "Novo artigo"),
   link("/admin/agendamentos", "Ver agendamentos"),
   link(elite, "Abrir Relatório Elite"),
-  link(`${partnership}/whatsapp`, "Operação WhatsApp"),
   link(`${hiring}/candidaturas`, "Ver candidaturas"),
   link(analytics, "Dados do site"),
 ];

@@ -29,7 +29,7 @@ export const ADMIN_CONFIG_TAXONOMY_NAV: AdminNavItem[] = [
 
 /** VI Research, desk Elite e relatórios de performance. */
 export const ADMIN_RESEARCH_NAV: AdminNavItem[] = [
-  { href: "/admin/relatorio-elite", label: "Relatório Elite", description: "Sinais e colar WhatsApp" },
+  { href: "/admin/relatorio-elite", label: "Relatório Elite", description: "Registro oficial de sinais e resultados" },
   { href: "/admin/relatorio-elite/desempenho", label: "Desempenho & lotes", description: "KPIs e consolidado" },
 ];
 
@@ -46,9 +46,9 @@ export const ADMIN_PARTNERSHIP_NAV: AdminNavItem[] = [
   { href: "/admin/partnership/faq", label: "Perguntas frequentes" },
   { href: "/admin/partnership/relatorios", label: "Relatórios" },
   { href: "/admin/partnership/societaria", label: "Estrutura societária" },
-  { href: "/admin/partnership/whatsapp", label: "WhatsApp Operations" },
+  { href: "/admin/partnership/whatsapp", label: "Cadastro de canais e materiais" },
   { href: "/admin/partnership/lastlink", label: "Lastlink" },
-  { href: "/admin/partnership/research", label: "Elite Research Desk" },
+  { href: "/admin/partnership/research", label: "Research Desk · analistas e versões" },
   { href: "/admin/partnership/corretoras", label: "Brokerage Network" },
   { href: "/admin/partnership/governanca", label: "Governança" },
 ];
