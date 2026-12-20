@@ -207,8 +207,7 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
               {orderedCatalog.map((item) => {
                 const isSuggested = item.locale === suggested;
                 const isRtl = isRtlLocale(item.locale);
-                const tier =
-                  item.tier === "global" ? copy.tierGlobal : item.tier === "expanding" ? copy.tierExpanding : "";
+                const tier = item.tier === "global" ? copy.tierGlobal : "";
                 const isHover = hovered === item.locale;
 
                 return (
@@ -250,6 +249,11 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
                           </>
                         ) : null}
                       </span>
+                      {item.locale === "uk" ? (
+                        <span className="language-gate-muted block text-xs leading-5" lang={fixedUiLocale === "pt" ? "pt-BR" : "uk"}>
+                          {fixedUiLocale === "pt" ? "Canais em inglês" : "Канали англійською"}
+                        </span>
+                      ) : null}
                     </span>
                     <span className="language-gate-enter-label text-[10px] font-bold uppercase tracking-[0.18em] text-gold opacity-90 transition md:text-gold/70 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
                       {copy.enter}
@@ -260,7 +264,6 @@ export function LanguageGateScreen({ initial, countryLabel, languageName: initia
               })}
             </ul>
           </div>
-          <p className="language-gate-muted mt-4 text-start text-xs leading-6">{copy.expandingNote}</p>
         </div>
       </section>
     </main>
