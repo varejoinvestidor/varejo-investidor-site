@@ -1560,7 +1560,7 @@ export default function SignalsPage() {
               </p>
             ) : null}
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
-              {(t.signalBlock.stats as string[]).map((item) => (
+              {(t.signalBlock.stats as string[]).filter((item) => !/[4৪][\s.,\u00a0\u202f]?[5৫][0০]{2}/.test(item)).map((item) => (
                 <div key={item} className="operational-chip border-l-2 border-rise bg-white p-4 shadow-fine">
                   <p className="font-bold">{item}</p>
                 </div>

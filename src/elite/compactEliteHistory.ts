@@ -8,6 +8,8 @@ export function compactEliteHistory(data: ElitePublicData): ElitePublicData & Re
   return {
     archivedAt: data.archivedAt,
     source: data.source,
+    ...(data.source.state === "current" && data.latestOfficialSignalNumber !== undefined
+      ? { latestOfficialSignalNumber: data.latestOfficialSignalNumber } : {}),
     stats: data.stats,
     monthly: data.monthly,
     assetCounts: { ...assetCounts },
