@@ -1871,10 +1871,10 @@ export default function Home() {
             <h2 className="mt-5 text-balance font-serif text-4xl leading-[1.04] tracking-[-0.04em] md:text-6xl">
               {copy.intro.title}
             </h2>
-            <div data-home-editorial="intro">
+            <div data-home-editorial="intro" className="hidden lg:block">
               <EditorialCardIllustration name="study" />
             </div>
-            <div className="home-stats mt-9 grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
+            <div className="home-stats mt-9 hidden gap-3 lg:grid lg:grid-cols-1">
               {introStats.map((stat) => (
                 <div key={stat} className="strategic-stat border-l-2 border-gold/[0.68] bg-paper px-4 py-4 shadow-fine">
                   <p className="text-sm font-bold uppercase tracking-[0.16em] text-ink">{stat}</p>
