@@ -56,7 +56,7 @@ export function LoboPortalBanner({
           <h2 className="mt-2 font-serif text-3xl text-white md:text-4xl">{title}</h2>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-white/75">{subtitle}</p>
           <p className="mt-2 text-sm text-white/55">{extra}</p>
-          <span className="lobo-portal-cta mt-5 inline-flex min-h-11 items-center bg-[#0f8f56] px-5 text-sm font-bold text-white">{cta}</span>
+          <span className="lobo-portal-cta vi-site-btn vi-site-btn-channel mt-5 inline-flex min-h-11 items-center border px-5 text-sm font-bold">{cta}</span>
         </div>
       </a>
     </section>

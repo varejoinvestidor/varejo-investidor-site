@@ -25,8 +25,8 @@ const stages = [
   { ...INSTITUTIONAL_CHARACTER_ART.harpia, name: "Harpia", role: "Sócio", rate: "equity" as const, phrase: "Não apenas participe da operação. Participe da construção da organização.", href: "#estrutura", cta: "Conhecer a estrutura societária" },
 ];
 
-const btn = "inline-flex min-h-12 items-center justify-center bg-[#0f8f56] px-5 text-xs font-bold uppercase tracking-[0.14em] text-white";
-const ghost = "inline-flex min-h-12 items-center justify-center border border-white/20 px-5 text-xs font-bold uppercase tracking-[0.14em]";
+const btn = "vi-site-btn vi-site-btn-channel inline-flex min-h-12 items-center justify-center border px-5 text-xs font-bold uppercase tracking-[0.14em]";
+const ghost = "vi-site-btn vi-site-btn-secondary inline-flex min-h-12 items-center justify-center border px-5 text-xs font-bold uppercase tracking-[0.14em]";
 
 const affiliateRoleMarks = ["growth", "reserve", "world"] as const satisfies readonly FinanceMark[];
 

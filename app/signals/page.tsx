@@ -1570,7 +1570,7 @@ export default function SignalsPage() {
               href={freeSignalsTestUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="premium-button-gold mt-8 inline-block border border-gold bg-gold px-6 py-4 text-sm font-bold uppercase tracking-[0.18em] text-ink transition hover:-translate-y-0.5"
+              className="premium-button-gold vi-site-btn vi-site-btn-primary mt-8 inline-block border px-6 py-4 text-sm font-bold uppercase tracking-[0.18em] transition hover:-translate-y-0.5"
             >
               {native ? native.directCta : isPt ? "Conhecer o Lobo gratuito" : t.signalBlock.cta}
             </a>}
@@ -1714,7 +1714,7 @@ export default function SignalsPage() {
               />
               {!native && <a
                 href={eliteReportPaths[locale] ?? eliteReportPaths.en}
-                className="premium-button-gold inline-block border border-gold bg-gold px-6 py-4 text-center text-xs font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5 lg:min-w-[260px]"
+                className="premium-button-gold vi-site-btn vi-site-btn-primary inline-block border px-6 py-4 text-center text-xs font-black uppercase tracking-[0.16em] transition hover:-translate-y-0.5 lg:min-w-[260px]"
               >
                 {reportCtaLabels[locale as keyof typeof reportCtaLabels] ?? reportCtaLabels.en}
               </a>}
@@ -1764,7 +1764,7 @@ export default function SignalsPage() {
                 href={native ? nativeLoboHref : isPt ? freeSignalsTestUrl : t.freeChannel.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 block border border-rise bg-rise px-5 py-4 text-center text-sm font-bold uppercase tracking-[0.16em] text-paper"
+                className="vi-site-btn vi-site-btn-channel mt-8 block border px-5 py-4 text-center text-sm font-bold uppercase tracking-[0.16em]"
               >
                 {native ? native.directCta : signalPageCopy?.freeButton ?? "Entrar no Canal Lobo"}
               </a>}
@@ -1787,14 +1787,14 @@ export default function SignalsPage() {
                   <button
                     type="button"
                     onClick={scrollToPackages}
-                    className="premium-button-gold mt-8 block w-full border border-gold bg-gold px-5 py-4 text-center text-sm font-bold uppercase tracking-[0.16em] text-ink"
+                    className="premium-button-gold vi-site-btn vi-site-btn-primary mt-8 block w-full border px-5 py-4 text-center text-sm font-bold uppercase tracking-[0.16em]"
                   >
                     {signalPageCopy?.eliteButton ?? "Entrar no Elite"}
                   </button>
                 ) : (
                   <a
                     {...eliteCta}
-                    className="premium-button-gold mt-8 block border border-gold bg-gold px-5 py-4 text-center text-sm font-bold uppercase tracking-[0.16em] text-ink"
+                    className="premium-button-gold vi-site-btn vi-site-btn-primary mt-8 block border px-5 py-4 text-center text-sm font-bold uppercase tracking-[0.16em]"
                   >
                     {signalPageCopy?.eliteButton ?? "Entrar no Elite"}
                   </a>
@@ -1824,7 +1824,7 @@ export default function SignalsPage() {
               </div>
               {(!nativeLocale || isLimitedWebsitePath("/select", nativeLocale)) && <a
                 href={selectPageHref}
-                className="premium-button-gold mt-8 inline-flex border border-gold bg-gold px-7 py-4 text-center text-xs font-black uppercase tracking-[0.18em] text-ink transition hover:-translate-y-0.5"
+                className="premium-button-gold vi-site-btn vi-site-btn-primary mt-8 inline-flex border px-7 py-4 text-center text-xs font-black uppercase tracking-[0.18em] transition hover:-translate-y-0.5"
               >
                 {signalSelectCopy.cta}
               </a>}
@@ -1868,7 +1868,7 @@ export default function SignalsPage() {
                     {cardIndex === 0 && !native ? (
                       <a
                         {...eliteCta}
-                        className="premium-button-gold mt-8 flex w-full items-center justify-center border border-gold bg-gold px-5 py-4 text-center text-xs font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5"
+                        className="premium-button-gold vi-site-btn vi-site-btn-primary mt-8 flex w-full items-center justify-center border px-5 py-4 text-center text-xs font-black uppercase tracking-[0.16em] transition hover:-translate-y-0.5"
                       >
                         {signalPageCopy?.eliteButton ?? "Entrar no Elite"}
                       </a>
@@ -1939,7 +1939,7 @@ export default function SignalsPage() {
                     href={getElitePlanHref(locale, index)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`mt-8 block border px-4 py-3 text-center text-xs font-bold uppercase tracking-[0.16em] ${index === 3 ?"border-gold bg-gold text-ink" : "border-ink bg-ink text-paper"}`}
+                    className={`mt-8 block border px-4 py-3 text-center text-xs font-bold uppercase tracking-[0.16em] vi-site-btn ${index === 3 ? "vi-site-btn-primary" : "vi-site-btn-secondary"}`}
                   >
                     {signalPageCopy?.now ?? "Entrar agora"}
                   </a>}
@@ -1976,7 +1976,7 @@ export default function SignalsPage() {
                   href={freeSignalsTestUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="premium-button-gold border border-gold bg-gold px-7 py-4 text-center text-sm font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5"
+                  className="premium-button-gold vi-site-btn vi-site-btn-primary border px-7 py-4 text-center text-sm font-black uppercase tracking-[0.16em] transition hover:-translate-y-0.5"
                 >
                   {isPt ? "Conhecer o Lobo gratuito" : t.signalBlock.cta}
                 </a>
@@ -1984,7 +1984,7 @@ export default function SignalsPage() {
                   href={whatsappChannels.pt?.formiga ?? "/canais-whatsapp"}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="premium-button-ghost border border-paper/[0.22] bg-paper/[0.04] px-7 py-4 text-center text-sm font-black uppercase tracking-[0.16em] text-paper transition hover:-translate-y-0.5 hover:border-rise hover:text-rise"
+                  className="premium-button-ghost vi-site-btn vi-site-btn-secondary border px-7 py-4 text-center text-sm font-black uppercase tracking-[0.16em] transition hover:-translate-y-0.5"
                 >
                   CONHECER CANAL FORMIGA
                 </a>

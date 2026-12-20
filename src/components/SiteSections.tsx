@@ -618,13 +618,13 @@ export function SiteChrome({
           <div className="mobile-drawer-actions">
             {isLimitedWebsiteLocale(locale) ? (
               websiteLanguageChannelLinks(locale).options.map(({ href, label }, index) => (
-                <a key={href} href={href} target="_blank" rel="noopener noreferrer" className={index === 0 ? "is-primary" : "is-channel"}>
+                <a key={href} href={href} target="_blank" rel="noopener noreferrer" className={index === 0 ? "is-primary vi-site-btn vi-site-btn-primary" : "is-channel vi-site-btn vi-site-btn-channel"}>
                   {label}
                 </a>
               ))
             ) : <>
-              <a href={safeT.freeChannel.link} target="_blank" rel="noopener noreferrer" className="is-primary">{safeT.freeChannel.button}</a>
-              <a href={mobileLoboHref} target="_blank" rel="noopener noreferrer" className="is-channel" data-mobile-channel="lobo">
+              <a href={safeT.freeChannel.link} target="_blank" rel="noopener noreferrer" className="is-primary vi-site-btn vi-site-btn-primary">{safeT.freeChannel.button}</a>
+              <a href={mobileLoboHref} target="_blank" rel="noopener noreferrer" className="is-channel vi-site-btn vi-site-btn-channel" data-mobile-channel="lobo">
                 {getLoboChannelButtonLabel(locale)}{mobileLoboUsesEnglish ? " (EN)" : ""}
               </a>
               <a href={localizedPage("/select")}>Select</a>
@@ -794,7 +794,7 @@ export function WhatsAppSignalExample({
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="premium-button-gold mt-8 inline-block border border-gold bg-gold px-6 py-4 text-sm font-bold uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5"
+              className="premium-button-gold vi-site-btn vi-site-btn-primary mt-8 inline-block border px-6 py-4 text-sm font-bold uppercase tracking-[0.16em] transition hover:-translate-y-0.5"
             >
               {t.signalExample.cta}
             </a>
@@ -802,14 +802,14 @@ export function WhatsAppSignalExample({
             <button
               type="button"
               onClick={onEliteClick}
-              className="premium-button-gold mt-8 inline-block border border-gold bg-gold px-6 py-4 text-sm font-bold uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5"
+              className="premium-button-gold vi-site-btn vi-site-btn-primary mt-8 inline-block border px-6 py-4 text-sm font-bold uppercase tracking-[0.16em] transition hover:-translate-y-0.5"
             >
               {t.signalExample.cta}
             </button>
           ) : (
             <a
               {...eliteLinkProps(locale)}
-              className="premium-button-gold mt-8 inline-block border border-gold bg-gold px-6 py-4 text-sm font-bold uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5"
+              className="premium-button-gold vi-site-btn vi-site-btn-primary mt-8 inline-block border px-6 py-4 text-sm font-bold uppercase tracking-[0.16em] transition hover:-translate-y-0.5"
             >
               {t.signalExample.cta}
             </a>
@@ -1186,7 +1186,7 @@ export function SupportFooter({
                 href={t.support.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="footer-support-button inline-flex min-h-12 items-center justify-center border border-gold bg-gold px-6 py-3 text-center text-xs font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5 hover:bg-[#d3ad5b]"
+                className="footer-support-button vi-site-btn vi-site-btn-primary inline-flex min-h-12 items-center justify-center border px-6 py-3 text-center text-xs font-black uppercase tracking-[0.16em] transition hover:-translate-y-0.5"
               >
                 {footerEditorial?.support?.[1] ?? t.support.button}
               </a>

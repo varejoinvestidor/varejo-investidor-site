@@ -1733,7 +1733,7 @@ export default function Home() {
   const formigaLanguageSuffix = !rolloutLocale && locale !== "en" && formigaHref === getFormigaChannelUrl("en", "") ? " (EN)" : "";
   const loboLanguageSuffix = !rolloutLocale && locale !== "en" && loboHref === getLoboChannelUrl("en") ? " (EN)" : "";
   const loboButtonClass =
-    "premium-button-ghost border border-ink/[0.18] bg-paper/[0.03] px-7 py-4 text-center text-sm font-bold uppercase tracking-[0.18em] text-ink transition hover:-translate-y-0.5";
+    "premium-button-ghost vi-site-btn vi-site-btn-secondary border px-7 py-4 text-center text-sm font-bold uppercase tracking-[0.18em] transition hover:-translate-y-0.5";
 
   return (
     <main lang={locale === "pt" ? "pt-BR" : locale} dir={isRtlLocale(locale) ? "rtl" : "ltr"} className="min-h-screen overflow-hidden bg-paper text-ink">
@@ -1774,7 +1774,7 @@ export default function Home() {
               {homeNative?.homeHeroSubtext ?? getHomeHeroSubtext(locale)}
             </motion.p>
             <motion.div variants={fadeUp} className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <a href={formigaHref} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("home_formiga_click", { locale })} className="premium-button-gold border border-gold bg-gold px-7 py-4 text-center text-sm font-bold uppercase tracking-[0.18em] text-ink shadow-premium transition hover:-translate-y-0.5">
+              <a href={formigaHref} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("home_formiga_click", { locale })} className="premium-button-gold vi-site-btn vi-site-btn-primary border px-7 py-4 text-center text-sm font-bold uppercase tracking-[0.18em] shadow-premium transition hover:-translate-y-0.5">
                 {channelPair?.[0]?.label ?? copy.hero.free}{formigaLanguageSuffix}
               </a>
               {loboHref ? (
@@ -1957,7 +1957,7 @@ export default function Home() {
                 </article>
               ))}
             </div>
-            {educationHref ? <a href={educationHref} onClick={() => trackVarejoClick("home_education_base_click", { locale })} className="premium-button-gold mt-5 inline-flex min-h-11 items-center border border-gold bg-gold px-5 py-3 text-xs font-black uppercase tracking-[0.14em] text-ink">
+            {educationHref ? <a href={educationHref} onClick={() => trackVarejoClick("home_education_base_click", { locale })} className="premium-button-gold vi-site-btn vi-site-btn-primary mt-5 inline-flex min-h-11 items-center border px-5 py-3 text-xs font-black uppercase tracking-[0.14em]">
               Conhecer a Formação completa →
             </a> : null}
           </div>
@@ -1976,7 +1976,7 @@ export default function Home() {
               <p className="text-[10px] font-black uppercase tracking-[0.36em] text-gold">{educationBase.eyebrow}</p>
               <h2 className="mt-4 font-serif text-4xl leading-[1.04] tracking-[-0.04em] md:text-6xl">{educationBase.title}</h2>
               <p className="mt-5 text-base leading-8 text-ink/[0.66] md:text-lg">{educationBase.text}</p>
-              {educationHref ? <a href={educationHref} onClick={() => trackVarejoClick("home_education_base_click", { locale })} className="premium-button-gold mt-8 inline-flex border border-gold bg-gold px-7 py-4 text-xs font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5">
+              {educationHref ? <a href={educationHref} onClick={() => trackVarejoClick("home_education_base_click", { locale })} className="premium-button-gold vi-site-btn vi-site-btn-primary mt-8 inline-flex border px-7 py-4 text-xs font-black uppercase tracking-[0.16em] transition hover:-translate-y-0.5">
                 {educationBase.cta}
               </a> : null}
               <div className="mt-5 flex flex-wrap gap-3" data-investor-profile-links>
@@ -2014,7 +2014,7 @@ export default function Home() {
             {localizedPage("/sinais") ? <a
               href={localizedPage("/sinais")}
               onClick={() => trackVarejoClick("home_elite_section_click", { locale })}
-              className="premium-button-gold mt-8 inline-flex border border-gold bg-gold px-7 py-4 text-center text-xs font-black uppercase tracking-[0.18em] text-ink transition hover:-translate-y-0.5"
+              className="premium-button-gold vi-site-btn vi-site-btn-primary mt-8 inline-flex border px-7 py-4 text-center text-xs font-black uppercase tracking-[0.18em] transition hover:-translate-y-0.5"
             >
               {eliteHome.cta}
             </a> : null}
@@ -2062,7 +2062,7 @@ export default function Home() {
             </p>
             {localizedPage("/select") ? <a
               href={localizedPage("/select")}
-              className="premium-button-gold mt-8 inline-flex border border-gold bg-gold px-7 py-4 text-center text-xs font-black uppercase tracking-[0.18em] text-ink transition hover:-translate-y-0.5"
+              className="premium-button-gold vi-site-btn vi-site-btn-primary mt-8 inline-flex border px-7 py-4 text-center text-xs font-black uppercase tracking-[0.18em] transition hover:-translate-y-0.5"
             >
               {selectHome.cta}
             </a> : null}
@@ -2125,7 +2125,7 @@ export default function Home() {
             </p>
             {localizedPage("/private") ? <a
               href={localizedPage("/private")}
-              className="premium-button-gold mt-8 inline-flex border border-gold bg-gold px-7 py-4 text-center text-xs font-black uppercase tracking-[0.18em] text-ink transition hover:-translate-y-0.5"
+              className="premium-button-gold vi-site-btn vi-site-btn-primary mt-8 inline-flex border px-7 py-4 text-center text-xs font-black uppercase tracking-[0.18em] transition hover:-translate-y-0.5"
             >
               {privateHome.cta}
             </a> : null}
@@ -2195,7 +2195,7 @@ export default function Home() {
                   <h3 className="font-serif text-3xl leading-[1.05] tracking-[-0.035em] md:text-4xl">{account.fxproTitle}</h3>
                   <p className="mt-5 max-w-xl flex-1 leading-8 text-ink/[0.64]">{account.fxproText}</p>
                 </div>
-                {!rolloutLocale ? <a href={homeFxproLinks[locale]} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("fxpro_click", { locale, source: "home_account_card" })} className="premium-button-gold mt-8 w-full border border-gold bg-gold px-6 py-4 text-center text-xs font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5">
+                {!rolloutLocale ? <a href={homeFxproLinks[locale]} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("fxpro_click", { locale, source: "home_account_card" })} className="premium-button-gold vi-site-btn vi-site-btn-primary mt-8 w-full border px-6 py-4 text-center text-xs font-black uppercase tracking-[0.16em] transition hover:-translate-y-0.5">
                   {account.fxproCta}
                 </a> : null}
               </div>
@@ -2212,7 +2212,7 @@ export default function Home() {
                   <h3 className="font-serif text-3xl leading-[1.05] tracking-[-0.035em] md:text-4xl">{account.binanceTitle}</h3>
                   <p className="mt-5 max-w-xl flex-1 leading-8 text-ink/[0.64]">{account.binanceText}</p>
                 </div>
-                {!rolloutLocale ? <a href={binanceLink} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("binance_click", { locale, source: "home_account_card" })} className="premium-button-gold mt-8 w-full border border-gold bg-gold px-6 py-4 text-center text-xs font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5">
+                {!rolloutLocale ? <a href={binanceLink} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("binance_click", { locale, source: "home_account_card" })} className="premium-button-gold vi-site-btn vi-site-btn-primary mt-8 w-full border px-6 py-4 text-center text-xs font-black uppercase tracking-[0.16em] transition hover:-translate-y-0.5">
                   {account.binanceCta}
                 </a> : null}
               </div>
@@ -2271,13 +2271,13 @@ export default function Home() {
               </p>
             ) : null}
             <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
-              <a href={formigaHref} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("home_final_formiga_click", { locale })} className="premium-button-gold border border-gold bg-gold px-7 py-4 text-sm font-bold uppercase tracking-[0.16em] text-ink transition">
+              <a href={formigaHref} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("home_final_formiga_click", { locale })} className="premium-button-gold vi-site-btn vi-site-btn-primary border px-7 py-4 text-sm font-bold uppercase tracking-[0.16em] transition">
                 {channelPair?.[0]?.label ?? copy.final.free}{formigaLanguageSuffix}
               </a>
-              {educationHref ? <a href={educationHref} onClick={() => trackVarejoClick("home_final_education_click", { locale })} className="premium-button-ghost border border-paper/[0.25] bg-paper/[0.04] px-7 py-4 text-sm font-bold uppercase tracking-[0.16em] text-paper transition">
+              {educationHref ? <a href={educationHref} onClick={() => trackVarejoClick("home_final_education_click", { locale })} className="premium-button-ghost vi-site-btn vi-site-btn-secondary border px-7 py-4 text-sm font-bold uppercase tracking-[0.16em] transition">
                 {copy.hero.services}
               </a> : null}
-              <a data-home-support href={t.support.link} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("home_support_click", { locale, source: "final" })} className="premium-button-ghost border border-paper/[0.25] bg-paper/[0.04] px-7 py-4 text-sm font-bold uppercase tracking-[0.16em] text-paper transition">
+              <a data-home-support href={t.support.link} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("home_support_click", { locale, source: "final" })} className="premium-button-ghost vi-site-btn vi-site-btn-secondary border px-7 py-4 text-sm font-bold uppercase tracking-[0.16em] transition">
                 {t.support.button}
               </a>
             </div>

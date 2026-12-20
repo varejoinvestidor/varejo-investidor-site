@@ -126,10 +126,6 @@ html[data-site-theme="light"] .vi-public-articles .lobo-portal-banner p {
 html[data-site-theme="light"] .vi-public-articles .lobo-portal-banner .lobo-portal-kicker {
   color: var(--article-accent) !important;
 }
-html[data-site-theme] .vi-public-articles .lobo-portal-banner .lobo-portal-cta {
-  background: #09643c !important;
-  color: #fff !important;
-}
 
 /* Long-form contingency articles: paper in the light theme, charcoal in the dark theme. */
 .vi-article-archive .vi-archive-cover,

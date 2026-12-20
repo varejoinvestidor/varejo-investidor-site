@@ -266,7 +266,7 @@ export function PublisherArticleView({
               <div className="mx-auto max-w-3xl">
                 <h2 id="article-next-step" className="font-serif text-2xl tracking-tight">Próximo passo</h2>
                 <p className="mb-4 mt-2 text-sm leading-6 text-paper/75">{nextStep.detail}</p>
-                <Link prefetch={false} href={nextStep.href} className="inline-flex min-h-11 items-center border border-gold/30 px-4 py-2 text-sm font-bold text-gold">
+                <Link prefetch={false} href={nextStep.href} className="vi-site-btn vi-site-btn-secondary inline-flex min-h-11 items-center border px-4 py-2 text-sm font-bold">
                   {nextStep.label}
                 </Link>
               </div>

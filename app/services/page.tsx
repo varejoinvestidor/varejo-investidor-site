@@ -843,7 +843,7 @@ export default function ServicesPage() {
                 {(!newLocale || verifiedLocalizedPath(service.href, newLocale)) ? (
                   <a
                     href={newLocale ? verifiedLocalizedPath(service.href, newLocale)! : service.href}
-                    className="premium-button-gold mt-6 inline-flex w-full items-center justify-center border border-gold bg-gold px-7 py-4 text-center text-xs font-black uppercase tracking-[0.18em] text-ink transition hover:-translate-y-0.5 hover:bg-[#d8ad52]"
+                    className="premium-button-gold vi-site-btn vi-site-btn-primary mt-6 inline-flex w-full items-center justify-center border px-7 py-4 text-center text-xs font-black uppercase tracking-[0.18em] transition hover:-translate-y-0.5"
                   >
                     {service.cta}
                   </a>
@@ -907,7 +907,7 @@ export default function ServicesPage() {
                   href={ICHIMOKU_PRODUCT_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="premium-button-gold mt-5 inline-flex w-full items-center justify-center border border-gold bg-gold px-5 py-4 text-xs font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-1 hover:bg-[#d8ad52]"
+                  className="premium-button-gold vi-site-btn vi-site-btn-primary mt-5 inline-flex w-full items-center justify-center border px-5 py-4 text-xs font-black uppercase tracking-[0.16em] transition hover:-translate-y-1"
                 >
                   Comprar agora
                 </a>
@@ -963,7 +963,7 @@ export default function ServicesPage() {
                     href={service.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="premium-button-gold mt-6 block w-full border border-gold bg-gold px-5 py-4 text-center text-sm font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5"
+                    className="premium-button-gold vi-site-btn vi-site-btn-primary mt-6 block w-full border px-5 py-4 text-center text-sm font-black uppercase tracking-[0.16em] transition hover:-translate-y-0.5"
                   >
                     {service.cta}
                   </a>
@@ -1081,7 +1081,7 @@ export default function ServicesPage() {
                   href={ICHIMOKU_PRODUCT_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 inline-flex w-full items-center justify-center border border-gold bg-gold px-5 py-4 text-xs font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-1 hover:bg-[#d8ad52] hover:shadow-[0_0_22px_rgba(201,155,62,0.22)]"
+                  className="vi-site-btn vi-site-btn-primary mt-5 inline-flex w-full items-center justify-center border px-5 py-4 text-xs font-black uppercase tracking-[0.16em] transition hover:-translate-y-1"
                 >
                   Comprar agora
                 </a>
@@ -1127,7 +1127,7 @@ export default function ServicesPage() {
                 href="https://wa.me/5519983393147?text=Ol%C3%A1%21%20Gostaria%20de%20conversar%20sobre%20a%20contrata%C3%A7%C3%A3o%20de%20uma%20palestra%20do%20Varejo%20Investidor."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="premium-button-gold inline-flex min-h-11 items-center justify-center border border-gold bg-gold px-5 py-3 text-center text-sm font-black uppercase tracking-[0.12em] text-ink"
+                className="premium-button-gold vi-site-btn vi-site-btn-primary inline-flex min-h-11 items-center justify-center border px-5 py-3 text-center text-sm font-black uppercase tracking-[0.12em]"
               >
                 Falar com o suporte
               </a>

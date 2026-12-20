@@ -1,0 +1,83 @@
+/* Opt-in palette for public CTAs; retain page-specific layout and route behavior.
+   Dark/light values come from globals.css, site-theme.css, and Tailwind ink/paper.
+   Do not apply to Admin, embedded market controls, badges, or gains/losses. */
+html[data-site-theme] {
+  --vi-btn-primary: #c6994a;
+  --vi-btn-primary-hover: #d4a858;
+  --vi-btn-primary-text: #050505;
+  --vi-btn-primary-border: #c6994a;
+  --vi-btn-secondary: #0b0b0b;
+  --vi-btn-secondary-hover: #161616;
+  --vi-btn-secondary-text: #f4f0e8;
+  --vi-btn-secondary-border: #c6994a;
+  --vi-btn-channel: #0a6b3f;
+  --vi-btn-channel-text: #fbfaf7;
+  --vi-btn-channel-border: #0f8f56;
+  --vi-btn-focus: #fbfaf7;
+  --vi-btn-focus-inner: #050505;
+}
+
+html[data-site-theme="light"] {
+  --vi-btn-primary: #c9a24a;
+  --vi-btn-primary-hover: #d3ad5b;
+  --vi-btn-primary-text: #1a1206;
+  --vi-btn-primary-border: #7a5518;
+  --vi-btn-secondary: #ffffff;
+  --vi-btn-secondary-hover: #f6f3ed;
+  --vi-btn-secondary-text: #16130f;
+  --vi-btn-secondary-border: #7a5518;
+  --vi-btn-channel-border: #0a6b3f;
+  --vi-btn-focus: #050505;
+  --vi-btn-focus-inner: #fbfaf7;
+}
+
+html[data-site-theme] :is(a, button, span).vi-site-btn.vi-site-btn-primary,
+html[data-site-theme] .site-header a.nav-link[aria-current="page"] {
+  background: var(--vi-btn-primary) !important;
+  color: var(--vi-btn-primary-text) !important;
+  border-color: var(--vi-btn-primary-border) !important;
+}
+
+html[data-site-theme] :is(a, button).vi-site-btn.vi-site-btn-primary:not(:disabled, [aria-disabled="true"]):hover {
+  background: var(--vi-btn-primary-hover) !important;
+  border-color: var(--vi-btn-primary-border) !important;
+}
+
+html[data-site-theme] :is(a, button, span).vi-site-btn.vi-site-btn-secondary {
+  background: var(--vi-btn-secondary) !important;
+  color: var(--vi-btn-secondary-text) !important;
+  border-color: var(--vi-btn-secondary-border) !important;
+}
+
+html[data-site-theme] :is(a, button).vi-site-btn.vi-site-btn-secondary:not(:disabled, [aria-disabled="true"]):hover {
+  background: var(--vi-btn-secondary-hover) !important;
+  border-color: var(--vi-btn-secondary-border) !important;
+}
+
+html[data-site-theme] :is(a, button, span).vi-site-btn.vi-site-btn-channel {
+  background: var(--vi-btn-channel) !important;
+  color: var(--vi-btn-channel-text) !important;
+  border-color: var(--vi-btn-channel-border) !important;
+}
+
+html[data-site-theme] :is(a, button).vi-site-btn.vi-site-btn-channel:not(:disabled, [aria-disabled="true"]):hover,
+html[data-site-theme] .lobo-portal-banner a:hover .vi-site-btn-channel {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+html[data-site-theme] :is(a, button).vi-site-btn:focus-visible,
+html[data-site-theme] .site-header a.nav-link[aria-current="page"]:focus-visible,
+html[data-site-theme] .lobo-portal-banner a:focus-visible .vi-site-btn-channel {
+  outline: 2px solid var(--vi-btn-focus) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 2px var(--vi-btn-focus-inner) !important;
+}
+
+@media (forced-colors: active) {
+  html[data-site-theme] :is(a, button).vi-site-btn:focus-visible,
+  html[data-site-theme] .site-header a.nav-link[aria-current="page"]:focus-visible,
+  html[data-site-theme] .lobo-portal-banner a:focus-visible .vi-site-btn-channel {
+    outline-color: Highlight !important;
+  }
+}

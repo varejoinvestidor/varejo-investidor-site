@@ -74,7 +74,7 @@ export function ElitePaymentCards({ isPt, internationalSubscribeLabel, primaryCh
               href={ELITE_LASTLINK_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="premium-button-gold mt-8 flex w-full items-center justify-center border border-gold bg-gold px-5 py-4 text-center text-sm font-black uppercase tracking-[0.18em] text-ink transition hover:-translate-y-0.5"
+              className="premium-button-gold vi-site-btn vi-site-btn-primary mt-8 flex w-full items-center justify-center border px-5 py-4 text-center text-sm font-black uppercase tracking-[0.18em] transition hover:-translate-y-0.5"
             >
               Pagar em reais
             </a>
@@ -106,7 +106,7 @@ export function ElitePaymentCards({ isPt, internationalSubscribeLabel, primaryCh
                 href={primaryCheckoutUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="premium-button-gold mt-6 flex w-full items-center justify-center border border-gold bg-gold px-5 py-4 text-center text-sm font-black uppercase tracking-[0.14em] text-ink transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:w-fit"
+                className="premium-button-gold vi-site-btn vi-site-btn-primary mt-6 flex w-full items-center justify-center border px-5 py-4 text-center text-sm font-black uppercase tracking-[0.14em] transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:w-fit"
               >
                 Subscribe via Lastlink
               </a>
@@ -130,7 +130,7 @@ export function ElitePaymentCards({ isPt, internationalSubscribeLabel, primaryCh
                   href={ELITE_STRIPE_LINKS[index]}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`border border-gold px-4 py-3 text-center text-[11px] font-black uppercase tracking-[0.16em] transition hover:-translate-y-0.5 hover:bg-paper hover:text-ink ${showPrimaryCheckout ? "text-gold" : "bg-gold text-ink"}`}
+                  className={`vi-site-btn border px-4 py-3 text-center text-[11px] font-black uppercase tracking-[0.16em] transition hover:-translate-y-0.5 ${showPrimaryCheckout ? "vi-site-btn-secondary" : "vi-site-btn-primary"}`}
                   aria-label={showPrimaryCheckout ? `${subscribeLabel}: ${period}` : undefined}
                 >
                   {subscribeLabel}
