@@ -5,7 +5,8 @@ import { FinanceCardMark, type FinanceMark } from "../FinanceCardVisual";
 import { EditorialCardIllustration, type CardIllustration } from "../EditorialCardIllustration";
 import { SiteChrome, SupportFooter, useSiteLocale } from "../SiteSections";
 import { LANGUAGE_CATALOG } from "../../i18n/languageCatalog";
-import { isRtlLocale } from "../../i18n/locales";
+import { isRtlLocale, SUPPORTED_LOCALES } from "../../i18n/locales";
+import { commercialAuditLabels } from "../../data/commercialAuditLabels";
 import { localizedPath } from "../../i18n/routing";
 import { partnersCopyFor, type PartnerCategory } from "../../partners/copy";
 import { portalCopy } from "../../partners/portalCopy";
@@ -34,6 +35,9 @@ const onboardingArt: readonly CardIllustration[] = ["formiga", "conversation", "
 export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { settings?: PartnersPublicSettings }) {
   const { locale, changeLocale, t } = useSiteLocale();
   const copy = portalCopy(locale);
+  const [siteLanguageLabel, equityCardLabel] = commercialAuditLabels(locale);
+  const siteLanguageCount = new Intl.NumberFormat(locale).format(SUPPORTED_LOCALES.length);
+  const siteLanguages = `${siteLanguageCount}${locale === "zh" || locale === "ja" || locale === "ko" ? "" : " "}${siteLanguageLabel}`;
   const products = partnersCopyFor(locale).products;
   const formCopy = partnersCopyFor(locale);
   const contactCopy: Record<PartnerCategory, { label: string; message: string }> = {
@@ -81,7 +85,7 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
               </div>
               <ul className="mt-8 flex flex-wrap gap-6 text-sm text-paper/70">
                 <li>{copy.since}</li>
-                <li>{copy.langs}</li>
+                <li>{siteLanguages}</li>
                 <li>{copy.markets}</li>
               </ul>
             </div>
@@ -108,7 +112,7 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
               {stages.map((stage) => (
                 <article key={stage.name} className="flex h-full flex-col border border-white/10 p-5">
                   <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#3dce8a]">{stage.name} · {stage.role}</p>
-                  <p className="mt-3 font-serif text-3xl leading-tight">{stage.rate === "equity" ? `${rate(stage.rate)}% societária` : `${rate(stage.rate)}%`}</p>
+                  <p className="mt-3 font-serif text-3xl leading-tight">{stage.rate === "equity" ? equityCardLabel : `${rate(stage.rate)}%`}</p>
                   <div className="mt-4 flex h-[300px] items-end justify-center">
                     <Image src={stage.src} unoptimized={stage.rate === "leader"} alt={stage.name} width={stage.width} height={stage.height} className="max-h-[300px] w-auto max-w-full object-contain object-bottom" />
                   </div>

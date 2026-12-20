@@ -1,5 +1,7 @@
 "use client";
 
+import { commercialAuditLabels } from "../data/commercialAuditLabels";
+
 import { VarejoTimeline } from "./VarejoTimeline";
 
 import { motion, useReducedMotion } from "framer-motion";
@@ -631,9 +633,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
   const archiveRange = firstArchiveYear === lastArchiveYear ? String(firstArchiveYear ?? "") : `${firstArchiveYear}–${lastArchiveYear}`;
   const archiveScope = `${formatNumber(reportsData.length, locale)} ${historyCopy.months} · ${archiveRange}`;
   const latestNumber = displayedData?.latestOfficialSignalNumber;
-  const latestOfficialNumberLabel = locale === "pt" ? "Último sinal oficial" :
-    locale === "es" ? "Última señal oficial" : locale === "hi" ? "नवीनतम आधिकारिक सिग्नल" :
-    locale === "ja" ? "最新の公式シグナル" : "Latest official signal";
+  const latestOfficialNumberLabel = commercialAuditLabels(locale)[2];
   const recordedSignalsLabel = locale === "pt" ? "sinais contabilizados nos relatórios" :
     locale === "es" ? "señales contabilizadas en los reportes" :
     locale === "hi" ? "रिपोर्टों में गिने गए सिग्नल" :
@@ -780,6 +780,9 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
           </div>
           <p role="status" data-elite-source={source.state} className={`${chartStyles.panel} mt-4 text-sm leading-relaxed`}>
             {historyCopy[source.state]}
+            {historyOnly && source.state === "current" && latestNumber !== undefined && (
+              <strong className="mt-2 block">{latestOfficialNumberLabel}: <bdi>#{formatNumber(latestNumber, locale)}</bdi></strong>
+            )}
             {reportsData.length > 0 && <strong className="mt-2 block">{archiveScope}</strong>}
             {(source.confirmedAt ?? displayedData?.archivedAt) && <time className="mt-1 block text-xs text-[color:var(--chart-muted)]" dateTime={source.confirmedAt ?? displayedData?.archivedAt}>{new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }).format(new Date((source.confirmedAt ?? displayedData?.archivedAt)!))} UTC</time>}
           </p>
