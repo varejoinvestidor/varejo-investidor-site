@@ -77,7 +77,7 @@ function mapSummary(
     title: row.title === row.title.toLocaleUpperCase(row.language)
       ? row.title.toLocaleLowerCase(row.language).replace(/\p{L}/u, (first) => first.toLocaleUpperCase(row.language))
       : row.title,
-    readingMinutes: row.content ? estimateReadingTimeMinutes(row.content) : 0,
+    readingMinutes: row.content ? estimateReadingTimeMinutes(row.content, row.language ?? "pt") : 0,
     subtitle: row.subtitle ?? "",
     excerpt: row.excerpt ?? "",
     cover_image: row.cover_image,
@@ -228,7 +228,7 @@ const getCachedCatalog = unstable_cache(async (language: string) => {
       cover_image: publicCatalogImage(article.cover_image, siteOrigin, storageOrigin),
     })),
   };
-}, ["publisher-catalog-v3-summaries"], { revalidate: PUBLISHER_CATALOG_TTL_SECONDS, tags: [PUBLISHER_CATALOG_TAG] });
+}, ["publisher-catalog-v4-reading-time"], { revalidate: PUBLISHER_CATALOG_TTL_SECONDS, tags: [PUBLISHER_CATALOG_TAG] });
 
 type PublicCatalogResult =
   | { status: "current" | "snapshot"; capturedAt: string; articles: PublicArticleSummary[] }
@@ -326,7 +326,7 @@ const readCachedPublishedArticle = unstable_cache(async (slug: string, language:
   const article = await getPublishedArticleBySlug(slug, language, true);
   if (!article) throw new PublishedArticleNotFound();
   return article;
-}, ["publisher-public-article-detail-v1"], {
+}, ["publisher-public-article-detail-v2-reading-time"], {
   revalidate: PUBLISHER_CATALOG_TTL_SECONDS,
   tags: [PUBLISHER_CATALOG_TAG],
 });
@@ -358,7 +358,7 @@ const readRelatedPool = unstable_cache(async (language: string, category: string
   if (error && /youtube_|video_primary|column/i.test(error.message)) ({ data, error } = await read(listColumnsLegacy));
   if (error || !data) throw new Error("Publisher related source unavailable");
   return hydrateSummaries(data as unknown as ArticleRow[], supabase);
-}, ["publisher-public-related-by-category-v2-summaries"], {
+}, ["publisher-public-related-by-category-v3-reading-time"], {
   revalidate: PUBLISHER_CATALOG_TTL_SECONDS,
   tags: [PUBLISHER_CATALOG_TAG],
 });

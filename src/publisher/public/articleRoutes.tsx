@@ -48,7 +48,7 @@ function archivedSummaries(pageLocale: Locale): PublicArticleSummary[] {
   return publicArchive(pageLocale).map((post) => ({
     id: `archive:${post.slug}`, language: pageLocale, slug: post.slug, title: post.title, subtitle: post.subtitle,
     excerpt: post.description, cover_image: post.image, published_at: post.date, updated_at: post.dateModified,
-    featured: Boolean(post.featured), readingMinutes: Number.parseInt(post.readingTime, 10) || 5,
+    featured: Boolean(post.featured), readingMinutes: Number.parseInt(post.readingTime, 10) || 0,
     category_id: null, category_slug: post.category, category_name: getCategoryLabel(pageLocale, post.category),
     author_name: post.author, seo_title: post.seoTitle, seo_description: post.seoDescription, videos: emptyArticleVideos(),
   }));
