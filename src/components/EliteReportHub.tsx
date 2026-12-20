@@ -630,15 +630,27 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
   const firstArchiveYear = reportsData[0]?.year, lastArchiveYear = reportsData.at(-1)?.year;
   const archiveRange = firstArchiveYear === lastArchiveYear ? String(firstArchiveYear ?? "") : `${firstArchiveYear}–${lastArchiveYear}`;
   const archiveScope = `${formatNumber(reportsData.length, locale)} ${historyCopy.months} · ${archiveRange}`;
-  const heroStats =
+  const latestNumber = displayedData?.latestOfficialSignalNumber;
+  const latestOfficialNumberLabel = locale === "pt" ? "Último sinal oficial" :
+    locale === "es" ? "Última señal oficial" : locale === "hi" ? "नवीनतम आधिकारिक सिग्नल" :
+    locale === "ja" ? "最新の公式シグナル" : "Latest official signal";
+  const recordedSignalsLabel = locale === "pt" ? "sinais contabilizados nos relatórios" :
+    locale === "es" ? "señales contabilizadas en los reportes" :
+    locale === "hi" ? "रिपोर्टों में गिने गए सिग्नल" :
+    locale === "ja" ? "レポートで集計したシグナル" : "signals counted in reports";
+  const reportHeroStats =
     displayedData?.stats && recordedSignals != null
       ? [
           archiveScope,
-          `${formatNumber(recordedSignals, locale)} ${historyCopy.signals}`,
+          `${formatNumber(recordedSignals, locale)} ${recordedSignalsLabel}`,
           `${displayedData.stats.totalPips >= 0 ? "+" : ""}${formatNumber(displayedData.stats.totalPips, locale)} ${historyCopy.publicPips}`,
           `${historyCopy.winRate}: ${displayedData.stats.winRate}`,
         ]
       : copy.heroStats;
+  const heroStats = latestNumber === undefined ? reportHeroStats : [
+    `${latestOfficialNumberLabel}: #${formatNumber(latestNumber, locale)}`,
+    ...reportHeroStats,
+  ];
 
   const monthlyReportsNewestFirst = useMemo(() => reportsData.slice().reverse(), [reportsData]);
 

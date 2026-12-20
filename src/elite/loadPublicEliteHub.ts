@@ -24,7 +24,10 @@ export function getEmbeddedEliteArchive() { return archive; }
 type ServerSnapshot = ConfirmedEliteSnapshot & { rawMonthRows: EliteMonthlyReportRow[]; rawOperationRows: EliteOperationRow[] };
 
 async function readPublicEliteHub(): Promise<ServerSnapshot> {
-  const remote = await fetchPublicEliteData({ sourceRead: true });
+  const [remote, latestOfficialSignalNumber] = await Promise.all([
+    fetchPublicEliteData({ sourceRead: true }),
+    import("./latestOfficialSignalNumber.server").then((module) => module.readLatestOfficialSignalNumber()),
+  ]);
   // A failed revalidation must reject. A successful empty/error placeholder
   // would overwrite the last good Data Cache value.
   if (!remote || (!remote.monthly.length && !remote.operations.length)) throw new Error("Elite public source unavailable");
@@ -37,6 +40,7 @@ async function readPublicEliteHub(): Promise<ServerSnapshot> {
 
   return {
     confirmedAt,
+    latestOfficialSignalNumber,
     rawMonthRows,
     rawOperationRows: remote.operations.map(prepareEliteArchiveRow),
     monthly: merged.monthly,
@@ -52,7 +56,7 @@ async function readPublicEliteHub(): Promise<ServerSnapshot> {
 }
 
 /** Reuse one upstream fetch across routes and locales, with SWR on the data only. */
-const readCachedEliteHub = unstable_cache(async () => packPublicEliteCache(await readPublicEliteHub()), ["elite-public-hub-snapshot-v3"], {
+const readCachedEliteHub = unstable_cache(async () => packPublicEliteCache(await readPublicEliteHub()), ["elite-public-hub-snapshot-v4"], {
   revalidate: ELITE_SOURCE_REFRESH_SECONDS,
   tags: [ELITE_PUBLIC_CACHE_TAG],
 });

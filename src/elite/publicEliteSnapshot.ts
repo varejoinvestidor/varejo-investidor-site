@@ -22,6 +22,7 @@ export type EliteSourceStatus =
 
 export type ElitePublicData = EliteHistoryData & {
   source: EliteSourceStatus;
+  latestOfficialSignalNumber?: number;
   historyYearSeries?: { year: number; value: number; signals: number; yearPips: number }[];
   assetCounts?: Record<string, number>;
   activeOperations?: HubOperation[];
@@ -30,7 +31,10 @@ export type ElitePublicData = EliteHistoryData & {
 };
 
 export type ConfirmedEliteSnapshot = EliteHistoryData &
-  Required<Pick<ElitePublicData, "activeOperations" | "traderPerformance" | "trend">> & { confirmedAt: string };
+  Required<Pick<ElitePublicData, "activeOperations" | "traderPerformance" | "trend">> & {
+    confirmedAt: string;
+    latestOfficialSignalNumber?: number;
+  };
 
 export function eliteSourceAt(confirmedAt: string | null, now: number): EliteSourceStatus {
   const timestamp = confirmedAt ? Date.parse(confirmedAt) : Number.NaN;
@@ -75,8 +79,8 @@ export function publishEliteSnapshot(
       source: archive.monthly.length || archive.completedOperations.length ? { state: "archive", confirmedAt: null } : { state: "unavailable", confirmedAt: null },
     };
   }
-  const { monthly, completedOperations, stats, activeOperations, traderPerformance, trend } = snapshot;
-  const history = { monthly, completedOperations: completedOperations.map(protectElitePublicOperation), stats, source };
+  const { monthly, completedOperations, stats, activeOperations, traderPerformance, trend, latestOfficialSignalNumber } = snapshot;
+  const history = { monthly, completedOperations: completedOperations.map(protectElitePublicOperation), stats, source, latestOfficialSignalNumber };
   if (source.state === "snapshot") return history;
   return { ...history, activeOperations: activeOperations.map(protectElitePublicOperation), traderPerformance, trend };
 }

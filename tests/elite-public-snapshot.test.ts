@@ -162,3 +162,13 @@ test("equivalent numeric and named admin months are displayed together", () => {
   assert.equal(month?.operations.length, 1);
   assert.equal(month?.summary?.totalPips, 35);
 });
+
+test("the official ordinal is separate from totals and absent from stale archives and history API", () => {
+  const withOrdinal = { ...fixture, latestOfficialSignalNumber: 4515 };
+  const fresh = publishEliteSnapshot(withOrdinal, archive, timestamp + 2000);
+  assert.equal(fresh.latestOfficialSignalNumber, 4515);
+  assert.equal(fresh.completedOperations.length, 1);
+  assert.equal(fresh.completedOperations[0]?.takePrice, null);
+  assert.equal(eliteHistoryPayload(fresh).latestOfficialSignalNumber, undefined);
+  assert.equal(publishEliteSnapshot(withOrdinal, archive, timestamp + ELITE_SNAPSHOT_MAX_AGE_MS).latestOfficialSignalNumber, undefined);
+});

@@ -26,8 +26,8 @@ import { ArticleBannerBlock, PublisherArticleBanners } from "./PublisherArticleB
 import { PublisherArticleContents } from "./PublisherArticleContents";
 import { ArticleHeroVideo } from "./ArticleHeroVideo";
 import { hasArticleVideo, youtubePosterUrl } from "../../publisher/types/video";
-import { localizedPath } from "../../i18n/routing";
 import { dateLocaleForArticles } from "../../publisher/public/hubCopy";
+import { articleNextStep, relatedArticlesHeading } from "../../publisher/public/articleNextStep";
 
 export function PublisherArticleView({
   article,
@@ -43,6 +43,7 @@ export function PublisherArticleView({
   const { locale, t, changeLocale } = useSiteLocale();
   const reading = estimateReadingTimeMinutes(article.content);
   const lang = article.language || "pt";
+  const nextStep = articleNextStep(lang, article.slug);
   const exercisePet = lang === "pt" && article.slug === "forex-o-mercado-das-moedas-e-a-disputa-invisivel-entre-economias" ? "lobo"
     : lang === "pt" && article.slug === "o-tamanho-da-sua-base-define-o-tamanho-da-sua-aposentadoria" ? "formiga" : undefined;
   const pageLang = lang === "en" ? "en" : lang === "es" ? "es" : "pt";
@@ -260,38 +261,23 @@ export function PublisherArticleView({
             </section>
           ) : null}
 
-          <section className="border-t border-gold/[0.14] px-5 py-10 md:px-8">
-            <div className="mx-auto flex max-w-5xl flex-wrap gap-3">
-              {(pageLang === "en"
-                ? [
-                    ["Training", localizedPath("/educacao", lang)],
-                    ["Elite Research", localizedPath("/sinais", lang)],
-                    ["Gold market", localizedPath("/ouro", lang)],
-                  ]
-                : pageLang === "es"
-                  ? [
-                      ["Formación", localizedPath("/educacao", lang)],
-                      ["Research Elite", localizedPath("/sinais", lang)],
-                      ["Mercado del oro", localizedPath("/ouro", lang)],
-                    ]
-                  : [
-                      ["Formação", localizedPath("/educacao", lang)],
-                      ["Research Elite", localizedPath("/sinais", lang)],
-                      ["Mercado do ouro", localizedPath("/ouro", lang)],
-                    ]
-              ).map(([label, href]) => (
-                <Link key={href} href={href} className="border border-gold/30 px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-gold">
-                  {label}
+          {nextStep ? (
+            <section className="border-t border-gold/[0.14] px-5 py-10 md:px-8" aria-labelledby="article-next-step">
+              <div className="mx-auto max-w-3xl">
+                <h2 id="article-next-step" className="font-serif text-2xl tracking-tight">Próximo passo</h2>
+                <p className="mb-4 mt-2 text-sm leading-6 text-paper/75">{nextStep.detail}</p>
+                <Link prefetch={false} href={nextStep.href} className="inline-flex min-h-11 items-center border border-gold/30 px-4 py-2 text-sm font-bold text-gold">
+                  {nextStep.label}
                 </Link>
-              ))}
-            </div>
-          </section>
+              </div>
+            </section>
+          ) : null}
 
           {related.length ? (
             <section className="border-t border-gold/[0.14] px-5 py-14 md:px-8">
               <div className="mx-auto max-w-5xl">
                 <h2 className="font-serif text-3xl tracking-tight">
-                  {pageLang === "en" ? "Related articles" : pageLang === "es" ? "Artículos relacionados" : "Artigos relacionados"}
+                  {relatedArticlesHeading(lang)}
                 </h2>
                 <RelatedArticleList items={related} hrefFor={articlePath} watchLabel={videoLabels.watch} />
               </div>

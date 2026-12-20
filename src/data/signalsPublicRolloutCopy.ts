@@ -104,9 +104,7 @@ export const limitedSignalsCopy = {
         "Криптоактиви",
         "Інституційний аналіз",
         "Закрита спільнота",
-        "Записи занять Formiga",
-        "Записи занять Lobo",
-        "Записи занять Harpia",
+        "Записи занять про угоди й сигнали Varejo Investidor Elite",
         "Доступ до Elite"
       ],
       "packagesEyebrow": "Пакети",
@@ -117,7 +115,7 @@ export const limitedSignalsCopy = {
         "100% сигналів",
         "Закрита група",
         "Аналітика ринку",
-        "Записи занять",
+        "Записи занять про угоди й сигнали Varejo Investidor Elite",
         "Матеріали рівня Harpia",
         "Огляд світових ринків"
       ],
@@ -629,9 +627,7 @@ export const limitedSignalsCopy = {
         "aset kripto",
         "analisis dari sudut institusi",
         "komuniti tertutup",
-        "rakaman kelas Formiga",
-        "rakaman kelas Lobo",
-        "rakaman kelas Harpia",
+        "Rakaman kelas tentang dagangan dan isyarat Varejo Investidor Elite",
         "perkhidmatan Elite"
       ],
       "packagesEyebrow": "Pakej",
@@ -642,7 +638,7 @@ export const limitedSignalsCopy = {
         "100% daripada isyarat",
         "Kumpulan eksklusif",
         "Analisis pasaran",
-        "Rakaman kelas",
+        "Rakaman kelas tentang dagangan dan isyarat Varejo Investidor Elite",
         "Kandungan tahap Harpia",
         "Perkhidmatan pasaran yang lengkap"
       ],
