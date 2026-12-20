@@ -9,7 +9,7 @@ import { FormigaChannelBanner } from "../src/components/banners/FormigaChannelBa
 import { InstitutionPartnersSection } from "../src/components/institutions/InstitutionPartnersSection";
 import { INSTITUTIONAL_CHARACTER_ART } from "../src/data/institutionalCharacterArt";
 import { SiteChrome, SupportFooter, fadeUp, trackVarejoClick, useSiteLocale } from "../src/components/SiteSections";
-import { getInsightsPath } from "../src/data/insightsContent";
+import { getInsightsPath, insightLabels } from "../src/data/insightsContent";
 import { getHomeLocalizedCards } from "../src/i18n/homeScreenshotCards";
 import {
   getFormigaChannelUrl,
@@ -23,13 +23,14 @@ import { getHomeHeroSubtext, homeHeroSubtext } from "../src/data/homeHeroSubtext
 import {
   getAuthorityLanguageCard,
   getHomeHeroLanguageStat,
-  getIntroLanguageStat,
 } from "../src/data/languageCountCopy";
 import { homeLiteCopyHe } from "../src/data/homeLiteCopyHe";
 import { homePrivateCopyByLocale, homeSelectCopyByLocale } from "../src/data/homeSelectPrivateCopy";
 import { isRtlLocale } from "../src/i18n";
 import { isLimitedWebsiteLocale } from "../src/i18n/locales";
 import { verifiedLocalizedPath } from "../src/i18n/routing";
+import { getSharedNavigationCopy, researchNavLabel } from "../src/i18n/sharedNavigationCopy";
+import { getPublisherHubPath } from "../src/publisher/public/paths";
 import { nativeHomePacks } from "../src/data/home-rollout";
 import { WebsiteLanguageChannelLinks, websiteLanguageChannelLinks } from "../src/components/WebsiteLanguageChannelLinks";
 import LocalizedLaunchHome from "../src/components/LocalizedLaunchHome";
@@ -1714,9 +1715,6 @@ export default function Home() {
     ...authorityBase,
     cards: authorityBase.cards.map((card, index) => (index === 1 ? languageAuthorityCard : card)),
   };
-  const introStats = copy.intro.stats.map((stat) =>
-    /^\d+\s+(?:idiomas|languages|мови|bahasa)$/iu.test(stat) ? getIntroLanguageStat(locale) : stat,
-  );
   const educationBase = homeNative?.homeEducationBaseCopy ?? localizedCards?.education ?? homeEducationBaseCopy[locale] ?? homeEducationBaseCopy.en;
   const institutions = homeNative?.homeInstitutionsCopy ?? homeInstitutionsCopy[locale] ?? homeInstitutionsCopy.en;
   const finalCtas = homeNative?.homeFinalCtas ?? homeFinalCtas[locale] ?? homeFinalCtas.en;
@@ -1726,6 +1724,13 @@ export default function Home() {
   const privateHome = homeNative?.baseHomePrivateCopyByLocale ?? (isSupportedLocale(locale) ? homePrivateCopyByLocale[locale] : homePrivateCopyByLocale.en);
   const finalText = "text" in copy.final ? copy.final.text : undefined;
   const localizedPage = (path: string) => verifiedLocalizedPath(path, locale) ?? undefined;
+  const navLabels = getSharedNavigationCopy(locale);
+  const introActions = isSupportedLocale(locale) ? [
+    { href: getPublisherHubPath(locale), label: locale === "uk" ? "Статті" : locale === "ms" ? "Artikel" : insightLabels[locale]?.nav ?? insightLabels.en.nav },
+    { href: localizedPage("/sinais"), label: researchNavLabel[locale] },
+    { href: localizedPage("/ferramentas"), label: navLabels.tools },
+    { href: localizedPage("/canais-whatsapp"), label: navLabels.channels },
+  ] : [];
   const educationHref = localizedPage("/educacao");
   const channelPair = rolloutLocale ? websiteLanguageChannelLinks(rolloutLocale).options : undefined;
   const formigaHref = rolloutLocale ? channelPair?.[0]?.href : getFormigaChannelUrl(locale, t.freeChannel.link);
@@ -1871,15 +1876,16 @@ export default function Home() {
             <h2 className="mt-5 text-balance font-serif text-4xl leading-[1.04] tracking-[-0.04em] md:text-6xl">
               {copy.intro.title}
             </h2>
-            <div data-home-editorial="intro">
+            <div data-home-editorial="intro" className="hidden lg:block">
               <EditorialCardIllustration name="study" />
             </div>
-            <div className="home-stats mt-9 grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
-              {introStats.map((stat) => (
-                <div key={stat} className="strategic-stat border-l-2 border-gold/[0.68] bg-paper px-4 py-4 shadow-fine">
-                  <p className="text-sm font-bold uppercase tracking-[0.16em] text-ink">{stat}</p>
-                </div>
-              ))}
+            <div className="home-stats mt-9 hidden gap-3 lg:grid lg:grid-cols-1">
+              {introActions.map(({ label, href }) => href ? (
+                <a key={href} href={href} className="strategic-stat flex items-start justify-between gap-3 border-l-2 border-gold/[0.68] bg-paper px-4 py-4 text-sm font-bold uppercase tracking-[0.16em] text-ink shadow-fine hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>
+                  <span aria-hidden="true" className="shrink-0">{isRtlLocale(locale) ? "←" : "→"}</span>
+                </a>
+              ) : null)}
             </div>
           </div>
           <div className="grid gap-5 text-base leading-8 text-ink/[0.7] md:text-lg md:leading-9">
