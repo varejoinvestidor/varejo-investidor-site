@@ -41,8 +41,8 @@ export function PublisherArticleView({
   countryMap?: ReactNode;
 }) {
   const { locale, t, changeLocale } = useSiteLocale();
-  const reading = estimateReadingTimeMinutes(article.content);
   const lang = article.language || "pt";
+  const reading = estimateReadingTimeMinutes(article.content, lang);
   const nextStep = articleNextStep(lang, article.slug);
   const exercisePet = lang === "pt" && article.slug === "forex-o-mercado-das-moedas-e-a-disputa-invisivel-entre-economias" ? "lobo"
     : lang === "pt" && article.slug === "o-tamanho-da-sua-base-define-o-tamanho-da-sua-aposentadoria" ? "formiga" : undefined;
@@ -214,7 +214,7 @@ export function PublisherArticleView({
                 <time dateTime={article.published_at}>{new Date(article.published_at).toLocaleDateString(
                   dateLocaleForArticles(lang), { timeZone: "UTC" },
                 )}</time>{" "}
-                · {reading} min
+                {reading > 0 ? <> · {reading} min</> : null}
               </p>
               <h1 className="mt-5 font-serif text-5xl leading-[0.96] tracking-[-0.05em] text-paper md:text-7xl">{article.title}</h1>
               {article.subtitle ? (

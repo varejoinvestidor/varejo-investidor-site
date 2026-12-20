@@ -4,7 +4,7 @@ import ciclosVarejo from "../../../content/insights/pt/ciclos-economicos-varejo.
 import bitcoinLiquidez from "../../../content/insights/pt/bitcoin-liquidez-e-risco.json";
 import etfsPatrimonio from "../../../content/insights/pt/etfs-acoes-globais-patrimonio.json";
 import type { InsightArticleRecord, InsightPost } from "./types";
-import { collectArticlePlainText, estimateReadingTimeMinutes } from "./readingTime";
+import { collectArticlePlainText, collectArchiveReadingText, estimateReadingTimeMinutes } from "./readingTime";
 
 const editorialRecords: InsightArticleRecord[] = [
   dolarGlobal as InsightArticleRecord,
@@ -41,7 +41,7 @@ export function recordToPost(record: InsightArticleRecord): InsightPost {
     personaLead: record.personaLead,
     date: record.datePublished,
     dateModified: record.dateModified,
-    readingTime: estimateReadingTimeMinutes(plain, record.locale),
+    readingTime: estimateReadingTimeMinutes(collectArchiveReadingText(record), record.locale),
     image: record.image,
     imageAlt: record.imageAlt,
     imageCaption: record.imageCaption,

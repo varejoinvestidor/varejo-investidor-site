@@ -1,3 +1,5 @@
+import { readingMinutesForText } from "../../lib/readingTime";
+
 type TipTapNode = {
   type?: string;
   text?: string;
@@ -17,7 +19,6 @@ export function collectTipTapPlainText(doc: Record<string, unknown>): string[] {
   return chunks;
 }
 
-export function estimateReadingTimeMinutes(doc: Record<string, unknown>) {
-  const words = collectTipTapPlainText(doc).join(" ").trim().split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.ceil(words / 200));
+export function estimateReadingTimeMinutes(doc: Record<string, unknown>, locale = "pt") {
+  return readingMinutesForText(collectTipTapPlainText(doc).join(" "), locale);
 }
