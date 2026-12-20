@@ -62,6 +62,7 @@ const WORKSPACES: readonly Workspace[] = [
   { id: "analytics", label: "Dados do site", description: "Consulte tráfego, cliques, regiões e relatórios de acesso.", items: [
     link(analytics, "Visão geral · Dados do site"), link(`${analytics}/relatorios`, "Relatórios de tráfego"),
     link(`${analytics}/paginas`, "Páginas"), link(`${analytics}/cliques`, "Cliques e CTAs"), link(`${analytics}/regioes`, "Regiões e países"), link(`${analytics}/redes-sociais`, "Redes sociais"),
+    link(`${analytics}/conexoes`, "Saúde das conexões"),
   ] },
   { id: "settings", label: "Equipe e configurações", description: "Encontre categorias, tags, autores e gestão de usuários.", items: [
     link("/admin/configuracoes", "Configurações"), link("/admin/usuarios", "Usuários"),
