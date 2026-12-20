@@ -1843,7 +1843,7 @@ export default function Home() {
             </div>
             <div className={`grid gap-4 md:grid-cols-2 ${showLoboJourney ? "xl:grid-cols-3" : "xl:grid-cols-4"}`}>
               {journeyCards.map((step) => {
-                const href = step.href === "formiga" ? formigaHref : step.href === "lobo" ? loboHref : step.href === "elite" ? localizedPage("/sinais") : localizedPage(`/${step.href}`);
+                const href = step.href === "formiga" ? formigaHref : step.href === "lobo" ? (loboHref ?? undefined) : step.href === "elite" ? localizedPage("/sinais") : localizedPage(`/${step.href}`);
                 const external = step.href === "formiga" || step.href === "lobo";
                 const mark = journeyMarks[step.href];
                 return (
