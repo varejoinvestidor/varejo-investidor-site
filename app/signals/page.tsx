@@ -2037,7 +2037,12 @@ export default function SignalsPage() {
 
       <ForexBrokerBannerWide language={locale} /></>}
 
-      <SupportFooter t={t} locale={locale} onLocaleChange={changeLocale} />
+      <SupportFooter
+        t={t}
+        locale={locale}
+        onLocaleChange={changeLocale}
+        termsAndRisksLink={isPt ? "/termos-e-riscos" : undefined}
+      />
     </main>
   );
 }

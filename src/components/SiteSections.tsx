@@ -912,10 +912,12 @@ export function SupportFooter({
   t,
   locale,
   onLocaleChange,
+  termsAndRisksLink,
 }: {
   t: (typeof translations)[Locale];
   locale: Locale;
   onLocaleChange: (locale: Locale) => void;
+  termsAndRisksLink?: string;
 }) {
   const brandTagline = isSupportedLocale(locale) ? brandTaglineByLocale[locale] : brandTaglineByLocale.pt;
   const footerLabels = getSharedNavigationCopy(locale);
@@ -1219,6 +1221,11 @@ export function SupportFooter({
             <p className="mt-2 text-sm leading-7 text-paper/[0.74]">
               {footerEditorial?.disclaimer?.[1] ?? t.disclaimer.text}
             </p>
+            {termsAndRisksLink ? (
+              <a href={termsAndRisksLink} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-paper underline underline-offset-4 hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+                Termos de uso e riscos da renda variável
+              </a>
+            ) : null}
           </section>
         </div>
       </footer>
