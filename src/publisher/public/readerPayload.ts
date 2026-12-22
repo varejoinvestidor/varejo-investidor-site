@@ -158,10 +158,12 @@ export function publisherReader(row: PublicArticleDetail, url: string, origin: s
 export function archiveReader(post: InsightPost, requested: string, url: string, category: string, origin: string, storage?: string): ArticleReader | null {
   if (post.locale !== requested || post.status !== "published" || !publishedAt(post.date) || !brief(post.title)) return null;
   const reading = Number.parseInt(post.readingTime, 10);
+  const canonical = canonicalArticlePath(url, origin);
+  const shortUrl = canonical ? new URL(`/a/${articleShortCode(canonical)}`, origin).href : undefined;
   return {
     language: post.locale, slug: post.slug, title: brief(post.title), subtitle: brief(post.subtitle), excerpt: text(post.description, 3000),
     author: brief(post.author), category: brief(category) || null, coverImage: stableImage(post.image, origin, storage), publishedAt: post.date,
-    updatedAt: updated(post.dateModified), url, readingMinutes: Number.isFinite(reading) ? Math.max(0, Math.min(240, reading)) : 0,
+    updatedAt: updated(post.dateModified), url, shortUrl, readingMinutes: Number.isFinite(reading) ? Math.max(0, Math.min(240, reading)) : 0,
     video: null, blocks: blocksFromArchive(post, origin, storage),
   };
 }
