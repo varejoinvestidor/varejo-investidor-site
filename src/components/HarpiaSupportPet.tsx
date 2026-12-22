@@ -134,7 +134,7 @@ export function HarpiaSupportPet({ locale, support, hidden = false, onContact }:
               href={whatsappHref(support.link, message, topic)}
               target="_blank"
               rel="noopener noreferrer"
-              className={styles.topicLink}
+              className={styles.topicLink} data-vi-track="support_harpia_click"
               onClick={() => {
                 onContact?.();
                 setOpen(false);

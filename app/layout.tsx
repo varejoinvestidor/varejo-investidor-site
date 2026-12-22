@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { ViSiteAnalytics } from "../src/analytics/ViSiteAnalytics";
+import { AnalyticsPreferencePanel } from "../src/analytics/AnalyticsPreferencePanel";
 import { SiteJsonLd } from "../src/components/SiteJsonLd";
 import { RequestLocaleProvider } from "../src/i18n/RequestLocale";
 import { SiteSearchProvider } from "../src/components/SiteSearch";
@@ -55,6 +56,7 @@ export default function RootLayout({
         <SiteJsonLd />
         <ViSiteAnalytics />
         <RequestLocaleProvider locale={locale}><SiteSearchProvider locale={locale}>{children}</SiteSearchProvider></RequestLocaleProvider>
+        <AnalyticsPreferencePanel locale={locale} />
       </body>
     </html>
   );

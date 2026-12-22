@@ -1,3 +1,4 @@
+import { probeViAnalyticsSchema } from "../ensureSchema";
 import { createPublisherServiceClient } from "../../publisher/supabase/service";
 import {
   fetchPublisherArticlePathViews,
@@ -16,46 +17,9 @@ import type {
 } from "../types";
 import { resolveAnalyticsRange } from "../periods";
 
-export type AnalyticsSchemaState = "ok" | "missing" | "unconfigured" | "partial";
+export type AnalyticsSchemaState = "ok" | "missing" | "unconfigured" | "partial" | "unavailable";
 
-export async function probeAnalyticsSchema(): Promise<AnalyticsSchemaState> {
-  const admin = createPublisherServiceClient();
-  if (!admin) return "unconfigured";
-  const { error } = await admin.from("site_analytics_events").select("id", { head: true }).limit(0);
-  if (error) {
-    const msg = error.message ?? "";
-    if (error.code === "PGRST205" || /could not find the table/i.test(msg)) return "missing";
-    return "missing";
-  }
-
-  const { error: geoColError } = await admin
-    .from("site_analytics_events")
-    .select("country_code, region_id", { head: true, count: "exact" })
-    .limit(0);
-  if (geoColError && /country_code|region_id|column|schema cache/i.test(geoColError.message)) {
-    return "partial";
-  }
-
-  const from = new Date(0).toISOString();
-  const to = new Date().toISOString();
-  const { error: regionRpcError } = await admin.rpc("analytics_by_region", {
-    p_from: from,
-    p_to: to,
-    p_limit: 1,
-  });
-  if (regionRpcError && /analytics_by_region|Could not find the function|PGRST202/i.test(regionRpcError.message)) {
-    return "partial";
-  }
-  const { error: clicksRpcError } = await admin.rpc("analytics_top_clicks", {
-    p_from: from,
-    p_to: to,
-    p_limit: 1,
-  });
-  if (clicksRpcError && /ungrouped column|analytics_top_clicks/i.test(clicksRpcError.message)) {
-    return "partial";
-  }
-  return "ok";
-}
+export const probeAnalyticsSchema = probeViAnalyticsSchema;
 
 function toIso(d: Date) {
   return d.toISOString();

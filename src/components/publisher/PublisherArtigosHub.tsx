@@ -6,7 +6,7 @@ import "./publisherPublicTheme.css";
 import Link from "next/link";
 import { PublisherCatalogNotice, type PublisherCatalogNoticeState } from "./PublisherCatalogNotice";
 import Image from "next/image";
-import { Fragment, useMemo, useState, useCallback, useEffect } from "react";
+import { Fragment, useMemo, useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { SiteChrome, SupportFooter, fadeUp, useSiteLocale } from "../SiteSections";
 import { isLimitedWebsiteLocale } from "../../i18n/locales";
@@ -80,9 +80,6 @@ export function PublisherArtigosHub({
   const archiveMatches = remote?.term === term && remote.language === language ? remote.results : null;
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [category, setCategory] = useState<string | null>(null);
-  const [featuredHover, setFeaturedHover] = useState(false);
-  const onFeaturedEnter = useCallback(() => setFeaturedHover(true), []);
-  const onFeaturedLeave = useCallback(() => setFeaturedHover(false), []);
 
   const featured = articles.find((a) => a.featured) ?? articles[0];
   const featuredVertical = Boolean(featured && hasArticleVideo(featured.videos) && articleUsesVerticalLayout(featured.videos));
@@ -233,10 +230,6 @@ export function PublisherArtigosHub({
                     ? "editorial-featured--vertical md:grid md:grid-cols-[minmax(240px,360px)_1fr] lg:grid-cols-[minmax(280px,400px)_1fr]"
                     : ""
                 }`}
-                onMouseEnter={onFeaturedEnter}
-                onMouseLeave={onFeaturedLeave}
-                onFocus={onFeaturedEnter}
-                onBlur={onFeaturedLeave}
               >
                 <div
                   className={`${featuredVertical ? "flex items-stretch justify-center border-b border-gold/[0.14] bg-black p-4 md:border-b-0 md:border-r md:p-5 lg:p-6" : ""}`}
@@ -245,8 +238,8 @@ export function PublisherArtigosHub({
                     <ArticleVideoThumb
                       videos={featured.videos}
                       title={featured.title}
+                      cover={featured.cover_image}
                       variant="featured"
-                      boostPlay={featuredHover}
                       className="transition duration-500 group-hover:scale-[1.01]"
                     />
                   ) : featured.cover_image ? (

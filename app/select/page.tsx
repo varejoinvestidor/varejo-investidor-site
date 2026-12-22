@@ -1,6 +1,7 @@
 "use client";
 
 import { wealthUkMsCopy, type WealthUkMsLocale } from "../../src/data/copy/wealthUkMsCopy";
+import { getSelectRegionalCopy } from "../../src/data/copy/selectRegionalCopy";
 import { NativeWealthFaq } from "../../src/components/NativeWealthFaq";
 
 import { SELECT_MANAGEMENT_FEE, SELECT_REFERENCE_RATE, SELECT_PERFORMANCE_RATE } from "../../src/select/fees";
@@ -465,8 +466,9 @@ const localizedCopy: Partial<Record<string, Copy>> = {
 const rtlLocales = new Set(["ar", "ur", "fa", "he"]);
 
 function getCopy(locale: string): Copy {
-  if (locale === "uk" || locale === "ms") {
-    const native = wealthUkMsCopy.select[locale];
+  const regional = getSelectRegionalCopy(locale);
+  if (regional || locale === "uk" || locale === "ms") {
+    const native = regional?.copy ?? wealthUkMsCopy.select[locale as WealthUkMsLocale];
     return {
       ...native,
       architecture: {
@@ -543,7 +545,9 @@ export default function SelectPage() {
   const copy = getCopy(locale);
   const localePack: WealthUkMsLocale | null = locale === "uk" || locale === "ms" ? locale : null;
   const native = localePack ? wealthUkMsCopy.aux[localePack] : null;
-  const formatLang = localePack === "uk" ? "uk-UA" : localePack === "ms" ? "ms-MY" : undefined;
+  const regional = getSelectRegionalCopy(locale);
+  const pageAux = regional?.aux ?? native;
+  const formatLang = regional?.ui.locale ?? (localePack === "uk" ? "uk-UA" : localePack === "ms" ? "ms-MY" : undefined);
   const formatMoney = (value: number, currency: "BRL" | "USD") => formatSelectMoney(value, currency, formatLang);
   const formatPercent = (value: number) => formatSelectPercent(value, formatLang);
   const isBrazilian = locale === "pt";
@@ -583,7 +587,7 @@ export default function SelectPage() {
   const grossBarWidth = Math.min(100, Math.max(0, (simulation.grossResult / Math.max(simulation.grossResult, simulation.netResult, 1)) * 100));
   const netBarWidth = Math.min(100, Math.max(0, (simulation.netResult / Math.max(simulation.grossResult, simulation.netResult, 1)) * 100));
   const feeThresholdPosition = (SELECT_REFERENCE_RATE / 40) * 100;
-  const simulatorNotes = native?.selectNotes ?? (isBrazilian
+  const simulatorNotes = pageAux?.selectNotes ?? (isBrazilian
     ? {
         fixedTitle: "Parâmetros fixos da estrutura Select",
         capitalHint: "Valor mínimo: R$ 250.000",
@@ -624,7 +628,7 @@ export default function SelectPage() {
         exampleSimpleTitle: "Simplified example",
         referenceSimple: "Range without performance",
       });
-  const fixedParameterHints = native?.fixedHints ?? (
+  const fixedParameterHints = pageAux?.fixedHints ?? (
     locale === "ja"
       ? ["モニタリングとサポート", "この水準までは成功報酬なし", "超過利益に対する報酬"]
       : locale === "hi"
@@ -647,7 +651,7 @@ export default function SelectPage() {
     [copy.simulator.performanceRate, formatMoney(simulation.performance, currency), "-"],
     [copy.simulator.managementFee, formatMoney(simulation.management, currency), "-"],
   ];
-  const brokerCopy = native?.brokers ?? (isBrazilian
+  const brokerCopy = pageAux?.brokers ?? (isBrazilian
     ? {
         eyebrow: "Corretoras utilizadas na estrutura",
         title: "A conta continua em seu nome.",
@@ -832,7 +836,7 @@ export default function SelectPage() {
               },
               {
                 title: brokerCopy.cryptoTitle,
-                tag: localePack === "uk" ? "Криптоактиви" : localePack === "ms" ? "Aset kripto" : "Crypto",
+                tag: regional?.ui.crypto ?? (localePack === "uk" ? "Криптоактиви" : localePack === "ms" ? "Aset kripto" : "Crypto"),
                 text: brokerCopy.cryptoText,
                 button: brokerCopy.binanceButton,
                 href: BINANCE_URL,
@@ -901,7 +905,7 @@ export default function SelectPage() {
       <section className="bg-paper px-5 py-16 text-ink md:px-8 md:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.4fr_0.6fr] lg:items-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.55 }} variants={fadeUp}>
-            <p className="text-xs font-black uppercase tracking-[0.28em] text-gold">{localePack === "uk" ? "Глобальна експозиція" : localePack === "ms" ? "Pendedahan global" : "Exposição global"}</p>
+            <p className="text-xs font-black uppercase tracking-[0.28em] text-gold">{regional?.ui.exposure ?? (localePack === "uk" ? "Глобальна експозиція" : localePack === "ms" ? "Pendedahan global" : "Exposição global")}</p>
             <h2 className="mt-4 font-serif text-4xl leading-[1] tracking-[-0.045em] md:text-6xl">{copy.global.title}</h2>
             <p className="mt-6 text-base leading-8 text-ink/[0.68] md:text-lg">{copy.global.text}</p>
           </motion.div>
@@ -1044,7 +1048,7 @@ export default function SelectPage() {
                             : "border-gold/[0.22] bg-ink/[0.52] text-paper/[0.68] hover:border-gold hover:text-paper"
                         }`}
                       >
-                        {option} {option === 1 ? "ano" : "anos"}
+                        {option} {regional?.ui.year ?? (option === 1 ? "ano" : "anos")}
                       </button>
                     ))}
                   </div>
@@ -1072,7 +1076,7 @@ export default function SelectPage() {
                     <motion.p key={`final-${simulation.final}`} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="select-result-figure mt-4 whitespace-nowrap font-serif text-[clamp(1.35rem,2.4vw,2.35rem)] leading-none tracking-[-0.04em] text-paper">
                       {formatMoney(simulation.final, currency)}
                     </motion.p>
-                    <p className="mt-3 text-sm font-bold text-paper/[0.56]">{years} {years === 1 ? "ano" : "anos"} de horizonte</p>
+                    <p className="mt-3 text-sm font-bold text-paper/[0.56]">{years} {regional?.ui.year ?? (years === 1 ? "ano de horizonte" : "anos de horizonte")}</p>
                   </div>
                 </div>
 

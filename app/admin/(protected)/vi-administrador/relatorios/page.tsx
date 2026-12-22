@@ -108,7 +108,7 @@ function SummaryCard({
       <dl className="mt-4 grid gap-2 text-sm">
         <SummaryRow label="Page views" value={summary?.page_views} />
         <SummaryRow label="Cliques" value={summary?.clicks} />
-        <SummaryRow label="Sessões" value={summary?.unique_sessions} />
+        <SummaryRow label="Navegadores observados" value={summary?.unique_sessions} />
       </dl>
     </div>
   );
@@ -148,7 +148,7 @@ function ReportBlock({
               <th className="px-2 py-2">Bucket</th>
               <th className="px-2 py-2 text-right">Views</th>
               <th className="px-2 py-2 text-right">Cliques</th>
-              <th className="px-2 py-2 text-right">Sessões</th>
+              <th className="px-2 py-2 text-right">Navegadores</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line/10 text-paper/75">

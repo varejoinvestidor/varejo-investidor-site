@@ -42,7 +42,7 @@ export default async function ViAdministradorRegioesPage({ searchParams }: Props
                 label={row.region_label || regionLabel(row.region_id)}
                 value={row.page_views}
                 max={maxRegion}
-                hint={`${row.unique_sessions.toLocaleString("pt-BR")} sessões · ${row.clicks.toLocaleString("pt-BR")} cliques`}
+                hint={`${row.unique_sessions.toLocaleString("pt-BR")} navegadores · ${row.clicks.toLocaleString("pt-BR")} cliques`}
               />
             ))
           ) : (
@@ -58,7 +58,7 @@ export default async function ViAdministradorRegioesPage({ searchParams }: Props
                 label={row.locale === "—" ? "Indefinido" : row.locale}
                 value={row.page_views}
                 max={maxLocale}
-                hint={`${row.unique_sessions.toLocaleString("pt-BR")} sessões`}
+                hint={`${row.unique_sessions.toLocaleString("pt-BR")} navegadores`}
               />
             ))
           ) : (

@@ -175,6 +175,9 @@ export async function middleware(request: NextRequest) {
       targetPath = `/${[routeLocaleFolder === "tl" && firstSegment === "fil" ? "fil" : routeLocaleFolder, "artigos", ...rest.slice(1)].join("/")}`;
     } else if (rest.length === 1 && (firstPageSegment === "plataformas" || firstPageSegment === "canais-whatsapp")) {
       targetPath = `/${firstPageSegment}`;
+    } else if (rest.length === 1 && firstPageSegment === "select" && firstSegment === urlLocale && ["id", "th", "vi", "zh", "tl", "bn"].includes(urlLocale)) {
+      // These Select editions have explicit locale routes and native metadata.
+      targetPath = null;
     } else if (firstPageSegment && rootHandledPages.has(firstPageSegment)) {
       targetPath = `/${rest.join("/")}`;
     } else if (firstSegment === "fil" && rest[0] !== "artigos" && !articleAliasSegments.has(rest[0] ?? "")) {

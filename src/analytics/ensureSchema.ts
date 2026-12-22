@@ -1,58 +1,61 @@
+import { cache } from "react";
 import { runSqlMigrationFiles, VI_ANALYTICS_MIGRATION_FILES } from "../publisher/schema/runSqlMigrations";
 import { resolvePostgresConnectionString } from "../publisher/schema/postgresConnection";
 import { createPublisherServiceClient } from "../publisher/supabase/service";
 import type { AnalyticsSchemaState } from "./admin/queries";
 
+type ProbeState = AnalyticsSchemaState;
+
 export type EnsureViAnalyticsResult =
   | { ok: true; state: AnalyticsSchemaState; installed: boolean }
-  | { ok: false; error: string; state: AnalyticsSchemaState };
+  | { ok: false; error: string; state: ProbeState };
 
-async function probeState(): Promise<AnalyticsSchemaState> {
-  const admin = createPublisherServiceClient();
-  if (!admin) return "unconfigured";
-  const { error } = await admin.from("site_analytics_events").select("id", { head: true }).limit(0);
-  if (error) {
-    const msg = error.message ?? "";
-    if (error.code === "PGRST205" || /could not find the table/i.test(msg)) return "missing";
-    return "missing";
-  }
-
-  const { error: geoColError } = await admin
-    .from("site_analytics_events")
-    .select("country_code, region_id", { head: true, count: "exact" })
-    .limit(0);
-  if (geoColError && /country_code|region_id|column|schema cache/i.test(geoColError.message)) {
-    return "partial";
-  }
-
-  const from = new Date(0).toISOString();
-  const to = new Date().toISOString();
-  const { error: regionRpcError } = await admin.rpc("analytics_by_region", {
-    p_from: from,
-    p_to: to,
-    p_limit: 1,
-  });
-  if (regionRpcError && /analytics_by_region|Could not find the function|PGRST202/i.test(regionRpcError.message)) {
-    return "partial";
-  }
-  const { error: clicksRpcError } = await admin.rpc("analytics_top_clicks", {
-    p_from: from,
-    p_to: to,
-    p_limit: 1,
-  });
-  if (clicksRpcError && /ungrouped column|analytics_top_clicks/i.test(clicksRpcError.message)) {
-    return "partial";
-  }
-  return "ok";
+function knownSchemaGap(code: string | null | undefined): ProbeState {
+  // Fail closed: permissions, network failures, timeouts and unknown errors
+  // must not start a migration or be reported as a healthy schema.
+  if (code === "PGRST205" || code === "42P01") return "missing";
+  if (code === "PGRST202" || code === "42883" || code === "42703" || code === "PGRST204") return "partial";
+  return "unavailable";
 }
 
-/** Aplica migrations VI Analytics quando Postgres está configurado (idempotente). */
+async function readViAnalyticsSchema(): Promise<ProbeState> {
+  const admin = createPublisherServiceClient();
+  if (!admin) return "unconfigured";
+  try {
+    const { error } = await admin.from("site_analytics_events")
+      .select("id,country_code,region_id", { head: true }).limit(0);
+    if (error) return knownSchemaGap(error.code);
+
+    // Both functions use [p_from, p_to). Equal bounds prove execution ACL
+    // and schema resolution without aggregating retained history.
+    const bound = new Date(0).toISOString();
+    const args = { p_from: bound, p_to: bound, p_limit: 1 };
+    const [regions, clicks] = await Promise.all([
+      admin.rpc("analytics_by_region", args),
+      admin.rpc("analytics_top_clicks", args),
+    ]);
+    const states = [regions.error, clicks.error].filter(e => e != null)
+      .map(e => knownSchemaGap(e.code));
+    if (states.includes("unavailable")) return "unavailable";
+    if (states.includes("missing")) return "missing";
+    if (states.length) return "partial";
+    return "ok";
+  } catch {
+    return "unavailable";
+  }
+}
+
+export const probeViAnalyticsSchema = cache(readViAnalyticsSchema);
+
+/** Installation is only requested from an explicit privileged route. */
 export async function ensureViAnalyticsSchema(): Promise<EnsureViAnalyticsResult> {
-  const before = await probeState();
+  const before = await readViAnalyticsSchema();
   if (before === "ok") return { ok: true, state: "ok", installed: false };
-  // partial: colunas/RPCs incompletos, reaplica migrations incrementais
   if (before === "unconfigured") {
-    return { ok: false, error: "Supabase service role indisponível.", state: "unconfigured" };
+    return { ok: false, error: "Supabase service role indisponível.", state: before };
+  }
+  if (before === "unavailable") {
+    return { ok: false, error: "Não foi possível verificar o schema com segurança. Nenhuma migração foi executada.", state: before };
   }
 
   if (!resolvePostgresConnectionString()) {
@@ -66,8 +69,8 @@ export async function ensureViAnalyticsSchema(): Promise<EnsureViAnalyticsResult
   const migrated = await runSqlMigrationFiles(VI_ANALYTICS_MIGRATION_FILES);
   if (!migrated.ok) return { ok: false, error: migrated.error, state: before };
 
-  const after = await probeState();
-  if (after === "ok" || after === "partial") {
+  const after = await readViAnalyticsSchema();
+  if (after === "ok") {
     return { ok: true, state: after, installed: true };
   }
   return { ok: false, error: "Migration aplicada mas o schema ainda incompleto.", state: after };

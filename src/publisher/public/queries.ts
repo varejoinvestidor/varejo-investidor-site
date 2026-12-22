@@ -376,31 +376,47 @@ export function publisherArticleUrl(slug: string, language = "pt") {
   return absoluteSiteUrl(getPublisherArticlePath(language, slug));
 }
 
+// Refresh the complete sitemap index atomically. Do not catch origin errors here:
+// a failed refresh must not replace an earlier successful Next Data Cache entry.
+const readPublishedSitemapRows = unstable_cache(async () => {
+  const { SUPPORTED_LOCALES } = await import("../../i18n/locales");
+  const db = createPublisherPublicClient({ sourceRead: true });
+  if (!db) throw new Error("Publisher sitemap source unavailable");
+  const pageSize = 400;
+  const now = new Date().toISOString();
+  const rows: Array<{ slug: string; language: string; published_at: string | null; updated_at: string | null }> = [];
+  for (let from = 0; ; from += pageSize) {
+    const { data, error } = await db.from("articles")
+      .select("slug, language, published_at, updated_at")
+      .in("language", [...SUPPORTED_LOCALES])
+      .eq("status", "published")
+      .or(`published_at.lte.${now},published_at.is.null`)
+      .order("id", { ascending: true })
+      .range(from, from + pageSize - 1);
+    if (error || !data) throw new Error("Publisher sitemap source unavailable");
+    rows.push(...data);
+    if (data.length < pageSize) break;
+  }
+  return rows;
+}, ["publisher-public-sitemap-index-v3"], { revalidate: 900, tags: [PUBLISHER_CATALOG_TAG] });
+
 export async function getPublisherSitemapEntries(): Promise<{ url: string; lastModified?: Date }[]> {
   const { SUPPORTED_LOCALES } = await import("../../i18n/locales");
   const { getPublisherHubPath } = await import("./paths");
-
-  const byLocale = await Promise.all(SUPPORTED_LOCALES.map((lang) => getPublishedArticleIndex(lang)));
-  const hubSeen = new Set<string>();
-  const entries: { url: string; lastModified?: Date }[] = [];
-
-  for (let i = 0; i < SUPPORTED_LOCALES.length; i++) {
-    const lang = SUPPORTED_LOCALES[i];
-    const articles = byLocale[i];
-    const hub = getPublisherHubPath(lang);
-    if (!hubSeen.has(hub)) {
-      hubSeen.add(hub);
-      entries.push({ url: absoluteSiteUrl(hub) });
-    }
-    for (const a of articles) {
-      entries.push({
-        url: publisherArticleUrl(a.slug, lang),
-        lastModified: new Date(a.updated_at || a.published_at),
-      });
-    }
+  const rows = await readPublishedSitemapRows();
+  const entries = new Map<string, { url: string; lastModified?: Date }>();
+  for (const lang of SUPPORTED_LOCALES) {
+    const url = absoluteSiteUrl(getPublisherHubPath(lang));
+    entries.set(url, { url });
   }
-
-  return entries;
+  for (const row of rows) {
+    if (!row.slug || !SUPPORTED_LOCALES.some(locale => locale === row.language)) continue;
+    const url = publisherArticleUrl(row.slug, row.language);
+    const timestamp = row.updated_at || row.published_at;
+    const lastModified = timestamp ? new Date(timestamp) : undefined;
+    entries.set(url, lastModified && Number.isFinite(lastModified.getTime()) ? { url, lastModified } : { url });
+  }
+  return [...entries.values()];
 }
 
 import { estimateReadingTimeMinutes } from "./tiptapPlainText";

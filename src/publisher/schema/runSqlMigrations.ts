@@ -28,6 +28,7 @@ export const VI_ANALYTICS_MIGRATION_FILES = [
   "20260320120000_vi_analytics_top_clicks_fix.sql",
   "20260320140000_vi_analytics_backfill_geo.sql",
   "20260322120000_security_hardening.sql",
+  "20261222090100_analytics_service_acl.sql",
 ] as const;
 
 export const SUPABASE_INCREMENTAL_MIGRATION_FILES = [
@@ -35,6 +36,7 @@ export const SUPABASE_INCREMENTAL_MIGRATION_FILES = [
   ...ELITE_MIGRATION_FILES,
   "20260316120000_supabase_api_grants.sql",
   ...VI_ANALYTICS_MIGRATION_FILES,
+  "20261222090000_publisher_storage_select_and_trigger_path.sql",
 ] as const;
 
 export const FULL_PUBLISHER_MIGRATION_FILES = [

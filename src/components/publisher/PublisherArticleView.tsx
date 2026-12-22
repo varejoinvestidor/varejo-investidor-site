@@ -25,7 +25,7 @@ import { getSiteSocialLinksForLanguage, socialFollowLabel } from "../../config/s
 import { ArticleBannerBlock, PublisherArticleBanners } from "./PublisherArticleBanners";
 import { PublisherArticleContents } from "./PublisherArticleContents";
 import { ArticleHeroVideo } from "./ArticleHeroVideo";
-import { hasArticleVideo, youtubePosterUrl } from "../../publisher/types/video";
+import { hasArticleVideo } from "../../publisher/types/video";
 import { dateLocaleForArticles } from "../../publisher/public/hubCopy";
 import { articleNextStep, relatedArticlesHeading } from "../../publisher/public/articleNextStep";
 
@@ -237,19 +237,19 @@ export function PublisherArticleView({
             <section className="px-5 pb-12 md:px-8 md:pb-16">
               <div className="article-split-main mx-auto grid max-w-7xl gap-8 pt-8 md:grid-cols-[minmax(260px,380px)_1fr] md:items-start">
                 <div className="min-w-0">
-                  <ArticleHeroVideo videos={article.videos} labels={videoLabels} layout="aside" />
+                  <ArticleHeroVideo videos={article.videos} labels={videoLabels} language={lang} layout="aside" />
                   {hasContents && <aside className="mt-6 hidden xl:block">{contents}</aside>}
                 </div>
                 <div className="min-w-0 max-w-3xl md:max-w-none">{articleMain}</div>
               </div>
               {article.videos.horizontal ? (
                 <div className="mx-auto mt-10 max-w-3xl border-t border-gold/[0.12] pt-10">
-                  <ArticleHeroVideo videos={article.videos} labels={videoLabels} formats="horizontal" />
+                  <ArticleHeroVideo videos={article.videos} labels={videoLabels} language={lang} formats="horizontal" />
                 </div>
               ) : null}
             </section>
           ) : hasArticleVideo(article.videos) ? (
-            <ArticleHeroVideo videos={article.videos} labels={videoLabels} />
+            <ArticleHeroVideo videos={article.videos} labels={videoLabels} language={lang} />
           ) : null}
 
           {!verticalAside ? (
@@ -303,9 +303,7 @@ const AUTHOR_CARD_TITLES: Record<string, string> = {
 
 function relatedMedia(item: PublicArticleSummary) {
   const videoId = item.videos?.vertical || item.videos?.horizontal;
-  const poster = videoId ? youtubePosterUrl(videoId) : "";
-  if (poster) return { src: poster, video: true };
-  if (item.cover_image) return { src: item.cover_image, video: false };
+  if (item.cover_image && !/ytimg\.com|youtube(?:-nocookie)?\.com/i.test(item.cover_image)) return { src: item.cover_image, video: Boolean(videoId) };
   return null;
 }
 

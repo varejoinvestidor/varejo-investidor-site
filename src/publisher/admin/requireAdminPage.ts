@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import type { PublisherRole } from "../types";
 import {
@@ -34,11 +35,11 @@ export async function requirePublisherManagerPage() {
   return profile;
 }
 
-export async function requireSiteAnalyticsPage() {
+export const requireSiteAnalyticsPage = cache(async function requireSiteAnalyticsPage() {
   const profile = await requireStaffPage();
   if (!canViewSiteAnalytics(profile.role)) redirect("/admin");
   return profile;
-}
+});
 
 export async function requirePartnershipPage() {
   const profile = await requireStaffPage();

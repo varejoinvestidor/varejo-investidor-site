@@ -2,154 +2,93 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { localeFromPublicPath } from "../i18n/routing";
-import { analyticsLocaleFromContext } from "./pathLocale";
-import type { AnalyticsCollectPayload } from "./types";
+import {
+  browserVisit, readBrowserChoice, CHOICE_CHANGED_EVENT, clearApprovalCache,
+} from "./analyticsPreferenceClient";
+import { isChoiceStorageEvent } from "./analyticsPreference";
+import { CONSENT_VERSION, measureAction, measurementPath, measurementLocale } from "./measurementProtocol";
+import { readFirstTouchUtm, VISIT_IDLE_MS } from "./visitPreparation";
 
-const SESSION_KEY = "vi_analytics_sid";
-const LAST_CLICK_KEY = "vi_analytics_last_click";
-
-function analyticsSessionId(): string {
+async function post(payload: object) {
   try {
-    const existing = localStorage.getItem(SESSION_KEY);
-    if (existing) return existing;
-    const id =
-      typeof crypto !== "undefined" && "randomUUID" in crypto
-        ? crypto.randomUUID()
-        : `s-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-    localStorage.setItem(SESSION_KEY, id);
-    return id;
-  } catch {
-    return `s-${Date.now()}`;
-  }
-}
-
-function sendEvent(payload: AnalyticsCollectPayload) {
-  try {
-    const body = JSON.stringify(payload);
-    if (typeof navigator !== "undefined" && "sendBeacon" in navigator) {
-      const blob = new Blob([body], { type: "application/json" });
-      const ok = navigator.sendBeacon("/api/analytics/event", blob);
-      if (ok) return;
-    }
-    void fetch("/api/analytics/event", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body,
-      keepalive: true,
+    await fetch("/api/analytics/event",{
+      method:"POST", credentials:"same-origin", keepalive:true, referrerPolicy:"no-referrer",
+      headers:{"Content-Type":"application/json","X-VI-Measurement":CONSENT_VERSION}, body:JSON.stringify(payload),
     });
-  } catch {
-    /* ignore */
-  }
-}
-
-function visitorTimezone(): string | null {
-  try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone ?? null;
-  } catch {
-    return null;
-  }
-}
-
-function pageLocale(pathname: string): string | null {
-  const htmlLang = typeof document !== "undefined" ? document.documentElement.lang : null;
-  return analyticsLocaleFromContext(pathname, htmlLang) ?? localeFromPublicPath(pathname) ?? "pt";
-}
-
-function shouldTrackPath(pathname: string | null): pathname is string {
-  if (!pathname) return false;
-  if (pathname.startsWith("/admin")) return false;
-  return !pathname.startsWith("/api");
+  } catch { /* no retries or legacy fallback */ }
 }
 
 export function ViSiteAnalytics() {
   const pathname = usePathname();
-  const lastPath = useRef<string | null>(null);
-
+  const pageSeen = useRef<string | null>(null);
+  const lastTouch = useRef(0);
+  const lastAction = useRef<{key:string;at:number}|null>(null);
   useEffect(() => {
-    if (!shouldTrackPath(pathname)) return;
-    if (lastPath.current === pathname) return;
-    lastPath.current = pathname;
+    const group = pathname ? measurementPath(pathname) : null;
+    const locale = pathname ? measurementLocale(pathname) : null;
+    if (!group || !locale || !pathname) { pageSeen.current = null; return; }
+    let active = true;
+    let reading = false;
+    if (pageSeen.current !== pathname) pageSeen.current = null;
+    function measurementPage(id:string,firstTouch:boolean) {
+      let timezone: string|null = null;
+      try { timezone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? null; } catch { /* unknown */ }
+      const utm = firstTouch ? readFirstTouchUtm(window.location.search) : {source:null,medium:null,campaign:null};
+      pageSeen.current = pathname;
+      lastTouch.current = Date.now();
+      return post({ kind:"page_view", visitId:id, group, timezone,
+        locale, source:utm.source, medium:utm.medium, campaign:utm.campaign });
+    }
 
-    sendEvent({
-      kind: "page_view",
-      path: pathname,
-      pageTitle: typeof document !== "undefined" ? document.title : null,
-      locale: pageLocale(pathname),
-      referrer: typeof document !== "undefined" ? document.referrer || null : null,
-      sessionId: analyticsSessionId(),
-      timezone: visitorTimezone(),
-    });
-  }, [pathname]);
-
-  useEffect(() => {
-    if (!shouldTrackPath(pathname)) return;
-
-    function onClick(event: MouseEvent) {
-      if (event.defaultPrevented) return;
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-
-      const tracked = target.closest<HTMLElement>("[data-vi-track]");
-      const interactive = target.closest<HTMLElement>("a[href], button, [role='button']");
-      const el = tracked ?? interactive;
-      if (!el) return;
-
-      if (el.closest("[data-vi-no-track]")) return;
-
-      const href = el instanceof HTMLAnchorElement ? el.getAttribute("href") : null;
-      const trackId = el.getAttribute("data-vi-track");
-      const aria = el.getAttribute("aria-label");
-      const text = (el.textContent ?? "").replace(/\s+/g, " ").trim();
-      const elementLabel = trackId ?? aria ?? (text.length > 0 ? text.slice(0, 120) : null);
-      const elementKey = trackId ?? (href ? `link:${href}` : null) ?? elementLabel;
-      if (!elementKey && !elementLabel) return;
-
-      const dedupe = `${pathname}|${elementKey}`;
+    async function page() {
+      if (!active || reading || document.visibilityState !== "visible") return;
+      if (!readBrowserChoice().optedIn) { pageSeen.current = null; return; }
+      if (pageSeen.current === pathname && Date.now()-lastTouch.current < VISIT_IDLE_MS) return;
+      reading = true;
       try {
-        const last = sessionStorage.getItem(LAST_CLICK_KEY);
-        if (last === dedupe) return;
-        sessionStorage.setItem(LAST_CLICK_KEY, dedupe);
-      } catch {
-        /* ignore */
+        const v = await browserVisit();
+        if (!v || !active || !readBrowserChoice().optedIn) return;
+        await measurementPage(v.id,v.started);
+      } finally { reading = false; }
+    }
+    async function action(event: MouseEvent) {
+      if (!event.isTrusted || event.defaultPrevented || pageSeen.current !== pathname) return;
+      const target = event.target;
+      if (!(target instanceof Element) || target.closest("[data-vi-no-track]")) return;
+      // A single DOM source, not the custom event emitted by the same banner.
+      const key = measureAction(target.closest("[data-vi-track]")?.getAttribute("data-vi-track"));
+      if (!key || !readBrowserChoice().optedIn) return;
+      const now = Date.now();
+      if (lastAction.current?.key === key && now-lastAction.current.at < 1000) return;
+      lastAction.current = {key,at:now};
+      const v = await browserVisit();
+      if (!v || !active || !readBrowserChoice().optedIn) return;
+      if (v.started) await measurementPage(v.id,true);
+      if (!active || !readBrowserChoice().optedIn) return;
+      lastTouch.current = Date.now();
+      await post({kind:"click",visitId:v.id,group,action:key});
+    }
+    function changed() {
+      if (!readBrowserChoice().optedIn) {
+        clearApprovalCache(); pageSeen.current=null; lastAction.current=null; lastTouch.current=0;
       }
-
-      sendEvent({
-        kind: "click",
-        path: pathname ?? "/",
-        elementKey,
-        elementLabel,
-        locale: pageLocale(pathname ?? "/"),
-        sessionId: analyticsSessionId(),
-        timezone: visitorTimezone(),
-      });
+      void page();
     }
-
-    document.addEventListener("click", onClick, { capture: true });
-    return () => document.removeEventListener("click", onClick, { capture: true });
-  }, [pathname]);
-
-  useEffect(() => {
-    if (!shouldTrackPath(pathname)) return;
-
-    function onVarejoTrack(event: Event) {
-      const detail = (event as CustomEvent<Record<string, string> & { event?: string }>).detail;
-      const key = detail?.event;
-      if (!key) return;
-      sendEvent({
-        kind: "click",
-        path: pathname ?? "/",
-        elementKey: key,
-        elementLabel: key,
-        locale: detail.locale ?? pageLocale(pathname ?? "/"),
-        sessionId: analyticsSessionId(),
-        timezone: visitorTimezone(),
-      });
-    }
-
-    window.addEventListener("varejo:track", onVarejoTrack);
-    return () => window.removeEventListener("varejo:track", onVarejoTrack);
-  }, [pathname]);
-
+    function storage(e:StorageEvent) { if (isChoiceStorageEvent(e.key)) changed(); }
+    void page();
+    document.addEventListener("click",action,{capture:true});
+    document.addEventListener("visibilitychange",changed);
+    window.addEventListener("focus",changed);
+    window.addEventListener("storage",storage);
+    window.addEventListener(CHOICE_CHANGED_EVENT,changed);
+    return () => {
+      active=false;
+      document.removeEventListener("click",action,{capture:true});
+      document.removeEventListener("visibilitychange",changed);
+      window.removeEventListener("focus",changed);
+      window.removeEventListener("storage",storage);
+      window.removeEventListener(CHOICE_CHANGED_EVENT,changed);
+    };
+  },[pathname]);
   return null;
 }
