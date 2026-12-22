@@ -37,23 +37,32 @@ export async function GET(request: Request) {
     return NextResponse.json({ ok: true, published: 0 });
   }
 
-  const { error: updateError } = await supabase
+  const { data: publishedRows, error: updateError } = await supabase
     .from("articles")
     .update({
       status: "published",
       published_at: now,
       scheduled_at: null,
     })
-    .in("id", ids);
+    .in("id", ids)
+    // The selection above is only a candidate snapshot: recheck eligibility at write time.
+    .eq("status", "scheduled")
+    .lte("scheduled_at", now)
+    .select("id, slug");
 
   if (updateError) {
     return NextResponse.json({ ok: false, error: updateError.message }, { status: 500 });
   }
 
+  const published = publishedRows ?? [];
+  if (!published.length) {
+    return NextResponse.json({ ok: true, published: 0 });
+  }
+
   revalidateTag(PUBLISHER_CATALOG_TAG);
 
   await supabase.from("activity_logs").insert(
-    ids.map((id) => ({
+    published.map(({ id }) => ({
       action: "article.cron_published",
       entity_type: "article",
       entity_id: id,
@@ -61,5 +70,5 @@ export async function GET(request: Request) {
     })),
   );
 
-  return NextResponse.json({ ok: true, published: ids.length, slugs: due?.map((d) => d.slug) });
+  return NextResponse.json({ ok: true, published: published.length, slugs: published.map((d) => d.slug) });
 }
