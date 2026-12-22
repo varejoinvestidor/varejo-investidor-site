@@ -178,6 +178,10 @@ export async function middleware(request: NextRequest) {
     } else if (rest.length === 1 && firstPageSegment === "select" && firstSegment === urlLocale && ["id", "th", "vi", "zh", "tl", "bn"].includes(urlLocale)) {
       // These Select editions have explicit locale routes and native metadata.
       targetPath = null;
+    } else if (rest.length === 1 && firstPageSegment === "nivel-harpia" &&
+      firstSegment === urlLocale && ["fr", "de", "it"].includes(urlLocale)) {
+      // Native Harpia routes preserve their locale and canonical metadata even without a rewrite.
+      targetPath = null;
     } else if (firstPageSegment && rootHandledPages.has(firstPageSegment)) {
       targetPath = `/${rest.join("/")}`;
     } else if (firstSegment === "fil" && rest[0] !== "artigos" && !articleAliasSegments.has(rest[0] ?? "")) {

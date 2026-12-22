@@ -16,7 +16,7 @@ import { getLevelCharacterCopy, getLevelPageUi, getOtherLevelLinks } from "../..
 import { getLoboChannelButtonLabel, getLoboChannelUrlWithFallback } from "../../src/data/whatsappChannels";
 import { isRtlLocale, localeToHtmlLang, translations, type SupportedLocale } from "../../src/i18n";
 import { localeFromPublicPath, localizedPath } from "../../src/i18n/routing";
-import { getNativeLevelLocale } from "../../src/data/nativeLevelLocale";
+import { getNativeHarpiaLocale, getNativeLevelLocale } from "../../src/data/nativeLevelLocale";
 import { getAdvancedEditorial, type AdvancedTrack } from "./editorialCopy";
 import { loboRealLife } from "./loboRealLife";
 import { harpiaRealLife } from "./harpiaRealLife";
@@ -45,12 +45,14 @@ export function AdvancedFormation({ level, locale: initialLocale }: { level: Adv
   const language = localeToHtmlLang(locale);
   const direction = isRtlLocale(locale) ? "rtl" : "ltr";
   const native = getNativeLevelLocale(locale);
-  const characterLanguage = native || characterLocales.has(locale) ? language : "en";
-  const roadmapLanguage = native || trackLocales.has(locale) ? language : "en";
-  const editorial = native?.advanced[level] ?? getAdvancedEditorial(level, locale);
+  // Scope new locale coverage to Harpia. The legacy native flag also controls checkout routing.
+  const harpia = level === "harpia" ? getNativeHarpiaLocale(locale) : null;
+  const characterLanguage = native || harpia || characterLocales.has(locale) ? language : "en";
+  const roadmapLanguage = native || harpia || trackLocales.has(locale) ? language : "en";
+  const editorial = harpia?.editorial ?? native?.advanced[level] ?? getAdvancedEditorial(level, locale);
   const exercise = editorial ?? getAdvancedEditorial(level, "en")!;
-  const copy = { ...getLevelCharacterCopy(level, locale), ...native?.principles[level] };
-  const ui = native?.ui ?? getLevelPageUi(locale);
+  const copy = { ...getLevelCharacterCopy(level, locale), ...native?.principles[level], ...harpia?.principles };
+  const ui = native?.ui ?? { ...getLevelPageUi(locale), ...(harpia && { viewEducation: harpia.viewEducation, otherLevels: harpia.otherLevels }) };
   const pricing = getFormationPricingUi(locale);
   const track = getEducationTrack(locale, level);
   const products = productsByTrack(level);
@@ -58,14 +60,14 @@ export function AdvancedFormation({ level, locale: initialLocale }: { level: Adv
   const money = (brl: number, usd: number) => formatFormationPrice(locale === "pt" ? brl : usd, locale);
   const isWolf = level === "lobo";
   const realityLanguage = locale === "pt" || locale === "es" ? locale : "en";
-  const reality = native?.reality[level] ?? (isWolf ? loboRealLife : harpiaRealLife)[realityLanguage];
-  const realityLabels = native ? [native.ui.realityAction, native.ui.realityProgress, native.ui.realityLink] : realityLanguage === "pt" ? ["O que fazer na prática", "Como perceber a evolução", "A realidade do nível"] : realityLanguage === "es" ? ["Qué hacer en la práctica", "Cómo reconocer el progreso", "La realidad del nivel"] : ["What to do in practice", "What progress looks like", "What this level is really like"];
-  const levelLabel = isWolf ? ui.levelLobo : ui.levelHarpia;
+  const reality = harpia?.reality ?? native?.reality[level] ?? (isWolf ? loboRealLife : harpiaRealLife)[realityLanguage];
+  const realityLabels = harpia ? [harpia.labels.realityAction, harpia.labels.realityProgress, harpia.labels.realityLink] : native ? [native.ui.realityAction, native.ui.realityProgress, native.ui.realityLink] : realityLanguage === "pt" ? ["O que fazer na prática", "Como perceber a evolução", "A realidade do nível"] : realityLanguage === "es" ? ["Qué hacer en la práctica", "Cómo reconocer el progreso", "La realidad del nivel"] : ["What to do in practice", "What progress looks like", "What this level is really like"];
+  const levelLabel = isWolf ? ui.levelLobo : harpia?.title ?? ui.levelHarpia;
   const mascot = art[level];
   const educationHref = localizedPath("/educacao", locale);
   const commercialHref = localizedPath(isWolf ? "/sinais" : "/servicos", locale);
   const primaryHref = native ? (isWolf ? localizedPath("/canais-whatsapp", locale) : "#vida-real") : isWolf ? getLoboChannelUrlWithFallback(locale) : commercialHref;
-  const primaryLabel = native ? (isWolf ? native.ui.channelDirectory : native.ui.realityLink) : isWolf ? getLoboChannelButtonLabel(locale) : copy.primaryCta;
+  const primaryLabel = native ? (isWolf ? native.ui.channelDirectory : native.ui.realityLink) : isWolf ? getLoboChannelButtonLabel(locale) : harpia?.primaryCta ?? copy.primaryCta;
 
   return (
     <main className={styles.page} data-formation-track={level} lang={language} dir={direction}>
@@ -81,8 +83,8 @@ export function AdvancedFormation({ level, locale: initialLocale }: { level: Adv
               <a className={styles.primary} href={primaryHref} target={isWolf && !native ? "_blank" : undefined} rel={isWolf && !native ? "noopener noreferrer" : undefined}>
                 {primaryLabel}
               </a>
-              <a className={styles.secondary} href="#vida-real" lang={native ? language : realityLanguage}>{realityLabels[2]}</a>
-              <a className={styles.secondary} href="#arquitetura-patrimonial" lang={native ? language : realityLanguage}>{native?.ui.wealthArchitecture ?? (realityLanguage === "pt" ? "Arquitetura patrimonial" : realityLanguage === "es" ? "Arquitectura patrimonial" : "Wealth architecture")}</a>
+              <a className={styles.secondary} href="#vida-real" lang={native || harpia ? language : realityLanguage}>{realityLabels[2]}</a>
+              <a className={styles.secondary} href="#arquitetura-patrimonial" lang={native || harpia ? language : realityLanguage}>{harpia?.labels.wealthArchitecture ?? native?.ui.wealthArchitecture ?? (realityLanguage === "pt" ? "Arquitetura patrimonial" : realityLanguage === "es" ? "Arquitectura patrimonial" : "Wealth architecture")}</a>
               <a className={styles.secondary} href="#trilha">{ui.formationTitle}</a>
             </div>
           </div>
@@ -112,7 +114,7 @@ export function AdvancedFormation({ level, locale: initialLocale }: { level: Adv
         </div>
       </section>
 
-      <section id="vida-real" className={`${styles.section} ${styles.reality}`} aria-labelledby={`${level}-reality-title`} lang={native ? language : realityLanguage === "pt" ? "pt-BR" : realityLanguage} dir="ltr">
+      <section id="vida-real" className={`${styles.section} ${styles.reality}`} aria-labelledby={`${level}-reality-title`} lang={native || harpia ? language : realityLanguage === "pt" ? "pt-BR" : realityLanguage} dir="ltr">
         <div className={styles.wrap}>
           <header className={styles.sectionHeading}>
             <p className={styles.eyebrow}>{reality.kicker}</p>
@@ -148,7 +150,7 @@ export function AdvancedFormation({ level, locale: initialLocale }: { level: Adv
           <ol className={styles.stages}>
             {track.levels.map(([code, phase, objective], index) => {
               const product = products.find(({ level: number }) => number === index + 1);
-              const [phaseLabel, objectiveLabel] = native?.tracks[level].levels[index] ?? [phase, objective];
+              const [phaseLabel, objectiveLabel] = harpia?.stages[index] ?? native?.tracks[level].levels[index] ?? [phase, objective];
               return (
                 <li className={styles.stage} key={code}>
                   <span className={styles.stepCode} aria-hidden="true">{mascot.code}{index + 1}</span>
@@ -203,7 +205,7 @@ export function AdvancedFormation({ level, locale: initialLocale }: { level: Adv
             {isWolf && <Link className={styles.secondary} href={commercialHref}>{native?.ui.elite ?? copy.primaryCta}</Link>}
             <Link className={styles.secondary} href={educationHref}>{ui.viewEducation}</Link>
             {getOtherLevelLinks(locale, level).map((link) => (
-              <Link className={styles.secondary} key={link.id} href={localizedPath(link.href, locale)}>{native ? ({ formiga: native.ui.levelFormiga, lobo: native.ui.levelLobo, harpia: native.ui.levelHarpia })[link.id] : link.label}</Link>
+              <Link className={styles.secondary} key={link.id} href={localizedPath(link.href, locale)}>{native ? ({ formiga: native.ui.levelFormiga, lobo: native.ui.levelLobo, harpia: native.ui.levelHarpia })[link.id] : harpia && link.id === "formiga" ? harpia.levelFormiga : link.label}</Link>
             ))}
           </div>
         </div>

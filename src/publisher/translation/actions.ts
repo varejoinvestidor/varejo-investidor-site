@@ -54,39 +54,16 @@ export async function createTranslationDraft(
 
   if (existing) return { ok: true, data: { id: existing.id } };
 
-  const slugBase = slugifyTitle(source.data.title) || source.data.slug;
-  const slug = `${slugBase}-${targetLanguage}`;
-
-  const { data, error } = await ctx.supabase
-    .from("articles")
-    .insert({
-      translation_group_id: source.data.translation_group_id,
-      title: source.data.title,
-      slug,
-      subtitle: source.data.subtitle,
-      excerpt: source.data.excerpt,
-      content: source.data.content,
-      cover_image: source.data.cover_image,
-      author_id: ctx.user.id,
-      category_id: source.data.category_id,
-      language: targetLanguage,
-      status: "draft",
-      sources: source.data.sources,
-      references_text: source.data.references_text,
-    })
-    .select("id")
-    .single();
-
-  if (error || !data) return { ok: false, error: error?.message ?? "Falha ao criar tradução." };
-
-  await ctx.supabase.from("article_translations").upsert({
-    translation_group_id: source.data.translation_group_id,
-    article_id: data.id,
-    language: targetLanguage,
-  });
-
+  const { data, error } = await ctx.supabase.rpc("vi_create_translation_draft", {
+    p_source_id: articleId,
+    p_language: targetLanguage,
+  }).maybeSingle<{ receipt: string; article_id: string | null }>();
+  if (error || !data) return { ok: false, error: "Não foi possível criar a tradução com segurança." };
+  if (data.receipt !== "created" || !data.article_id) {
+    return { ok: false, error: "Outra edição já ocupou este idioma ou slug. Reabra as versões vinculadas; nada foi sobrescrito." };
+  }
   revalidatePath("/admin/artigos");
-  return { ok: true, data: { id: data.id } };
+  return { ok: true, data: { id: data.article_id } };
 }
 
 export async function autoTranslateArticle(

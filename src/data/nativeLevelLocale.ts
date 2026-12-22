@@ -862,3 +862,5 @@ export const nativeLevelLocale = {
 export function getNativeLevelLocale(locale: string) {
   return locale === "uk" || locale === "ms" ? nativeLevelLocale[locale] : null;
 }
+
+export { getNativeHarpiaLocale } from "./nativeHarpiaLocale";

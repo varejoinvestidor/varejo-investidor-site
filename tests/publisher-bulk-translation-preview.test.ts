@@ -1,0 +1,21 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { validateBulkDrafts } from "../src/publisher/translation/bulkDraftValidation";
+
+const href="https://whatsapp.com/channel/0029Vb8JDbELo4hcxcQaOG2Z";
+const sec="https://www.investor.gov/introduction-investing/getting-started/asset-allocation?view=full";
+const p=(text:string)=>({type:"paragraph",content:[{type:"text",text}]});
+const link=(label:string,href:string)=>({type:"paragraph",content:[{type:"text",text:label,marks:[{type:"link",attrs:{href}}]}]});
+const row=()=>({type:"tableRow",content:Array.from({length:3},()=>({type:"tableCell",content:[p("BRL 50 000")]}))});
+const table=()=>({type:"table",content:[row(),row(),row()]});
+const source={id:"fixture",language:"pt",status:"published",updated_at:"synthetic",cover_image:"https://www.varejoinvestidor.com/example.webp",content:{type:"doc",content:[link("Source",sec)]},sources:[]};
+const build=()=>({locale:"en",title:"A portfolio weight",subtitle:"Understand the drift",excerpt:"Short excerpt",slug:"portfolio-example",banner:{title:"Lobo",subtitle:"Portfolio",cta:"Follow",href,placement:"after_second_thematic_section"},content:{type:"doc",content:[...Array.from({length:3},()=>({type:"heading",attrs:{level:2},content:[{type:"text",text:"Section"}]})),...Array.from({length:9},()=>p("example ".repeat(190))),table(),table(),table(),link("Details",sec),link("Follow",href)]}});
+const parse=(...items:unknown[])=>validateBulkDrafts(JSON.stringify({version:1,items}),source);
+test("returns one bounded normalized preview",()=>{const [x]=parse(build());assert.equal(x.locale,"en");assert.equal(x.cover,source.cover_image);assert.ok(x.minutes>=9);});
+test("rejects duplicate locale",()=>assert.throws(()=>parse(build(),build()),/repetido/));
+test("rejects more than five",()=>assert.throws(()=>parse(...Array.from({length:6},build)),/1 a 5/));
+test("rejects wrong destination",()=>{const x=build();x.banner.href="https://whatsapp.com/channel/wrong";assert.throws(()=>parse(x),/oficial/);});
+test("rejects script protocol and foreign link",()=>{for(const url of ["javascript:alert(1)","https://wrong.example"]){const x=build();x.content.content.splice(-2,1,link("source",url));assert.throws(()=>parse(x),/Link inválido|Fonte não consta/);}});
+test("rejects missing table and a short article",()=>{let x=build();x.content.content.splice(12,1);assert.throws(()=>parse(x),/3 tabelas/);x=build();x.content.content.splice(3,9,p("Short"));assert.throws(()=>parse(x),/menos de 9/);});
+test("rejects dash, relabel PT, blank source cover and size",()=>{assert.throws(()=>parse({...build(),locale:"pt"}),/Idioma/);assert.throws(()=>parse({...build(),title:"One — two"}),/travessão/);assert.throws(()=>validateBulkDrafts("{}",{...source,cover_image:null}),/capa/);assert.throws(()=>validateBulkDrafts("x".repeat(450001),source),/450 KB/);});
+test("rejects CTA duplicated or moved before ending",()=>{const x=build();x.content.content.unshift(link("Join",href));assert.throws(()=>parse(x),/CTA/);});

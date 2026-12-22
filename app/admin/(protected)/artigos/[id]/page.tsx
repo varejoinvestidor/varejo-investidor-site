@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { BulkTranslationPreview } from "../../../../../src/publisher/editor/BulkTranslationPreview";
+import { canPublish } from "../../../../../src/publisher/permissions";
 import { getArticle } from "../../../../../src/publisher/articles/actions";
 import { ArticleEditorWorkspace } from "../../../../../src/publisher/editor/ArticleEditorWorkspace";
 import { getPublisherSession } from "../../../../../src/publisher/supabase/server";
@@ -28,7 +30,11 @@ export default async function AdminEditArticlePage({ params }: Props) {
   const categories = categoriesRes.ok ? categoriesRes.data : [];
   const tags = tagsRes.ok ? tagsRes.data : [];
 
-  return <ArticleEditorWorkspace initial={data} categories={categories} tags={tags} profile={session.profile} />;
+  return <>
+    {data.language === "pt" && data.status === "published" && data.cover_image && canPublish(session.profile.role) && ["preview", "write"].includes(process.env.PUBLISHER_BULK_TRANSLATION_MODE ?? "")
+      ? <BulkTranslationPreview sourceId={data.id} writesEnabled={process.env.PUBLISHER_BULK_TRANSLATION_MODE === "write"} /> : null}
+    <ArticleEditorWorkspace initial={data} categories={categories} tags={tags} profile={session.profile} />
+  </>;
 }
 
 export const maxDuration = 60;
