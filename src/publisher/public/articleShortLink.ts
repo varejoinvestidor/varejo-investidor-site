@@ -27,3 +27,14 @@ export function publicArticleShortIndex(urls: string[], origin: string): Record<
   }
   return index;
 }
+
+/** Only known public article records may enter the bundled short-link index. */
+export function publishedArchiveShortPaths<T extends { status: string; date: string; title: string }>(
+  posts: readonly T[], path: (post: T) => string, now = Date.now(),
+): string[] {
+  return [...new Set(posts.flatMap(post => {
+    const time = Date.parse(post.date);
+    return post.status === "published" && Number.isFinite(time) && time <= now && post.title.trim()
+      ? [path(post)] : [];
+  }))];
+}
