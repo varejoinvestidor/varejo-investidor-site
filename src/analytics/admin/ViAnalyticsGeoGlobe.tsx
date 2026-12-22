@@ -93,7 +93,7 @@ export function ViAnalyticsGeoGlobe({ countries, totalViews, period, countryLimi
         </label>
         <label className="grid gap-1 text-sm font-semibold text-paper">Ordenar por
           <select className={inputClass} value={sort} onChange={(e) => filterChange(() => setSort(e.target.value as typeof sort))}>
-            <option value="page_views">Visualizações</option><option value="unique_sessions">Sessões</option><option value="clicks">Cliques</option><option value="name">Nome</option>
+            <option value="page_views">Visualizações</option><option value="unique_sessions">Navegadores</option><option value="clicks">Cliques</option><option value="name">Nome</option>
           </select>
         </label>
       </div>
@@ -116,7 +116,7 @@ export function ViAnalyticsGeoGlobe({ countries, totalViews, period, countryLimi
               {!selected.globeCode && <p className="mt-1 text-sm text-paper/70">Sem geometria nesta escala do globo.</p>}
               <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
                 <Metric label="Visualizações" value={selectedRow?.page_views} />
-                <Metric label="Sessões" value={selectedRow?.unique_sessions} />
+                <Metric label="Navegadores observados" value={selectedRow?.unique_sessions} />
                 <Metric label="Cliques" value={selectedRow?.clicks} />
                 <Metric label="Do total de visualizações do site" value={share} />
               </dl>
@@ -132,13 +132,13 @@ export function ViAnalyticsGeoGlobe({ countries, totalViews, period, countryLimi
           <li key={place.code}>
             <button type="button" onClick={() => setSelectedCode(place.code)} aria-pressed={place.code === selected?.code} className="grid min-h-[48px] w-full min-w-0 gap-1 rounded-md border border-line/20 p-3 text-left text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold aria-pressed:border-gold">
               <span className="break-words font-semibold">{place.name} <span className="text-xs text-paper/70">{place.code}</span></span>
-              <span className="text-sm text-paper/75">{place.row ? `${numbers.format(place.row.page_views)} visualizações · ${numbers.format(place.row.unique_sessions)} sessões · ${numbers.format(place.row.clicks)} cliques` : complete ? "Sem registros no período" : "Sem dados suficientes"}</span>
+              <span className="text-sm text-paper/75">{place.row ? `${numbers.format(place.row.page_views)} visualizações · ${numbers.format(place.row.unique_sessions)} navegadores · ${numbers.format(place.row.clicks)} cliques` : complete ? "Sem registros no período" : "Sem dados suficientes"}</span>
             </button>
           </li>
         ))}
       </ul>
       {shown < filtered.length && <button type="button" className="mt-3 min-h-[44px] rounded-md border border-line/25 px-4 text-sm font-semibold text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold" onClick={() => setShown(shown + 12)}>Mostrar mais países</button>}
-      <p className="mt-5 text-sm text-paper/70">O país registrado pode ser inferido pelo fuso ou pelo idioma quando o CDN não fornece localização. A seleção usa o mesmo histórico de visitas, sessões e cliques; não inicia nova coleta.</p>
+      <p className="mt-5 text-sm text-paper/70">O país registrado pode ser inferido pelo fuso ou pelo idioma quando o CDN não fornece localização. A seleção usa o mesmo histórico de visualizações, navegadores e cliques; não inicia nova coleta. Navegadores são estimados por identificador local; não equivalem a sessões ou pessoas, nem podem ser somados entre países ou idiomas.</p>
     </section>
   );
 }

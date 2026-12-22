@@ -1,3 +1,4 @@
+import { AdminGrowthOverview } from "../../../../src/analytics/admin/AdminGrowthOverview";
 import { Suspense } from "react";
 import { AnalyticsAccessChart, AnalyticsShareBar } from "../../../../src/analytics/admin/ViAnalyticsCharts";
 import { ViAnalyticsPeriodNav } from "../../../../src/analytics/admin/ViAnalyticsPeriodNav";
@@ -5,16 +6,6 @@ import { analyticsSchemaHasEvents, analyticsSchemaHasRegions } from "../../../..
 import { loadAnalyticsDashboard, probeAnalyticsSchema } from "../../../../src/analytics/admin/queries";
 import { getDashboardCounts } from "../../../../src/publisher/supabase/server";
 import type { AnalyticsPeriodKey } from "../../../../src/analytics/types";
-
-function StatCard({ label, value, hint }: { label: string; value: string; hint?: string }) {
-  return (
-    <div className="rounded-xl border border-line/12 bg-paper/[0.02] p-5">
-      <p className="text-xs font-semibold uppercase tracking-wider text-paper/50">{label}</p>
-      <p className="mt-2 font-serif text-3xl text-paper">{value}</p>
-      {hint ? <p className="mt-1 text-xs text-paper/40">{hint}</p> : null}
-    </div>
-  );
-}
 
 type Props = { searchParams?: { period?: string } };
 
@@ -34,23 +25,11 @@ export default async function ViAdministradorOverviewPage({ searchParams }: Prop
         <ViAnalyticsPeriodNav />
       </Suspense>
 
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard
-          label="Page views"
-          value={summary ? summary.page_views.toLocaleString("pt-BR") : "—"}
-          hint={dashboard ? `Período: ${dashboard.range.label}` : "Schema pendente"}
-        />
-        <StatCard label="Cliques rastreados" value={summary ? summary.clicks.toLocaleString("pt-BR") : "—"} />
-        <StatCard label="Sessões únicas" value={summary ? summary.unique_sessions.toLocaleString("pt-BR") : "—"} />
-        <StatCard
-          label="Views em artigos (Publisher)"
-          value={publisherCounts ? publisherCounts.views.toLocaleString("pt-BR") : "—"}
-          hint="Contador editorial em /artigos"
-        />
-      </section>
+      <AdminGrowthOverview summary={summary} publisherViews={publisherCounts?.views}
+        periodLabel={dashboard?.range.label} publisherTopPaths={dashboard?.usingPublisherPaths ?? false} />
 
       <section className="min-w-0 rounded-xl border border-line/12 bg-paper/[0.02] p-4 sm:p-6">
-        <h3 className="text-sm font-bold uppercase tracking-wider text-paper/70">Acessos no período</h3>
+        <h3 className="text-sm font-bold uppercase tracking-wider text-paper/70">Visualizações no período</h3>
         {dashboard ? (
           <div className="mt-5">
             <AnalyticsAccessChart data={dashboard.series} grain={dashboard.range.grain} metric="page_views" />
@@ -62,7 +41,7 @@ export default async function ViAdministradorOverviewPage({ searchParams }: Prop
 
       <section className="min-w-0 rounded-xl border border-line/12 bg-paper/[0.02] p-4 sm:p-6">
         <div className="flex flex-wrap items-end justify-between gap-2">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-paper/70">Acessos por região</h3>
+          <h3 className="text-sm font-bold uppercase tracking-wider text-paper/70">Visualizações por região registrada</h3>
           <a href="/admin/vi-administrador/regioes" className="text-xs font-bold uppercase tracking-wider text-gold hover:underline">
             Ver completo →
           </a>
@@ -107,7 +86,7 @@ export default async function ViAdministradorOverviewPage({ searchParams }: Prop
           </div>
         </div>
         <div className="min-w-0 rounded-xl border border-line/12 bg-paper/[0.02] p-4 sm:p-6">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-paper/70">Top cliques / CTAs</h3>
+          <h3 className="text-sm font-bold uppercase tracking-wider text-paper/70">Interações mais registradas</h3>
           <div className="mt-5 grid gap-4">
             {dashboard?.topClicks.length ? (
               dashboard.topClicks.map((row) => (

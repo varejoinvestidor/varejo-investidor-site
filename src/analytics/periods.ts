@@ -37,6 +37,7 @@ export const ANALYTICS_PERIOD_OPTIONS: Array<{ key: AnalyticsPeriodKey; label: s
   { key: "today", label: "Hoje" },
   { key: "7d", label: "7 dias" },
   { key: "30d", label: "30 dias" },
+  { key: "60d", label: "60 dias" },
   { key: "90d", label: "90 dias" },
 ];
 
@@ -50,8 +51,8 @@ export function resolveAnalyticsRange(key: AnalyticsPeriodKey | string | undefin
     from = startOfDayInTz(now);
   } else if (period === "7d") {
     from = addDays(to, -7);
-  } else if (period === "90d") {
-    from = addDays(to, -90);
+  } else if (period === "60d" || period === "90d") {
+    from = addDays(to, period === "60d" ? -60 : -90);
     grain = "week";
   } else {
     from = addDays(to, -30);
