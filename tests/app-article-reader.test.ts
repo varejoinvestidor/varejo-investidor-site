@@ -114,3 +114,19 @@ test("preflight accepts only GET and overlong articles are not cached", async ()
   assert.equal(tooBig.status,422);
   assert.equal(tooBig.headers.get("Cache-Control"),"no-store");
 });
+
+test("archive reader preserves localized minutes instead of expecting a leading ASCII digit", () => {
+  const cases = [
+    ["pt","13 min de leitura",13],["en","10 min read",10],
+    ["ar","مدة القراءة: ٩ دقائق",9],["he","זמן קריאה: 8 דקות",8],
+    ["th","เวลาอ่าน ๑๒ นาที",12],["fa","زمان مطالعه: ۱۱ دقیقه",11],
+    ["bn","পড়তে ১২ মিনিট",12],["hi","पढ़ने का समय: १२ मिनट",12],
+    ["en","Reading time: 𝟙𝟚 minutes",12],["en","Reading time: −3 minutes",0],
+    ["en","Reading time: 300 minutes",240],["en","Reading time unavailable",0],
+    ["en","Reading time: 7–9 minutes",0],
+  ] as const;
+  for (const [locale,readingTime,minutes] of cases) {
+    const p={slug:"teste",locale,status:"published",date:"2020-02-01",title:"Publicado",subtitle:"",description:"",author:"Autor",image:"/images/oficial.png",readingTime,content:["Leitura"],blocks:[]} as unknown as InsightPost;
+    assert.equal(archiveReader(p,locale,url,"Mercado",site)?.readingMinutes,minutes,readingTime);
+  }
+});
