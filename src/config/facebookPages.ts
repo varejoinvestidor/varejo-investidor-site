@@ -9,7 +9,7 @@ export const LOCALIZED_FACEBOOK_PAGE_URLS = {
   hi: "https://www.facebook.com/100861279114560",
   tr: "https://www.facebook.com/profile.php?id=61592807468820",
   id: "https://www.facebook.com/1501172079749154",
-  ko: "https://www.facebook.com/profile.php?id=61595854646879",
+  ko: "https://www.facebook.com/1441013429088264",
   bn: "https://www.facebook.com/profile.php?id=61597810761771",
   pl: "https://www.facebook.com/profile.php?id=61597579921729",
   it: "https://www.facebook.com/profile.php?id=61597662658075",
@@ -19,7 +19,7 @@ export const LOCALIZED_FACEBOOK_PAGE_URLS = {
   ru: "https://www.facebook.com/VarejoInvestidorRusso/",
   en: "https://www.facebook.com/Varejoinvestidorglobal",
   vi: "https://www.facebook.com/profile.php?id=61597520124402",
-  ja: "https://www.facebook.com/profile.php?id=61593191423011",
+  ja: "https://www.facebook.com/1310798162111453",
   fa: "https://www.facebook.com/profile.php?id=61592546471461",
   de: "https://www.facebook.com/profile.php?id=61592739611352",
 } as const satisfies Partial<Record<SupportedLocale, string>>;
