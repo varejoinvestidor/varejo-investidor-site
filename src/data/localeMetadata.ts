@@ -108,6 +108,33 @@ function explicitAlternates(pathname: string, locale: Locale): { canonical: stri
   }
 }
 
+const homeSearchTitles: Record<Locale, string> = {
+  pt: "Educação financeira e mercados globais",
+  en: "Investor Education and Global Markets",
+  es: "Educación financiera y mercados globales",
+  fr: "Éducation financière et marchés mondiaux",
+  de: "Finanzbildung und globale Märkte",
+  it: "Educazione finanziaria e mercati globali",
+  ar: "التثقيف المالي والأسواق العالمية",
+  fa: "آموزش مالی و بازارهای جهانی",
+  hi: "वित्तीय शिक्षा और वैश्विक बाज़ार",
+  ur: "مالی تعلیم اور عالمی منڈیاں",
+  bn: "আর্থিক শিক্ষা ও বিশ্ববাজার",
+  tr: "Finansal eğitim ve küresel piyasalar",
+  ru: "Финансовое образование и мировые рынки",
+  id: "Edukasi keuangan dan pasar global",
+  vi: "Giáo dục tài chính và thị trường toàn cầu",
+  th: "ความรู้ทางการเงินและตลาดโลก",
+  tl: "Edukasyong pampinansyal at pandaigdigang pamilihan",
+  zh: "金融教育与全球市场",
+  ja: "金融教育と世界の市場",
+  ko: "금융 교육과 글로벌 시장",
+  pl: "Edukacja finansowa i rynki globalne",
+  he: "חינוך פיננסי ושווקים גלובליים",
+  uk: "Світові ринки для роздрібних інвесторів",
+  ms: "Pasaran global untuk pelabur runcit",
+};
+
 export function buildPageMetadata(pathname: string, locale: Locale, overrides?: Partial<Metadata>): Metadata {
   if (pathname === "/sucesso" || pathname === "/cancelado") {
     return {
@@ -139,7 +166,10 @@ export function buildPageMetadata(pathname: string, locale: Locale, overrides?: 
     : gate ? { title: `${gate.changeLanguage} | ${SITE_NAME}`, description: gate.allLanguages }
     : wealthPageSeo(publicPath, safeLocale) ?? publicPreviewCopy(publicPath, safeLocale) ??
       resourcePageSeo(publicPath, safeLocale) ?? pageSeoCopy(pathname, safeLocale) ?? publicPreviewCopy("/", safeLocale);
-  const title = (typeof overrides?.title === "string" ? overrides.title : copy?.title) ?? SITE_NAME;
+  const homeTitle = canonicalPath === localizedPath("/", safeLocale)
+    ? `${homeSearchTitles[safeLocale]} | ${SITE_NAME}`
+    : undefined;
+  const title = (typeof overrides?.title === "string" ? overrides.title : homeTitle ?? copy?.title) ?? SITE_NAME;
   const description = overrides?.description ?? copy?.description ?? SITE_DESCRIPTION;
 
   return {

@@ -12,6 +12,7 @@ const files = [
   "20260320120000_vi_analytics_top_clicks_fix.sql",
   "20260320140000_vi_analytics_backfill_geo.sql",
   "20260322120000_security_hardening.sql",
+  "20261222090100_analytics_service_acl.sql",
 ];
 
 function resolveConn() {

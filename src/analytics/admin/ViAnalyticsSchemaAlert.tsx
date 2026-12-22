@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { installViAnalyticsSchemaFromAdmin } from "../actions";
 
-export function ViAnalyticsSchemaAlert({ state }: { state: "missing" | "unconfigured" | "partial" }) {
+export function ViAnalyticsSchemaAlert({ state }: { state: "missing" | "unconfigured" | "partial" | "unavailable" }) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
@@ -16,11 +16,13 @@ export function ViAnalyticsSchemaAlert({ state }: { state: "missing" | "unconfig
   }
 
   const text =
-    state === "unconfigured"
+    state === "unavailable"
+      ? "Não foi possível confirmar a conexão ou as permissões. Os dados do período estão indisponíveis, não zerados."
+      : state === "unconfigured"
       ? "Supabase não configurado neste ambiente, métricas locais desativadas."
       : state === "partial"
-        ? "Telemetria base ativa, mas colunas/RPCs de regiões ou cliques ainda não estão completos. Clique em instalar ou rode as migrations listadas abaixo (inclui backfill de geo)."
-        : "Tabela site_analytics_events não encontrada. Instale a migration VI Analytics.";
+        ? "A configuração da telemetria está incompleta. A instalação só deve ser executada manualmente por um administrador autorizado."
+        : "A tabela de telemetria não foi encontrada. A instalação exige ação manual de um administrador autorizado.";
 
   return (
     <div
@@ -39,16 +41,7 @@ export function ViAnalyticsSchemaAlert({ state }: { state: "missing" | "unconfig
           >
             {busy ? "Instalando…" : "Instalar agora (manual)"}
           </button>
-          <p className="text-xs text-paper/55">
-            Ou execute{" "}
-            <code className="text-gold">20260318120000_vi_analytics.sql</code> e{" "}
-            <code className="text-gold">20260319120000_vi_analytics_regions.sql</code> e{" "}
-            <code className="text-gold">20260320120000_vi_analytics_top_clicks_fix.sql</code> no SQL Editor.
-          </p>
-          <p className="w-full text-xs text-paper/45">
-            Instalação automática: ao abrir este painel como admin (com POSTGRES na Vercel) e via cron{" "}
-            <code className="text-gold">/api/cron/vi-analytics-maintain</code>.
-          </p>
+          <p className="text-xs text-paper/55">Use somente a instalação completa e revisada para este ambiente. Não execute scripts antigos isoladamente.</p>
         </div>
       ) : null}
     </div>

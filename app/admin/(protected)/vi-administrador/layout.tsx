@@ -1,22 +1,15 @@
-import { autoEnsureViAnalyticsForSession } from "../../../../src/analytics/actions";
-import { ViAnalyticsAutoInstall } from "../../../../src/analytics/admin/ViAnalyticsAutoInstall";
 import { ViAnalyticsLiveRefresh } from "../../../../src/analytics/admin/ViAnalyticsLiveRefresh";
 import { ViAnalyticsSchemaAlert } from "../../../../src/analytics/admin/ViAnalyticsSchemaAlert";
 import { AdminBrand } from "../../../../src/publisher/admin/AdminBrand";
 import { ViAnalyticsSubnav } from "../../../../src/analytics/admin/ViAnalyticsSubnav";
-import { probeAnalyticsSchema } from "../../../../src/analytics/admin/queries";
+import { probeViAnalyticsSchema } from "../../../../src/analytics/ensureSchema";
 import { requireSiteAnalyticsPage } from "../../../../src/publisher/admin/requireAdminPage";
 
 export const revalidate = 60;
 
 export default async function ViAdministradorLayout({ children }: { children: React.ReactNode }) {
-  const profile = await requireSiteAnalyticsPage();
-
-  if (profile.role === "admin") {
-    await autoEnsureViAnalyticsForSession();
-  }
-
-  const schema = await probeAnalyticsSchema();
+  await requireSiteAnalyticsPage();
+  const schema = await probeViAnalyticsSchema();
 
   return (
     <div className="mx-auto w-full min-w-0 max-w-[100rem] space-y-6 sm:space-y-8">
@@ -30,17 +23,13 @@ export default async function ViAdministradorLayout({ children }: { children: Re
       </header>
 
       {schema !== "ok" ? (
-        <ViAnalyticsSchemaAlert state={schema === "partial" ? "partial" : schema === "unconfigured" ? "unconfigured" : "missing"} />
-      ) : null}
-
-      {profile.role === "admin" && schema !== "ok" && schema !== "unconfigured" ? (
-        <ViAnalyticsAutoInstall state={schema === "partial" ? "partial" : "missing"} />
+        <ViAnalyticsSchemaAlert state={schema} />
       ) : null}
 
       <ViAnalyticsLiveRefresh enabled={schema === "ok" || schema === "partial"} />
 
       <ViAnalyticsSubnav />
-      {children}
+      {schema === "unavailable" ? null : children}
     </div>
   );
 }
