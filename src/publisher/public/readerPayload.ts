@@ -155,13 +155,33 @@ export function publisherReader(row: PublicArticleDetail, url: string, origin: s
     video: mainVideo, blocks: blocksFromPublisher(row.content, origin, storage),
   };
 }
+/** Read the one decimal integer in a localized duration label, without estimating new minutes. */
+function archiveLabelMinutes(label: string): number {
+  const input = label.replace(/\p{Cf}/gu, "");
+  const numbers = [...input.matchAll(/\p{Nd}+/gu)];
+  if (numbers.length !== 1) return 0;
+  const { index, 0: digits } = numbers[0];
+  if (/[-−]\s*$/u.test(input.slice(0, index))) return 0;
+  let minutes = 0;
+  for (const digit of digits) {
+    const code = digit.codePointAt(0)!;
+    let first = code;
+    // Decimal code-point sets are ordered 0–9 (some sets are adjacent).
+    while (first > 0 && /\p{Nd}/u.test(String.fromCodePoint(first - 1))) first--;
+    minutes = Math.min(240, minutes * 10 + (code - first) % 10);
+  }
+  return minutes;
+}
+
 export function archiveReader(post: InsightPost, requested: string, url: string, category: string, origin: string, storage?: string): ArticleReader | null {
   if (post.locale !== requested || post.status !== "published" || !publishedAt(post.date) || !brief(post.title)) return null;
-  const reading = Number.parseInt(post.readingTime, 10);
+  const reading = archiveLabelMinutes(post.readingTime);
+  const canonical = canonicalArticlePath(url, origin);
+  const shortUrl = canonical ? new URL(`/a/${articleShortCode(canonical)}`, origin).href : undefined;
   return {
     language: post.locale, slug: post.slug, title: brief(post.title), subtitle: brief(post.subtitle), excerpt: text(post.description, 3000),
     author: brief(post.author), category: brief(category) || null, coverImage: stableImage(post.image, origin, storage), publishedAt: post.date,
-    updatedAt: updated(post.dateModified), url, readingMinutes: Number.isFinite(reading) ? Math.max(0, Math.min(240, reading)) : 0,
+    updatedAt: updated(post.dateModified), url, shortUrl, readingMinutes: reading,
     video: null, blocks: blocksFromArchive(post, origin, storage),
   };
 }

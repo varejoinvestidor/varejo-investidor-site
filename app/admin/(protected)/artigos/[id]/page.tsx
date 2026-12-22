@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { PublishedExampleCorrections } from "../../../../../src/publisher/editor/PublishedExampleCorrections";
 import { BulkTranslationPreview } from "../../../../../src/publisher/editor/BulkTranslationPreview";
 import { canPublish } from "../../../../../src/publisher/permissions";
 import { getArticle } from "../../../../../src/publisher/articles/actions";
@@ -33,6 +34,9 @@ export default async function AdminEditArticlePage({ params }: Props) {
   return <>
     {data.language === "pt" && data.status === "published" && data.cover_image && canPublish(session.profile.role) && ["preview", "write"].includes(process.env.PUBLISHER_BULK_TRANSLATION_MODE ?? "")
       ? <BulkTranslationPreview sourceId={data.id} writesEnabled={process.env.PUBLISHER_BULK_TRANSLATION_MODE === "write"} /> : null}
+    {data.language === "pt" && data.status === "published" && data.translation_group_id && canPublish(session.profile.role) &&
+      ["preview", "write"].includes(process.env.PUBLISHER_EXAMPLE_CORRECTION_MODE ?? "")
+      ? <PublishedExampleCorrections sourceId={data.id} writable={process.env.PUBLISHER_EXAMPLE_CORRECTION_MODE === "write"} /> : null}
     <ArticleEditorWorkspace initial={data} categories={categories} tags={tags} profile={session.profile} />
   </>;
 }
