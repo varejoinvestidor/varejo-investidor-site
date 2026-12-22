@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type PointerEvent } from "react";
 import { buildGlobeModel } from "./selectGlobeMath";
 import { SELECT_GLOBE_VIEW, SELECT_MAP_HUB_LONLAT, flowsTouchingHub, type SelectMapHubId } from "./selectMapData";
+import { getSelectRegionalCopy } from "../../data/copy/selectRegionalCopy";
 import { wealthUkMsCopy } from "../../data/copy/wealthUkMsCopy";
 import styles from "./SelectGlobalMap.module.css";
 
@@ -69,11 +70,11 @@ export function SelectGlobalMap({ copy, locale = "pt" }: { copy: SelectGlobalMap
   const model = useMemo(() => buildGlobeModel(rotation), [rotation]);
   const pins = useMemo(() => placeHubPins(model.hubs, activeHub), [model.hubs, activeHub]);
   const activeFlows = useMemo(() => activeHub ? new Set(flowsTouchingHub(activeHub)) : null, [activeHub]);
-  const hints = locale === "uk" || locale === "ms" ? wealthUkMsCopy.aux[locale].map : locale === "es"
+  const hints = getSelectRegionalCopy(locale)?.aux.map ?? (locale === "uk" || locale === "ms" ? wealthUkMsCopy.aux[locale].map : locale === "es"
     ? { label: "Globo interactivo de exposición global", guide: "Arrastra para girar · Elige una región para centrarla", regions: "Regiones del globo", reset: "Restablecer vista" }
     : locale === "pt"
       ? { label: "Globo interativo de exposição global", guide: "Arraste para girar · Selecione uma região para centralizar", regions: "Regiões do globo", reset: "Restaurar vista" }
-      : { label: "Interactive global exposure globe", guide: "Drag to rotate · Select a region to center it", regions: "Globe regions", reset: "Reset view" };
+      : { label: "Interactive global exposure globe", guide: "Drag to rotate · Select a region to center it", regions: "Globe regions", reset: "Reset view" });
 
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
 

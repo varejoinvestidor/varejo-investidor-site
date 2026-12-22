@@ -3,7 +3,7 @@
 import { SelectEditorialArt } from "./SelectEditorialArt";
 import { FaqEditorialHeading } from "../FaqEditorialArt";
 import { serializeJsonLd } from "../../security/serializeJsonLd";
-import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { SELECT_FAQ_CATEGORIES, type SelectFaqCategoryId, type SelectFaqItem } from "../../select/faq/catalog";
 import { selectFaqChrome } from "../../select/faq/chrome";
 import { selectFaqBaseItems, selectFaqItems } from "../../select/faq/resolve";
@@ -29,9 +29,16 @@ function postEvent(body: Record<string, string>) {
   void fetch("/api/select/faq-event", { method: "POST", headers: { "content-type": "application/json" }, body: payload, keepalive: true });
 }
 
+const InitialSelectFaq = createContext<SelectFaqItem[] | null>(null);
+
+export function SelectFaqInitialProvider({ items, children }: { items: SelectFaqItem[] | null; children: ReactNode }) {
+  return <InitialSelectFaq.Provider value={items}>{children}</InitialSelectFaq.Provider>;
+}
+
 export function SelectFaq({ locale, contactUrl }: { locale: string; contactUrl: string }) {
+  const initialItems = useContext(InitialSelectFaq);
   const chrome = selectFaqChrome(locale);
-  const base = useMemo(() => selectFaqBaseItems(locale).items, [locale]);
+  const base = useMemo(() => initialItems ?? selectFaqBaseItems(locale).items, [locale, initialItems]);
   const [items, setItems] = useState(base);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<SelectFaqCategoryId | "all">("all");
