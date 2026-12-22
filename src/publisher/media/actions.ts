@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { getPublisherSession } from "../supabase/server";
+import { inspectPublisherImage, MAX_PUBLISHER_IMAGE_BYTES, newPublisherMediaPath } from "./uploadValidation";
 
 export type MediaRow = {
   id: string;
@@ -37,40 +38,59 @@ export async function uploadMedia(formData: FormData) {
   const file = formData.get("file");
   if (!(file instanceof File)) return { ok: false as const, error: "Arquivo inválido." };
 
-  const maxBytes = 10 * 1024 * 1024;
-  if (file.size > maxBytes) return { ok: false as const, error: "Arquivo acima de 10 MB." };
+  if (file.size === 0) return { ok: false as const, error: "Arquivo vazio." };
+  if (file.size > MAX_PUBLISHER_IMAGE_BYTES) return { ok: false as const, error: "Arquivo acima de 10 MiB." };
 
-  const allowed = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"];
-  if (!allowed.includes(file.type)) return { ok: false as const, error: "Formato não permitido." };
+  let buffer: Buffer;
+  try {
+    buffer = Buffer.from(await file.arrayBuffer());
+  } catch {
+    return { ok: false as const, error: "Não foi possível ler o arquivo." };
+  }
+  const format = inspectPublisherImage(buffer, file.type);
+  if (buffer.length !== file.size || !format) {
+    return { ok: false as const, error: "Formato de imagem inválido ou incompatível com o arquivo." };
+  }
 
-  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-  const path = `uploads/${Date.now()}-${safeName}`;
-
-  const buffer = Buffer.from(await file.arrayBuffer());
-  const { error: uploadError } = await supabase.storage.from("publisher-media").upload(path, buffer, {
-    contentType: file.type,
-    upsert: false,
+  const path = newPublisherMediaPath(format.ext);
+  const unresolved = () => ({
+    ok: false as const,
+    error: "Não foi possível confirmar o envio ou o cadastro. Confira a Biblioteca de mídia antes de tentar novamente.",
+    pending: true as const,
+    storagePath: path,
   });
 
-  if (uploadError) return { ok: false as const, error: uploadError.message };
+  try {
+    const { error: uploadError } = await supabase.storage.from("publisher-media").upload(path, buffer, {
+      contentType: format.type,
+      upsert: false,
+    });
 
-  const { data: publicData } = supabase.storage.from("publisher-media").getPublicUrl(path);
+    if (uploadError) return unresolved();
 
-  const { data: row, error: dbError } = await supabase
-    .from("media")
-    .insert({
-      storage_path: path,
-      file_name: file.name,
-      mime_type: file.type,
-      byte_size: file.size,
-      alt_text: formData.get("alt")?.toString() ?? null,
-      uploaded_by: user.id,
-    })
-    .select("id, storage_path")
-    .single();
+    const { data: publicData } = supabase.storage.from("publisher-media").getPublicUrl(path);
 
-  if (dbError) return { ok: false as const, error: dbError.message };
+    const { data: row, error: dbError } = await supabase
+      .from("media")
+      .insert({
+        storage_path: path,
+        file_name: file.name,
+        mime_type: format.type,
+        byte_size: buffer.length,
+        alt_text: formData.get("alt")?.toString() ?? null,
+        uploaded_by: user.id,
+      })
+      .select("id, storage_path")
+      .single();
 
-  revalidatePath("/admin/midia");
-  return { ok: true as const, data: { ...row, publicUrl: publicData.publicUrl } };
+    // Storage and Postgres are separate operations. A timeout can happen after commit.
+    // Never remove the object here; reconcile the exact path before any cleanup.
+    if (dbError || !row) return unresolved();
+
+    revalidatePath("/admin/midia");
+    return { ok: true as const, data: { ...row, publicUrl: publicData.publicUrl } };
+  } catch {
+    return unresolved();
+  }
 }
+
