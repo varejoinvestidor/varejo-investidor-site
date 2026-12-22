@@ -3,6 +3,7 @@ import { publicCatalogImage } from "./catalog-cache-policy";
 import { validateChart, validateInlineBanner, CHART_NODE, INLINE_BANNER_NODE, type ChartData } from "../blocks/editorialBlocks";
 import { parseYouTubeVideoId } from "../editor/youtubeEmbed";
 import type { PublicArticleDetail } from "./types";
+import { articleShortCode, canonicalArticlePath } from "./articleShortLink";
 
 export const READER_VERSION = 1;
 const LIMIT = 180;
@@ -20,7 +21,7 @@ export type ReaderBlock =
   | { type: "divider" };
 export type ArticleReader = {
   language: string; slug: string; title: string; subtitle: string; excerpt: string; author: string; category: string | null;
-  coverImage: string | null; publishedAt: string; updatedAt: string | null; url: string; readingMinutes: number;
+  coverImage: string | null; publishedAt: string; updatedAt: string | null; url: string; shortUrl?: string; readingMinutes: number;
   video: ReaderVideo | null; blocks: ReaderBlock[];
 };
 type Tip = { type?: unknown; text?: unknown; attrs?: Record<string, unknown>; content?: unknown; marks?: unknown };
@@ -142,12 +143,14 @@ function updated(value: unknown): string | null {
 }
 export function publisherReader(row: PublicArticleDetail, url: string, origin: string, storage?: string): ArticleReader | null {
   if (!publishedAt(row.published_at) || !brief(row.title)) return null;
+  const canonical = canonicalArticlePath(url, origin);
+  const shortUrl = canonical ? new URL(`/a/${articleShortCode(canonical)}`, origin).href : undefined;
   const mainVideo = row.videos.top_enabled === false ? null : video(row.videos.primary === "vertical" ? row.videos.vertical : row.videos.horizontal) ??
     video(row.videos.horizontal) ?? video(row.videos.vertical);
   return {
     language: row.language, slug: row.slug, title: brief(row.title), subtitle: brief(row.subtitle), excerpt: text(row.excerpt, 3000),
     author: brief(row.author_name), category: brief(row.category_name) || null, coverImage: stableImage(row.cover_image, origin, storage),
-    publishedAt: row.published_at, updatedAt: updated(row.updated_at), url,
+    publishedAt: row.published_at, updatedAt: updated(row.updated_at), url, shortUrl,
     readingMinutes: Number.isFinite(row.readingMinutes) ? Math.max(0, Math.min(240, Math.round(row.readingMinutes))) : 0,
     video: mainVideo, blocks: blocksFromPublisher(row.content, origin, storage),
   };
