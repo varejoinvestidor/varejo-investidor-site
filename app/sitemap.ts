@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { unstable_noStore } from "next/cache";
 import { absoluteSiteUrl } from "../src/config/site";
 import { eliteReportPaths } from "../src/data/eliteReportPaths";
 import { getInsightsPath, insightsBasePath } from "../src/data/insightsContent";
@@ -8,6 +9,9 @@ import { marketSearchLocales, resourceSearchLocales } from "../src/seo/localized
 import { localizedPath } from "../src/i18n/routing";
 import { allArchivePosts } from "../src/data/insights/contingencyArchive";
 import { getPublisherSitemapEntries } from "../src/publisher/public/queries";
+
+// Revalidate the complete XML route as well as the batched Publisher index.
+export const revalidate = 900;
 
 const localizedPages = [
   "/",
@@ -79,7 +83,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       else if (!urls.has(entry.url)) urls.set(entry.url, { url: entry.url });
     }
   } catch {
-    // An editorial read failure must not remove the public sitemap.
+    // Keep verified routes available, but do not freeze this incomplete response.
+    unstable_noStore();
+    console.warn("[sitemap] Publisher index unavailable; serving known routes only.");
   }
 
   try {

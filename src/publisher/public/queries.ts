@@ -384,13 +384,13 @@ const readPublishedSitemapRows = unstable_cache(async () => {
   if (!db) throw new Error("Publisher sitemap source unavailable");
   const pageSize = 400;
   const now = new Date().toISOString();
-  const rows: Array<ArticleIndexEntry & { language: string }> = [];
+  const rows: Array<{ slug: string; language: string; published_at: string | null; updated_at: string | null }> = [];
   for (let from = 0; ; from += pageSize) {
     const { data, error } = await db.from("articles")
       .select("slug, language, published_at, updated_at")
       .in("language", [...SUPPORTED_LOCALES])
       .eq("status", "published")
-      .lte("published_at", now)
+      .or(`published_at.lte.${now},published_at.is.null`)
       .order("id", { ascending: true })
       .range(from, from + pageSize - 1);
     if (error || !data) throw new Error("Publisher sitemap source unavailable");
@@ -398,7 +398,7 @@ const readPublishedSitemapRows = unstable_cache(async () => {
     if (data.length < pageSize) break;
   }
   return rows;
-}, ["publisher-public-sitemap-index-v2"], { revalidate: 900, tags: [PUBLISHER_CATALOG_TAG] });
+}, ["publisher-public-sitemap-index-v3"], { revalidate: 900, tags: [PUBLISHER_CATALOG_TAG] });
 
 export async function getPublisherSitemapEntries(): Promise<{ url: string; lastModified?: Date }[]> {
   const { SUPPORTED_LOCALES } = await import("../../i18n/locales");
@@ -412,7 +412,9 @@ export async function getPublisherSitemapEntries(): Promise<{ url: string; lastM
   for (const row of rows) {
     if (!row.slug || !SUPPORTED_LOCALES.some(locale => locale === row.language)) continue;
     const url = publisherArticleUrl(row.slug, row.language);
-    entries.set(url, { url, lastModified: new Date(row.updated_at || row.published_at) });
+    const timestamp = row.updated_at || row.published_at;
+    const lastModified = timestamp ? new Date(timestamp) : undefined;
+    entries.set(url, lastModified && Number.isFinite(lastModified.getTime()) ? { url, lastModified } : { url });
   }
   return [...entries.values()];
 }
