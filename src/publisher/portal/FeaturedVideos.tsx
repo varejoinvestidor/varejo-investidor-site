@@ -4,19 +4,13 @@ import { useId, useState } from "react";
 import { portalCopy } from "./copy";
 import { resolvePlayback, type PortalVideo } from "./playback";
 
-function track(kind: string, id: string, language: string) {
-  const body = JSON.stringify({ kind, targetId: id, language, path: window.location.pathname });
-  if (navigator.sendBeacon) {
-    navigator.sendBeacon("/api/artigos/media-event", new Blob([body], { type: "application/json" }));
-    return;
-  }
-  void fetch("/api/artigos/media-event", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true });
-}
-
 function Card({ video, language, wide, gallery }: { video: PortalVideo; language: string; wide?: boolean; gallery?: boolean }) {
   const copy = portalCopy(language);
   const playback = resolvePlayback(video);
   const [playing, setPlaying] = useState(false);
+  // No third-party poster requests before the reader chooses playback.
+  const poster = playback.poster?.startsWith("/") && !playback.poster.startsWith("//") &&
+    !playback.poster.includes("\\") ? playback.poster : null;
   const ratio = video.format === "vertical" ? "aspect-[9/16] max-h-[70vh] w-full max-w-[320px]" : "aspect-video w-full";
   return (
     <article className={wide ? "min-w-0 flex-1" : "mx-auto w-full max-w-[320px] shrink-0"}>
@@ -27,6 +21,7 @@ function Card({ video, language, wide, gallery }: { video: PortalVideo; language
             title={video.title}
             className="absolute inset-0 h-full w-full"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
           />
         ) : playing && playback.mode === "file" ? (
@@ -35,9 +30,9 @@ function Card({ video, language, wide, gallery }: { video: PortalVideo; language
           <button
             type="button"
             className="absolute inset-0"
-            aria-label={copy.play}
+            data-vi-track="artigos_video_play"
+            aria-label={playback.mode === "file" ? copy.play : copy.play + " · " + playback.platform}
             onClick={() => {
-              track("play_click", video.id, language);
               if (playback.mode === "external") {
                 window.open(playback.href, "_blank", "noopener,noreferrer");
                 return;
@@ -45,14 +40,15 @@ function Card({ video, language, wide, gallery }: { video: PortalVideo; language
               setPlaying(true);
             }}
           >
-            {playback.poster ? (
-              <img src={playback.poster} alt="" loading={gallery ? "lazy" : undefined} decoding={gallery ? "async" : undefined} className="h-full w-full object-cover" />
+            {poster ? (
+              <img src={poster} alt="" loading={gallery ? "lazy" : undefined} decoding={gallery ? "async" : undefined} className="h-full w-full object-cover" />
             ) : (
               <span className="block h-full w-full bg-[#111]" />
             )}
             <span className="absolute inset-0 grid place-items-center">
               <span className="grid h-14 w-14 place-items-center rounded-full bg-[#0f8f56] text-lg text-white">▶</span>
             </span>
+            {playback.mode !== "file" ? <span className="absolute bottom-2 right-2 rounded bg-black/80 px-2 text-xs text-white">{playback.platform}</span> : null}
           </button>
         )}
       </div>
@@ -64,7 +60,7 @@ function Card({ video, language, wide, gallery }: { video: PortalVideo; language
           .join(" · ")}
       </p>
       {playback.mode === "external" ? (
-        <a href={playback.href} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm text-[#3dce8a]" data-vi-track={`artigos_video_external_${video.id}`}>
+        <a href={playback.href} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm text-[#3dce8a]" data-vi-track="artigos_video_external">
           {copy.watchOriginal}
         </a>
       ) : null}

@@ -33,7 +33,7 @@ export type AnalyticsTimeseriesRow = {
   unique_sessions: number;
 };
 
-export type AnalyticsPeriodKey = "today" | "7d" | "30d" | "60d" | "90d";
+export type AnalyticsPeriodKey = "today" | "7d" | "14d" | "30d" | "60d" | "90d";
 
 export type AnalyticsRegionRow = {
   region_id: string;

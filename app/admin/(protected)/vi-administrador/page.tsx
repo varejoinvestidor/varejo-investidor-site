@@ -1,5 +1,8 @@
 import { AdminGrowthOverview } from "../../../../src/analytics/admin/AdminGrowthOverview";
 import { Suspense } from "react";
+import { ViConsentAnalyticsPanel } from "../../../../src/analytics/admin/ViConsentAnalyticsPanel";
+import { loadConsentPanel } from "../../../../src/analytics/admin/loadConsentPanel";
+import { requireSiteAnalyticsPage } from "../../../../src/publisher/admin/requireAdminPage";
 import { AnalyticsAccessChart, AnalyticsShareBar } from "../../../../src/analytics/admin/ViAnalyticsCharts";
 import { ViAnalyticsPeriodNav } from "../../../../src/analytics/admin/ViAnalyticsPeriodNav";
 import { analyticsSchemaHasEvents, analyticsSchemaHasRegions } from "../../../../src/analytics/admin/schemaState";
@@ -11,8 +14,8 @@ type Props = { searchParams?: { period?: string } };
 
 export default async function ViAdministradorOverviewPage({ searchParams }: Props) {
   const period = (searchParams?.period ?? "30d") as AnalyticsPeriodKey;
-  const schema = await probeAnalyticsSchema();
-  const publisherCounts = await getDashboardCounts();
+  await requireSiteAnalyticsPage();
+  const [schema, publisherCounts, consent] = await Promise.all([probeAnalyticsSchema(), getDashboardCounts(), loadConsentPanel(period)]);
   const dashboard = analyticsSchemaHasEvents(schema) ? await loadAnalyticsDashboard(period) : null;
 
   const summary = dashboard?.summary;
@@ -24,6 +27,8 @@ export default async function ViAdministradorOverviewPage({ searchParams }: Prop
       <Suspense fallback={null}>
         <ViAnalyticsPeriodNav />
       </Suspense>
+
+      <ViConsentAnalyticsPanel data={consent} />
 
       <AdminGrowthOverview summary={summary} publisherViews={publisherCounts?.views}
         periodLabel={dashboard?.range.label} publisherTopPaths={dashboard?.usingPublisherPaths ?? false} />
@@ -46,6 +51,7 @@ export default async function ViAdministradorOverviewPage({ searchParams }: Prop
             Ver completo →
           </a>
         </div>
+        <p className="mt-2 text-xs text-paper/55">No histórico, o país pode ter sido inferido. Consulte a procedência na coleta consentida acima.</p>
         <div className="mt-5 grid gap-4">
           {analyticsSchemaHasRegions(schema) && dashboard?.byRegion.length ? (
             dashboard.byRegion.map((row) => (

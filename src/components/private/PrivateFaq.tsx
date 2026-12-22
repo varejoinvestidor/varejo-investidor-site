@@ -27,14 +27,7 @@ function Icon({ name }: { name: string }) {
   );
 }
 
-function postEvent(body: Record<string, string>) {
-  const payload = JSON.stringify(body);
-  if (navigator.sendBeacon) {
-    navigator.sendBeacon("/api/private/faq-event", new Blob([payload], { type: "application/json" }));
-    return;
-  }
-  void fetch("/api/private/faq-event", { method: "POST", headers: { "content-type": "application/json" }, body: payload, keepalive: true });
-}
+
 
 export function PrivateFaq({ locale, contactUrl }: { locale: string; contactUrl: string }) {
   const chrome = privateFaqChrome(locale);
@@ -73,16 +66,12 @@ export function PrivateFaq({ locale, contactUrl }: { locale: string; contactUrl:
       setCategory("all");
       setOpen(slug);
       document.getElementById(slug)?.scrollIntoView({ block: "center" });
-      postEvent({ kind: "open", slug, locale, category: match.category });
+
     };
     apply();
     window.addEventListener("hashchange", apply);
     return () => window.removeEventListener("hashchange", apply);
   }, [items, locale]);
-
-  useEffect(() => {
-    postEvent({ kind: "view", locale });
-  }, [locale]);
 
   const normalized = query.trim().toLocaleLowerCase();
   const filtered = items.filter((item) => {
@@ -98,7 +87,7 @@ export function PrivateFaq({ locale, contactUrl }: { locale: string; contactUrl:
       const next = current === item.slug ? null : item.slug;
       if (next) {
         history.replaceState(null, "", `#${item.slug}`);
-        postEvent({ kind: "open", slug: item.slug, locale, category: item.category });
+
         trackVarejoClick("private_faq_open", { locale, slug: item.slug });
       }
       return next;
@@ -121,7 +110,7 @@ export function PrivateFaq({ locale, contactUrl }: { locale: string; contactUrl:
     if (term.length < 2) return;
     window.setTimeout(() => {
       const hits = items.filter((item) => `${item.q} ${item.a}`.toLocaleLowerCase().includes(term.toLocaleLowerCase()));
-      postEvent({ kind: hits.length ? "search" : "search_empty", locale, query: term });
+
     }, 400);
   }
 
@@ -146,7 +135,7 @@ export function PrivateFaq({ locale, contactUrl }: { locale: string; contactUrl:
           <div className="mt-8 hidden flex-col gap-2 lg:flex" role="tablist" aria-label={chrome.title}>
             <FilterButton active={category === "all"} onClick={() => setCategory("all")}>{chrome.all}</FilterButton>
             {PRIVATE_FAQ_CATEGORIES.map((item) => (
-              <FilterButton key={item.id} active={category === item.id} onClick={() => { setCategory(item.id); postEvent({ kind: "category", locale, category: item.id }); }}>
+              <FilterButton key={item.id} active={category === item.id} onClick={() => { setCategory(item.id);  }}>
                 <Icon name={item.icon} />
                 <span>{chrome.categories[item.id]}</span>
               </FilterButton>
@@ -200,8 +189,8 @@ export function PrivateFaq({ locale, contactUrl }: { locale: string; contactUrl:
             <p className="mt-5 border-l border-[#3dce8a] pl-4 font-serif text-xl leading-snug">{chrome.ctaQuote}</p>
             <p className="mt-5 text-xs uppercase tracking-[0.16em] text-white/55">{chrome.ctaMinimum}</p>
             <div className="mt-6 flex min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a href={contactUrl} target="_blank" rel="noopener noreferrer" onClick={() => { trackVarejoClick("private_faq_analysis_click", { locale }); postEvent({ kind: "cta_primary", locale }); }} className="inline-flex min-h-12 items-center justify-center bg-[#0f8f56] px-4 text-center text-xs font-bold uppercase tracking-[0.14em] text-white">{chrome.ctaPrimary}</a>
-              <a href={contactUrl} target="_blank" rel="noopener noreferrer" onClick={() => { trackVarejoClick("private_faq_team_click", { locale }); postEvent({ kind: "cta_secondary", locale }); }} className="inline-flex min-h-12 items-center justify-center border border-white/20 px-4 text-center text-xs font-bold uppercase tracking-[0.14em]">{chrome.ctaSecondary}</a>
+              <a href={contactUrl} target="_blank" rel="noopener noreferrer" data-vi-track="private_faq_analysis_click" onClick={() => { trackVarejoClick("private_faq_analysis_click", { locale });  }} className="inline-flex min-h-12 items-center justify-center bg-[#0f8f56] px-4 text-center text-xs font-bold uppercase tracking-[0.14em] text-white">{chrome.ctaPrimary}</a>
+              <a href={contactUrl} target="_blank" rel="noopener noreferrer" data-vi-track="private_faq_team_click" onClick={() => { trackVarejoClick("private_faq_team_click", { locale });  }} className="inline-flex min-h-12 items-center justify-center border border-white/20 px-4 text-center text-xs font-bold uppercase tracking-[0.14em]">{chrome.ctaSecondary}</a>
             </div>
             <p className="mt-4 text-xs leading-6 text-white/50">{chrome.ctaNote}</p>
           </div>

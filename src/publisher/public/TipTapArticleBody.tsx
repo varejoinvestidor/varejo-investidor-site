@@ -217,7 +217,7 @@ function renderNode(node: TipTapNode, index: number, language: string, sectionId
       if (!videoId) return null;
       return (
         <div key={key} className="aspect-video overflow-hidden border border-gold/[0.18]">
-          <YouTubeEmbedPlayer videoId={videoId} unmuteLabel="Ativar som" />
+          <YouTubeEmbedPlayer videoId={videoId} language={language} />
         </div>
       );
     }

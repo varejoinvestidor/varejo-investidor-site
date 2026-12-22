@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo } from "react";
 import type { ArticleVideoPrimary, ArticleVideos } from "../../publisher/types/video";
-import { articleUsesVerticalLayout, hasArticleVideo, youtubePosterUrl } from "../../publisher/types/video";
+import { articleUsesVerticalLayout, hasArticleVideo } from "../../publisher/types/video";
 import { YouTubeEmbedPlayer } from "./YouTubeEmbedPlayer";
 
 type VideoLayer = {
@@ -14,12 +14,14 @@ type VideoLayer = {
 export function ArticleHeroVideo({
   videos,
   labels,
+  language = "pt",
   layout = "stack",
   formats = "all",
 }: {
   videos: ArticleVideos;
   labels: { horizontal: string; vertical: string; watch: string; unmute: string };
   /** `aside`: vídeo vertical na coluna ao lado do texto do artigo */
+  language?: string;
   layout?: "stack" | "aside";
   formats?: "all" | "vertical" | "horizontal";
 }) {
@@ -57,7 +59,7 @@ export function ArticleHeroVideo({
     if (!layer) return null;
     return (
       <aside className="vi-article-videos-aside sticky top-24" aria-label={labels.watch}>
-        <ArticleVideoLayer layer={layer} videos={videos} labels={labels} compactVertical />
+        <ArticleVideoLayer layer={layer} videos={videos} labels={labels} language={language} compactVertical />
         {videos.horizontal ? (
           <p className="mt-4 text-center text-[10px] uppercase tracking-wider text-paper/40">
             {labels.horizontal}: abaixo no artigo
@@ -75,7 +77,7 @@ export function ArticleHeroVideo({
         }`}
       >
         {stackLayers.map((layer) => (
-          <ArticleVideoLayer key={layer.key} layer={layer} videos={videos} labels={labels} />
+          <ArticleVideoLayer key={layer.key} layer={layer} videos={videos} labels={labels} language={language} />
         ))}
       </div>
     </section>
@@ -86,11 +88,13 @@ function ArticleVideoLayer({
   layer,
   videos,
   labels,
+  language,
   compactVertical,
 }: {
   layer: VideoLayer;
   videos: ArticleVideos;
   labels: { horizontal: string; vertical: string; watch: string; unmute: string };
+  language: string;
   compactVertical?: boolean;
 }) {
   const isVertical = layer.key === "vertical";
@@ -119,7 +123,7 @@ function ArticleVideoLayer({
         }`}
       >
         <div className="vi-article-video-frame">
-          <YouTubeEmbedPlayer videoId={layer.videoId} unmuteLabel={labels.unmute} />
+          <YouTubeEmbedPlayer videoId={layer.videoId} language={language} />
         </div>
       </div>
 
@@ -136,14 +140,13 @@ export function ArticleVideoThumb({
   title,
   className = "",
   variant = "card",
-  boostPlay = false,
+  cover,
 }: {
   videos: ArticleVideos;
   title: string;
   className?: string;
   variant?: "card" | "featured";
-  /** Pai (ex.: card em destaque) pediu reprodução, ex. hover na área do link. */
-  boostPlay?: boolean;
+  cover?: string | null;
 }) {
   const id =
     variant === "featured"
@@ -157,29 +160,10 @@ export function ArticleVideoThumb({
     variant === "featured"
       ? articleUsesVerticalLayout(videos)
       : variant === "card" && videos.primary === "vertical" && Boolean(videos.vertical);
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
-  const [hover, setHover] = useState(false);
-
-  useEffect(() => {
-    if (!id) return;
-    const el = wrapRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { threshold: [0.08, 0.22], rootMargin: "10% 0px 6% 0px" },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [id]);
-
   if (!id) return null;
-
-  const shouldPlay = inView || hover || boostPlay;
 
   return (
     <div
-      ref={wrapRef}
       className={`relative overflow-hidden bg-black ${
         vertical
           ? variant === "featured"
@@ -187,24 +171,15 @@ export function ArticleVideoThumb({
             : "vi-thumb-vertical--card aspect-[9/16] max-h-[min(420px,55vh)] w-full max-w-[280px] mx-auto"
           : "aspect-video w-full"
       } ${className}`}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-      onFocus={() => setHover(true)}
-      onBlur={() => setHover(false)}
     >
-      {shouldPlay ? (
-        <YouTubeEmbedPlayer videoId={id} autoplayInView={false} play className="h-full w-full" />
-      ) : (
-        <>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={youtubePosterUrl(id)} alt="" className="h-full w-full object-cover" />
-          <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-          <span className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-gold">
-            <span className="grid h-9 w-9 place-items-center rounded-full border border-gold/50 bg-black/60">▶</span>
-            {vertical ? "Shorts" : "Vídeo"}
-          </span>
-        </>
-      )}
+      {/* Article cards are links, not players; keep no nested interactive iframe. */}
+      {cover && !/ytimg\.com|youtube(?:-nocookie)?\.com/i.test(cover) ?
+        <img src={cover} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" /> : null}
+      <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+      <span className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-2 text-[10px] font-bold text-white">
+        <span className="grid h-9 w-9 place-items-center rounded-full border border-white/50 bg-black/60">▶</span>
+        {vertical ? "Shorts" : "YouTube"}
+      </span>
       <span className="sr-only">{title}</span>
     </div>
   );

@@ -1,9 +1,10 @@
 "use client";
 
+import { YouTubeEmbedPlayer } from "../../components/publisher/YouTubeEmbedPlayer";
 import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { createQuickVideoArticle } from "../articles/actions";
-import { normalizeVideoId, youtubeEmbedSrc } from "../types/video";
+import { normalizeVideoId } from "../types/video";
 
 type Orientation = "horizontal" | "vertical";
 
@@ -110,13 +111,7 @@ export function VideoQuickPublishForm() {
             orientation === "vertical" ? "mx-auto aspect-[9/16] w-full max-w-[220px]" : "aspect-video w-full"
           }`}
         >
-          <iframe
-            title="Prévia"
-            src={youtubeEmbedSrc(previewId)}
-            className="h-full w-full"
-            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
-            loading="lazy"
-          />
+          <YouTubeEmbedPlayer key={previewId} videoId={previewId} />
         </div>
       ) : null}
 

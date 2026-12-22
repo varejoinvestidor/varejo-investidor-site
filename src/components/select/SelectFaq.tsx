@@ -20,14 +20,6 @@ const ICONS: Record<string, string> = {
   globe: "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM4 12h16M12 4c2 2.2 3 5 3 8s-1 5.8-3 8c-2-2.2-3-5-3-8s1-5.8 3-8z",
 };
 
-function postEvent(body: Record<string, string>) {
-  const payload = JSON.stringify(body);
-  if (navigator.sendBeacon) {
-    navigator.sendBeacon("/api/select/faq-event", new Blob([payload], { type: "application/json" }));
-    return;
-  }
-  void fetch("/api/select/faq-event", { method: "POST", headers: { "content-type": "application/json" }, body: payload, keepalive: true });
-}
 
 const InitialSelectFaq = createContext<SelectFaqItem[] | null>(null);
 
@@ -71,16 +63,12 @@ export function SelectFaq({ locale, contactUrl }: { locale: string; contactUrl: 
       setCategory("all");
       setOpen(slug);
       document.getElementById(slug)?.scrollIntoView({ block: "center" });
-      postEvent({ kind: "open", slug, locale, category: match.category });
     };
     apply();
     window.addEventListener("hashchange", apply);
     return () => window.removeEventListener("hashchange", apply);
   }, [items, locale]);
 
-  useEffect(() => {
-    postEvent({ kind: "view", locale });
-  }, [locale]);
 
   const normalized = query.trim().toLocaleLowerCase();
   const filtered = items.filter((item) => {
@@ -97,7 +85,6 @@ export function SelectFaq({ locale, contactUrl }: { locale: string; contactUrl: 
       const next = current === item.slug ? null : item.slug;
       if (next) {
         history.replaceState(null, "", `#${item.slug}`);
-        postEvent({ kind: "open", slug: item.slug, locale, category: item.category });
         trackVarejoClick("select_faq_open", { locale, slug: item.slug });
       }
       return next;
@@ -119,16 +106,11 @@ export function SelectFaq({ locale, contactUrl }: { locale: string; contactUrl: 
           ))}
         </ul>
         <label htmlFor={searchId} className="mt-8 block text-[11px] font-bold uppercase tracking-[0.18em] text-white/50">{chrome.search}</label>
-        <input id={searchId} value={query} onChange={(event) => setQuery(event.target.value)} onBlur={() => {
-          const term = query.trim();
-          if (term.length < 2) return;
-          const hits = items.some((item) => `${item.q} ${item.a}`.toLocaleLowerCase().includes(term.toLocaleLowerCase()));
-          postEvent({ kind: hits ? "search" : "search_empty", locale, query: term });
-        }} className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm outline-none focus-visible:border-[#3dce8a]" />
+        <input id={searchId} value={query} onChange={(event) => setQuery(event.target.value)} className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm outline-none focus-visible:border-[#3dce8a]" />
         <div className="mt-4 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label={chrome.title}>
           <Filter active={category === "all"} onClick={() => setCategory("all")}>{chrome.all}</Filter>
           {SELECT_FAQ_CATEGORIES.map((item) => (
-            <Filter key={item.id} active={category === item.id} onClick={() => { setCategory(item.id); postEvent({ kind: "category", locale, category: item.id }); }}>
+            <Filter key={item.id} active={category === item.id} onClick={() => { setCategory(item.id); }}>
               <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4 shrink-0 stroke-[#3dce8a]" fill="none" strokeWidth="1.6"><path d={ICONS[item.icon]} /></svg>
               <span className="whitespace-nowrap">{chrome.categories[item.id]}</span>
             </Filter>
@@ -155,8 +137,8 @@ export function SelectFaq({ locale, contactUrl }: { locale: string; contactUrl: 
           <p className="mt-4 max-w-3xl text-sm leading-7 text-white/70">{chrome.ctaText}</p>
           <p className="mt-5 border-l border-[#3dce8a] pl-4 font-serif text-xl leading-snug">{chrome.ctaLine}</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <a href={contactUrl} target="_blank" rel="noopener noreferrer" onClick={() => { trackVarejoClick("select_faq_conversation_click", { locale }); postEvent({ kind: "cta_primary", locale }); }} className="inline-flex min-h-12 items-center justify-center bg-[#0f8f56] px-5 text-center text-xs font-bold uppercase tracking-[0.14em] text-white">{chrome.ctaPrimary}</a>
-            <a href="#estrutura-select" onClick={() => { trackVarejoClick("select_faq_structure_click", { locale }); postEvent({ kind: "cta_secondary", locale }); }} className="inline-flex min-h-12 items-center justify-center border border-white/20 px-5 text-center text-xs font-bold uppercase tracking-[0.14em]">{chrome.ctaSecondary}</a>
+            <a href={contactUrl} target="_blank" rel="noopener noreferrer" data-vi-track="select_faq_conversation_click" onClick={() => { trackVarejoClick("select_faq_conversation_click", { locale }); }} className="inline-flex min-h-12 items-center justify-center bg-[#0f8f56] px-5 text-center text-xs font-bold uppercase tracking-[0.14em] text-white">{chrome.ctaPrimary}</a>
+            <a href="#estrutura-select" data-vi-track="select_faq_structure_click" onClick={() => { trackVarejoClick("select_faq_structure_click", { locale }); }} className="inline-flex min-h-12 items-center justify-center border border-white/20 px-5 text-center text-xs font-bold uppercase tracking-[0.14em]">{chrome.ctaSecondary}</a>
           </div>
         </div>
         <p className="mt-6 text-xs leading-6 text-white/45">{chrome.disclaimer}</p>
