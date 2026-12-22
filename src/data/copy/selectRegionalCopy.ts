@@ -1,3 +1,5 @@
+import { selectRtlCopy } from "./selectRtlCopy";
+
 const selectRegionalCopy = {
   "select": {
     "bn": {
@@ -1832,5 +1834,6 @@ function isRegionalLocale(locale: string): locale is keyof typeof ui {
 }
 
 export function getSelectRegionalCopy(locale: string) {
+  if (locale === "ar" || locale === "he") return selectRtlCopy[locale];
   return isRegionalLocale(locale) ? { copy: selectRegionalCopy.select[locale], aux: selectRegionalCopy.aux[locale], ui: ui[locale] } : null;
 }
