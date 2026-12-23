@@ -6,7 +6,7 @@ import "./publisherPublicTheme.css";
 import Link from "next/link";
 import { PublisherCatalogNotice, type PublisherCatalogNoticeState } from "./PublisherCatalogNotice";
 import Image from "next/image";
-import { Fragment, useMemo, useState, useEffect } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { SiteChrome, SupportFooter, fadeUp, useSiteLocale } from "../SiteSections";
 import { isLimitedWebsiteLocale } from "../../i18n/locales";
@@ -20,15 +20,17 @@ import type { PublicArticleSummary } from "../../publisher/public/types";
 import { getPublisherArticlePath } from "../../publisher/public/paths";
 import { ArticleVideoThumb } from "./ArticleHeroVideo";
 import { articleUsesVerticalLayout, hasArticleVideo } from "../../publisher/types/video";
-import { FeaturedVideos, PortalAutoplayChoice, type ActivePortalVideo } from "../../publisher/portal/FeaturedVideos";
+import { PortalFeedVideoCard, PortalAutoplayChoice, type ActivePortalVideo } from "../../publisher/portal/FeaturedVideos";
 import { LoboPortalBanner } from "../../publisher/portal/LoboPortalBanner";
 import { DEFAULT_PORTAL_BLOCKS, type PortalBlock } from "../../publisher/portal/copy";
 import type { PortalVideo } from "../../publisher/portal/playback";
 import type { PortalBanner } from "../../publisher/portal/queries";
+import { buildPortalFeed, PORTAL_FEED_PAGE_SIZE, type FeedPositions } from "../../publisher/portal/feed";
+import { portalFeedCopy } from "../../publisher/portal/feedCopy";
 
 import type { CatalogSearchArticle } from "../../publisher/public/catalogSearch";
 
-const PAGE_SIZE = 9;
+const PAGE_SIZE = PORTAL_FEED_PAGE_SIZE;
 
 function formatPublishedDate(value: string, locale: string) {
   const options = /^\d{4}-\d{2}-\d{2}$/.test(value) ? { timeZone: "UTC" } : undefined;
@@ -54,6 +56,7 @@ export function PublisherArtigosHub({
     banner: PortalBanner | null;
     bannerOff?: boolean;
     blocks: PortalBlock[];
+    feedPositions?: FeedPositions;
     loboHref: string | null;
   };
 }) {
@@ -87,9 +90,6 @@ export function PublisherArtigosHub({
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [category, setCategory] = useState<string | null>(null);
 
-  const featured = articles.find((a) => a.featured) ?? articles[0];
-  const featuredVertical = Boolean(featured && hasArticleVideo(featured.videos) && articleUsesVerticalLayout(featured.videos));
-
   const categories = useMemo(() => {
     const set = new Set<string>();
     for (const a of articles) {
@@ -101,35 +101,31 @@ export function PublisherArtigosHub({
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return articles.filter((a) => {
-      if (a.slug === featured?.slug) return false;
       if (category && a.category_name !== category) return false;
       if (!q) return true;
       return a.title.toLowerCase().includes(q) || a.excerpt.toLowerCase().includes(q) || a.slug.includes(q);
     });
-  }, [articles, category, featured?.slug, query]);
+  }, [articles, category, query]);
 
   const completeMatches = archiveMatches?.filter((match) => !category
     || (match.category && localizePublisherCategory(pageLocale, match.category).toLowerCase() === localizePublisherCategory(pageLocale, category).toLowerCase()));
-  const gallery = portal?.gallery ?? [];
-  const articlesWithVideo = !completeMatches && !term && !category && gallery.length === 0
-    && (portal?.blocks?.length ? portal.blocks.includes("videos") : DEFAULT_PORTAL_BLOCKS.includes("videos"))
-    ? filtered.find((post) => hasArticleVideo(post.videos)) : undefined;
-  const orderedPosts = articlesWithVideo
-    ? (() => {
-        const rest = filtered.filter((post) => post.id !== articlesWithVideo.id);
-        return [...rest.slice(0, 3), articlesWithVideo, ...rest.slice(3)];
-      })()
-    : filtered;
-  const visiblePosts = completeMatches ? [] : orderedPosts.slice(0, visible);
   const dateLocale = dateLocaleForArticles(language);
-  const configuredBlocks = portal?.blocks?.length ? portal.blocks : [...DEFAULT_PORTAL_BLOCKS];
-  const beforeVideos: PortalBlock[] = ["categories", "search"];
-  const blocks = configuredBlocks.includes("videos")
-    ? configuredBlocks.filter((block) => !beforeVideos.includes(block)).flatMap((block) => block === "videos" ? [...beforeVideos.filter((item) => configuredBlocks.includes(item)), block] : [block])
-    : configuredBlocks;
+  const configured = portal?.blocks?.length ? portal.blocks : [...DEFAULT_PORTAL_BLOCKS];
+  // The normal catalog is always present; historical "featured" config is ignored.
+  const blocks = configured.filter(block => DEFAULT_PORTAL_BLOCKS.includes(block));
+  if (!blocks.includes("list")) blocks.push("list");
   const show = (key: PortalBlock) => blocks.includes(key);
-  const placeVideoInFeed = show("videos") && show("list") && !term && !category && visiblePosts.length > 0 && gallery.length > 0;
-  const galleryAfterIndex = Math.min(3, visiblePosts.length) - 1;
+  const useVideos = show("videos") && !term && !category && !completeMatches;
+  const feed = buildPortalFeed({
+    articles: completeMatches ? [] : filtered,
+    visible,
+    pins: useVideos ? portal?.videos : [],
+    gallery: useVideos ? portal?.gallery : [],
+    language,
+    positions: portal?.feedPositions,
+  });
+  const hasFeedVideo = feed.some(entry => entry.kind === "video");
+  const feedCopy = portalFeedCopy(language);
 
   return (
     <>
@@ -219,80 +215,30 @@ export function PublisherArtigosHub({
           </section>
         ) : null}
 
-        {show("videos") ? <div style={{ order: blocks.indexOf("videos") }}>
-          {(portal?.videos?.length || gallery.length) ? <div className="mx-auto max-w-7xl px-5 pt-4 md:px-8"><PortalAutoplayChoice language={language} controls={playbackControls} /></div> : null}
-          <FeaturedVideos language={language} videos={portal?.videos ?? []} gallery={show("list") ? [] : gallery} controls={playbackControls} />
-        </div> : null}
         {show("banner") && !portal?.bannerOff ? (
           <div style={{ order: blocks.indexOf("banner") }}>
             <LoboPortalBanner language={language} banner={portal?.banner ?? null} href={portal?.banner ? null : portal?.loboHref ?? null} />
           </div>
         ) : null}
 
-        {show("featured") && featured ? (
-          <section style={{ order: blocks.indexOf("featured") }} className="px-5 py-10 md:px-8 md:py-12">
-            <div className="mx-auto max-w-7xl">
-              <Link
-                href={getPublisherArticlePath(language, featured.slug)}
-                className={`editorial-featured group overflow-hidden border border-gold/[0.2] bg-paper/[0.02] ${
-                  featuredVertical
-                    ? "editorial-featured--vertical md:grid md:grid-cols-[minmax(240px,360px)_1fr] lg:grid-cols-[minmax(280px,400px)_1fr]"
-                    : ""
-                }`}
-              >
-                <div
-                  className={`${featuredVertical ? "flex items-stretch justify-center border-b border-gold/[0.14] bg-black p-4 md:border-b-0 md:border-r md:p-5 lg:p-6" : ""}`}
-                >
-                  {hasArticleVideo(featured.videos) ? (
-                    <ArticleVideoThumb
-                      videos={featured.videos}
-                      title={featured.title}
-                      cover={featured.cover_image}
-                      variant="featured"
-                      className="transition duration-500 group-hover:scale-[1.01]"
-                    />
-                  ) : featured.cover_image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={featured.cover_image}
-                      alt=""
-                      className="mx-auto max-h-[460px] w-full object-contain object-center"
-                    />
-                  ) : (
-                    <div className="aspect-[21/9] w-full bg-paper/[0.04] lg:min-h-[320px]" />
-                  )}
-                </div>
-                <div className="flex flex-col justify-center p-8 md:p-10 lg:p-12">
-                  <p className="text-xs font-bold uppercase tracking-widest text-gold">{copy.featured}</p>
-                  <h2 className="mt-3 font-serif text-3xl tracking-tight text-paper group-hover:text-gold md:text-4xl lg:text-[2.35rem]">
-                    {featured.title}
-                  </h2>
-                  <p className="mt-4 max-w-xl text-base leading-relaxed text-paper/65 md:text-lg">{featured.excerpt}</p>
-                  <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.2em] text-paper/40">
-                    {featured.category_name ? localizePublisherCategory(locale, featured.category_name) : copy.editorial} ·{" "}
-                    {formatPublishedDate(featured.published_at, dateLocale)}{featured.readingMinutes > 0 && ` · ${featured.readingMinutes} ${copy.readingMinute}`}
-                  </p>
-                </div>
-              </Link>
-            </div>
-          </section>
-        ) : null}
-
         {show("list") && !completeMatches ? (
         <section style={{ order: blocks.indexOf("list") }} className="border-t border-gold/[0.1] px-5 pb-24 pt-10 md:px-8">
           <div className="mx-auto max-w-7xl space-y-8">
-            <h2 className="font-serif text-2xl tracking-tight text-paper md:text-3xl">{copy.moreArticles}</h2>
+            <h2 className="font-serif text-2xl tracking-tight text-paper md:text-3xl">{hasFeedVideo ? feedCopy.articlesAndVideos : feedCopy.articles}</h2>
+            {hasFeedVideo ? <PortalAutoplayChoice language={language} controls={playbackControls} /> : null}
 
             {!articles.length && !notice ? <p className="text-paper/55">{copy.empty}</p> : null}
 
             <div className="editorial-magazine-grid">
-              {visiblePosts.map((post, index) => {
+              {feed.map((entry, index) => {
+                if (entry.kind === "video") return <PortalFeedVideoCard key={`video:${entry.video.id}`} video={entry.video} language={language} pinned={entry.pinned} controls={playbackControls} />;
+                const post = entry.article;
                 const hasVideo = hasArticleVideo(post.videos);
                 const verticalCard = hasVideo && articleUsesVerticalLayout(post.videos);
                 const landscapeCard = hasVideo && !verticalCard;
                 return (
-                  <Fragment key={post.id}>
                   <Link
+                    key={`article:${post.id}`}
                     prefetch={false}
                     href={getPublisherArticlePath(language, post.slug)}
                     className={`insight-editorial-card group overflow-hidden border border-gold/[0.14] bg-paper/[0.02] transition hover:border-gold/35 ${
@@ -314,6 +260,7 @@ export function PublisherArtigosHub({
                               : post.videos
                           }
                           title={post.title}
+                          cover={post.cover_image}
                         />
                       </div>
                     ) : post.cover_image ? (
@@ -328,12 +275,6 @@ export function PublisherArtigosHub({
                       <p className="mt-3 flex-1 text-sm leading-relaxed text-paper/60 line-clamp-4">{post.excerpt}</p>
                     </div>
                   </Link>
-                  {placeVideoInFeed && index === galleryAfterIndex ? (
-                    <div className="col-span-full min-w-0" data-portal-video-in-feed>
-                      <FeaturedVideos language={language} videos={[]} gallery={gallery.slice(0, 1)} controls={playbackControls} />
-                    </div>
-                  ) : null}
-                  </Fragment>
                 );
               })}
             </div>
@@ -346,9 +287,6 @@ export function PublisherArtigosHub({
               >
                 {copy.loadMore}
               </button>
-            ) : null}
-            {show("videos") && !term && !category && gallery.length > (placeVideoInFeed ? 1 : 0) ? (
-              <FeaturedVideos language={language} videos={[]} gallery={placeVideoInFeed ? gallery.slice(1) : gallery} controls={playbackControls} />
             ) : null}
           </div>
         </section>

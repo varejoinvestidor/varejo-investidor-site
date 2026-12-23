@@ -12,8 +12,8 @@ export default async function AdminFeaturedArticlesPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <ArticlesPortalNav />
-      <h2 className="font-serif text-3xl text-paper">Artigos em destaque</h2>
-      <p className="text-sm text-paper/60">O destaque editorial continua no editor de cada artigo. Esta lista só reúne os que já estão marcados.</p>
+      <h2 className="font-serif text-3xl text-paper">Histórico editorial</h2>
+      <p className="text-sm text-paper/60">Marcas editoriais antigas preservadas para histórico. Os artigos aparecem normalmente no catálogo, sem seção separada nem prioridade por esta marca.</p>
       <ul className="space-y-2 text-sm">
         {rows.map((article) => (
           <li key={article.id}>

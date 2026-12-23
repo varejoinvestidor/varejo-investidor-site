@@ -29,6 +29,7 @@ import { publisherArticleJsonLd, publisherArticleMetadata, publisherBreadcrumbJs
 import { dedicatedLoboChannel, loadPortalSurface } from "../portal/queries";
 import { editorialExampleCatalog } from "./editorialExampleCatalog";
 import { videoObjectJsonLd } from "../portal/playback";
+import { buildPortalFeed, PORTAL_FEED_PAGE_SIZE } from "../portal/feed";
 
 
 const getRouteArticle = cache(async (language: string, slug: string) => {
@@ -103,7 +104,10 @@ export async function PublisherArticlesHubPage({
   const jsonLd = publisherHubJsonLd(articles, language);
   const copy = getPublisherHubCopy(language);
   const hubUrl = getPublisherHubPath(language);
-  const videoLd = visibleVideos.map((video) => videoObjectJsonLd(video, hubUrl)).filter(Boolean);
+  const videoLd = surface?.blocks.includes("videos")
+    ? buildPortalFeed({ articles, visible: PORTAL_FEED_PAGE_SIZE, pins: visibleVideos, gallery: surface.gallery, language, positions: surface.feedPositions })
+        .flatMap(entry => entry.kind === "video" ? [videoObjectJsonLd(entry.video, hubUrl)] : []).filter(Boolean)
+    : [];
 
   return (
     <>
@@ -123,6 +127,7 @@ export async function PublisherArticlesHubPage({
           banner: surface?.banner ?? null,
           bannerOff: !surface || surface.bannerOff,
           blocks: surface?.blocks ?? [],
+          feedPositions: surface?.feedPositions,
           loboHref: isLimitedWebsiteLocale(language) ? null : dedicatedLoboChannel(language),
         }}
       />

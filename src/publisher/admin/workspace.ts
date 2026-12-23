@@ -31,9 +31,9 @@ const WORKSPACES: readonly Workspace[] = [
     link(publisher, "Artigos"), link(`${publisher}/novo`, "Novo artigo"), link("/admin/agendamentos", "Agendamentos"),
     link("/admin/midia", "Biblioteca de mídia"), link("/admin/videos", "Vídeos"), link("/admin/eventos", "Eventos"),
   ] },
-  { id: "portal", label: "Vitrine de artigos", description: "Organize a página pública, os destaques e os relatórios de leitura.", items: [
-    link(`${publisher}/configuracoes`, "Página de artigos"), link(`${publisher}/destaques`, "Artigos em destaque"),
-    link(`${publisher}/videos`, "Vídeos em destaque"), link(`${publisher}/banners`, "Banners"), link(`${publisher}/relatorios`, "Relatórios dos artigos"),
+  { id: "portal", label: "Vitrine de artigos", description: "Organize o fluxo público, os vídeos fixados e os relatórios de leitura.", items: [
+    link(`${publisher}/configuracoes`, "Página de artigos"), link(`${publisher}/destaques`, "Histórico editorial"),
+    link(`${publisher}/videos`, "Vídeos do fluxo"), link(`${publisher}/banners`, "Banners"), link(`${publisher}/relatorios`, "Relatórios dos artigos"),
   ] },
   { id: "research", label: "Research e sinais", description: "Consulte o relatório oficial do Elite e gerencie, separadamente, o cadastro do Research Desk.", items: [
     link(elite, "Relatório Elite"), link(`${elite}/desempenho`, "Desempenho e lotes"),

@@ -310,7 +310,6 @@ export const DEFAULT_PORTAL_BLOCKS = [
   "videos",
   "banner",
   "categories",
-  "featured",
   "search",
   "list",
 ] as const;
