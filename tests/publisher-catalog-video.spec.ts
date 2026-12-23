@@ -23,6 +23,8 @@ test("mobile video requires explicit media choice, is muted inline and unloads o
     await route.fulfill({ contentType: "text/html", body: "<html><body>Player fixture</body></html>" });
   });
   await page.goto("/artigos");
+  const details=page.locator(".portal-media-preferences");
+  if(await details.count()) await details.locator("summary").click();
   const preference = page.getByRole("checkbox", {name:/Reproduzir vídeos automaticamente ao rolar/});
   const consent = page.getByRole("checkbox", { name: /Permitir o carregamento de players externos/ });
   test.skip(await consent.count() === 0, "Preview requires configured public portal videos");
@@ -54,10 +56,12 @@ test("mobile video requires explicit media choice, is muted inline and unloads o
   await preference.uncheck();
   await expect(page.locator('[data-portal-video-playing="true"]')).toHaveCount(0);
   await page.reload();
+  await details.locator("summary").click();
   await expect(preference).not.toBeChecked();
   await expect(consent).toBeChecked();
   await consent.uncheck();
   await page.reload();
+  await details.locator("summary").click();
   await expect(consent).not.toBeChecked();
 });
 
@@ -125,5 +129,35 @@ test("dense cards preserve ordering, compact portrait and no stretching at deskt
       expect(portrait.height).toBeLessThanOrEqual(251);
       expect(portrait.width).toBeLessThanOrEqual(141);
     }
+  }
+});
+
+test("catalog section spacing is compact in computed styles on desktop and mobile", async ({page}) => {
+  for(const width of [390,430,1280,1363]) {
+    await page.setViewportSize({width,height:900});
+    await page.goto("/artigos");
+    const styles=await page.locator("main.vi-public-articles--hub").evaluate(node=>{
+      const hero=node.querySelector(".editorial-hub-intro--compact")!;
+      return {
+        heroBottom:parseFloat(getComputedStyle(hero).paddingBottom),
+        content:[...node.querySelectorAll(".editorial-hub-categories,.editorial-hub-search,.editorial-hub-feed")].map(section=>({top:parseFloat(getComputedStyle(section).paddingTop),bottom:parseFloat(getComputedStyle(section).paddingBottom)}))
+      };
+    });
+    expect(styles.heroBottom).toBeLessThanOrEqual(24);
+    for(const section of styles.content) {
+      expect(section.top).toBeLessThanOrEqual(24);
+      expect(section.bottom).toBeLessThanOrEqual(24);
+    }
+  }
+});
+
+test("public header contains no video preferences; controls are contextual",async({page})=>{
+  await page.goto("/artigos");
+  await expect(page.locator(".editorial-hub-feed > div > .portal-playback-options")).toHaveCount(0);
+  const details=page.locator(".portal-media-preferences");
+  if(await details.count()) {
+    await expect(details).toHaveCount(1);
+    await expect(details).toHaveJSProperty("open",false);
+    await expect(page.locator(".editorial-magazine-grid iframe, .editorial-magazine-grid video")).toHaveCount(0);
   }
 });

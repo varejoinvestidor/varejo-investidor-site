@@ -18,12 +18,12 @@ import type { PublicArticleSummary } from "../../publisher/public/types";
 import { getPublisherArticlePath } from "../../publisher/public/paths";
 import { ArticleVideoThumb } from "./ArticleHeroVideo";
 import { articleUsesVerticalLayout, hasArticleVideo } from "../../publisher/types/video";
-import { PortalFeedVideoCard, PortalAutoplayChoice, type ActivePortalVideo } from "../../publisher/portal/FeaturedVideos";
+import { PortalFeedVideoCard, type ActivePortalVideo } from "../../publisher/portal/FeaturedVideos";
 import { LoboPortalBanner } from "../../publisher/portal/LoboPortalBanner";
 import { DEFAULT_PORTAL_BLOCKS, type PortalBlock } from "../../publisher/portal/copy";
 import type { PortalVideo } from "../../publisher/portal/playback";
 import type { PortalBanner } from "../../publisher/portal/queries";
-import { buildPortalFeed, PORTAL_FEED_PAGE_SIZE, type FeedPositions } from "../../publisher/portal/feed";
+import { buildPortalFeed, PORTAL_FEED_PAGE_SIZE, type FeedPositions, type FeedPlaybackPolicy, DEFAULT_FEED_PLAYBACK_POLICY } from "../../publisher/portal/feed";
 import { portalFeedCopy } from "../../publisher/portal/feedCopy";
 
 import type { CatalogSearchArticle } from "../../publisher/public/catalogSearch";
@@ -55,6 +55,7 @@ export function PublisherArtigosHub({
     bannerOff?: boolean;
     blocks: PortalBlock[];
     feedPositions?: FeedPositions;
+    playbackPolicy?: FeedPlaybackPolicy;
     loboHref: string | null;
   };
 }) {
@@ -78,7 +79,8 @@ export function PublisherArtigosHub({
     } catch { /* no storage permission */ }
   }, [preferencesReady, automatic, mediaConsent]);
   const [active, setActive] = useState<ActivePortalVideo>(null);
-  const playbackControls = { automatic, setAutomatic, mediaConsent, setMediaConsent, active, setActive };
+  const policy = portal?.playbackPolicy ?? DEFAULT_FEED_PLAYBACK_POLICY;
+  const playbackControls = { automatic, setAutomatic, mediaConsent, setMediaConsent, active, setActive, policy };
   const term = query.trim();
   const [remote, setRemote] = useState<{ term: string; language: string; results: CatalogSearchArticle[] } | null>(null);
   useEffect(() => {
@@ -233,13 +235,12 @@ export function PublisherArtigosHub({
         <section style={{ order: blocks.indexOf("list") }} className="editorial-hub-feed border-t border-gold/[0.1] px-5 pb-16 pt-5 md:px-8">
           <div className="mx-auto max-w-7xl space-y-8">
             <h2 className="font-serif text-2xl tracking-tight text-paper md:text-3xl">{hasFeedVideo ? feedCopy.articlesAndVideos : feedCopy.articles}</h2>
-            {hasFeedVideo ? <PortalAutoplayChoice language={language} controls={playbackControls} /> : null}
 
             {!articles.length && !notice ? <p className="text-paper/55">{copy.empty}</p> : null}
 
             <div className="editorial-magazine-grid">
               {feed.map((entry) => {
-                if (entry.kind === "video") return <PortalFeedVideoCard key={`video:${entry.video.id}`} video={entry.video} language={language} pinned={entry.pinned} controls={playbackControls} />;
+                if (entry.kind === "video") return <PortalFeedVideoCard key={`video:${entry.video.id}`} video={entry.video} language={language} pinned={entry.pinned} controls={playbackControls} showPreferences={entry.video.id === feed.find(item=>item.kind==="video")?.video.id} />;
                 const post = entry.article;
                 const hasVideo = hasArticleVideo(post.videos);
                 const verticalCard = hasVideo && articleUsesVerticalLayout(post.videos);

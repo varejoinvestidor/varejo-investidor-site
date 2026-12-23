@@ -264,11 +264,11 @@ html[data-site-theme="light"] .vi-public-articles section.vi-articles-post-intro
 
 /* Dense catalog only: global landing-page sections add 5.5–9rem of padding
    and grid rows otherwise stretch small editorial cards beside portrait media. */
-.vi-public-articles--hub > .editorial-hub-intro--compact {
+main.vi-public-articles.vi-public-articles--hub > section.editorial-hub-intro--compact {
   padding-top: 7.5rem !important;
   padding-bottom: 1.25rem !important;
 }
-.vi-public-articles--hub > :is(.editorial-hub-categories, .editorial-hub-search, .editorial-hub-feed) {
+main.vi-public-articles.vi-public-articles--hub > section:is(.editorial-hub-categories, .editorial-hub-search, .editorial-hub-feed) {
   padding-block: 1rem !important;
 }
 .vi-public-articles--hub .editorial-hub-feed > div {
@@ -353,7 +353,7 @@ html[data-site-theme="light"] .vi-public-articles section.vi-articles-post-intro
   }
 }
 @media (max-width: 767px) {
-  .vi-public-articles--hub > .editorial-hub-intro--compact {
+  main.vi-public-articles.vi-public-articles--hub > section.editorial-hub-intro--compact {
     padding-top: 1rem !important;
     padding-bottom: 1rem !important;
   }

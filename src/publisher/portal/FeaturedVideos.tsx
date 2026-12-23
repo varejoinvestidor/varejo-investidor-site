@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { portalCopy } from "./copy";
+import type { FeedPlaybackPolicy } from "./feed";
 import { portalFeedCopy } from "./feedCopy";
 import { resolvePlayback, type PortalVideo } from "./playback";
 
@@ -9,6 +10,7 @@ export type ActivePortalVideo = { key: string; automatic: boolean } | null;
 export type PortalPlaybackControls = {
   automatic: boolean;
   setAutomatic: Dispatch<SetStateAction<boolean>>;
+  policy: FeedPlaybackPolicy;
   mediaConsent: boolean;
   setMediaConsent: Dispatch<SetStateAction<boolean>>;
   active: ActivePortalVideo;
@@ -69,10 +71,13 @@ const consentLabels: Record<string, string> = {
   ms: "Benarkan pemain luaran dimuatkan untuk main balik automatik",
 };
 
+const preferencesLabels: Record<string, string> = {
+  pt:"Preferências de vídeo",en:"Video preferences",es:"Preferencias de vídeo",fr:"Préférences vidéo",de:"Videoeinstellungen",it:"Preferenze video",ar:"تفضيلات الفيديو",fa:"تنظیمات ویدیو",hi:"वीडियो प्राथमिकताएँ",ur:"ویڈیو ترجیحات",bn:"ভিডিও পছন্দ",tr:"Video tercihleri",ru:"Настройки видео",id:"Preferensi video",vi:"Tùy chọn video",th:"การตั้งค่าวิดีโอ",tl:"Mga kagustuhan sa video",zh:"视频偏好",ja:"動画の設定",ko:"동영상 설정",pl:"Ustawienia wideo",he:"העדפות וידאו",uk:"Налаштування відео",ms:"Keutamaan video"
+};
 export function PortalAutoplayChoice({ language, controls }: { language: string; controls: PortalPlaybackControls }) {
-  return <div className="portal-playback-options grid gap-2 text-sm leading-relaxed text-paper/70">
+  return <details className="portal-media-preferences mt-3 text-xs"><summary className="cursor-pointer text-paper/70">{preferencesLabels[language] ?? preferencesLabels.en}</summary><div className="portal-playback-options mt-3 grid gap-2 text-sm leading-relaxed text-paper/70">
     <label className="flex items-start gap-3">
-      <input type="checkbox" checked={controls.automatic} onChange={event => {
+      <input type="checkbox" disabled={!controls.policy.autoplay} checked={controls.policy.autoplay && controls.automatic} onChange={event => {
         const enabled = event.target.checked;
         controls.setAutomatic(enabled);
         if (!enabled) controls.setActive(null);
@@ -80,14 +85,14 @@ export function PortalAutoplayChoice({ language, controls }: { language: string;
       {autoPlaybackLabels[language] ?? autoPlaybackLabels.en}
     </label>
     <label className="flex items-start gap-3">
-      <input type="checkbox" checked={controls.mediaConsent} onChange={event => {
+      <input type="checkbox" disabled={!controls.policy.externalPlayers} checked={controls.policy.externalPlayers && controls.mediaConsent} onChange={event => {
         const enabled = event.target.checked;
         controls.setMediaConsent(enabled);
         if (!enabled) controls.setActive(null);
       }} />
       {consentLabels[language] ?? consentLabels.en}
     </label>
-  </div>;
+  </div></details>;
 }
 
 function Card({ video, language, wide, gallery, controls }: { video: PortalVideo; language: string; wide?: boolean; gallery?: boolean; controls: PortalPlaybackControls }) {
@@ -98,8 +103,8 @@ function Card({ video, language, wide, gallery, controls }: { video: PortalVideo
   const [visible, setVisible] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
   const [reduceMotion, setReduceMotion] = useState(true);
-  const { automatic, mediaConsent, active, setActive } = controls;
-  const playing = active?.key === key;
+  const { automatic, mediaConsent, active, setActive, policy } = controls;
+  const playing = active?.key === key && policy.externalPlayers;
   const playingAutomatically = playing && active?.automatic;
   useEffect(() => {
     const element = container.current;
@@ -126,14 +131,14 @@ function Card({ video, language, wide, gallery, controls }: { video: PortalVideo
     };
   }, [key, setActive]);
   useEffect(() => {
-    if (!pageVisible || (playingAutomatically && (!automatic || !mediaConsent || reduceMotion))) {
+    if (!pageVisible || !policy.externalPlayers || (playingAutomatically && (!policy.autoplay || !automatic || !mediaConsent || reduceMotion))) {
       setActive(previous => previous?.key === key ? null : previous);
       return;
     }
-    if (visible && automatic && mediaConsent && !reduceMotion && playback.mode !== "external") {
+    if (visible && policy.autoplay && policy.externalPlayers && automatic && mediaConsent && !reduceMotion && playback.mode !== "external") {
       setActive(previous => previous ?? { key, automatic: true });
     }
-  }, [visible, pageVisible, automatic, mediaConsent, reduceMotion, playback.mode, key, active, playingAutomatically, setActive]);
+  }, [visible, pageVisible, automatic, mediaConsent, policy.autoplay, policy.externalPlayers, reduceMotion, playback.mode, key, active, playingAutomatically, setActive]);
   let embedSrc = playback.mode === "embed" ? playback.src : "";
   if (playingAutomatically && embedSrc) {
     const url = new URL(embedSrc);
@@ -168,8 +173,8 @@ function Card({ video, language, wide, gallery, controls }: { video: PortalVideo
             data-vi-track="artigos_video_play"
             aria-label={playback.mode === "file" ? copy.play : copy.play + " · " + playback.platform}
             onClick={() => {
-              if (playback.mode === "external") {
-                window.open(playback.href, "_blank", "noopener,noreferrer");
+              if (playback.mode === "external" || !policy.externalPlayers) {
+                window.open(video.source_url, "_blank", "noopener,noreferrer");
                 return;
               }
               setActive({ key, automatic: false });
@@ -204,8 +209,8 @@ function Card({ video, language, wide, gallery, controls }: { video: PortalVideo
   );
 }
 
-export function PortalFeedVideoCard({ video, language, pinned, controls }: {
-  video: PortalVideo; language: string; pinned: boolean; controls: PortalPlaybackControls;
+export function PortalFeedVideoCard({ video, language, pinned, controls, showPreferences = false }: {
+  video: PortalVideo; language: string; pinned: boolean; controls: PortalPlaybackControls; showPreferences?: boolean;
 }) {
   const copy = portalFeedCopy(language);
   const long = video.format === "horizontal";
@@ -214,6 +219,7 @@ export function PortalFeedVideoCard({ video, language, pinned, controls }: {
       data-portal-videos data-portal-video-in-feed data-portal-video-format={video.format} data-portal-video-pinned={pinned ? "true" : "false"}>
       <p className="mb-3 text-xs font-bold uppercase tracking-wider text-gold">{long ? copy.longVideo : copy.shortVideo}</p>
       <Card video={video} language={language} controls={controls} wide={long} gallery />
+      {showPreferences ? <PortalAutoplayChoice language={language} controls={controls} /> : null}
     </div>
   );
 }
