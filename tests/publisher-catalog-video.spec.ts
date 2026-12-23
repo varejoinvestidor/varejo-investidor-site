@@ -83,3 +83,22 @@ test("the first article page integrates videos among articles without separate h
     expect(new Set(linksAfter).size).toBe(linksAfter.length);
   }
 });
+
+test("theme tiles remain visible without horizontal overflow on desktop/mobile and RTL", async ({page}) => {
+  for (const width of [390,430,1280]) {
+    await page.setViewportSize({width,height:844});
+    for (const path of ["/artigos","/ar/artigos"]) {
+      await page.goto(path);
+      const grid = page.locator(".editorial-category-grid");
+      await expect(grid).toBeVisible();
+      const metrics = await grid.evaluate(node => ({scroll:node.scrollWidth,client:node.clientWidth,display:getComputedStyle(node).display}));
+      expect(metrics.display).toBe("grid");
+      expect(metrics.scroll).toBeLessThanOrEqual(metrics.client+2);
+      await expect(grid.getByRole("button").first()).toBeVisible();
+      if(path.startsWith("/ar/")) await expect(page.locator("main.vi-public-articles--hub")).toHaveAttribute("dir","rtl");
+      const hero = page.locator(".editorial-hub-intro--compact");
+      await expect(hero).toBeVisible();
+      await expect(hero.locator("img")).toHaveCount(0);
+    }
+  }
+});

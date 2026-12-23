@@ -4,7 +4,8 @@ import {
 } from "../../../src/publisher/public/articleRoutes";
 import "../../insights-research.css";
 
-export const revalidate = 3600;
+// Match the verified catalog refresh interval.
+export const revalidate = 300;
 
 export const metadata = createPublisherHubMetadata("en", "en");
 

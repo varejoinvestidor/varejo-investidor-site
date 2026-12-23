@@ -26,3 +26,19 @@ test("long and short cards render inline, without a highlight region or third-pa
     assert.doesNotMatch(markup,/<iframe|<video\s|Conteúdos em destaque|<section/);
   }
 });
+
+import { PublisherCatalogNotice } from "../src/components/publisher/PublisherCatalogNotice";
+import { SUPPORTED_LOCALES } from "../src/i18n/locales";
+
+test("verified snapshot retains honest pending status and exact timestamp in all locales", () => {
+  for (const language of SUPPORTED_LOCALES) {
+    const markup = renderToStaticMarkup(React.createElement(PublisherCatalogNotice, { notice: {kind:"snapshot", capturedAt:"2026-12-23T04:31:00Z"}, language }));
+    assert.match(markup, /data-publisher-catalog-status="snapshot"/);
+    assert.match(markup, /2026-12-23 04:31 UTC/);
+    assert.match(markup, /dir="ltr"/);
+    assert.doesNotMatch(markup, /border-current/);
+  }
+  const unavailable = renderToStaticMarkup(React.createElement(PublisherCatalogNotice,{notice:{kind:"unavailable"},language:"pt"}));
+  assert.match(unavailable,/Não foi possível carregar/);
+  assert.match(unavailable,/border-current/);
+});

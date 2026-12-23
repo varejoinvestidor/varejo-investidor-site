@@ -76,18 +76,18 @@ html:not([data-site-theme="light"]) .vi-public-articles--hub .vi-articles-hero-a
   color: var(--article-muted);
   opacity: 1;
 }
-.vi-public-articles .editorial-category-rail button,
+.vi-public-articles .editorial-category-grid button,
 .vi-public-articles .vi-articles-more {
   border-color: var(--article-line) !important;
   color: var(--article-text) !important;
   min-height: 44px;
 }
-.vi-public-articles .editorial-category-rail button[aria-pressed="true"] {
+.vi-public-articles .editorial-category-grid button[aria-pressed="true"] {
   background: var(--article-active) !important;
   border-color: var(--article-accent) !important;
   color: var(--article-accent) !important;
 }
-.vi-public-articles--hub .editorial-category-rail .editorial-category-all {
+.vi-public-articles--hub .editorial-category-grid .editorial-category-all {
   display: inline-flex !important;
   align-items: center;
 }
@@ -106,7 +106,7 @@ html:not([data-site-theme="light"]) .vi-public-articles--hub .vi-articles-hero-a
     font-size: clamp(2.3rem, 10vw, 3.2rem);
     line-height: 1.05;
   }
-  .vi-public-articles--hub .editorial-category-rail {
+  .vi-public-articles--hub .editorial-category-grid {
     padding: 4px;
   }
 }
@@ -226,4 +226,38 @@ html[data-site-theme="light"] .vi-public-articles section.vi-articles-post-intro
 .vi-article-contents :is(a, summary):focus-visible {
   outline: 2px solid var(--article-accent);
   outline-offset: 2px;
+}
+
+/* The publisher hub uses wrapped theme tiles, never a scrolling category rail. */
+.vi-public-articles--hub .editorial-category-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  max-width: 100%;
+  padding: 2px;
+  overflow: visible;
+}
+.vi-public-articles--hub .editorial-category-grid button {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.vi-public-articles--hub .editorial-category-grid .editorial-category-all {
+  display: block !important;
+}
+.vi-public-articles--hub .editorial-hub-intro--compact {
+  min-height: 0 !important;
+}
+.vi-public-articles--hub .editorial-catalog-status {
+  color: var(--article-muted) !important;
+}
+@media (max-width: 767px) {
+  .vi-public-articles--hub .editorial-hub-intro--compact {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+  }
+  .vi-public-articles--hub .editorial-hub-intro--compact h1 {
+    font-size: clamp(2rem, 8vw, 2.5rem) !important;
+    line-height: 1.15 !important;
+  }
 }

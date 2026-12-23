@@ -207,7 +207,7 @@ export async function getPublisherArticleSearchIndex(language: string, complete 
   }
 }
 
-const getCachedCatalog = unstable_cache(async (language: string) => {
+async function refreshCatalog(language: string) {
   const articles = await fetchPublishedArticles(language);
   const siteOrigin = new URL(absoluteSiteUrl("/")).origin;
   const storageOrigin = process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -220,7 +220,20 @@ const getCachedCatalog = unstable_cache(async (language: string) => {
       cover_image: publicCatalogImage(article.cover_image, siteOrigin, storageOrigin),
     })),
   };
-}, ["publisher-catalog-v5-full-language"], { revalidate: PUBLISHER_CATALOG_TTL_SECONDS, tags: [PUBLISHER_CATALOG_TAG] });
+}
+const catalogCacheOptions = { revalidate: PUBLISHER_CATALOG_TTL_SECONDS, tags: [PUBLISHER_CATALOG_TAG] };
+const getCachedCatalog = unstable_cache(refreshCatalog, ["publisher-catalog-v5-full-language"], catalogCacheOptions);
+// A long-stalled SWR cache can persist at a regional edge. The emergency key
+// shares a bounded, independently cached source read across requests, only
+// after three refresh intervals without a fresh verification.
+const readRecoveryCatalog = unstable_cache(async (language: string) => {
+  try {
+    return await refreshCatalog(language);
+  } catch {
+    console.warn("[publisher-catalog] Recovery source unavailable", language);
+    return null; // Cache this failed recovery for the interval, without a freshness timestamp.
+  }
+}, ["publisher-catalog-recovery-v1"], catalogCacheOptions);
 
 type PublicCatalogResult =
   | { status: "current" | "snapshot"; capturedAt: string; articles: PublicArticleSummary[] }
@@ -228,7 +241,15 @@ type PublicCatalogResult =
 
 export async function getPublicArticleCatalog(language: string): Promise<PublicCatalogResult> {
   try {
-    const snapshot = await getCachedCatalog(language);
+    let snapshot = await getCachedCatalog(language);
+    if (Date.now() - Date.parse(snapshot.capturedAt) >= PUBLISHER_CATALOG_TTL_SECONDS * 3 * 1000) {
+      try {
+        const recovered = await readRecoveryCatalog(language);
+        if (recovered && Date.parse(recovered.capturedAt) > Date.parse(snapshot.capturedAt)) snapshot = recovered;
+      } catch {
+        // Continue serving the already verified catalog; never stamp an error as fresh.
+      }
+    }
     const status = classifyCatalogSnapshot(snapshot.capturedAt, Date.now());
     if (status === "current") return { ...snapshot, status };
     if (status === "snapshot") {

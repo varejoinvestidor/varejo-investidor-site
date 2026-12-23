@@ -5,7 +5,6 @@ import "./publisherPublicTheme.css";
 
 import Link from "next/link";
 import { PublisherCatalogNotice, type PublisherCatalogNoticeState } from "./PublisherCatalogNotice";
-import Image from "next/image";
 import { useMemo, useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { SiteChrome, SupportFooter, fadeUp, useSiteLocale } from "../SiteSections";
@@ -13,7 +12,6 @@ import { isLimitedWebsiteLocale } from "../../i18n/locales";
 import { WebsiteLanguageChannelLinks } from "../WebsiteLanguageChannelLinks";
 import { FormigaChannelBanner } from "../banners/FormigaChannelBanner";
 import type { Locale } from "../../i18n";
-import { INSTITUTIONAL_CHARACTER_ART } from "../../data/institutionalCharacterArt";
 import type { PublisherHubCopy } from "../../publisher/public/hubCopy";
 import { dateLocaleForArticles } from "../../publisher/public/hubCopy";
 import type { PublicArticleSummary } from "../../publisher/public/types";
@@ -137,35 +135,29 @@ export function PublisherArtigosHub({
           </div>
         ) : null}
         {show("header") ? (
-        <section style={{ order: blocks.indexOf("header") }} className="editorial-hub-intro border-b border-gold/[0.14] px-5 pb-10 pt-28 md:px-8 md:pb-12 md:pt-36">
+        <section style={{ order: blocks.indexOf("header") }} className="editorial-hub-intro editorial-hub-intro--compact border-b border-gold/[0.14] px-5 pb-5 pt-24 md:px-8 md:pb-6 md:pt-28">
           <motion.div variants={fadeUp} initial="hidden" animate="visible" className="editorial-hub-header mx-auto max-w-7xl">
-            <div className="grid items-center gap-8 lg:grid-cols-2">
+            <div className="min-w-0">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.28em] text-gold">Varejo Investidor</p>
-                <h1 className="mt-4 font-serif text-5xl tracking-[-0.05em] md:text-6xl">{copy.title}</h1>
-                <p className="mt-5 max-w-2xl text-lg leading-relaxed text-paper/[0.68]">{copy.subtitle}</p>
+                <h1 className="mt-2 font-serif text-4xl tracking-[-0.05em] md:text-5xl">{copy.title}</h1>
+                <p className="mt-3 max-w-3xl text-base leading-relaxed text-paper/[0.68]">{copy.subtitle}</p>
               </div>
-              <Image
-                {...INSTITUTIONAL_CHARACTER_ART.trio}
-                alt={copy.title}
-                priority
-                sizes="(min-width: 1024px) 600px, 90vw"
-                className="vi-articles-hero-art mx-auto block h-auto w-full max-w-[600px] object-contain"
-              />
+
             </div>
           </motion.div>
         </section>
         ) : null}
 
         {show("categories") ? (
-        <section style={{ order: blocks.indexOf("categories") }} className="border-b border-gold/[0.14] px-5 py-6 md:px-8">
+        <section style={{ order: blocks.indexOf("categories") }} className="border-b border-gold/[0.14] px-5 py-4 md:px-8">
           <div className="mx-auto max-w-7xl">
-              <nav aria-label={copy.categories} className="editorial-category-rail flex min-w-0 gap-2 overflow-x-auto pb-1">
+              <nav aria-label={copy.categories} className="editorial-category-grid grid min-w-0 gap-2">
                 <button
                   type="button"
                   aria-pressed={category === null}
-                  onClick={() => setCategory(null)}
-                  className={`editorial-category-all shrink-0 border px-4 py-2 text-[10px] font-bold uppercase tracking-wider transition ${
+                  onClick={() => { setCategory(null); setVisible(PAGE_SIZE); }}
+                  className={`editorial-category-all min-w-0 border px-3 py-2 text-xs font-bold transition ${
                     category === null ? "border-gold bg-gold/15 text-gold" : "border-gold/20 text-paper/55 hover:border-gold/40"
                   }`}
                 >
@@ -180,11 +172,11 @@ export function PublisherArtigosHub({
                       setCategory((current) => current === cat ? null : cat);
                       setVisible(PAGE_SIZE);
                     }}
-                    className={`shrink-0 border px-4 py-2 text-[10px] font-bold uppercase tracking-wider transition ${
+                    className={`min-w-0 border px-3 py-2 text-xs font-bold transition ${
                       category === cat ? "border-gold bg-gold/15 text-gold" : "border-gold/20 text-paper/55 hover:border-gold/40"
                     }`}
                   >
-                    {localizePublisherCategory(locale, cat)}
+                    {localizePublisherCategory(pageLocale, cat)}
                   </button>
                 ))}
               </nav>
@@ -193,7 +185,7 @@ export function PublisherArtigosHub({
         ) : null}
 
         {show("search") ? (
-          <section style={{ order: blocks.indexOf("search") }} className="px-5 pt-8 md:px-8">
+          <section style={{ order: blocks.indexOf("search") }} className="px-5 pt-4 md:px-8">
             <div className="mx-auto max-w-7xl">
               <input
                 value={query}
@@ -222,7 +214,7 @@ export function PublisherArtigosHub({
         ) : null}
 
         {show("list") && !completeMatches ? (
-        <section style={{ order: blocks.indexOf("list") }} className="border-t border-gold/[0.1] px-5 pb-24 pt-10 md:px-8">
+        <section style={{ order: blocks.indexOf("list") }} className="border-t border-gold/[0.1] px-5 pb-16 pt-5 md:px-8">
           <div className="mx-auto max-w-7xl space-y-8">
             <h2 className="font-serif text-2xl tracking-tight text-paper md:text-3xl">{hasFeedVideo ? feedCopy.articlesAndVideos : feedCopy.articles}</h2>
             {hasFeedVideo ? <PortalAutoplayChoice language={language} controls={playbackControls} /> : null}
@@ -269,7 +261,7 @@ export function PublisherArtigosHub({
                     ) : null}
                     <div className="flex flex-1 flex-col p-5 md:p-6">
                       <p className="text-[10px] font-bold uppercase tracking-widest text-gold/80">
-                        {post.category_name ? localizePublisherCategory(locale, post.category_name) : copy.editorial} · {formatPublishedDate(post.published_at, dateLocale)}{post.readingMinutes > 0 && ` · ${post.readingMinutes} ${copy.readingMinute}`}
+                        {post.category_name ? localizePublisherCategory(pageLocale, post.category_name) : copy.editorial} · {formatPublishedDate(post.published_at, dateLocale)}{post.readingMinutes > 0 && ` · ${post.readingMinutes} ${copy.readingMinute}`}
                       </p>
                       <h3 className="mt-2 font-serif text-2xl tracking-tight group-hover:text-gold">{post.title}</h3>
                       <p className="mt-3 flex-1 text-sm leading-relaxed text-paper/60 line-clamp-4">{post.excerpt}</p>
