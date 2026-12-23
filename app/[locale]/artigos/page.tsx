@@ -7,7 +7,8 @@ import { SUPPORTED_LOCALES, type SupportedLocale } from "../../../src/i18n/local
 import { localeToUrlSegment, normalizeUrlLocaleSegment } from "../../../src/i18n/routing";
 import "../../insights-research.css";
 
-export const revalidate = 3600;
+// Match the verified catalog refresh interval.
+export const revalidate = 300;
 
 type Props = { params: { locale: string } };
 

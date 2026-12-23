@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { portalCopy } from "./copy";
+import { portalFeedCopy } from "./feedCopy";
 import { resolvePlayback, type PortalVideo } from "./playback";
 
 export type ActivePortalVideo = { key: string; automatic: boolean } | null;
@@ -163,32 +164,16 @@ function Card({ video, language, wide, gallery, controls }: { video: PortalVideo
   );
 }
 
-const moreVideos: Record<string, string> = {"pt":"Mais vídeos","en":"More videos","es":"Más vídeos","fr":"Plus de vidéos","de":"Weitere Videos","it":"Altri video","hi":"और वीडियो","ar":"المزيد من الفيديوهات","fa":"ویدیوهای بیشتر","he":"סרטונים נוספים","tr":"Daha fazla video","ru":"Другие видео","id":"Video lainnya","vi":"Video khác","th":"วิดีโอเพิ่มเติม","tl":"Higit pang mga video","zh":"更多视频","ja":"その他の動画","ko":"더 많은 동영상","pl":"Więcej filmów","ur":"مزید ویڈیوز","bn":"আরও ভিডিও","uk":"Більше відео","ms":"Lebih banyak video"};
-
-export function FeaturedVideos({ language, videos, gallery = [], controls }: { language: string; videos: PortalVideo[]; gallery?: PortalVideo[]; controls: PortalPlaybackControls }) {
-  const copy = portalCopy(language);
-  const galleryHeadingId = useId();
-  const horizontal = videos.find((video) => video.format === "horizontal");
-  const vertical = videos.find((video) => video.format === "vertical");
-  if (!horizontal && !vertical && !gallery.length) return null;
+export function PortalFeedVideoCard({ video, language, pinned, controls }: {
+  video: PortalVideo; language: string; pinned: boolean; controls: PortalPlaybackControls;
+}) {
+  const copy = portalFeedCopy(language);
+  const long = video.format === "horizontal";
   return (
-    <section className="border-b border-white/10 px-5 py-12 md:px-8" data-portal-videos>
-      <div className="mx-auto max-w-7xl">
-        {horizontal || vertical ? <>
-        <h2 className="font-serif text-3xl text-white">{copy.videosTitle}</h2>
-        <p className="mt-3 max-w-2xl text-sm leading-7 text-white/65">{copy.videosText}</p>
-        <div className={`mt-8 flex flex-col items-start gap-8 ${horizontal && vertical ? "lg:flex-row lg:items-start" : ""}`}>
-          {horizontal ? <Card video={horizontal} language={language} controls={controls} wide /> : null}
-          {vertical ? <Card video={vertical} language={language} controls={controls} /> : null}
-        </div>
-        </> : null}
-        {gallery.length ? <section className={horizontal || vertical ? "mt-12" : ""} aria-labelledby={galleryHeadingId}>
-          <h2 id={galleryHeadingId} className="font-serif text-3xl text-white">{moreVideos[language] ?? moreVideos.en}</h2>
-          <div className="mt-6 grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {gallery.map((video) => <Card key={video.id} video={video} language={language} controls={controls} wide gallery />)}
-          </div>
-        </section> : null}
-      </div>
-    </section>
+    <div className={`min-w-0 border border-gold/[0.14] bg-paper/[0.02] p-4 md:p-5 ${long ? "md:col-span-2" : "col-span-1"}`}
+      data-portal-videos data-portal-video-in-feed data-portal-video-format={video.format} data-portal-video-pinned={pinned ? "true" : "false"}>
+      <p className="mb-3 text-xs font-bold uppercase tracking-wider text-gold">{long ? copy.longVideo : copy.shortVideo}</p>
+      <Card video={video} language={language} controls={controls} wide={long} gallery />
+    </div>
   );
 }

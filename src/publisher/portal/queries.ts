@@ -5,6 +5,7 @@ import { createPublisherServiceClient } from "../supabase/service";
 import { DEFAULT_PORTAL_BLOCKS, type PortalBlock } from "./copy";
 import type { PortalVideo } from "./playback";
 import { galleryVideos, type GalleryCandidate } from "./gallery";
+import { readFeedPositions, DEFAULT_FEED_POSITIONS } from "./feed";
 
 export type PortalBanner = {
   id: string;
@@ -69,10 +70,11 @@ const readPortalSurface = unstable_cache(async (language: string) => {
     banners: allBanners.filter((row) => row.status === "published"),
     hasBannerRows: allBanners.length > 0,
     blocks: settings?.status === "published" && Array.isArray(settings.blocks) && settings.blocks.length
-      ? settings.blocks.filter((block) => block.enabled).map((block) => block.key)
+      ? settings.blocks.filter((block) => block.enabled && DEFAULT_PORTAL_BLOCKS.includes(block.key)).map((block) => block.key)
       : [...DEFAULT_PORTAL_BLOCKS],
+    feedPositions: settings?.status === "published" ? readFeedPositions(settings.blocks) : { ...DEFAULT_FEED_POSITIONS },
   };
-}, ["publisher-public-portal-v2"], { revalidate: 300, tags: [PUBLISHER_PORTAL_TAG] });
+}, ["publisher-public-portal-v3-feed"], { revalidate: 300, tags: [PUBLISHER_PORTAL_TAG] });
 
 export async function loadPortalSurface(language: string) {
   try {
@@ -87,6 +89,7 @@ export async function loadPortalSurface(language: string) {
       banner,
       bannerOff: !banner && surface.hasBannerRows,
       blocks: surface.blocks,
+      feedPositions: surface.feedPositions,
       ready: true,
     };
   } catch {
@@ -96,6 +99,7 @@ export async function loadPortalSurface(language: string) {
       banner: null as PortalBanner | null,
       bannerOff: false,
       blocks: [...DEFAULT_PORTAL_BLOCKS] as PortalBlock[],
+      feedPositions: { ...DEFAULT_FEED_POSITIONS },
       ready: false,
     };
   }

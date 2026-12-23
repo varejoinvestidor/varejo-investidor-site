@@ -2,11 +2,12 @@
 
 import { revalidatePath, revalidateTag } from "next/cache";
 import { PUBLISHER_PORTAL_TAG } from "./queries";
-import { SUPPORTED_LOCALES } from "../../i18n/locales";
+import { isSupportedLocale, SUPPORTED_LOCALES } from "../../i18n/locales";
 import { requirePublisherManagerPage } from "../admin/requireAdminPage";
 import { getPublisherHubPath } from "../public/paths";
 import { createPublisherServiceClient } from "../supabase/service";
 import { DEFAULT_PORTAL_BLOCKS, type PortalBlock } from "./copy";
+import { parseFeedPositions, readFeedPositions } from "./feed";
 
 function httpsUrl(value: string) {
   const trimmed = value.trim();
@@ -48,6 +49,7 @@ export async function saveFeaturedVideo(formData: FormData) {
   const client = await db();
   const id = String(formData.get("id") ?? "");
   const language = String(formData.get("language") ?? "pt");
+  if (!isSupportedLocale(language)) throw new Error("Idioma inválido.");
   const format = String(formData.get("format") ?? "horizontal") === "vertical" ? "vertical" : "horizontal";
   const status = String(formData.get("status") ?? "draft");
   const pinned = formData.get("pinned") === "on";
@@ -72,19 +74,21 @@ export async function saveFeaturedVideo(formData: FormData) {
   };
   if (!row.title || !row.source_url) throw new Error("Título e URL são obrigatórios.");
   if (pinned && row.status === "published") {
-    await client
+    const unpin = await client
       .from("article_featured_videos")
       .update({ pinned: false, updated_at: row.updated_at })
       .eq("language", language)
       .eq("format", format)
       .eq("pinned", true)
       .neq("id", id || "00000000-0000-0000-0000-000000000000");
+    if (unpin.error) throw new Error(unpin.error.message);
   }
   const result = id
     ? await client.from("article_featured_videos").update(row).eq("id", id).select("id").single()
     : await client.from("article_featured_videos").insert(row).select("id").single();
   if (result.error) throw new Error(result.error.message);
   await history("video", result.data.id, id ? "update" : "create", row);
+  revalidatePath("/admin/artigos/videos");
   const copyTo = String(formData.get("copy_to") ?? "")
     .split(",")
     .map((item) => item.trim())
@@ -134,13 +138,42 @@ export async function savePortalBanner(formData: FormData) {
   refreshHubs();
 }
 
+/** The existing per-language JSON settings hold the two feed positions. No new table or migration. */
+export async function savePortalVideoPositions(formData: FormData) {
+  const client = await db();
+  const language = String(formData.get("language") ?? "");
+  if (!isSupportedLocale(language)) throw new Error("Idioma inválido.");
+  const feedPositions = parseFeedPositions(formData);
+  const previous = await client.from("article_page_settings").select("blocks,status").eq("language", language).maybeSingle();
+  if (previous.error) throw new Error(previous.error.message);
+  const old: Array<{key?: string; enabled?: boolean; order?: number; feed_positions?: unknown; [key: string]: unknown}> = Array.isArray(previous.data?.blocks) && previous.data.blocks.length
+    ? previous.data.blocks : DEFAULT_PORTAL_BLOCKS.map((key, order) => ({ key, enabled: true, order }));
+  const exists = old.some(block => block?.key === "videos");
+  const blocks = old.map(block => block?.key === "videos" ? { ...block, feed_positions: feedPositions } : block);
+  if (!exists) blocks.push({ key: "videos", enabled: true, order: blocks.length, feed_positions: feedPositions });
+  // Preserve any existing draft status; creating settings from defaults only changes the explicit positions.
+  const status = previous.data?.status === "draft" ? "draft" : "published";
+  const saved = await client.from("article_page_settings").upsert({ language, blocks, status, updated_at: new Date().toISOString() });
+  if (saved.error) throw new Error(saved.error.message);
+  await history("settings", language, "video_feed_positions", feedPositions);
+  revalidatePath("/admin/artigos/videos");
+  revalidatePath("/admin/artigos/configuracoes");
+  refreshHubs();
+}
+
 export async function savePortalSettings(formData: FormData) {
   const client = await db();
   const language = String(formData.get("language") ?? "pt");
+  if (!isSupportedLocale(language)) throw new Error("Idioma inválido.");
   const status = formData.get("status") === "published" ? "published" : "draft";
+  const stored = await client.from("article_page_settings").select("blocks").eq("language", language).maybeSingle();
+  if (stored.error) throw new Error(stored.error.message);
+  const feedPositions = formData.has("pin_horizontal_after") && formData.has("pin_vertical_after")
+    ? parseFeedPositions(formData) : readFeedPositions(stored.data?.blocks);
   const blocks = DEFAULT_PORTAL_BLOCKS.map((key) => ({
     key: key as PortalBlock,
-    enabled: formData.get(`enabled_${key}`) === "on",
+    enabled: key === "list" || formData.get(`enabled_${key}`) === "on",
+    ...(key === "videos" ? { feed_positions: feedPositions } : {}),
     order: Number(formData.get(`order_${key}`) ?? 0),
   }))
     .sort((a, b) => a.order - b.order);
@@ -152,5 +185,7 @@ export async function savePortalSettings(formData: FormData) {
   });
   if (result.error) throw new Error(result.error.message);
   await history("settings", language, status, blocks);
+  revalidatePath("/admin/artigos/configuracoes");
+  revalidatePath("/admin/artigos/videos");
   refreshHubs();
 }
