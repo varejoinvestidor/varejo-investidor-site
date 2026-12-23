@@ -20,7 +20,7 @@ import type { PublicArticleSummary } from "../../publisher/public/types";
 import { getPublisherArticlePath } from "../../publisher/public/paths";
 import { ArticleVideoThumb } from "./ArticleHeroVideo";
 import { articleUsesVerticalLayout, hasArticleVideo } from "../../publisher/types/video";
-import { FeaturedVideos } from "../../publisher/portal/FeaturedVideos";
+import { FeaturedVideos, PortalAutoplayChoice, type ActivePortalVideo } from "../../publisher/portal/FeaturedVideos";
 import { LoboPortalBanner } from "../../publisher/portal/LoboPortalBanner";
 import { DEFAULT_PORTAL_BLOCKS, type PortalBlock } from "../../publisher/portal/copy";
 import type { PortalVideo } from "../../publisher/portal/playback";
@@ -59,16 +59,22 @@ export function PublisherArtigosHub({
 }) {
   const { locale, t, changeLocale } = useSiteLocale();
   const [query, setQuery] = useState("");
+  const [automatic, setAutomatic] = useState(false);
+  const [active, setActive] = useState<ActivePortalVideo>(null);
+  const playbackControls = { automatic, setAutomatic, active, setActive };
   const term = query.trim();
   const [remote, setRemote] = useState<{ term: string; language: string; results: CatalogSearchArticle[] } | null>(null);
   useEffect(() => {
-    if (term.length < 2) return;
+    if (term.length < 2 || notice?.kind === "unavailable") return;
     const controller = new AbortController();
     const timer = window.setTimeout(async () => {
       try {
         const params = new URLSearchParams({ q: term, locale: language });
         const response = await fetch(`/api/artigos/search?${params}`, { signal: controller.signal });
-        if (!response.ok) return;
+        if (!response.ok) {
+          if (!controller.signal.aborted) setRemote(null);
+          return;
+        }
         const data = await response.json() as { results: CatalogSearchArticle[] };
         if (!controller.signal.aborted) setRemote({ term, language, results: data.results });
       } catch {
@@ -76,8 +82,8 @@ export function PublisherArtigosHub({
       }
     }, 250);
     return () => { window.clearTimeout(timer); controller.abort(); };
-  }, [term, language]);
-  const archiveMatches = remote?.term === term && remote.language === language ? remote.results : null;
+  }, [term, language, notice?.kind]);
+  const archiveMatches = notice?.kind !== "unavailable" && remote?.term === term && remote.language === language ? remote.results : null;
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [category, setCategory] = useState<string | null>(null);
 
@@ -213,7 +219,10 @@ export function PublisherArtigosHub({
           </section>
         ) : null}
 
-        {show("videos") ? <div style={{ order: blocks.indexOf("videos") }}><FeaturedVideos language={language} videos={portal?.videos ?? []} gallery={show("list") ? [] : gallery} /></div> : null}
+        {show("videos") ? <div style={{ order: blocks.indexOf("videos") }}>
+          {(portal?.videos?.length || gallery.length) ? <div className="mx-auto max-w-7xl px-5 pt-4 md:px-8"><PortalAutoplayChoice language={language} controls={playbackControls} /></div> : null}
+          <FeaturedVideos language={language} videos={portal?.videos ?? []} gallery={show("list") ? [] : gallery} controls={playbackControls} />
+        </div> : null}
         {show("banner") && !portal?.bannerOff ? (
           <div style={{ order: blocks.indexOf("banner") }}>
             <LoboPortalBanner language={language} banner={portal?.banner ?? null} href={portal?.banner ? null : portal?.loboHref ?? null} />
@@ -321,7 +330,7 @@ export function PublisherArtigosHub({
                   </Link>
                   {placeVideoInFeed && index === galleryAfterIndex ? (
                     <div className="col-span-full min-w-0" data-portal-video-in-feed>
-                      <FeaturedVideos language={language} videos={[]} gallery={gallery.slice(0, 1)} />
+                      <FeaturedVideos language={language} videos={[]} gallery={gallery.slice(0, 1)} controls={playbackControls} />
                     </div>
                   ) : null}
                   </Fragment>
@@ -339,7 +348,7 @@ export function PublisherArtigosHub({
               </button>
             ) : null}
             {show("videos") && !term && !category && gallery.length > (placeVideoInFeed ? 1 : 0) ? (
-              <FeaturedVideos language={language} videos={[]} gallery={placeVideoInFeed ? gallery.slice(1) : gallery} />
+              <FeaturedVideos language={language} videos={[]} gallery={placeVideoInFeed ? gallery.slice(1) : gallery} controls={playbackControls} />
             ) : null}
           </div>
         </section>
