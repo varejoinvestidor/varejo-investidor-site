@@ -60,9 +60,25 @@ export function PublisherArtigosHub({
 }) {
   const { locale, t, changeLocale } = useSiteLocale();
   const [query, setQuery] = useState("");
-  const [automatic, setAutomatic] = useState(false);
+  const [automatic, setAutomatic] = useState(true);
+  const [mediaConsent, setMediaConsent] = useState(false);
+  const [preferencesReady, setPreferencesReady] = useState(false);
+  useEffect(() => {
+    try {
+      setAutomatic(window.localStorage.getItem("vi-video-autoplay") !== "off");
+      setMediaConsent(window.localStorage.getItem("vi-video-external-consent") === "on");
+    } catch { /* unpersisted functional defaults */ }
+    setPreferencesReady(true);
+  }, []);
+  useEffect(() => {
+    if (!preferencesReady) return;
+    try {
+      window.localStorage.setItem("vi-video-autoplay", automatic ? "on" : "off");
+      window.localStorage.setItem("vi-video-external-consent", mediaConsent ? "on" : "off");
+    } catch { /* no storage permission */ }
+  }, [preferencesReady, automatic, mediaConsent]);
   const [active, setActive] = useState<ActivePortalVideo>(null);
-  const playbackControls = { automatic, setAutomatic, active, setActive };
+  const playbackControls = { automatic, setAutomatic, mediaConsent, setMediaConsent, active, setActive };
   const term = query.trim();
   const [remote, setRemote] = useState<{ term: string; language: string; results: CatalogSearchArticle[] } | null>(null);
   useEffect(() => {
@@ -150,7 +166,7 @@ export function PublisherArtigosHub({
         ) : null}
 
         {show("categories") ? (
-        <section style={{ order: blocks.indexOf("categories") }} className="border-b border-gold/[0.14] px-5 py-4 md:px-8">
+        <section style={{ order: blocks.indexOf("categories") }} className="editorial-hub-categories border-b border-gold/[0.14] px-5 py-4 md:px-8">
           <div className="mx-auto max-w-7xl">
               <nav aria-label={copy.categories} className="editorial-category-grid grid min-w-0 gap-2">
                 <button
@@ -185,7 +201,7 @@ export function PublisherArtigosHub({
         ) : null}
 
         {show("search") ? (
-          <section style={{ order: blocks.indexOf("search") }} className="px-5 pt-4 md:px-8">
+          <section style={{ order: blocks.indexOf("search") }} className="editorial-hub-search px-5 pt-4 md:px-8">
             <div className="mx-auto max-w-7xl">
               <input
                 value={query}
@@ -208,13 +224,13 @@ export function PublisherArtigosHub({
         ) : null}
 
         {show("banner") && !portal?.bannerOff ? (
-          <div style={{ order: blocks.indexOf("banner") }}>
+          <div style={{ order: blocks.indexOf("list") + 1 }}>
             <LoboPortalBanner language={language} banner={portal?.banner ?? null} href={portal?.banner ? null : portal?.loboHref ?? null} />
           </div>
         ) : null}
 
         {show("list") && !completeMatches ? (
-        <section style={{ order: blocks.indexOf("list") }} className="border-t border-gold/[0.1] px-5 pb-16 pt-5 md:px-8">
+        <section style={{ order: blocks.indexOf("list") }} className="editorial-hub-feed border-t border-gold/[0.1] px-5 pb-16 pt-5 md:px-8">
           <div className="mx-auto max-w-7xl space-y-8">
             <h2 className="font-serif text-2xl tracking-tight text-paper md:text-3xl">{hasFeedVideo ? feedCopy.articlesAndVideos : feedCopy.articles}</h2>
             {hasFeedVideo ? <PortalAutoplayChoice language={language} controls={playbackControls} /> : null}
@@ -222,7 +238,7 @@ export function PublisherArtigosHub({
             {!articles.length && !notice ? <p className="text-paper/55">{copy.empty}</p> : null}
 
             <div className="editorial-magazine-grid">
-              {feed.map((entry, index) => {
+              {feed.map((entry) => {
                 if (entry.kind === "video") return <PortalFeedVideoCard key={`video:${entry.video.id}`} video={entry.video} language={language} pinned={entry.pinned} controls={playbackControls} />;
                 const post = entry.article;
                 const hasVideo = hasArticleVideo(post.videos);
@@ -233,15 +249,13 @@ export function PublisherArtigosHub({
                     key={`article:${post.id}`}
                     prefetch={false}
                     href={getPublisherArticlePath(language, post.slug)}
-                    className={`insight-editorial-card group overflow-hidden border border-gold/[0.14] bg-paper/[0.02] transition hover:border-gold/35 ${
-                      landscapeCard || index % 7 === 0 ? "editorial-card--span-2" : ""
-                    } ${verticalCard ? "editorial-card--vertical-split flex flex-col md:grid md:grid-cols-[minmax(150px,200px)_1fr] md:items-stretch" : landscapeCard ? "editorial-card--video-landscape flex flex-col" : "flex flex-col"}`}
+                    className={`insight-editorial-card group overflow-hidden border border-gold/[0.14] bg-paper/[0.02] transition hover:border-gold/35 ${verticalCard ? "editorial-card--vertical-split" : landscapeCard ? "editorial-card--video-landscape flex flex-col" : "flex flex-col"}`}
                   >
                     {hasVideo ? (
                       <div
                         className={
                           verticalCard
-                            ? "flex items-center justify-center border-b border-gold/[0.12] bg-black/80 p-3 md:border-b-0 md:border-r"
+                            ? "portal-article-short-frame flex items-center justify-center bg-black/80"
                             : "editorial-video-landscape-stage"
                         }
                       >
@@ -259,12 +273,12 @@ export function PublisherArtigosHub({
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={post.cover_image} alt="" loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover" />
                     ) : null}
-                    <div className="flex flex-1 flex-col p-5 md:p-6">
+                    <div className="editorial-card-copy min-w-0 p-4">
                       <p className="text-[10px] font-bold uppercase tracking-widest text-gold/80">
                         {post.category_name ? localizePublisherCategory(pageLocale, post.category_name) : copy.editorial} · {formatPublishedDate(post.published_at, dateLocale)}{post.readingMinutes > 0 && ` · ${post.readingMinutes} ${copy.readingMinute}`}
                       </p>
                       <h3 className="mt-2 font-serif text-2xl tracking-tight group-hover:text-gold">{post.title}</h3>
-                      <p className="mt-3 flex-1 text-sm leading-relaxed text-paper/60 line-clamp-4">{post.excerpt}</p>
+                      <p className="mt-3 text-sm leading-relaxed text-paper/60 line-clamp-5">{post.excerpt || post.subtitle}</p>
                     </div>
                   </Link>
                 );
