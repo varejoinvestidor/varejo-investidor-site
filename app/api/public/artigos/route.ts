@@ -14,7 +14,7 @@ export async function GET() {
   const archive = catalog.status === "unavailable";
   const headers = {
     "Access-Control-Allow-Origin": "*",
-    "Cache-Control": "public, max-age=0, must-revalidate",
+    "Cache-Control": current ? "public, max-age=0, must-revalidate" : "no-store",
     "Vercel-CDN-Cache-Control": current ? "public, s-maxage=300" : "no-store",
   };
   const entries = archive
