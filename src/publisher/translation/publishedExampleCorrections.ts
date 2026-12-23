@@ -1,4 +1,5 @@
 import { isSupportedLocale } from "../../i18n/locales";
+import { slugifyTitle } from "../articles/slug";
 import { estimateReadingTimeMinutes } from "../public/tiptapPlainText";
 
 export const MAX_EXAMPLE_PATCH_BYTES = 160_000;
@@ -46,7 +47,7 @@ export function parseExampleCorrectionManifest(raw: string): ExamplePatch[] {
     const { id, locale, slug, currency, pathSpace, edits } = root(rawItem);
     if (!isExampleCorrectionId(id) || ids.has(id) || typeof locale !== "string" || !isSupportedLocale(locale) ||
         !Object.hasOwn(EXAMPLE_CURRENCY, locale) || locales.has(locale) ||
-        typeof slug !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 220 ||
+        typeof slug !== "string" || !slug || slug.length > 220 || slugifyTitle(slug) !== slug ||
         currency !== EXAMPLE_CURRENCY[locale as keyof typeof EXAMPLE_CURRENCY] ||
         (pathSpace !== "published" && pathSpace !== "non-banner") || !Array.isArray(edits) || !edits.length || edits.length > 80)
       throw Error("ID, idioma, slug, moeda, caminhos ou quantidade de correções inválidos.");
