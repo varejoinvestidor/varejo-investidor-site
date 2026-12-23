@@ -15,16 +15,15 @@ const LINKS = [
 export function ViAnalyticsSubnav() {
   const pathname = usePathname() ?? "";
   return (
-    <nav className="flex flex-wrap gap-2 border-b border-line/15 pb-4">
+    <nav aria-label="Seções de dados do site" className="admin-analytics-links flex flex-wrap gap-2 border-b border-line/15 pb-4">
       {LINKS.map((link) => {
         const active = link.exact ? pathname === link.href : pathname === link.href || pathname.startsWith(`${link.href}/`);
         return (
           <Link
             key={link.href}
             href={link.href}
-            className={`rounded px-3 py-1.5 text-xs font-bold uppercase tracking-wider ${
-              active ? "bg-gold/20 text-gold" : "border border-line/20 text-paper/55 hover:text-paper"
-            }`}
+            aria-current={active ? "page" : undefined}
+            className="admin-analytics-link"
           >
             {link.label}
           </Link>
@@ -34,7 +33,7 @@ export function ViAnalyticsSubnav() {
         href="/"
         target="_blank"
         rel="noreferrer"
-        className="ml-auto rounded border border-rise/30 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-rise/90 hover:bg-rise/5"
+        className="admin-analytics-link admin-analytics-public ml-auto"
       >
         Site público ↗
       </a>
