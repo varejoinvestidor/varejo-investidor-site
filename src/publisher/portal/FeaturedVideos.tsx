@@ -9,46 +9,85 @@ export type ActivePortalVideo = { key: string; automatic: boolean } | null;
 export type PortalPlaybackControls = {
   automatic: boolean;
   setAutomatic: Dispatch<SetStateAction<boolean>>;
+  mediaConsent: boolean;
+  setMediaConsent: Dispatch<SetStateAction<boolean>>;
   active: ActivePortalVideo;
   setActive: Dispatch<SetStateAction<ActivePortalVideo>>;
 };
 
 const autoPlaybackLabels: Record<string, string> = {
-  pt: "Reproduzir vídeos automaticamente ao rolar (sem som; carrega o player externo)",
-  en: "Play videos automatically while scrolling (muted; loads the external player)",
-  es: "Reproducir vídeos al desplazarse (sin sonido; carga el reproductor externo)",
-  fr: "Lire automatiquement au défilement (sans son ; charge le lecteur externe)",
-  de: "Videos beim Scrollen abspielen (stumm; lädt den externen Player)",
-  it: "Riproduci video durante lo scorrimento (senza audio; carica il player esterno)",
-  ar: "تشغيل الفيديو أثناء التمرير (صامت؛ يحمّل مشغّلًا خارجيًا)",
-  fa: "پخش خودکار ویدیو هنگام پیمایش (بی‌صدا؛ پخش‌کننده خارجی بارگیری می‌شود)",
-  hi: "स्क्रॉल करते समय वीडियो चलाएं (बिना आवाज़; बाहरी प्लेयर लोड होगा)",
-  ur: "اسکرول کرتے ہوئے ویڈیو چلائیں (بغیر آواز؛ بیرونی پلیئر لوڈ ہوگا)",
-  bn: "স্ক্রল করার সময় ভিডিও চালান (নিঃশব্দে; বাহ্যিক প্লেয়ার লোড হবে)",
-  tr: "Kaydırırken videoları oynat (sessiz; harici oynatıcı yüklenir)",
-  ru: "Воспроизводить видео при прокрутке (без звука; загружается внешний плеер)",
-  id: "Putar video saat menggulir (tanpa suara; memuat pemutar eksternal)",
-  vi: "Phát video khi cuộn (tắt tiếng; tải trình phát bên ngoài)",
-  th: "เล่นวิดีโอเมื่อเลื่อนหน้า (ปิดเสียง โหลดโปรแกรมเล่นภายนอก)",
-  tl: "I-play ang video habang nag-scroll (walang tunog; maglo-load ng external player)",
-  zh: "滚动时自动播放视频（静音；加载外部播放器）",
-  ja: "スクロール時に動画を自動再生（ミュート・外部プレイヤーを読み込み）",
-  ko: "스크롤할 때 동영상 자동 재생 (음소거, 외부 플레이어 로드)",
-  pl: "Odtwarzaj filmy podczas przewijania (bez dźwięku; wczytuje zewnętrzny odtwarzacz)",
-  he: "הפעלה אוטומטית בגלילה (ללא קול; טעינת נגן חיצוני)",
-  uk: "Відтворювати відео під час прокручування (без звуку; завантажується зовнішній плеєр)",
-  ms: "Mainkan video ketika menatal (tanpa bunyi; memuatkan pemain luar)",
+  pt: "Reproduzir vídeos automaticamente ao rolar (sem som)",
+  en: "Play videos automatically while scrolling (muted)",
+  es: "Reproducir vídeos al desplazarse (sin sonido)",
+  fr: "Lire automatiquement au défilement (sans son)",
+  de: "Videos beim Scrollen abspielen (stumm)",
+  it: "Riproduci video durante lo scorrimento (senza audio)",
+  ar: "تشغيل الفيديو أثناء التمرير (صامت)",
+  fa: "پخش خودکار ویدیو هنگام پیمایش (بی‌صدا)",
+  hi: "स्क्रॉल करते समय वीडियो चलाएं (बिना आवाज़)",
+  ur: "اسکرول کرتے ہوئے ویڈیو چلائیں (بغیر آواز)",
+  bn: "স্ক্রল করার সময় ভিডিও চালান (নিঃশব্দে)",
+  tr: "Kaydırırken videoları oynat (sessiz)",
+  ru: "Воспроизводить видео при прокрутке (без звука)",
+  id: "Putar video saat menggulir (tanpa suara)",
+  vi: "Phát video khi cuộn (tắt tiếng)",
+  th: "เล่นวิดีโอเมื่อเลื่อนหน้า (ปิดเสียง)",
+  tl: "I-play ang video habang nag-scroll (walang tunog)",
+  zh: "滚动时自动播放视频（静音）",
+  ja: "スクロール時に動画を自動再生（ミュート）",
+  ko: "스크롤할 때 동영상 자동 재생 (음소거)",
+  pl: "Odtwarzaj filmy podczas przewijania (bez dźwięku)",
+  he: "הפעלה אוטומטית בגלילה (ללא קול)",
+  uk: "Відтворювати відео під час прокручування (без звуку)",
+  ms: "Mainkan video ketika menatal (tanpa bunyi)",
+};
+
+const consentLabels: Record<string, string> = {
+  pt: "Permitir o carregamento de players externos para reprodução automática",
+  en: "Allow external players to load for automatic playback",
+  es: "Permitir la carga de reproductores externos para la reproducción automática",
+  fr: "Autoriser le chargement de lecteurs externes pour la lecture automatique",
+  de: "Externe Player für die automatische Wiedergabe zulassen",
+  it: "Consenti il caricamento di player esterni per la riproduzione automatica",
+  ar: "السماح بتحميل مشغلات خارجية للتشغيل التلقائي",
+  fa: "اجازه بارگیری پخش‌کننده‌های خارجی برای پخش خودکار",
+  hi: "स्वचालित प्लेबैक के लिए बाहरी प्लेयर लोड करने की अनुमति दें",
+  ur: "خودکار چلانے کے لیے بیرونی پلیئر لوڈ کرنے کی اجازت دیں",
+  bn: "স্বয়ংক্রিয় প্লেব্যাকের জন্য বাইরের প্লেয়ার লোডের অনুমতি দিন",
+  tr: "Otomatik oynatma için harici oynatıcıların yüklenmesine izin ver",
+  ru: "Разрешить загрузку внешних плееров для автоматического воспроизведения",
+  id: "Izinkan pemutar eksternal dimuat untuk pemutaran otomatis",
+  vi: "Cho phép tải trình phát bên ngoài để phát tự động",
+  th: "อนุญาตให้โหลดโปรแกรมเล่นภายนอกเพื่อเล่นอัตโนมัติ",
+  tl: "Payagang mag-load ang external player para sa awtomatikong pag-play",
+  zh: "允许加载外部播放器以自动播放",
+  ja: "自動再生のため外部プレーヤーの読み込みを許可する",
+  ko: "자동 재생을 위해 외부 플레이어 로드 허용",
+  pl: "Zezwól na ładowanie zewnętrznych odtwarzaczy do automatycznego odtwarzania",
+  he: "לאפשר טעינת נגנים חיצוניים להפעלה אוטומטית",
+  uk: "Дозволити завантаження зовнішніх плеєрів для автовідтворення",
+  ms: "Benarkan pemain luaran dimuatkan untuk main balik automatik",
 };
 
 export function PortalAutoplayChoice({ language, controls }: { language: string; controls: PortalPlaybackControls }) {
-  return <label className="flex items-center gap-3 text-sm leading-relaxed text-paper/70">
-    <input type="checkbox" checked={controls.automatic} onChange={event => {
-      const enabled = event.target.checked;
-      controls.setAutomatic(enabled);
-      if (!enabled) controls.setActive(previous => previous?.automatic ? null : previous);
-    }} />
-    {autoPlaybackLabels[language] ?? autoPlaybackLabels.en}
-  </label>;
+  return <div className="portal-playback-options grid gap-2 text-sm leading-relaxed text-paper/70">
+    <label className="flex items-start gap-3">
+      <input type="checkbox" checked={controls.automatic} onChange={event => {
+        const enabled = event.target.checked;
+        controls.setAutomatic(enabled);
+        if (!enabled) controls.setActive(null);
+      }} />
+      {autoPlaybackLabels[language] ?? autoPlaybackLabels.en}
+    </label>
+    <label className="flex items-start gap-3">
+      <input type="checkbox" checked={controls.mediaConsent} onChange={event => {
+        const enabled = event.target.checked;
+        controls.setMediaConsent(enabled);
+        if (!enabled) controls.setActive(null);
+      }} />
+      {consentLabels[language] ?? consentLabels.en}
+    </label>
+  </div>;
 }
 
 function Card({ video, language, wide, gallery, controls }: { video: PortalVideo; language: string; wide?: boolean; gallery?: boolean; controls: PortalPlaybackControls }) {
@@ -58,8 +97,8 @@ function Card({ video, language, wide, gallery, controls }: { video: PortalVideo
   const container = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
-  const [reduceMotion, setReduceMotion] = useState(false);
-  const { automatic, active, setActive } = controls;
+  const [reduceMotion, setReduceMotion] = useState(true);
+  const { automatic, mediaConsent, active, setActive } = controls;
   const playing = active?.key === key;
   const playingAutomatically = playing && active?.automatic;
   useEffect(() => {
@@ -87,14 +126,14 @@ function Card({ video, language, wide, gallery, controls }: { video: PortalVideo
     };
   }, [key, setActive]);
   useEffect(() => {
-    if (!pageVisible || (playingAutomatically && (!automatic || reduceMotion))) {
+    if (!pageVisible || (playingAutomatically && (!automatic || !mediaConsent || reduceMotion))) {
       setActive(previous => previous?.key === key ? null : previous);
       return;
     }
-    if (visible && automatic && !reduceMotion && playback.mode !== "external") {
+    if (visible && automatic && mediaConsent && !reduceMotion && playback.mode !== "external") {
       setActive(previous => previous ?? { key, automatic: true });
     }
-  }, [visible, pageVisible, automatic, reduceMotion, playback.mode, key, active, playingAutomatically, setActive]);
+  }, [visible, pageVisible, automatic, mediaConsent, reduceMotion, playback.mode, key, active, playingAutomatically, setActive]);
   let embedSrc = playback.mode === "embed" ? playback.src : "";
   if (playingAutomatically && embedSrc) {
     const url = new URL(embedSrc);
@@ -107,9 +146,9 @@ function Card({ video, language, wide, gallery, controls }: { video: PortalVideo
   // No third-party poster requests before the reader chooses playback.
   const poster = playback.poster?.startsWith("/") && !playback.poster.startsWith("//") &&
     !playback.poster.includes("\\") ? playback.poster : null;
-  const ratio = video.format === "vertical" ? "aspect-[9/16] max-h-[70vh] w-full max-w-[320px]" : "aspect-video w-full";
+  const ratio = video.format === "vertical" ? "aspect-[9/16] portal-video-frame--short" : "aspect-video w-full";
   return (
-    <article className={wide ? "min-w-0 flex-1" : "mx-auto w-full max-w-[320px] shrink-0"}>
+    <article className={wide ? "portal-video-layout portal-video-layout--long" : "portal-video-layout portal-video-layout--short"}>
       <div ref={container} className={`relative overflow-hidden bg-black ${ratio}`} data-portal-video-playing={playing ? "true" : "false"}>
         {playing && playback.mode === "embed" ? (
           <iframe
@@ -148,7 +187,7 @@ function Card({ video, language, wide, gallery, controls }: { video: PortalVideo
           </button>
         )}
       </div>
-      <h3 className="mt-3 font-serif text-xl text-paper">{video.title}</h3>
+      <div className="portal-video-copy min-w-0"><h3 className="font-serif text-xl text-paper">{video.title}</h3>
       {video.description ? <p className="mt-2 text-sm leading-6 text-paper/70">{video.description}</p> : null}
       <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.14em] text-paper/45">
         {[video.category, video.duration_label ? `${copy.duration} ${video.duration_label}` : "", video.published_on, playback.mode !== "file" ? playback.platform : ""]
@@ -160,6 +199,7 @@ function Card({ video, language, wide, gallery, controls }: { video: PortalVideo
           {copy.watchOriginal}
         </a>
       ) : null}
+      </div>
     </article>
   );
 }
@@ -170,7 +210,7 @@ export function PortalFeedVideoCard({ video, language, pinned, controls }: {
   const copy = portalFeedCopy(language);
   const long = video.format === "horizontal";
   return (
-    <div className={`min-w-0 border border-gold/[0.14] bg-paper/[0.02] p-4 md:p-5 ${long ? "md:col-span-2" : "col-span-1"}`}
+    <div className="portal-feed-video-card min-w-0 border border-gold/[0.14] bg-paper/[0.02] p-3"
       data-portal-videos data-portal-video-in-feed data-portal-video-format={video.format} data-portal-video-pinned={pinned ? "true" : "false"}>
       <p className="mb-3 text-xs font-bold uppercase tracking-wider text-gold">{long ? copy.longVideo : copy.shortVideo}</p>
       <Card video={video} language={language} controls={controls} wide={long} gallery />

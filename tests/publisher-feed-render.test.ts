@@ -2,13 +2,13 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { PortalFeedVideoCard } from "../src/publisher/portal/FeaturedVideos";
+import { PortalFeedVideoCard, PortalAutoplayChoice } from "../src/publisher/portal/FeaturedVideos";
 import type { PortalVideo } from "../src/publisher/portal/playback";
 
 // Node/tsx test runner uses classic JSX; Next handles this automatically in the application.
 Object.assign(globalThis, { React });
 
-const controls = { automatic: false, active: null, setAutomatic: () => {}, setActive: () => {} };
+const controls = { automatic: true, mediaConsent: false, active: null, setAutomatic: () => {}, setMediaConsent: () => {}, setActive: () => {} };
 const base = { id: "example", language: "pt", platform: "youtube", source_url: "https://youtu.be/abcdefghijk",
   embed_url: null, thumbnail_url: null, title: "Vídeo aprovado", description: "Exemplo", category: null,
   duration_label: "4:12", published_on: null };
@@ -41,4 +41,15 @@ test("verified snapshot retains honest pending status and exact timestamp in all
   const unavailable = renderToStaticMarkup(React.createElement(PublisherCatalogNotice,{notice:{kind:"unavailable"},language:"pt"}));
   assert.match(unavailable,/Não foi possível carregar/);
   assert.match(unavailable,/border-current/);
+});
+
+test("all 24 languages render checked playback preference separately from unchecked external consent", () => {
+  for (const language of SUPPORTED_LOCALES) {
+    const markup = renderToStaticMarkup(React.createElement(PortalAutoplayChoice, { language, controls }));
+    const inputs=markup.match(/<input\b[^>]*>/g) ?? [];
+    assert.equal(inputs.length,2,language);
+    assert.match(inputs[0], /checked=""/,language);
+    assert.doesNotMatch(inputs[1], /checked=""/,language);
+    assert.doesNotMatch(markup,/<iframe|<video\s/);
+  }
 });

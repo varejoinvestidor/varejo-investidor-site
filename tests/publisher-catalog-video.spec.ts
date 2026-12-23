@@ -23,8 +23,10 @@ test("mobile video requires explicit media choice, is muted inline and unloads o
     await route.fulfill({ contentType: "text/html", body: "<html><body>Player fixture</body></html>" });
   });
   await page.goto("/artigos");
-  const consent = page.getByRole("checkbox", { name: /Reproduzir vídeos automaticamente ao rolar/ });
+  const preference = page.getByRole("checkbox", {name:/Reproduzir vídeos automaticamente ao rolar/});
+  const consent = page.getByRole("checkbox", { name: /Permitir o carregamento de players externos/ });
   test.skip(await consent.count() === 0, "Preview requires configured public portal videos");
+  await expect(preference).toBeChecked();
   await expect(consent).not.toBeChecked();
   const cards = page.locator("[data-portal-video-playing]");
   const first = cards.first();
@@ -49,8 +51,14 @@ test("mobile video requires explicit media choice, is muted inline and unloads o
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await expect(first).toHaveAttribute("data-portal-video-playing", "false");
   await expect(first.locator("iframe, video")).toHaveCount(0);
-  await consent.uncheck();
+  await preference.uncheck();
   await expect(page.locator('[data-portal-video-playing="true"]')).toHaveCount(0);
+  await page.reload();
+  await expect(preference).not.toBeChecked();
+  await expect(consent).toBeChecked();
+  await consent.uncheck();
+  await page.reload();
+  await expect(consent).not.toBeChecked();
 });
 
 test("the first article page integrates videos among articles without separate highlights", async ({ page }) => {
@@ -99,6 +107,23 @@ test("theme tiles remain visible without horizontal overflow on desktop/mobile a
       const hero = page.locator(".editorial-hub-intro--compact");
       await expect(hero).toBeVisible();
       await expect(hero.locator("img")).toHaveCount(0);
+    }
+  }
+});
+
+test("dense cards preserve ordering, compact portrait and no stretching at desktop and mobile", async ({page}) => {
+  for (const width of [390,430,1280,1363]) {
+    await page.setViewportSize({width, height:900});
+    await page.goto("/artigos");
+    const grid=page.locator(".editorial-magazine-grid");
+    await expect(grid).toBeVisible();
+    const metrics=await grid.evaluate(node=>({scroll:node.scrollWidth,client:node.clientWidth,align:getComputedStyle(node).alignItems,
+      portrait:Array.from(node.querySelectorAll(".portal-video-frame--short")).map(element=>({height:element.getBoundingClientRect().height,width:element.getBoundingClientRect().width}))}));
+    expect(metrics.scroll).toBeLessThanOrEqual(metrics.client+2);
+    expect(metrics.align).toBe("start");
+    for(const portrait of metrics.portrait) {
+      expect(portrait.height).toBeLessThanOrEqual(251);
+      expect(portrait.width).toBeLessThanOrEqual(141);
     }
   }
 });
