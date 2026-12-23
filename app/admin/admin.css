@@ -774,3 +774,28 @@
   .admin-shell .admin-analytics-geo { padding: .875rem; }
   .admin-shell .admin-analytics-filter { font-size: 16px; }
 }
+
+@media (max-width: 639px) {
+  .admin-shell :is(input, select, textarea).admin-control {
+    font-size: 16px;
+  }
+
+  .admin-shell-header {
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+
+  .admin-shell-header .admin-header-action {
+    gap: .25rem;
+  }
+
+  .admin-shell .admin-theme-toggle button {
+    min-height: 44px;
+  }
+}
+
+.admin-article-mobile-actions button {
+  min-height: 44px;
+  width: auto;
+  max-width: 100%;
+}
