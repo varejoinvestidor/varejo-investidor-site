@@ -15,7 +15,7 @@ const NO_MARKET_PINS: readonly GlobePoint[] = [];
 const numbers = new Intl.NumberFormat("pt-BR");
 const percent = new Intl.NumberFormat("pt-BR", { style: "percent", maximumFractionDigits: 2 });
 const order = new Intl.Collator("pt-BR");
-const inputClass = "min-h-[44px] w-full min-w-0 rounded-md border border-line/25 bg-ink px-3 py-2 text-sm text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold";
+const inputClass = "admin-control admin-analytics-filter min-h-[44px] w-full min-w-0 rounded-md border px-3 py-2 text-sm text-paper";
 const panelClass = "min-w-0 rounded-xl border border-line/15 p-4";
 const normalize = (value: string) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().trim();
 
@@ -55,7 +55,7 @@ export function ViAnalyticsGeoGlobe({ countries, totalViews, period, countryLimi
   const filterChange = (update: () => void) => { update(); setShown(12); };
 
   return (
-    <section aria-labelledby="analytics-globe-heading" className={panelClass + " bg-paper/[0.02] sm:p-6"}>
+    <section aria-labelledby="analytics-globe-heading" className={panelClass + " admin-analytics-geo bg-paper/[0.02] sm:p-6"}>
       <h3 id="analytics-globe-heading" className="text-xl font-bold text-paper">De onde vêm os acessos</h3>
       <p className="mt-1 text-sm text-paper/70">{period} · Globo e ranking usam o mesmo recorte.</p>
 
