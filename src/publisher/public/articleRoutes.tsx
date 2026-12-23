@@ -128,6 +128,7 @@ export async function PublisherArticlesHubPage({
           bannerOff: !surface || surface.bannerOff,
           blocks: surface?.blocks ?? [],
           feedPositions: surface?.feedPositions,
+          playbackPolicy: surface?.playbackPolicy,
           loboHref: isLimitedWebsiteLocale(language) ? null : dedicatedLoboChannel(language),
         }}
       />

@@ -6,6 +6,17 @@ export const MAX_PIN_POSITION = PORTAL_FEED_PAGE_SIZE - 1;
 export type FeedPositions = Record<PortalVideo["format"], number>;
 export const DEFAULT_FEED_POSITIONS: Readonly<FeedPositions> = { horizontal: 2, vertical: 4 };
 
+export type FeedPlaybackPolicy = { autoplay: boolean; externalPlayers: boolean };
+export const DEFAULT_FEED_PLAYBACK_POLICY: Readonly<FeedPlaybackPolicy> = { autoplay: true, externalPlayers: true };
+export function readFeedPlaybackPolicy(blocks: unknown): FeedPlaybackPolicy {
+  const block = Array.isArray(blocks) ? blocks.find(item => item?.key === "videos") : null;
+  const policy = block?.playback_policy;
+  return { autoplay: policy?.autoplay !== false, externalPlayers: policy?.externalPlayers !== false };
+}
+export function parseFeedPlaybackPolicy(form: FormData): FeedPlaybackPolicy {
+  return { autoplay: form.get("allow_autoplay") === "on", externalPlayers: form.get("allow_external_players") === "on" };
+}
+
 function validPosition(value: unknown): value is number {
   return typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= MAX_PIN_POSITION;
 }

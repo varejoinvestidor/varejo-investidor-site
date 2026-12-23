@@ -7,7 +7,7 @@ import { requirePublisherManagerPage } from "../admin/requireAdminPage";
 import { getPublisherHubPath } from "../public/paths";
 import { createPublisherServiceClient } from "../supabase/service";
 import { DEFAULT_PORTAL_BLOCKS, type PortalBlock } from "./copy";
-import { parseFeedPositions, readFeedPositions } from "./feed";
+import { parseFeedPositions, readFeedPositions, parseFeedPlaybackPolicy, readFeedPlaybackPolicy } from "./feed";
 
 function httpsUrl(value: string) {
   const trimmed = value.trim();
@@ -144,18 +144,19 @@ export async function savePortalVideoPositions(formData: FormData) {
   const language = String(formData.get("language") ?? "");
   if (!isSupportedLocale(language)) throw new Error("Idioma inválido.");
   const feedPositions = parseFeedPositions(formData);
+  const playbackPolicy = parseFeedPlaybackPolicy(formData);
   const previous = await client.from("article_page_settings").select("blocks,status").eq("language", language).maybeSingle();
   if (previous.error) throw new Error(previous.error.message);
   const old: Array<{key?: string; enabled?: boolean; order?: number; feed_positions?: unknown; [key: string]: unknown}> = Array.isArray(previous.data?.blocks) && previous.data.blocks.length
     ? previous.data.blocks : DEFAULT_PORTAL_BLOCKS.map((key, order) => ({ key, enabled: true, order }));
   const exists = old.some(block => block?.key === "videos");
-  const blocks = old.map(block => block?.key === "videos" ? { ...block, feed_positions: feedPositions } : block);
-  if (!exists) blocks.push({ key: "videos", enabled: true, order: blocks.length, feed_positions: feedPositions });
+  const blocks = old.map(block => block?.key === "videos" ? { ...block, feed_positions: feedPositions, playback_policy: playbackPolicy } : block);
+  if (!exists) blocks.push({ key: "videos", enabled: true, order: blocks.length, feed_positions: feedPositions, playback_policy: playbackPolicy });
   // Preserve any existing draft status; creating settings from defaults only changes the explicit positions.
   const status = previous.data?.status === "draft" ? "draft" : "published";
   const saved = await client.from("article_page_settings").upsert({ language, blocks, status, updated_at: new Date().toISOString() });
   if (saved.error) throw new Error(saved.error.message);
-  await history("settings", language, "video_feed_positions", feedPositions);
+  await history("settings", language, "video_feed_positions", { feedPositions, playbackPolicy });
   revalidatePath("/admin/artigos/videos");
   revalidatePath("/admin/artigos/configuracoes");
   refreshHubs();
@@ -170,10 +171,11 @@ export async function savePortalSettings(formData: FormData) {
   if (stored.error) throw new Error(stored.error.message);
   const feedPositions = formData.has("pin_horizontal_after") && formData.has("pin_vertical_after")
     ? parseFeedPositions(formData) : readFeedPositions(stored.data?.blocks);
+  const playbackPolicy = readFeedPlaybackPolicy(stored.data?.blocks);
   const blocks = DEFAULT_PORTAL_BLOCKS.map((key) => ({
     key: key as PortalBlock,
     enabled: key === "list" || formData.get(`enabled_${key}`) === "on",
-    ...(key === "videos" ? { feed_positions: feedPositions } : {}),
+    ...(key === "videos" ? { feed_positions: feedPositions, playback_policy: playbackPolicy } : {}),
     order: Number(formData.get(`order_${key}`) ?? 0),
   }))
     .sort((a, b) => a.order - b.order);

@@ -3,7 +3,7 @@ import { requirePublisherManagerPage } from "../../../../../src/publisher/admin/
 import { isSupportedLocale, SUPPORTED_LOCALES } from "../../../../../src/i18n/locales";
 import { saveFeaturedVideo, savePortalVideoPositions } from "../../../../../src/publisher/portal/actions";
 import { createPublisherServiceClient } from "../../../../../src/publisher/supabase/service";
-import { MAX_PIN_POSITION, readFeedPositions } from "../../../../../src/publisher/portal/feed";
+import { MAX_PIN_POSITION, readFeedPositions, readFeedPlaybackPolicy } from "../../../../../src/publisher/portal/feed";
 
 export default async function AdminFeaturedVideosPage({ searchParams }: { searchParams?: { id?: string; language?: string } }) {
   await requirePublisherManagerPage();
@@ -22,6 +22,7 @@ export default async function AdminFeaturedVideosPage({ searchParams }: { search
   const galleryReady = galleryResult != null && !galleryResult.error;
   const settings = settingsResult?.data;
   const positions = readFeedPositions(settings?.blocks);
+  const policy = readFeedPlaybackPolicy(settings?.blocks);
   const history = db && current
     ? (await db.from("article_media_history").select("action, created_at").eq("entity", "video").eq("entity_id", current.id).order("created_at", { ascending: false }).limit(8)).data ?? []
     : [];
@@ -48,7 +49,13 @@ export default async function AdminFeaturedVideosPage({ searchParams }: { search
           <input className="admin-control min-h-11 rounded border px-3 py-2" type="number" name="pin_vertical_after" min={1} max={MAX_PIN_POSITION} required defaultValue={positions.vertical} />
         </label>
         <p className="text-sm text-paper/70 sm:col-span-2">As posições contam artigos, tanto no celular quanto no computador. {settings?.status === "draft" ? "A configuração está em rascunho; publique a configuração da página para aplicar." : "Salvar atualiza apenas a posição do idioma selecionado."}</p>
-        <button className="min-h-11 rounded border border-gold/30 bg-gold px-4 py-2 text-sm font-bold text-ink sm:col-span-2" disabled={!db || !!settingsResult?.error}>Salvar posições</button>
+        <fieldset className="grid gap-3 sm:col-span-2">
+          <legend className="font-semibold">Política de reprodução deste idioma</legend>
+          <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="allow_autoplay" defaultChecked={policy.autoplay} /> Permitir reprodução automática sem som ao rolar</label>
+          <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="allow_external_players" defaultChecked={policy.externalPlayers} /> Permitir players externos</label>
+          <p className="text-xs text-paper/70">Esses controles editoriais não concedem consentimento em nome do visitante. O visitante precisa autorizar players externos em suas preferências de vídeo e pode revogar.</p>
+        </fieldset>
+        <button className="min-h-11 rounded border border-gold/30 bg-gold px-4 py-2 text-sm font-bold text-ink sm:col-span-2" disabled={!db || !!settingsResult?.error}>Salvar posições e reprodução</button>
       </form>
       <form action={saveFeaturedVideo} className="grid gap-3 border border-white/10 p-4 md:grid-cols-2">
         <input type="hidden" name="id" defaultValue={current?.id ?? ""} />

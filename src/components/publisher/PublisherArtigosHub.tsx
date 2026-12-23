@@ -18,13 +18,14 @@ import type { PublicArticleSummary } from "../../publisher/public/types";
 import { getPublisherArticlePath } from "../../publisher/public/paths";
 import { ArticleVideoThumb } from "./ArticleHeroVideo";
 import { articleUsesVerticalLayout, hasArticleVideo } from "../../publisher/types/video";
-import { PortalFeedVideoCard, PortalAutoplayChoice, type ActivePortalVideo } from "../../publisher/portal/FeaturedVideos";
+import { PortalFeedVideoCard, type ActivePortalVideo } from "../../publisher/portal/FeaturedVideos";
 import { LoboPortalBanner } from "../../publisher/portal/LoboPortalBanner";
 import { DEFAULT_PORTAL_BLOCKS, type PortalBlock } from "../../publisher/portal/copy";
 import type { PortalVideo } from "../../publisher/portal/playback";
 import type { PortalBanner } from "../../publisher/portal/queries";
-import { buildPortalFeed, PORTAL_FEED_PAGE_SIZE, type FeedPositions } from "../../publisher/portal/feed";
+import { buildPortalFeed, PORTAL_FEED_PAGE_SIZE, type FeedPositions, type FeedPlaybackPolicy, DEFAULT_FEED_PLAYBACK_POLICY } from "../../publisher/portal/feed";
 import { portalFeedCopy } from "../../publisher/portal/feedCopy";
+import { readBrowserVideoPreferences, VIDEO_PREFERENCES_CHANGED, isVideoPreferenceStorageKey } from "../../publisher/portal/videoPreferences";
 
 import type { CatalogSearchArticle } from "../../publisher/public/catalogSearch";
 
@@ -55,30 +56,33 @@ export function PublisherArtigosHub({
     bannerOff?: boolean;
     blocks: PortalBlock[];
     feedPositions?: FeedPositions;
+    playbackPolicy?: FeedPlaybackPolicy;
     loboHref: string | null;
   };
 }) {
   const { locale, t, changeLocale } = useSiteLocale();
   const [query, setQuery] = useState("");
-  const [automatic, setAutomatic] = useState(true);
-  const [mediaConsent, setMediaConsent] = useState(false);
-  const [preferencesReady, setPreferencesReady] = useState(false);
-  useEffect(() => {
-    try {
-      setAutomatic(window.localStorage.getItem("vi-video-autoplay") !== "off");
-      setMediaConsent(window.localStorage.getItem("vi-video-external-consent") === "on");
-    } catch { /* unpersisted functional defaults */ }
-    setPreferencesReady(true);
-  }, []);
-  useEffect(() => {
-    if (!preferencesReady) return;
-    try {
-      window.localStorage.setItem("vi-video-autoplay", automatic ? "on" : "off");
-      window.localStorage.setItem("vi-video-external-consent", mediaConsent ? "on" : "off");
-    } catch { /* no storage permission */ }
-  }, [preferencesReady, automatic, mediaConsent]);
+  const [videoPreferences, setVideoPreferences] = useState({ automatic: true, mediaConsent: false });
   const [active, setActive] = useState<ActivePortalVideo>(null);
-  const playbackControls = { automatic, setAutomatic, mediaConsent, setMediaConsent, active, setActive };
+  useEffect(() => {
+    const refresh = () => {
+      const next = readBrowserVideoPreferences();
+      setVideoPreferences(next);
+      if (!next.automatic || !next.mediaConsent) setActive(null);
+    };
+    const onStorage = (event: StorageEvent) => { if (isVideoPreferenceStorageKey(event.key)) refresh(); };
+    refresh();
+    window.addEventListener(VIDEO_PREFERENCES_CHANGED, refresh);
+    window.addEventListener("storage", onStorage);
+    window.addEventListener("focus", refresh);
+    return () => {
+      window.removeEventListener(VIDEO_PREFERENCES_CHANGED, refresh);
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("focus", refresh);
+    };
+  }, []);
+  const policy = portal?.playbackPolicy ?? DEFAULT_FEED_PLAYBACK_POLICY;
+  const playbackControls = { ...videoPreferences, active, setActive, policy };
   const term = query.trim();
   const [remote, setRemote] = useState<{ term: string; language: string; results: CatalogSearchArticle[] } | null>(null);
   useEffect(() => {
@@ -233,7 +237,6 @@ export function PublisherArtigosHub({
         <section style={{ order: blocks.indexOf("list") }} className="editorial-hub-feed border-t border-gold/[0.1] px-5 pb-16 pt-5 md:px-8">
           <div className="mx-auto max-w-7xl space-y-8">
             <h2 className="font-serif text-2xl tracking-tight text-paper md:text-3xl">{hasFeedVideo ? feedCopy.articlesAndVideos : feedCopy.articles}</h2>
-            {hasFeedVideo ? <PortalAutoplayChoice language={language} controls={playbackControls} /> : null}
 
             {!articles.length && !notice ? <p className="text-paper/55">{copy.empty}</p> : null}
 

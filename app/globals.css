@@ -229,7 +229,7 @@
 }
 
 @media (min-width: 768px) {
-  :where(:root:not(:has(.admin-shell))) main > section:not(.premium-stage):not(.home-hero) {
+  :where(:root:not(:has(.admin-shell))) main:not(.vi-public-articles--hub) > section:not(.premium-stage):not(.home-hero) {
     padding-top: clamp(5.5rem, 7vw, 9rem) !important;
     padding-bottom: clamp(5.5rem, 7vw, 9rem) !important;
   }
@@ -384,7 +384,7 @@
 }
 
 @media (max-width: 767px) {
-  :where(:root:not(:has(.admin-shell))) main > section:not(.premium-stage):not(.home-hero) {
+  :where(:root:not(:has(.admin-shell))) main:not(.vi-public-articles--hub) > section:not(.premium-stage):not(.home-hero) {
     padding-top: 4.5rem !important;
     padding-bottom: 4.5rem !important;
   }

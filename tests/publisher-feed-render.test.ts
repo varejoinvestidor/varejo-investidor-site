@@ -2,13 +2,15 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { PortalFeedVideoCard, PortalAutoplayChoice } from "../src/publisher/portal/FeaturedVideos";
+import { PortalFeedVideoCard } from "../src/publisher/portal/FeaturedVideos";
+import { VideoPrivacyPreferences } from "../src/analytics/VideoPrivacyPreferences";
+import { parseVideoPreferences, isVideoPreferenceStorageKey } from "../src/publisher/portal/videoPreferences";
 import type { PortalVideo } from "../src/publisher/portal/playback";
 
 // Node/tsx test runner uses classic JSX; Next handles this automatically in the application.
 Object.assign(globalThis, { React });
 
-const controls = { automatic: true, mediaConsent: false, active: null, setAutomatic: () => {}, setMediaConsent: () => {}, setActive: () => {} };
+const controls = { automatic: true, mediaConsent: false, policy: {autoplay:true,externalPlayers:true}, active: null, setActive: () => {} };
 const base = { id: "example", language: "pt", platform: "youtube", source_url: "https://youtu.be/abcdefghijk",
   embed_url: null, thumbnail_url: null, title: "Vídeo aprovado", description: "Exemplo", category: null,
   duration_label: "4:12", published_on: null };
@@ -18,6 +20,7 @@ test("long and short cards render inline, without a highlight region or third-pa
     const video:PortalVideo={...base,format};
     const markup=renderToStaticMarkup(React.createElement(PortalFeedVideoCard,{video,language:"pt",pinned:true,controls}));
     assert.match(markup,/data-portal-video-in-feed/);
+    assert.doesNotMatch(markup,/portal-playback-options/);
     assert.match(markup,new RegExp(`data-portal-video-format="${format}"`));
     assert.match(markup,/data-portal-video-pinned="true"/);
     assert.match(markup,format==="horizontal"?/Vídeo longo/:/Vídeo curto/);
@@ -43,13 +46,19 @@ test("verified snapshot retains honest pending status and exact timestamp in all
   assert.match(unavailable,/border-current/);
 });
 
-test("all 24 languages render checked playback preference separately from unchecked external consent", () => {
-  for (const language of SUPPORTED_LOCALES) {
-    const markup = renderToStaticMarkup(React.createElement(PortalAutoplayChoice, { language, controls }));
-    const inputs=markup.match(/<input\b[^>]*>/g) ?? [];
-    assert.equal(inputs.length,2,language);
-    assert.match(inputs[0], /checked=""/,language);
-    assert.doesNotMatch(inputs[1], /checked=""/,language);
-    assert.doesNotMatch(markup,/<iframe|<video\s/);
+test("all 24 languages provide separate media consent only in collapsed site privacy preferences",()=>{
+  for(const language of SUPPORTED_LOCALES) {
+    const markup=renderToStaticMarkup(React.createElement(VideoPrivacyPreferences,{language}));
+    assert.match(markup,/id="video-privacy-preferences"/);
+    assert.match(markup,/<details/);
+    assert.equal((markup.match(/<button\b/g) ?? []).length,2);
+    assert.doesNotMatch(markup,/<input|<iframe|<video\s/);
   }
+});
+test("prior media denial, autoplay opt-out and analytics keys never grant external media consent",()=>{
+  assert.deepEqual(parseVideoPreferences(null,null),{automatic:true,mediaConsent:false});
+  assert.deepEqual(parseVideoPreferences("off","on"),{automatic:false,mediaConsent:true});
+  assert.deepEqual(parseVideoPreferences("on","off"),{automatic:true,mediaConsent:false});
+  assert.deepEqual(parseVideoPreferences("on","allow"),{automatic:true,mediaConsent:false});
+  assert.equal(isVideoPreferenceStorageKey("vi-analytics-choice"),false);
 });

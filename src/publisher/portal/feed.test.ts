@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { SUPPORTED_LOCALES } from "../../i18n/locales";
 import type { PortalVideo } from "./playback";
-import { buildPortalFeed, readFeedPositions, parseFeedPositions, PORTAL_FEED_PAGE_SIZE, type PortalFeedEntry } from "./feed";
+import { buildPortalFeed, readFeedPlaybackPolicy, parseFeedPlaybackPolicy, readFeedPositions, parseFeedPositions, PORTAL_FEED_PAGE_SIZE, type PortalFeedEntry } from "./feed";
 import { portalFeedCopy } from "./feedCopy";
 
 const articles = Array.from({ length: 24 }, (_, i) => ({ id: `a${i+1}`, featured: i===0 }));
@@ -60,4 +60,12 @@ test("new feed headings and format labels are localized in all 24 site languages
     assert.ok(Object.values(labels).every(Boolean),locale);
     if(locale!=="en")assert.notDeepEqual(labels,english,locale);
   }
+});
+
+test("editorial playback policy defaults on per locale, preserves explicit false and rejects truthy strings",()=>{
+ assert.deepEqual(readFeedPlaybackPolicy([]),{autoplay:true,externalPlayers:true});
+ assert.deepEqual(readFeedPlaybackPolicy([{key:"videos",playback_policy:{autoplay:false,externalPlayers:false}}]),{autoplay:false,externalPlayers:false});
+ assert.deepEqual(readFeedPlaybackPolicy([{key:"videos",playback_policy:{autoplay:"false"}}]),{autoplay:true,externalPlayers:true});
+ const form=new FormData();form.set("allow_autoplay","on");
+ assert.deepEqual(parseFeedPlaybackPolicy(form),{autoplay:true,externalPlayers:false});
 });

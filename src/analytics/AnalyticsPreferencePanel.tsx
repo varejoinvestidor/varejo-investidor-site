@@ -6,6 +6,7 @@ import { chooseBrowserAnalytics, readBrowserChoice, CHOICE_CHANGED_EVENT } from 
 import { isChoiceStorageEvent } from "./analyticsPreference";
 import { preferenceCopy } from "./analyticsPreferenceCopy";
 import { ANALYTICS_CONTACT_LABEL, ANALYTICS_NOTICE, OFFICIAL_SITE_SUPPORT } from "./analyticsPrivacyNotice";
+import { VideoPrivacyPreferences } from "./VideoPrivacyPreferences";
 import { measurementPath } from "./measurementProtocol";
 
 type Status = "unset" | "allow" | "deny" | "blocked" | "unavailable";
@@ -67,6 +68,7 @@ export function AnalyticsPreferencePanel({ locale }: {locale:string}) {
         </div>
         <p role="status" aria-live="polite" aria-atomic="true" className="mt-2 min-h-5">{statusText}</p>
       </details>
+      <VideoPrivacyPreferences language={lang} />
     </aside>
   );
 }
