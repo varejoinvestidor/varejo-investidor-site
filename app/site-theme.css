@@ -1,325 +1,325 @@
 /* Tema claro — vence os !important escuros de globals.css (desktop e mobile). */
 
-html[data-site-theme="light"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] {
   color-scheme: light;
   background: #f7f4ee;
   color: #16130f;
 }
 
-html[data-site-theme="light"] body {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] body {
   background:
     radial-gradient(circle at 50% 0%, rgba(184, 137, 45, 0.06), transparent 28rem),
     #f7f4ee !important;
   color: #16130f !important;
 }
 
-html[data-site-theme="light"] body::before {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] body::before {
   opacity: 0.35 !important;
   background-image:
     linear-gradient(rgba(22, 19, 15, 0.045) 1px, transparent 1px),
     linear-gradient(90deg, rgba(22, 19, 15, 0.045) 1px, transparent 1px) !important;
 }
 
-html[data-site-theme="light"] .bg-paper,
-html[data-site-theme="light"] .bg-white,
-html[data-site-theme="light"] .bg-white\/80,
-html[data-site-theme="light"] .bg-white\/90,
-html[data-site-theme="light"] .bg-paper\/\[0\.84\] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .bg-paper,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .bg-white,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .bg-white\/80,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .bg-white\/90,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .bg-paper\/\[0\.84\] {
   background-color: #ffffff !important;
 }
 
-html[data-site-theme="light"] .bg-ink,
-html[data-site-theme="light"] .terminal-shell,
-html[data-site-theme="light"] .bg-black,
-html[data-site-theme="light"] .bg-black\/20,
-html[data-site-theme="light"] .bg-black\/25,
-html[data-site-theme="light"] .bg-black\/30,
-html[data-site-theme="light"] .bg-black\/35,
-html[data-site-theme="light"] .bg-black\/40 {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .bg-ink,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .terminal-shell,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .bg-black,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .bg-black\/20,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .bg-black\/25,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .bg-black\/30,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .bg-black\/35,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .bg-black\/40 {
   background-color: #ffffff !important;
 }
 
-html[data-site-theme="light"] .text-ink,
-html[data-site-theme="light"] .text-paper,
-html[data-site-theme="light"] h1,
-html[data-site-theme="light"] h2,
-html[data-site-theme="light"] h3,
-html[data-site-theme="light"] .hero-headline,
-html[data-site-theme="light"] .font-serif {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-ink,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-paper,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] h1,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] h2,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] h3,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .hero-headline,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .font-serif {
   color: #16130f !important;
 }
 
-html[data-site-theme="light"] body,
-html[data-site-theme="light"] p,
-html[data-site-theme="light"] a,
-html[data-site-theme="light"] li,
-html[data-site-theme="light"] .text-ink\/\[0\.42\],
-html[data-site-theme="light"] .text-ink\/\[0\.45\],
-html[data-site-theme="light"] .text-ink\/\[0\.48\],
-html[data-site-theme="light"] .text-ink\/\[0\.58\],
-html[data-site-theme="light"] .text-ink\/\[0\.62\],
-html[data-site-theme="light"] .text-ink\/\[0\.64\],
-html[data-site-theme="light"] .text-ink\/\[0\.65\],
-html[data-site-theme="light"] .text-ink\/\[0\.66\],
-html[data-site-theme="light"] .text-ink\/\[0\.68\],
-html[data-site-theme="light"] .text-ink\/\[0\.7\],
-html[data-site-theme="light"] .text-ink\/\[0\.72\],
-html[data-site-theme="light"] .text-paper\/\[0\.42\],
-html[data-site-theme="light"] .text-paper\/\[0\.48\],
-html[data-site-theme="light"] .text-paper\/\[0\.5\],
-html[data-site-theme="light"] .text-paper\/\[0\.55\],
-html[data-site-theme="light"] .text-paper\/\[0\.62\],
-html[data-site-theme="light"] .text-paper\/\[0\.66\],
-html[data-site-theme="light"] .text-paper\/\[0\.68\],
-html[data-site-theme="light"] .text-paper\/\[0\.72\],
-html[data-site-theme="light"] .text-paper\/\[0\.76\],
-html[data-site-theme="light"] .text-paper\/40,
-html[data-site-theme="light"] .text-paper\/45,
-html[data-site-theme="light"] .text-paper\/50,
-html[data-site-theme="light"] .text-paper\/55,
-html[data-site-theme="light"] .text-paper\/60,
-html[data-site-theme="light"] .text-paper\/65,
-html[data-site-theme="light"] .text-paper\/70,
-html[data-site-theme="light"] .text-paper\/75,
-html[data-site-theme="light"] .text-paper\/80 {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] body,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] p,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] a,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] li,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-ink\/\[0\.42\],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-ink\/\[0\.45\],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-ink\/\[0\.48\],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-ink\/\[0\.58\],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-ink\/\[0\.62\],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-ink\/\[0\.64\],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-ink\/\[0\.65\],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-ink\/\[0\.66\],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-ink\/\[0\.68\],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-ink\/\[0\.7\],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-ink\/\[0\.72\],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-paper\/\[0\.42\],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-paper\/\[0\.48\],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-paper\/\[0\.5\],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-paper\/\[0\.55\],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-paper\/\[0\.62\],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-paper\/\[0\.66\],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-paper\/\[0\.68\],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-paper\/\[0\.72\],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-paper\/\[0\.76\],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-paper\/40,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-paper\/45,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-paper\/50,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-paper\/55,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-paper\/60,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-paper\/65,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-paper\/70,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-paper\/75,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-paper\/80 {
   color: #111111 !important;
 }
 
-html[data-site-theme="light"] .text-gold,
-html[data-site-theme="light"] [class*="text-gold"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-gold,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] [class*="text-gold"] {
   color: #111111 !important;
 }
 
-html[data-site-theme="light"] .border-ink,
-html[data-site-theme="light"] .border-ink\/\[0\.08\],
-html[data-site-theme="light"] .border-ink\/\[0\.1\],
-html[data-site-theme="light"] .border-ink\/\[0\.12\],
-html[data-site-theme="light"] .border-white\/8,
-html[data-site-theme="light"] .border-white\/10,
-html[data-site-theme="light"] .border-line\/12,
-html[data-site-theme="light"] .border-line\/15 {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .border-ink,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .border-ink\/\[0\.08\],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .border-ink\/\[0\.1\],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .border-ink\/\[0\.12\],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .border-white\/8,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .border-white\/10,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .border-line\/12,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .border-line\/15 {
   border-color: #d8d0c4 !important;
 }
 
 /* Cards */
-html[data-site-theme="light"] .level-card,
-html[data-site-theme="light"] .terminal-module,
-html[data-site-theme="light"] .broker-card,
-html[data-site-theme="light"] .system-module,
-html[data-site-theme="light"] .strategic-stat,
-html[data-site-theme="light"] .glass-panel,
-html[data-site-theme="light"] .service-channel-card,
-html[data-site-theme="light"] .education-academic-card,
-html[data-site-theme="light"] .stat-card,
-html[data-site-theme="light"] .elite-monthly-card,
-html[data-site-theme="light"] article.rounded-xl,
-html[data-site-theme="light"] article.rounded-lg {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .level-card,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .terminal-module,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .broker-card,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .system-module,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .strategic-stat,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .glass-panel,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .service-channel-card,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .education-academic-card,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .stat-card,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-monthly-card,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] article.rounded-xl,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] article.rounded-lg {
   background: #ffffff !important;
   border-color: #d8d0c4 !important;
   box-shadow: 0 1px 2px rgba(22, 19, 15, 0.05), 0 10px 28px rgba(22, 19, 15, 0.06) !important;
   color: #16130f !important;
 }
 
-html[data-site-theme="light"] .level-card h2,
-html[data-site-theme="light"] .level-card h3,
-html[data-site-theme="light"] .level-card p,
-html[data-site-theme="light"] .terminal-module h2,
-html[data-site-theme="light"] .terminal-module h3,
-html[data-site-theme="light"] .terminal-module p,
-html[data-site-theme="light"] .broker-card h2,
-html[data-site-theme="light"] .broker-card h3,
-html[data-site-theme="light"] .broker-card p,
-html[data-site-theme="light"] .system-module h2,
-html[data-site-theme="light"] .system-module h3,
-html[data-site-theme="light"] .system-module p,
-html[data-site-theme="light"] .strategic-stat p,
-html[data-site-theme="light"] .strategic-stat span {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .level-card h2,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .level-card h3,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .level-card p,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .terminal-module h2,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .terminal-module h3,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .terminal-module p,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .broker-card h2,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .broker-card h3,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .broker-card p,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .system-module h2,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .system-module h3,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .system-module p,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .strategic-stat p,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .strategic-stat span {
   color: #2a261f !important;
 }
 
-html[data-site-theme="light"] .level-card .text-gold,
-html[data-site-theme="light"] .terminal-module .text-gold,
-html[data-site-theme="light"] .broker-card .text-gold,
-html[data-site-theme="light"] .system-module .text-gold,
-html[data-site-theme="light"] .strategic-stat .text-gold {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .level-card .text-gold,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .terminal-module .text-gold,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .broker-card .text-gold,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .system-module .text-gold,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .strategic-stat .text-gold {
   color: #111111 !important;
 }
 
-html[data-site-theme="light"] .level-card:hover,
-html[data-site-theme="light"] .terminal-module:hover,
-html[data-site-theme="light"] .broker-card:hover,
-html[data-site-theme="light"] .system-module:hover,
-html[data-site-theme="light"] .service-channel-card:hover {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .level-card:hover,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .terminal-module:hover,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .broker-card:hover,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .system-module:hover,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .service-channel-card:hover {
   border-color: rgba(122, 85, 24, 0.45) !important;
   box-shadow: 0 14px 36px rgba(22, 19, 15, 0.08) !important;
 }
 
-html[data-site-theme="light"] .premium-button-ghost,
-html[data-site-theme="light"] a[class*="border-ink"]:not([class*="bg-gold"]):not([class*="bg-rise"]),
-html[data-site-theme="light"] button[class*="border-ink"]:not([class*="bg-gold"]):not([class*="bg-rise"]) {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .premium-button-ghost,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] a[class*="border-ink"]:not([class*="bg-gold"]):not([class*="bg-rise"]),
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] button[class*="border-ink"]:not([class*="bg-gold"]):not([class*="bg-rise"]) {
   background: #ffffff !important;
   color: #16130f !important;
   border-color: #c9b89a !important;
 }
 
 /* Fundos de página: o shorthand background (gradiente escuro) vence background-color. */
-html[data-site-theme="light"] body,
-html[data-site-theme="light"] main,
-html[data-site-theme="light"] .page-content,
-html[data-site-theme="light"] section,
-html[data-site-theme="light"] .home-hero,
-html[data-site-theme="light"] .home-hero.premium-stage,
-html[data-site-theme="light"] .signals-hero,
-html[data-site-theme="light"] .signals-hero.premium-stage,
-html[data-site-theme="light"] .education-hero,
-html[data-site-theme="light"] .services-hero,
-html[data-site-theme="light"] .about-hero,
-html[data-site-theme="light"] .select-hero,
-html[data-site-theme="light"] .select-hero.premium-stage,
-html[data-site-theme="light"] .private-hero,
-html[data-site-theme="light"] .private-hero.premium-stage,
-html[data-site-theme="light"] .page-hero,
-html[data-site-theme="light"] .premium-stage {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] body,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] main,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .page-content,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] section,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .home-hero,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .home-hero.premium-stage,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .signals-hero,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .signals-hero.premium-stage,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .education-hero,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .services-hero,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .about-hero,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-hero,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-hero.premium-stage,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .private-hero,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .private-hero.premium-stage,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .page-hero,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .premium-stage {
   background: #f6f3ed !important;
   background-image: none !important;
   color: #1a1612 !important;
 }
 
-html[data-site-theme="light"] [class*="text-ink"],
-html[data-site-theme="light"] [class*="text-paper"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] [class*="text-ink"],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] [class*="text-paper"] {
   color: #111111 !important;
 }
 
-html[data-site-theme="light"] .text-gold,
-html[data-site-theme="light"] [class*="text-gold"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-gold,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] [class*="text-gold"] {
   color: #111111 !important;
 }
 
-html[data-site-theme="light"] .text-rise,
-html[data-site-theme="light"] [class*="text-rise"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-rise,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] [class*="text-rise"] {
   color: #0a6b3f !important;
 }
 
-html[data-site-theme="light"] .text-fall,
-html[data-site-theme="light"] [class*="text-fall"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-fall,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] [class*="text-fall"] {
   color: #b42318 !important;
 }
 
-html[data-site-theme="light"] .bg-gold,
-html[data-site-theme="light"] a.bg-gold,
-html[data-site-theme="light"] .premium-button-gold {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .bg-gold,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] a.bg-gold,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .premium-button-gold {
   background: #c9a24a !important;
   color: #1a1206 !important;
 }
 
-html[data-site-theme="light"] .home-hero::after,
-html[data-site-theme="light"] .signals-hero::after,
-html[data-site-theme="light"] .education-hero::after,
-html[data-site-theme="light"] .services-hero::after,
-html[data-site-theme="light"] .about-hero::after,
-html[data-site-theme="light"] .page-hero::after {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .home-hero::after,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .signals-hero::after,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .education-hero::after,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .services-hero::after,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .about-hero::after,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .page-hero::after {
   background: radial-gradient(circle at 70% 40%, rgba(184, 137, 45, 0.08), transparent 22rem) !important;
   opacity: 1 !important;
   filter: none !important;
 }
 
-html[data-site-theme="light"] .cinematic-noise,
-html[data-site-theme="light"] .finance-particles {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .cinematic-noise,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .finance-particles {
   mix-blend-mode: multiply;
   opacity: 0.18 !important;
 }
 
-html[data-site-theme="light"] .hero-image-wrapper,
-html[data-site-theme="light"] .hero-image-wrapper img,
-html[data-site-theme="light"] .services-hero-visual,
-html[data-site-theme="light"] .about-hero-visual,
-html[data-site-theme="light"] .education-levels-visual,
-html[data-site-theme="light"] .image-wrapper,
-html[data-site-theme="light"] .hero-mascot-wrap,
-html[data-site-theme="light"] .hero-mascot-stage {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .hero-image-wrapper,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .hero-image-wrapper img,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .services-hero-visual,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .about-hero-visual,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .education-levels-visual,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .image-wrapper,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .hero-mascot-wrap,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .hero-mascot-stage {
   background: transparent !important;
   box-shadow: none !important;
 }
 
-html[data-site-theme="light"] .hero-image-wrapper::before,
-html[data-site-theme="light"] .services-hero-glow,
-html[data-site-theme="light"] .about-hero-glow,
-html[data-site-theme="light"] .about-hero-visual::before,
-html[data-site-theme="light"] .hero-character-glow,
-html[data-site-theme="light"] .education-levels-glow,
-html[data-site-theme="light"] .services-hero-floor,
-html[data-site-theme="light"] .about-hero-floor,
-html[data-site-theme="light"] .hero-mascot-floor,
-html[data-site-theme="light"] .hero-mascot-depth {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .hero-image-wrapper::before,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .services-hero-glow,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .about-hero-glow,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .about-hero-visual::before,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .hero-character-glow,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .education-levels-glow,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .services-hero-floor,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .about-hero-floor,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .hero-mascot-floor,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .hero-mascot-depth {
   background: radial-gradient(circle, rgba(184, 137, 45, 0.12), transparent 70%) !important;
   opacity: 0.7 !important;
   filter: none !important;
 }
 
-html[data-site-theme="light"] .home-structure-image,
-html[data-site-theme="light"] .services-hero-image,
-html[data-site-theme="light"] .about-hero-image,
-html[data-site-theme="light"] .hero-main-image,
-html[data-site-theme="light"] .hero-mascot-image,
-html[data-site-theme="light"] .education-levels-image,
-html[data-site-theme="light"] .section-team-image {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .home-structure-image,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .services-hero-image,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .about-hero-image,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .hero-main-image,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .hero-mascot-image,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .education-levels-image,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .section-team-image {
   background: transparent !important;
   mix-blend-mode: normal !important;
   filter: drop-shadow(0 14px 18px rgba(22, 19, 15, 0.12)) !important;
 }
 
-html[data-site-theme="light"] .luxury-grid,
-html[data-site-theme="light"] .signal-grid,
-html[data-site-theme="light"] .terminal-grid,
-html[data-site-theme="light"] .services-hero-grid {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .luxury-grid,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .signal-grid,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .terminal-grid,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .services-hero-grid {
   background-image:
     linear-gradient(rgba(22, 19, 15, 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(22, 19, 15, 0.05) 1px, transparent 1px) !important;
   opacity: 0.55 !important;
 }
 
-html[data-site-theme="light"] .site-header,
-html[data-site-theme="light"] .global-ticker {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .site-header,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .global-ticker {
   background: #f3efe7 !important;
   color: #2a261f !important;
 }
 
-html[data-site-theme="light"] .desktop-main-menu {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .desktop-main-menu {
   background: #ffffff !important;
 }
 
-html[data-site-theme="light"] .desktop-language-trigger {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .desktop-language-trigger {
   background: #ffffff !important;
   color: #16130f !important;
   border-color: #c9b89a !important;
 }
 
-html[data-site-theme="light"] .header-dropdown-panel,
-html[data-site-theme="light"] .language-dropdown-panel {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .header-dropdown-panel,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .language-dropdown-panel {
   background: #ffffff !important;
   color: #16130f !important;
 }
 
-html[data-site-theme="light"] .institutional-footer {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .institutional-footer {
   background: #efeae2 !important;
   color: #16130f !important;
 }
 
-html[data-site-theme="light"] .institutional-footer .footer-heading,
-html[data-site-theme="light"] .institutional-footer .footer-link,
-html[data-site-theme="light"] .institutional-footer p,
-html[data-site-theme="light"] .institutional-footer a {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .institutional-footer .footer-heading,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .institutional-footer .footer-link,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .institutional-footer p,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .institutional-footer a {
   color: #111111 !important;
   font-weight: 600;
 }
 
-html[data-site-theme="light"] .shadow-fine,
-html[data-site-theme="light"] .shadow-glass,
-html[data-site-theme="light"] .shadow-premium {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .shadow-fine,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .shadow-glass,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .shadow-premium {
   box-shadow: 0 10px 28px rgba(22, 19, 15, 0.08) !important;
 }
 
-.site-theme-toggle-inner {
+:where(:root:not(:has(.admin-shell))) .site-theme-toggle-inner {
   display: inline-flex;
   gap: 2px;
   border: 1px solid rgba(22, 19, 15, 0.12);
@@ -328,13 +328,13 @@ html[data-site-theme="light"] .shadow-premium {
   background: #fff;
 }
 
-html[data-site-theme="dark"] .site-theme-toggle-inner,
-html:not([data-site-theme]) .site-theme-toggle-inner {
+html:where(:not(:has(.admin-shell)))[data-site-theme="dark"] .site-theme-toggle-inner,
+html:where(:not(:has(.admin-shell))):not([data-site-theme]) .site-theme-toggle-inner {
   border-color: rgba(255, 255, 255, 0.14);
   background: rgba(8, 8, 8, 0.55);
 }
 
-.site-theme-toggle-btn {
+:where(:root:not(:has(.admin-shell))) .site-theme-toggle-btn {
   border: 0;
   border-radius: 0.35rem;
   padding: 0.4rem 0.55rem;
@@ -347,187 +347,187 @@ html:not([data-site-theme]) .site-theme-toggle-inner {
   cursor: pointer;
 }
 
-html[data-site-theme="dark"] .site-theme-toggle-btn,
-html:not([data-site-theme]) .site-theme-toggle-btn {
+html:where(:not(:has(.admin-shell)))[data-site-theme="dark"] .site-theme-toggle-btn,
+html:where(:not(:has(.admin-shell))):not([data-site-theme]) .site-theme-toggle-btn {
   color: rgba(251, 250, 247, 0.62);
 }
 
-.site-theme-toggle-btn[aria-pressed="true"] {
+:where(:root:not(:has(.admin-shell))) .site-theme-toggle-btn[aria-pressed="true"] {
   background: #b8892d;
   color: #16130f;
 }
 
-.site-theme-toggle-mobile {
+:where(:root:not(:has(.admin-shell))) .site-theme-toggle-mobile {
   padding: 0.75rem 1.25rem 0.25rem;
 }
 
-.site-theme-toggle-mobile .site-theme-toggle-inner {
+:where(:root:not(:has(.admin-shell))) .site-theme-toggle-mobile .site-theme-toggle-inner {
   width: 100%;
 }
 
-html[data-site-theme="light"] .site-search-trigger {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .site-search-trigger {
   background: #ffffff !important;
   color: #16130f !important;
   border-color: #c9b89a !important;
 }
 
-html[data-site-theme="light"] .site-search-dialog {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .site-search-dialog {
   background: #ffffff !important;
   border-color: #d8d0c4 !important;
   color: #16130f !important;
 }
 
-html[data-site-theme="light"] .site-search-dialog-head,
-html[data-site-theme="light"] .site-search-result-title {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .site-search-dialog-head,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .site-search-result-title {
   color: #16130f !important;
 }
 
-html[data-site-theme="light"] .site-search-input {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .site-search-input {
   background: #f7f4ee !important;
   color: #16130f !important;
   border-color: #d8d0c4 !important;
 }
 
-html[data-site-theme="light"] .site-search-hint,
-html[data-site-theme="light"] .site-search-result-desc {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .site-search-hint,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .site-search-result-desc {
   color: #5c554c !important;
 }
 
-select option {
+:where(:root:not(:has(.admin-shell))) select option {
   background-color: #ffffff;
   color: #1a1612;
 }
 
-html[data-site-theme="light"] .partners-eco-stage,
-html[data-site-theme="light"] .partners-eco-stage h2,
-html[data-site-theme="light"] .partners-eco-stage h3,
-html[data-site-theme="light"] .partners-eco-stage p,
-html[data-site-theme="light"] .partners-eco-stage li,
-html[data-site-theme="light"] .partners-eco-stage span,
-html[data-site-theme="light"] .partners-eco-stage strong,
-html[data-site-theme="light"] .partners-eco-stage button {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .partners-eco-stage,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .partners-eco-stage h2,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .partners-eco-stage h3,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .partners-eco-stage p,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .partners-eco-stage li,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .partners-eco-stage span,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .partners-eco-stage strong,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .partners-eco-stage button {
   color: #f4f0e8 !important;
 }
 
-html[data-site-theme="light"] .partners-eco-stage strong,
-html[data-site-theme="light"] .partners-eco-stage button[aria-pressed="true"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .partners-eco-stage strong,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .partners-eco-stage button[aria-pressed="true"] {
   color: #e6c98a !important;
 }
 
-.partner-form {
+:where(:root:not(:has(.admin-shell))) .partner-form {
   border-color: rgba(255, 255, 255, 0.14);
   background: rgba(0, 0, 0, 0.28);
 }
 
-.partner-label,
-.partner-consent {
+:where(:root:not(:has(.admin-shell))) .partner-label,
+:where(:root:not(:has(.admin-shell))) .partner-consent {
   color: rgba(244, 239, 230, 0.86);
 }
 
-.partner-field {
+:where(:root:not(:has(.admin-shell))) .partner-field {
   background: rgba(0, 0, 0, 0.45);
   color: #f7f3eb;
   border: 1px solid rgba(255, 255, 255, 0.28);
 }
 
-.partner-field:focus {
+:where(:root:not(:has(.admin-shell))) .partner-field:focus {
   border-color: #b8892d;
 }
 
-html[data-site-theme="light"] .partner-form {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .partner-form {
   background: #ffffff !important;
   border-color: #cfc6b8 !important;
   box-shadow: 0 10px 28px rgba(22, 19, 15, 0.06);
 }
 
-html[data-site-theme="light"] .partner-label,
-html[data-site-theme="light"] .partner-consent,
-html[data-site-theme="light"] form label {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .partner-label,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .partner-consent,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] form label {
   color: #1c1915 !important;
 }
 
-html[data-site-theme="light"] input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
-html[data-site-theme="light"] textarea,
-html[data-site-theme="light"] select,
-html[data-site-theme="light"] .partner-field {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] textarea,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] select,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .partner-field {
   background: #ffffff !important;
   color: #1a1612 !important;
   border-color: #8d8272 !important;
   caret-color: #1a1612;
 }
 
-html[data-site-theme="light"] input[type="checkbox"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] input[type="checkbox"] {
   accent-color: #111111;
   width: 1rem;
   height: 1rem;
 }
 
 @media (max-width: 767px) {
-  .partner-form {
+  :where(:root:not(:has(.admin-shell))) .partner-form {
     padding: 1rem;
   }
 
-  .site-theme-toggle-inner {
+  :where(:root:not(:has(.admin-shell))) .site-theme-toggle-inner {
     flex-wrap: wrap;
   }
 
-  .institutional-footer .footer-language-grid .site-theme-toggle-btn {
+  :where(:root:not(:has(.admin-shell))) .institutional-footer .footer-language-grid .site-theme-toggle-btn {
     min-height: 44px;
   }
 }
 
 @media (max-width: 768px) {
-  html[data-site-theme="light"],
-  html[data-site-theme="light"] body {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"],
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] body {
     background: #f7f4ee !important;
     color: #16130f !important;
   }
 
-  html[data-site-theme="light"] main,
-  html[data-site-theme="light"] section,
-  html[data-site-theme="light"] .home-hero,
-  html[data-site-theme="light"] .home-hero.premium-stage,
-  html[data-site-theme="light"] .signals-hero,
-  html[data-site-theme="light"] .signals-hero.premium-stage,
-  html[data-site-theme="light"] .education-hero,
-  html[data-site-theme="light"] .services-hero,
-  html[data-site-theme="light"] .about-hero,
-  html[data-site-theme="light"] .page-hero,
-  html[data-site-theme="light"] .premium-stage {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] main,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] section,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .home-hero,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .home-hero.premium-stage,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .signals-hero,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .signals-hero.premium-stage,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .education-hero,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .services-hero,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .about-hero,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .page-hero,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .premium-stage {
     background: #f6f3ed !important;
     background-image: none !important;
     color: #1a1612 !important;
   }
 
-  html[data-site-theme="light"] .level-card,
-  html[data-site-theme="light"] .terminal-module,
-  html[data-site-theme="light"] .broker-card,
-  html[data-site-theme="light"] .service-channel-card,
-  html[data-site-theme="light"] .education-academic-card,
-  html[data-site-theme="light"] .glass-panel,
-  html[data-site-theme="light"] .strategic-stat,
-  html[data-site-theme="light"] .stat-card,
-  html[data-site-theme="light"] article[class*="border"] {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .level-card,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .terminal-module,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .broker-card,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .service-channel-card,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .education-academic-card,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .glass-panel,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .strategic-stat,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .stat-card,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] article[class*="border"] {
     background: #ffffff !important;
     border-color: #d8d0c4 !important;
     box-shadow: 0 8px 22px rgba(22, 19, 15, 0.06) !important;
     color: #16130f !important;
   }
 
-  html[data-site-theme="light"] h1,
-  html[data-site-theme="light"] h2,
-  html[data-site-theme="light"] h3,
-  html[data-site-theme="light"] .hero-headline,
-  html[data-site-theme="light"] .font-serif {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] h1,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] h2,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] h3,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .hero-headline,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .font-serif {
     color: #16130f !important;
   }
 
-  html[data-site-theme="light"] p,
-  html[data-site-theme="light"] li {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] p,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] li {
     color: #111111 !important;
   }
 
-  html[data-site-theme="light"] .mobile-navigation-drawer {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .mobile-navigation-drawer {
     --drawer-paper: #faf8f5;
     --drawer-ink: #16130f;
     --drawer-copy: #4a433c;
@@ -538,41 +538,41 @@ html[data-site-theme="light"] input[type="checkbox"] {
 }
 
 /* Legacy treatment for other language-gate surfaces, not /idioma. */
-html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]),
-html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) section {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .language-gate:not([data-language-gate-screen]),
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) section {
   background: #030303 !important;
   background-image: none !important;
   color: #f4f0e8 !important;
 }
 
-html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) h1,
-html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) h2,
-html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) p,
-html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) .font-serif {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) h1,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) h2,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) p,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) .font-serif {
   color: #f4f0e8 !important;
 }
 
-html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) .text-gold,
-html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) [class*="text-gold"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) .text-gold,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) [class*="text-gold"] {
   color: #e6c98a !important;
 }
 
-html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) .bg-ink {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) .bg-ink {
   background-color: #0c0c0c !important;
   color: #e6c98a !important;
 }
 
-html[data-site-theme="light"] .language-gate-panel {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .language-gate-panel {
   background: rgba(5, 5, 5, 0.92) !important;
   color: #f4f0e8 !important;
 }
 
-html[data-site-theme="light"] .language-gate-option {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .language-gate-option {
   background-color: rgba(244, 240, 232, 0.03) !important;
   color: #f4f0e8 !important;
 }
 
-html[data-site-theme="light"] .language-gate-mascot {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .language-gate-mascot {
   background: transparent !important;
   mix-blend-mode: normal !important;
   filter: none !important;
@@ -581,10 +581,10 @@ html[data-site-theme="light"] .language-gate-mascot {
 
 /* Mobile claro: o bloco escuro de globals.css pinta caixas de preto e títulos de preto. */
 @media (max-width: 768px) {
-  html[data-site-theme="light"] .hero-stat-card,
-  html[data-site-theme="light"] .home-flow-panel,
-  html[data-site-theme="light"] div[class*="border"][class*="bg-white"],
-  html[data-site-theme="light"] div[class*="border"][class*="bg-paper"] {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .hero-stat-card,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .home-flow-panel,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] div[class*="border"][class*="bg-white"],
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] div[class*="border"][class*="bg-paper"] {
     background: #ffffff !important;
     background-image: none !important;
     border-color: #d8d0c4 !important;
@@ -592,231 +592,231 @@ html[data-site-theme="light"] .language-gate-mascot {
     color: #16130f !important;
   }
 
-  html[data-site-theme="light"] .hero-stat-card p,
-  html[data-site-theme="light"] .home-flow-panel h2,
-  html[data-site-theme="light"] .home-flow-panel h3,
-  html[data-site-theme="light"] .home-flow-panel p {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .hero-stat-card p,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .home-flow-panel h2,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .home-flow-panel h3,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .home-flow-panel p {
     color: #1a1612 !important;
   }
 
-  html[data-site-theme="light"] .hero-stat-card .text-gold,
-  html[data-site-theme="light"] .home-flow-panel .text-gold {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .hero-stat-card .text-gold,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .home-flow-panel .text-gold {
     color: #111111 !important;
   }
 
-  html[data-site-theme="light"] .text-gold,
-  html[data-site-theme="light"] [class*="text-gold"] {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .text-gold,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] [class*="text-gold"] {
     color: #111111 !important;
   }
 
-  html[data-site-theme="light"] .mobile-drawer-brand,
-  html[data-site-theme="light"] .mobile-drawer-brand strong,
-  html[data-site-theme="light"] .mobile-drawer-brand > span {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .mobile-drawer-brand,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .mobile-drawer-brand strong,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .mobile-drawer-brand > span {
     color: #16130f !important;
   }
 
-  html[data-site-theme="light"] .mobile-drawer-close span {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .mobile-drawer-close span {
     background: #16130f !important;
   }
 
-  html[data-site-theme="light"] .mobile-drawer-language {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .mobile-drawer-language {
     background: #faf8f5 !important;
     border-top-color: #e5ddd2 !important;
   }
 
-  html[data-site-theme="light"] .mobile-drawer-language > button,
-  html[data-site-theme="light"] .mobile-drawer-language > button span {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .mobile-drawer-language > button,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .mobile-drawer-language > button span {
     color: #16130f !important;
   }
 
-  html[data-site-theme="light"] .mobile-drawer-language > button > span:last-child span {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .mobile-drawer-language > button > span:last-child span {
     color: #111111 !important;
   }
 
-  html[data-site-theme="light"] .mobile-drawer-language .language-switcher {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .mobile-drawer-language .language-switcher {
     background: #ffffff !important;
     border-top-color: #e5ddd2 !important;
   }
 
-  html[data-site-theme="light"] .mobile-drawer-language .language-option:not([aria-pressed="true"]) {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .mobile-drawer-language .language-option:not([aria-pressed="true"]) {
     background: #ffffff !important;
     color: #16130f !important;
     border-color: #e5ddd2 !important;
   }
 
-  html[data-site-theme="light"] .mobile-drawer-actions {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .mobile-drawer-actions {
     background: #faf8f5 !important;
     border-top-color: #e5ddd2 !important;
   }
 
-  html[data-site-theme="light"] .mobile-drawer-actions a {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .mobile-drawer-actions a {
     background: #ffffff !important;
     color: #16130f !important;
     border-color: #c9a24a !important;
   }
 
-  html[data-site-theme="light"] .mobile-drawer-actions a.is-primary {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .mobile-drawer-actions a.is-primary {
     background: #c9a24a !important;
     color: #1a1206 !important;
   }
 }
 
 /* O banner de canal permanece uma peça escura: a arte tem fundo preto. */
-html[data-site-theme="light"] .channel-split-banner,
-html[data-site-theme="light"] .channel-split-banner.bg-ink {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .channel-split-banner,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .channel-split-banner.bg-ink {
   background: #070707 !important;
   background-color: #070707 !important;
   color: #f4f0e8 !important;
 }
 
-html[data-site-theme="light"] .channel-split-media {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .channel-split-media {
   background: #070707 !important;
 }
 
-html[data-site-theme="light"] .channel-split-copy {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .channel-split-copy {
   background: #07110d !important;
   background-image: none !important;
   color: #f7f4ec !important;
 }
 
-html[data-site-theme="light"] .channel-split-banner h3,
-html[data-site-theme="light"] .channel-split-banner .font-serif,
-html[data-site-theme="light"] .channel-split-copy p,
-html[data-site-theme="light"] .channel-split-subtitle {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .channel-split-banner h3,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .channel-split-banner .font-serif,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .channel-split-copy p,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .channel-split-subtitle {
   color: #f7f4ec !important;
 }
 
-html[data-site-theme="light"] .channel-split-banner .text-gold,
-html[data-site-theme="light"] .channel-split-banner [class*="text-gold"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .channel-split-banner .text-gold,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .channel-split-banner [class*="text-gold"] {
   color: #e6c98a !important;
 }
 
-html[data-site-theme="light"] .channel-split-cta[class*="bg-rise"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .channel-split-cta[class*="bg-rise"] {
   background: #0f8f56 !important;
   color: #f7f4ec !important;
   border-color: #0f8f56 !important;
 }
 
-html[data-site-theme="light"] .channel-split-cta[class*="bg-gold"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .channel-split-cta[class*="bg-gold"] {
   background: #c9a24a !important;
   color: #1a1206 !important;
   border-color: #c9a24a !important;
 }
 
 /* Select no tema claro: cards sólidos, números inteiros, camadas legíveis. */
-html[data-site-theme="light"] .select-compare-card.is-elite {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-compare-card.is-elite {
   background: #ffffff !important;
   background-image: none !important;
   border-color: #111111 !important;
   color: #111111 !important;
 }
 
-html[data-site-theme="light"] .select-compare-card.is-elite h3,
-html[data-site-theme="light"] .select-compare-card.is-elite p,
-html[data-site-theme="light"] .select-compare-card.is-elite .select-step-pill,
-html[data-site-theme="light"] .select-compare-card.is-elite [class*="text-sky"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-compare-card.is-elite h3,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-compare-card.is-elite p,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-compare-card.is-elite .select-step-pill,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-compare-card.is-elite [class*="text-sky"] {
   color: #111111 !important;
 }
 
-html[data-site-theme="light"] .select-compare-card.is-select {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-compare-card.is-select {
   background: #fffdf8 !important;
   background-image: none !important;
   border-color: #b8892d !important;
   color: #16130f !important;
 }
 
-html[data-site-theme="light"] .select-compare-card.is-select h3,
-html[data-site-theme="light"] .select-compare-card.is-select p,
-html[data-site-theme="light"] .select-compare-card.is-select .select-step-pill {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-compare-card.is-select h3,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-compare-card.is-select p,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-compare-card.is-select .select-step-pill {
   color: #16130f !important;
 }
 
-html[data-site-theme="light"] .select-compare-card.is-select .text-gold,
-html[data-site-theme="light"] .select-compare-card.is-select [class*="text-gold"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-compare-card.is-select .text-gold,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-compare-card.is-select [class*="text-gold"] {
   color: #111111 !important;
 }
 
-html[data-site-theme="light"] .select-layer-card {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-layer-card {
   background-image: none !important;
   color: #16130f !important;
   box-shadow: 0 12px 28px rgba(22, 19, 15, 0.08) !important;
 }
 
-html[data-site-theme="light"] .select-layer-card:nth-child(1) {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-layer-card:nth-child(1) {
   background: linear-gradient(180deg, #d7efe4, #f4fbf7) !important;
   border-color: #1d7a4a !important;
 }
 
-html[data-site-theme="light"] .select-layer-card:nth-child(2) {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-layer-card:nth-child(2) {
   background: linear-gradient(180deg, #d5e7f4, #f4f8fb) !important;
   border-color: #1d5f86 !important;
 }
 
-html[data-site-theme="light"] .select-layer-card:nth-child(3) {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-layer-card:nth-child(3) {
   background: linear-gradient(180deg, #f3e6c8, #fffaf0) !important;
   border-color: #a6842e !important;
 }
 
-html[data-site-theme="light"] .select-layer-card:nth-child(4) {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-layer-card:nth-child(4) {
   background: linear-gradient(180deg, #f3ddd2, #fff7f3) !important;
   border-color: #a85a32 !important;
 }
 
-html[data-site-theme="light"] .select-layer-card h3,
-html[data-site-theme="light"] .select-layer-card p,
-html[data-site-theme="light"] .select-layer-chip {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-layer-card h3,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-layer-card p,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-layer-chip {
   color: #16130f !important;
 }
 
-html[data-site-theme="light"] .select-layer-card .text-gold,
-html[data-site-theme="light"] .select-layer-card [class*="text-gold"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-layer-card .text-gold,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-layer-card [class*="text-gold"] {
   color: #111111 !important;
 }
 
-html[data-site-theme="light"] .select-layer-chip {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-layer-chip {
   background: #ffffff !important;
   border-color: rgba(22, 19, 15, 0.18) !important;
 }
 
-html[data-site-theme="light"] .select-sim-panel,
-html[data-site-theme="light"] .select-sim-readout,
-html[data-site-theme="light"] .select-sim-stat {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-sim-panel,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-sim-readout,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-sim-stat {
   background: #ffffff !important;
   background-image: none !important;
   border-color: #cfc4b2 !important;
   color: #16130f !important;
 }
 
-html[data-site-theme="light"] .select-sim-panel p,
-html[data-site-theme="light"] .select-sim-panel span,
-html[data-site-theme="light"] .select-sim-readout p,
-html[data-site-theme="light"] .select-sim-readout span,
-html[data-site-theme="light"] .select-result-figure {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-sim-panel p,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-sim-panel span,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-sim-readout p,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-sim-readout span,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-result-figure {
   color: #16130f !important;
 }
 
-html[data-site-theme="light"] .select-sim-panel .text-gold,
-html[data-site-theme="light"] .select-sim-panel [class*="text-gold"],
-html[data-site-theme="light"] .select-sim-readout .text-gold,
-html[data-site-theme="light"] .select-sim-readout [class*="text-gold"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-sim-panel .text-gold,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-sim-panel [class*="text-gold"],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-sim-readout .text-gold,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-sim-readout [class*="text-gold"] {
   color: #111111 !important;
 }
 
-html[data-site-theme="light"] .select-sim-panel input,
-html[data-site-theme="light"] .select-sim-panel button {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-sim-panel input,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-sim-panel button {
   background: #fffdf8 !important;
   color: #16130f !important;
   border-color: #c9b89a !important;
 }
 
-html[data-site-theme="light"] .select-sim-panel button[class*="bg-gold"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-sim-panel button[class*="bg-gold"] {
   background: #c9a24a !important;
   color: #1a1206 !important;
   border-color: #c9a24a !important;
 }
 
 /* Relatório Elite no tema claro: card branco, texto preto. */
-html[data-site-theme="light"] article.elite-operation-card {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] article.elite-operation-card {
   background: #ffffff !important;
   background-image: none !important;
   border: 1px solid #cfcfcf !important;
@@ -824,35 +824,35 @@ html[data-site-theme="light"] article.elite-operation-card {
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06) !important;
 }
 
-html[data-site-theme="light"] .elite-operation-card h3,
-html[data-site-theme="light"] .elite-operation-card p,
-html[data-site-theme="light"] .elite-operation-card span,
-html[data-site-theme="light"] .elite-operation-card a,
-html[data-site-theme="light"] .elite-operation-card .text-gold,
-html[data-site-theme="light"] .elite-operation-card [class*="text-gold"],
-html[data-site-theme="light"] .elite-operation-card .elite-info-row > span:first-child {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-operation-card h3,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-operation-card p,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-operation-card span,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-operation-card a,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-operation-card .text-gold,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-operation-card [class*="text-gold"],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-operation-card .elite-info-row > span:first-child {
   color: #111111 !important;
 }
 
-html[data-site-theme="light"] .elite-operation-card .text-rise,
-html[data-site-theme="light"] .elite-operation-card [class*="text-rise"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-operation-card .text-rise,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-operation-card [class*="text-rise"] {
   color: #3dce8a !important;
 }
 
-html[data-site-theme="light"] .elite-operation-card .text-fall,
-html[data-site-theme="light"] .elite-operation-card [class*="text-fall"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-operation-card .text-fall,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-operation-card [class*="text-fall"] {
   color: #ff8d7a !important;
 }
 
-html[data-site-theme="light"] .elite-operation-card .elite-level-box,
-html[data-site-theme="light"] .elite-operation-card [class*="bg-black"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-operation-card .elite-level-box,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-operation-card [class*="bg-black"] {
   background: #f6f6f6 !important;
   background-image: none !important;
   border-color: #d0d0d0 !important;
 }
 
 /* Preserve the artwork transparency on the light theme. */
-html[data-site-theme="light"] .education-levels-visual {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .education-levels-visual {
   background: transparent !important;
   border: 0 !important;
   min-height: 0 !important;
@@ -864,14 +864,14 @@ html[data-site-theme="light"] .education-levels-visual {
   box-shadow: none !important;
 }
 
-html[data-site-theme="light"] .education-levels-visual::before,
-html[data-site-theme="light"] .education-levels-glow,
-html[data-site-theme="light"] .education-levels-floor {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .education-levels-visual::before,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .education-levels-glow,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .education-levels-floor {
   display: none !important;
 }
 
-html[data-site-theme="light"] .education-levels-image,
-html[data-site-theme="light"] .education-levels-image-portrait {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .education-levels-image,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .education-levels-image-portrait {
   mix-blend-mode: normal !important;
   filter: none !important;
   -webkit-mask-image: none !important;
@@ -884,227 +884,227 @@ html[data-site-theme="light"] .education-levels-image-portrait {
   background: transparent !important;
 }
 
-html[data-site-theme="light"] .education-matrix {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .education-matrix {
   background: #ffffff !important;
   background-image: none !important;
   border-color: #111111 !important;
 }
 
-html[data-site-theme="light"] .education-matrix h2,
-html[data-site-theme="light"] .education-matrix p,
-html[data-site-theme="light"] .education-matrix span,
-html[data-site-theme="light"] .education-matrix .text-gold,
-html[data-site-theme="light"] .education-matrix [class*="text-gold"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .education-matrix h2,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .education-matrix p,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .education-matrix span,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .education-matrix .text-gold,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .education-matrix [class*="text-gold"] {
   color: #111111 !important;
 }
 
-html[data-site-theme="light"] .formation-pricing {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .formation-pricing {
   background: #fffdf8 !important;
   background-image: none !important;
   border-color: #c9b89a !important;
   box-shadow: 0 12px 32px rgba(22, 19, 15, 0.06) !important;
 }
 
-html[data-site-theme="light"] .formation-pricing h2,
-html[data-site-theme="light"] .formation-pricing h3,
-html[data-site-theme="light"] .formation-pricing p,
-html[data-site-theme="light"] .formation-pricing li,
-html[data-site-theme="light"] .formation-pricing span {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .formation-pricing h2,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .formation-pricing h3,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .formation-pricing p,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .formation-pricing li,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .formation-pricing span {
   color: #1c1915 !important;
 }
 
-html[data-site-theme="light"] .formation-pricing .text-gold,
-html[data-site-theme="light"] .formation-pricing [class*="text-gold"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .formation-pricing .text-gold,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .formation-pricing [class*="text-gold"] {
   color: #111111 !important;
 }
 
-html[data-site-theme="light"] .formation-pricing article,
-html[data-site-theme="light"] .formation-level-card,
-html[data-site-theme="light"] .formation-complete,
-html[data-site-theme="light"] .formation-complete-price {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .formation-pricing article,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .formation-level-card,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .formation-complete,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .formation-complete-price {
   background: #ffffff !important;
   background-image: none !important;
   border-color: #d8d0c4 !important;
   color: #16130f !important;
 }
 
-html[data-site-theme="light"] .formation-complete {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .formation-complete {
   border-color: #b8892d !important;
 }
 
-html[data-site-theme="light"] .formation-character {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .formation-character {
   background: #070707 !important;
 }
 
-html[data-site-theme="light"] .formation-character img {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .formation-character img {
   mix-blend-mode: normal !important;
   opacity: 1 !important;
   filter: none !important;
 }
 
-html[data-site-theme="light"] .formation-pricing .formation-pending {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .formation-pricing .formation-pending {
   background: #f3f3f3 !important;
   color: #111111 !important;
   border-color: #111111 !important;
 }
 
 /* Tema claro: tipo preto, sem marrom/dourado, e cards brancos no mobile. */
-html[data-site-theme="light"] body {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] body {
   font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
-html[data-site-theme="light"] h1,
-html[data-site-theme="light"] h2,
-html[data-site-theme="light"] h3,
-html[data-site-theme="light"] .font-serif {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] h1,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] h2,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] h3,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .font-serif {
   font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
   font-weight: 700;
   color: #111111 !important;
 }
 
-html[data-site-theme="light"] .market-explore-card,
-html[data-site-theme="light"] .institutional-footer {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .market-explore-card,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .institutional-footer {
   background: #ffffff !important;
   background-image: none !important;
   border-color: #111111 !important;
   color: #111111 !important;
 }
 
-html[data-site-theme="light"] .market-explore-card p,
-html[data-site-theme="light"] .market-explore-card span,
-html[data-site-theme="light"] .footer-heading,
-html[data-site-theme="light"] .footer-link {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .market-explore-card p,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .market-explore-card span,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .footer-heading,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .footer-link {
   color: #111111 !important;
   font-weight: 600;
 }
 
 @media (max-width: 768px) {
-  html[data-site-theme="light"] body,
-  html[data-site-theme="light"] main,
-  html[data-site-theme="light"] section,
-  html[data-site-theme="light"] .premium-stage,
-  html[data-site-theme="light"] .home-hero,
-  html[data-site-theme="light"] .education-hero,
-  html[data-site-theme="light"] .signals-hero,
-  html[data-site-theme="light"] .services-hero,
-  html[data-site-theme="light"] .about-hero,
-  html[data-site-theme="light"] .page-hero {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] body,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] main,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] section,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .premium-stage,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .home-hero,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .education-hero,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .signals-hero,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .services-hero,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .about-hero,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .page-hero {
     background: #f7f7f5 !important;
     background-image: none !important;
     color: #111111 !important;
   }
 
-  html[data-site-theme="light"] article,
-  html[data-site-theme="light"] .glass-panel,
-  html[data-site-theme="light"] .terminal-module,
-  html[data-site-theme="light"] .education-academic-card,
-  html[data-site-theme="light"] .education-matrix,
-  html[data-site-theme="light"] .level-card,
-  html[data-site-theme="light"] .service-channel-card,
-  html[data-site-theme="light"] .broker-card,
-  html[data-site-theme="light"] .stat-card,
-  html[data-site-theme="light"] .strategic-stat,
-  html[data-site-theme="light"] article.elite-operation-card,
-  html[data-site-theme="light"] .select-compare-card,
-  html[data-site-theme="light"] .select-layer-card,
-  html[data-site-theme="light"] .select-sim-panel,
-  html[data-site-theme="light"] .select-sim-readout,
-  html[data-site-theme="light"] .select-sim-stat,
-  html[data-site-theme="light"] .formation-pricing,
-  html[data-site-theme="light"] .formation-level-card,
-  html[data-site-theme="light"] .formation-complete,
-  html[data-site-theme="light"] .formation-complete-price,
-  html[data-site-theme="light"] .market-explore-card,
-  html[data-site-theme="light"] .institutional-footer,
-  html[data-site-theme="light"] article[class*="border"],
-  html[data-site-theme="light"] div[class*="border"][class*="bg-white"],
-  html[data-site-theme="light"] div[class*="border"][class*="bg-paper"],
-  html[data-site-theme="light"] div[class*="border"][class*="bg-ink"],
-  html[data-site-theme="light"] div[class*="border"][class*="bg-black"] {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] article,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .glass-panel,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .terminal-module,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .education-academic-card,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .education-matrix,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .level-card,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .service-channel-card,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .broker-card,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .stat-card,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .strategic-stat,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] article.elite-operation-card,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-compare-card,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-layer-card,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-sim-panel,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-sim-readout,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-sim-stat,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .formation-pricing,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .formation-level-card,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .formation-complete,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .formation-complete-price,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .market-explore-card,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .institutional-footer,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] article[class*="border"],
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] div[class*="border"][class*="bg-white"],
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] div[class*="border"][class*="bg-paper"],
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] div[class*="border"][class*="bg-ink"],
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] div[class*="border"][class*="bg-black"] {
     background: #ffffff !important;
     background-image: none !important;
     color: #111111 !important;
     border-color: #cfcfcf !important;
   }
 
-  html[data-site-theme="light"] h1,
-  html[data-site-theme="light"] h2,
-  html[data-site-theme="light"] h3,
-  html[data-site-theme="light"] p,
-  html[data-site-theme="light"] li,
-  html[data-site-theme="light"] a,
-  html[data-site-theme="light"] span,
-  html[data-site-theme="light"] .font-serif,
-  html[data-site-theme="light"] [class*="text-gold"],
-  html[data-site-theme="light"] [class*="text-paper"],
-  html[data-site-theme="light"] [class*="text-ink"] {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] h1,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] h2,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] h3,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] p,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] li,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] a,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] span,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .font-serif,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] [class*="text-gold"],
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] [class*="text-paper"],
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] [class*="text-ink"] {
     color: #111111 !important;
   }
 
-  html[data-site-theme="light"] .channel-split-banner,
-  html[data-site-theme="light"] .channel-split-banner.bg-ink,
-  html[data-site-theme="light"] .channel-split-media,
-  html[data-site-theme="light"] .channel-split-copy,
-  html[data-site-theme="light"] .education-levels-visual,
-  html[data-site-theme="light"] .formation-character,
-  html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]),
-  html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) section {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .channel-split-banner,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .channel-split-banner.bg-ink,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .channel-split-media,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .channel-split-copy,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .education-levels-visual,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .formation-character,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .language-gate:not([data-language-gate-screen]),
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) section {
     background: #070707 !important;
     background-image: none !important;
     color: #f7f4ec !important;
   }
 
-  html[data-site-theme="light"] .channel-split-banner h3,
-  html[data-site-theme="light"] .channel-split-banner p,
-  html[data-site-theme="light"] .channel-split-banner span,
-  html[data-site-theme="light"] .channel-split-subtitle,
-  html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) h1,
-  html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) h2,
-  html[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) p {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .channel-split-banner h3,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .channel-split-banner p,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .channel-split-banner span,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .channel-split-subtitle,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) h1,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) h2,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .language-gate:not([data-language-gate-screen]) p {
     color: #f7f4ec !important;
   }
 
-  html[data-site-theme="light"] .channel-split-cta[class*="bg-rise"] {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .channel-split-cta[class*="bg-rise"] {
     background: #0f8f56 !important;
     color: #ffffff !important;
   }
 }
 
-html[data-site-theme="light"] .desktop-language-trigger,
-html[data-site-theme="light"] .desktop-language-trigger span,
-html[data-site-theme="light"] .language-dropdown-option,
-html[data-site-theme="light"] .language-dropdown-option span,
-html[data-site-theme="light"] .language-option,
-html[data-site-theme="light"] .language-option span {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .desktop-language-trigger,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .desktop-language-trigger span,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .language-dropdown-option,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .language-dropdown-option span,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .language-option,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .language-option span {
   color: #111111 !important;
 }
 
-html[data-site-theme="light"] .language-dropdown-panel {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .language-dropdown-panel {
   background: #ffffff !important;
   color: #111111 !important;
 }
 
-html[data-site-theme="light"] .language-dropdown-option.is-active,
-html[data-site-theme="light"] .language-dropdown-option.is-active span,
-html[data-site-theme="light"] .language-option[aria-pressed="true"],
-html[data-site-theme="light"] .language-option[aria-pressed="true"] span {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .language-dropdown-option.is-active,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .language-dropdown-option.is-active span,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .language-option[aria-pressed="true"],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .language-option[aria-pressed="true"] span {
   background: #111111 !important;
   color: #ffffff !important;
 }
 
 /* Tema claro: tabela do histórico, cards de desempenho e gráfico com contraste. */
-.elite-trend-bar { fill: rgba(230, 201, 138, 0.92); }
-.elite-trend-pips { stroke: #3dce8a; fill: none; }
-.elite-trend-win { stroke: #c4b5fd; fill: none; }
-.elite-trend-swatch-bar { background: rgba(230, 201, 138, 0.92); }
-.elite-trend-swatch-pips { background: #3dce8a; }
-.elite-trend-swatch-win { background: repeating-linear-gradient(90deg, #c4b5fd 0 4px, transparent 4px 7px); }
+:where(:root:not(:has(.admin-shell))) .elite-trend-bar { fill: rgba(230, 201, 138, 0.92); }
+:where(:root:not(:has(.admin-shell))) .elite-trend-pips { stroke: #3dce8a; fill: none; }
+:where(:root:not(:has(.admin-shell))) .elite-trend-win { stroke: #c4b5fd; fill: none; }
+:where(:root:not(:has(.admin-shell))) .elite-trend-swatch-bar { background: rgba(230, 201, 138, 0.92); }
+:where(:root:not(:has(.admin-shell))) .elite-trend-swatch-pips { background: #3dce8a; }
+:where(:root:not(:has(.admin-shell))) .elite-trend-swatch-win { background: repeating-linear-gradient(90deg, #c4b5fd 0 4px, transparent 4px 7px); }
 
-html[data-site-theme="light"] .month-ops-box,
-html[data-site-theme="light"] .month-stat,
-html[data-site-theme="light"] .desk-stat-card,
-html[data-site-theme="light"] .elite-trend-chart,
-html[data-site-theme="light"] .elite-trend-plot {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .month-ops-box,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .month-stat,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .desk-stat-card,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-trend-chart,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-trend-plot {
   background: #ffffff !important;
   background-image: none !important;
   border-color: #111111 !important;
@@ -1112,153 +1112,153 @@ html[data-site-theme="light"] .elite-trend-plot {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06) !important;
 }
 
-html[data-site-theme="light"] .month-ops-box thead,
-html[data-site-theme="light"] .month-ops-box th {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .month-ops-box thead,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .month-ops-box th {
   background: #111111 !important;
   color: #ffffff !important;
   border-color: #111111 !important;
 }
 
-html[data-site-theme="light"] .month-ops-box td,
-html[data-site-theme="light"] .month-ops-box tbody {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .month-ops-box td,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .month-ops-box tbody {
   background: #ffffff !important;
   color: #111111 !important;
   border-color: #e4e4e4 !important;
 }
 
-html[data-site-theme="light"] .month-ops-box tbody tr:nth-child(even) td {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .month-ops-box tbody tr:nth-child(even) td {
   background: #f3f3f3 !important;
 }
 
-html[data-site-theme="light"] .month-stat p,
-html[data-site-theme="light"] .desk-stat-card p,
-html[data-site-theme="light"] .desk-stat-card dt,
-html[data-site-theme="light"] .desk-stat-card dd,
-html[data-site-theme="light"] .elite-trend-chart h3,
-html[data-site-theme="light"] .elite-trend-chart p,
-html[data-site-theme="light"] .elite-trend-chart span,
-html[data-site-theme="light"] .elite-trend-chart label,
-html[data-site-theme="light"] .elite-trend-chart strong,
-html[data-site-theme="light"] .elite-trend-chart select,
-html[data-site-theme="light"] .elite-trend-chart option {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .month-stat p,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .desk-stat-card p,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .desk-stat-card dt,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .desk-stat-card dd,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-trend-chart h3,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-trend-chart p,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-trend-chart span,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-trend-chart label,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-trend-chart strong,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-trend-chart select,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-trend-chart option {
   color: #111111 !important;
 }
 
-html[data-site-theme="light"] .month-ops-filters input,
-html[data-site-theme="light"] .month-ops-filters select,
-html[data-site-theme="light"] .month-ops-filters option,
-html[data-site-theme="light"] .elite-trend-chart select {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .month-ops-filters input,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .month-ops-filters select,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .month-ops-filters option,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-trend-chart select {
   background: #ffffff !important;
   color: #111111 !important;
   border-color: #111111 !important;
 }
 
-html[data-site-theme="light"] .month-ops-box .text-rise,
-html[data-site-theme="light"] .desk-stat-card .text-rise,
-html[data-site-theme="light"] .elite-trend-chart .text-rise {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .month-ops-box .text-rise,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .desk-stat-card .text-rise,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-trend-chart .text-rise {
   color: #0b7a48 !important;
 }
 
-html[data-site-theme="light"] .month-ops-box .text-fall,
-html[data-site-theme="light"] .desk-stat-card .text-fall,
-html[data-site-theme="light"] .elite-trend-chart .text-fall {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .month-ops-box .text-fall,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .desk-stat-card .text-fall,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-trend-chart .text-fall {
   color: #c2412d !important;
 }
 
-html[data-site-theme="light"] .elite-trend-bar { fill: #111111 !important; }
-html[data-site-theme="light"] .elite-trend-pips { stroke: #0b7a48 !important; }
-html[data-site-theme="light"] .elite-trend-win { stroke: #5b21b6 !important; }
-html[data-site-theme="light"] .elite-trend-swatch-bar { background: #111111 !important; }
-html[data-site-theme="light"] .elite-trend-swatch-pips { background: #0b7a48 !important; }
-html[data-site-theme="light"] .elite-trend-swatch-win { background: repeating-linear-gradient(90deg, #5b21b6 0 4px, transparent 4px 7px) !important; }
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-trend-bar { fill: #111111 !important; }
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-trend-pips { stroke: #0b7a48 !important; }
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-trend-win { stroke: #5b21b6 !important; }
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-trend-swatch-bar { background: #111111 !important; }
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-trend-swatch-pips { background: #0b7a48 !important; }
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .elite-trend-swatch-win { background: repeating-linear-gradient(90deg, #5b21b6 0 4px, transparent 4px 7px) !important; }
 
-html[data-site-theme="light"] .partners-ambition {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .partners-ambition {
   background: #ffffff !important;
   border: 1px solid #111111 !important;
   color: #111111 !important;
 }
 
-html[data-site-theme="light"] .partners-ambition svg {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .partners-ambition svg {
   color: #111111 !important;
 }
 /* Light-theme illustrations use their own surfaces and readable foregrounds. */
-html[data-site-theme="light"] .wa-phone-device {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .wa-phone-device {
   box-shadow: 0 18px 36px rgba(15, 23, 42, 0.22) !important;
 }
-html[data-site-theme="light"] .wa-phone-device :is(p, span, button) {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .wa-phone-device :is(p, span, button) {
   color: #f1f5f9 !important;
 }
-html[data-site-theme="light"] .wa-bubble {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .wa-bubble {
   background: #d9f4e7 !important;
   border: 1px solid #a8d9c2;
 }
-html[data-site-theme="light"] .wa-bubble-text p,
-html[data-site-theme="light"] .wa-bubble-meta {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .wa-bubble-text p,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .wa-bubble-meta {
   color: #12392c !important;
 }
-html[data-site-theme="light"] .wa-notif-toast {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .wa-notif-toast {
   background: #ffffff !important;
   border: 1px solid #cbd5d1 !important;
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12) !important;
 }
-html[data-site-theme="light"] .wa-phone-device .wa-notif-title,
-html[data-site-theme="light"] .wa-phone-device .wa-notif-body {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .wa-phone-device .wa-notif-title,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .wa-phone-device .wa-notif-body {
   color: #172b24 !important;
 }
-html[data-site-theme="light"] .wa-phone-device .wa-chart-sell,
-html[data-site-theme="light"] .wa-phone-device .wa-chart-sl {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .wa-phone-device .wa-chart-sell,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .wa-phone-device .wa-chart-sl {
   color: #ff9292 !important;
 }
-html[data-site-theme="light"] .wa-phone-device .wa-chart-tp {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .wa-phone-device .wa-chart-tp {
   color: #89d9ff !important;
 }
-html[data-site-theme="light"] .select-global-map {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-global-map {
   background: #f4f7f8 !important;
   border: 1px solid #d6dfe3 !important;
   box-shadow: 0 12px 32px rgba(15, 23, 42, 0.07) !important;
 }
-html[data-site-theme="light"] .select-global-map article {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-global-map article {
   background: #ffffff !important;
   border-color: #c5d2d9 !important;
   box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08) !important;
 }
-html[data-site-theme="light"] .select-global-map :is(h3, p, span) {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-global-map :is(h3, p, span) {
   color: #18394b !important;
 }
-html[data-site-theme="light"] .select-globe-svg {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-globe-svg {
   filter: drop-shadow(0 12px 16px rgba(15, 23, 42, 0.16)) !important;
 }
-html[data-site-theme="light"] .select-map-land-path {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-map-land-path {
   fill: #bd9851 !important;
   stroke: #80662f !important;
 }
-html[data-site-theme="light"] .select-map-scan {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-map-scan {
   display: none;
 }
-html[data-site-theme="light"] .select-cta-slab {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-cta-slab {
   background: linear-gradient(135deg, #ffffff, #f6f7f8) !important;
   border: 1px solid #d7dde1 !important;
   box-shadow: 0 12px 32px rgba(15, 23, 42, 0.07) !important;
 }
-html[data-site-theme="light"] .select-cta-slab::before,
-html[data-site-theme="light"] .select-cta-slab::after {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-cta-slab::before,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-cta-slab::after {
   display: none !important;
 }
-html[data-site-theme="light"] .select-cta-slab :is(h2, p) {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .select-cta-slab :is(h2, p) {
   color: #17202a !important;
 }
- .research-ichimoku-visual {
+ :where(:root:not(:has(.admin-shell))) .research-ichimoku-visual {
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
   isolation: isolate;
 }
-html[data-site-theme="light"] .research-ichimoku-visual {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .research-ichimoku-visual {
   background: transparent !important;
   box-shadow: none !important;
 }
-.research-ichimoku-visual img {
+:where(:root:not(:has(.admin-shell))) .research-ichimoku-visual img {
   aspect-ratio: 3 / 2;
   object-fit: contain;
   filter: none !important;
@@ -1267,7 +1267,7 @@ html[data-site-theme="light"] .research-ichimoku-visual {
   mask-image: radial-gradient(ellipse at center, #000 52%, rgba(0, 0, 0, 0.95) 65%, transparent 96%);
 }
 /* Careers: keep surfaces, form controls and action states legible in the light theme. */
-html[data-site-theme="light"] .careers-page {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .careers-page {
   --careers-paper: #faf8f5;
   --careers-ink: #1a1612;
   --careers-muted: #554b40;
@@ -1277,63 +1277,63 @@ html[data-site-theme="light"] .careers-page {
   background: var(--careers-paper) !important;
   color: var(--careers-ink) !important;
 }
-html[data-site-theme="light"] .careers-page section {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .careers-page section {
   background: transparent !important;
   color: var(--careers-ink) !important;
 }
-html[data-site-theme="light"] .careers-page > section:first-child {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .careers-page > section:first-child {
   background: linear-gradient(135deg, #faf8f5, #f0ece3) !important;
 }
-html[data-site-theme="light"] .careers-page :is(#oportunidades, #talentos, #candidatar) {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .careers-page :is(#oportunidades, #talentos, #candidatar) {
   scroll-margin-top: calc(var(--vi-site-chrome-height, 120px) + 1rem);
 }
-html[data-site-theme="light"] .careers-page :is(article, fieldset, div.border) {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .careers-page :is(article, fieldset, div.border) {
   background: #fff !important;
   border-color: var(--careers-line) !important;
   color: var(--careers-ink) !important;
 }
-html[data-site-theme="light"] .careers-page :is(h1, h2, h3, label, legend, li, dl, span) {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .careers-page :is(h1, h2, h3, label, legend, li, dl, span) {
   color: var(--careers-ink) !important;
 }
-html[data-site-theme="light"] .careers-page :is(p, [class*="text-white/"]) {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .careers-page :is(p, [class*="text-white/"]) {
   color: var(--careers-muted) !important;
 }
-html[data-site-theme="light"] .careers-page [class*="border-white"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .careers-page [class*="border-white"] {
   border-color: var(--careers-line) !important;
 }
-html[data-site-theme="light"] .careers-page [class~="text-[#3dce8a]"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .careers-page [class~="text-[#3dce8a]"] {
   color: var(--careers-green) !important;
 }
-html[data-site-theme="light"] .careers-page [class~="text-[#ff8d7a]"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .careers-page [class~="text-[#ff8d7a]"] {
   color: #9c271c !important;
 }
-html[data-site-theme="light"] .careers-page :is(a, button)[class~="bg-[#0f8f56]"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .careers-page :is(a, button)[class~="bg-[#0f8f56]"] {
   background: var(--careers-green) !important;
   color: #fff !important;
 }
-html[data-site-theme="light"] .careers-page :is(a, button)[class~="bg-[#0f8f56]"]:hover:not(:disabled) {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .careers-page :is(a, button)[class~="bg-[#0f8f56]"]:hover:not(:disabled) {
   background: #085436 !important;
 }
-html[data-site-theme="light"] .careers-page :is(a, button)[class~="border-[#0f8f56]"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .careers-page :is(a, button)[class~="border-[#0f8f56]"] {
   border-color: var(--careers-green) !important;
   color: var(--careers-green) !important;
 }
-html[data-site-theme="light"] .careers-page :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .careers-page :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) {
   background: #fff !important;
   color: var(--careers-ink) !important;
   border-color: var(--careers-control-line) !important;
 }
-html[data-site-theme="light"] .careers-page :is(input, textarea)::placeholder {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .careers-page :is(input, textarea)::placeholder {
   color: var(--careers-muted) !important;
   opacity: 1;
 }
-html[data-site-theme="light"] .careers-page input:is([type="checkbox"], [type="radio"]) {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .careers-page input:is([type="checkbox"], [type="radio"]) {
   accent-color: var(--careers-green);
 }
-html[data-site-theme="light"] .careers-page input[type="file"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .careers-page input[type="file"] {
   color: var(--careers-ink) !important;
 }
-html[data-site-theme="light"] .careers-page input[type="file"]::file-selector-button {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .careers-page input[type="file"]::file-selector-button {
   margin-inline-end: 0.5rem;
   padding: 0.45rem 0.65rem;
   border: 1px solid var(--careers-control-line);
@@ -1341,37 +1341,37 @@ html[data-site-theme="light"] .careers-page input[type="file"]::file-selector-bu
   color: var(--careers-ink);
   cursor: pointer;
 }
-html[data-site-theme="light"] .careers-page :is(a, button, input, textarea, select):focus-visible {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .careers-page :is(a, button, input, textarea, select):focus-visible {
   outline: 2px solid var(--careers-green);
   outline-offset: 2px;
 }
-html[data-site-theme="light"] .lobo-portal-banner {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .lobo-portal-banner {
   background: transparent !important;
 }
-html[data-site-theme="light"] .lobo-portal-banner a {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .lobo-portal-banner a {
   background: #050505 !important;
   color: #ffffff !important;
 }
-html[data-site-theme="light"] .private-faq {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .private-faq {
   background: #f6f3ee !important;
   color: #16130f !important;
   border-color: #e4ddd2 !important;
 }
-html[data-site-theme="light"] .private-faq :is(h2, h3, p, button, label, li, input) {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .private-faq :is(h2, h3, p, button, label, li, input) {
   color: #16130f !important;
   border-color: #d9d1c6 !important;
 }
-html[data-site-theme="light"] .private-faq .private-faq-accent,
-html[data-site-theme="light"] .private-faq svg {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .private-faq .private-faq-accent,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .private-faq svg {
   color: #0f8f56 !important;
   stroke: #0f8f56 !important;
 }
-html[data-site-theme="light"] .private-faq a[class*="bg-"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .private-faq a[class*="bg-"] {
   background: #0f8f56 !important;
   color: #ffffff !important;
 }
-.character-plate,
-.partners-visual-card {
+:where(:root:not(:has(.admin-shell))) .character-plate,
+:where(:root:not(:has(.admin-shell))) .partners-visual-card {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1379,8 +1379,8 @@ html[data-site-theme="light"] .private-faq a[class*="bg-"] {
   max-width: 100%;
   overflow: visible;
 }
-.character-plate img,
-.partners-visual-card img {
+:where(:root:not(:has(.admin-shell))) .character-plate img,
+:where(:root:not(:has(.admin-shell))) .partners-visual-card img {
   display: block;
   width: auto !important;
   max-width: 100% !important;
@@ -1390,49 +1390,49 @@ html[data-site-theme="light"] .private-faq a[class*="bg-"] {
   object-fit: contain !important;
   object-position: center center !important;
 }
-html[data-site-theme="light"] .character-plate,
-html[data-site-theme="light"] .partners-visual-card,
-html[data-site-theme="light"] .character-plate img,
-html[data-site-theme="light"] .partners-visual-card img {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .character-plate,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .partners-visual-card,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .character-plate img,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .partners-visual-card img {
   background: transparent !important;
   mix-blend-mode: normal !important;
   filter: none !important;
   box-shadow: none !important;
 }
-html[data-site-theme="light"] .lobo-portal-banner img {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .lobo-portal-banner img {
   background: transparent !important;
   mix-blend-mode: normal !important;
   filter: none !important;
   object-fit: contain !important;
 }
-html[data-site-theme="light"] .partners-page .partners-visual-card p {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .partners-page .partners-visual-card p {
   color: #0f8f56 !important;
 }
-html[data-site-theme="light"] .insights-portal .editorial-featured .bg-black,
-html[data-site-theme="light"] .insights-portal .vi-thumb-vertical--featured {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .insights-portal .editorial-featured .bg-black,
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .insights-portal .vi-thumb-vertical--featured {
   background: #111111 !important;
   min-height: 0 !important;
   max-height: 520px !important;
 }
-html[data-site-theme="light"] .insights-portal .editorial-featured img {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .insights-portal .editorial-featured img {
   object-fit: contain !important;
   object-position: center center !important;
   max-height: 480px !important;
   background: transparent !important;
 }
-html[data-site-theme="light"] .lobo-portal-banner :is(h2, p, span) {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .lobo-portal-banner :is(h2, p, span) {
   color: #ffffff !important;
 }
-html[data-site-theme="light"] .lobo-portal-banner .lobo-portal-kicker {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .lobo-portal-banner .lobo-portal-kicker {
   color: #3dce8a !important;
 }
-html[data-site-theme="light"] .lobo-portal-banner .lobo-portal-cta {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .lobo-portal-banner .lobo-portal-cta {
   background: #0f8f56 !important;
   color: #ffffff !important;
 }
 
 /* /canais-whatsapp has transparent character assets and supports both themes. */
-html[data-site-theme="light"] main.whatsapp-channels-landing {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] main.whatsapp-channels-landing {
   --wa-ink: #111111;
   --wa-muted: #212121;
   --journey-text: #111111;
@@ -1445,170 +1445,170 @@ html[data-site-theme="light"] main.whatsapp-channels-landing {
   color: var(--wa-ink) !important;
 }
 
-html[data-site-theme="light"] .whatsapp-channels-landing > div > section {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .whatsapp-channels-landing > div > section {
   background: transparent !important;
   color: var(--wa-ink) !important;
 }
 
-html[data-site-theme="light"] .whatsapp-channels-landing :is(h1, h2, p, .font-serif) {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .whatsapp-channels-landing :is(h1, h2, p, .font-serif) {
   color: var(--wa-ink) !important;
 }
 
-html[data-site-theme="light"] .whatsapp-channels-landing .whatsapp-landing-muted {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .whatsapp-channels-landing .whatsapp-landing-muted {
   color: var(--wa-muted) !important;
 }
 
-html[data-site-theme="light"] .whatsapp-channels-landing .whatsapp-landing-accent {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .whatsapp-channels-landing .whatsapp-landing-accent {
   color: var(--wa-ink) !important;
 }
 
-html[data-site-theme="light"] .whatsapp-channels-landing .whatsapp-landing-logo {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .whatsapp-channels-landing .whatsapp-landing-logo {
   background: #c6994a !important;
   color: #1a1612 !important;
 }
 
-html[data-site-theme="light"] .whatsapp-channels-landing :is(.language-gate-panel, .whatsapp-channel-card) {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .whatsapp-channels-landing :is(.language-gate-panel, .whatsapp-channel-card) {
   background: #ffffff !important;
   border-color: var(--wa-line) !important;
   box-shadow: 0 12px 32px rgba(26, 22, 18, 0.08) !important;
   color: var(--wa-ink) !important;
 }
 
-html[data-site-theme="light"] .whatsapp-channels-landing :is(.language-gate-option, .language-gate-compact-trigger, .whatsapp-landing-search) {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .whatsapp-channels-landing :is(.language-gate-option, .language-gate-compact-trigger, .whatsapp-landing-search) {
   background: #ffffff !important;
   border-color: var(--wa-control-line) !important;
   color: var(--wa-ink) !important;
 }
 
-html[data-site-theme="light"] .whatsapp-channels-landing :is(.language-gate-option, .language-gate-compact-trigger) span {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .whatsapp-channels-landing :is(.language-gate-option, .language-gate-compact-trigger) span {
   color: var(--wa-ink) !important;
 }
 
-html[data-site-theme="light"] .whatsapp-channels-landing :is(.language-gate-option, .language-gate-compact-trigger) .whatsapp-landing-code {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .whatsapp-channels-landing :is(.language-gate-option, .language-gate-compact-trigger) .whatsapp-landing-code {
   color: var(--wa-muted) !important;
 }
 
-html[data-site-theme="light"] .whatsapp-channels-landing .whatsapp-landing-chevron {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .whatsapp-channels-landing .whatsapp-landing-chevron {
   background: #f4eee4 !important;
   border-color: var(--wa-line) !important;
 }
 
-html[data-site-theme="light"] .whatsapp-channels-landing .whatsapp-landing-search::placeholder {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .whatsapp-channels-landing .whatsapp-landing-search::placeholder {
   color: #695d50 !important;
   opacity: 1;
 }
 
-html[data-site-theme="light"] .whatsapp-channels-landing :is(.language-gate-option:hover, .language-gate-compact-trigger:hover) {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .whatsapp-channels-landing :is(.language-gate-option:hover, .language-gate-compact-trigger:hover) {
   background: #f8f4ed !important;
   border-color: var(--wa-accent) !important;
 }
 
-html[data-site-theme="light"] .whatsapp-channels-landing .language-gate-option[aria-pressed="true"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .whatsapp-channels-landing .language-gate-option[aria-pressed="true"] {
   background: #f3e7d0 !important;
   border-color: var(--wa-accent) !important;
 }
 
-html[data-site-theme="light"] .whatsapp-channels-landing a.whatsapp-channel-card-cta[data-channel-level="formiga"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .whatsapp-channels-landing a.whatsapp-channel-card-cta[data-channel-level="formiga"] {
   background: #0b6841 !important;
   color: #ffffff !important;
 }
 
-html[data-site-theme="light"] .whatsapp-channels-landing a.whatsapp-channel-card-cta[data-channel-level="formiga"]:hover {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .whatsapp-channels-landing a.whatsapp-channel-card-cta[data-channel-level="formiga"]:hover {
   background: #085436 !important;
 }
 
-html[data-site-theme="light"] .whatsapp-channels-landing a.whatsapp-channel-card-cta[data-channel-level="lobo"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .whatsapp-channels-landing a.whatsapp-channel-card-cta[data-channel-level="lobo"] {
   background: #c6994a !important;
   color: #1a1612 !important;
 }
 
-html[data-site-theme="light"] .whatsapp-channels-landing a.whatsapp-channel-card-cta[data-channel-level="lobo"]:hover {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .whatsapp-channels-landing a.whatsapp-channel-card-cta[data-channel-level="lobo"]:hover {
   background: #b88b3e !important;
 }
 
-html[data-site-theme="light"] .whatsapp-channels-landing .whatsapp-channel-unavailable {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .whatsapp-channels-landing .whatsapp-channel-unavailable {
   background: #f6f1e7 !important;
   border-color: #dbc9a5 !important;
   color: var(--wa-muted) !important;
 }
 
-html[data-site-theme="light"] .whatsapp-channels-landing :is(button, input, a):focus-visible {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .whatsapp-channels-landing :is(button, input, a):focus-visible {
   outline: 2px solid var(--wa-focus);
   outline-offset: 2px;
 }
 
 /* Artwork is a self-contained editorial plate; preserve it in both themes. */
-.channel-split-media[data-banner-art="editorial"],
-html[data-site-theme="light"] .channel-split-media[data-banner-art="editorial"] {
+:where(:root:not(:has(.admin-shell))) .channel-split-media[data-banner-art="editorial"],
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .channel-split-media[data-banner-art="editorial"] {
   background: #f2f3f4 !important;
 }
 
 /* The support number is itself a link, separate from the large footer CTA. */
-.institutional-footer a.footer-support-contact {
+:where(:root:not(:has(.admin-shell))) .institutional-footer a.footer-support-contact {
   color: #8fc7ff !important;
   text-decoration: underline;
   text-underline-offset: .16em;
 }
-html[data-site-theme="light"] .institutional-footer a.footer-support-contact {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .institutional-footer a.footer-support-contact {
   color: #0657a7 !important;
 }
-.institutional-footer a.footer-support-contact:focus-visible {
+:where(:root:not(:has(.admin-shell))) .institutional-footer a.footer-support-contact:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
 
 /* Brand artwork chooses its edition from the actual site theme, including manual overrides. */
-html[data-site-theme="dark"] img[data-editorial-variant="light"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="dark"] img[data-editorial-variant="light"] {
   visibility: hidden;
 }
 
-html[data-site-theme="dark"] .channel-split-media[data-banner-art="editorial"],
-html[data-site-theme="dark"] [data-market-mascot],
-html[data-site-theme="dark"] .formation-character,
-html[data-site-theme="dark"] .formation-character img[data-editorial-variant] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="dark"] .channel-split-media[data-banner-art="editorial"],
+html:where(:not(:has(.admin-shell)))[data-site-theme="dark"] [data-market-mascot],
+html:where(:not(:has(.admin-shell)))[data-site-theme="dark"] .formation-character,
+html:where(:not(:has(.admin-shell)))[data-site-theme="dark"] .formation-character img[data-editorial-variant] {
   background: transparent !important;
   box-shadow: none;
 }
 
-html[data-site-theme="dark"] .market-editorial-art {
+html:where(:not(:has(.admin-shell)))[data-site-theme="dark"] .market-editorial-art {
   background: transparent !important;
   border-color: transparent;
   box-shadow: none;
 }
 
-html[data-site-theme="dark"] .partners-visual-card img[data-editorial-variant],
-html[data-site-theme="dark"] .education-levels-visual img[data-editorial-variant] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="dark"] .partners-visual-card img[data-editorial-variant],
+html:where(:not(:has(.admin-shell)))[data-site-theme="dark"] .education-levels-visual img[data-editorial-variant] {
   background: transparent !important;
   mix-blend-mode: normal !important;
 }
 
-html[data-site-theme="dark"] .education-levels-visual img[data-editorial-variant="dark"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="dark"] .education-levels-visual img[data-editorial-variant="dark"] {
   mask-image: none !important;
   -webkit-mask-image: none !important;
 }
 
 /* On the light entry and Research screens, neutralize decorative market-rise
  * glows without changing quote colors, chart legends, or channel actions. */
-html[data-site-theme="light"] :is(.home-hero, .signals-hero) > .rounded-full[class*="bg-rise"] {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] :is(.home-hero, .signals-hero) > .rounded-full[class*="bg-rise"] {
   display: none !important;
 }
 
-html[data-site-theme="light"] :is(.home-hero, .signals-hero)::after {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] :is(.home-hero, .signals-hero)::after {
   background: none !important;
 }
 
-html[data-site-theme="light"] .signals-hero .signal-terminal-wrap {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .signals-hero .signal-terminal-wrap {
   box-shadow: 0 14px 34px rgba(22, 19, 15, 0.08) !important;
 }
 
-html[data-site-theme="light"] .signals-hero .operational-chip {
+html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .signals-hero .operational-chip {
   border-inline-start-color: #c8bba6 !important;
 }
 
 /* Desktop dark surfaces use the same neutral black as the institutional footer.
  * Route-specific charts and annotation colors keep their own semantic palette. */
 @media (min-width: 769px) {
-  html[data-site-theme="dark"] {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="dark"] {
     --vi-desktop-dark-shell: #050505;
     --vi-night-background: var(--vi-desktop-dark-shell);
     --vi-night-panel: #161616;
@@ -1619,24 +1619,23 @@ html[data-site-theme="light"] .signals-hero .operational-chip {
     background-color: var(--vi-desktop-dark-shell);
   }
 
-  html[data-site-theme="dark"] body,
-  html[data-site-theme="dark"] :is(.language-gate-loading, main[data-language-gate-screen], .whatsapp-channels-landing) {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="dark"] body,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="dark"] :is(.language-gate-loading, main[data-language-gate-screen], .whatsapp-channels-landing) {
     background: var(--vi-desktop-dark-shell) !important;
   }
 
   /* The shared MarketPage component uses page-hero without premium-stage. */
-  html[data-site-theme="dark"] main:has(> section.page-hero) {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="dark"] main:has(> section.page-hero) {
     background-color: var(--vi-desktop-dark-shell) !important;
   }
 
-  html[data-site-theme="dark"] main > section.page-hero,
-  html[data-site-theme="dark"] main > :is(.home-hero, .signals-hero, .education-hero, .services-hero, .about-hero, .select-hero, .private-hero).premium-stage {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="dark"] main > section.page-hero,
+  html:where(:not(:has(.admin-shell)))[data-site-theme="dark"] main > :is(.home-hero, .signals-hero, .education-hero, .services-hero, .about-hero, .select-hero, .private-hero).premium-stage {
     background-color: var(--vi-desktop-dark-shell) !important;
     background-image: radial-gradient(ellipse at 50% 0%, #121212, var(--vi-desktop-dark-shell) 72%) !important;
   }
 
-  html[data-site-theme="dark"] main > :is(.home-hero, .signals-hero, .education-hero, .services-hero, .about-hero, .select-hero, .private-hero, .page-hero)::after,
-  html[data-site-theme="dark"] :is(.language-gate-glow, .services-hero-glow, .services-hero-floor, .education-levels-glow, .education-levels-floor) {
+  html:where(:not(:has(.admin-shell)))[data-site-theme="dark"] main > :is(.home-hero, .signals-hero, .education-hero, .services-hero, .about-hero, .select-hero, .private-hero, .page-hero)::after, html:where(:not(:has(.admin-shell)))[data-site-theme="dark"] :is(.language-gate-glow, .services-hero-glow, .services-hero-floor, .education-levels-glow, .education-levels-floor) {
     background-image: none !important;
   }
 }

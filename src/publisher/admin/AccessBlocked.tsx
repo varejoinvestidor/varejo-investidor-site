@@ -13,7 +13,7 @@ export function AccessBlocked({
   directionOnly?: boolean;
 }) {
   return (
-    <div className="mx-auto max-w-xl rounded-xl border border-gold/30 bg-ink px-6 py-8">
+    <div className="mx-auto max-w-xl rounded-xl border border-gold/30 admin-panel px-6 py-8">
       <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold">Acesso bloqueado</p>
       <h2 className="mt-3 font-serif text-3xl text-paper">{area}</h2>
       <p className="mt-4 text-sm leading-7 text-paper/70">

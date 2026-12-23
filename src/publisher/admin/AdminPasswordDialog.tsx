@@ -34,7 +34,7 @@ export function AdminPasswordDialog({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
       <form
         onSubmit={(e) => void onSubmit(e)}
-        className="w-full max-w-md space-y-4 rounded-xl border border-line/20 bg-ink p-6 shadow-xl"
+        className="w-full max-w-md space-y-4 rounded-xl border border-line/20 admin-panel p-6 shadow-xl"
       >
         <h3 className="font-serif text-xl text-paper">{title}</h3>
         {description ? <p className="text-sm text-paper/60">{description}</p> : null}

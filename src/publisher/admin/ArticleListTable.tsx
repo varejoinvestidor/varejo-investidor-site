@@ -68,7 +68,30 @@ export function ArticleListTable({ items, isAdmin }: Props) {
 
   return (
     <>
-      <table className="w-full min-w-[720px] text-left text-sm">
+      <ul aria-label="Artigos" className="min-w-0 divide-y divide-line/15 lg:hidden">
+        {items.map((item) => (
+          <li key={item.id} className="min-w-0 space-y-3 p-3">
+            <Link href={`/admin/artigos/${item.id}`} className="block min-h-[44px] break-words font-semibold text-paper hover:underline">
+              {item.title}
+            </Link>
+            <dl className="grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
+              <div><dt className="text-paper/70">Status</dt><dd>{STATUS_LABELS[item.status as ArticleStatus]}</dd></div>
+              <div><dt className="text-paper/70">Idioma</dt><dd className="uppercase">{item.language}</dd></div>
+              <div><dt className="text-paper/70">Vídeo</dt><dd>{[item.has_video_horizontal && "16:9", item.has_video_vertical && "9:16"].filter(Boolean).join(" · ") || "Sem vídeo"}</dd></div>
+              <div><dt className="text-paper/70">Visualizações</dt><dd>{item.view_count.toLocaleString("pt-BR")}</dd></div>
+              <div className="min-w-0 break-words"><dt className="text-paper/70">Categoria</dt><dd>{item.category_name ?? "Não informada"}</dd></div>
+              <div className="min-w-0 break-words"><dt className="text-paper/70">Autor</dt><dd>{item.author_name ?? "Não informado"}</dd></div>
+              <div className="col-span-2"><dt className="text-paper/70">Atualizado</dt><dd>{new Date(item.updated_at).toLocaleString("pt-BR")}</dd></div>
+            </dl>
+            <div className="admin-article-mobile-actions flex flex-wrap items-center gap-3">
+              <CopyArticleLink item={item} />
+              {isAdmin ? <button type="button" onClick={() => requestDelete(item.id)} className="min-h-[44px] px-2 text-sm text-fall hover:underline">Excluir</button> : null}
+            </div>
+          </li>
+        ))}
+        {!items.length ? <li className="p-4 text-sm text-paper/70">Nenhum artigo encontrado.</li> : null}
+      </ul>
+      <table className="hidden w-full min-w-[720px] text-left text-sm lg:table">
         <thead className="border-b border-line/10 text-xs font-bold uppercase tracking-wider text-paper/60">
           <tr>
             <th className="px-4 py-3">Título</th>

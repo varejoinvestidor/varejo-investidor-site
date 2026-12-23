@@ -123,39 +123,30 @@ const detailColumnsLegacy = `${commonColumns}, content, references_text, sources
 const detailColumns = `${detailColumnsLegacy}, ${videoColumns}, banners`;
 const catalogOrder = "published_at";
 
-async function fetchPublishedArticles(language: string, limit: number, strict = false): Promise<PublicArticleSummary[]> {
-  const supabase = createPublisherPublicClient(strict ? { sourceRead: true } : undefined);
-  if (!supabase) {
-    if (strict) throw new Error("Publisher catalog source unavailable");
-    return [];
+async function fetchPublishedArticles(language: string): Promise<PublicArticleSummary[]> {
+  const supabase = createPublisherPublicClient({ sourceRead: true });
+  if (!supabase) throw new Error("Publisher catalog source unavailable");
+  const rows: ArticleRow[] = [];
+  const pageSize = 200;
+  const now = new Date().toISOString();
+  let legacy = false;
+  const read = (from: number) => (legacy
+    ? supabase.from("articles").select(listColumnsLegacy)
+    : supabase.from("articles").select(listColumns))
+    .eq("language", language).eq("status", "published").lte("published_at", now)
+    .order("published_at", { ascending: false }).order("id", { ascending: true })
+    .range(from, from + pageSize - 1);
+  for (let from = 0; ; from += pageSize) {
+    let { data, error } = await read(from);
+    if (from === 0 && error && /youtube_|video_primary|column/i.test(error.message)) {
+      legacy = true;
+      ({ data, error } = await read(from));
+    }
+    if (error || !data) throw new Error("Publisher catalog source unavailable");
+    rows.push(...(data as ArticleRow[]));
+    if (data.length < pageSize) break;
   }
-
-  const { data, error } = await supabase
-    .from("articles")
-    .select(listColumns)
-    .eq("language", language)
-    .eq("status", "published")
-    .lte("published_at", new Date().toISOString())
-    .order("published_at", { ascending: false })
-    .limit(limit);
-
-  if (error && /youtube_|video_primary|column/i.test(error.message)) {
-    const fallback = await supabase
-      .from("articles")
-      .select(listColumnsLegacy)
-      .eq("language", language)
-      .eq("status", "published")
-      .lte("published_at", new Date().toISOString())
-      .order("published_at", { ascending: false })
-      .limit(limit);
-    if (!fallback.error && fallback.data) return hydrateSummaries(fallback.data as ArticleRow[], strict ? supabase : undefined);
-  }
-
-  if (error || !data) {
-    if (strict) throw new Error("Publisher catalog source unavailable");
-    return [];
-  }
-  return hydrateSummaries(data as ArticleRow[], strict ? supabase : undefined);
+  return hydrateSummaries(rows, supabase);
 }
 type ArticleIndexEntry = Pick<ArticleRow, "slug" | "published_at" | "updated_at">;
 
@@ -207,16 +198,17 @@ const readPublisherArticleSearch = unstable_cache(async (language: string, compl
   }));
 }, ["publisher-public-search-index-v2"], { revalidate: 600, tags: [PUBLISHER_CATALOG_TAG] });
 
-export async function getPublisherArticleSearchIndex(language: string, complete = false) {
+export async function getPublisherArticleSearchIndex(language: string, complete = false, strict = false) {
   try {
     return await readPublisherArticleSearch(language, complete);
   } catch {
+    if (strict) throw new Error("Publisher search source unavailable");
     return [];
   }
 }
 
 const getCachedCatalog = unstable_cache(async (language: string) => {
-  const articles = await fetchPublishedArticles(language, 48, true);
+  const articles = await fetchPublishedArticles(language);
   const siteOrigin = new URL(absoluteSiteUrl("/")).origin;
   const storageOrigin = process.env.NEXT_PUBLIC_SUPABASE_URL
     ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).origin
@@ -228,7 +220,7 @@ const getCachedCatalog = unstable_cache(async (language: string) => {
       cover_image: publicCatalogImage(article.cover_image, siteOrigin, storageOrigin),
     })),
   };
-}, ["publisher-catalog-v4-reading-time"], { revalidate: PUBLISHER_CATALOG_TTL_SECONDS, tags: [PUBLISHER_CATALOG_TAG] });
+}, ["publisher-catalog-v5-full-language"], { revalidate: PUBLISHER_CATALOG_TTL_SECONDS, tags: [PUBLISHER_CATALOG_TAG] });
 
 type PublicCatalogResult =
   | { status: "current" | "snapshot"; capturedAt: string; articles: PublicArticleSummary[] }

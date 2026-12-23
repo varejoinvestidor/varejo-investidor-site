@@ -3,7 +3,7 @@
  * Loaded after globals.css and institutional.css to resolve conflicts and preserve content.
  */
 
-:root {
+:root:where(:not(:has(.admin-shell))) {
   --vi-mobile-gutter: clamp(1rem, 4.2vw, 1.35rem);
   --vi-type-display: clamp(1.875rem, 7.8vw, 2.375rem);
   --vi-type-section: clamp(1.4375rem, 5.8vw, 1.75rem);
@@ -15,69 +15,69 @@
 }
 
 @media (max-width: 1279px) {
-  html {
+  html:where(:not(:has(.admin-shell))) {
     overflow-x: clip;
   }
 
-  body {
+  :where(:root:not(:has(.admin-shell))) body {
     overflow-x: clip;
   }
 
-  main {
+  :where(:root:not(:has(.admin-shell))) main {
     overflow-x: clip;
     max-width: 100vw;
   }
 
-  section,
-  article,
-  .glass-panel,
-  .terminal-module,
-  .level-card,
-  .service-channel-card {
+  :where(:root:not(:has(.admin-shell))) section,
+  :where(:root:not(:has(.admin-shell))) article,
+  :where(:root:not(:has(.admin-shell))) .glass-panel,
+  :where(:root:not(:has(.admin-shell))) .terminal-module,
+  :where(:root:not(:has(.admin-shell))) .level-card,
+  :where(:root:not(:has(.admin-shell))) .service-channel-card {
     max-width: 100%;
   }
 
-  .hero-headline,
-  .home-hero h1,
-  main > section:first-of-type h1 {
+  :where(:root:not(:has(.admin-shell))) .hero-headline,
+  :where(:root:not(:has(.admin-shell))) .home-hero h1,
+  :where(:root:not(:has(.admin-shell))) main > section:first-of-type h1 {
     font-size: var(--vi-type-display) !important;
     line-height: 1.05 !important;
     letter-spacing: -0.03em !important;
     text-wrap: balance;
   }
 
-  h2,
-  .font-serif.text-4xl,
-  .font-serif.text-5xl,
-  .font-serif.text-6xl {
+  :where(:root:not(:has(.admin-shell))) h2,
+  :where(:root:not(:has(.admin-shell))) .font-serif.text-4xl,
+  :where(:root:not(:has(.admin-shell))) .font-serif.text-5xl,
+  :where(:root:not(:has(.admin-shell))) .font-serif.text-6xl {
     font-size: var(--vi-type-section) !important;
     line-height: 1.08 !important;
     text-wrap: balance;
   }
 
-  .home-hero p,
-  .signals-hero p,
-  .education-hero p,
-  .page-hero p,
-  section p.text-lg,
-  section p.text-xl {
+  :where(:root:not(:has(.admin-shell))) .home-hero p,
+  :where(:root:not(:has(.admin-shell))) .signals-hero p,
+  :where(:root:not(:has(.admin-shell))) .education-hero p,
+  :where(:root:not(:has(.admin-shell))) .page-hero p,
+  :where(:root:not(:has(.admin-shell))) section p.text-lg,
+  :where(:root:not(:has(.admin-shell))) section p.text-xl {
     font-size: var(--vi-type-subtitle) !important;
     line-height: 1.55 !important;
     max-width: 38rem;
   }
 
-  p,
-  li {
+  :where(:root:not(:has(.admin-shell))) p,
+  :where(:root:not(:has(.admin-shell))) li {
     font-size: var(--vi-type-body);
     line-height: 1.58;
   }
 
-  .text-\[10px\],
-  .text-xs {
+  :where(:root:not(:has(.admin-shell))) .text-\[10px\],
+  :where(:root:not(:has(.admin-shell))) .text-xs {
     font-size: var(--vi-type-caption) !important;
   }
 
-  .home-hero {
+  :where(:root:not(:has(.admin-shell))) .home-hero {
     min-height: auto !important;
     padding-top: 1.35rem !important;
     padding-bottom: 2.75rem !important;
@@ -85,164 +85,164 @@
     padding-right: var(--vi-mobile-gutter) !important;
   }
 
-  .signals-hero,
-  .education-hero,
-  .services-hero,
-  .about-hero,
-  .premium-stage:not(.home-hero) {
+  :where(:root:not(:has(.admin-shell))) .signals-hero,
+  :where(:root:not(:has(.admin-shell))) .education-hero,
+  :where(:root:not(:has(.admin-shell))) .services-hero,
+  :where(:root:not(:has(.admin-shell))) .about-hero,
+  :where(:root:not(:has(.admin-shell))) .premium-stage:not(.home-hero) {
     min-height: auto !important;
     padding-top: 1.5rem !important;
     padding-bottom: 2.5rem !important;
   }
 
-  main > section:first-of-type {
+  :where(:root:not(:has(.admin-shell))) main > section:first-of-type {
     scroll-margin-top: calc(var(--vi-site-chrome-height) + 12px);
   }
 
-  main,
-  .main-content,
-  .page-content {
+  :where(:root:not(:has(.admin-shell))) main,
+  :where(:root:not(:has(.admin-shell))) .main-content,
+  :where(:root:not(:has(.admin-shell))) .page-content {
     padding-top: 0 !important;
   }
 
-  .hero-image-wrapper {
+  :where(:root:not(:has(.admin-shell))) .hero-image-wrapper {
     min-height: 14.5rem !important;
     max-width: min(100%, 22.5rem) !important;
   }
 
-  .hero-mascot-image,
-  .hero-main-image {
+  :where(:root:not(:has(.admin-shell))) .hero-mascot-image,
+  :where(:root:not(:has(.admin-shell))) .hero-main-image {
     max-height: min(22.5rem, 72vw) !important;
   }
 
-  .premium-button-gold,
-  .premium-button-ghost,
-  .broker-action,
-  .service-channel-cta,
-  .level-card .learn-more,
-  .mobile-drawer-actions a {
+  :where(:root:not(:has(.admin-shell))) .premium-button-gold,
+  :where(:root:not(:has(.admin-shell))) .premium-button-ghost,
+  :where(:root:not(:has(.admin-shell))) .broker-action,
+  :where(:root:not(:has(.admin-shell))) .service-channel-cta,
+  :where(:root:not(:has(.admin-shell))) .level-card .learn-more,
+  :where(:root:not(:has(.admin-shell))) .mobile-drawer-actions a {
     min-height: var(--vi-touch-min) !important;
   }
 
-  .home-hero .flex.flex-col.gap-3.sm\:flex-row {
+  :where(:root:not(:has(.admin-shell))) .home-hero .flex.flex-col.gap-3.sm\:flex-row {
     width: 100%;
   }
 
-  .home-hero .flex.flex-col.gap-3.sm\:flex-row > a,
-  .home-hero .flex.flex-col.gap-3.sm\:flex-row > span {
+  :where(:root:not(:has(.admin-shell))) .home-hero .flex.flex-col.gap-3.sm\:flex-row > a,
+  :where(:root:not(:has(.admin-shell))) .home-hero .flex.flex-col.gap-3.sm\:flex-row > span {
     width: 100%;
     justify-content: center;
   }
 
-  .home-hero .hero-stats-grid {
+  :where(:root:not(:has(.admin-shell))) .home-hero .hero-stats-grid {
     gap: 0.65rem !important;
     width: 100%;
   }
 
-  .home-hero .hero-stat-card {
+  :where(:root:not(:has(.admin-shell))) .home-hero .hero-stat-card {
     min-height: 5rem;
     min-width: 0;
     overflow-wrap: anywhere;
   }
 
-  .home-hero .hero-stat-card p:last-child {
+  :where(:root:not(:has(.admin-shell))) .home-hero .hero-stat-card p:last-child {
     hyphens: auto;
     overflow-wrap: break-word;
   }
 
-  .level-card,
-  .terminal-module,
-  .service-channel-card,
-  .broker-card,
-  .education-academic-card {
+  :where(:root:not(:has(.admin-shell))) .level-card,
+  :where(:root:not(:has(.admin-shell))) .terminal-module,
+  :where(:root:not(:has(.admin-shell))) .service-channel-card,
+  :where(:root:not(:has(.admin-shell))) .broker-card,
+  :where(:root:not(:has(.admin-shell))) .education-academic-card {
     padding: 1.35rem !important;
   }
 
-  .signal-terminal-wrap,
-  .signal-terminal,
-  .signal-example-box,
-  .live-signal-card {
+  :where(:root:not(:has(.admin-shell))) .signal-terminal-wrap,
+  :where(:root:not(:has(.admin-shell))) .signal-terminal,
+  :where(:root:not(:has(.admin-shell))) .signal-example-box,
+  :where(:root:not(:has(.admin-shell))) .live-signal-card {
     display: block !important;
     max-width: 100%;
   }
 
-  .signals-hero .glass-panel,
-  .signals-hero .signal-terminal-wrap {
+  :where(:root:not(:has(.admin-shell))) .signals-hero .glass-panel,
+  :where(:root:not(:has(.admin-shell))) .signals-hero .signal-terminal-wrap {
     margin-top: 0.5rem;
   }
 
-  .overflow-x-auto,
-  .education-table,
-  .table-wrapper {
+  :where(:root:not(:has(.admin-shell))) .overflow-x-auto,
+  :where(:root:not(:has(.admin-shell))) .education-table,
+  :where(:root:not(:has(.admin-shell))) .table-wrapper {
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-x: contain;
   }
 
-  img,
-  video {
+  :where(:root:not(:has(.admin-shell))) img,
+  :where(:root:not(:has(.admin-shell))) video {
     max-width: 100%;
     height: auto;
   }
 
-  .broker-home-card {
+  :where(:root:not(:has(.admin-shell))) .broker-home-card {
     min-height: auto !important;
   }
 
-  .level-card h3 {
+  :where(:root:not(:has(.admin-shell))) .level-card h3 {
     font-size: var(--vi-type-section) !important;
     line-height: 1.08 !important;
   }
 
-  .home-stats .strategic-stat {
+  :where(:root:not(:has(.admin-shell))) .home-stats .strategic-stat {
     display: block !important;
   }
 
-  .whatsapp-print-card {
+  :where(:root:not(:has(.admin-shell))) .whatsapp-print-card {
     min-height: auto !important;
   }
 
-  .whatsapp-print-frame {
+  :where(:root:not(:has(.admin-shell))) .whatsapp-print-frame {
     height: min(420px, 72vw) !important;
     max-height: 26rem;
   }
 }
 
 @media (max-width: 767px) {
-  .home-hero .hero-stats-grid {
+  :where(:root:not(:has(.admin-shell))) .home-hero .hero-stats-grid {
     gap: 0.35rem 1.25rem !important;
     grid-template-columns: 1fr 1fr !important;
   }
 
-  main > section.home-hero.premium-stage {
+  :where(:root:not(:has(.admin-shell))) main > section.home-hero.premium-stage {
     padding-bottom: 0.75rem !important;
   }
 
-  main > section.home-flow-section:not(.premium-stage) {
+  :where(:root:not(:has(.admin-shell))) main > section.home-flow-section:not(.premium-stage) {
     padding-top: 0.85rem !important;
     padding-bottom: 2.5rem !important;
   }
 
-  main > section.home-channel-section:not(.premium-stage) {
+  :where(:root:not(:has(.admin-shell))) main > section.home-channel-section:not(.premium-stage) {
     padding-top: 0.85rem !important;
     padding-bottom: 1.25rem !important;
   }
 
-  .home-hero .hero-image-wrapper {
+  :where(:root:not(:has(.admin-shell))) .home-hero .hero-image-wrapper {
     min-height: 0 !important;
     max-height: none !important;
   }
 
-  .home-hero .hero-mascot-image,
-  .home-hero .hero-main-image {
+  :where(:root:not(:has(.admin-shell))) .home-hero .hero-mascot-image,
+  :where(:root:not(:has(.admin-shell))) .home-hero .hero-main-image {
     max-height: min(18rem, 78vw) !important;
   }
 
-  .home-flow-section {
+  :where(:root:not(:has(.admin-shell))) .home-flow-section {
     padding-top: 0.75rem !important;
     padding-bottom: 2.25rem !important;
   }
 
-  .home-hero .hero-stat-card {
+  :where(:root:not(:has(.admin-shell))) .home-hero .hero-stat-card {
     min-height: 5.25rem !important;
     height: auto !important;
     max-height: none !important;
@@ -250,30 +250,30 @@
     padding: 0.85rem 0.75rem !important;
   }
 
-  .home-hero .hero-stat-card p:first-child {
+  :where(:root:not(:has(.admin-shell))) .home-hero .hero-stat-card p:first-child {
     font-size: clamp(1.35rem, 5.4vw, 1.65rem) !important;
     line-height: 1.15 !important;
     letter-spacing: -0.035em;
     overflow: visible !important;
   }
 
-  .home-hero .hero-stat-card p:last-child {
+  :where(:root:not(:has(.admin-shell))) .home-hero .hero-stat-card p:last-child {
     margin-top: 0.35rem !important;
     font-size: 0.625rem !important;
     line-height: 1.35 !important;
     letter-spacing: 0.1em;
   }
 
-  .home-tier-cards {
+  :where(:root:not(:has(.admin-shell))) .home-tier-cards {
     grid-template-columns: 1fr !important;
     gap: 0 !important;
   }
 
-  .home-tier-card--primary {
+  :where(:root:not(:has(.admin-shell))) .home-tier-card--primary {
     margin-bottom: 0.35rem;
   }
 
-  .home-tier-card--item {
+  :where(:root:not(:has(.admin-shell))) .home-tier-card--item {
     display: flex;
     align-items: center;
     gap: 0.65rem;
@@ -284,7 +284,7 @@
     border-bottom: 1px solid rgba(198, 153, 74, 0.16) !important;
   }
 
-  .home-tier-card--item::before {
+  :where(:root:not(:has(.admin-shell))) .home-tier-card--item::before {
     content: "";
     flex-shrink: 0;
     width: 0.35rem;
@@ -293,218 +293,218 @@
     background: rgba(198, 153, 74, 0.85);
   }
 
-  .home-tier-card--item:last-child {
+  :where(:root:not(:has(.admin-shell))) .home-tier-card--item:last-child {
     border-bottom: none !important;
   }
 
-  .premium-stage,
-  .page-hero,
-  .private-hero,
-  .select-hero,
-  .about-hero,
-  .services-hero,
-  .education-hero,
-  .signals-hero,
-  section.relative.overflow-hidden.px-5 {
+  :where(:root:not(:has(.admin-shell))) .premium-stage,
+  :where(:root:not(:has(.admin-shell))) .page-hero,
+  :where(:root:not(:has(.admin-shell))) .private-hero,
+  :where(:root:not(:has(.admin-shell))) .select-hero,
+  :where(:root:not(:has(.admin-shell))) .about-hero,
+  :where(:root:not(:has(.admin-shell))) .services-hero,
+  :where(:root:not(:has(.admin-shell))) .education-hero,
+  :where(:root:not(:has(.admin-shell))) .signals-hero,
+  :where(:root:not(:has(.admin-shell))) section.relative.overflow-hidden.px-5 {
     padding-top: 1.35rem !important;
   }
 
-  .signals-hero .grid.lg\:grid-cols-\[0\.9fr_1\.1fr\] {
+  :where(:root:not(:has(.admin-shell))) .signals-hero .grid.lg\:grid-cols-\[0\.9fr_1\.1fr\] {
     display: flex !important;
     flex-direction: column !important;
     gap: 1.75rem !important;
   }
 
-  .signal-terminal {
+  :where(:root:not(:has(.admin-shell))) .signal-terminal {
     padding: 1rem !important;
     font-size: 0.82rem;
   }
 
-  .signal-terminal [class*="grid-cols-"] {
+  :where(:root:not(:has(.admin-shell))) .signal-terminal [class*="grid-cols-"] {
     grid-template-columns: minmax(5.25rem, 38%) minmax(0, 1fr) !important;
     gap: 0.35rem !important;
   }
 }
 
 @media (max-width: 430px) {
-  :root {
+  :root:where(:not(:has(.admin-shell))) {
     --vi-mobile-gutter: 1rem;
   }
 
-  .signal-terminal [class*="grid-cols-"] {
+  :where(:root:not(:has(.admin-shell))) .signal-terminal [class*="grid-cols-"] {
     grid-template-columns: 1fr !important;
   }
 }
 
-[dir="rtl"] .mobile-drawer-nav > a,
-[dir="rtl"] .mobile-drawer-group > button {
+:where(:root:not(:has(.admin-shell))) [dir="rtl"] .mobile-drawer-nav > a,
+:where(:root:not(:has(.admin-shell))) [dir="rtl"] .mobile-drawer-group > button {
   text-align: right;
 }
 
-[dir="rtl"] .premium-button-gold,
-[dir="rtl"] .premium-button-ghost {
+:where(:root:not(:has(.admin-shell))) [dir="rtl"] .premium-button-gold,
+:where(:root:not(:has(.admin-shell))) [dir="rtl"] .premium-button-ghost {
   letter-spacing: 0.06em;
 }
 
 @media (min-width: 768px) {
-  .home-tier-card--item::before {
+  :where(:root:not(:has(.admin-shell))) .home-tier-card--item::before {
     display: none;
   }
 
-  .home-tier-card--item {
+  :where(:root:not(:has(.admin-shell))) .home-tier-card--item {
     display: block;
   }
 }
 
-.language-gate-panel {
+:where(:root:not(:has(.admin-shell))) .language-gate-panel {
   max-width: 100%;
 }
 
-.language-gate-option {
+:where(:root:not(:has(.admin-shell))) .language-gate-option {
   min-height: var(--vi-touch-min);
 }
 
-.canais-whatsapp-page main,
-.language-gate {
+:where(:root:not(:has(.admin-shell))) .canais-whatsapp-page main,
+:where(:root:not(:has(.admin-shell))) .language-gate {
   padding-inline: var(--vi-mobile-gutter);
 }
 
 @media (max-width: 767px) {
   /* Fundo limpo — sem grade institucional no body */
-  body:has(.elite-report-page)::before,
-  body:has(.signals-page)::before,
-  body:has(.select-page)::before {
+  :where(:root:not(:has(.admin-shell))) body:has(.elite-report-page)::before,
+  :where(:root:not(:has(.admin-shell))) body:has(.signals-page)::before,
+  :where(:root:not(:has(.admin-shell))) body:has(.select-page)::before {
     opacity: 0 !important;
     background-image: none !important;
   }
 
-  body:has(.elite-report-page),
-  body:has(.signals-page),
-  body:has(.select-page) {
+  :where(:root:not(:has(.admin-shell))) body:has(.elite-report-page),
+  :where(:root:not(:has(.admin-shell))) body:has(.signals-page),
+  :where(:root:not(:has(.admin-shell))) body:has(.select-page) {
     background:
       radial-gradient(ellipse 120% 80% at 50% -20%, rgba(198, 153, 74, 0.06), transparent 55%),
       #000000 !important;
   }
 
-  .elite-report-page {
+  :where(:root:not(:has(.admin-shell))) .elite-report-page {
     overflow-x: clip;
     max-width: 100vw;
   }
 
-  .elite-report-page .page-hero {
+  :where(:root:not(:has(.admin-shell))) .elite-report-page .page-hero {
     padding-top: 5.5rem !important;
     padding-bottom: 2.5rem !important;
     padding-inline: var(--vi-mobile-gutter) !important;
   }
 
-  .elite-report-page .page-hero h1 {
+  :where(:root:not(:has(.admin-shell))) .elite-report-page .page-hero h1 {
     font-size: clamp(1.75rem, 8.5vw, 2.35rem) !important;
     line-height: 1.06 !important;
   }
 
-  .elite-report-page section {
+  :where(:root:not(:has(.admin-shell))) .elite-report-page section {
     padding-inline: var(--vi-mobile-gutter) !important;
   }
 
-  .elite-report-page .grid[class*="xl:grid-cols-2"] {
+  :where(:root:not(:has(.admin-shell))) .elite-report-page .grid[class*="xl:grid-cols-2"] {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 
-  .elite-report-page .grid.md\:grid-cols-3,
-  .elite-report-page .grid.sm\:grid-cols-2.lg\:grid-cols-3 {
+  :where(:root:not(:has(.admin-shell))) .elite-report-page .grid.md\:grid-cols-3,
+  :where(:root:not(:has(.admin-shell))) .elite-report-page .grid.sm\:grid-cols-2.lg\:grid-cols-3 {
     grid-template-columns: 1fr !important;
     gap: 1rem !important;
   }
 
-  .elite-report-page .grid.md\:grid-cols-5 {
+  :where(:root:not(:has(.admin-shell))) .elite-report-page .grid.md\:grid-cols-5 {
     grid-template-columns: 1fr 1fr !important;
     gap: 0.65rem !important;
   }
 
-  .elite-report-page table {
+  :where(:root:not(:has(.admin-shell))) .elite-report-page table {
     font-size: 0.8rem;
   }
 
-  .elite-report-page .min-w-\[660px\] {
+  :where(:root:not(:has(.admin-shell))) .elite-report-page .min-w-\[660px\] {
     min-width: 520px !important;
   }
 
-  .elite-report-page .premium-button-gold,
-  .elite-report-page a[class*="px-6"][class*="py-4"] {
+  :where(:root:not(:has(.admin-shell))) .elite-report-page .premium-button-gold,
+  :where(:root:not(:has(.admin-shell))) .elite-report-page a[class*="px-6"][class*="py-4"] {
     width: 100%;
     justify-content: center;
     min-height: var(--vi-touch-min);
   }
 
-  .elite-report-page .terminal-module {
+  :where(:root:not(:has(.admin-shell))) .elite-report-page .terminal-module {
     border-color: rgba(198, 153, 74, 0.12) !important;
     box-shadow: 0 16px 48px rgba(0, 0, 0, 0.32) !important;
     background: linear-gradient(165deg, rgba(255, 255, 255, 0.035), rgba(8, 8, 8, 0.96)) !important;
   }
 
-  .elite-report-page .terminal-grid,
-  .signals-page .terminal-grid,
-  .select-page .terminal-grid {
+  :where(:root:not(:has(.admin-shell))) .elite-report-page .terminal-grid,
+  :where(:root:not(:has(.admin-shell))) .signals-page .terminal-grid,
+  :where(:root:not(:has(.admin-shell))) .select-page .terminal-grid {
     display: none !important;
   }
 
-  .elite-report-page .elite-operation-card {
+  :where(:root:not(:has(.admin-shell))) .elite-report-page .elite-operation-card {
     border-radius: 10px !important;
     border-color: rgba(198, 153, 74, 0.2) !important;
     box-shadow: 0 20px 56px rgba(0, 0, 0, 0.4) !important;
   }
 
-  .elite-report-page .elite-info-row {
+  :where(:root:not(:has(.admin-shell))) .elite-report-page .elite-info-row {
     border-top-color: rgba(255, 255, 255, 0.03) !important;
     padding-block: 0.65rem !important;
   }
 
-  .elite-report-page .elite-live-panel {
+  :where(:root:not(:has(.admin-shell))) .elite-report-page .elite-live-panel {
     border-color: rgba(15, 143, 86, 0.14) !important;
     background: rgba(15, 143, 86, 0.04) !important;
   }
 
-  .elite-report-page .finance-particles {
+  :where(:root:not(:has(.admin-shell))) .elite-report-page .finance-particles {
     opacity: 0.35 !important;
   }
 
-  .elite-report-page .elite-monthly-card {
+  :where(:root:not(:has(.admin-shell))) .elite-report-page .elite-monthly-card {
     border-color: rgba(198, 153, 74, 0.14) !important;
   }
 
   /* Sinais — fluxo Elite × Select mais limpo */
-  .signals-page .signals-compare-card {
+  :where(:root:not(:has(.admin-shell))) .signals-page .signals-compare-card {
     padding: 1.35rem !important;
   }
 
-  .signals-page .signals-compare-step {
+  :where(:root:not(:has(.admin-shell))) .signals-page .signals-compare-step {
     padding: 0.85rem 0.25rem;
     text-align: center;
     border: none;
     background: transparent;
   }
 
-  .signals-page .signals-compare-step + .signals-compare-step {
+  :where(:root:not(:has(.admin-shell))) .signals-page .signals-compare-step + .signals-compare-step {
     border-top: 1px solid rgba(255, 255, 255, 0.05);
   }
 
-  .signals-page .signals-compare-arrow {
+  :where(:root:not(:has(.admin-shell))) .signals-page .signals-compare-arrow {
     display: block;
     margin-top: 0.35rem;
     font-size: 0.85rem;
     line-height: 1;
   }
 
-  .select-page .select-comparison-steps {
+  :where(:root:not(:has(.admin-shell))) .select-page .select-comparison-steps {
     grid-template-columns: 1fr !important;
   }
 
-  .select-page .select-step-pill {
+  :where(:root:not(:has(.admin-shell))) .select-page .select-step-pill {
     border-color: rgba(255, 255, 255, 0.06) !important;
     background: rgba(255, 255, 255, 0.03) !important;
   }
 
-  .select-page .select-step-pill p.mt-2 {
+  :where(:root:not(:has(.admin-shell))) .select-page .select-step-pill p.mt-2 {
     margin-top: 0.35rem !important;
   }
 }

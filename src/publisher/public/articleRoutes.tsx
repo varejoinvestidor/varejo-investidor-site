@@ -92,13 +92,13 @@ export async function PublisherArticlesHubPage({
   const surface = catalog.status === "current" && !isLimitedWebsiteLocale(language) ? await loadPortalSurface(language) : null;
   if (catalog.status !== "current") unstable_noStore();
   const limited = isLimitedWebsiteLocale(language);
-  const archive = catalog.status === "unavailable" || limited ? archivedSummaries(pageLocale) : [];
+  const archive = limited ? archivedSummaries(pageLocale) : [];
   const articles = limited
     ? prioritizeFixedLocalArticles(language, archive, catalog.articles)
-    : catalog.status === "unavailable" ? archive : catalog.articles;
-  const notice = catalog.status === "current" ? undefined
+    : catalog.articles;
+  const notice = catalog.status === "current" ? (limited ? { kind: "limited" as const } : undefined)
     : catalog.status === "snapshot" ? { kind: "snapshot" as const, capturedAt: catalog.capturedAt }
-    : articles.length ? undefined : { kind: "unavailable" as const };
+    : { kind: "unavailable" as const, archive: articles.length > 0 };
   const visibleVideos = surface?.videos ?? [];
   const jsonLd = publisherHubJsonLd(articles, language);
   const copy = getPublisherHubCopy(language);

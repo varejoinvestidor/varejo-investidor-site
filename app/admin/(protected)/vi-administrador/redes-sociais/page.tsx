@@ -5,7 +5,7 @@ const signed = new Intl.NumberFormat("pt-BR", { signDisplay: "exceptZero" });
 const percent = new Intl.NumberFormat("pt-BR", { style: "percent", signDisplay: "exceptZero", maximumFractionDigits: 1 });
 const languageOrder = new Intl.Collator("pt-BR");
 const link = "inline-flex min-h-[44px] items-center text-sm font-semibold text-gold underline underline-offset-2";
-const input = "min-h-[44px] w-full min-w-0 rounded-md border border-line/25 bg-ink px-3 text-sm text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold";
+const input = "min-h-[44px] w-full min-w-0 rounded-md border border-line/25 admin-control px-3 text-sm text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold";
 
 type Props = { searchParams?: Record<string, string | string[] | undefined> };
 const param = (value?: string | string[]) => typeof value === "string" ? value : "";

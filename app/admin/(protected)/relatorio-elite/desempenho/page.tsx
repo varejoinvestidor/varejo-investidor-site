@@ -31,12 +31,12 @@ export default async function AdminEliteDesempenhoPage({ searchParams }: { searc
         </div>
         <div className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-end">
           <label className="grid min-w-0 gap-2 text-sm font-semibold text-paper">Período
-            <select className="min-h-11 w-full min-w-0 rounded-lg border border-paper/20 bg-ink px-3 text-paper" name="period">
+            <select className="min-h-11 w-full min-w-0 rounded-lg border border-paper/20 admin-control px-3 text-paper" name="period">
               {["Semanal", "Mensal", "Trimestral", "Semestral", "Anual"].map(label => <option key={label} value={label.toLowerCase()}>{label}</option>)}
             </select>
           </label>
           <label className="grid min-w-0 gap-2 text-sm font-semibold text-paper">Data dentro do período
-            <input className="min-h-11 w-full min-w-0 rounded-lg border border-paper/20 bg-ink px-3 text-paper" type="date" name="date" required defaultValue={new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" })} />
+            <input className="min-h-11 w-full min-w-0 rounded-lg border border-paper/20 admin-control px-3 text-paper" type="date" name="date" required defaultValue={new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" })} />
           </label>
           <button className="min-h-11 rounded-lg bg-gold px-5 py-2 text-sm font-bold text-ink sm:col-span-2 lg:col-span-1" type="submit">Gerar artigo</button>
         </div>

@@ -432,9 +432,9 @@
     right: 1rem;
   }
 
-  main,
-  .main-content,
-  .page-content {
+  :where(:root:not(:has(.admin-shell))) main,
+  :where(:root:not(:has(.admin-shell))) .main-content,
+  :where(:root:not(:has(.admin-shell))) .page-content {
     padding-top: 0 !important;
   }
 }
