@@ -129,15 +129,17 @@ async function fetchPublishedArticles(language: string): Promise<PublicArticleSu
   const rows: ArticleRow[] = [];
   const pageSize = 200;
   const now = new Date().toISOString();
-  let columns = listColumns;
-  const read = (from: number) => supabase.from("articles").select(columns)
+  let legacy = false;
+  const read = (from: number) => (legacy
+    ? supabase.from("articles").select(listColumnsLegacy)
+    : supabase.from("articles").select(listColumns))
     .eq("language", language).eq("status", "published").lte("published_at", now)
     .order("published_at", { ascending: false }).order("id", { ascending: true })
     .range(from, from + pageSize - 1);
   for (let from = 0; ; from += pageSize) {
     let { data, error } = await read(from);
     if (from === 0 && error && /youtube_|video_primary|column/i.test(error.message)) {
-      columns = listColumnsLegacy;
+      legacy = true;
       ({ data, error } = await read(from));
     }
     if (error || !data) throw new Error("Publisher catalog source unavailable");
