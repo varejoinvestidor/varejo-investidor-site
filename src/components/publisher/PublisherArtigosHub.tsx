@@ -25,6 +25,7 @@ import type { PortalVideo } from "../../publisher/portal/playback";
 import type { PortalBanner } from "../../publisher/portal/queries";
 import { buildPortalFeed, PORTAL_FEED_PAGE_SIZE, type FeedPositions, type FeedPlaybackPolicy, DEFAULT_FEED_PLAYBACK_POLICY } from "../../publisher/portal/feed";
 import { portalFeedCopy } from "../../publisher/portal/feedCopy";
+import { readBrowserVideoPreferences, VIDEO_PREFERENCES_CHANGED, isVideoPreferenceStorageKey } from "../../publisher/portal/videoPreferences";
 
 import type { CatalogSearchArticle } from "../../publisher/public/catalogSearch";
 
@@ -61,26 +62,27 @@ export function PublisherArtigosHub({
 }) {
   const { locale, t, changeLocale } = useSiteLocale();
   const [query, setQuery] = useState("");
-  const [automatic, setAutomatic] = useState(true);
-  const [mediaConsent, setMediaConsent] = useState(false);
-  const [preferencesReady, setPreferencesReady] = useState(false);
-  useEffect(() => {
-    try {
-      setAutomatic(window.localStorage.getItem("vi-video-autoplay") !== "off");
-      setMediaConsent(window.localStorage.getItem("vi-video-external-consent") === "on");
-    } catch { /* unpersisted functional defaults */ }
-    setPreferencesReady(true);
-  }, []);
-  useEffect(() => {
-    if (!preferencesReady) return;
-    try {
-      window.localStorage.setItem("vi-video-autoplay", automatic ? "on" : "off");
-      window.localStorage.setItem("vi-video-external-consent", mediaConsent ? "on" : "off");
-    } catch { /* no storage permission */ }
-  }, [preferencesReady, automatic, mediaConsent]);
+  const [videoPreferences, setVideoPreferences] = useState({ automatic: true, mediaConsent: false });
   const [active, setActive] = useState<ActivePortalVideo>(null);
+  useEffect(() => {
+    const refresh = () => {
+      const next = readBrowserVideoPreferences();
+      setVideoPreferences(next);
+      if (!next.automatic || !next.mediaConsent) setActive(null);
+    };
+    const onStorage = (event: StorageEvent) => { if (isVideoPreferenceStorageKey(event.key)) refresh(); };
+    refresh();
+    window.addEventListener(VIDEO_PREFERENCES_CHANGED, refresh);
+    window.addEventListener("storage", onStorage);
+    window.addEventListener("focus", refresh);
+    return () => {
+      window.removeEventListener(VIDEO_PREFERENCES_CHANGED, refresh);
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("focus", refresh);
+    };
+  }, []);
   const policy = portal?.playbackPolicy ?? DEFAULT_FEED_PLAYBACK_POLICY;
-  const playbackControls = { automatic, setAutomatic, mediaConsent, setMediaConsent, active, setActive, policy };
+  const playbackControls = { ...videoPreferences, active, setActive, policy };
   const term = query.trim();
   const [remote, setRemote] = useState<{ term: string; language: string; results: CatalogSearchArticle[] } | null>(null);
   useEffect(() => {
@@ -240,7 +242,7 @@ export function PublisherArtigosHub({
 
             <div className="editorial-magazine-grid">
               {feed.map((entry) => {
-                if (entry.kind === "video") return <PortalFeedVideoCard key={`video:${entry.video.id}`} video={entry.video} language={language} pinned={entry.pinned} controls={playbackControls} showPreferences={entry.video.id === feed.find(item=>item.kind==="video")?.video.id} />;
+                if (entry.kind === "video") return <PortalFeedVideoCard key={`video:${entry.video.id}`} video={entry.video} language={language} pinned={entry.pinned} controls={playbackControls} />;
                 const post = entry.article;
                 const hasVideo = hasArticleVideo(post.videos);
                 const verticalCard = hasVideo && articleUsesVerticalLayout(post.videos);

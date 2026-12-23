@@ -9,91 +9,11 @@ import { resolvePlayback, type PortalVideo } from "./playback";
 export type ActivePortalVideo = { key: string; automatic: boolean } | null;
 export type PortalPlaybackControls = {
   automatic: boolean;
-  setAutomatic: Dispatch<SetStateAction<boolean>>;
   policy: FeedPlaybackPolicy;
   mediaConsent: boolean;
-  setMediaConsent: Dispatch<SetStateAction<boolean>>;
   active: ActivePortalVideo;
   setActive: Dispatch<SetStateAction<ActivePortalVideo>>;
 };
-
-const autoPlaybackLabels: Record<string, string> = {
-  pt: "Reproduzir vídeos automaticamente ao rolar (sem som)",
-  en: "Play videos automatically while scrolling (muted)",
-  es: "Reproducir vídeos al desplazarse (sin sonido)",
-  fr: "Lire automatiquement au défilement (sans son)",
-  de: "Videos beim Scrollen abspielen (stumm)",
-  it: "Riproduci video durante lo scorrimento (senza audio)",
-  ar: "تشغيل الفيديو أثناء التمرير (صامت)",
-  fa: "پخش خودکار ویدیو هنگام پیمایش (بی‌صدا)",
-  hi: "स्क्रॉल करते समय वीडियो चलाएं (बिना आवाज़)",
-  ur: "اسکرول کرتے ہوئے ویڈیو چلائیں (بغیر آواز)",
-  bn: "স্ক্রল করার সময় ভিডিও চালান (নিঃশব্দে)",
-  tr: "Kaydırırken videoları oynat (sessiz)",
-  ru: "Воспроизводить видео при прокрутке (без звука)",
-  id: "Putar video saat menggulir (tanpa suara)",
-  vi: "Phát video khi cuộn (tắt tiếng)",
-  th: "เล่นวิดีโอเมื่อเลื่อนหน้า (ปิดเสียง)",
-  tl: "I-play ang video habang nag-scroll (walang tunog)",
-  zh: "滚动时自动播放视频（静音）",
-  ja: "スクロール時に動画を自動再生（ミュート）",
-  ko: "스크롤할 때 동영상 자동 재생 (음소거)",
-  pl: "Odtwarzaj filmy podczas przewijania (bez dźwięku)",
-  he: "הפעלה אוטומטית בגלילה (ללא קול)",
-  uk: "Відтворювати відео під час прокручування (без звуку)",
-  ms: "Mainkan video ketika menatal (tanpa bunyi)",
-};
-
-const consentLabels: Record<string, string> = {
-  pt: "Permitir o carregamento de players externos para reprodução automática",
-  en: "Allow external players to load for automatic playback",
-  es: "Permitir la carga de reproductores externos para la reproducción automática",
-  fr: "Autoriser le chargement de lecteurs externes pour la lecture automatique",
-  de: "Externe Player für die automatische Wiedergabe zulassen",
-  it: "Consenti il caricamento di player esterni per la riproduzione automatica",
-  ar: "السماح بتحميل مشغلات خارجية للتشغيل التلقائي",
-  fa: "اجازه بارگیری پخش‌کننده‌های خارجی برای پخش خودکار",
-  hi: "स्वचालित प्लेबैक के लिए बाहरी प्लेयर लोड करने की अनुमति दें",
-  ur: "خودکار چلانے کے لیے بیرونی پلیئر لوڈ کرنے کی اجازت دیں",
-  bn: "স্বয়ংক্রিয় প্লেব্যাকের জন্য বাইরের প্লেয়ার লোডের অনুমতি দিন",
-  tr: "Otomatik oynatma için harici oynatıcıların yüklenmesine izin ver",
-  ru: "Разрешить загрузку внешних плееров для автоматического воспроизведения",
-  id: "Izinkan pemutar eksternal dimuat untuk pemutaran otomatis",
-  vi: "Cho phép tải trình phát bên ngoài để phát tự động",
-  th: "อนุญาตให้โหลดโปรแกรมเล่นภายนอกเพื่อเล่นอัตโนมัติ",
-  tl: "Payagang mag-load ang external player para sa awtomatikong pag-play",
-  zh: "允许加载外部播放器以自动播放",
-  ja: "自動再生のため外部プレーヤーの読み込みを許可する",
-  ko: "자동 재생을 위해 외부 플레이어 로드 허용",
-  pl: "Zezwól na ładowanie zewnętrznych odtwarzaczy do automatycznego odtwarzania",
-  he: "לאפשר טעינת נגנים חיצוניים להפעלה אוטומטית",
-  uk: "Дозволити завантаження зовнішніх плеєрів для автовідтворення",
-  ms: "Benarkan pemain luaran dimuatkan untuk main balik automatik",
-};
-
-const preferencesLabels: Record<string, string> = {
-  pt:"Preferências de vídeo",en:"Video preferences",es:"Preferencias de vídeo",fr:"Préférences vidéo",de:"Videoeinstellungen",it:"Preferenze video",ar:"تفضيلات الفيديو",fa:"تنظیمات ویدیو",hi:"वीडियो प्राथमिकताएँ",ur:"ویڈیو ترجیحات",bn:"ভিডিও পছন্দ",tr:"Video tercihleri",ru:"Настройки видео",id:"Preferensi video",vi:"Tùy chọn video",th:"การตั้งค่าวิดีโอ",tl:"Mga kagustuhan sa video",zh:"视频偏好",ja:"動画の設定",ko:"동영상 설정",pl:"Ustawienia wideo",he:"העדפות וידאו",uk:"Налаштування відео",ms:"Keutamaan video"
-};
-export function PortalAutoplayChoice({ language, controls }: { language: string; controls: PortalPlaybackControls }) {
-  return <details className="portal-media-preferences mt-3 text-xs"><summary className="cursor-pointer text-paper/70">{preferencesLabels[language] ?? preferencesLabels.en}</summary><div className="portal-playback-options mt-3 grid gap-2 text-sm leading-relaxed text-paper/70">
-    <label className="flex items-start gap-3">
-      <input type="checkbox" disabled={!controls.policy.autoplay} checked={controls.policy.autoplay && controls.automatic} onChange={event => {
-        const enabled = event.target.checked;
-        controls.setAutomatic(enabled);
-        if (!enabled) controls.setActive(null);
-      }} />
-      {autoPlaybackLabels[language] ?? autoPlaybackLabels.en}
-    </label>
-    <label className="flex items-start gap-3">
-      <input type="checkbox" disabled={!controls.policy.externalPlayers} checked={controls.policy.externalPlayers && controls.mediaConsent} onChange={event => {
-        const enabled = event.target.checked;
-        controls.setMediaConsent(enabled);
-        if (!enabled) controls.setActive(null);
-      }} />
-      {consentLabels[language] ?? consentLabels.en}
-    </label>
-  </div></details>;
-}
 
 function Card({ video, language, wide, gallery, controls }: { video: PortalVideo; language: string; wide?: boolean; gallery?: boolean; controls: PortalPlaybackControls }) {
   const copy = portalCopy(language);
@@ -209,8 +129,8 @@ function Card({ video, language, wide, gallery, controls }: { video: PortalVideo
   );
 }
 
-export function PortalFeedVideoCard({ video, language, pinned, controls, showPreferences = false }: {
-  video: PortalVideo; language: string; pinned: boolean; controls: PortalPlaybackControls; showPreferences?: boolean;
+export function PortalFeedVideoCard({ video, language, pinned, controls }: {
+  video: PortalVideo; language: string; pinned: boolean; controls: PortalPlaybackControls;
 }) {
   const copy = portalFeedCopy(language);
   const long = video.format === "horizontal";
@@ -219,7 +139,6 @@ export function PortalFeedVideoCard({ video, language, pinned, controls, showPre
       data-portal-videos data-portal-video-in-feed data-portal-video-format={video.format} data-portal-video-pinned={pinned ? "true" : "false"}>
       <p className="mb-3 text-xs font-bold uppercase tracking-wider text-gold">{long ? copy.longVideo : copy.shortVideo}</p>
       <Card video={video} language={language} controls={controls} wide={long} gallery />
-      {showPreferences ? <PortalAutoplayChoice language={language} controls={controls} /> : null}
     </div>
   );
 }

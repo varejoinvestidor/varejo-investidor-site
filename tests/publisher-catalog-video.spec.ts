@@ -23,19 +23,17 @@ test("mobile video requires explicit media choice, is muted inline and unloads o
     await route.fulfill({ contentType: "text/html", body: "<html><body>Player fixture</body></html>" });
   });
   await page.goto("/artigos");
-  const details=page.locator(".portal-media-preferences");
-  if(await details.count()) await details.locator("summary").click();
-  const preference = page.getByRole("checkbox", {name:/Reproduzir vídeos automaticamente ao rolar/});
-  const consent = page.getByRole("checkbox", { name: /Permitir o carregamento de players externos/ });
-  test.skip(await consent.count() === 0, "Preview requires configured public portal videos");
-  await expect(preference).toBeChecked();
-  await expect(consent).not.toBeChecked();
+  const details = page.locator("#video-privacy-preferences");
   const cards = page.locator("[data-portal-video-playing]");
+  test.skip(await cards.count() === 0, "Preview requires configured public portal videos");
+  await expect(page.locator(".editorial-hub-feed input[type=checkbox]")).toHaveCount(0);
+  await expect(details).toHaveJSProperty("open",false);
   const first = cards.first();
   await first.scrollIntoViewIfNeeded();
   await expect(first).toHaveAttribute("data-portal-video-playing", "false");
   expect(requests).toEqual([]);
-  await consent.check();
+  await details.locator("summary").click();
+  await details.getByRole("button",{name:"Permitir mídia externa"}).click();
   await first.scrollIntoViewIfNeeded();
   await expect(first).toHaveAttribute("data-portal-video-playing", "true");
   await expect(page.locator('[data-portal-video-playing="true"]')).toHaveCount(1);
@@ -53,16 +51,12 @@ test("mobile video requires explicit media choice, is muted inline and unloads o
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await expect(first).toHaveAttribute("data-portal-video-playing", "false");
   await expect(first.locator("iframe, video")).toHaveCount(0);
-  await preference.uncheck();
+  await details.getByRole("button",{name:"Recusar mídia externa"}).click();
   await expect(page.locator('[data-portal-video-playing="true"]')).toHaveCount(0);
   await page.reload();
+  await expect(page.locator(".editorial-magazine-grid iframe, .editorial-magazine-grid video")).toHaveCount(0);
   await details.locator("summary").click();
-  await expect(preference).not.toBeChecked();
-  await expect(consent).toBeChecked();
-  await consent.uncheck();
-  await page.reload();
-  await details.locator("summary").click();
-  await expect(consent).not.toBeChecked();
+  await expect(details.getByRole("status")).toHaveText("Mídia externa não permitida.");
 });
 
 test("the first article page integrates videos among articles without separate highlights", async ({ page }) => {
@@ -151,13 +145,11 @@ test("catalog section spacing is compact in computed styles on desktop and mobil
   }
 });
 
-test("public header contains no video preferences; controls are contextual",async({page})=>{
+test("articles have no playback preference controls; only site privacy settings",async({page})=>{
   await page.goto("/artigos");
-  await expect(page.locator(".editorial-hub-feed > div > .portal-playback-options")).toHaveCount(0);
-  const details=page.locator(".portal-media-preferences");
-  if(await details.count()) {
-    await expect(details).toHaveCount(1);
-    await expect(details).toHaveJSProperty("open",false);
-    await expect(page.locator(".editorial-magazine-grid iframe, .editorial-magazine-grid video")).toHaveCount(0);
-  }
+  await expect(page.locator(".editorial-hub-feed input[type=checkbox], .portal-media-preferences")).toHaveCount(0);
+  const privacy=page.locator("#video-privacy-preferences");
+  await expect(privacy).toHaveCount(1);
+  await expect(privacy).toHaveJSProperty("open",false);
+  await expect(page.locator(".editorial-magazine-grid iframe, .editorial-magazine-grid video")).toHaveCount(0);
 });
