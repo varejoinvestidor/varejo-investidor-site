@@ -98,7 +98,7 @@ export async function PublisherArticlesHubPage({
     : catalog.status === "unavailable" ? archive : catalog.articles;
   const notice = catalog.status === "current" ? undefined
     : catalog.status === "snapshot" ? { kind: "snapshot" as const, capturedAt: catalog.capturedAt }
-    : articles.length ? undefined : { kind: "unavailable" as const };
+    : { kind: "unavailable" as const, archive: articles.length > 0 };
   const visibleVideos = surface?.videos ?? [];
   const jsonLd = publisherHubJsonLd(articles, language);
   const copy = getPublisherHubCopy(language);
