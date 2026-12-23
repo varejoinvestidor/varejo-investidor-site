@@ -13,7 +13,12 @@ export async function GET(request: Request) {
   const query = params.get("q")?.trim() ?? "";
   if (!isSupportedLocale(locale) || query.length < 2 || query.length > 120) return NextResponse.json({ results: [] });
   const date = new Date().toISOString().slice(0, 10);
-  const rows = await getPublisherArticleSearchIndex(locale, true);
+  let rows: Awaited<ReturnType<typeof getPublisherArticleSearchIndex>>;
+  try {
+    rows = await getPublisherArticleSearchIndex(locale, true, true);
+  } catch {
+    return NextResponse.json({ results: [], source: "unavailable" }, { status: 503, headers: { "Cache-Control": "no-store" } });
+  }
   const publisher = rows.map((row) => ({
     language: locale, slug: row.slug, title: row.title, excerpt: row.excerpt || row.subtitle,
     category: row.category_name ?? null, featured: false,
@@ -28,7 +33,7 @@ export async function GET(request: Request) {
   const legacy = getPostsByLocale(locale).filter(isPublicToday).map(toSearchEntry);
   const ranked = isLimitedWebsiteLocale(locale)
     ? prioritizeFixedLocalArticles(locale, archive, [...publisher, ...legacy])
-    : [...publisher, ...archive, ...legacy];
+    : publisher;
   const known = ranked.map(({ slug, title, excerpt, category }) => ({ slug, title, excerpt, category }));
-  return NextResponse.json({ results: searchCatalog(query, known) }, { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=120" } });
+  return NextResponse.json({ results: searchCatalog(query, known), source: "publisher" }, { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=120" } });
 }
