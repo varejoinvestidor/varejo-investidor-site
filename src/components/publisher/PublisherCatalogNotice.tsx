@@ -1,6 +1,7 @@
 export type PublisherCatalogNoticeState =
   | { kind: "snapshot"; capturedAt: string }
-  | { kind: "unavailable"; archive?: boolean };
+  | { kind: "unavailable"; archive?: boolean }
+  | { kind: "limited" };
 
 const copies: Record<string, readonly [string, string, string]> = {
   pt: ["Não foi possível carregar os artigos agora. Tente novamente em instantes.", "Catálogo completo temporariamente indisponível. A seleção abaixo é um arquivo fixo de contingência.", "Exibindo o último catálogo verificado. A atualização está temporariamente indisponível."],
@@ -31,10 +32,12 @@ const copies: Record<string, readonly [string, string, string]> = {
 
 export function PublisherCatalogNotice({ notice, language }: { notice: PublisherCatalogNoticeState; language: string }) {
   const copy = copies[language] ?? copies.en;
+  const limitedCopy = language === "uk" ? "Каталог містить також перевірену фіксовану добірку статей." : language === "ms" ? "Katalog ini turut mengandungi pilihan artikel tetap yang disahkan." : "This catalog also contains a verified fixed article selection.";
   return (
     <aside data-publisher-catalog-status={notice.kind} role="status" className="mx-auto w-full max-w-7xl px-5 py-4 md:px-8">
       <p className="border border-current px-4 py-3 text-sm leading-relaxed">
-        {notice.kind === "snapshot" ? copy[2] : notice.archive ? copy[1] : copy[0]}
+        {notice.kind === "limited" ? limitedCopy : notice.kind === "snapshot" ? copy[2] : notice.archive ? copy[1] : copy[0]}
+        {notice.kind === "snapshot" ? <> <time dateTime={notice.capturedAt} dir="ltr">{notice.capturedAt.slice(0, 16).replace("T", " ")} UTC</time></> : null}
       </p>
     </aside>
   );

@@ -1,6 +1,6 @@
 export const PUBLISHER_CATALOG_TAG = "publisher-public-article-catalog";
 export const PUBLISHER_CATALOG_TTL_SECONDS = 300;
-export const PUBLISHER_CATALOG_MAX_AGE_SECONDS = 3600;
+export const PUBLISHER_CATALOG_MAX_AGE_SECONDS = 24 * 60 * 60;
 
 /** Snapshot media is limited to unsigned, stable public catalog URLs. */
 export function publicCatalogImage(src: string | null, siteOrigin: string, storageOrigin?: string): string | null {

@@ -31,6 +31,8 @@ test("snapshot age distinguishes current, stale and expired without inventing fr
   assert.equal(classifyCatalogSnapshot(capturedAt, capturedMs + 299_999), "current");
   assert.equal(classifyCatalogSnapshot(capturedAt, capturedMs + 300_000), "snapshot");
   assert.equal(classifyCatalogSnapshot(capturedAt, capturedMs + 3_599_999), "snapshot");
-  assert.equal(classifyCatalogSnapshot(capturedAt, capturedMs + 3_600_000), "unavailable");
+  assert.equal(classifyCatalogSnapshot(capturedAt, capturedMs + 3_600_000), "snapshot");
+  assert.equal(classifyCatalogSnapshot(capturedAt, capturedMs + 86_399_999), "snapshot");
+  assert.equal(classifyCatalogSnapshot(capturedAt, capturedMs + 86_400_000), "unavailable");
   assert.equal(classifyCatalogSnapshot("invalid", capturedMs), "unavailable");
 });
