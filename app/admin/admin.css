@@ -799,3 +799,20 @@
   width: auto;
   max-width: 100%;
 }
+
+/* Only the Admin chooses its own outer canvas; public theme never wins here. */
+:root:has(.admin-shell[data-admin-theme="light"]),
+:root:has(.admin-shell[data-admin-theme="light"]) body {
+  background: #ece7de !important;
+  color: #12100c !important;
+  color-scheme: light;
+}
+
+:root:has(.admin-shell[data-admin-theme="dark"]),
+:root:has(.admin-shell[data-admin-theme="dark"]) body {
+  background: #030303 !important;
+  color: #fbfaf7 !important;
+  color-scheme: dark;
+}
+
+:root:has(.admin-shell) body::before { display: none !important; }

@@ -1,4 +1,4 @@
-﻿@tailwind base;
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -168,7 +168,7 @@
 }
 
 /* Global premium-institution refresh: reduce terminal noise and move the UI toward a wealth-management feel. */
-body {
+:where(:root:not(:has(.admin-shell))) body {
   background:
     radial-gradient(circle at 18% 0%, rgba(184, 137, 45, 0.055), transparent 34rem),
     radial-gradient(circle at 82% 4%, rgba(255, 255, 255, 0.035), transparent 30rem),
@@ -178,7 +178,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-body::before {
+:where(:root:not(:has(.admin-shell))) body::before {
   background:
     linear-gradient(120deg, transparent 0 44%, rgba(255, 255, 255, 0.018) 44.2% 44.4%, transparent 44.6%),
     radial-gradient(circle at 52% 10%, rgba(184, 137, 45, 0.04), transparent 32rem) !important;
@@ -224,12 +224,12 @@ body::before {
   opacity: 0.16 !important;
 }
 
-main > section:not(.premium-stage):not(.home-hero) {
+:where(:root:not(:has(.admin-shell))) main > section:not(.premium-stage):not(.home-hero) {
   position: relative;
 }
 
 @media (min-width: 768px) {
-  main > section:not(.premium-stage):not(.home-hero) {
+  :where(:root:not(:has(.admin-shell))) main > section:not(.premium-stage):not(.home-hero) {
     padding-top: clamp(5.5rem, 7vw, 9rem) !important;
     padding-bottom: clamp(5.5rem, 7vw, 9rem) !important;
   }
@@ -371,7 +371,7 @@ main > section:not(.premium-stage):not(.home-hero) {
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.34) !important;
 }
 
-h1 {
+:where(:root:not(:has(.admin-shell))) h1 {
   letter-spacing: -0.055em;
 }
 
@@ -384,30 +384,30 @@ h1 {
 }
 
 @media (max-width: 767px) {
-  main > section:not(.premium-stage):not(.home-hero) {
+  :where(:root:not(:has(.admin-shell))) main > section:not(.premium-stage):not(.home-hero) {
     padding-top: 4.5rem !important;
     padding-bottom: 4.5rem !important;
   }
 
-  .level-card,
-  .terminal-module,
-  .broker-card,
-  .system-module {
+  :where(:root:not(:has(.admin-shell))) .level-card,
+  :where(:root:not(:has(.admin-shell))) .terminal-module,
+  :where(:root:not(:has(.admin-shell))) .broker-card,
+  :where(:root:not(:has(.admin-shell))) .system-module {
     padding: 1.35rem !important;
   }
 
-  .hero-headline,
-  .home-hero h1 {
+  :where(:root:not(:has(.admin-shell))) .hero-headline,
+  :where(:root:not(:has(.admin-shell))) .home-hero h1 {
     font-size: clamp(2.7rem, 11vw, 4rem) !important;
     line-height: 0.98 !important;
   }
 
-  p,
-  li {
+  :where(:root:not(:has(.admin-shell))) p,
+  :where(:root:not(:has(.admin-shell))) li {
     line-height: 1.72;
   }
 
-  .site-header {
+  :where(:root:not(:has(.admin-shell))) .site-header {
     background: rgba(251, 250, 247, 0.96) !important;
   }
 }
@@ -2137,35 +2137,35 @@ main {
 }
 
 @media (max-width: 1024px) {
-  section {
+  :where(:root:not(:has(.admin-shell))) section {
     overflow-x: hidden;
   }
 
-  .home-hero,
-  .signals-hero,
-  .education-hero,
-  .premium-stage {
+  :where(:root:not(:has(.admin-shell))) .home-hero,
+  :where(:root:not(:has(.admin-shell))) .signals-hero,
+  :where(:root:not(:has(.admin-shell))) .education-hero,
+  :where(:root:not(:has(.admin-shell))) .premium-stage {
     padding-top: 8.75rem;
   }
 
-  .hero-image-wrapper,
-  .services-hero-visual,
-  .about-hero-visual,
-  .education-levels-visual {
+  :where(:root:not(:has(.admin-shell))) .hero-image-wrapper,
+  :where(:root:not(:has(.admin-shell))) .services-hero-visual,
+  :where(:root:not(:has(.admin-shell))) .about-hero-visual,
+  :where(:root:not(:has(.admin-shell))) .education-levels-visual {
     overflow: visible;
   }
 
-  .services-hero-visual,
-  .about-hero-visual {
+  :where(:root:not(:has(.admin-shell))) .services-hero-visual,
+  :where(:root:not(:has(.admin-shell))) .about-hero-visual {
     min-height: 30rem;
   }
 
-  .services-hero-image,
-  .about-hero-image,
-  .education-levels-image,
-  .hero-main-image,
-  .hero-mascot-image,
-  .home-structure-image {
+  :where(:root:not(:has(.admin-shell))) .services-hero-image,
+  :where(:root:not(:has(.admin-shell))) .about-hero-image,
+  :where(:root:not(:has(.admin-shell))) .education-levels-image,
+  :where(:root:not(:has(.admin-shell))) .hero-main-image,
+  :where(:root:not(:has(.admin-shell))) .hero-mascot-image,
+  :where(:root:not(:has(.admin-shell))) .home-structure-image {
     max-width: 100%;
     height: auto;
     object-fit: contain;
@@ -2174,228 +2174,228 @@ main {
 }
 
 @media (max-width: 768px) {
-  .global-ticker {
+  :where(:root:not(:has(.admin-shell))) .global-ticker {
     position: relative;
     z-index: 60;
   }
 
-  .ticker-track {
+  :where(:root:not(:has(.admin-shell))) .ticker-track {
     gap: 1.25rem;
   }
 
-  .ticker-item {
+  :where(:root:not(:has(.admin-shell))) .ticker-item {
     white-space: nowrap;
   }
 
-  .home-hero,
-  .signals-hero,
-  .education-hero,
-  .premium-stage {
+  :where(:root:not(:has(.admin-shell))) .home-hero,
+  :where(:root:not(:has(.admin-shell))) .signals-hero,
+  :where(:root:not(:has(.admin-shell))) .education-hero,
+  :where(:root:not(:has(.admin-shell))) .premium-stage {
     padding-left: 1.25rem;
     padding-right: 1.25rem;
     padding-top: 8rem;
   }
 
-  .hero-headline {
+  :where(:root:not(:has(.admin-shell))) .hero-headline {
     font-size: clamp(2.625rem, 11.5vw, 3.625rem) !important;
     line-height: 0.98 !important;
     letter-spacing: -0.04em !important;
   }
 
-  h1,
-  h2 {
+  :where(:root:not(:has(.admin-shell))) h1,
+  :where(:root:not(:has(.admin-shell))) h2 {
     overflow-wrap: normal;
     word-break: normal;
   }
 
-  .hero-image-wrapper {
+  :where(:root:not(:has(.admin-shell))) .hero-image-wrapper {
     min-height: auto !important;
     max-width: min(100%, 26rem);
     margin-left: auto;
     margin-right: auto;
   }
 
-  .hero-main-image,
-  .hero-mascot-image {
+  :where(:root:not(:has(.admin-shell))) .hero-main-image,
+  :where(:root:not(:has(.admin-shell))) .hero-mascot-image {
     max-height: 32rem;
   }
 
-  .home-structure-image {
+  :where(:root:not(:has(.admin-shell))) .home-structure-image {
     max-height: 28rem;
     object-position: center bottom;
   }
 
-  .services-hero-visual,
-  .about-hero-visual {
+  :where(:root:not(:has(.admin-shell))) .services-hero-visual,
+  :where(:root:not(:has(.admin-shell))) .about-hero-visual {
     min-height: 24rem;
     margin-top: 1.5rem;
   }
 
-  .services-hero-image,
-  .about-hero-image {
+  :where(:root:not(:has(.admin-shell))) .services-hero-image,
+  :where(:root:not(:has(.admin-shell))) .about-hero-image {
     max-height: 27rem;
   }
 
-  .education-levels-visual {
+  :where(:root:not(:has(.admin-shell))) .education-levels-visual {
     margin-top: 0 !important;
     margin-bottom: 1.75rem;
   }
 
-  .education-levels-image {
+  :where(:root:not(:has(.admin-shell))) .education-levels-image {
     max-height: 28rem;
     object-position: center bottom;
   }
 
-  .education-matrix,
-  .education-table,
-  .table-wrapper,
-  .ichimoku-board,
-  .signal-terminal-wrap {
+  :where(:root:not(:has(.admin-shell))) .education-matrix,
+  :where(:root:not(:has(.admin-shell))) .education-table,
+  :where(:root:not(:has(.admin-shell))) .table-wrapper,
+  :where(:root:not(:has(.admin-shell))) .ichimoku-board,
+  :where(:root:not(:has(.admin-shell))) .signal-terminal-wrap {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
 
-  .education-step-grid {
+  :where(:root:not(:has(.admin-shell))) .education-step-grid {
     min-width: 48rem;
   }
 
-  .signal-terminal {
+  :where(:root:not(:has(.admin-shell))) .signal-terminal {
     width: 100%;
   }
 
-  .signal-terminal .grid {
+  :where(:root:not(:has(.admin-shell))) .signal-terminal .grid {
     grid-template-columns: 1fr;
   }
 
-  .signal-terminal [class*="grid-cols-"] {
+  :where(:root:not(:has(.admin-shell))) .signal-terminal [class*="grid-cols-"] {
     grid-template-columns: minmax(5.5rem, 0.42fr) minmax(0, 1fr);
   }
 
-  .whatsapp-print-card {
+  :where(:root:not(:has(.admin-shell))) .whatsapp-print-card {
     min-height: auto;
   }
 
-  .whatsapp-print-frame {
+  :where(:root:not(:has(.admin-shell))) .whatsapp-print-frame {
     height: min(34rem, 138vw) !important;
   }
 
-  .premium-button-gold,
-  .premium-button-ghost,
-  .broker-action,
-  a[class*="bg-gold"],
-  a[class*="bg-rise"],
-  button {
+  :where(:root:not(:has(.admin-shell))) .premium-button-gold,
+  :where(:root:not(:has(.admin-shell))) .premium-button-ghost,
+  :where(:root:not(:has(.admin-shell))) .broker-action,
+  :where(:root:not(:has(.admin-shell))) a[class*="bg-gold"],
+  :where(:root:not(:has(.admin-shell))) a[class*="bg-rise"],
+  :where(:root:not(:has(.admin-shell))) button {
     min-height: 3rem;
   }
 
-  .premium-button-gold,
-  .premium-button-ghost {
+  :where(:root:not(:has(.admin-shell))) .premium-button-gold,
+  :where(:root:not(:has(.admin-shell))) .premium-button-ghost {
     width: 100%;
     text-align: center;
   }
 
-  footer .grid,
-  footer .flex {
+  :where(:root:not(:has(.admin-shell))) footer .grid,
+  :where(:root:not(:has(.admin-shell))) footer .flex {
     min-width: 0;
   }
 }
 
 @media (max-width: 480px) {
-  .home-hero,
-  .signals-hero,
-  .education-hero,
-  .premium-stage {
+  :where(:root:not(:has(.admin-shell))) .home-hero,
+  :where(:root:not(:has(.admin-shell))) .signals-hero,
+  :where(:root:not(:has(.admin-shell))) .education-hero,
+  :where(:root:not(:has(.admin-shell))) .premium-stage {
     padding-left: 1rem;
     padding-right: 1rem;
   }
 
-  .hero-headline {
+  :where(:root:not(:has(.admin-shell))) .hero-headline {
     font-size: clamp(2.4rem, 12vw, 3.25rem) !important;
     line-height: 1 !important;
   }
 
-  .hero-main-image,
-  .hero-mascot-image,
-  .services-hero-image,
-  .about-hero-image,
-  .education-levels-image,
-  .home-structure-image {
+  :where(:root:not(:has(.admin-shell))) .hero-main-image,
+  :where(:root:not(:has(.admin-shell))) .hero-mascot-image,
+  :where(:root:not(:has(.admin-shell))) .services-hero-image,
+  :where(:root:not(:has(.admin-shell))) .about-hero-image,
+  :where(:root:not(:has(.admin-shell))) .education-levels-image,
+  :where(:root:not(:has(.admin-shell))) .home-structure-image {
     max-height: 24rem;
   }
 
-  .services-hero-visual,
-  .about-hero-visual {
+  :where(:root:not(:has(.admin-shell))) .services-hero-visual,
+  :where(:root:not(:has(.admin-shell))) .about-hero-visual {
     min-height: 20rem;
   }
 
-  .education-step-grid {
+  :where(:root:not(:has(.admin-shell))) .education-step-grid {
     min-width: 42rem;
   }
 
-  .signal-terminal [class*="grid-cols-"] {
+  :where(:root:not(:has(.admin-shell))) .signal-terminal [class*="grid-cols-"] {
     grid-template-columns: 1fr;
   }
 
-  .signal-terminal [class*="border-r"] {
+  :where(:root:not(:has(.admin-shell))) .signal-terminal [class*="border-r"] {
     border-right-width: 0 !important;
     border-bottom-width: 1px;
   }
 
-  .whatsapp-print-frame {
+  :where(:root:not(:has(.admin-shell))) .whatsapp-print-frame {
     height: min(31rem, 146vw) !important;
   }
 }
 
 /* Final mobile polish: compact chrome, safer media, and tighter premium rhythm. */
 @media (max-width: 1279px) {
-  .site-header-nav {
+  :where(:root:not(:has(.admin-shell))) .site-header-nav {
     padding-top: 0.6rem !important;
     padding-bottom: 0.55rem !important;
     justify-content: flex-start !important;
   }
 
-  .site-brand span:first-child {
+  :where(:root:not(:has(.admin-shell))) .site-brand span:first-child {
     height: 2.25rem !important;
     width: 2.25rem !important;
   }
 
-  .site-brand .truncate {
+  :where(:root:not(:has(.admin-shell))) .site-brand .truncate {
     overflow: visible !important;
     text-overflow: clip !important;
     white-space: nowrap !important;
   }
 
-  .site-brand .font-serif,
-  .site-brand span.block {
+  :where(:root:not(:has(.admin-shell))) .site-brand .font-serif,
+  :where(:root:not(:has(.admin-shell))) .site-brand span.block {
     white-space: nowrap !important;
   }
 
-  .mobile-language-row {
+  :where(:root:not(:has(.admin-shell))) .mobile-language-row {
     display: flex;
     justify-content: center;
   }
 
-  .mobile-language-row > div {
+  :where(:root:not(:has(.admin-shell))) .mobile-language-row > div {
     width: min(100%, 24rem);
     justify-content: center;
     padding: 0.18rem !important;
   }
 
-  .mobile-language-row button {
+  :where(:root:not(:has(.admin-shell))) .mobile-language-row button {
     min-height: 2rem !important;
     flex: 1 1 0;
     padding: 0.45rem 0.45rem !important;
   }
 
-  .mobile-nav-row > div {
+  :where(:root:not(:has(.admin-shell))) .mobile-nav-row > div {
     scrollbar-width: none;
   }
 
-  .mobile-nav-row > div::-webkit-scrollbar {
+  :where(:root:not(:has(.admin-shell))) .mobile-nav-row > div::-webkit-scrollbar {
     display: none;
   }
 
-  .mobile-nav-row .mobile-nav-link {
+  :where(:root:not(:has(.admin-shell))) .mobile-nav-row .mobile-nav-link {
     min-height: 2.45rem;
     padding: 0.66rem 0.8rem !important;
     font-size: 0.78rem;
@@ -2404,7 +2404,7 @@ main {
     color: #f7f3eb !important;
   }
 
-  .mobile-nav-row .mobile-nav-link.active {
+  :where(:root:not(:has(.admin-shell))) .mobile-nav-row .mobile-nav-link.active {
     background: #b8892d !important;
     border-color: #b8892d !important;
     color: #050505 !important;
@@ -2412,22 +2412,22 @@ main {
 }
 
 @media (max-width: 768px) {
-  html,
-  body {
+  html:where(:not(:has(.admin-shell))),
+  :where(:root:not(:has(.admin-shell))) body {
     overflow-x: hidden;
   }
 
-  body::before {
+  :where(:root:not(:has(.admin-shell))) body::before {
     opacity: 0.64;
   }
 
-  .global-ticker {
+  :where(:root:not(:has(.admin-shell))) .global-ticker {
     height: 1.75rem;
     overflow: hidden;
     white-space: nowrap;
   }
 
-  .global-ticker > div {
+  :where(:root:not(:has(.admin-shell))) .global-ticker > div {
     gap: 0.8rem !important;
     padding-top: 0.32rem !important;
     padding-bottom: 0.32rem !important;
@@ -2435,114 +2435,114 @@ main {
     letter-spacing: 0.12em !important;
   }
 
-  .ticker-track {
+  :where(:root:not(:has(.admin-shell))) .ticker-track {
     gap: 1.75rem !important;
     min-width: max-content;
   }
 
-  .ticker-item {
+  :where(:root:not(:has(.admin-shell))) .ticker-item {
     gap: 0.45rem !important;
     white-space: nowrap;
   }
 
-  .ticker-item::after {
+  :where(:root:not(:has(.admin-shell))) .ticker-item::after {
     height: 0.55rem;
     margin-left: 0.9rem;
   }
 
-  .site-brand {
+  :where(:root:not(:has(.admin-shell))) .site-brand {
     max-width: 100%;
   }
 
-  .site-brand .font-serif {
+  :where(:root:not(:has(.admin-shell))) .site-brand .font-serif {
     font-size: 1rem !important;
   }
 
-  .site-header .border-t {
+  :where(:root:not(:has(.admin-shell))) .site-header .border-t {
     border-color: rgba(184, 137, 45, 0.12) !important;
   }
 
-  .mobile-nav-row {
+  :where(:root:not(:has(.admin-shell))) .mobile-nav-row {
     padding-left: 0.9rem !important;
     padding-right: 0.9rem !important;
     padding-bottom: 0.45rem !important;
   }
 
-  .mobile-nav-row > div {
+  :where(:root:not(:has(.admin-shell))) .mobile-nav-row > div {
     gap: 0.45rem !important;
     overflow-x: auto;
     padding-top: 0.45rem !important;
   }
 
-  .home-hero,
-  .signals-hero,
-  .education-hero,
-  .premium-stage {
+  :where(:root:not(:has(.admin-shell))) .home-hero,
+  :where(:root:not(:has(.admin-shell))) .signals-hero,
+  :where(:root:not(:has(.admin-shell))) .education-hero,
+  :where(:root:not(:has(.admin-shell))) .premium-stage {
     min-height: auto !important;
     padding-top: 7.05rem !important;
     padding-bottom: 3.25rem !important;
   }
 
-  section[class] {
+  :where(:root:not(:has(.admin-shell))) section[class] {
     padding-top: 3.5rem;
     padding-bottom: 3.5rem;
   }
 
-  .home-hero .grid,
-  .signals-hero .grid,
-  .services-hero-visual,
-  .about-hero-visual {
+  :where(:root:not(:has(.admin-shell))) .home-hero .grid,
+  :where(:root:not(:has(.admin-shell))) .signals-hero .grid,
+  :where(:root:not(:has(.admin-shell))) .services-hero-visual,
+  :where(:root:not(:has(.admin-shell))) .about-hero-visual {
     gap: 2rem !important;
   }
 
-  .hero-headline,
-  h1 {
+  :where(:root:not(:has(.admin-shell))) .hero-headline,
+  :where(:root:not(:has(.admin-shell))) h1 {
     font-size: clamp(2.65rem, 11vw, 3.55rem) !important;
     line-height: 0.98 !important;
     letter-spacing: -0.035em !important;
   }
 
-  h2,
-  .section-title,
-  .font-serif.text-5xl,
-  .font-serif.text-6xl,
-  .font-serif.text-7xl {
+  :where(:root:not(:has(.admin-shell))) h2,
+  :where(:root:not(:has(.admin-shell))) .section-title,
+  :where(:root:not(:has(.admin-shell))) .font-serif.text-5xl,
+  :where(:root:not(:has(.admin-shell))) .font-serif.text-6xl,
+  :where(:root:not(:has(.admin-shell))) .font-serif.text-7xl {
     font-size: clamp(2.1rem, 8.8vw, 2.75rem) !important;
     line-height: 1.04 !important;
   }
 
-  p {
+  :where(:root:not(:has(.admin-shell))) p {
     line-height: 1.58;
   }
 
-  .hero-image-wrapper,
-  .hero-mascot-wrap,
-  .section-team-stage,
-  .services-hero-visual,
-  .about-hero-visual,
-  .education-levels-visual,
-  .image-wrapper,
-  .character-wrapper {
+  :where(:root:not(:has(.admin-shell))) .hero-image-wrapper,
+  :where(:root:not(:has(.admin-shell))) .hero-mascot-wrap,
+  :where(:root:not(:has(.admin-shell))) .section-team-stage,
+  :where(:root:not(:has(.admin-shell))) .services-hero-visual,
+  :where(:root:not(:has(.admin-shell))) .about-hero-visual,
+  :where(:root:not(:has(.admin-shell))) .education-levels-visual,
+  :where(:root:not(:has(.admin-shell))) .image-wrapper,
+  :where(:root:not(:has(.admin-shell))) .character-wrapper {
     overflow: visible !important;
     background: transparent !important;
     border: 0 !important;
     box-shadow: none !important;
   }
 
-  .hero-image-wrapper {
+  :where(:root:not(:has(.admin-shell))) .hero-image-wrapper {
     max-width: min(100%, 24.5rem) !important;
     min-height: 21rem !important;
   }
 
-  .hero-main-image,
-  .hero-mascot-image,
-  .home-structure-image,
-  .services-hero-image,
-  .about-hero-image,
-  .education-levels-image,
-  .education-levels-image-portrait,
-  .section-team-image,
-  .character-image {
+  :where(:root:not(:has(.admin-shell))) .hero-main-image,
+  :where(:root:not(:has(.admin-shell))) .hero-mascot-image,
+  :where(:root:not(:has(.admin-shell))) .home-structure-image,
+  :where(:root:not(:has(.admin-shell))) .services-hero-image,
+  :where(:root:not(:has(.admin-shell))) .about-hero-image,
+  :where(:root:not(:has(.admin-shell))) .education-levels-image,
+  :where(:root:not(:has(.admin-shell))) .education-levels-image-portrait,
+  :where(:root:not(:has(.admin-shell))) .section-team-image,
+  :where(:root:not(:has(.admin-shell))) .character-image {
     display: block;
     width: 100% !important;
     max-width: 100% !important;
@@ -2555,23 +2555,23 @@ main {
     box-shadow: none !important;
   }
 
-  .hero-main-image,
-  .hero-mascot-image {
+  :where(:root:not(:has(.admin-shell))) .hero-main-image,
+  :where(:root:not(:has(.admin-shell))) .hero-mascot-image {
     max-height: 26rem !important;
   }
 
-  .home-structure-image {
+  :where(:root:not(:has(.admin-shell))) .home-structure-image {
     max-height: 23rem !important;
   }
 
-  .services-hero-visual,
-  .about-hero-visual {
+  :where(:root:not(:has(.admin-shell))) .services-hero-visual,
+  :where(:root:not(:has(.admin-shell))) .about-hero-visual {
     min-height: 23rem !important;
     width: 100%;
   }
 
-  .services-hero-image,
-  .about-hero-image {
+  :where(:root:not(:has(.admin-shell))) .services-hero-image,
+  :where(:root:not(:has(.admin-shell))) .about-hero-image {
     left: 50% !important;
     right: auto !important;
     bottom: 0 !important;
@@ -2580,62 +2580,62 @@ main {
     transform: translateX(-50%) !important;
   }
 
-  .education-campus-section {
+  :where(:root:not(:has(.admin-shell))) .education-campus-section {
     padding-top: 0 !important;
   }
 
-  .education-levels-visual {
+  :where(:root:not(:has(.admin-shell))) .education-levels-visual {
     margin-top: -1rem !important;
     margin-bottom: 1.5rem !important;
     min-height: 20rem !important;
   }
 
-  .education-levels-image,
-  .education-levels-image-portrait {
+  :where(:root:not(:has(.admin-shell))) .education-levels-image,
+  :where(:root:not(:has(.admin-shell))) .education-levels-image-portrait {
     max-height: 22rem !important;
   }
 
-  .education-matrix {
+  :where(:root:not(:has(.admin-shell))) .education-matrix {
     margin-bottom: 2rem !important;
     padding: 1.15rem !important;
   }
 
-  .education-step-grid {
+  :where(:root:not(:has(.admin-shell))) .education-step-grid {
     min-width: 43rem !important;
     padding-bottom: 0.45rem;
   }
 
-  .education-academic-card,
-  .level-card,
-  .service-channel-card,
-  .terminal-module,
-  .glass-panel {
+  :where(:root:not(:has(.admin-shell))) .education-academic-card,
+  :where(:root:not(:has(.admin-shell))) .level-card,
+  :where(:root:not(:has(.admin-shell))) .service-channel-card,
+  :where(:root:not(:has(.admin-shell))) .terminal-module,
+  :where(:root:not(:has(.admin-shell))) .glass-panel {
     padding: 1.45rem !important;
   }
 
-  .level-card {
+  :where(:root:not(:has(.admin-shell))) .level-card {
     margin-bottom: 0 !important;
   }
 
-  .level-card .relative.grid {
+  :where(:root:not(:has(.admin-shell))) .level-card .relative.grid {
     gap: 1.15rem !important;
   }
 
-  .level-card span.grid {
+  :where(:root:not(:has(.admin-shell))) .level-card span.grid {
     height: 3.4rem !important;
     width: 3.4rem !important;
   }
 
-  .level-card .learn-more,
-  .level-card .btn-more,
-  .service-channel-cta,
-  .premium-button-gold,
-  .premium-button-ghost,
-  .broker-action,
-  a[class*="bg-gold"],
-  a[class*="bg-rise"],
-  button[class*="bg-gold"],
-  button[class*="bg-rise"] {
+  :where(:root:not(:has(.admin-shell))) .level-card .learn-more,
+  :where(:root:not(:has(.admin-shell))) .level-card .btn-more,
+  :where(:root:not(:has(.admin-shell))) .service-channel-cta,
+  :where(:root:not(:has(.admin-shell))) .premium-button-gold,
+  :where(:root:not(:has(.admin-shell))) .premium-button-ghost,
+  :where(:root:not(:has(.admin-shell))) .broker-action,
+  :where(:root:not(:has(.admin-shell))) a[class*="bg-gold"],
+  :where(:root:not(:has(.admin-shell))) a[class*="bg-rise"],
+  :where(:root:not(:has(.admin-shell))) button[class*="bg-gold"],
+  :where(:root:not(:has(.admin-shell))) button[class*="bg-rise"] {
     width: 100%;
     min-height: 3rem !important;
     display: inline-flex;
@@ -2645,135 +2645,135 @@ main {
     line-height: 1.2;
   }
 
-  .free-channel-highlights,
-  .benefits-grid {
+  :where(:root:not(:has(.admin-shell))) .free-channel-highlights,
+  :where(:root:not(:has(.admin-shell))) .benefits-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 0.65rem !important;
   }
 
-  .formiga-card,
-  .service-channel-free {
+  :where(:root:not(:has(.admin-shell))) .formiga-card,
+  :where(:root:not(:has(.admin-shell))) .service-channel-free {
     padding: 1.45rem !important;
   }
 
-  .signal-terminal-wrap,
-  .signal-terminal,
-  .ichimoku-board,
-  .education-table,
-  .table-wrapper,
-  [class*="overflow-x-auto"] {
+  :where(:root:not(:has(.admin-shell))) .signal-terminal-wrap,
+  :where(:root:not(:has(.admin-shell))) .signal-terminal,
+  :where(:root:not(:has(.admin-shell))) .ichimoku-board,
+  :where(:root:not(:has(.admin-shell))) .education-table,
+  :where(:root:not(:has(.admin-shell))) .table-wrapper,
+  :where(:root:not(:has(.admin-shell))) [class*="overflow-x-auto"] {
     max-width: 100%;
     overflow-x: auto !important;
     -webkit-overflow-scrolling: touch;
   }
 
-  .signal-terminal {
+  :where(:root:not(:has(.admin-shell))) .signal-terminal {
     padding: 1rem !important;
   }
 
-  .signal-terminal [class*="grid-cols-"] {
+  :where(:root:not(:has(.admin-shell))) .signal-terminal [class*="grid-cols-"] {
     grid-template-columns: 1fr !important;
   }
 
-  .whatsapp-print-card {
+  :where(:root:not(:has(.admin-shell))) .whatsapp-print-card {
     min-height: auto !important;
   }
 
-  .whatsapp-print-frame {
+  :where(:root:not(:has(.admin-shell))) .whatsapp-print-frame {
     height: min(31rem, 132vw) !important;
   }
 
-  .education-expansion {
+  :where(:root:not(:has(.admin-shell))) .education-expansion {
     padding: 1.75rem 1.2rem !important;
   }
 
-  .education-expansion .font-serif {
+  :where(:root:not(:has(.admin-shell))) .education-expansion .font-serif {
     margin-top: 1rem !important;
   }
 
-  .expansion-badge {
+  :where(:root:not(:has(.admin-shell))) .expansion-badge {
     padding: 0.5rem 0.8rem !important;
     font-size: 0.66rem !important;
   }
 
-  footer {
+  :where(:root:not(:has(.admin-shell))) footer {
     padding: 2.5rem 1.25rem 1.75rem !important;
   }
 
-  footer .grid {
+  :where(:root:not(:has(.admin-shell))) footer .grid {
     grid-template-columns: 1fr !important;
     gap: 1.75rem !important;
   }
 
-  footer .font-serif.text-3xl {
+  :where(:root:not(:has(.admin-shell))) footer .font-serif.text-3xl {
     font-size: 1.6rem !important;
   }
 
-  footer p,
-  footer a,
-  footer span {
+  :where(:root:not(:has(.admin-shell))) footer p,
+  :where(:root:not(:has(.admin-shell))) footer a,
+  :where(:root:not(:has(.admin-shell))) footer span {
     overflow-wrap: anywhere;
   }
 
-  footer .mt-8 {
+  :where(:root:not(:has(.admin-shell))) footer .mt-8 {
     margin-top: 1.75rem !important;
   }
 
-  footer .pt-5 {
+  :where(:root:not(:has(.admin-shell))) footer .pt-5 {
     padding-top: 1.05rem !important;
   }
 }
 
 @media (max-width: 480px) {
-  .home-hero,
-  .signals-hero,
-  .education-hero,
-  .premium-stage {
+  :where(:root:not(:has(.admin-shell))) .home-hero,
+  :where(:root:not(:has(.admin-shell))) .signals-hero,
+  :where(:root:not(:has(.admin-shell))) .education-hero,
+  :where(:root:not(:has(.admin-shell))) .premium-stage {
     padding-top: 6.75rem !important;
     padding-bottom: 2.8rem !important;
   }
 
-  section[class] {
+  :where(:root:not(:has(.admin-shell))) section[class] {
     padding-top: 3rem;
     padding-bottom: 3rem;
   }
 
-  .hero-headline,
-  h1 {
+  :where(:root:not(:has(.admin-shell))) .hero-headline,
+  :where(:root:not(:has(.admin-shell))) h1 {
     font-size: clamp(2.45rem, 12vw, 3.15rem) !important;
   }
 
-  .hero-image-wrapper {
+  :where(:root:not(:has(.admin-shell))) .hero-image-wrapper {
     max-width: min(100%, 21.5rem) !important;
     min-height: 18.5rem !important;
   }
 
-  .hero-main-image,
-  .hero-mascot-image,
-  .home-structure-image,
-  .services-hero-image,
-  .about-hero-image,
-  .education-levels-image {
+  :where(:root:not(:has(.admin-shell))) .hero-main-image,
+  :where(:root:not(:has(.admin-shell))) .hero-mascot-image,
+  :where(:root:not(:has(.admin-shell))) .home-structure-image,
+  :where(:root:not(:has(.admin-shell))) .services-hero-image,
+  :where(:root:not(:has(.admin-shell))) .about-hero-image,
+  :where(:root:not(:has(.admin-shell))) .education-levels-image {
     max-height: 20.5rem !important;
   }
 
-  .services-hero-visual,
-  .about-hero-visual,
-  .education-levels-visual {
+  :where(:root:not(:has(.admin-shell))) .services-hero-visual,
+  :where(:root:not(:has(.admin-shell))) .about-hero-visual,
+  :where(:root:not(:has(.admin-shell))) .education-levels-visual {
     min-height: 18rem !important;
   }
 
-  .free-channel-highlights,
-  .benefits-grid {
+  :where(:root:not(:has(.admin-shell))) .free-channel-highlights,
+  :where(:root:not(:has(.admin-shell))) .benefits-grid {
     grid-template-columns: 1fr !important;
   }
 
-  .mobile-language-row button {
+  :where(:root:not(:has(.admin-shell))) .mobile-language-row button {
     font-size: 0.6rem !important;
     letter-spacing: 0.08em !important;
   }
 
-  .education-step-grid {
+  :where(:root:not(:has(.admin-shell))) .education-step-grid {
     min-width: 38rem !important;
   }
 }
@@ -2783,41 +2783,41 @@ main {
 }
 
 @media (max-width: 768px) {
-  .site-chrome {
+  :where(:root:not(:has(.admin-shell))) .site-chrome {
     position: fixed !important;
     inset: 0 0 auto 0 !important;
     z-index: 9999 !important;
   }
 
-  .mobile-header,
-  header.site-header {
+  :where(:root:not(:has(.admin-shell))) .mobile-header,
+  :where(:root:not(:has(.admin-shell))) header.site-header {
     position: relative !important;
     inset: auto !important;
     z-index: auto !important;
   }
 
-  main,
-  .main-content,
-  .page-content {
+  :where(:root:not(:has(.admin-shell))) main,
+  :where(:root:not(:has(.admin-shell))) .main-content,
+  :where(:root:not(:has(.admin-shell))) .page-content {
     padding-top: var(--mobile-header-height) !important;
   }
 
-  .home-hero,
-  .signals-hero,
-  .education-hero,
-  .services-hero,
-  .about-hero,
-  .page-hero,
-  main > section:first-of-type {
+  :where(:root:not(:has(.admin-shell))) .home-hero,
+  :where(:root:not(:has(.admin-shell))) .signals-hero,
+  :where(:root:not(:has(.admin-shell))) .education-hero,
+  :where(:root:not(:has(.admin-shell))) .services-hero,
+  :where(:root:not(:has(.admin-shell))) .about-hero,
+  :where(:root:not(:has(.admin-shell))) .page-hero,
+  :where(:root:not(:has(.admin-shell))) main > section:first-of-type {
     margin-top: 0 !important;
     padding-top: 28px !important;
     overflow: visible !important;
   }
 
-  h1,
-  .hero-title,
-  .page-title,
-  .hero-headline {
+  :where(:root:not(:has(.admin-shell))) h1,
+  :where(:root:not(:has(.admin-shell))) .hero-title,
+  :where(:root:not(:has(.admin-shell))) .page-title,
+  :where(:root:not(:has(.admin-shell))) .hero-headline {
     margin-top: 0 !important;
     padding-top: 0 !important;
     overflow: visible !important;
@@ -2825,84 +2825,84 @@ main {
     line-height: 1 !important;
   }
 
-  .global-ticker {
+  :where(:root:not(:has(.admin-shell))) .global-ticker {
     height: 28px !important;
     overflow: hidden !important;
     white-space: nowrap !important;
   }
 
-  .ticker-track {
+  :where(:root:not(:has(.admin-shell))) .ticker-track {
     display: flex !important;
     min-width: max-content !important;
     gap: 28px !important;
     white-space: nowrap !important;
   }
 
-  .ticker-item {
+  :where(:root:not(:has(.admin-shell))) .ticker-item {
     flex: 0 0 auto !important;
     font-size: 10px !important;
     letter-spacing: 0.12em !important;
   }
 
-  .stats-grid,
-  .hero-stats,
-  .mt-9.grid:has(.strategic-stat) {
+  :where(:root:not(:has(.admin-shell))) .stats-grid,
+  :where(:root:not(:has(.admin-shell))) .hero-stats,
+  :where(:root:not(:has(.admin-shell))) .mt-9.grid:has(.strategic-stat) {
     margin-top: 28px !important;
     gap: 14px !important;
   }
 
-  .stat-card,
-  .strategic-stat {
+  :where(:root:not(:has(.admin-shell))) .stat-card,
+  :where(:root:not(:has(.admin-shell))) .strategic-stat {
     min-height: 96px !important;
     padding: 24px 22px !important;
   }
 
-  .home-hero .grid,
-  .signals-hero .grid,
-  .education-hero .grid,
-  .services-hero .grid,
-  .about-hero .grid,
-  .page-hero .grid {
+  :where(:root:not(:has(.admin-shell))) .home-hero .grid,
+  :where(:root:not(:has(.admin-shell))) .signals-hero .grid,
+  :where(:root:not(:has(.admin-shell))) .education-hero .grid,
+  :where(:root:not(:has(.admin-shell))) .services-hero .grid,
+  :where(:root:not(:has(.admin-shell))) .about-hero .grid,
+  :where(:root:not(:has(.admin-shell))) .page-hero .grid {
     overflow: visible !important;
   }
 
-  .education-campus-section,
-  .education-levels-visual,
-  .hero-content,
-  .section-inner {
+  :where(:root:not(:has(.admin-shell))) .education-campus-section,
+  :where(:root:not(:has(.admin-shell))) .education-levels-visual,
+  :where(:root:not(:has(.admin-shell))) .hero-content,
+  :where(:root:not(:has(.admin-shell))) .section-inner {
     margin-top: 0 !important;
     transform: none !important;
   }
 }
 
 @media (max-width: 1279px) {
-  .mobile-nav-row > div {
+  :where(:root:not(:has(.admin-shell))) .mobile-nav-row > div {
     overflow-x: visible !important;
     scrollbar-width: auto !important;
   }
 
-  .mobile-nav-row .mobile-nav-link {
+  :where(:root:not(:has(.admin-shell))) .mobile-nav-row .mobile-nav-link {
     flex: 0 1 calc(33.333% - 0.45rem);
     min-width: 6.25rem;
     max-width: 9rem;
   }
 
-  .mobile-language-row > .language-switcher {
+  :where(:root:not(:has(.admin-shell))) .mobile-language-row > .language-switcher {
     width: min(100%, 22rem);
     flex-wrap: wrap;
     gap: 0.25rem;
   }
 
-  .mobile-language-row .language-option {
+  :where(:root:not(:has(.admin-shell))) .mobile-language-row .language-option {
     flex: 0 1 calc(33.333% - 0.25rem);
     min-width: 0;
   }
 
-  .language-button-inner {
+  :where(:root:not(:has(.admin-shell))) .language-button-inner {
     width: 100%;
   }
 
-  .language-flag {
+  :where(:root:not(:has(.admin-shell))) .language-flag {
     font-size: 0.92em !important;
   }
 }
@@ -2910,24 +2910,24 @@ main {
 /* Mobile: keep signal widgets and hero metrics visible — see app/mobile-system.css for layout. */
 
 @media (max-width: 480px) {
-  :root {
+  :root:where(:not(:has(.admin-shell))) {
     --mobile-header-height: 252px;
   }
 
-  .mobile-nav-row .mobile-nav-link {
+  :where(:root:not(:has(.admin-shell))) .mobile-nav-row .mobile-nav-link {
     min-width: 5.8rem;
     font-size: 0.72rem;
   }
 
-  .mobile-language-row > .language-switcher {
+  :where(:root:not(:has(.admin-shell))) .mobile-language-row > .language-switcher {
     width: min(100%, 20rem);
   }
 }
 
 /* Premium mobile parity: keep the small-screen visual language as black, sharp, and institutional as desktop. */
 @media (max-width: 768px) {
-  html,
-  body {
+  html:where(:not(:has(.admin-shell))),
+  :where(:root:not(:has(.admin-shell))) body {
     background: #000000 !important;
     color: #f4f0e8 !important;
     -webkit-font-smoothing: antialiased;
@@ -2935,13 +2935,13 @@ main {
     text-rendering: optimizeLegibility;
   }
 
-  body {
+  :where(:root:not(:has(.admin-shell))) body {
     background:
       radial-gradient(circle at 52% 0%, rgba(198, 153, 74, 0.04), transparent 22rem),
       #000000 !important;
   }
 
-  body::before {
+  :where(:root:not(:has(.admin-shell))) body::before {
     background-image:
       linear-gradient(rgba(244, 240, 232, 0.075) 1px, transparent 1px),
       linear-gradient(90deg, rgba(244, 240, 232, 0.075) 1px, transparent 1px) !important;
@@ -2950,45 +2950,45 @@ main {
     opacity: 0.72 !important;
   }
 
-  main,
-  section,
-  .home-hero,
-  .signals-hero,
-  .education-hero,
-  .services-hero,
-  .about-hero,
-  .page-hero,
-  .premium-stage,
-  .bg-paper,
-  .bg-white,
-  .bg-white\/80,
-  .bg-white\/90 {
+  :where(:root:not(:has(.admin-shell))) main,
+  :where(:root:not(:has(.admin-shell))) section,
+  :where(:root:not(:has(.admin-shell))) .home-hero,
+  :where(:root:not(:has(.admin-shell))) .signals-hero,
+  :where(:root:not(:has(.admin-shell))) .education-hero,
+  :where(:root:not(:has(.admin-shell))) .services-hero,
+  :where(:root:not(:has(.admin-shell))) .about-hero,
+  :where(:root:not(:has(.admin-shell))) .page-hero,
+  :where(:root:not(:has(.admin-shell))) .premium-stage,
+  :where(:root:not(:has(.admin-shell))) .bg-paper,
+  :where(:root:not(:has(.admin-shell))) .bg-white,
+  :where(:root:not(:has(.admin-shell))) .bg-white\/80,
+  :where(:root:not(:has(.admin-shell))) .bg-white\/90 {
     background-color: #000000 !important;
   }
 
-  .home-hero::after,
-  .signals-hero::after,
-  .education-hero::after,
-  .services-hero::after,
-  .about-hero::after,
-  .page-hero::after,
-  .education-levels-visual::before,
-  .hero-character-glow,
-  .services-hero-glow,
-  .about-hero-visual::before,
-  .education-levels-glow,
-  .section-team-depth,
-  .hero-mascot-depth {
+  :where(:root:not(:has(.admin-shell))) .home-hero::after,
+  :where(:root:not(:has(.admin-shell))) .signals-hero::after,
+  :where(:root:not(:has(.admin-shell))) .education-hero::after,
+  :where(:root:not(:has(.admin-shell))) .services-hero::after,
+  :where(:root:not(:has(.admin-shell))) .about-hero::after,
+  :where(:root:not(:has(.admin-shell))) .page-hero::after,
+  :where(:root:not(:has(.admin-shell))) .education-levels-visual::before,
+  :where(:root:not(:has(.admin-shell))) .hero-character-glow,
+  :where(:root:not(:has(.admin-shell))) .services-hero-glow,
+  :where(:root:not(:has(.admin-shell))) .about-hero-visual::before,
+  :where(:root:not(:has(.admin-shell))) .education-levels-glow,
+  :where(:root:not(:has(.admin-shell))) .section-team-depth,
+  :where(:root:not(:has(.admin-shell))) .hero-mascot-depth {
     background:
       radial-gradient(circle at 50% 42%, rgba(198, 153, 74, 0.04), transparent 22rem) !important;
     filter: none !important;
     opacity: 0.78 !important;
   }
 
-  .terminal-grid,
-  .luxury-grid,
-  .signal-grid,
-  .services-hero-grid {
+  :where(:root:not(:has(.admin-shell))) .terminal-grid,
+  :where(:root:not(:has(.admin-shell))) .luxury-grid,
+  :where(:root:not(:has(.admin-shell))) .signal-grid,
+  :where(:root:not(:has(.admin-shell))) .services-hero-grid {
     background-image:
       linear-gradient(rgba(244, 240, 232, 0.075) 1px, transparent 1px),
       linear-gradient(90deg, rgba(244, 240, 232, 0.075) 1px, transparent 1px) !important;
@@ -2997,65 +2997,65 @@ main {
     filter: none !important;
   }
 
-  h1,
-  h2,
-  h3,
-  .hero-headline,
-  .hero-title,
-  .page-title,
-  .font-serif {
+  :where(:root:not(:has(.admin-shell))) h1,
+  :where(:root:not(:has(.admin-shell))) h2,
+  :where(:root:not(:has(.admin-shell))) h3,
+  :where(:root:not(:has(.admin-shell))) .hero-headline,
+  :where(:root:not(:has(.admin-shell))) .hero-title,
+  :where(:root:not(:has(.admin-shell))) .page-title,
+  :where(:root:not(:has(.admin-shell))) .font-serif {
     color: #f4f0e8 !important;
     text-shadow: none !important;
   }
 
-  p,
-  li,
-  .text-ink,
-  .text-ink\/\[0\.42\],
-  .text-ink\/\[0\.45\],
-  .text-ink\/\[0\.48\],
-  .text-ink\/\[0\.58\],
-  .text-ink\/\[0\.62\],
-  .text-ink\/\[0\.64\],
-  .text-ink\/\[0\.65\],
-  .text-ink\/\[0\.66\],
-  .text-ink\/\[0\.68\],
-  .text-ink\/\[0\.7\],
-  .text-ink\/\[0\.72\],
-  .text-paper\/\[0\.42\],
-  .text-paper\/\[0\.48\],
-  .text-paper\/\[0\.5\],
-  .text-paper\/\[0\.55\],
-  .text-paper\/\[0\.66\],
-  .text-paper\/\[0\.68\],
-  .text-paper\/\[0\.72\],
-  .text-paper\/\[0\.76\] {
+  :where(:root:not(:has(.admin-shell))) p,
+  :where(:root:not(:has(.admin-shell))) li,
+  :where(:root:not(:has(.admin-shell))) .text-ink,
+  :where(:root:not(:has(.admin-shell))) .text-ink\/\[0\.42\],
+  :where(:root:not(:has(.admin-shell))) .text-ink\/\[0\.45\],
+  :where(:root:not(:has(.admin-shell))) .text-ink\/\[0\.48\],
+  :where(:root:not(:has(.admin-shell))) .text-ink\/\[0\.58\],
+  :where(:root:not(:has(.admin-shell))) .text-ink\/\[0\.62\],
+  :where(:root:not(:has(.admin-shell))) .text-ink\/\[0\.64\],
+  :where(:root:not(:has(.admin-shell))) .text-ink\/\[0\.65\],
+  :where(:root:not(:has(.admin-shell))) .text-ink\/\[0\.66\],
+  :where(:root:not(:has(.admin-shell))) .text-ink\/\[0\.68\],
+  :where(:root:not(:has(.admin-shell))) .text-ink\/\[0\.7\],
+  :where(:root:not(:has(.admin-shell))) .text-ink\/\[0\.72\],
+  :where(:root:not(:has(.admin-shell))) .text-paper\/\[0\.42\],
+  :where(:root:not(:has(.admin-shell))) .text-paper\/\[0\.48\],
+  :where(:root:not(:has(.admin-shell))) .text-paper\/\[0\.5\],
+  :where(:root:not(:has(.admin-shell))) .text-paper\/\[0\.55\],
+  :where(:root:not(:has(.admin-shell))) .text-paper\/\[0\.66\],
+  :where(:root:not(:has(.admin-shell))) .text-paper\/\[0\.68\],
+  :where(:root:not(:has(.admin-shell))) .text-paper\/\[0\.72\],
+  :where(:root:not(:has(.admin-shell))) .text-paper\/\[0\.76\] {
     color: #b8b8b8 !important;
     text-shadow: none !important;
   }
 
-  .hero-subtitle,
-  .section-text,
-  .section-description,
-  .lead,
-  p.text-lg,
-  p.text-xl {
+  :where(:root:not(:has(.admin-shell))) .hero-subtitle,
+  :where(:root:not(:has(.admin-shell))) .section-text,
+  :where(:root:not(:has(.admin-shell))) .section-description,
+  :where(:root:not(:has(.admin-shell))) .lead,
+  :where(:root:not(:has(.admin-shell))) p.text-lg,
+  :where(:root:not(:has(.admin-shell))) p.text-xl {
     color: #d0d0d0 !important;
   }
 
-  .glass-panel,
-  .terminal-module,
-  .education-academic-card,
-  .education-matrix,
-  .education-expansion,
-  .level-card,
-  .service-channel-card,
-  .broker-card,
-  .stat-card,
-  .strategic-stat,
-  article[class*="border"],
-  div[class*="border"][class*="bg-white"],
-  div[class*="border"][class*="bg-paper"] {
+  :where(:root:not(:has(.admin-shell))) .glass-panel,
+  :where(:root:not(:has(.admin-shell))) .terminal-module,
+  :where(:root:not(:has(.admin-shell))) .education-academic-card,
+  :where(:root:not(:has(.admin-shell))) .education-matrix,
+  :where(:root:not(:has(.admin-shell))) .education-expansion,
+  :where(:root:not(:has(.admin-shell))) .level-card,
+  :where(:root:not(:has(.admin-shell))) .service-channel-card,
+  :where(:root:not(:has(.admin-shell))) .broker-card,
+  :where(:root:not(:has(.admin-shell))) .stat-card,
+  :where(:root:not(:has(.admin-shell))) .strategic-stat,
+  :where(:root:not(:has(.admin-shell))) article[class*="border"],
+  :where(:root:not(:has(.admin-shell))) div[class*="border"][class*="bg-white"],
+  :where(:root:not(:has(.admin-shell))) div[class*="border"][class*="bg-paper"] {
     background:
       linear-gradient(135deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.01)),
       #050505 !important;
@@ -3063,50 +3063,50 @@ main {
     box-shadow: 0 18px 46px rgba(0, 0, 0, 0.5) !important;
   }
 
-  .level-card:hover,
-  .service-channel-card:hover,
-  .education-academic-card:hover,
-  .broker-card:hover {
+  :where(:root:not(:has(.admin-shell))) .level-card:hover,
+  :where(:root:not(:has(.admin-shell))) .service-channel-card:hover,
+  :where(:root:not(:has(.admin-shell))) .education-academic-card:hover,
+  :where(:root:not(:has(.admin-shell))) .broker-card:hover {
     border-color: rgba(198, 153, 74, 0.45) !important;
     box-shadow: 0 24px 60px rgba(198, 153, 74, 0.08), 0 22px 58px rgba(0, 0, 0, 0.56) !important;
   }
 
-  .premium-button-gold,
-  .level-card .learn-more,
-  .level-card .btn-more,
-  a[class*="bg-gold"],
-  button[class*="bg-gold"] {
+  :where(:root:not(:has(.admin-shell))) .premium-button-gold,
+  :where(:root:not(:has(.admin-shell))) .level-card .learn-more,
+  :where(:root:not(:has(.admin-shell))) .level-card .btn-more,
+  :where(:root:not(:has(.admin-shell))) a[class*="bg-gold"],
+  :where(:root:not(:has(.admin-shell))) button[class*="bg-gold"] {
     background: #c6994a !important;
     border-color: #c6994a !important;
     color: #000000 !important;
     box-shadow: 0 16px 34px rgba(198, 153, 74, 0.16) !important;
   }
 
-  .premium-button-gold:hover,
-  .level-card .learn-more:hover,
-  .level-card .btn-more:hover,
-  a[class*="bg-gold"]:hover,
-  button[class*="bg-gold"]:hover {
+  :where(:root:not(:has(.admin-shell))) .premium-button-gold:hover,
+  :where(:root:not(:has(.admin-shell))) .level-card .learn-more:hover,
+  :where(:root:not(:has(.admin-shell))) .level-card .btn-more:hover,
+  :where(:root:not(:has(.admin-shell))) a[class*="bg-gold"]:hover,
+  :where(:root:not(:has(.admin-shell))) button[class*="bg-gold"]:hover {
     background: #d4a858 !important;
     border-color: #d4a858 !important;
     box-shadow: 0 18px 42px rgba(198, 153, 74, 0.22) !important;
   }
 
-  .premium-button-ghost,
-  a[class*="border-ink"]:not([class*="bg-gold"]):not([class*="bg-rise"]),
-  button[class*="border-ink"]:not([class*="bg-gold"]):not([class*="bg-rise"]) {
+  :where(:root:not(:has(.admin-shell))) .premium-button-ghost,
+  :where(:root:not(:has(.admin-shell))) a[class*="border-ink"]:not([class*="bg-gold"]):not([class*="bg-rise"]),
+  :where(:root:not(:has(.admin-shell))) button[class*="border-ink"]:not([class*="bg-gold"]):not([class*="bg-rise"]) {
     background: #0b0b0b !important;
     border-color: rgba(198, 153, 74, 0.35) !important;
     color: #f4f0e8 !important;
   }
 
-  a[class*="bg-rise"],
-  button[class*="bg-rise"] {
+  :where(:root:not(:has(.admin-shell))) a[class*="bg-rise"],
+  :where(:root:not(:has(.admin-shell))) button[class*="bg-rise"] {
     box-shadow: none !important;
   }
 
-  img,
-  svg {
+  :where(:root:not(:has(.admin-shell))) img,
+  :where(:root:not(:has(.admin-shell))) svg {
     image-rendering: auto;
   }
 }
@@ -3117,13 +3117,13 @@ main {
 }
 
 @media (max-width: 1279px) {
-  .mobile-language-row {
+  :where(:root:not(:has(.admin-shell))) .mobile-language-row {
     align-items: center !important;
     justify-content: center !important;
     padding-top: 0.5rem !important;
   }
 
-  .mobile-language-row > .mobile-language-grid {
+  :where(:root:not(:has(.admin-shell))) .mobile-language-row > .mobile-language-grid {
     display: grid !important;
     width: min(100%, 24rem) !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -3133,7 +3133,7 @@ main {
     padding: 0.65rem !important;
   }
 
-  .mobile-language-grid .language-option {
+  :where(:root:not(:has(.admin-shell))) .mobile-language-grid .language-option {
     min-height: 2.55rem !important;
     width: 100% !important;
     padding: 0.45rem 0.65rem !important;
@@ -3143,13 +3143,13 @@ main {
     font-size: 0.74rem !important;
   }
 
-  .mobile-language-grid .language-option[aria-pressed="true"] {
+  :where(:root:not(:has(.admin-shell))) .mobile-language-grid .language-option[aria-pressed="true"] {
     border-color: #c6994a;
     background: #c6994a;
     color: #050505;
   }
 
-  .mobile-language-compact {
+  :where(:root:not(:has(.admin-shell))) .mobile-language-compact {
     display: inline-flex;
     height: 36px;
     align-items: center;
@@ -3165,7 +3165,7 @@ main {
     transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
   }
 
-  .mobile-language-compact:hover {
+  :where(:root:not(:has(.admin-shell))) .mobile-language-compact:hover {
     transform: translateY(-1px);
     border-color: rgba(201, 155, 62, 0.75);
     background: rgba(10, 10, 10, 0.92);
@@ -3173,45 +3173,45 @@ main {
 }
 
 @media (min-width: 430px) and (max-width: 1279px) {
-  .mobile-language-row > .mobile-language-grid {
+  :where(:root:not(:has(.admin-shell))) .mobile-language-row > .mobile-language-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   }
 }
 
 @media (max-width: 768px) {
-  main,
-  .main-content,
-  .page-content {
+  :where(:root:not(:has(.admin-shell))) main,
+  :where(:root:not(:has(.admin-shell))) .main-content,
+  :where(:root:not(:has(.admin-shell))) .page-content {
     padding-top: var(--mobile-header-height) !important;
   }
 
-  .hero,
-  .page-hero,
-  .insights-hero,
-  .signals-hero,
-  .education-hero,
-  .services-hero,
-  .about-hero,
-  main > section:first-of-type {
+  :where(:root:not(:has(.admin-shell))) .hero,
+  :where(:root:not(:has(.admin-shell))) .page-hero,
+  :where(:root:not(:has(.admin-shell))) .insights-hero,
+  :where(:root:not(:has(.admin-shell))) .signals-hero,
+  :where(:root:not(:has(.admin-shell))) .education-hero,
+  :where(:root:not(:has(.admin-shell))) .services-hero,
+  :where(:root:not(:has(.admin-shell))) .about-hero,
+  :where(:root:not(:has(.admin-shell))) main > section:first-of-type {
     margin-top: 0 !important;
     padding-top: 28px !important;
     padding-bottom: 44px !important;
     overflow: visible !important;
   }
 
-  .page-hero h1,
-  .insights-hero h1 {
+  :where(:root:not(:has(.admin-shell))) .page-hero h1,
+  :where(:root:not(:has(.admin-shell))) .insights-hero h1 {
     font-size: clamp(42px, 10vw, 54px) !important;
     line-height: 1 !important;
   }
 
-  .page-hero p,
-  .insights-hero p {
+  :where(:root:not(:has(.admin-shell))) .page-hero p,
+  :where(:root:not(:has(.admin-shell))) .insights-hero p {
     font-size: 17px;
     line-height: 1.55;
   }
 
-  .mobile-nav-row > div {
+  :where(:root:not(:has(.admin-shell))) .mobile-nav-row > div {
     flex-wrap: nowrap !important;
     justify-content: flex-start !important;
     overflow-x: auto !important;
@@ -3220,11 +3220,11 @@ main {
     scrollbar-width: none;
   }
 
-  .mobile-nav-row > div::-webkit-scrollbar {
+  :where(:root:not(:has(.admin-shell))) .mobile-nav-row > div::-webkit-scrollbar {
     display: none;
   }
 
-  .mobile-nav-row .mobile-nav-link {
+  :where(:root:not(:has(.admin-shell))) .mobile-nav-row .mobile-nav-link {
     display: inline-flex !important;
     height: 42px !important;
     min-height: 42px !important;
@@ -3237,19 +3237,19 @@ main {
     scroll-snap-align: start;
   }
 
-  .global-ticker {
+  :where(:root:not(:has(.admin-shell))) .global-ticker {
     height: 26px !important;
     overflow: hidden !important;
     white-space: nowrap !important;
   }
 
-  .global-ticker > div {
+  :where(:root:not(:has(.admin-shell))) .global-ticker > div {
     min-height: 26px !important;
     padding-top: 0.25rem !important;
     padding-bottom: 0.25rem !important;
   }
 
-  .ticker-track {
+  :where(:root:not(:has(.admin-shell))) .ticker-track {
     display: flex !important;
     min-width: max-content !important;
     gap: 28px !important;
@@ -3257,7 +3257,7 @@ main {
     animation: tickerMove 30s linear infinite !important;
   }
 
-  .ticker-item {
+  :where(:root:not(:has(.admin-shell))) .ticker-item {
     flex: 0 0 auto !important;
     font-size: 10px !important;
     letter-spacing: 0.12em !important;
