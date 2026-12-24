@@ -181,6 +181,8 @@ const copy: Record<SupportedLocale, PortalCopy> = {
     bannerTitle: "Sonraki seviye stratejiktir.",
     bannerCta: "Kurt seviyesi kanalına gir",
     bannerExtra: "Piyasa okumanızı geliştirin. Stratejik görüşünüzü genişletin.",
+    bannerEyebrow: "Varejo Investidor | Kurt Seviyesi",
+    bannerSubtitle: "Piyasayı anlamak, yalnızca fiyatı izlemekten farklıdır. Uzman içeriklere, finansal zekâya, analizlere ve küresel piyasa bakışlarına erişin.",
   }),
   ru: fill({
     subtitle: "Финансовый интеллект, чтобы понимать меняющийся мир. Анализ, статьи и видео о мировой экономике, геополитике, инвестициях и рынках.",
@@ -191,6 +193,8 @@ const copy: Record<SupportedLocale, PortalCopy> = {
     bannerTitle: "Следующий уровень стратегический.",
     bannerCta: "Войти в канал уровня Волка",
     bannerExtra: "Развивайте чтение рынка. Расширяйте стратегический взгляд.",
+    bannerEyebrow: "Varejo Investidor | Уровень Волка",
+    bannerSubtitle: "Понимать рынок — не то же самое, что только следить за ценой. Получите доступ к специальным материалам, финансовой аналитике и взглядам на глобальные рынки.",
   }),
   id: fill({
     subtitle: "Kecerdasan finansial untuk memahami dunia yang berubah. Jelajahi analisis, artikel, video, dan konten khusus tentang ekonomi global, geopolitik, investasi, dan pasar.",
@@ -201,6 +205,8 @@ const copy: Record<SupportedLocale, PortalCopy> = {
     bannerTitle: "Level berikutnya bersifat strategis.",
     bannerCta: "Masuk kanal Level Serigala",
     bannerExtra: "Kembangkan pembacaan pasar. Perluas visi strategis.",
+    bannerEyebrow: "Varejo Investidor | Level Serigala",
+    bannerSubtitle: "Memahami pasar berbeda dari hanya mengikuti harga. Akses konten khusus, intelijen keuangan, analisis, dan perspektif pasar global.",
   }),
   vi: fill({
     subtitle: "Trí tuệ tài chính để hiểu một thế giới đang chuyển đổi. Khám phá phân tích, bài viết, video và nội dung chuyên sâu về kinh tế toàn cầu, địa chính trị, đầu tư và thị trường.",
@@ -211,6 +217,8 @@ const copy: Record<SupportedLocale, PortalCopy> = {
     bannerTitle: "Cấp tiếp theo mang tính chiến lược.",
     bannerCta: "Vào kênh Cấp Sói",
     bannerExtra: "Phát triển cách đọc thị trường. Mở rộng tầm nhìn chiến lược.",
+    bannerEyebrow: "Varejo Investidor | Cấp Sói",
+    bannerSubtitle: "Hiểu thị trường khác với chỉ theo dõi giá. Tiếp cận nội dung chuyên sâu, trí tuệ tài chính, phân tích và góc nhìn về thị trường toàn cầu.",
   }),
   th: fill({
     subtitle: "ปัญญาทางการเงินเพื่อเข้าใจโลกที่กำลังเปลี่ยน สำรวจบทวิเคราะห์ บทความ วิดีโอ และเนื้อหาเฉพาะด้านเศรษฐกิจโลก ภูมิรัฐศาสตร์ การลงทุน และตลาด",
@@ -221,6 +229,8 @@ const copy: Record<SupportedLocale, PortalCopy> = {
     bannerTitle: "ระดับถัดไปคือกลยุทธ์",
     bannerCta: "เข้าช่องระดับหมาป่า",
     bannerExtra: "พัฒนาการอ่านตลาด ขยายวิสัยทัศน์เชิงกลยุทธ์",
+    bannerEyebrow: "Varejo Investidor | ระดับหมาป่า",
+    bannerSubtitle: "การเข้าใจตลาดต่างจากการติดตามราคาเพียงอย่างเดียว เข้าถึงเนื้อหาเฉพาะทาง ความรู้ทางการเงิน บทวิเคราะห์ และมุมมองต่อตลาดโลก",
   }),
   tl: fill({
     subtitle: "Katalinuhang pinansyal para maunawaan ang mundong nagbabago. Tuklasin ang pagsusuri, artikulo, video, at espesyal na nilalaman tungkol sa pandaigdigang ekonomiya, geopolitika, pamumuhunan, at merkado.",
@@ -231,6 +241,8 @@ const copy: Record<SupportedLocale, PortalCopy> = {
     bannerTitle: "Ang susunod na antas ay estratehiko.",
     bannerCta: "Pumasok sa kanal ng Antas Lobo",
     bannerExtra: "Paunlarin ang pagbasa mo sa merkado. Palawakin ang estratehikong pananaw.",
+    bannerEyebrow: "Varejo Investidor | Antas Lobo",
+    bannerSubtitle: "Ang pag-unawa sa merkado ay iba sa pagsunod lamang sa presyo. Abutin ang espesyal na nilalaman, katalinuhang pinansyal, pagsusuri, at pananaw sa pandaigdigang merkado.",
   }),
   zh: fill({
     subtitle: "理解变化中的世界所需的金融智慧。探索关于全球经济、地缘政治、投资与金融市场的分析、文章和视频。",
@@ -241,6 +253,8 @@ const copy: Record<SupportedLocale, PortalCopy> = {
     bannerTitle: "下一层级是战略。",
     bannerCta: "进入狼级频道",
     bannerExtra: "发展你的市场阅读。扩展战略视野。",
+    bannerEyebrow: "Varejo Investidor | 狼级",
+    bannerSubtitle: "理解市场不同于只跟随价格。获取专业内容、金融智慧、分析以及对全球市场的视角。",
   }),
   ja: fill({
     subtitle: "変化する世界を理解するための金融インテリジェンス。世界経済、地政学、投資、金融市場に関する分析、記事、動画を探る。",
@@ -251,6 +265,8 @@ const copy: Record<SupportedLocale, PortalCopy> = {
     bannerTitle: "次の段階は戦略的です。",
     bannerCta: "ウルフレベルのチャンネルへ",
     bannerExtra: "市場の読みを育てる。戦略的な視野を広げる。",
+    bannerEyebrow: "Varejo Investidor | ウルフレベル",
+    bannerSubtitle: "市場を理解することは、価格だけを追うこととは異なります。専門コンテンツ、金融インテリジェンス、分析、世界市場への視点にアクセスできます。",
   }),
   ko: fill({
     subtitle: "변화하는 세계를 이해하기 위한 금융 인텔리전스. 글로벌 경제, 지정학, 투자, 금융시장에 대한 분석, 글, 영상을 살펴보세요.",
@@ -261,6 +277,8 @@ const copy: Record<SupportedLocale, PortalCopy> = {
     bannerTitle: "다음 단계는 전략입니다.",
     bannerCta: "울프 레벨 채널 입장",
     bannerExtra: "시장 읽기를 키우세요. 전략적 시야를 넓히세요.",
+    bannerEyebrow: "Varejo Investidor | 울프 레벨",
+    bannerSubtitle: "시장을 이해하는 일은 가격만 따라가는 일과 다릅니다. 전문 콘텐츠, 금융 인텔리전스, 분석, 글로벌 시장에 대한 시각에 접근하세요.",
   }),
   pl: fill({
     subtitle: "Inteligencja finansowa, by rozumieć zmieniający się świat. Analizy, artykuły i wideo o gospodarce globalnej, geopolityce, inwestycjach i rynkach.",
@@ -271,6 +289,8 @@ const copy: Record<SupportedLocale, PortalCopy> = {
     bannerTitle: "Następny poziom jest strategiczny.",
     bannerCta: "Wejdź do kanału poziomu Wilka",
     bannerExtra: "Rozwijaj czytanie rynku. Poszerz wizję strategiczną.",
+    bannerEyebrow: "Varejo Investidor | Poziom Wilka",
+    bannerSubtitle: "Rozumienie rynku to coś innego niż samo śledzenie ceny. Uzyskaj dostęp do treści specjalistycznych, inteligencji finansowej, analiz i perspektyw rynków globalnych.",
   }),
   ur: fill({
     subtitle: "بدلتی دنیا کو سمجھنے کے لیے مالی ذہانت۔ عالمی معیشت، جغرافیہ سیاست، سرمایہ کاری اور منڈیوں پر تجزیے، مضامین اور ویڈیوز دیکھیں۔",
@@ -281,6 +301,8 @@ const copy: Record<SupportedLocale, PortalCopy> = {
     bannerTitle: "اگلا درجہ حکمت عملی کا ہے۔",
     bannerCta: "ولف سطح کے چینل میں داخل ہوں",
     bannerExtra: "بازار پڑھنے کی صلاحیت بڑھائیں۔ حکمت عملی کا زاویہ وسیع کریں۔",
+    bannerEyebrow: "Varejo Investidor | ولف سطح",
+    bannerSubtitle: "بازار کو سمجھنا صرف قیمت دیکھنے سے مختلف ہے۔ خصوصی مواد، مالی ذہانت، تجزیے اور عالمی منڈیوں کے نقطہ نظر تک رسائی حاصل کریں۔",
   }),
   bn: fill({
     subtitle: "বদলে যাওয়া পৃথিবী বুঝতে আর্থিক বুদ্ধিমত্তা। বৈশ্বিক অর্থনীতি, ভূরাজনীতি, বিনিয়োগ ও বাজার নিয়ে বিশ্লেষণ, নিবন্ধ ও ভিডিও দেখুন।",
@@ -291,6 +313,8 @@ const copy: Record<SupportedLocale, PortalCopy> = {
     bannerTitle: "পরের স্তর কৌশলগত।",
     bannerCta: "উলফ স্তরের চ্যানেলে ঢুকুন",
     bannerExtra: "বাজার পড়ার ক্ষমতা গড়ুন। কৌশলগত দৃষ্টি বাড়ান।",
+    bannerEyebrow: "Varejo Investidor | উলফ স্তর",
+    bannerSubtitle: "বাজার বোঝা শুধু দাম অনুসরণ করা থেকে আলাদা। বিশেষায়িত বিষয়, আর্থিক বুদ্ধিমত্তা, বিশ্লেষণ ও বৈশ্বিক বাজারের দৃষ্টিভঙ্গিতে প্রবেশ করুন।",
   }),
 };
 

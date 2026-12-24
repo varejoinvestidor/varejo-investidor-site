@@ -2,6 +2,7 @@
 
 import { getLoboChannelUrlWithFallback } from "../../data/whatsappChannels";
 import { CHANNEL_SPLIT_BANNER_MEDIA } from "../../data/institutionalLevelPages/types";
+import { articleBannerAlt } from "../../publisher/data/articleBannerPresets";
 import { loboChannelBannerCopy } from "./channelBannerCopy";
 import { ChannelSplitBannerA } from "./ChannelSplitBannerA";
 import type { ChannelBannerImageDisplay } from "./channelBannerDisplay";
@@ -22,7 +23,7 @@ export function LoboChannelBanner({ language = "pt", href: hrefProp, className =
   return (
     <ChannelSplitBannerA
       image={media.hero}
-      imageAlt={media.heroAlt}
+      imageAlt={articleBannerAlt(language, "lobo")}
       eyebrow={copy.eyebrow}
       title={copy.title}
       subtitle={copy.subtitle}

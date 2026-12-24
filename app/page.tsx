@@ -6,6 +6,7 @@ import { AdaptiveEditorialImage } from "../src/components/AdaptiveEditorialImage
 import Image from "next/image";
 import { EditorialCardIllustration } from "../src/components/EditorialCardIllustration";
 import { FinanceCardMark, type FinanceMark } from "../src/components/FinanceCardVisual";
+import { fxproBannerSrc } from "../src/data/fxproBanners";
 import { FormigaChannelBanner } from "../src/components/banners/FormigaChannelBanner";
 import { InstitutionPartnersSection } from "../src/components/institutions/InstitutionPartnersSection";
 import { INSTITUTIONAL_CHARACTER_ART } from "../src/data/institutionalCharacterArt";
@@ -909,24 +910,6 @@ const homeFxproLinks: Record<Locale, string> = {
   ko: "https://direct.fxpro.group/en/partner/77014650?platform=web",
 };
 
-const homeFxproBanners: Record<Locale, string> = {
-  pt: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-pt-fscm-1324x150.png",
-  en: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-  es: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-es-fscm-1324x150.png",
-  fr: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-  de: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-  hi: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-  ar: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-  tr: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-  id: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-  vi: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-  ru: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-  ur: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-  bn: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-  th: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-  ja: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-  ko: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-};
 
 const binanceLink = "https://accounts.binance.com/register?ref=453580362";
 
@@ -2134,7 +2117,7 @@ export default function Home() {
             </div>
             {!rolloutLocale ? <a href={homeFxproLinks[locale]} target="_blank" rel="noopener noreferrer" onClick={() => trackVarejoClick("fxpro_click", { locale, source: "home_banner" })} className="group relative mx-auto mt-6 block w-full max-w-[1324px] overflow-hidden rounded-sm transition duration-300 hover:-translate-y-0.5">
               <Image
-                src={homeFxproBanners[locale]}
+                src={fxproBannerSrc(locale)}
                 alt="FxPro Banner"
                 width={1324}
                 height={150}
