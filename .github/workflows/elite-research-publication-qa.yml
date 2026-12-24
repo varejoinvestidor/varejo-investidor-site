@@ -1,0 +1,38 @@
+name: Elite publication isolated QA
+on:
+  pull_request:
+    paths:
+      - 'supabase/review/elite_research_publications.sql'
+      - 'tests/elite-research-publications.pg.sql'
+      - 'tests/elite-research-publications.test.mjs'
+      - 'src/elite/research/**'
+      - '.github/workflows/elite-research-publication-qa.yml'
+permissions:
+  contents: read
+jobs:
+  disposable-db:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: elite_research_test
+          POSTGRES_PASSWORD: local-only-fixture
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d elite_research_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Calendar and aggregation tests
+        run: node --test tests/elite-research-periods.test.mjs tests/elite-research-publications.test.mjs
+      - name: Execute migration and assertions in disposable PostgreSQL
+        env:
+          PGPASSWORD: local-only-fixture
+        run: psql -h 127.0.0.1 -U postgres -d elite_research_test -v ON_ERROR_STOP=1 -f tests/elite-research-publications.pg.sql
