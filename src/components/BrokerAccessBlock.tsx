@@ -4,45 +4,12 @@ import { motion } from "framer-motion";
 import { EditorialCardIllustration } from "./EditorialCardIllustration";
 import type { Locale } from "../i18n";
 import { isRtlLocale } from "../i18n/locales";
+import { fxproBannerSrc } from "../data/fxproBanners";
 import { fxproButtonLabels, fxproLinks } from "../data/fxproLinks";
 import { fadeUp } from "./SiteSections";
 
 const cryptoLink = "https://accounts.binance.com/register?ref=453580362";
 
-const fxproBanners: Record<Locale, { src: string; alt: string }> = {
-  pt: {
-    src: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-pt-fscm-1324x150.png",
-    alt: "Banner FxPro em português",
-  },
-  en: {
-    src: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-    alt: "FxPro banner in English",
-  },
-  es: {
-    src: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-es-fscm-1324x150.png",
-    alt: "Banner FxPro en español",
-  },
-  hi: {
-    src: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-hi-fscm-1324x150.png",
-    alt: "हिंदी में FxPro बैनर",
-  },
-  ar: {
-    src: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-ar-fscm-1324x150.png",
-    alt: "لافتة FxPro باللغة العربية",
-  },
-  tr: {
-    src: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-tr-fscm-1324x150.png",
-    alt: "Türkçe FxPro bannerı",
-  },
-  id: {
-    src: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-    alt: "FxPro banner Bahasa Indonesia",
-  },
-  vi: {
-    src: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-    alt: "FxPro banner tiếng Việt",
-  },
-};
 
 const copy: Record<
   Locale,
@@ -186,7 +153,7 @@ const copy: Record<
 
 export function BrokerAccessBlock({ locale }: { locale: Locale }) {
   const data = copy[locale] ?? copy.en;
-  const banner = fxproBanners[locale] ?? fxproBanners.en;
+  const banner = { src: fxproBannerSrc(locale), alt: "FxPro" };
   const forexLink = fxproLinks[locale] ?? fxproLinks.en;
   const isRtl = isRtlLocale(locale);
   const cards = [

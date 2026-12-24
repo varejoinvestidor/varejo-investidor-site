@@ -2,6 +2,7 @@
 
 import { getFormigaChannelUrl } from "../../data/whatsappChannels";
 import { CHANNEL_SPLIT_BANNER_MEDIA } from "../../data/institutionalLevelPages/types";
+import { articleBannerAlt } from "../../publisher/data/articleBannerPresets";
 import { formigaChannelBannerCopy } from "./channelBannerCopy";
 import { ChannelSplitBannerA } from "./ChannelSplitBannerA";
 
@@ -25,7 +26,7 @@ export function FormigaChannelBanner({ language = "pt", href: hrefProp, classNam
   return (
     <ChannelSplitBannerA
       image={media.hero}
-      imageAlt={media.heroAlt}
+      imageAlt={articleBannerAlt(language, "formiga")}
       eyebrow={copy.eyebrow}
       title={copy.title}
       subtitle={copy.subtitle}

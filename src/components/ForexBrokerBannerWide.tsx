@@ -1,4 +1,5 @@
 import type { Locale } from "../i18n";
+import { fxproBannerSrc } from "../data/fxproBanners";
 import { fxproLinks } from "../data/fxproLinks";
 
 export function ForexBrokerBannerWide({ language }: { language: Locale }) {
@@ -6,70 +7,7 @@ export function ForexBrokerBannerWide({ language }: { language: Locale }) {
     return null;
   }
 
-  const banners = {
-    pt: {
-      src: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-pt-fscm-1324x150.png",
-      alt: "FxPro Banner",
-    },
-    en: {
-      src: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-      alt: "FxPro Banner EN/HI",
-    },
-    hi: {
-      src: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-      alt: "FxPro Banner EN/HI",
-    },
-    ar: {
-      src: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-      alt: "FxPro Banner AR",
-    },
-    tr: {
-      src: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-      alt: "FxPro Banner TR",
-    },
-    es: {
-      src: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-es-fscm-1324x150.png",
-      alt: "FxPro Banner ES",
-    },
-    fr: {
-      src: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-      alt: "FxPro Banner FR",
-    },
-    id: {
-      src: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-      alt: "FxPro Banner ID",
-    },
-    vi: {
-      src: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-      alt: "FxPro Banner VI",
-    },
-    th: {
-      src: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-      alt: "FxPro Banner TH",
-    },
-    ru: {
-      src: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-      alt: "FxPro Banner RU",
-    },
-    ur: {
-      src: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-      alt: "FxPro Banner UR",
-    },
-    bn: {
-      src: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-      alt: "FxPro Banner BN",
-    },
-    ja: {
-      src: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-      alt: "FxPro Banner JA",
-    },
-    ko: {
-      src: "https://fxpro-cdn.cloud/repo/marketing-portal-direct/banners/mclaren-orange-en-fscm-1324x150.png",
-      alt: "FxPro Banner KO",
-    },
-  };
-
-  const banner = banners[language] ?? banners.en;
+  const banner = { src: fxproBannerSrc(language), alt: "FxPro" };
   const ctaMap = {
     pt: { before: "ABRA SUA CONTA E ", highlight: "COMECE A NEGOCIAR", after: " AGORA.", second: "CLIQUE NO BANNER." },
     en: { before: "OPEN YOUR ACCOUNT AND ", highlight: "START TRADING", after: " NOW.", second: "CLICK THE BANNER." },
