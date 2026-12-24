@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const LINKS = [
+  { href: "/admin/relatorio-elite/diario", label: "Relatório do dia" },
   { href: "/admin/relatorio-elite", label: "Operações" },
   { href: "/admin/relatorio-elite/desempenho", label: "Desempenho & lotes" },
 ];
