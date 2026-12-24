@@ -16,7 +16,7 @@ const field="admin-control min-h-11 rounded-lg border border-line/30 px-3 py-2 w
 const button="inline-flex rounded-lg border border-line/30 px-4 py-2 text-sm font-semibold";
 function value(s:string|number|null|undefined){return s==null?"—":typeof s==="string"?s.replace(".",","):String(s)}
 export default async function ResearchPage({searchParams}:{searchParams?:{search?:string;operation?:string;kind?:string;anchor?:string;notice?:string}}){
-  await requirePublisherManagerPage();
+  const profile=await requirePublisherManagerPage();
   const search=typeof searchParams?.search==="string"?searchParams.search:"";
   const operation=typeof searchParams?.operation==="string"?searchParams.operation:"";
   const kind=["day","week","month"].includes(searchParams?.kind??"")?searchParams!.kind!:"day";
@@ -32,6 +32,7 @@ export default async function ResearchPage({searchParams}:{searchParams?:{search
   return <div className="space-y-6 text-paper">
     <header className="space-y-2">
       <Link href="/admin/relatorio-elite" className="text-xs text-paper/65">← Operações Elite</Link>
+      {profile.role==="admin"&&<div><Link href="/admin/relatorio-elite/research/publicar" className={button}>Central de publicação</Link></div>}
       <h1 className="font-serif text-3xl md:text-4xl">Elite Research | Conferência de resultados</h1>
       <p className="max-w-3xl text-paper/70">Classifique um sinal encerrado, confirme a data e a unidade com evidência documental e revise a prévia por período. Esta camada não altera os pips históricos, não publica relatórios e não envia mensagens.</p>
     </header>
