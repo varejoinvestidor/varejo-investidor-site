@@ -1,0 +1,30 @@
+name: Elite research public dashboard QA
+on:
+  pull_request:
+    paths:
+      - 'app/elite-research/**'
+      - 'app/api/elite/report/**'
+      - 'src/elite/reportPreview.mjs'
+      - 'public/elite-research-assets/**'
+      - 'tests/elite-research-preview.test.mjs'
+      - 'tests/elite-research-mobile.browser.test.mjs'
+      - '.github/workflows/elite-research-public-qa.yml'
+permissions:
+  contents: read
+jobs:
+  public-dashboard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test tests/elite-research-preview.test.mjs
+      - name: Install pinned browser test tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/vi-research-playwright" --no-save --ignore-scripts playwright@1.65.0 typescript@5.9.3
+          node "$RUNNER_TEMP/vi-research-playwright/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Real Chromium mobile and RTL QA (fixture only)
+        env:
+          VI_PW_DIR: ${{ runner.temp }}/vi-research-playwright
+        run: node --test tests/elite-research-mobile.browser.test.mjs
