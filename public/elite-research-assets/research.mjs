@@ -3,7 +3,8 @@ import {COPY, EXTRA} from "./copy.mjs";
 export const LOCALES = Object.keys(COPY.r);
 export const RTL = new Set(["ar","fa","ur","he"]);
 const classes = ["forex","commodity","index","crypto","etf","equity","unknown"];
-const marketRoutes = ["/forex","/commodities","/etfs","/cripto","/etfs","/acoes",null];
+// Hide the index link until a dedicated destination is verified; an ETF page is not an index page.
+const marketRoutes = ["/forex","/commodities",null,"/cripto","/etfs","/acoes",null];
 const FX = new Set("USD EUR JPY GBP CHF CAD AUD NZD SGD NOK SEK DKK PLN ZAR TRY MXN CNH CNY CZK HUF RUB BRL HKD INR KRW".split(" "));
 const ETFs = new Set("SPY QQQ IVV VOO VTI VT IWM DIA EEM VEA VWO BND TLT GLD SLV BOVA11 IVVB11 SMAL11 NASD11 WRLD11 GOLD11 ACWI11 SPXI11".split(" "));
 const stocks = new Set("AAPL NVDA MSFT TSLA AMZN META GOOGL GOOG JPM XOM KO WMT PFE NFLX AMD INTC V MA BABA PETR4 VALE3 ITUB4 BBAS3 BBDC4 WEGE3 MGLU3 ABEV3".split(" "));
