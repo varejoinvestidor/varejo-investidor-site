@@ -1,0 +1,9 @@
+# Auditoria operacional de artigos por idioma
+
+A rota GET `/api/publisher/article-language-audit` está disponível apenas para uma conta autenticada com perfil **admin**. Use-a no mesmo domínio e na mesma sessão do Admin. Ela devolve JSON privado sem cache. A consulta usa a sessão normal e as permissões de leitura do banco. Não ativa tradução, não altera artigos, não usa a chave de serviço e não redireciona resultados para terceiros.
+
+- `byLanguage[].rows`: contagem de registros visíveis, por status interpretado. `sourceGroups`: cobertura de cada idioma no conjunto de grupos com fonte PT. `publishedPtSourceGroups`: o mesmo recorte apenas para fontes PT já publicadas. Se há várias variantes no mesmo idioma, as linhas estão no grupo e o rótulo de cobertura prioriza a versão pública; as contagens de linhas não escondem os demais rascunhos.
+- `groups`: fonte PT escolhida por status (publicada primeiro), atualização e ID; matriz por idioma com variantes e status original. `missing` significa que não há variante; não é sinônimo de rascunho. Um status `published` com data futura ou inválida aparece como `not-live`.
+- `duplicateTitleWarnings`: título igual ao título PT daquele grupo após normalizar maiúsculas, espaços e Unicode. É um aviso de revisão, não uma conclusão sobre o idioma do corpo.
+- `unlinked`: linhas sem origem PT ou sem ID de grupo. Isso pode incluir artigos originalmente escritos em outro idioma. `unsupported` mostra códigos fora da grade. `tl` é Filipino; endereço público usa `fil`.
+- A leitura conta exatamente, percorre lotes ordenados e compara quantidade, IDs e último registro atualizado no fim. Não é um snapshot transacional. Divergência, indisponibilidade ou teto (10.000 registros / 1.200 grupos PT) produzem erro explícito, nunca um relatório parcial. Não é feita varredura de mídia nem leitura do corpo.
