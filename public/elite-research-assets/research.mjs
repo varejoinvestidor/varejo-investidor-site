@@ -113,7 +113,7 @@ export function mount(root=document, win=window) {
   async function refresh(){
     if(busy)return;busy=true;if(el("refresh"))el("refresh").disabled=true;
     const ctl=new AbortController(),timer=win.setTimeout(()=>ctl.abort(),15000);
-    try{const response=await win.fetch("/api/elite/report",{cache:"no-store",credentials:"omit",signal:ctl.signal,headers:{Accept:"application/json"}});if(!response.ok)throw Error("Unavailable");snapshot=validateReport(await response.json());failed=false;}catch{failed=true;}finally{win.clearTimeout(timer);busy=false;render()}
+    try{const response=await win.fetch("/api/elite/report",{cache:"no-store",credentials:"same-origin",signal:ctl.signal,headers:{Accept:"application/json"}});if(!response.ok)throw Error("Unavailable");snapshot=validateReport(await response.json());failed=false;}catch{failed=true;}finally{win.clearTimeout(timer);busy=false;render()}
   }
   render();refresh();const interval=win.setInterval(()=>{if(!root.hidden)refresh()},60000);
   return ()=>win.clearInterval(interval);
