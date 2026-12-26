@@ -115,6 +115,16 @@ test("Real Chromium: PT, AR, HE at 360 and 390 CSS px, data and RTL render witho
           await page.evaluate(()=>window.setFixtureTheme("dark"));
           await page.waitForFunction(() => document.querySelector("#host").shadowRoot.querySelector(".vi-research-root").dataset.theme==="dark");
           checkLayout(await inspect());
+          assert.equal(await page.locator('[data-view="charts"]').getAttribute("aria-pressed"),"true");
+          await page.locator('[data-view="history"]').click();
+          assert.equal(await page.locator(".mobile-months").isVisible(),true);
+          assert.equal(await page.locator(".table-wrap").isVisible(),false);
+          await page.locator(".month-card summary").first().click();
+          assert.equal(await page.locator(".month-card[open] dl div").count(),6);
+          await page.locator('[data-view="markets"]').click();
+          assert.equal(await page.locator(".markets").isVisible(),true);
+          await page.locator('[data-view="tools"]').click();
+          assert.equal(await page.locator(".toolgrid").isVisible(),true);
           await page.locator("#refresh").click();
           assert.equal(await page.evaluate(()=>window.refreshCount),1);
           assert.equal(apiCalls,0);

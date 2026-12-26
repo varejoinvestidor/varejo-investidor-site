@@ -1,66 +1,35 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { ELITE_LOT_SIZES, formatUsd, lotTableRows } from "../lotPips";
-import type { EliteMonthlyReportRow, EliteOperationRow } from "../types";
+import type { EliteMonthlyReportRow } from "../types";
+import type {AdminPerformanceSnapshot,PerformanceReadOnlyRow} from "./performanceSnapshot";
 import { formatPipsDisplay } from "../pips";
-import { resolveOperationPips } from "../resolveOperationPips";
-import { computeTraderPerformance } from "../traderPerformance";
-import { tradeResultFromRow, tradeResultLabel } from "./tradeResult";
 import { EliteSchemaAlert } from "./EliteSchemaAlert";
 import { ElitePerformanceCharts } from "./ElitePerformanceCharts";
 import { ElitePeriodTrendChart } from "../ElitePeriodTrendChart";
 import { EliteMonthlyConsolidatedPanel } from "./EliteMonthlyConsolidatedPanel";
-import {
-  ELITE_ADMIN_OPS_INITIAL,
-  ELITE_ADMIN_OPS_LOAD_MORE,
-} from "../constants";
 import { EliteAdminAssetChart } from "./EliteAdminAssetChart";
 import { EliteAdminMonthlyHeatmap } from "./EliteAdminMonthlyHeatmap";
-import { buildAssetCounts } from "./buildAssetCounts";
-import { formatOperationTradeDate, selectRecentClosedPublic, sortAdminOperations } from "./sortOperations";
 
 type Props = {
-  operations: EliteOperationRow[];
+  snapshot:AdminPerformanceSnapshot|null;
   monthly: EliteMonthlyReportRow[];
-  totalOperations?: number;
   loadError?: string | null;
 };
 
-export function ElitePerformanceAdmin({ operations, monthly, totalOperations, loadError }: Props) {
-  const publicOps = useMemo(() => operations.filter((o) => o.show_public), [operations]);
-  const performance = useMemo(() => computeTraderPerformance(operations), [operations]);
-  const assetSlices = useMemo(() => buildAssetCounts(operations, true), [operations]);
-  const sortedOps = useMemo(() => sortAdminOperations(operations), [operations]);
-  const [opsVisible, setOpsVisible] = useState(ELITE_ADMIN_OPS_INITIAL);
-  const opsSlice = useMemo(() => sortedOps.slice(0, opsVisible), [sortedOps, opsVisible]);
-  const hasMoreOps = opsVisible < sortedOps.length;
-  const totalInDb = totalOperations ?? operations.length;
-  const loadIncomplete = operations.length < totalInDb;
-
-  const activeCount = publicOps.filter((o) => o.status === "active").length;
-  const recentClosed = useMemo(() => selectRecentClosedPublic(publicOps, 12), [publicOps]);
-
-  const [lotAsset, setLotAsset] = useState(publicOps[0]?.asset ?? "EUR/USD");
-  const [lotPips, setLotPips] = useState(publicOps.find((o) => o.status === "closed")?.result_pips ?? 100);
-
+export function ElitePerformanceAdmin({ snapshot, monthly, loadError }: Props) {
+  const [lotAsset, setLotAsset] = useState(snapshot?.lotAsset ?? "EUR/USD");
+  const [lotPips, setLotPips] = useState(snapshot?.lotPips ?? 100);
   const lotRows = useMemo(() => lotTableRows(lotAsset, lotPips), [lotAsset, lotPips]);
-
+  if(!snapshot)return <div className="space-y-4">{loadError&&<EliteSchemaAlert message={loadError}/>}<p role="alert" className="admin-panel p-4 text-paper/75">Não foi possível verificar a totalidade dos sinais. Métricas indisponíveis (N/D), não representam zero operações.</p>{monthly.length>0&&<EliteMonthlyConsolidatedPanel monthly={monthly}/>}</div>;
+  const {periods:performance,assetSlices,activeCount,saved:opsSlice,recentClosed}=snapshot;
   return (
     <div className="w-full min-w-0 space-y-8">
       {loadError ? <EliteSchemaAlert message={loadError} /> : null}
 
-      {loadIncomplete ? (
-        <div className="rounded-lg border border-fall/35 bg-fall/10 px-4 py-3 text-sm text-fall">
-          Carregadas <strong className="font-mono">{operations.length}</strong> de{" "}
-          <strong className="font-mono">{totalInDb}</strong> operações no banco. Faça deploy recente (paginação Supabase) ou
-          recarregue; totais do heatmap usam <code className="text-paper/80">elite_monthly_reports</code>.
-        </div>
-      ) : (
-        <p className="text-xs text-paper/50">
-          <span className="font-mono text-gold">{operations.length}</span> operações carregadas do Supabase (todas as páginas).
-        </p>
-      )}
+      <p className="text-xs text-paper/65">{snapshot.count} operações conferidas no servidor; métricas calculadas sobre a base completa.</p>
 
       <section className="space-y-4">
         <h3 className="text-sm font-bold uppercase tracking-wider text-gold">Desempenho (espelho do site)</h3>
@@ -102,10 +71,10 @@ export function ElitePerformanceAdmin({ operations, monthly, totalOperations, lo
         <p className="text-xs text-paper/45">
           Em andamento agora: <span className="font-mono text-gold">{activeCount}</span> sinal(is) público(s).
         </p>
-        <ElitePeriodTrendChart operations={operations} />
+        <ElitePeriodTrendChart snapshotTrend={snapshot.trend} />
       </section>
 
-      <section className="grid gap-6 rounded-xl border border-gold/20 bg-black/25 p-6 lg:grid-cols-2">
+      <section className="grid min-w-0 gap-6 rounded-xl border border-gold/20 bg-black/25 p-3 sm:p-6 lg:grid-cols-2">
         <article className="space-y-3">
           <h3 className="text-xs font-black uppercase tracking-[0.2em] text-gold">Distribuição por ativo</h3>
           <EliteAdminAssetChart data={assetSlices} />
@@ -116,23 +85,18 @@ export function ElitePerformanceAdmin({ operations, monthly, totalOperations, lo
         </article>
       </section>
 
-      <ElitePerformanceCharts
-        operations={operations}
-        monthly={monthly}
-        schemaMissing={Boolean(loadError && /elite_operations|schema cache/i.test(loadError))}
-      />
+      <ElitePerformanceCharts snapshot={snapshot.charts} />
 
-      <section className="space-y-3 rounded-xl border border-line/12 p-4">
+      <section id="sinais-salvos" className="scroll-mt-4 space-y-3 rounded-xl border border-line/12 p-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h3 className="text-sm font-bold uppercase tracking-wider text-paper/55">Sinais salvos</h3>
           <p className="text-xs text-paper/45">
-            {sortedOps.filter((o) => o.status === "active").length} em andamento · exibindo {opsSlice.length} de{" "}
-            {sortedOps.length}
-            {loadIncomplete ? ` (banco: ${totalInDb})` : null}
+            {snapshot.allActiveCount} em andamento · exibindo {opsSlice.length} de {snapshot.count}
           </p>
         </div>
         <p className="text-[11px] text-paper/40">Em andamento ficam sempre no topo. Nº do sinal conforme cadastro/planilha.</p>
-        <div className="overflow-x-auto">
+        <ReadOnlyOperationCards rows={opsSlice}/>
+        <div className="hidden overflow-x-auto md:block">
           <table className="w-full min-w-[900px] text-sm">
             <thead className="text-xs uppercase tracking-wider text-paper/45">
               <tr>
@@ -146,7 +110,7 @@ export function ElitePerformanceAdmin({ operations, monthly, totalOperations, lo
             </thead>
             <tbody>
               {opsSlice.map((row) => {
-                const pips = resolveOperationPips(row).pips;
+                const pips = row.pips;
                 const pipClass = row.status === "active" ? "text-gold" : pips > 0 ? "text-rise" : pips < 0 ? "text-fall" : "text-paper/60";
                 return (
                   <tr
@@ -160,22 +124,22 @@ export function ElitePerformanceAdmin({ operations, monthly, totalOperations, lo
                       {row.status === "active" ? "—" : formatPipsDisplay(pips)}
                     </td>
                     <td className="px-2 py-2 text-paper/55">{row.report_month}</td>
-                    <td className="px-2 py-2 text-xs">{tradeResultLabel(tradeResultFromRow(row))}</td>
+                    <td className="px-2 py-2 text-xs">{row.outcome}</td>
                   </tr>
                 );
               })}
             </tbody>
           </table>
         </div>
-        {hasMoreOps ? (
-          <button
-            type="button"
-            onClick={() => setOpsVisible((n) => n + ELITE_ADMIN_OPS_LOAD_MORE)}
-            className="w-full rounded-lg border border-gold/25 px-4 py-3 text-xs font-black uppercase tracking-[0.14em] text-gold transition hover:border-gold hover:bg-gold/10"
-          >
-            Ver mais (+{Math.min(ELITE_ADMIN_OPS_LOAD_MORE, sortedOps.length - opsVisible)})
-          </button>
-        ) : null}
+        {snapshot.count>0&&<nav aria-label="Paginação de sinais" className="flex flex-wrap items-center justify-between gap-3 border-t border-line/15 pt-3">
+          <p className="text-xs text-paper/65">Página {snapshot.page} de {snapshot.pages} · {snapshot.from+1}–{snapshot.from+opsSlice.length} de {snapshot.count}</p>
+          <div className="flex flex-wrap gap-2">
+            {snapshot.page>1&&<Link href="/admin/relatorio-elite/desempenho#sinais-salvos" className="rounded border border-line/25 px-3 py-2 text-sm">Primeira</Link>}
+            {snapshot.page>1&&<Link href={`/admin/relatorio-elite/desempenho?page=${snapshot.page-1}#sinais-salvos`} className="rounded border border-line/25 px-3 py-2 text-sm">Anterior</Link>}
+            {snapshot.page<snapshot.pages&&<Link href={`/admin/relatorio-elite/desempenho?page=${snapshot.page+1}#sinais-salvos`} className="rounded border border-gold/30 px-3 py-2 text-sm text-gold">Próxima</Link>}
+            {snapshot.page<snapshot.pages&&<Link href={`/admin/relatorio-elite/desempenho?page=${snapshot.pages}#sinais-salvos`} className="rounded border border-line/25 px-3 py-2 text-sm">Última</Link>}
+          </div>
+        </nav>}
       </section>
 
       <section className="space-y-3 rounded-xl border border-line/12 p-4">
@@ -183,7 +147,8 @@ export function ElitePerformanceAdmin({ operations, monthly, totalOperations, lo
         <p className="text-[11px] text-paper/40">
           Ordenado por nº do sinal (mais recentes primeiro). Datas inválidas no banco usam o mês do relatório.
         </p>
-        <div className="overflow-x-auto">
+        <ReadOnlyOperationCards rows={recentClosed} recent/>
+        <div className="hidden overflow-x-auto md:block">
           <table className="w-full min-w-[640px] text-sm">
             <thead className="text-xs uppercase tracking-wider text-paper/45">
               <tr>
@@ -206,10 +171,10 @@ export function ElitePerformanceAdmin({ operations, monthly, totalOperations, lo
                   <tr key={row.id} className="border-t border-line/5">
                     <td className="px-2 py-2 font-mono text-gold">{row.signal_number ?? "—"}</td>
                     <td className="px-2 py-2 font-mono">{row.asset}</td>
-                    <td className="px-2 py-2 text-paper/55">{formatOperationTradeDate(row)}</td>
-                    <td className="px-2 py-2 text-xs">{tradeResultLabel(tradeResultFromRow(row))}</td>
+                    <td className="px-2 py-2 text-paper/55">{row.date}</td>
+                    <td className="px-2 py-2 text-xs">{row.outcome}</td>
                     <td className="px-2 py-2 text-right font-mono tabular-nums">
-                      {resolveOperationPips(row).label}
+                      {row.pipsLabel}
                     </td>
                   </tr>
                 ))
@@ -225,7 +190,7 @@ export function ElitePerformanceAdmin({ operations, monthly, totalOperations, lo
         subtitle="Recalculado ao salvar sinais. Cards por ano com ativos resumidos."
       />
 
-      <section className="space-y-4 rounded-xl border border-gold/15 p-6">
+      <section className="min-w-0 space-y-4 rounded-xl border border-gold/15 p-3 sm:p-6">
         <h3 className="text-sm font-bold uppercase tracking-wider text-gold">Tabela lote × pips (USD aprox.)</h3>
         <p className="text-xs text-paper/50">
           Conversão educacional por tamanho de lote. Ajuste ativo e pips para estimar resultado em dólar (1 lote padrão forex
@@ -251,7 +216,7 @@ export function ElitePerformanceAdmin({ operations, monthly, totalOperations, lo
           </label>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[320px] text-sm">
+          <table className="w-full min-w-0 text-sm">
             <thead className="text-xs uppercase tracking-wider text-paper/45">
               <tr>
                 <th className="px-3 py-2 text-left">Lote</th>
@@ -274,4 +239,23 @@ export function ElitePerformanceAdmin({ operations, monthly, totalOperations, lo
       </section>
     </div>
   );
+}
+
+
+function ReadOnlyOperationCards({rows,recent=false}:{rows:PerformanceReadOnlyRow[];recent?:boolean}){
+ return <ul className="grid gap-2 md:hidden">
+  {rows.length===0&&<li className="rounded border border-line/15 p-3 text-sm text-paper/60">{recent?"Nenhum trade fechado público ainda.":"Nenhum sinal cadastrado."}</li>}
+  {rows.map(row=>{
+   const result={pips:row.pips,label:row.pipsLabel};
+   const pipClass=row.status==="active"?"text-gold":result.pips>0?"text-rise":result.pips<0?"text-fall":"text-paper/75";
+   return <li key={row.id} className="min-w-0 space-y-2 rounded-lg border border-line/15 p-3">
+    <div className="flex flex-wrap items-baseline justify-between gap-2"><strong className="font-mono text-gold">#{row.signal_number??"—"} · {row.asset}</strong><span className={`font-mono font-bold ${pipClass}`}>{row.status==="active"?"—":recent?result.label:formatPipsDisplay(result.pips)}</span></div>
+    <dl className="grid grid-cols-2 gap-x-2 gap-y-2 text-xs">
+     {!recent&&<div><dt className="text-paper/55">Direção</dt><dd>{row.direction}</dd></div>}
+     <div><dt className="text-paper/55">{recent?"Data":"Mês"}</dt><dd>{recent?row.date:row.report_month}</dd></div>
+     <div><dt className="text-paper/55">{recent?"Resultado":"Status"}</dt><dd>{row.outcome}</dd></div>
+    </dl>
+   </li>
+  })}
+ </ul>
 }

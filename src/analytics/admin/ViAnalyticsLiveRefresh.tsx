@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { installVisibleRefresh } from "./visibleRefresh";
 
 const REFRESH_MS = 90_000;
 
@@ -11,8 +12,7 @@ export function ViAnalyticsLiveRefresh({ enabled = true }: { enabled?: boolean }
 
   useEffect(() => {
     if (!enabled) return;
-    const id = window.setInterval(() => router.refresh(), REFRESH_MS);
-    return () => window.clearInterval(id);
+    return installVisibleRefresh(document, window, () => router.refresh(), REFRESH_MS);
   }, [enabled, router]);
 
   return null;

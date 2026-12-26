@@ -33,7 +33,9 @@ export function formatOperationTradeDate(row: EliteOperationRow): string {
   return row.report_month || "—";
 }
 
-function compareOperationsRecency(a: EliteOperationRow, b: EliteOperationRow): number {
+type SortableOperation = Pick<EliteOperationRow, "signal_number" | "traded_on" | "report_month" | "status">;
+
+function compareOperationsRecency(a: SortableOperation, b: SortableOperation): number {
   const na = a.signal_number ?? 0;
   const nb = b.signal_number ?? 0;
   if (nb !== na) return nb - na;
@@ -46,7 +48,7 @@ function compareOperationsRecency(a: EliteOperationRow, b: EliteOperationRow): n
 }
 
 /** Em andamento no topo; fechados por nº do sinal (decrescente) e data válida. */
-export function sortAdminOperations(rows: EliteOperationRow[]): EliteOperationRow[] {
+export function sortAdminOperations<T extends SortableOperation>(rows: T[]): T[] {
   return [...rows].sort((a, b) => {
     const aLive = a.status === "active";
     const bLive = b.status === "active";

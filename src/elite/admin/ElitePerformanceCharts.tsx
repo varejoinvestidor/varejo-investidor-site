@@ -1,14 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import type { EliteMonthlyReportRow, EliteOperationRow } from "../types";
+import { useState } from "react";
+import type { AdminChartSnapshot } from "./performanceSnapshot";
 import {
-  buildCumulativePipsLine,
-  buildMonthlyPipsBars,
-  buildTradeOutcomePie,
-  downsampleLinePoints,
-  filterMonthlyByYear,
-  filterOperationsByYear,
   formatPipsDisplay,
   listOperationYears,
   type BarPoint,
@@ -39,7 +33,7 @@ function lineAxisLabels(data: LinePoint[], max = 6): LinePoint[] {
     .map((i) => data[i]);
 }
 
-function PerformanceLineChart({ data, compact }: { data: LinePoint[]; compact?: boolean }) {
+function PerformanceLineChart({ data, compact, total }: { data: LinePoint[]; compact?: boolean; total: number }) {
   if (!data.length) return <EmptyChart compact={compact}>Sem pontos na série.</EmptyChart>;
   const width = 100;
   const height = compact ? 48 : 72;
@@ -95,7 +89,7 @@ function PerformanceLineChart({ data, compact }: { data: LinePoint[]; compact?: 
             {formatPipsDisplay(data[data.length - 1].cumulative)}
           </span>
           {" · "}
-          {data.length} trades
+          {total} trades
         </p>
       ) : null}
     </figure>
@@ -190,45 +184,20 @@ function PerformancePieChart({ slices, compact }: { slices: PieSlice[]; compact?
 
 type ChartView = "line" | "bars" | "pie" | "all";
 
-export function ElitePerformanceCharts({
-  operations,
-  monthly,
-  schemaMissing,
-}: {
-  operations: EliteOperationRow[];
-  monthly: EliteMonthlyReportRow[];
-  schemaMissing?: boolean;
-}) {
-  const years = useMemo(() => listOperationYears(operations), [operations]);
+export function ElitePerformanceCharts({ snapshot }: {snapshot:AdminChartSnapshot}) {
+  const {years,charts}=snapshot;
   const [year, setYear] = useState<number | "all">("all");
   const [monthsWindow, setMonthsWindow] = useState<6 | 12 | 24>(12);
   const [chartView, setChartView] = useState<ChartView>("all");
   const [expanded, setExpanded] = useState(false);
-
-  const filteredOps = useMemo(() => filterOperationsByYear(operations, year), [operations, year]);
-  const filteredMonthly = useMemo(() => filterMonthlyByYear(monthly, year), [monthly, year]);
-
-  const lineRaw = useMemo(() => buildCumulativePipsLine(filteredOps), [filteredOps]);
-  const line = useMemo(() => downsampleLinePoints(lineRaw, expanded ? 80 : 36), [lineRaw, expanded]);
-  const bars = useMemo(
-    () => buildMonthlyPipsBars(filteredMonthly, filteredOps, { limitMonths: monthsWindow }),
-    [filteredMonthly, filteredOps, monthsWindow],
-  );
-  const pie = useMemo(() => buildTradeOutcomePie(filteredOps), [filteredOps]);
+  const picked=charts[String(year)]??charts.all;
+  const line=expanded?picked.lineExpanded:picked.lineCompact;
+  const bars=picked.bars.slice(-monthsWindow),pie=picked.pie;
 
   const showLine = chartView === "all" || chartView === "line";
   const showBars = chartView === "all" || chartView === "bars";
   const showPie = chartView === "all" || chartView === "pie";
   const compact = !expanded;
-
-  if (schemaMissing) {
-    return (
-      <section className="rounded-xl border border-line/12 p-6 opacity-60">
-        <h3 className="text-sm font-bold uppercase tracking-wider text-paper/55">Gráficos</h3>
-        <p className="mt-2 text-sm text-paper/45">Instale as tabelas Elite para ver linha, barras e pizza com dados reais.</p>
-      </section>
-    );
-  }
 
   return (
     <section className="rounded-xl border border-gold/20 bg-black/25 p-4 md:p-6">
@@ -296,7 +265,7 @@ export function ElitePerformanceCharts({
           <article className="space-y-2 rounded-lg border border-line/12 p-3 md:p-4">
             <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-gold">Linha, pips acumulados</h4>
             {line.length ? (
-              <PerformanceLineChart data={line} compact={compact} />
+              <PerformanceLineChart data={line} compact={compact} total={picked.lineTotal} />
             ) : (
               <EmptyChart compact={compact}>Salve trades fechados para montar a curva.</EmptyChart>
             )}

@@ -16,6 +16,7 @@ import { localeToHtmlLang, SUPPORTED_LOCALES } from "../../i18n/locales";
 import { prioritizeFixedLocalArticles } from "./fixedLocalArticles";
 import { emptyArticleVideos, hasArticleVideo, primaryVideoId } from "../types/video";
 import type { PublicArticleSummary } from "./types";
+import { toHubArticle } from "./hub-projection";
 import { createInsightPostMetadata } from "../../data/insightsMetadata";
 import { getPublisherHubCopy } from "./hubCopy";
 import {
@@ -118,7 +119,7 @@ export async function PublisherArticlesHubPage({
         <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(item) }} />
       ))}
       <PublisherArtigosHub
-        articles={articles}
+        articles={articles.map(toHubArticle)}
         language={language}
         pageLocale={pageLocale}
         copy={copy}

@@ -42,6 +42,12 @@ test("24 distinct localizations incl RTL; action keys and route groups are stric
     assert.equal(validateMeasurementBody({kind:"page_view",visitId:id,group:"/artigos",locale}),null);
   }
   assert.equal(measurementPath("/ur/forex"),"/mercados");
+  assert.equal(measurementPath("/relatorio-elite"),"/sinais");
+  assert.equal(measurementPath("/ar/elite-report"),"/sinais");
+  assert.equal(measurementLocale("/elite-report"),"en");
+  assert.equal(measurementLocale("/elite-report-hi"),"hi");
+  assert.equal(measurementLocale("/reporte-elite"),"es");
+  assert.equal(measurementPath("/relatorio-elite/admin"),null);
   assert.equal(validateMeasurementBody({kind:"click",visitId:id,group:"/artigos",action:"call:+5521999"}),null);
   assert.equal(validateMeasurementBody({kind:"click",visitId:id,group:"/artigos",action:"artigos_lobo_banner"}).action,"artigos_lobo_banner");
 });
@@ -100,6 +106,17 @@ test("real Next preference handlers: equal allow/deny cookies, origin checks, DN
   assert.equal((await read({cookie:validCookie}).json()).allowed,true);
   assert.equal((await read({cookie:validCookie},{"sec-gpc":"1"}).json()).allowed,false);
   assert.equal((await read({cookie:validCookie+"; "+validCookie}).json()).allowed,false);
+  const proxyRequest=(origin,host,fetchSite="same-origin")=>new Request("http://localhost:3141/api/analytics/preference",{method:"POST",headers:{"Origin":origin,"Host":host,"Sec-Fetch-Site":fetchSite,"Content-Type":"application/json"},body:JSON.stringify({choice:"allow"})});
+  assert.equal((await setPreference(proxyRequest("http://127.0.0.1:3141","127.0.0.1:3141"))).status,200);
+  assert.equal((await setPreference(proxyRequest("http://attacker.invalid","127.0.0.1:3141"))).status,403);
+  assert.equal((await setPreference(proxyRequest("http://127.0.0.1:3141","127.0.0.1:3141","cross-site"))).status,403);
+  const oldEnv=process.env.NODE_ENV;try{
+    process.env.NODE_ENV="production";
+    assert.equal((await setPreference(proxyRequest("https://www.varejoinvestidor.com","www.varejoinvestidor.com"))).status,200);
+    assert.equal((await setPreference(proxyRequest("https://attacker.invalid","attacker.invalid"))).status,403);
+    assert.equal((await setPreference(proxyRequest("http://www.varejoinvestidor.com","www.varejoinvestidor.com"))).status,403);
+  }finally{if(oldEnv===undefined) delete process.env.NODE_ENV;else process.env.NODE_ENV=oldEnv;}
+
 });
 
 test("real Next measurement handler rejects old/denied/foreign requests; calls only v2 exact safe RPCs",async () => {

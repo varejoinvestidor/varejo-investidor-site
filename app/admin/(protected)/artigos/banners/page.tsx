@@ -1,5 +1,5 @@
 import { ArticlesPortalNav } from "../../../../../src/publisher/admin/ArticlesPortalNav";
-import { requirePublisherManagerPage } from "../../../../../src/publisher/admin/requireAdminPage";
+import { requirePublisherManagerRenderPage } from "../../../../../src/publisher/admin/requireAdminPage";
 import { SUPPORTED_LOCALES } from "../../../../../src/i18n/locales";
 import { portalCopy } from "../../../../../src/publisher/portal/copy";
 import { dedicatedLoboChannel } from "../../../../../src/publisher/portal/queries";
@@ -7,7 +7,7 @@ import { savePortalBanner } from "../../../../../src/publisher/portal/actions";
 import { createPublisherServiceClient } from "../../../../../src/publisher/supabase/service";
 
 export default async function AdminArticleBannersPage({ searchParams }: { searchParams?: { language?: string } }) {
-  await requirePublisherManagerPage();
+  await requirePublisherManagerRenderPage();
   const language = searchParams?.language || "pt";
   const copy = portalCopy(language);
   const db = createPublisherServiceClient();

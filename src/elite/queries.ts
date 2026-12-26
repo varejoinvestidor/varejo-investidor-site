@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { createPublisherPublicClient } from "../publisher/supabase/public";
+import { publicSourceFetch } from "../publisher/supabase/public";
+import { createPublisherServiceClient } from "../publisher/supabase/service";
 import { getPublisherSession } from "../publisher/supabase/server";
 import type { EliteMonthlyReportRow, EliteOperationRow } from "./types";
 
@@ -55,18 +56,40 @@ export async function fetchPublicEliteData({ sourceRead = false }: { sourceRead?
   operations: EliteOperationRow[];
   monthly: EliteMonthlyReportRow[];
 } | null> {
-  const supabase = createPublisherPublicClient({ sourceRead });
-  if (!supabase) return null;
+  // Server-only caller; raw public-marked rows are used for accurate pips calculations,
+  // then projected/sanitized before caching or serializing. Never expose this client.
+  const supabase = createPublisherServiceClient({ fetch: sourceRead ? publicSourceFetch : undefined });
+  if (!supabase) { console.warn("[elite-public] source unconfigured"); return null; }
+  const started=Date.now();
 
   const signal = sourceRead ? AbortSignal.timeout(6000) : undefined;
+  // The optional service-role-only RPC replaces sequential range requests
+  // with one consistent snapshot. During rollout only a missing function is
+  // grounds for the legacy paged read; no retry on permission/timeout errors.
+  const rpcQuery=supabase.rpc("read_elite_public_snapshot_v1");
+  const rpc=await(signal?rpcQuery.abortSignal(signal):rpcQuery);
+  if(!rpc.error){
+    const payload=rpc.data;
+    if(payload && Array.isArray(payload.operations) && payload.operations.every((row:EliteOperationRow)=>row.show_public===true)
+       && Array.isArray(payload.monthly)){
+      return {operations:payload.operations,monthly:payload.monthly};
+    }
+    console.warn("[elite-public] invalid snapshot projection");return null;
+  }
+  if(rpc.error.code!=="PGRST202"&&rpc.error.code!=="42883"){
+    console.warn("[elite-public] snapshot RPC unavailable",{code:/^[A-Z0-9]{1,12}$/.test(rpc.error.code??"")?rpc.error.code:"unavailable",elapsedMs:Date.now()-started});return null;
+  }
   const monthlyQuery = supabase.from("elite_monthly_reports").select("id,year,month_index,month_label,signals,pips,result_label,status_label,assets").order("year").order("month_index");
   const [{ rows: operations, error: opError }, { data: monthly, error: monthError }] = await Promise.all([
     fetchAllPublicEliteOperations(supabase, signal),
     signal ? monthlyQuery.abortSignal(signal) : monthlyQuery,
   ]);
 
-  if (opError?.code === "PGRST205" || monthError?.code === "PGRST205") return null;
-  if (opError || monthError) return null;
+  if (opError || monthError) {
+    const category=(error:{code?:string}|null|undefined)=>!error?"ok":error.code&&/^[A-Z0-9]{1,12}$/.test(error.code)?error.code:"unavailable";
+    console.warn("[elite-public] source read failed", { operations:category(opError), monthly:category(monthError), elapsedMs:Date.now()-started });
+    return null;
+  }
 
   return {
     operations,

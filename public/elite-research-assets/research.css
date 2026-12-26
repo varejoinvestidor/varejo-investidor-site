@@ -6,3 +6,49 @@
 @media print{:root,:root[data-theme=dark]{color-scheme:light;--page:white;--panel:white;--ink:#050505;--muted:#615d57;--line:#e9e4da;--soft:#f4f1eb;--good:#0f784b;--bad:#b82e2e;--button:#111;--btntext:white}body{font-size:10pt}header{padding:10px 0}main{padding:0;gap:11px}.hero{padding:14px}.hero img{width:95px}.action,#actions,.filters,.tabs,.tools{display:none!important}.charts{grid-template-columns:1fr 1fr}.barlist{max-height:none;overflow:visible}.metrics{grid-template-columns:repeat(3,1fr)}.metric{min-height:80px;padding:9px}.metric strong{font-size:20px}.panel,.metric,.markets article{break-inside:avoid}.table-wrap{overflow:visible}tr{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 .vi-research-root{display:block;min-width:0;max-width:100%;border-radius:12px}.vi-research-root main{padding:16px 0 20px}.vi-research-root .hero h2{font-size:clamp(26px,4vw,42px);margin:0}.vi-research-root .month-link{color:var(--ink);text-decoration:underline;text-underline-offset:3px}.vi-research-root header{display:none}.vi-research-root .panel,.vi-research-root .metric{overflow-wrap:anywhere}@media print{.vi-research-root,.vi-research-root[data-theme=dark]{color-scheme:light;--page:white;--panel:white;--ink:#050505;--muted:#615d57;--line:#e9e4da;--soft:#f4f1eb;--good:#0f784b;--bad:#b82e2e;--button:#111;--btntext:white}}
+
+/* Responsive report: preserve desktop and print; compact mobile filtering and detail cards. */
+.research-mobile-nav,.mobile-months{display:none}
+@media screen and (max-width:767px){
+ .vi-research-root{border-radius:0;background:transparent}
+ .vi-research-root main{padding:0 0 12px;gap:8px}
+ .vi-research-root .hero{gap:0;padding:10px 12px;border-radius:8px}
+ .vi-research-root .hero img,.vi-research-root .hero p{display:none}
+ .vi-research-root .hero h2{font-size:19px;line-height:1.25}
+ .vi-research-root .toolbar{gap:5px;margin-top:6px}
+ .vi-research-root .toolbar .action{font-size:11px;padding:5px 8px;min-height:40px}
+ .vi-research-root .source{padding:8px 10px;gap:8px;font-size:12px}
+ .vi-research-root .source small{font-size:11px}
+ .vi-research-root .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .vi-research-root .filters label{min-width:0;gap:3px}
+ .vi-research-root .filters select{width:100%;min-width:0;min-height:44px;padding:8px;font-size:14px}
+ .vi-research-root .metrics{gap:6px}
+ .vi-research-root .metric{min-height:82px;padding:9px;gap:1px;border-radius:8px}
+ .vi-research-root .metric>span{font-size:11px;line-height:1.25}
+ .vi-research-root .metric strong{font-size:clamp(18px,5.7vw,23px);line-height:1.15}
+ .vi-research-root .metric small{font-size:10px;line-height:1.3}
+ .vi-research-root .metric small:empty{display:none}
+ .vi-research-root .research-mobile-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .vi-research-root .research-mobile-nav .action{min-height:44px;font-size:12px;line-height:1.3;text-align:center;overflow-wrap:anywhere;padding:6px}
+ .vi-research-root .research-mobile-nav .action[aria-pressed=true]{background:var(--button);color:var(--btntext);border-color:var(--button)}
+ .vi-research-root #app[data-mobile-panel=charts] [data-mobile-panel]:not([data-mobile-panel=charts]),
+ .vi-research-root #app[data-mobile-panel=history] [data-mobile-panel]:not([data-mobile-panel=history]),
+ .vi-research-root #app[data-mobile-panel=markets] [data-mobile-panel]:not([data-mobile-panel=markets]),
+ .vi-research-root #app[data-mobile-panel=tools] [data-mobile-panel]:not([data-mobile-panel=tools]){display:none}
+ .vi-research-root .panel{padding:12px;border-radius:8px}
+ .vi-research-root .panel h2{font-size:18px;margin-bottom:10px}
+ .vi-research-root .barlist{max-height:none;overflow:visible}
+ .vi-research-root .bar-row{min-height:39px;gap:5px;grid-template-columns:minmax(76px,1fr) minmax(40px,1fr) minmax(60px,.8fr)}
+ .vi-research-root .table-wrap{display:none}
+ .vi-research-root .mobile-months{display:grid;gap:6px}
+ .vi-research-root .month-card{border:1px solid var(--line);border-radius:8px;background:var(--page);padding:0 10px}
+ .vi-research-root .month-card summary{min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-weight:600;font-size:13px}
+ .vi-research-root .month-card summary::after{content:"+";flex:none;font-size:18px}
+ .vi-research-root .month-card[open] summary::after{content:"−"}
+ .vi-research-root .month-card dl{margin:0;display:grid;gap:7px;padding:10px 0}
+ .vi-research-root .month-card dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;border-top:1px solid var(--line);padding-top:7px;font-size:12px}
+ .vi-research-root .month-card dt{color:var(--muted)}.vi-research-root .month-card dd{margin:0;text-align:end;overflow-wrap:anywhere}
+ .vi-research-root .month-card .month-link{display:inline-flex;align-items:center;min-height:44px;font-size:12px}
+ .vi-research-root .markets,.vi-research-root .toolgrid{grid-template-columns:1fr}
+ .vi-research-root .method{padding:6px 10px;font-size:11px}
+}

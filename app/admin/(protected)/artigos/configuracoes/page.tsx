@@ -1,5 +1,5 @@
 import { ArticlesPortalNav } from "../../../../../src/publisher/admin/ArticlesPortalNav";
-import { requirePublisherManagerPage } from "../../../../../src/publisher/admin/requireAdminPage";
+import { requirePublisherManagerRenderPage } from "../../../../../src/publisher/admin/requireAdminPage";
 import { SUPPORTED_LOCALES } from "../../../../../src/i18n/locales";
 import { DEFAULT_PORTAL_BLOCKS } from "../../../../../src/publisher/portal/copy";
 import { MAX_PIN_POSITION, readFeedPositions } from "../../../../../src/publisher/portal/feed";
@@ -17,7 +17,7 @@ const LABELS: Record<string, string> = {
 };
 
 export default async function AdminArticleSettingsPage({ searchParams }: { searchParams?: { language?: string; preview?: string } }) {
-  await requirePublisherManagerPage();
+  await requirePublisherManagerRenderPage();
   const language = searchParams?.language || "pt";
   const db = createPublisherServiceClient();
   const saved = db ? (await db.from("article_page_settings").select("blocks, status").eq("language", language).maybeSingle()).data : null;

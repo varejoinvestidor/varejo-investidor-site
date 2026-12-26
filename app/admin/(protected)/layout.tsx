@@ -4,7 +4,7 @@ import { AdminShell } from "../../../src/publisher/admin/AdminShell";
 import { AccessBlocked } from "../../../src/publisher/admin/AccessBlocked";
 import { ADMIN_PREVIEW_COOKIE, accessDecision, effectiveAdminFunction } from "../../../src/publisher/admin/access";
 import { AdminThemeBoot } from "./AdminThemeBoot";
-import { getPublisherSession } from "../../../src/publisher/supabase/server";
+import { getPublisherPageSession } from "../../../src/publisher/supabase/server";
 import { isSupabaseConfigured } from "../../../src/publisher/env";
 import { isPublisherStaffRole } from "../../../src/publisher/permissions";
 
@@ -13,7 +13,7 @@ export default async function ProtectedAdminLayout({ children }: { children: Rea
     redirect("/admin/login");
   }
 
-  const { user, profile } = await getPublisherSession();
+  const { user, profile } = await getPublisherPageSession();
 
   if (!user) {
     redirect("/admin/login?returnTo=/admin");

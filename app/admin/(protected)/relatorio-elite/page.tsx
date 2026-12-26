@@ -1,11 +1,12 @@
 import { EliteReportAdmin } from "../../../../src/elite/admin/EliteReportAdmin";
-import { fetchStaffEliteData } from "../../../../src/elite/queries";
+import { fetchStaffEliteEditPage } from "../../../../src/elite/admin/operationQueries";
+import { parseOperationSearch, parseOperationPage } from "../../../../src/elite/admin/operationPaging";
 import { requirePublisherManagerPage } from "../../../../src/publisher/admin/requireAdminPage";
 
-export default async function AdminEliteReportPage() {
+export default async function AdminEliteReportPage({searchParams}:{searchParams?:{q?:string;page?:string}}) {
   await requirePublisherManagerPage();
 
-  const data = await fetchStaffEliteData();
+  const data = await fetchStaffEliteEditPage(parseOperationSearch(searchParams?.q),parseOperationPage(searchParams?.page));
 
   return (
     <div className="space-y-6">
@@ -13,7 +14,7 @@ export default async function AdminEliteReportPage() {
       <EliteReportAdmin
         operations={data.operations}
         monthly={data.monthly}
-        totalOperations={data.totalOperations}
+        operationPage={data.page}
         loadError={data.error}
       />
     </div>

@@ -6,6 +6,7 @@ type Scope="sales:read"|"subscriptions:read"|"charges:read";
 const tokenCache=new Map<Scope,TokenCache>();
 let lastCall = 0;
 let paceQueue:Promise<void>=Promise.resolve();
+const bounded=(timeout:number,signal?:AbortSignal)=>signal?AbortSignal.any([signal,AbortSignal.timeout(timeout)]):AbortSignal.timeout(timeout);
 
 export class LastlinkError extends Error {
   status: number;
@@ -29,19 +30,20 @@ export function productionSyncEnabled() {
   return process.env.LASTLINK_SYNC_ENABLED === "true";
 }
 
-function pace() {
-  const slot=paceQueue.then(async()=>{const wait=200-(Date.now()-lastCall);if(wait>0)await new Promise<void>(resolve=>setTimeout(resolve,wait));lastCall=Date.now();});
+function pace(signal?:AbortSignal) {
+  const slot=paceQueue.then(async()=>{signal?.throwIfAborted();const wait=200-(Date.now()-lastCall);if(wait>0)await new Promise<void>(resolve=>setTimeout(resolve,wait));signal?.throwIfAborted();lastCall=Date.now();});
   paceQueue=slot.catch(()=>{});
   return slot;
 }
 
-export async function getLastlinkToken(scope:Scope="sales:read") {
+export async function getLastlinkToken(scope:Scope="sales:read",signal?:AbortSignal) {
+  signal?.throwIfAborted();
   const { clientId, clientSecret, configured } = credentials();
   if (!configured) throw new LastlinkError("LASTLINK_CLIENT_ID e LASTLINK_CLIENT_SECRET não estão configurados no servidor.", 503);
   const cached=tokenCache.get(scope);
   if(cached && cached.expiresAt > Date.now()+60_000)return cached.value;
 
-  await pace();
+  await pace(signal);
   let response: Response;
   try {
     response = await fetch(TOKEN_URL, {
@@ -53,7 +55,7 @@ export async function getLastlinkToken(scope:Scope="sales:read") {
         client_secret: clientSecret,
         scope,
       }),
-      signal: AbortSignal.timeout(20_000),
+      signal: bounded(20_000,signal),
       redirect: "error",
       cache: "no-store",
     });
@@ -107,17 +109,17 @@ export function resetLastlinkTokenCache() {
 }
 
 /** Official Sales API, separate from charges created by the public payment API. */
-export async function fetchSalesPage(range:{from:string;to:string},cursor?:string){
-  const token=await getLastlinkToken();
+export async function fetchSalesPage(range:{from:string;to:string},cursor?:string,signal?:AbortSignal){
+  const token=await getLastlinkToken("sales:read",signal);
   const url=new URL("https://api.lastlink.com/v1/sales");
   url.searchParams.set("soldFrom",range.from+"T00:00:00-03:00");
   url.searchParams.set("soldTo",range.to+"T23:59:59-03:00");
   url.searchParams.set("dateType","sold_at");
   url.searchParams.set("limit","50");
   if(cursor)url.searchParams.set("cursor",cursor);
-  await pace();
+  await pace(signal);
   let response:Response;
-  try{response=await fetch(url,{headers:{authorization:"Bearer "+token,accept:"application/json"},cache:"no-store",redirect:"error",signal:AbortSignal.timeout(20000)});}
+  try{response=await fetch(url,{headers:{authorization:"Bearer "+token,accept:"application/json"},cache:"no-store",redirect:"error",signal:bounded(20000,signal)});}
   catch{throw new LastlinkError("Consulta oficial de vendas indisponível.",503);}
   if(response.status===401){tokenCache.delete("sales:read");throw new LastlinkError("Credencial da Lastlink recusada.",401);}
   if(response.status===403)throw new LastlinkError("A credencial precisa de sales:read.",403);
@@ -126,11 +128,11 @@ export async function fetchSalesPage(range:{from:string;to:string},cursor?:strin
 }
 
 /** Official read-only subscription list. Never search by customer email. */
-export async function fetchSubscriptionsPage(cursor?:string){
- const token=await getLastlinkToken("subscriptions:read");
+export async function fetchSubscriptionsPage(cursor?:string,signal?:AbortSignal){
+ const token=await getLastlinkToken("subscriptions:read",signal);
  const url=new URL("https://api.lastlink.com/v1/subscriptions");url.searchParams.set("limit","100");if(cursor)url.searchParams.set("cursor",cursor);
- await pace();let response:Response;
- try{response=await fetch(url,{headers:{authorization:"Bearer "+token,accept:"application/json"},cache:"no-store",redirect:"error",signal:AbortSignal.timeout(20000)});}catch{throw new LastlinkError("Consulta de assinaturas indisponível.",503);}
+ await pace(signal);let response:Response;
+ try{response=await fetch(url,{headers:{authorization:"Bearer "+token,accept:"application/json"},cache:"no-store",redirect:"error",signal:bounded(20000,signal)});}catch{throw new LastlinkError("Consulta de assinaturas indisponível.",503);}
  if(response.status===401)tokenCache.delete("subscriptions:read");
  if(response.status===404)throw new LastlinkError("A Lastlink ainda não liberou a rota de assinaturas para esta conta.",404);
  if(response.status===403)throw new LastlinkError("A credencial precisa de subscriptions:read.",403);

@@ -8,6 +8,7 @@ import { createPublisherPublicClient, optionalPublisherSourceFetch } from "../su
 import { resolveArticleBannersList } from "../types/banner";
 import { emptyArticleVideos, resolveArticleVideos } from "../types/video";
 import type { PublicArticleDetail, PublicArticleSummary } from "./types";
+import { collectCatalogPages } from "./catalog-pagination";
 
 import { PUBLISHER_SITEMAP_TAG, publisherArticleTags, publisherLanguageTags, publisherTranslationTags } from "./cache-tags";
 import { PUBLISHER_CATALOG_TAG, PUBLISHER_CATALOG_TTL_SECONDS, PUBLISHER_CATALOG_RECOVERY_AFTER_SECONDS, classifyCatalogSnapshot, publicCatalogImage } from "./catalog-cache-policy";
@@ -129,26 +130,24 @@ const catalogOrder = "published_at";
 async function fetchPublishedArticles(language: string): Promise<PublicArticleSummary[]> {
   const supabase = createPublisherPublicClient({ sourceRead: true });
   if (!supabase) throw new Error("Publisher catalog source unavailable");
-  const rows: ArticleRow[] = [];
-  const pageSize = 200;
   const now = new Date().toISOString();
   let legacy = false;
-  const read = (from: number) => (legacy
-    ? supabase.from("articles").select(listColumnsLegacy)
-    : supabase.from("articles").select(listColumns))
+  const read = (from: number, pageSize: number) => (legacy
+    ? supabase.from("articles").select(listColumnsLegacy, from === 0 ? { count: "exact" } : undefined)
+    : supabase.from("articles").select(listColumns, from === 0 ? { count: "exact" } : undefined))
     .eq("language", language).eq("status", "published").lte("published_at", now)
     .order("published_at", { ascending: false }).order("id", { ascending: true })
     .range(from, from + pageSize - 1);
-  for (let from = 0; ; from += pageSize) {
-    let { data, error } = await read(from);
+  const rows = await collectCatalogPages<ArticleRow>(async (from, size) => {
+    let { data, error, count } = await read(from, size);
     if (from === 0 && error && /youtube_|video_primary|column/i.test(error.message)) {
       legacy = true;
-      ({ data, error } = await read(from));
+      ({ data, error, count } = await read(from, size));
     }
     if (error || !data) throw new Error("Publisher catalog source unavailable");
-    rows.push(...(data as ArticleRow[]));
-    if (data.length < pageSize) break;
-  }
+    return { rows: data as ArticleRow[], total: count };
+  }, row => row.id);
+
   return hydrateSummaries(rows);
 }
 type ArticleIndexEntry = Pick<ArticleRow, "slug" | "published_at" | "updated_at">;
@@ -156,16 +155,20 @@ type ArticleIndexEntry = Pick<ArticleRow, "slug" | "published_at" | "updated_at"
 const readPublishedArticleIndex = (language: string) => unstable_cache(async (): Promise<ArticleIndexEntry[]> => {
   const db = createPublisherPublicClient({ sourceRead: true });
   if (!db) throw new Error("Publisher index source unavailable");
-  const { data, error } = await db.from("articles")
-    .select("slug, published_at, updated_at")
-    .eq("language", language)
-    .eq("status", "published")
-    .lte("published_at", new Date().toISOString())
-    .order("published_at", { ascending: false })
-    .limit(500);
-  if (error || !data) throw new Error("Publisher index source unavailable");
-  return data;
-}, ["publisher-public-route-index-v2",language], { revalidate: 300, tags: publisherLanguageTags(language) })();
+  const now = new Date().toISOString();
+  const rows = await collectCatalogPages<ArticleIndexEntry & { id: string }>(async (from, size) => {
+    const { data, error, count } = await db.from("articles")
+      .select("id, slug, published_at, updated_at", from === 0 ? { count: "exact" } : undefined)
+      .eq("language", language)
+      .eq("status", "published")
+      .lte("published_at", now)
+      .order("published_at", { ascending: false }).order("id", { ascending: true })
+      .range(from, from + size - 1);
+    if (error || !data) throw new Error("Publisher index source unavailable");
+    return { rows: data, total: count };
+  }, row => row.id, 400);
+  return rows.map(({ slug, published_at, updated_at }) => ({ slug, published_at, updated_at }));
+}, ["publisher-public-route-index-v3-complete",language], { revalidate: 300, tags: publisherLanguageTags(language) })();
 
 export async function getPublishedArticleIndex(language: string): Promise<ArticleIndexEntry[]> {
   try {
@@ -181,27 +184,42 @@ const readPublisherArticleSearch = (language: string, complete: boolean) => unst
   const db = createPublisherPublicClient({ sourceRead: true });
   if (!db) throw new Error("Publisher search source unavailable");
   const pageSize = 400;
-  const articleRows: ArticleRow[] = [];
   const now = new Date().toISOString();
-  for (let from = 0; ; from += pageSize) {
-    const { data, error } = await db.from("articles").select(searchArticleColumns)
+  const read = async (from: number, size: number) => {
+    const { data, error, count } = await db.from("articles").select(searchArticleColumns, complete && from === 0 ? { count: "exact" } : undefined)
       .eq("language", language)
       .eq("status", "published")
       .lte("published_at", now)
       .order("published_at", { ascending: false })
       .order("id", { ascending: true })
-      .range(from, from + pageSize - 1);
+      .range(from, from + size - 1);
     if (error || !data) throw new Error("Publisher search source unavailable");
-    articleRows.push(...(data as ArticleRow[]));
-    if (!complete || data.length < pageSize) break;
-  }
+    return { rows: data as ArticleRow[], total: count };
+  };
+  const articleRows = complete
+    ? await collectCatalogPages(read, row => row.id, pageSize)
+    : (await read(0, pageSize)).rows;
   const rows = await hydrateSummaries(articleRows);
   return rows.map(({ id, slug, language, title, subtitle, excerpt, category_name, author_name }) => ({
     id, slug, language, title, subtitle, excerpt, category_name, author_name,
   }));
-}, ["publisher-public-search-index-v3",language,String(complete)], { revalidate: 300, tags: publisherLanguageTags(language) })();
+}, ["publisher-public-search-index-v4",language,String(complete)], { revalidate: 300, tags: publisherLanguageTags(language) })();
 
 export async function getPublisherArticleSearchIndex(language: string, complete = false, strict = false) {
+  // Hub searches occur after the catalog was loaded: share the same verified, anonymous cache
+  // instead of re-querying every article, category and author on each cold search index key.
+  if (complete) {
+    try {
+      const catalog = await getCachedCatalog(language);
+      if (classifyCatalogSnapshot(catalog.capturedAt, Date.now()) === "current") {
+        return catalog.articles.map(({ id, slug, language, title, subtitle, excerpt, category_name, author_name }) => ({
+          id, slug, language, title, subtitle, excerpt, category_name, author_name,
+        }));
+      }
+    } catch {
+      // A fresh narrow search source can still succeed when the richer hub catalog fails.
+    }
+  }
   try {
     return await readPublisherArticleSearch(language, complete);
   } catch {
@@ -225,7 +243,7 @@ async function refreshCatalog(language: string) {
   };
 }
 const catalogCacheOptions = (language: string) => ({ revalidate: PUBLISHER_CATALOG_TTL_SECONDS, tags: publisherLanguageTags(language) });
-const getCachedCatalog = (language: string) => unstable_cache(() => refreshCatalog(language), ["publisher-catalog-v6-full-language",language], catalogCacheOptions(language))();
+const getCachedCatalog = (language: string) => unstable_cache(() => refreshCatalog(language), ["publisher-catalog-v7-full-language",language], catalogCacheOptions(language))();
 // A long-stalled SWR cache can persist at a regional edge. The emergency key
 // shares a bounded, independently cached source read across requests, only
 // after two refresh intervals without a fresh verification.
@@ -236,7 +254,7 @@ const readRecoveryCatalog = (language: string) => unstable_cache(async () => {
     console.warn("[publisher-catalog] Recovery source unavailable", language);
     return null; // Cache this failed recovery for the interval, without a freshness timestamp.
   }
-}, ["publisher-catalog-recovery-v2",language], catalogCacheOptions(language))();
+}, ["publisher-catalog-recovery-v3",language], catalogCacheOptions(language))();
 
 type PublicCatalogResult =
   | { status: "current" | "snapshot"; capturedAt: string; articles: PublicArticleSummary[] }
@@ -418,23 +436,20 @@ const readPublishedSitemapRows = unstable_cache(async () => {
   const { SUPPORTED_LOCALES } = await import("../../i18n/locales");
   const db = createPublisherPublicClient({ sourceRead: true });
   if (!db) throw new Error("Publisher sitemap source unavailable");
-  const pageSize = 400;
   const now = new Date().toISOString();
-  const rows: Array<{ slug: string; language: string; published_at: string | null; updated_at: string | null }> = [];
-  for (let from = 0; ; from += pageSize) {
-    const { data, error } = await db.from("articles")
-      .select("slug, language, published_at, updated_at")
+  const rows = await collectCatalogPages<{ id: string; slug: string; language: string; published_at: string | null; updated_at: string | null }>(async (from, size) => {
+    const { data, error, count } = await db.from("articles")
+      .select("id, slug, language, published_at, updated_at", from === 0 ? { count: "exact" } : undefined)
       .in("language", [...SUPPORTED_LOCALES])
       .eq("status", "published")
       .or(`published_at.lte.${now},published_at.is.null`)
       .order("id", { ascending: true })
-      .range(from, from + pageSize - 1);
+      .range(from, from + size - 1);
     if (error || !data) throw new Error("Publisher sitemap source unavailable");
-    rows.push(...data);
-    if (data.length < pageSize) break;
-  }
-  return rows;
-}, ["publisher-public-sitemap-index-v4"], { revalidate: 300, tags: [PUBLISHER_CATALOG_TAG,PUBLISHER_SITEMAP_TAG] });
+    return { rows: data, total: count };
+  }, row => row.id, 400);
+  return rows.map(({ slug, language, published_at, updated_at }) => ({ slug, language, published_at, updated_at }));
+}, ["publisher-public-sitemap-index-v5-complete"], { revalidate: 300, tags: [PUBLISHER_CATALOG_TAG,PUBLISHER_SITEMAP_TAG] });
 
 export async function getPublisherSitemapEntries(): Promise<{ url: string; lastModified?: Date }[]> {
   const { SUPPORTED_LOCALES } = await import("../../i18n/locales");

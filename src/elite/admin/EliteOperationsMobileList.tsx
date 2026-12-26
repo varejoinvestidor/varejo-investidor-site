@@ -7,16 +7,18 @@ export function EliteOperationsMobileList({
   editingId,
   onEdit,
   onDelete,
+  emptyMessage = "Nenhum sinal nesta busca.",
 }: {
   rows: EliteOperationRow[];
   editingId: string | null;
   onEdit: (row: EliteOperationRow) => void;
   onDelete: (row: EliteOperationRow) => void;
+  emptyMessage?:string;
 }) {
   if (!rows.length) {
     return (
       <p className="rounded-lg border border-dashed border-line/20 px-4 py-8 text-center text-sm text-paper/45 md:hidden">
-        Nenhum sinal nesta busca.
+        {emptyMessage}
       </p>
     );
   }
@@ -26,12 +28,12 @@ export function EliteOperationsMobileList({
       {rows.map((row) => (
         <li
           key={row.id}
-          className={`rounded-lg border p-4 ${editingId === row.id ? "border-gold/40 bg-gold/10" : "border-line/15 bg-[#0a0a0a]"}`}
+          className={`rounded-lg border p-4 ${editingId === row.id ? "border-gold/40 bg-gold/10" : "border-line/15 admin-control"}`}
         >
-          <div className="flex items-start justify-between gap-3">
+          <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <p className="font-mono text-xs font-bold text-gold">#{row.signal_number ?? "—"}</p>
-              <p className="mt-1 font-mono text-lg font-bold text-paper">{row.asset}</p>
+              <p className="mt-1 break-words font-mono text-lg font-bold text-paper">{row.asset}</p>
             </div>
             <span
               className={`rounded border px-2 py-0.5 text-[10px] font-bold uppercase ${
@@ -50,6 +52,8 @@ export function EliteOperationsMobileList({
               </dd>
             </div>
             <DetailItem label="Entrada" value={row.entry_price != null ? String(row.entry_price) : "—"} mono />
+            <DetailItem label="Take" value={row.take_price != null ? String(row.take_price) : "—"} mono />
+            <DetailItem label="Stop" value={row.stop_price != null ? String(row.stop_price) : "—"} mono />
             <DetailItem label="Mês" value={row.report_month} />
           </dl>
           <p className="mt-2 text-[10px] uppercase tracking-wider text-paper/45">{tradeResultLabel(tradeResultFromRow(row))}</p>

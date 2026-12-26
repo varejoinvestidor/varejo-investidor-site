@@ -508,3 +508,30 @@
     margin-top: 0.35rem !important;
   }
 }
+
+/* Research: dados primeiro no celular; navegação e leitura sem empilhar a vitrine. */
+:where(:root:not(:has(.admin-shell))) .elite-report-mobile-nav,:where(:root:not(:has(.admin-shell))) .elite-report-mobile-more,:where(:root:not(:has(.admin-shell))) .elite-report-title-mobile{display:none}
+@media(max-width:767px){
+  :where(:root:not(:has(.admin-shell))) main.elite-report-page > .elite-report-intro{padding-top:1rem!important;padding-bottom:0.65rem!important}
+  :where(:root:not(:has(.admin-shell))) .elite-report-page .elite-report-intro-grid{gap:0!important;display:block}
+  :where(:root:not(:has(.admin-shell))) .elite-report-page .elite-report-intro h1{font-size:clamp(1.55rem,6vw,2rem)!important;line-height:1.15!important;margin-top:.4rem}
+  :where(:root:not(:has(.admin-shell))) .elite-report-page .elite-intro-detail,:where(:root:not(:has(.admin-shell))) .elite-report-page .elite-report-hero-art,:where(:root:not(:has(.admin-shell))) .elite-report-page .elite-report-desktop-actions,:where(:root:not(:has(.admin-shell))) .elite-report-page .elite-intro-eyebrow,:where(:root:not(:has(.admin-shell))) .elite-report-page .elite-report-title-desktop,:where(:root:not(:has(.admin-shell))) .elite-report-page .elite-report-intro>[class*="blur-"],:where(:root:not(:has(.admin-shell))) .elite-report-page .elite-report-intro .finance-particles,:where(:root:not(:has(.admin-shell))) .elite-report-page .elite-report-intro [data-elite-signal-author]{display:none!important}
+  :where(:root:not(:has(.admin-shell))) .elite-report-page .elite-report-title-mobile{display:inline}
+  :where(:root:not(:has(.admin-shell))) .elite-report-page .elite-report-intro::after{display:none!important}
+  :where(:root:not(:has(.admin-shell))) body:has(.elite-report-page) [data-harpia-support]:not(:has(button[aria-expanded="true"])){max-inline-size:66px;border-radius:12px}
+  :where(:root:not(:has(.admin-shell))) body:has(.elite-report-page) [data-harpia-support]:not(:has(button[aria-expanded="true"])) button[aria-expanded]{padding:2px 16px 2px 2px!important;min-block-size:44px}
+  :where(:root:not(:has(.admin-shell))) body:has(.elite-report-page) [data-harpia-support]:not(:has(button[aria-expanded="true"])) [class*="pet"]{flex:0 0 42px;inline-size:42px;block-size:42px}
+  :where(:root:not(:has(.admin-shell))) body:has(.elite-report-page) [data-harpia-support]:not(:has(button[aria-expanded="true"])) [class*="copy"]{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+  :where(:root:not(:has(.admin-shell))) body:has(.elite-report-page) [data-harpia-support]:not(:has(button[aria-expanded="true"])) button:not([aria-expanded]){inset-inline-end:0;top:0;min-height:20px;width:20px;height:20px}
+  :where(:root:not(:has(.admin-shell))) .elite-report-page [data-elite-signal-author]{margin-top:.5rem;font-size:.75rem;line-height:1.4}
+  :where(:root:not(:has(.admin-shell))) .elite-report-page .elite-report-mobile-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px 12px}
+  :where(:root:not(:has(.admin-shell))) .elite-report-mobile-nav a{display:grid;place-items:center;min-height:44px;padding:5px;border:1px solid currentColor;border-radius:8px;text-align:center;font-size:11px;line-height:1.25;overflow-wrap:anywhere}
+  :where(:root:not(:has(.admin-shell))) main.elite-report-page > #historico-resultados{padding:0 12px 10px!important;scroll-margin-top:84px}
+  :where(:root:not(:has(.admin-shell))) main.elite-report-page > section:not(.elite-report-intro):not(#historico-resultados){padding-block:18px!important}
+  :where(:root:not(:has(.admin-shell))) .elite-report-page .elite-report-mobile-more{display:block}
+  :where(:root:not(:has(.admin-shell))) .elite-report-mobile-more details{padding:12px;border:1px solid currentColor;border-radius:8px}
+  :where(:root:not(:has(.admin-shell))) .elite-report-mobile-more summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}
+  :where(:root:not(:has(.admin-shell))) .elite-report-mobile-more p{font-size:14px;line-height:1.5;margin-top:10px}
+  :where(:root:not(:has(.admin-shell))) .elite-report-mobile-more a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
+  :where(:root:not(:has(.admin-shell))) #sinais-ativos,:where(:root:not(:has(.admin-shell))) #historico-operacoes{scroll-margin-top:84px}
+}

@@ -1,10 +1,8 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
-import {
-  ELITE_ADMIN_OPS_INITIAL,
-  ELITE_ADMIN_OPS_LOAD_MORE,
-} from "../constants";
+import { FormEvent, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import {operationPageHref,type OperationPage} from "./operationPaging";
 import { EliteMonthlyConsolidatedPanel } from "./EliteMonthlyConsolidatedPanel";
 import { deleteEliteOperation, upsertEliteMonthly, upsertEliteOperation } from "../actions";
 import { computeSignalPips, formatPipsLabel } from "../pips";
@@ -22,7 +20,6 @@ import {
   emptyOperationDraft,
   type OperationDraft,
 } from "./operationFormState";
-import { sortAdminOperations } from "./sortOperations";
 import {
   rowFromTradeResult,
   tradeResultFromRow,
@@ -34,7 +31,8 @@ import {
 type Props = {
   operations: EliteOperationRow[];
   monthly: EliteMonthlyReportRow[];
-  totalOperations?: number;
+  operationPage: OperationPage;
+  operationPageBase?: string;
   loadError?: string | null;
 };
 
@@ -103,37 +101,15 @@ function eliteSchemaMissing(error: string | null | undefined): boolean {
   return /elite_operations|elite_monthly|schema cache|PGRST205|could not find the table/i.test(error);
 }
 
-export function EliteReportAdmin({ operations, monthly, totalOperations, loadError }: Props) {
+export function EliteReportAdmin({ operations, monthly, operationPage, operationPageBase="/admin/relatorio-elite", loadError }: Props) {
   const [message, setMessage] = useState<string | null>(loadError ?? null);
   const schemaBlocked = eliteSchemaMissing(loadError) || eliteSchemaMissing(message);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [search, setSearch] = useState("");
-  const [opsVisibleCount, setOpsVisibleCount] = useState(ELITE_ADMIN_OPS_INITIAL);
   const [pasteText, setPasteText] = useState("");
   const formSectionRef = useRef<HTMLElement>(null);
   const [draft, setDraft] = useState<OperationDraft>(emptyOperationDraft());
 
-  const filteredOps = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    const base = !q
-      ? operations
-      : operations.filter((row) => {
-          const num = row.signal_number != null ? String(row.signal_number) : "";
-          const asset = row.asset.toLowerCase();
-          if (num && (num.includes(q) || num === q.replace(/\./g, ""))) return true;
-          return asset.includes(q) || q.split("/").every((p) => asset.includes(p));
-        });
-    return sortAdminOperations(base);
-  }, [operations, search]);
-
-  const visibleOps = useMemo(() => filteredOps.slice(0, opsVisibleCount), [filteredOps, opsVisibleCount]);
-  const hasMoreOps = opsVisibleCount < filteredOps.length;
-
-  useEffect(() => {
-    setOpsVisibleCount(ELITE_ADMIN_OPS_INITIAL);
-  }, [search]);
-
-  const totalInDb = totalOperations ?? operations.length;
+  const visibleOps = operations;
 
   function applyPaste() {
     const parsed = parseWhatsAppSignal(pasteText);
@@ -161,6 +137,13 @@ export function EliteReportAdmin({ operations, monthly, totalOperations, loadErr
     setDraft(draftFromRow(row));
     setMessage(null);
     formSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  async function removeOperation(row: EliteOperationRow) {
+    if (!confirm(`Excluir sinal ${row.signal_number ?? row.asset}?`)) return;
+    const result=await deleteEliteOperation(row.id);
+    if(result.ok)window.location.reload();
+    else setMessage(result.error??"Não foi possível excluir.");
   }
 
   function cancelEdit() {
@@ -274,7 +257,7 @@ export function EliteReportAdmin({ operations, monthly, totalOperations, loadErr
         </button>
       </section>
 
-      <section ref={formSectionRef} className="space-y-4 rounded-xl border border-line/12 p-6">
+      <section ref={formSectionRef} className="space-y-4 rounded-xl border border-line/12 p-3 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-sm font-bold uppercase tracking-wider text-gold">
             {editingId ? "Editar operação" : "Nova operação"}
@@ -488,53 +471,35 @@ export function EliteReportAdmin({ operations, monthly, totalOperations, loadErr
                 ? "Instale as tabelas Elite no Supabase (alerta acima) antes de salvar."
                 : undefined
             }
-            className="max-sm:hidden sm:col-span-2 min-h-[48px] rounded bg-gold px-4 py-3 text-xs font-bold uppercase tracking-wider text-ink disabled:cursor-not-allowed disabled:opacity-45"
+            className="sm:col-span-2 min-h-[48px] rounded bg-gold px-4 py-3 text-xs font-bold uppercase tracking-wider text-ink disabled:cursor-not-allowed disabled:opacity-45"
           >
             {editingId ? "Salvar alterações" : "Salvar operação"}
           </button>
         </form>
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-gold/25 bg-[#070707]/95 p-3 backdrop-blur-md sm:hidden">
-          <button
-            type="button"
-            disabled={schemaBlocked}
-            onClick={() =>
-              (document.getElementById("elite-operation-form") as HTMLFormElement | null)?.requestSubmit()
-            }
-            className="flex w-full min-h-[48px] items-center justify-center rounded bg-gold text-xs font-bold uppercase tracking-wider text-ink disabled:opacity-45"
-          >
-            {editingId ? "Salvar alterações" : "Salvar operação"}
-          </button>
-        </div>
       </section>
 
-      <section className="space-y-3 rounded-xl border border-line/12 p-4 sm:p-6">
+      <section id="sinais-salvos" className="scroll-mt-4 space-y-3 rounded-xl border border-line/12 p-4 sm:p-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h3 className="text-sm font-bold uppercase tracking-wider text-paper/55">Sinais salvos</h3>
           <p className="text-xs text-paper/45">
-            {visibleOps.length} de {filteredOps.length} exibidos · {operations.length} carregados
-            {totalInDb > operations.length ? (
-              <span className="text-fall"> · banco: {totalInDb} (atualize o deploy)</span>
-            ) : (
-              <span> · banco: {totalInDb}</span>
-            )}
+            {loadError?"Consulta indisponível (N/D)":`${visibleOps.length} de ${operationPage.filteredTotal} exibidos · banco: ${operationPage.totalOperations}`}
           </p>
         </div>
-        <input
-          type="search"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Buscar por nº do sinal (ex: 4419) ou ativo (ex: AUD/JPY)"
-          className={fieldClass}
-        />
+        <form method="get" action={operationPageBase+"#sinais-salvos"} className="flex flex-col gap-2 sm:flex-row">
+          <label className="w-full min-w-0">
+            <span className="sr-only">Buscar sinal por número ou ativo</span>
+            <input type="search" name="q" maxLength={100} defaultValue={operationPage.search}
+              placeholder="Buscar por nº do sinal (ex: 4419) ou ativo (ex: AUD/JPY)" className={fieldClass}/>
+          </label>
+          <button className="min-h-11 rounded border border-gold/35 px-4 text-sm font-semibold text-gold">Buscar</button>
+          {operationPage.search&&<Link href={operationPageHref(1,"",operationPageBase)} className="flex min-h-11 items-center justify-center rounded border border-line/15 px-4 text-sm">Limpar</Link>}
+        </form>
         <EliteOperationsMobileList
           rows={visibleOps}
+          emptyMessage={loadError?"Consulta indisponível (N/D)":"Nenhum sinal nesta busca."}
           editingId={editingId}
           onEdit={startEdit}
-          onDelete={(row) => {
-            if (confirm(`Excluir sinal ${row.signal_number ?? row.asset}?`)) {
-              void deleteEliteOperation(row.id).then(() => window.location.reload());
-            }
-          }}
+          onDelete={(row)=>void removeOperation(row)}
         />
         <div className="hidden overflow-x-auto md:block">
           <table className="w-full min-w-[960px] text-sm">
@@ -554,12 +519,11 @@ export function EliteReportAdmin({ operations, monthly, totalOperations, loadErr
               </tr>
             </thead>
             <tbody>
-              {filteredOps.length === 0 ? (
+              {visibleOps.length === 0 ? (
                 <tr>
                   <td colSpan={11} className="px-3 py-8 text-center text-paper/40">
-                    {operations.length === 0
-                      ? "Nenhum sinal cadastrado ainda."
-                      : "Nenhum resultado para esta busca."}
+                    {loadError?"Não foi possível consultar os sinais.":operationPage.totalOperations===0
+                      ?"Nenhum sinal cadastrado ainda.":"Nenhum resultado para esta busca."}
                   </td>
                 </tr>
               ) : (
@@ -591,11 +555,7 @@ export function EliteReportAdmin({ operations, monthly, totalOperations, loadErr
                       <button
                         type="button"
                         className="text-xs text-fall hover:underline"
-                        onClick={() => {
-                          if (confirm(`Excluir sinal ${row.signal_number ?? row.asset}?`)) {
-                            void deleteEliteOperation(row.id).then(() => window.location.reload());
-                          }
-                        }}
+                        onClick={()=>void removeOperation(row)}
                       >
                         Excluir
                       </button>
@@ -606,18 +566,15 @@ export function EliteReportAdmin({ operations, monthly, totalOperations, loadErr
             </tbody>
           </table>
         </div>
-        {hasMoreOps ? (
-          <button
-            type="button"
-            onClick={() => setOpsVisibleCount((n) => n + ELITE_ADMIN_OPS_LOAD_MORE)}
-            className="w-full rounded-lg border border-gold/25 px-4 py-3 text-xs font-black uppercase tracking-[0.14em] text-gold transition hover:border-gold hover:bg-gold/10"
-          >
-            Ver mais sinais (+{Math.min(ELITE_ADMIN_OPS_LOAD_MORE, filteredOps.length - opsVisibleCount)} ·{" "}
-            {filteredOps.length - opsVisibleCount} restantes)
-          </button>
-        ) : filteredOps.length > ELITE_ADMIN_OPS_INITIAL ? (
-          <p className="text-center text-[11px] text-paper/40">Todos os {filteredOps.length} sinais listados.</p>
-        ) : null}
+        {!loadError&&operationPage.filteredTotal>0&&<nav aria-label="Paginação de sinais" className="flex flex-wrap items-center justify-between gap-3 border-t border-line/15 pt-3">
+          <p className="text-xs text-paper/65">Página {operationPage.page} de {operationPage.pages} · {operationPage.from+1}–{operationPage.from+visibleOps.length} de {operationPage.filteredTotal}</p>
+          <div className="flex flex-wrap gap-2">
+            {operationPage.page>1&&<Link href={operationPageHref(1,operationPage.search,operationPageBase)} className="rounded border border-line/25 px-3 py-2 text-sm">Primeira</Link>}
+            {operationPage.page>1&&<Link href={operationPageHref(operationPage.page-1,operationPage.search,operationPageBase)} className="rounded border border-line/25 px-3 py-2 text-sm">Anterior</Link>}
+            {operationPage.page<operationPage.pages&&<Link href={operationPageHref(operationPage.page+1,operationPage.search,operationPageBase)} className="rounded border border-gold/30 px-3 py-2 text-sm text-gold">Próxima</Link>}
+            {operationPage.page<operationPage.pages&&<Link href={operationPageHref(operationPage.pages,operationPage.search,operationPageBase)} className="rounded border border-line/25 px-3 py-2 text-sm">Última</Link>}
+          </div>
+        </nav>}
       </section>
 
       <section className="space-y-4 rounded-xl border border-line/12 p-4 sm:p-6">
@@ -636,11 +593,11 @@ export function EliteReportAdmin({ operations, monthly, totalOperations, loadErr
             Salvar mês
           </button>
         </form>
-        <EliteMonthlyConsolidatedPanel
+        {loadError&&monthly.length===0?<p className="text-sm text-paper/65">Consolidado mensal indisponível (N/D).</p>:<EliteMonthlyConsolidatedPanel
           monthly={monthly}
           title="Meses cadastrados"
           subtitle="Visão agrupada por ano. Use o formulário acima só para correções pontuais."
-        />
+        />}
       </section>
     </div>
   );

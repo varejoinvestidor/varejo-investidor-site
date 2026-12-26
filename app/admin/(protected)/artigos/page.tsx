@@ -3,7 +3,7 @@ import { ArticleListFilters } from "../../../../src/publisher/admin/ArticleListF
 import { ArticleListTable } from "../../../../src/publisher/admin/ArticleListTable";
 import { listArticles } from "../../../../src/publisher/articles/actions";
 import { ARTICLE_PAGE_SIZE, parseAdminArticleFilters } from "../../../../src/publisher/articles/admin-list-filters";
-import { getPublisherSession } from "../../../../src/publisher/supabase/server";
+import { getPublisherPageSession } from "../../../../src/publisher/supabase/server";
 import { listCategories } from "../../../../src/publisher/taxonomy/actions";
 import { ArticlesPortalNav } from "../../../../src/publisher/admin/ArticlesPortalNav";
 
@@ -12,7 +12,7 @@ type Props = { searchParams?: Record<string, string | string[] | undefined> };
 export default async function AdminArtigosPage({ searchParams }: Props) {
   const filters = parseAdminArticleFilters(searchParams);
   const [{ profile }, categoriesResult, result] = await Promise.all([
-    getPublisherSession(),
+    getPublisherPageSession(),
     listCategories(),
     listArticles(filters),
   ]);

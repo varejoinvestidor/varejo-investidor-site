@@ -1,15 +1,18 @@
 import { EliteAdminSubnav } from "../../../../../src/elite/admin/EliteAdminSubnav";
 import { ElitePerformanceAdmin } from "../../../../../src/elite/admin/ElitePerformanceAdmin";
-import { fetchStaffEliteData } from "../../../../../src/elite/queries";
+import { fetchStaffElitePerformanceData } from "../../../../../src/elite/admin/operationQueries";
+import {buildEliteAdminPerformanceSnapshot} from "../../../../../src/elite/admin/performanceSnapshot";
+import {parseOperationPage} from "../../../../../src/elite/admin/operationPaging";
 import { requirePublisherManagerPage } from "../../../../../src/publisher/admin/requireAdminPage";
 
 import { redirect } from "next/navigation";
 import { generateSignalArticle } from "../../../../../src/publisher/articles/actions";
 
-export default async function AdminEliteDesempenhoPage({ searchParams }: { searchParams: { erro?: string } }) {
+export default async function AdminEliteDesempenhoPage({ searchParams }: { searchParams: { erro?: string;page?:string } }) {
   await requirePublisherManagerPage();
 
-  const data = await fetchStaffEliteData();
+  const data = await fetchStaffElitePerformanceData();
+  const snapshot=!data.error?buildEliteAdminPerformanceSnapshot(data.operations,data.monthly,parseOperationPage(searchParams.page)):null;
 
   return (
     <div className="mx-auto w-full min-w-0 max-w-[96rem] space-y-6">
@@ -43,9 +46,8 @@ export default async function AdminEliteDesempenhoPage({ searchParams }: { searc
         {searchParams.erro && <p role="alert" className="w-full text-fall">{searchParams.erro}</p>}
       </form>
       <ElitePerformanceAdmin
-        operations={data.operations}
+        snapshot={snapshot}
         monthly={data.monthly}
-        totalOperations={data.totalOperations}
         loadError={data.error}
       />
     </div>

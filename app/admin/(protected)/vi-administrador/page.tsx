@@ -21,6 +21,7 @@ export default async function ViAdministradorOverviewPage({ searchParams }: Prop
   const dashboard = analyticsSchemaHasEvents(schema) ? await loadAnalyticsDashboard(period) : null;
 
   const summary = dashboard?.summary;
+  const lastRecorded = dashboard?.series.filter(row => row.page_views > 0).map(row => row.bucket).sort().at(-1);
   const maxPath = dashboard?.topPaths[0]?.views ?? 1;
   const maxClick = dashboard?.topClicks[0]?.clicks ?? 1;
 
@@ -39,10 +40,11 @@ export default async function ViAdministradorOverviewPage({ searchParams }: Prop
 
       <section className="min-w-0 rounded-xl border border-line/12 bg-paper/[0.02] p-4 sm:p-6">
         <h3 className="text-sm font-bold uppercase tracking-wider text-paper/70">Histórico de visualizações registradas</h3>
-        <p className="mt-2 text-xs text-paper/65">Inclui registros legados e a nova coleta quando disponível. Não compare diretamente o período anterior e posterior à adoção do consentimento em 22/12/2026.</p>
+        {lastRecorded && <p className="mt-2 text-sm font-semibold text-paper/80">Último período com visualizações registradas: {new Intl.DateTimeFormat("pt-BR",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(lastRecorded.slice(0,10)+"T12:00:00Z"))}. {dashboard?.range.grain !== "day" ? "(início do agrupamento)" : ""}</p>}
+        <p className="mt-2 text-xs text-paper/65">Datas sem registros não comprovam ausência de acessos. A medição atual depende de consentimento expresso. Inclui registros legados e a nova coleta quando disponível. Não compare diretamente o período anterior e posterior à adoção do consentimento em 22/12/2026.</p>
         {dashboard ? (
           <div className="mt-5">
-            <AnalyticsAccessChart data={dashboard.series} grain={dashboard.range.grain} metric="page_views" />
+            <AnalyticsAccessChart data={dashboard.series} grain={dashboard.range.grain} metric="page_views" from={dashboard.range.from.toISOString()} to={dashboard.range.to.toISOString()} />
           </div>
         ) : (
           <p className="mt-4 text-sm text-paper/55">Instale o schema para ver a série temporal.</p>

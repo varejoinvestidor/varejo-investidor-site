@@ -1,4 +1,5 @@
 import { SUPPORTED_LOCALES } from "../i18n/locales";
+import { getEliteReportLocale } from "../data/eliteReportPaths";
 
 /** A first-party policy choice, identical for all people choosing the same setting. Never a session identifier. */
 export const CONSENT_VERSION = "analytics-choice-v1";
@@ -23,7 +24,23 @@ export function sameOriginPost(request: Request): boolean {
   if (!actual || actual === "null") return false;
   const fetchSite = request.headers.get("sec-fetch-site");
   if (fetchSite && fetchSite !== "same-origin") return false;
-  try { return actual === new URL(request.url).origin; } catch { return false; }
+  try {
+    const target = new URL(request.url), origin = new URL(actual);
+    if (actual !== origin.origin || !["http:","https:"].includes(origin.protocol)) return false;
+    if (actual === target.origin) return true;
+    // Next may reconstruct request.url with an internal hostname (e.g. localhost)
+    // rather than the public Host. Fail closed unless the browser explicitly
+    // reports same-origin and its Origin matches the exact validated Host.
+    if (fetchSite !== "same-origin" || origin.host !== request.headers.get("host")) return false;
+    if (process.env.NODE_ENV !== "production") {
+      return origin.protocol === target.protocol &&
+        ["localhost","127.0.0.1","[::1]"].includes(origin.hostname) &&
+        ["localhost","127.0.0.1","[::1]"].includes(target.hostname);
+    }
+    const allowedHosts = new Set(["www.varejoinvestidor.com","varejoinvestidor.com",
+      process.env.VERCEL_URL,process.env.VERCEL_BRANCH_URL].filter(Boolean));
+    return origin.protocol === "https:" && allowedHosts.has(origin.host);
+  } catch { return false; }
 }
 
 export class AnalyticsBodyTooLarge extends Error {}
@@ -80,6 +97,8 @@ const safeGroups = new Set<string>(MEASUREMENT_GROUPS);
 export const MEASUREMENT_LOCALES = new Set<string>(SUPPORTED_LOCALES);
 export function measurementLocale(path: string): string | null {
   if (!measurementPath(path)) return null;
+  const reportLocale=getEliteReportLocale(path);
+  if(reportLocale)return reportLocale;
   const prefix = path.slice(1).split("/")[0]?.toLowerCase();
   return prefix === "fil" ? "tl" : MEASUREMENT_LOCALES.has(prefix) ? prefix : "pt";
 }
@@ -88,6 +107,7 @@ const aliases = new Map([
   ["nivel-harpia","/formacao"],["articles","/artigos"],["forex","/mercados"],["acoes","/mercados"],
   ["cripto","/mercados"],["etfs","/mercados"],["ouro","/mercados"],["petroleo","/mercados"],
   ["fundos-imobiliarios","/mercados"],["commodities","/mercados"],
+  ["relatorio-elite","/sinais"],["elite-report","/sinais"],["elite-research","/sinais"],["reporte-elite","/sinais"],["elite-report-hi","/sinais"],
 ]);
 const privateSegments = new Set("admin afiliado api auth account conta login signin sign-in members membro membros checkout private painel area-de-membros painel-do-aluno privacidade".split(" "));
 export function measurementPath(path: string): string | null {

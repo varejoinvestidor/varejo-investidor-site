@@ -34,3 +34,5 @@ export function reviewHint(row:AccessFields,asOf:string){
 }
 export function suffixCollision(rows:AccessRow[],row:AccessFields){return rows.filter(r=>r.phone_last4===row.phone_last4&&r.locale===row.locale&&r.provider===row.provider).length>1;}
 export function validUuid(value:unknown):value is string{return typeof value==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);}
+
+export const localeNames:Record<string,string>={pt:'Português',en:'Inglês',es:'Espanhol',fr:'Francês',de:'Alemão',it:'Italiano',ar:'Árabe',fa:'Persa',hi:'Hindi',ur:'Urdu',bn:'Bengali',tr:'Turco',ru:'Russo',id:'Indonésio',vi:'Vietnamita',th:'Tailandês',tl:'Filipino',zh:'Chinês',ja:'Japonês',ko:'Coreano',pl:'Polonês',he:'Hebraico',uk:'Ucraniano',ms:'Malaio'};

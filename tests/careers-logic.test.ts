@@ -98,6 +98,9 @@ assert.equal(canManageCareers("editor", "u", []), true);
 assert.equal(canManageCareers("editor", "u", ["other"]), false);
 assert.equal(canManageCareers("editor", "u", ["u"]), true);
 assert.equal(canManageCareers("author", "u", []), false);
+assert.equal(canManageCareers("editor", "u", null), false);
+assert.equal(canManageCareers("author", "u", null), false);
+assert.equal(canManageCareers("admin", "u", null), true);
 
 function isPublicJobSafe(status: "published", publishAt: null) {
   return acceptsApplications(status, null, publishAt);

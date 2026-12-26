@@ -149,8 +149,9 @@ export function employmentTypeLd(type: string) {
   return EMPLOYMENT_LD[type] ?? "OTHER";
 }
 
-export function canManageCareers(role: string, userId: string, recruiterIds: string[]) {
+export function canManageCareers(role: string, userId: string, recruiterIds: string[] | null) {
   if (role === "admin") return true;
+  if (recruiterIds === null) return false;
   if (recruiterIds.includes(userId)) return true;
   if (recruiterIds.length === 0 && role === "editor") return true;
   return false;

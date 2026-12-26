@@ -1,20 +1,36 @@
 import { ArticlesPortalNav } from "../../../../../src/publisher/admin/ArticlesPortalNav";
-import { requirePublisherManagerPage } from "../../../../../src/publisher/admin/requireAdminPage";
+import { requirePublisherManagerRenderPage } from "../../../../../src/publisher/admin/requireAdminPage";
+import { mediaBannerCtr, parseMediaReportCounts, readMediaReportCounts, unavailableMediaCounts } from "../../../../../src/publisher/articles/report-counts";
+import { parseArticleReportDays } from "../../../../../src/publisher/articles/report-filters";
 import { SUPPORTED_LOCALES } from "../../../../../src/i18n/locales";
 import { createPublisherServiceClient } from "../../../../../src/publisher/supabase/service";
 
 export default async function AdminArticleReportsPage({ searchParams }: { searchParams?: { language?: string; device?: string; days?: string } }) {
-  await requirePublisherManagerPage();
+  await requirePublisherManagerRenderPage();
   const db = createPublisherServiceClient();
-  const days = Number(searchParams?.days || 30);
+  const days = parseArticleReportDays(searchParams?.days);
   const since = new Date(Date.now() - days * 86400000).toISOString();
-  let query = db?.from("article_media_events").select("kind, language, device, target_id").gte("created_at", since);
-  if (searchParams?.language) query = query?.eq("language", searchParams.language);
-  if (searchParams?.device) query = query?.eq("device", searchParams.device);
-  const rows = query ? (await query.limit(5000)).data ?? [] : [];
-  const count = (kind: string) => rows.filter((row) => row.kind === kind).length;
-  const impressions = count("banner_impression");
-  const clicks = count("banner_click");
+  const counts = await (async () => {
+    if (!db) return unavailableMediaCounts();
+    try {
+      const { data, error } = await db.rpc("publisher_article_media_counts", {
+        p_since: since, p_language: searchParams?.language || null, p_device: searchParams?.device || null,
+      });
+      if (!error) return parseMediaReportCounts(data);
+      // Stay compatible with the schema before the reviewed migration, but do not bypass ACL failures.
+      if (error.code !== "PGRST202" && error.code !== "42883") return unavailableMediaCounts();
+    } catch {
+      return unavailableMediaCounts();
+    }
+    return readMediaReportCounts(async (kind) => {
+      let query = db.from("article_media_events").select("id", { count: "exact", head: true })
+        .eq("kind", kind).gte("created_at", since);
+      if (searchParams?.language) query = query.eq("language", searchParams.language);
+      if (searchParams?.device) query = query.eq("device", searchParams.device);
+      return query;
+    });
+  })();
+  const display = (value: number | null) => value === null ? "N/D" : value.toLocaleString("pt-BR");
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <ArticlesPortalNav />
@@ -38,11 +54,11 @@ export default async function AdminArticleReportsPage({ searchParams }: { search
         <button className="border border-white/20 px-3 py-1">Filtrar</button>
       </form>
       <ul className="space-y-2 text-sm">
-        <li>Impressões do banner: {impressions}</li>
-        <li>Cliques no banner: {clicks}</li>
-        <li>CTR do banner: {impressions ? `${((clicks / impressions) * 100).toFixed(1)}%` : "sem base"}</li>
-        <li>Cliques para reprodução: {count("play_click")}</li>
-        <li>Impressões de vídeo: {count("video_impression")}</li>
+        <li>Impressões do banner: {display(counts.banner_impression)}</li>
+        <li>Cliques no banner: {display(counts.banner_click)}</li>
+        <li>CTR do banner: {mediaBannerCtr(counts)}</li>
+        <li>Cliques para reprodução: {display(counts.play_click)}</li>
+        <li>Impressões de vídeo: {display(counts.video_impression)}</li>
       </ul>
     </div>
   );

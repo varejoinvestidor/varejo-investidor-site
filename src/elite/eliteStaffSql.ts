@@ -18,9 +18,15 @@ $$;
 grant execute on function public.is_elite_editor () to authenticated;
 `;
 
+export const ELITE_PUBLIC_OPERATIONS_ACL_SQL = `
+drop policy if exists "Public read elite operations" on public.elite_operations;
+revoke select on table public.elite_operations from public, anon;
+grant select on table public.elite_operations to authenticated, service_role;
+`;
+
 export const ELITE_TABLE_GRANTS_SQL = `
 grant select on public.elite_monthly_reports to anon, authenticated;
-grant select on public.elite_operations to anon, authenticated;
+${ELITE_PUBLIC_OPERATIONS_ACL_SQL}
 grant insert, update, delete on table public.elite_monthly_reports to authenticated;
 grant insert, update, delete on table public.elite_operations to authenticated;
 `;

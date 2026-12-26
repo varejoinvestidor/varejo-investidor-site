@@ -3,9 +3,12 @@ import {redirect} from 'next/navigation';
 import {revalidatePath} from 'next/cache';
 import {getPublisherSession} from '../../../../../src/publisher/supabase/server';
 import {parseAccessFields,validUuid} from '../../../../../src/partnership/elite-access/model';
+import {accessListFilters,accessListHref} from '../../../../../src/partnership/elite-access/list';
 const route='/admin/partnership/elite-access';
-const finish=(status:string):never=>redirect(`${route}?result=${status}`);
+
 export async function saveEliteAccess(form:FormData){
+ const returnFilters=accessListFilters({locale:form.get('return_locale'),provider:form.get('return_provider'),bucket:form.get('return_bucket'),page:form.get('return_page')});
+ const finish=(status:string):never=>redirect(accessListHref(returnFilters,status));
  const {supabase,user,profile}=await getPublisherSession();
  if(!supabase||!user||profile?.role!=='admin')redirect('/admin');
  const fields=parseAccessFields({phone_last4:form.get('phone_last4'),locale:form.get('locale'),provider:form.get('provider'),expires_on:form.get('expires_on'),review_state:form.get('review_state')});

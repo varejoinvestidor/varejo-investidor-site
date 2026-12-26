@@ -26,7 +26,8 @@ import {
   ARTICLE_VIDEO_MIGRATION_FILES,
   runSqlMigrationFiles,
 } from "../schema/runSqlMigrations";
-import { getPublisherSession } from "../supabase/server";
+import { getPublisherSession, getPublisherPageSession } from "../supabase/server";
+import { listCategories } from "../taxonomy/actions";
 import { getPublisherArticlePath, getPublisherHubPath } from "../public/paths";
 import type { ArticleStatus } from "../types";
 import { ARTICLE_PAGE_SIZE } from "./admin-list-filters";
@@ -234,8 +235,8 @@ export async function installArticlePublisherExtrasFromAdmin() {
   return { ok: true as const };
 }
 
-async function requireStaff() {
-  const { supabase, user, profile } = await getPublisherSession();
+async function requireStaff(readOnly = false) {
+  const { supabase, user, profile } = await (readOnly ? getPublisherPageSession() : getPublisherSession());
   if (!supabase || !user || !profile) {
     return { error: "Sessão inválida." as const };
   }
@@ -387,7 +388,7 @@ export async function listArticles(filters?: {
   minViews?: number;
   page?: number;
 }): Promise<ActionResult<ArticleListItem[]>> {
-  const ctx = await requireStaff();
+  const ctx = await requireStaff(true);
   if ("error" in ctx) return { ok: false, error: ctx.error ?? "Sessão inválida." };
 
   const { supabase } = ctx;
@@ -396,8 +397,8 @@ export async function listArticles(filters?: {
     "id, title, slug, language, status, updated_at, published_at, scheduled_at, category_id, author_id, view_count";
   const selectWithVideo = `${selectBase}, youtube_horizontal, youtube_vertical`;
 
-  function applyListFilters(select: string, supportsVideo = true) {
-    let query = supabase.from("articles").select(select);
+  function applyListFilters(select: string, supportsVideo = true, fullRange?: { from: number; to: number }) {
+    let query = supabase.from("articles").select(select, fullRange?.from === 0 ? { count: "exact" } : undefined);
     if (sort === "views" || sort === "views-asc") query = query.order("view_count", { ascending: sort === "views-asc", nullsFirst: sort === "views-asc" });
     else if (sort === "published") query = query.order("published_at", { ascending: false, nullsFirst: false });
     else query = query.order("updated_at", { ascending: false });
@@ -419,7 +420,8 @@ export async function listArticles(filters?: {
       query = query.or("youtube_horizontal.is.null,youtube_horizontal.eq.").or("youtube_vertical.is.null,youtube_vertical.eq.");
     }
     query = query.order("id", { ascending: true });
-    if (Number.isInteger(filters?.page) && (filters?.page ?? 0) > 0 && filters!.page! <= 10000) {
+    if (fullRange) query = query.range(fullRange.from, fullRange.to);
+    else if (Number.isInteger(filters?.page) && (filters?.page ?? 0) > 0 && filters!.page! <= 10000) {
       const start = (filters!.page! - 1) * ARTICLE_PAGE_SIZE;
       query = query.range(start, start + ARTICLE_PAGE_SIZE);
     }
@@ -427,14 +429,35 @@ export async function listArticles(filters?: {
   }
 
   let includeVideoColumns = true;
-  let { data, error } = await applyListFilters(selectWithVideo);
+  const paged = Number.isInteger(filters?.page) && (filters?.page ?? 0) > 0 && filters!.page! <= 10000;
+  const batchSize = 200;
+  const firstRange = paged ? undefined : { from: 0, to: batchSize - 1 };
+  let { data, error, count } = await applyListFilters(selectWithVideo, true, firstRange);
   if (error && isArticleVideoSchemaError(error.message)) {
     if (filters?.video === "horizontal" || filters?.video === "vertical") return { ok: true, data: [] };
     includeVideoColumns = false;
-    ({ data, error } = await applyListFilters(selectBase, false));
+    ({ data, error, count } = await applyListFilters(selectBase, false, firstRange));
   }
-
-  if (error) return { ok: false, error: error.message };
+  if (error || !data) return { ok: false, error: error?.message ?? "Catálogo indisponível." };
+  const fetchedRows = [...data];
+  if (!paged) {
+    const total = count;
+    const idOf = (row: unknown) => (row as { id: string }).id;
+    const seen = new Set(fetchedRows.map(idOf));
+    if (seen.size !== fetchedRows.length || fetchedRows.some(row => !idOf(row))) return { ok: false, error: "Catálogo inconsistente. Atualize a página." };
+    while (data.length && (total === null || fetchedRows.length < total)) {
+      const from = fetchedRows.length;
+      ({ data, error } = await applyListFilters(includeVideoColumns ? selectWithVideo : selectBase, includeVideoColumns, { from, to: from + batchSize - 1 }));
+      if (error || !data) return { ok: false, error: error?.message ?? "Catálogo indisponível." };
+      for (const row of data) {
+        const id = idOf(row);
+        if (!id || seen.has(id)) return { ok: false, error: "Catálogo inconsistente. Atualize a página." };
+        seen.add(id);
+        fetchedRows.push(row);
+      }
+    }
+    if (total !== null && fetchedRows.length !== total) return { ok: false, error: "Catálogo incompleto. Atualize a página." };
+  }
 
   type ArticleListRow = {
     id: string;
@@ -452,22 +475,20 @@ export async function listArticles(filters?: {
     youtube_vertical?: string | null;
   };
 
-  const rows = (data ?? []) as unknown as ArticleListRow[];
+  const rows = fetchedRows as unknown as ArticleListRow[];
 
-  const categoryIds = Array.from(new Set(rows.map((r) => r.category_id).filter((id): id is string => Boolean(id))));
   const authorIds = Array.from(new Set(rows.map((r) => r.author_id).filter((id): id is string => Boolean(id))));
-
-  const [{ data: categories }, { data: authors }] = await Promise.all([
-    categoryIds.length
-      ? supabase.from("categories").select("id, name_pt").in("id", categoryIds)
-      : Promise.resolve({ data: [] as { id: string; name_pt: string }[] }),
-    authorIds.length
-      ? supabase.from("profiles").select("id, full_name").in("id", authorIds)
-      : Promise.resolve({ data: [] as { id: string; full_name: string | null }[] }),
+  // Both the Admin filter and this table reuse the same request-scoped taxonomy read.
+  // Authors are batched to keep URL length and PostgREST limits bounded.
+  const authorBatches = Array.from({ length: Math.ceil(authorIds.length / 100) }, (_, index) => authorIds.slice(index * 100, (index + 1) * 100));
+  const [categoriesResult, authorResults] = await Promise.all([
+    listCategories(),
+    Promise.all(authorBatches.map((ids) => supabase.from("profiles").select("id, full_name").in("id", ids))),
   ]);
-
-  const categoryMap = new Map((categories ?? []).map((c) => [c.id, c.name_pt]));
-  const authorMap = new Map((authors ?? []).map((a) => [a.id, a.full_name]));
+  const categories = categoriesResult.ok ? categoriesResult.data : [];
+  const authors = authorResults.flatMap((result) => result.data ?? []);
+  const categoryMap = new Map(categories.map((c) => [c.id, c.name_pt]));
+  const authorMap = new Map(authors.map((a) => [a.id, a.full_name]));
 
   const items: ArticleListItem[] = rows.map((row) => ({
     id: row.id,
@@ -489,7 +510,7 @@ export async function listArticles(filters?: {
 }
 
 export async function getArticle(id: string): Promise<ActionResult<ArticleRecord>> {
-  const ctx = await requireStaff();
+  const ctx = await requireStaff(true);
   if ("error" in ctx) return { ok: false, error: ctx.error ?? "Sessão inválida." };
 
   const { supabase, profile, user } = ctx;

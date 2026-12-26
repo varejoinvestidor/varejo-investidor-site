@@ -24,6 +24,7 @@ function canonicalPublicRedirect(pathname: string) {
     home: "",
     articles: "artigos",
     insights: "artigos",
+    mercados: "forex",
     "global-articles": "artigos",
     "global-insights": "artigos",
     "artigos-globais": "artigos",
@@ -39,6 +40,8 @@ function canonicalPublicRedirect(pathname: string) {
   const locale = normalizeUrlLocaleSegment(parts[0]);
   const pageIndex = locale ? 1 : 0;
   const segment = parts[pageIndex]?.toLowerCase() ?? "";
+  // The localized admin alias must not bypass the root session middleware.
+  if(locale && segment==="admin") return "/"+parts.slice(1).join("/");
   if (locale && parts.length === 2 && ["relatorio-elite", "elite-report", "reporte-elite", "elite-report-hi"].includes(segment)) {
     // The new locale pages are standalone, public informational shells only.
     if (isLimitedWebsiteLocale(locale)) return null;

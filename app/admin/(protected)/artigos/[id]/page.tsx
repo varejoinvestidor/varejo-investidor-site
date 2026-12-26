@@ -4,7 +4,7 @@ import { BulkTranslationPreview } from "../../../../../src/publisher/editor/Bulk
 import { canPublish } from "../../../../../src/publisher/permissions";
 import { getArticle } from "../../../../../src/publisher/articles/actions";
 import { ArticleEditorWorkspace } from "../../../../../src/publisher/editor/ArticleEditorWorkspace";
-import { getPublisherSession } from "../../../../../src/publisher/supabase/server";
+import { getPublisherPageSession } from "../../../../../src/publisher/supabase/server";
 import { listCategories, listTags } from "../../../../../src/publisher/taxonomy/actions";
 
 type Props = {
@@ -16,7 +16,7 @@ export default async function AdminEditArticlePage({ params }: Props) {
     getArticle(params.id),
     listCategories(),
     listTags(),
-    getPublisherSession(),
+    getPublisherPageSession(),
   ]);
 
   if (!articleResult.ok || !articleResult.data) {

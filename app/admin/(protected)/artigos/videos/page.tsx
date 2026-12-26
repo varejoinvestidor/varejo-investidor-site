@@ -1,12 +1,12 @@
 import { ArticlesPortalNav } from "../../../../../src/publisher/admin/ArticlesPortalNav";
-import { requirePublisherManagerPage } from "../../../../../src/publisher/admin/requireAdminPage";
+import { requirePublisherManagerRenderPage } from "../../../../../src/publisher/admin/requireAdminPage";
 import { isSupportedLocale, SUPPORTED_LOCALES } from "../../../../../src/i18n/locales";
 import { saveFeaturedVideo, savePortalVideoPositions } from "../../../../../src/publisher/portal/actions";
 import { createPublisherServiceClient } from "../../../../../src/publisher/supabase/service";
 import { MAX_PIN_POSITION, readFeedPositions, readFeedPlaybackPolicy } from "../../../../../src/publisher/portal/feed";
 
 export default async function AdminFeaturedVideosPage({ searchParams }: { searchParams?: { id?: string; language?: string } }) {
-  await requirePublisherManagerPage();
+  await requirePublisherManagerRenderPage();
   const db = createPublisherServiceClient();
   const id = searchParams?.id ?? "";
   const current = db && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id)

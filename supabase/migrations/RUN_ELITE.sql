@@ -70,10 +70,6 @@ using (public.is_elite_editor ())
 with check (public.is_elite_editor ());
 
 drop policy if exists "Public read elite operations" on public.elite_operations;
-create policy "Public read elite operations"
-on public.elite_operations for select
-to anon, authenticated
-using (show_public);
 
 drop policy if exists "Staff manage elite operations" on public.elite_operations;
 create policy "Staff manage elite operations"
@@ -83,7 +79,8 @@ using (public.is_elite_editor ())
 with check (public.is_elite_editor ());
 
 grant select on public.elite_monthly_reports to anon, authenticated;
-grant select on public.elite_operations to anon, authenticated;
+revoke select on table public.elite_operations from public, anon;
+grant select on table public.elite_operations to authenticated, service_role;
 grant insert, update, delete on table public.elite_monthly_reports to authenticated;
 grant insert, update, delete on table public.elite_operations to authenticated;
 

@@ -12,6 +12,7 @@ import { AdaptiveEditorialImage } from "./AdaptiveEditorialImage";
 import { useRouter } from "next/navigation";
 import EliteResearchEmbedded from "./EliteResearchEmbedded";
 import { projectEliteResearch } from "../elite/reportPreview.mjs";
+import type { EliteReportPageData,EliteClosedPage } from "../elite/eliteReportPageData";
 import { useEffect, useMemo, useState } from "react";
 import {
   ELITE_LASTLINK_URL,
@@ -478,7 +479,7 @@ function formatPips(value: number, locale: Locale) {
   return `${value >= 0 ? "+" : ""}${formatNumber(value, locale)} pips`;
 }
 
-function getYearSummary(year: number, reportSource: MonthlyReport[], completed: Operation[] = []) {
+function getYearSummary(year: number, reportSource: MonthlyReport[], completed: Operation[] = [], aggregatePips?:number) {
   const yearReports = reportSource.filter((report) => report.year === year);
   const signalsFromReports = yearReports.reduce((sum, report) => sum + report.signals, 0);
   const pipsFromReports = yearReports.reduce((sum, report) => sum + report.pips, 0);
@@ -488,7 +489,7 @@ function getYearSummary(year: number, reportSource: MonthlyReport[], completed: 
   });
   // Match the monthly and archive counters; closed rows alone omit active and summary-only months.
   const signals = signalsFromReports;
-  const pipsFromOps = yearOps.reduce((sum, op) => sum + (op.pips ?? 0), 0);
+  const pipsFromOps = aggregatePips ?? yearOps.reduce((sum, op) => sum + (op.pips ?? 0), 0);
   const pips = pipsFromOps > 0 ? pipsFromOps : pipsFromReports;
   const percentReports = yearReports.filter((report) => report.result.includes("%"));
   const assets = Array.from(new Set(yearReports.flatMap((report) => report.assets)));
@@ -559,7 +560,7 @@ const signalAuthorCredit: Readonly<Record<string, string>> = {
   "he": "ויניסיוס פריירה, מייסד Varejo Investidor, מנתח ושולח ידנית את כל האותות של Elite."
 };
 
-export default function EliteReportHub({ initialLocale, hubData, historyOnly = false }: { initialLocale: Locale; hubData?: ElitePublicData; historyOnly?: boolean }) {
+export default function EliteReportHub({ initialLocale, hubData, historyOnly = false }: { initialLocale: Locale; hubData?: ElitePublicData | EliteReportPageData; historyOnly?: boolean }) {
   const router = useRouter();
   const reduceMotion = useReducedMotion();
   const revealTransition = reduceMotion ? { duration: 0 } : { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const };
@@ -575,7 +576,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
 
   useEffect(() => {
     if (historyOnly) return;
-    const timer = window.setInterval(() => router.refresh(), ELITE_SOURCE_REFRESH_SECONDS * 1000);
+    const timer = window.setInterval(() => { if (!document.hidden) router.refresh(); }, ELITE_SOURCE_REFRESH_SECONDS * 1000);
     return () => window.clearInterval(timer);
   }, [router, historyOnly]);
 
@@ -608,21 +609,24 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
   const currentData = source.state === "current" ? displayedData : undefined;
   const reportsData = displayedData?.monthly ?? emptyReports;
   const completedOperationsData = displayedData?.completedOperations ?? noClosedOperations;
+  const overview=(displayedData as EliteReportPageData | undefined)?.overview;
+  const closedCount=overview?.closed.total ?? completedOperationsData.length;
   const researchProjection = useMemo(() => {
     if(!displayedData) return null;
-    try {return projectEliteResearch({...displayedData, source});} catch {return null;}
-  }, [displayedData, source.state, source.confirmedAt]);
+    try {return overview ? (overview.projection ? {...overview.projection,source} : null) : projectEliteResearch({...displayedData, source});} catch {return null;}
+  }, [displayedData, overview, source.state, source.confirmedAt]);
   const hasLiveOperationsResponse = !historyOnly && Array.isArray(currentData?.activeOperations);
   const activeOperationsData = hasLiveOperationsResponse ? currentData!.activeOperations! : noActiveOperations;
 
   const availableYears = useMemo(() => {
+    if(overview) return overview.years;
     const years = new Set(reportsData.map((report) => report.year));
     for (const operation of completedOperationsData) {
       const year = yearFromReportMonth(operation.reportMonth);
       if (year !== null) years.add(year);
     }
     return [...years].sort((a, b) => a - b);
-  }, [reportsData, completedOperationsData]);
+  }, [reportsData, completedOperationsData, overview]);
   const selectedYear = requestedYear !== null && availableYears.includes(requestedYear) ? requestedYear : availableYears.at(-1) ?? requestedYear ?? new Date().getFullYear();
 
   const t = translations[locale] ?? translations.en;
@@ -630,7 +634,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
   const historyCopy = useMemo(() => archiveCopyFor(locale), [locale]);
   const archiveList = archiveListCopyFor(locale);
   const ctaHref = attributedCheckoutUrl(locale === "pt" ? ELITE_LASTLINK_URL : ELITE_STRIPE_LINKS[3],locale);
-  const selectedYearSummary = getYearSummary(selectedYear, reportsData, completedOperationsData);
+  const selectedYearSummary = getYearSummary(selectedYear, reportsData, completedOperationsData,overview?.yearOperationPips[selectedYear]);
   const selectedMonth =
     reportsData.find((report) => report.year === selectedYear && `${report.year}-${report.monthIndex}` === selectedMonthKey) ??
     selectedYearSummary.reports.at(-1);
@@ -669,14 +673,14 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
 
   const annualData = useMemo(() => {
     return yearlyPerformance.map((row) => {
-      const summary = getYearSummary(row.year, reportsData, completedOperationsData);
+      const summary = getYearSummary(row.year, reportsData, completedOperationsData,overview?.yearOperationPips[row.year]);
       return {
         year: row.year,
         signals: summary.reports.length ? summary.signals : row.signals,
         assets: summary.assets,
       };
     });
-  }, [yearlyPerformance, reportsData, completedOperationsData]);
+  }, [yearlyPerformance, reportsData, completedOperationsData, overview]);
 
   const performanceData = useMemo(
     () => yearlyPerformance.map(({ year, value, signals }) => ({ year, value, signals })),
@@ -743,10 +747,34 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
     [activeOperationsWithLivePips, activeOpsPage, operationsPageSize],
   );
 
-  const closedPagination = useMemo(
+  const localClosedPagination = useMemo(
     () => paginateList(filteredOperations, closedOpsPage, operationsPageSize),
     [filteredOperations, closedOpsPage, operationsPageSize],
   );
+  const unfiltered=Object.values(filters).every(v=>v==="Todos");
+  const initialPage=Boolean(overview && unfiltered && closedOpsPage===1);
+  const query=new URLSearchParams({page:String(closedOpsPage),year:filters.year,month:filters.month,asset:filters.asset,direction:filters.direction}).toString();
+  const pageKey=query+"|"+source.state+"|"+(source.confirmedAt??"");
+  const [remotePage,setRemotePage]=useState<{key:string;data:EliteClosedPage|null}|null>(null);
+  useEffect(()=>{
+    if(!overview || initialPage)return;
+    const controller=new AbortController();
+    fetch("/api/elite/history/page?"+query,{signal:controller.signal,cache:"no-store"})
+      .then(async response=>{
+        if(!response.ok)throw Error("unavailable");
+        const data:EliteClosedPage=await response.json();
+        if(!Array.isArray(data.slice)||typeof data.total!=="number"||data.source?.confirmedAt!==source.confirmedAt||data.source?.state!==source.state)throw Error("source");
+        if(!controller.signal.aborted)setRemotePage({key:pageKey,data});
+      }).catch(()=>{if(!controller.signal.aborted)setRemotePage({key:pageKey,data:null})});
+    return ()=>controller.abort();
+  },[overview,initialPage,query,pageKey,source.confirmedAt,source.state]);
+  const matchedPage=remotePage?.key===pageKey?remotePage.data:undefined;
+  const closedPagination=overview
+    ? (initialPage?overview.closed:matchedPage??{slice:[],page:closedOpsPage,totalPages:1,total:0})
+    : localClosedPagination;
+  const closedPending=Boolean(overview&&!initialPage&&remotePage?.key!==pageKey);
+  const closedUnavailable=Boolean(overview&&!initialPage&&remotePage?.key===pageKey&&!matchedPage);
+
 
   const operationsStats =
     locale === "en"
@@ -898,26 +926,26 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
     >
       <SiteChrome locale={locale} t={t} onLocaleChange={changeLocale} />
 
-      <section className="page-hero premium-stage relative border-b border-gold/[0.14] px-5 pb-6 pt-28 md:px-8 md:pb-8 md:pt-36">
+      <section className="elite-report-intro page-hero premium-stage relative border-b border-gold/[0.14] px-5 pb-6 pt-28 md:px-8 md:pb-8 md:pt-36">
         <div className="finance-particles" />
         <div className="absolute right-0 top-24 h-96 w-96 rounded-full bg-rise/[0.12] blur-3xl" />
         <div className="absolute left-0 top-40 h-80 w-80 rounded-full bg-gold/[0.1] blur-3xl" />
         <div className="relative mx-auto max-w-7xl">
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-end">
+          <div className="elite-report-intro-grid grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-end">
             <motion.div initial={reduceMotion ? false : "hidden"} animate="visible" variants={fadeUp} transition={revealTransition}>
-              <p className="text-xs font-black uppercase tracking-[0.32em] text-gold">{copy.label}</p>
-              <h1 className="mt-4 max-w-4xl font-serif text-4xl leading-tight tracking-[-0.04em] text-paper md:text-5xl">{copy.heroTitle}</h1>
-              <p className="mt-6 max-w-3xl text-lg leading-8 text-paper/72 md:text-xl">{copy.heroSubtitle}</p>
-              <p className="mt-6 max-w-3xl text-base leading-8 text-paper/62">{copy.centralMessage}</p>
+              <p className="elite-intro-eyebrow text-xs font-black uppercase tracking-[0.32em] text-gold">{copy.label}</p>
+              <h1 className="mt-4 max-w-4xl font-serif text-4xl leading-tight tracking-[-0.04em] text-paper md:text-5xl"><span className="elite-report-title-desktop">{copy.heroTitle}</span><span className="elite-report-title-mobile">{copy.label}</span></h1>
+              <p className="elite-intro-detail mt-6 max-w-3xl text-lg leading-8 text-paper/72 md:text-xl">{copy.heroSubtitle}</p>
+              <p className="elite-intro-detail mt-6 max-w-3xl text-base leading-8 text-paper/62">{copy.centralMessage}</p>
               <p data-elite-signal-author className="mt-4 max-w-3xl text-sm font-semibold leading-6 text-paper/80 md:text-base">
                 {signalAuthorCredit[locale] ?? signalAuthorCredit.en}
               </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="elite-report-desktop-actions mt-8 flex flex-col gap-3 sm:flex-row">
                 <a href="#historico-resultados" className="premium-button-gold inline-flex items-center justify-center bg-gold px-6 py-4 text-sm font-black uppercase tracking-[0.16em] text-ink transition hover:-translate-y-0.5">{copy.primaryButton}</a>
                 <a href={ctaHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center border border-gold/30 px-6 py-4 text-sm font-black uppercase tracking-[0.16em] text-paper transition hover:border-gold hover:text-gold">{copy.secondaryButton}</a>
               </div>
             </motion.div>
-            <div>
+            <div className="elite-report-hero-art">
               <div className="character-plate min-w-0">
                 <AdaptiveEditorialImage {...INSTITUTIONAL_CHARACTER_ART.research} alt={copy.label} sizes="(min-width: 1024px) 580px, 90vw" priority className="mx-auto h-auto w-auto max-w-full object-contain" />
               </div>
@@ -933,7 +961,17 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
         </div>
       </section>
 
+      <nav className="elite-report-mobile-nav" aria-label={copy.label}>
+        <a href="#historico-resultados">{copy.label}</a>
+        <a href="#sinais-ativos">{copy.activeTitle}</a>
+        {displayedData && <a href="#historico-operacoes">{operationsStats.finished}</a>}
+      </nav>
       <EliteResearchEmbedded locale={locale} report={researchProjection} />
+      <section className="elite-report-mobile-more" aria-label={copy.label}>
+        <details><summary>{copy.heroTitle}</summary><p>{signalAuthorCredit[locale] ?? signalAuthorCredit.en}</p><p>{copy.heroSubtitle}</p><p>{copy.centralMessage}</p>
+        {heroStats.map(stat => <p key={stat}>{stat}</p>)}
+        <a href={ctaHref} target="_blank" rel="noopener noreferrer">{copy.secondaryButton}</a></details>
+      </section>
 
       <section className="px-5 py-14 md:px-8 md:py-18">
         <div className="mx-auto max-w-7xl border border-gold/16 bg-white/[0.03] p-6 md:p-8">
@@ -991,13 +1029,13 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
         </section>
       ) : null}
 
-      <section className="px-5 py-14 md:px-8 md:py-18">
+      <section id="sinais-ativos" className="px-5 py-14 md:px-8 md:py-18">
         <div className="mx-auto max-w-7xl">
           <SectionHeader eyebrow="Elite" title={copy.activeTitle} text={copy.activeText} />
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
             <OperationsStat mark="liquidity" label={operationsStats.live} value={hasLiveOperationsResponse ? formatNumber(sortedActiveOperations.length, locale) : "—"} tone="rise" />
-            <OperationsStat mark="research" label={operationsStats.finished} value={displayedData ? formatNumber(completedOperationsData.length, locale) : "—"} tone="gold" />
-            <OperationsStat mark="volume" label={operationsStats.totalPublic} value={hasLiveOperationsResponse ? formatNumber(sortedActiveOperations.length + completedOperationsData.length, locale) : "—"} />
+            <OperationsStat mark="research" label={operationsStats.finished} value={displayedData ? formatNumber(closedCount, locale) : "—"} tone="gold" />
+            <OperationsStat mark="volume" label={operationsStats.totalPublic} value={hasLiveOperationsResponse ? formatNumber(sortedActiveOperations.length + closedCount, locale) : "—"} />
           </div>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {activePagination.slice.map((operation, index) => (
@@ -1045,16 +1083,16 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <span className="rounded border border-gold/25 bg-gold/10 px-3 py-1.5 text-xs font-bold text-gold">
-              {operationsStats.filtered}: {filteredOperations.length}
+              {operationsStats.filtered}: {closedPending||closedUnavailable?"N/D":closedPagination.total}
             </span>
             <span className="text-xs text-paper/45">
-              {operationsStats.finished}: {completedOperationsData.length}
+              {operationsStats.finished}: {closedCount}
             </span>
           </div>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            <SelectField label={copy.filters.year} value={filters.year} options={[copy.filters.all, ...Array.from(new Set(completedOperationsData.map((operation) => operation.reportMonth.split("/")[1])))]} onChange={(value) => setFilter("year", value === copy.filters.all ? "Todos" : value)} />
-            <SelectField label={copy.filters.month} value={filters.month} options={[copy.filters.all, ...Array.from(new Set(completedOperationsData.map((operation) => operation.reportMonth.split("/")[0])))]} onChange={(value) => setFilter("month", value === copy.filters.all ? "Todos" : value)} />
-            <SelectField label={copy.filters.asset} value={filters.asset} options={[copy.filters.all, ...Array.from(new Set(completedOperationsData.map((operation) => operation.asset)))]} onChange={(value) => setFilter("asset", value === copy.filters.all ? "Todos" : value)} />
+            <SelectField label={copy.filters.year} value={filters.year} options={[copy.filters.all, ...(overview?.filters.years ?? Array.from(new Set(completedOperationsData.map((operation) => operation.reportMonth.split("/")[1]))))]} onChange={(value) => setFilter("year", value === copy.filters.all ? "Todos" : value)} />
+            <SelectField label={copy.filters.month} value={filters.month} options={[copy.filters.all, ...(overview?.filters.months ?? Array.from(new Set(completedOperationsData.map((operation) => operation.reportMonth.split("/")[0]))))]} onChange={(value) => setFilter("month", value === copy.filters.all ? "Todos" : value)} />
+            <SelectField label={copy.filters.asset} value={filters.asset} options={[copy.filters.all, ...(overview?.filters.assets ?? Array.from(new Set(completedOperationsData.map((operation) => operation.asset))))]} onChange={(value) => setFilter("asset", value === copy.filters.all ? "Todos" : value)} />
             <SelectField label={copy.filters.direction} value={filters.direction} options={[copy.filters.all, "Compra", "Venda"]} onChange={(value) => setFilter("direction", value === copy.filters.all ? "Todos" : value)} />
             <SelectField label={copy.filters.status} value={filters.status} options={[copy.filters.all, copy.finished]} onChange={(value) => setFilter("status", value === copy.filters.all ? "Todos" : value)} />
           </div>
@@ -1071,12 +1109,13 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
               />
             ))}
           </div>
-          {filteredOperations.length === 0 ? (
+          {closedPending||closedUnavailable?<p role="status" className="mt-8 text-sm text-paper/55">{closedPending?"…":"N/D"}</p>:null}
+          {!closedPending&&!closedUnavailable&&closedPagination.total === 0 ? (
             <p className="mt-8 rounded border border-dashed border-white/12 px-4 py-10 text-center text-sm text-paper/50">
               {locale === "en" ? "No operations match these filters." : locale === "es" ? "Ninguna operación con estos filtros." : "Nenhuma operação com estes filtros."}
             </p>
           ) : null}
-          <div className="mt-6">
+          {!closedPending&&!closedUnavailable?<div className="mt-6">
             <EliteOperationsPager
               page={closedPagination.page}
               totalPages={closedPagination.totalPages}
@@ -1085,7 +1124,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
               onPage={setClosedOpsPage}
               locale={locale}
             />
-          </div>
+          </div>:null}
         </div>
       </section> : null}
 

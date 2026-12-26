@@ -46,7 +46,7 @@ test("positive grouped labels and decimal points",()=>{
 test("render paths for all 24 languages using confirmed response",async()=>{
  const {mount}=await import("../public/elite-research-assets/research.mjs");
  for(const locale of LOCALES){
-   const nodes=new Map();const root={documentElement:{dataset:{}},hidden:false,getElementById(id){if(!nodes.has(id))nodes.set(id,{value:"",innerHTML:"",textContent:""});return nodes.get(id)},querySelectorAll(){return []}};
+   const nodes=new Map();const root={documentElement:{dataset:{}},hidden:false,getElementById(id){if(!nodes.has(id))nodes.set(id,{value:"",innerHTML:"",textContent:"",dataset:{}});return nodes.get(id)},querySelectorAll(){return []}};
    const win={location:{href:"https://preview.example/elite-research?lang="+locale},localStorage:{getItem:()=>null,setItem(){}},history:{replaceState(){}},fetch:async(path,opts)=>{ assert.equal(path,"/api/elite/report"); assert.equal(opts.credentials,"same-origin","same-origin protection cookie must be available for authenticated preview"); assert.equal(opts.cache,"no-store"); return {ok:true,json:async()=>projectEliteResearch(sample)}; },setTimeout,clearTimeout,setInterval:()=>1,clearInterval(){}};
    const stop=mount(root,win);await new Promise(resolve=>setImmediate(resolve));
    const html=nodes.get("app").innerHTML;

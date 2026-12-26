@@ -56,10 +56,6 @@ using (public.is_elite_editor ())
 with check (public.is_elite_editor ());
 
 drop policy if exists "Public read elite operations" on public.elite_operations;
-create policy "Public read elite operations"
-on public.elite_operations for select
-to anon, authenticated
-using (show_public);
 
 drop policy if exists "Staff manage elite operations" on public.elite_operations;
 create policy "Staff manage elite operations"

@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createPublisherPostgresClient, postgresConnectionHint } from "./postgresConnection";
+import { ELITE_PUBLIC_OPERATIONS_ACL_SQL } from "../../elite/eliteStaffSql";
 
 export const ARTICLE_BANNERS_MIGRATION_FILES = ["20260310120000_article_banners.sql"] as const;
 
@@ -63,6 +64,8 @@ export async function runSqlMigrationFiles(
       const sql = readFileSync(join(root, "supabase", "migrations", file), "utf8");
       await client.query(sql);
     }
+    // Historical migrations preserve history; seal Elite permissions after any full/Elite installer.
+    if (files.includes("20260310130000_elite_report.sql")) { await client.query(ELITE_PUBLIC_OPERATIONS_ACL_SQL); }
     await client.query(`NOTIFY pgrst, 'reload schema';`);
     return { ok: true };
   } catch (e) {

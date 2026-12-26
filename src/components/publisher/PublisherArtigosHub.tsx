@@ -14,7 +14,7 @@ import { FormigaChannelBanner } from "../banners/FormigaChannelBanner";
 import type { Locale } from "../../i18n";
 import type { PublisherHubCopy } from "../../publisher/public/hubCopy";
 import { dateLocaleForArticles } from "../../publisher/public/hubCopy";
-import type { PublicArticleSummary } from "../../publisher/public/types";
+import type { HubArticle } from "../../publisher/public/hub-projection";
 import { getPublisherArticlePath } from "../../publisher/public/paths";
 import { ArticleVideoThumb } from "./ArticleHeroVideo";
 import { articleUsesVerticalLayout, hasArticleVideo } from "../../publisher/types/video";
@@ -44,7 +44,7 @@ export function PublisherArtigosHub({
   notice,
   portal,
 }: {
-  articles: PublicArticleSummary[];
+  articles: HubArticle[];
   language: string;
   pageLocale: Locale;
   copy: PublisherHubCopy;

@@ -9,7 +9,7 @@ import {
   canPublish,
   canViewSiteAnalytics,
 } from "../permissions";
-import { getPublisherSession } from "../supabase/server";
+import { getPublisherSession, getPublisherPageSession } from "../supabase/server";
 
 export async function requireStaffPage() {
   const { user, profile } = await getPublisherSession();
@@ -35,8 +35,17 @@ export async function requirePublisherManagerPage() {
   return profile;
 }
 
+/** Read-only Publisher page guard. Keep write actions and other areas on fresh auth. */
+export async function requirePublisherManagerRenderPage() {
+  const { user, profile } = await getPublisherPageSession();
+  if (!user || !profile) redirect("/admin/login?returnTo=/admin");
+  if (!canPublish(profile.role)) redirect("/admin");
+  return profile;
+}
+
 export const requireSiteAnalyticsPage = cache(async function requireSiteAnalyticsPage() {
-  const profile = await requireStaffPage();
+  const { user, profile } = await getPublisherPageSession();
+  if (!user || !profile) redirect("/admin/login?returnTo=/admin");
   if (!canViewSiteAnalytics(profile.role)) redirect("/admin");
   return profile;
 });

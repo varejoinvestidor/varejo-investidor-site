@@ -17,42 +17,56 @@ export function AnalyticsAccessChart({
   data,
   grain,
   metric = "page_views",
+  from, to,
 }: {
   data: AnalyticsTimeseriesRow[];
   grain: "day" | "week" | "month";
   metric?: "page_views" | "clicks" | "unique_sessions";
+  from?: string; to?: string;
 }) {
   if (!data.length) {
     return (
       <div className="flex min-h-[220px] flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-line/20 px-4 text-center text-sm text-paper/45">
         <p>Sem eventos de page view neste período.</p>
         <p className="text-xs text-paper/40">
-          O schema é aplicado automaticamente (admin + cron). Navegue no site público fora de /admin para gerar dados;
-          o painel atualiza sozinho a cada ~90s.
+          Não há visualizações registradas neste período. A coleta depende de aceite; ausência de registros não significa ausência de tráfego.
         </p>
       </div>
     );
   }
 
   const max = Math.max(...data.map((row) => row[metric]), 1);
+  // Missing buckets are unknown rather than observed zero.
+  let series: Array<{bucket:string; value:number|null}> = data.map(row=>({bucket:row.bucket,value:row[metric]}));
+  if(grain==="day" && from && to) {
+    const first=Date.parse(from), last=Date.parse(to), known=new Map(series.map(row=>[row.bucket,row.value]));
+    if(Number.isFinite(first)&&Number.isFinite(last)&&last>first&&last-first<=31*86400000){
+      series=Array.from({length:Math.ceil((last-first)/86400000)},(_,i)=>{
+        const bucket=new Date(first+i*86400000).toISOString().slice(0,10);
+        return {bucket,value:known.get(bucket)??null};
+      });
+      for(const [bucket,value] of known) if(!series.some(row=>row.bucket===bucket)) series.push({bucket,value});
+      series.sort((a,b)=>a.bucket.localeCompare(b.bucket));
+    }
+  }
 
   return (
     <div className="space-y-4">
       <div className="flex min-h-[240px] items-end gap-1.5 overflow-x-auto pb-2 pt-2">
-        {data.map((row) => {
-          const value = row[metric];
-          const h = Math.max(10, (value / max) * 190);
+        {series.map((row) => {
+          const value = row.value;
+          const h = value===null?8:Math.max(2, (value / max) * 190);
           return (
             <div
               key={row.bucket}
               className="flex min-w-[28px] flex-1 flex-col items-center justify-end gap-2"
-              title={`${formatBucketLabel(row.bucket, grain)}: ${value.toLocaleString("pt-BR")}`}
+              title={`${formatBucketLabel(row.bucket, grain)}: ${value===null?"N/D":value.toLocaleString("pt-BR")}`}
             >
               <span className="font-mono text-[10px] tabular-nums text-paper/55">
-                {value > 0 ? value.toLocaleString("pt-BR") : "·"}
+                {value===null?"N/D":value.toLocaleString("pt-BR")}
               </span>
               <div
-                className="w-full max-w-[48px] rounded-t border border-gold/25 bg-gradient-to-t from-[#0a3d28] via-rise/85 to-gold/90"
+                className={value===null?"w-full max-w-[48px] rounded-t border border-dashed border-line/40 bg-transparent":"w-full max-w-[48px] rounded-t border border-gold/25 bg-gradient-to-t from-[#0a3d28] via-rise/85 to-gold/90"}
                 style={{ height: `${h}px` }}
               />
               <span className="text-[9px] font-bold uppercase tracking-wider text-paper/40">

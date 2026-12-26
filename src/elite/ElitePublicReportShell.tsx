@@ -44,9 +44,9 @@ export async function ElitePublicReportShell({ locale }: { locale: ShellLocale }
   const research = verifiedLocalizedPath("/sinais", locale);
   return (
     <DeskLayoutShell initialLocale={locale}>
-      <main lang={localeToHtmlLang(locale)} className="mx-auto min-h-[60vh] w-full max-w-7xl px-5 py-16 text-ink md:px-8 md:py-24">
-        <h1 className="font-serif text-4xl md:text-6xl">{copy.title}</h1>
-        <p className="mt-5 text-lg leading-relaxed text-ink/75">{copy.intro}</p>
+      <main lang={localeToHtmlLang(locale)} className="mx-auto min-h-[60vh] w-full max-w-7xl px-3 py-6 text-ink md:px-8 md:py-24">
+        <h1 className="font-serif text-2xl md:text-6xl">{copy.title}</h1>
+        <p className="mt-2 text-sm leading-relaxed text-ink/75 md:mt-5 md:text-lg">{copy.intro}</p>
         <EliteResearchEmbedded locale={locale} report={report} autoRefresh />
         <EliteLimitedActive locale={locale} source={data.source} operations={data.source.state==='current'?data.activeOperations?.map(({signalNumber,asset,direction})=>({signalNumber,asset,direction})):undefined} last={data.latestOfficialSignalNumber}/>
         {research && <Link href={research} className="mt-5 inline-block font-semibold underline underline-offset-4">{copy.back}</Link>}

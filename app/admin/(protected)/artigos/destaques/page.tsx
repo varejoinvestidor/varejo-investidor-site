@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { ArticlesPortalNav } from "../../../../../src/publisher/admin/ArticlesPortalNav";
-import { requirePublisherManagerPage } from "../../../../../src/publisher/admin/requireAdminPage";
+import { requirePublisherManagerRenderPage } from "../../../../../src/publisher/admin/requireAdminPage";
 import { createPublisherServiceClient } from "../../../../../src/publisher/supabase/service";
 
 export default async function AdminFeaturedArticlesPage() {
-  await requirePublisherManagerPage();
+  await requirePublisherManagerRenderPage();
   const db = createPublisherServiceClient();
   const rows = db
     ? (await db.from("articles").select("id, title, language, slug, status").eq("featured", true).order("updated_at", { ascending: false }).limit(100)).data ?? []

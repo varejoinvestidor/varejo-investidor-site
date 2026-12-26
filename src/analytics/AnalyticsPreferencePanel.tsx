@@ -17,6 +17,7 @@ export function AnalyticsPreferencePanel({ locale }: {locale:string}) {
   const publicPage = Boolean(pathname && measurementPath(pathname));
   const [state, setState] = useState<Status>("unset");
   const [busy,setBusy] = useState(false);
+  const [hydrated,setHydrated] = useState(false);
   const descId = useId();
   const {lang,dir,strings} = preferenceCopy(locale);
   const [heading, body, allow, decline, enabled, denied, blocked, unavailable] = strings;
@@ -26,7 +27,7 @@ export function AnalyticsPreferencePanel({ locale }: {locale:string}) {
 
   useEffect(() => {
     if (!publicPage) return;
-    function refresh() { setState(readBrowserChoice().state); }
+    function refresh() { setState(readBrowserChoice().state); setHydrated(true); }
     function onStorage(e:StorageEvent) { if (isChoiceStorageEvent(e.key)) refresh(); }
     refresh();
     window.addEventListener("storage",onStorage);
@@ -48,6 +49,21 @@ export function AnalyticsPreferencePanel({ locale }: {locale:string}) {
   }
   if (!publicPage) return null;
   return (
+    <>
+    {hydrated && (state === "unset" || state === "unavailable") && (
+      <aside data-vi-no-track lang={lang} dir={dir} aria-label={heading}
+        className="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-xl rounded-xl border border-neutral-400 bg-white p-3 text-sm text-neutral-950 shadow-lg  sm:bottom-5 sm:p-4"
+        style={{ bottom: "max(12px, env(safe-area-inset-bottom))" }}>
+        <p className="font-semibold leading-snug">{heading}</p>
+        <p className="my-2 text-xs leading-relaxed">{body}</p>
+        <div role="group" aria-label={heading} aria-busy={busy} className="grid grid-cols-2 gap-2">
+          <button type="button" className={button+" min-h-[44px]"} disabled={busy} onClick={() => void save("allow")}>{allow}</button>
+          <button type="button" className={button+" min-h-[44px]"} disabled={busy} onClick={() => void save("deny")}>{decline}</button>
+        </div>
+        <a href="#analytics-privacy" className="mt-2 inline-block text-xs underline">{noticeTitle}</a>
+        {state === "unavailable" && <p role="status" className="mt-1 text-xs">{unavailable}</p>}
+      </aside>
+    )}
     <aside id="analytics-preferences" data-vi-no-track lang={lang} dir={dir} aria-label={heading}
       className="mx-auto my-6 max-w-xl px-4 text-sm">
       <details open={state === "unset" || state === "unavailable" ? true : undefined} className="rounded-md border border-current/25 p-4">
@@ -70,5 +86,6 @@ export function AnalyticsPreferencePanel({ locale }: {locale:string}) {
       </details>
       <VideoPrivacyPreferences language={lang} />
     </aside>
+    </>
   );
 }

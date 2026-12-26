@@ -23,6 +23,12 @@ const fixture=http.createServer((req,res)=>{
  let out=rows;
  if(q.has('language')&&q.get('language').startsWith('eq.'))out=out.filter(r=>r.language===q.get('language').slice(3));
  if(slug)out=out.filter(r=>r.slug===slug);
+ // Emulate the real PostgREST offset/limit and exact count responses.
+ const total=out.length;
+ const offset=Math.max(0,Number(q.get('offset')??0));
+ const limit=q.has('limit')?Math.max(0,Number(q.get('limit'))):total;
+ out=out.slice(offset,offset+limit);
+ if(req.headers.prefer?.includes('count=exact'))res.setHeader('content-range',out.length?`${offset}-${offset+out.length-1}/${total}`:`*/${total}`);
  return respond(out);
 });
 await new Promise((resolve,reject)=>{fixture.once('error',reject);fixture.listen(port,'127.0.0.1',resolve)});

@@ -1,9 +1,11 @@
+import { cache } from "react";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { ensurePublisherProfile, isVerifiedPublisherOwner } from "../admin/ensurePublisherProfile";
 import { createPublisherServiceClient } from "./service";
 import { isSupabaseConfigured, requireSupabaseAnonKey, requireSupabaseUrl } from "../env";
 import type { PublisherProfile } from "../types";
+import { aggregateDashboardPages, parseDashboardCounts, type PublisherDashboardCounts } from "../admin/dashboardCounts";
 
 export function createPublisherServerClient() {
   if (!isSupabaseConfigured()) return null;
@@ -77,31 +79,28 @@ export async function getPublisherSession() {
   };
 }
 
-export async function getDashboardCounts(): Promise<{
-  published: number;
-  draft: number;
-  review: number;
-  scheduled: number;
-  views: number;
-} | null> {
-  const { supabase, profile } = await getPublisherSession();
+/** React Server Component render memoization only. Never store auth/session in Next Data Cache. */
+export const getPublisherPageSession = cache(getPublisherSession);
+
+export const getDashboardCounts = cache(async function getDashboardCounts(): Promise<PublisherDashboardCounts | null> {
+  const { supabase, profile } = await getPublisherPageSession();
   if (!supabase || !profile) return null;
 
-  const statuses = ["published", "draft", "review", "scheduled"] as const;
-  const counts = { published: 0, draft: 0, review: 0, scheduled: 0, views: 0 };
+  // RLS-aware, stable single statement after the optional migration is approved.
+  try {
+    const { data, error } = await supabase.rpc("publisher_dashboard_counts");
+    if (!error) return parseDashboardCounts(data);
+    // Older schemas remain supported; do not suppress ACL or other provider errors.
+    if (error.code !== "PGRST202" && error.code !== "42883") return null;
+  } catch {
+    return null;
+  }
 
-  await Promise.all(
-    statuses.map(async (status) => {
-      const { count } = await supabase
-        .from("articles")
-        .select("id", { count: "exact", head: true })
-        .eq("status", status);
-      counts[status] = count ?? 0;
-    }),
-  );
-
-  const { data: viewRows } = await supabase.from("articles").select("view_count");
-  counts.views = (viewRows ?? []).reduce((sum, row) => sum + (row.view_count ?? 0), 0);
-
-  return counts;
-}
+  return aggregateDashboardPages(async (after, limit) => {
+    let query = supabase.from("articles").select("id,status,view_count").order("id", { ascending: true }).limit(limit);
+    if (after) query = query.gt("id", after);
+    const page = await query;
+    if (page.error) throw new Error("Publisher dashboard counts unavailable");
+    return page.data ?? [];
+  });
+});
