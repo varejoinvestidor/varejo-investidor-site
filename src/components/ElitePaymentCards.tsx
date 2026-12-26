@@ -1,5 +1,6 @@
 "use client";
 
+import {attributedCheckoutUrl} from "../partnership/finance/attribution";
 import styles from "./ElitePaymentCards.module.css";
 import {
   ELITE_LASTLINK_URL,
@@ -16,11 +17,13 @@ const INTERNATIONAL_ELITE_PRICES = [
 
 type ElitePaymentCardsProps = {
   isPt: boolean;
+  locale?: string;
   internationalSubscribeLabel?: string;
   primaryCheckoutUrl?: string;
 };
 
-export function ElitePaymentCards({ isPt, internationalSubscribeLabel, primaryCheckoutUrl }: ElitePaymentCardsProps) {
+export function ElitePaymentCards({ isPt, locale, internationalSubscribeLabel, primaryCheckoutUrl }: ElitePaymentCardsProps) {
+  const originLocale=isPt?"pt":locale;
   const showPrimaryCheckout = !isPt && Boolean(primaryCheckoutUrl);
   const subscribeLabel = internationalSubscribeLabel ?? (isPt ? "Assinar" : showPrimaryCheckout ? "Pay with Stripe" : "Subscribe");
 
@@ -71,7 +74,7 @@ export function ElitePaymentCards({ isPt, internationalSubscribeLabel, primaryCh
               ))}
             </div>
             <a
-              href={ELITE_LASTLINK_URL}
+              href={attributedCheckoutUrl(ELITE_LASTLINK_URL,originLocale)}
               target="_blank"
               rel="noopener noreferrer"
               className="premium-button-gold vi-site-btn vi-site-btn-primary mt-8 flex w-full items-center justify-center border px-5 py-4 text-center text-sm font-black uppercase tracking-[0.18em] transition hover:-translate-y-0.5"
@@ -100,10 +103,10 @@ export function ElitePaymentCards({ isPt, internationalSubscribeLabel, primaryCh
                 ? "Choose your billing period in the English Lastlink checkout. You can also pay through Stripe."
                 : "Subscribe to the Elite Channel in dollars through Stripe for international clients."}
           </p>
-          {showPrimaryCheckout ? (
+          {showPrimaryCheckout && primaryCheckoutUrl ? (
             <>
               <a
-                href={primaryCheckoutUrl}
+                href={attributedCheckoutUrl(primaryCheckoutUrl,originLocale)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="premium-button-gold vi-site-btn vi-site-btn-primary mt-6 flex w-full items-center justify-center border px-5 py-4 text-center text-sm font-black uppercase tracking-[0.14em] transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:w-fit"
@@ -127,7 +130,7 @@ export function ElitePaymentCards({ isPt, internationalSubscribeLabel, primaryCh
                 </div>
                 <p className="font-mono text-xl font-bold text-paper">{price}</p>
                 <a
-                  href={ELITE_STRIPE_LINKS[index]}
+                  href={attributedCheckoutUrl(ELITE_STRIPE_LINKS[index],originLocale)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`vi-site-btn border px-4 py-3 text-center text-[11px] font-black uppercase tracking-[0.16em] transition hover:-translate-y-0.5 ${showPrimaryCheckout ? "vi-site-btn-secondary" : "vi-site-btn-primary"}`}

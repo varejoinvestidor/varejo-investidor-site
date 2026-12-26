@@ -24,7 +24,7 @@ export async function collectSubscriptionReport(fetchPage:(cursor?:string)=>Prom
    add(byProduct,product,status);add(byPeriod,period,status);add(byMethod,method,status);
    const created=dateInBrt(row.createdAt);if(!created||created>asOf)missingCreatedAt++;else{add(byCohort,created.slice(0,7),status);if(range&&created>=range.from&&created<=range.to)creations++;}
    if(status==="ACTIVE"){
-    const due=dateInBrt(row.nextBillingAt);if(!due){dueBuckets.missing++;activeMissingBilling++;}else{const delta=(Date.parse(due)-Date.parse(asOf))/86400000;if(delta<0)dueBuckets.overdue++;else if(delta<7)dueBuckets.next7++;else if(delta<30)dueBuckets.next30++;else if(delta<90)dueBuckets.next90++;else dueBuckets.later++;}
+    const due=typeof row.nextBillingAt==="string"&&/^\d{4}-\d{2}-\d{2}T00:00:00(?:\.\d+)?Z$/.test(row.nextBillingAt)&&Number.isFinite(Date.parse(row.nextBillingAt))?row.nextBillingAt.slice(0,10):dateInBrt(row.nextBillingAt);if(!due){dueBuckets.missing++;activeMissingBilling++;}else{const delta=(Date.parse(due)-Date.parse(asOf))/86400000;if(delta<0)dueBuckets.overdue++;else if(delta<7)dueBuckets.next7++;else if(delta<30)dueBuckets.next30++;else if(delta<90)dueBuckets.next90++;else dueBuckets.later++;}
    }
   }
   if(page.nextCursor===null||page.nextCursor===undefined){
