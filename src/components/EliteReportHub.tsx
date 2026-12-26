@@ -10,6 +10,8 @@ import { FinanceCardMark, type FinanceMark } from "./FinanceCardVisual";
 import { EditorialCardIllustration } from "./EditorialCardIllustration";
 import { AdaptiveEditorialImage } from "./AdaptiveEditorialImage";
 import { useRouter } from "next/navigation";
+import EliteResearchEmbedded from "./EliteResearchEmbedded";
+import { projectEliteResearch } from "../elite/reportPreview.mjs";
 import { useEffect, useMemo, useState } from "react";
 import {
   ELITE_LASTLINK_URL,
@@ -606,6 +608,10 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
   const currentData = source.state === "current" ? displayedData : undefined;
   const reportsData = displayedData?.monthly ?? emptyReports;
   const completedOperationsData = displayedData?.completedOperations ?? noClosedOperations;
+  const researchProjection = useMemo(() => {
+    if(!displayedData) return null;
+    try {return projectEliteResearch({...displayedData, source});} catch {return null;}
+  }, [displayedData, source.state, source.confirmedAt]);
   const hasLiveOperationsResponse = !historyOnly && Array.isArray(currentData?.activeOperations);
   const activeOperationsData = hasLiveOperationsResponse ? currentData!.activeOperations! : noActiveOperations;
 
@@ -892,7 +898,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
     >
       <SiteChrome locale={locale} t={t} onLocaleChange={changeLocale} />
 
-      <section className="page-hero premium-stage relative border-b border-gold/[0.14] px-5 pb-16 pt-36 md:px-8 md:pb-24 md:pt-48">
+      <section className="page-hero premium-stage relative border-b border-gold/[0.14] px-5 pb-6 pt-28 md:px-8 md:pb-8 md:pt-36">
         <div className="finance-particles" />
         <div className="absolute right-0 top-24 h-96 w-96 rounded-full bg-rise/[0.12] blur-3xl" />
         <div className="absolute left-0 top-40 h-80 w-80 rounded-full bg-gold/[0.1] blur-3xl" />
@@ -900,7 +906,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-end">
             <motion.div initial={reduceMotion ? false : "hidden"} animate="visible" variants={fadeUp} transition={revealTransition}>
               <p className="text-xs font-black uppercase tracking-[0.32em] text-gold">{copy.label}</p>
-              <h1 className="mt-5 max-w-4xl font-serif text-5xl leading-[0.94] tracking-[-0.06em] text-paper md:text-7xl">{copy.heroTitle}</h1>
+              <h1 className="mt-4 max-w-4xl font-serif text-4xl leading-tight tracking-[-0.04em] text-paper md:text-5xl">{copy.heroTitle}</h1>
               <p className="mt-6 max-w-3xl text-lg leading-8 text-paper/72 md:text-xl">{copy.heroSubtitle}</p>
               <p className="mt-6 max-w-3xl text-base leading-8 text-paper/62">{copy.centralMessage}</p>
               <p data-elite-signal-author className="mt-4 max-w-3xl text-sm font-semibold leading-6 text-paper/80 md:text-base">
@@ -926,6 +932,8 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
           </div>
         </div>
       </section>
+
+      <EliteResearchEmbedded locale={locale} report={researchProjection} />
 
       <section className="px-5 py-14 md:px-8 md:py-18">
         <div className="mx-auto max-w-7xl border border-gold/16 bg-white/[0.03] p-6 md:p-8">
@@ -982,8 +990,6 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
           </div>
         </section>
       ) : null}
-
-      {historyPanel}
 
       <section className="px-5 py-14 md:px-8 md:py-18">
         <div className="mx-auto max-w-7xl">

@@ -45,9 +45,10 @@ const aboutCopy = {
     ],
     whatTitle: "O que é o Varejo Investidor",
     whatParagraphs: [
-      "O Varejo Investidor foi criado para ensinar investidores comuns a entender o mercado internacional, operar com mais clareza e construir estrutura financeira de longo prazo.",
-      "A proposta sempre foi desenvolver uma estrutura financeira global acessível ao varejo, unindo educação, leitura de mercado, sinais ao vivo e visão patrimonial.",
-      "Desde 2018, o projeto acompanha diariamente Forex, ouro, petróleo, índices globais, criptomoedas e ciclos internacionais.",
+      "Fundado em 2018, o Varejo Investidor nasceu para aproximar o investidor individual dos mercados financeiros globais. Nosso propósito é transformar informações complexas em conhecimento aplicável, para que cada pessoa desenvolva autonomia, compreenda os riscos e construa patrimônio com uma visão de longo prazo.",
+      "A jornada é organizada em três níveis. A Formiga desenvolve os fundamentos, os aportes e a construção da carteira; o Lobo aprofunda a leitura do mercado, a análise técnica e o gerenciamento de risco; a Harpia amplia a visão para a macroeconomia, a alocação internacional e a proteção patrimonial.",
+      "Acompanhamos Forex, ouro, petróleo, índices globais, ações, ETFs e criptomoedas. Por meio de artigos, canais gratuitos e análises, relacionamos juros, inflação e acontecimentos econômicos aos movimentos do mercado, explicando o contexto por trás de cada decisão.",
+      "Para quem deseja avançar, a Formação reúne aprendizado estruturado, enquanto o Elite oferece sinais e acompanhamento operacional. Select, Private e os serviços de orientação atendem necessidades patrimoniais distintas. O foco é desenvolver conhecimento, disciplina e responsabilidade nas decisões, sem promessas de rentabilidade.",
     ],
     foundTitle: "O que você encontra aqui",
     found: [
@@ -430,7 +431,7 @@ export default function SobrePage() {
   const elitePath = rolloutLocale ? verifiedLocalizedPath("/sinais", rolloutLocale) : "/sinais";
 
   return (
-    <main lang={localeToHtmlLang(locale)} dir={isRtlLocale(locale) ? "rtl" : "ltr"} className="min-h-screen overflow-hidden bg-paper text-ink">
+    <main lang={localeToHtmlLang(locale)} dir={isRtlLocale(locale) ? "rtl" : "ltr"} className="vi-about-page min-h-screen overflow-hidden bg-paper text-ink">
       <SiteChrome locale={locale} t={t} onLocaleChange={changeLocale} />
 
       <section className="about-hero premium-stage relative px-5 pb-20 pt-32 md:px-8 md:pb-28 md:pt-44">
@@ -487,25 +488,20 @@ export default function SobrePage() {
         </ul>
       </section>
 
-      <section className="px-5 py-16 md:px-8 md:py-24">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.55 }}
-          variants={fadeUp}
-          className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.42fr_1fr]"
+      <section id="o-que-e" aria-labelledby="about-what-title" className="vi-about-intro px-5 py-9 md:px-8 md:py-12">
+        <div
+          className="mx-auto grid max-w-7xl items-start gap-6 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,1fr)] lg:gap-12"
         >
-          <div>
-            <h2 className="font-serif text-4xl leading-[1.05] tracking-[-0.04em] md:text-6xl">{copy.whatTitle}</h2>
+          <div className="min-w-0">
+            <h2 id="about-what-title" className="font-serif text-3xl leading-[1.08] tracking-[-0.035em] sm:text-4xl lg:text-5xl">{copy.whatTitle}</h2>
             <EditorialCardIllustration name="conversation" />
           </div>
-          <div className="grid gap-5 text-lg leading-9 text-ink/[0.68]">
+          <div className="min-w-0 space-y-4 text-base leading-relaxed text-ink/[0.85] md:text-lg md:leading-8">
             {copy.whatParagraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-        </motion.div>
+        </div>
       </section>
 
       <section id="fundador" aria-labelledby="titulo-fundador" className="border-y border-ink/[0.08] px-5 py-16 md:px-8 md:py-24">

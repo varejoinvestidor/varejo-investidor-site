@@ -24,6 +24,8 @@ export const eliteReportPaths: Record<Locale, string> = {
   tl: "/tl/elite-report",
   fa: "/fa/elite-report",
   he: "/he/elite-report",
+  uk: "/uk/elite-report",
+  ms: "/ms/elite-report",
 };
 
 export function getEliteReportLocale(pathname: string): SupportedLocale | undefined {

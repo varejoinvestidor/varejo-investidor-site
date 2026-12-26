@@ -13,7 +13,7 @@ export function classify(asset) {
   if(ETFs.has(a))return "etf"; if(stocks.has(a))return "equity";
   if(/^(XAU|XAG|GOLD|SILVER|WTI|BRENT|USOIL|UKOIL|NATGAS|NGAS|COPPER)(\/USD|USD)?$/.test(a))return "commodity";
   if(/^(BTC|XBT|ETH|BNB|SOL|XRP|ADA|DOGE|DOT|AVAX|LTC|LINK)(\/?USD|\/?USDT)?$/.test(a))return "crypto";
-  if(/^(USPX|US500|US100|US30|US2000|SPX|SP500|NAS100|USTEC|DJI|DAX|DE40|GER40|UK100|JP225|NIKKEI|HK50|FRA40|EU50|IBOV|WIN)$/.test(a))return "index";
+  if(/^(USPX|USPX500|UT100|US500|US100|US30|US2000|SPX|SP500|NAS100|USTEC|DJI|DAX|DE40|GER40|UK100|JP225|NIKKEI|HK50|FRA40|EU50|IBOV|WIN)$/.test(a))return "index";
   const pair=a.replace("/",""); if(pair.length===6&&FX.has(pair.slice(0,3))&&FX.has(pair.slice(3)))return "forex";
   return "unknown";
 }
@@ -41,12 +41,13 @@ const sign=x=>x>0?"positive":x<0?"negative":"";
 const money=(value,currency,locale)=>Number.isFinite(value)?currency+" "+num(value,locale,2):"N/D";
 const numeric=v=>String(v).trim()===""?null:(Number.isFinite(Number(v))?Number(v):null);
 
-export function mount(root=document, win=window) {
+export function mount(root=document, win=window, options={}) {
+  const embedded=options.embedded===true;
   const el=id=>root.getElementById(id);
-  let locale=new URL(win.location.href).searchParams.get("lang")||"pt"; if(!LOCALES.includes(locale))locale="pt";
-  let snapshot=null,failed=false,busy=false,year="all",month="all",market="all",theme="light",first=true;
+  let locale=options.locale||new URL(win.location.href).searchParams.get("lang")||"pt"; if(!LOCALES.includes(locale))locale="pt";
+  let snapshot=options.initialSnapshot||null,failed=false,busy=false,year="all",month="all",market="all",theme=options.theme==="dark"?"dark":"light",first=true;
   let fx={amount:"",from:"USD",to:"BRL",rate:""},goal={daily:"",days:"20"};
-  try{theme=win.localStorage.getItem("vi-elite-research-theme")==="dark"?"dark":"light";}catch{}
+  try{if(!embedded)theme=win.localStorage.getItem("vi-elite-research-theme")==="dark"?"dark":"light";}catch{}
   const monthName=k=>new Intl.DateTimeFormat(locale==="pt"?"pt-BR":locale,{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(k+"-01T12:00:00Z"));
   const format=(value,d=0)=>num(value,locale,d);
   const signed=(value,d=1)=>(Number.isFinite(value)&&value>0?"+":"")+format(value,d);
@@ -74,7 +75,7 @@ export function mount(root=document, win=window) {
     const age=snapshot?.source.confirmedAt?Date.now()-Date.parse(snapshot.source.confirmedAt):Infinity;
     const sourceText=state==="error"?(snapshot?.source.confirmedAt?r[1]:snapshot?r[2]+" "+r[3]:r[3]):state==="current"&&age<60000&&age>=0?r[0]:state==="current"||state==="snapshot"?r[1]:state==="archive"?r[2]:r[3];
     const date=snapshot?.source.confirmedAt?new Intl.DateTimeFormat(locale,{dateStyle:"medium",timeStyle:"short",timeZone:"America/Sao_Paulo"}).format(new Date(snapshot.source.confirmedAt)):"";
-    el("actions").innerHTML='<span class="preview">'+esc(x[23])+'</span><label class="language"><select id="lang" aria-label="'+esc(x[0])+'">'+LOCALES.map(k=>option(k,COPY.x[k][0],locale)).join("")+'</select></label><button class="action outline" id="theme">'+esc(e[0])+' '+(theme==="dark"?"☀":"◐")+'</button>';
+    if(!embedded)el("actions").innerHTML='<span class="preview">'+esc(x[23])+'</span><label class="language"><select id="lang" aria-label="'+esc(x[0])+'">'+LOCALES.map(k=>option(k,COPY.x[k][0],locale)).join("")+'</select></label><button class="action outline" id="theme">'+esc(e[0])+' '+(theme==="dark"?"☀":"◐")+'</button>';
     const assets=[...new Set(selected.flatMap(p=>p.assets))];
     const groups=classes.map((c,i)=>({c,i,assets:assets.filter(a=>classify(a)===c).sort()}));
     const maxP=Math.max(1,...selected.map(p=>Math.abs(p.reportedPips||0)));
@@ -84,9 +85,10 @@ export function mount(root=document, win=window) {
       const percent=available?Math.min(100,Math.abs(v)/max*100):0;
       return '<button class="bar-row" data-month="'+k+'" title="'+esc(label+": "+(field==="signals"?format(v):signed(v)))+'"><span>'+esc(label)+'</span><span class="track '+(field==="signals"?"counts":"diverge")+'">'+(available?'<i class="'+(v<0?"loss":"gain")+'" style="--w:'+percent.toFixed(3)+'%"></i>':"")+'</span><b class="'+sign(v)+'"><bdi>'+esc(available?(field==="signals"?format(v):signed(v)):"N/D")+'</bdi></b></button>';
     }).join("");
-    const table=shownKeys.map(k=>{const p=byKey.get(k);return '<tr><td>'+esc(monthName(k))+'</td><td><bdi>'+esc(format(p?.signals))+'</bdi></td><td class="'+sign(p?.reportedPips)+'"><bdi>'+esc(signed(p?.reportedPips))+'</bdi></td><td class="'+sign(p?.indexPoints)+'"><bdi>'+esc(signed(p?.indexPoints,2))+'</bdi></td><td><bdi>'+esc(p?.documentedOperations?format(p.documentedOperations):p?c[3]:r[27])+'</bdi></td><td><bdi>'+esc(signed(p?.documentedPips))+'</bdi></td><td>'+esc(p?p.assets.join(" · ")||"N/D":r[27])+'</td></tr>';}).join("");
+    const monthSlugs=["janeiro","fevereiro","marco","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+    const table=shownKeys.map(k=>{const p=byKey.get(k),name=esc(monthName(k)),monthLink=embedded&&p?'<a class="month-link" href="/historico/'+monthSlugs[Number(k.slice(5))-1]+'-'+k.slice(0,4)+'">'+name+'</a>':name;return '<tr><td>'+monthLink+'</td><td><bdi>'+esc(format(p?.signals))+'</bdi></td><td class="'+sign(p?.reportedPips)+'"><bdi>'+esc(signed(p?.reportedPips))+'</bdi></td><td class="'+sign(p?.indexPoints)+'"><bdi>'+esc(signed(p?.indexPoints,2))+'</bdi></td><td><bdi>'+esc(p?.documentedOperations?format(p.documentedOperations):p?c[3]:r[27])+'</bdi></td><td><bdi>'+esc(signed(p?.documentedPips))+'</bdi></td><td>'+esc(p?p.assets.join(" · ")||"N/D":r[27])+'</td></tr>';}).join("");
     el("app").innerHTML=
-      '<section class="hero"><div><h1>'+esc(r[10])+'</h1><p>'+esc(r[12])+'</p><div class="toolbar"><button id="refresh" class="action primary" '+(busy?"disabled":"")+'>'+esc(x[10])+'</button><button class="action outline" id="print">'+esc(x[22])+'</button><button class="action outline" id="share">'+esc(x[11])+'</button></div></div><img src="/formacao/lobo.webp" alt="" width="180" height="180"></section>'+
+      '<section class="hero"><div><'+(embedded?'h2':'h1')+'>'+esc(r[10])+'</'+(embedded?'h2':'h1')+'><p>'+esc(r[12])+'</p><div class="toolbar"><button id="refresh" class="action primary" '+(busy?"disabled":"")+'>'+esc(x[10])+'</button><button class="action outline" id="print">'+esc(x[22])+'</button><button class="action outline" id="share">'+esc(x[11])+'</button></div></div><img src="/formacao/lobo.webp" alt="" width="180" height="180"></section>'+
       '<section class="source" role="status"><span class="dot '+(!failed&&state==="current"&&age<60000?"ok":"")+'"></span><div><strong>'+esc(sourceText)+'</strong>'+(date?'<small>'+esc(date)+'</small>':"")+'</div></section>'+
       '<section class="filters"><label>'+esc(r[18])+'<select id="year">'+option("all",x[1],year)+years.map(k=>option(k,k,year)).join("")+'</select></label><label>'+esc(r[19])+'<select id="month">'+option("all",x[1],month)+keys.map(k=>option(k,monthName(k),month)).join("")+'</select></label></section>'+
       '<section class="metrics">'+card(c[0],format(stats.signals.value),"",cover(stats.signals))+card(c[1],signed(stats.pips.value),l[5],cover(stats.pips),sign(stats.pips.value))+card(r[5],format(stats.docs.value),"",format(selected.filter(p=>p.documentedOperations>0).length)+" / "+format(stats.months)+" "+r[4])+card(c[2],signed(stats.docsPips.value),l[5],cover(stats.docsPips),sign(stats.docsPips.value))+card(x[16],signed(stats.points.value,2),"",cover(stats.points),sign(stats.points.value))+card(r[22],format(stats.months),"","")+'</section>'+
@@ -97,25 +99,27 @@ export function mount(root=document, win=window) {
       '<div class="toolgrid"><article><h3>'+esc(x[15])+'</h3><div class="fields"><label>'+esc(e[3])+'<input type="number" min="0" step="any" id="amount" value="'+esc(fx.amount)+'"></label><label>'+esc(e[2])+'<input type="number" min="0" step="any" id="rate" value="'+esc(fx.rate)+'"></label><label>'+esc(e[4])+'<select id="from">'+curr.map(c=>option(c,c,fx.from)).join("")+'</select></label><label>'+esc(e[5])+'<select id="to">'+curr.map(c=>option(c,c,fx.to)).join("")+'</select></label></div><output id="fxResult" aria-live="polite">N/D</output></article>'+
       '<article><h3>'+esc(e[6])+'</h3><div class="fields"><label>'+esc(e[7])+' (USD)<input id="daily" type="number" min="0" step="any" value="'+esc(goal.daily)+'"></label><label>'+esc(e[8])+'<input id="days" type="number" min="1" max="31" step="1" value="'+esc(goal.days)+'"></label></div><small>'+esc(e[9])+'</small><output id="monthlyGoal">N/D</output><small>'+esc(e[10])+'</small><output id="yearlyGoal">N/D</output><p>'+esc(e[11])+'</p></article></div></section>'+
       '<section class="method"><p>'+esc(x[19])+'</p><p>'+esc(x[20])+'</p><p>'+esc(c[4])+'</p><p>'+esc(r[2])+'</p></section><footer>Varejo Investidor · Elite Research · '+esc(x[23])+'</footer>';
-    el("lang").onchange=()=>{locale=el("lang").value;const u=new URL(win.location.href);u.searchParams.set("lang",locale);win.history.replaceState(null,"",u);render()};
-    el("theme").onclick=()=>{theme=theme==="dark"?"light":"dark";try{win.localStorage.setItem("vi-elite-research-theme",theme)}catch{}render()};
+    if(el("lang"))el("lang").onchange=()=>{locale=el("lang").value;const u=new URL(win.location.href);u.searchParams.set("lang",locale);win.history.replaceState(null,"",u);render()};
+    if(el("theme"))el("theme").onclick=()=>{theme=theme==="dark"?"light":"dark";try{win.localStorage.setItem("vi-elite-research-theme",theme)}catch{}render()};
     el("year").onchange=()=>{year=el("year").value;month="all";render()};
     el("month").onchange=()=>{month=el("month").value;render()};
     root.querySelectorAll("[data-month]").forEach(b=>b.onclick=()=>{month=b.dataset.month;year=month.slice(0,4);render()});
     root.querySelectorAll("[data-market]").forEach(b=>b.onclick=()=>{market=b.dataset.market;render()});
     el("refresh").onclick=refresh;el("print").onclick=()=>win.print();
-    el("share").onclick=()=>{const u=new URL(win.location.href);u.searchParams.set("lang",locale);win.open("https://wa.me/?text="+encodeURIComponent("Varejo Investidor | Elite Research\n"+x[23]+"\n"+u.href),"_blank","noopener")};
+    el("share").onclick=()=>{const u=new URL(win.location.href);if(!embedded)u.searchParams.set("lang",locale);win.open("https://wa.me/?text="+encodeURIComponent("Varejo Investidor | Elite Research\n"+x[23]+"\n"+u.href),"_blank","noopener")};
     function calculate(){capture();const a=numeric(fx.amount),rate=numeric(fx.rate),daily=numeric(goal.daily),days=numeric(goal.days);el("fxResult").textContent=a!==null&&a>=0&&(fx.from===fx.to||(rate!==null&&rate>0))?money(a*(fx.from===fx.to?1:rate),fx.to,locale):"N/D";const m=daily!==null&&daily>=0&&Number.isInteger(days)&&days>=1&&days<=31?daily*days:null;el("monthlyGoal").textContent=money(m,"USD",locale);el("yearlyGoal").textContent=money(m===null?null:m*12,"USD",locale)}
     for(const id of ["amount","rate","daily","days"])el(id).oninput=calculate;
     for(const id of ["from","to"])el(id).onchange=()=>{el("rate").value="";calculate()};
     calculate();
   }
   async function refresh(){
+    if(embedded){options.onRefresh?.();return;}
     if(busy)return;busy=true;if(el("refresh"))el("refresh").disabled=true;
     const ctl=new AbortController(),timer=win.setTimeout(()=>ctl.abort(),15000);
     try{const response=await win.fetch("/api/elite/report",{cache:"no-store",credentials:"same-origin",signal:ctl.signal,headers:{Accept:"application/json"}});if(!response.ok)throw Error("Unavailable");snapshot=validateReport(await response.json());failed=false;}catch{failed=true;}finally{win.clearTimeout(timer);busy=false;render()}
   }
-  render();refresh();const interval=win.setInterval(()=>{if(!root.hidden)refresh()},60000);
-  return ()=>win.clearInterval(interval);
+  render();let interval=null;if(!embedded){refresh();interval=win.setInterval(()=>{if(!root.hidden)refresh()},60000);}
+  const dispose=()=>{if(interval!==null)win.clearInterval(interval)};
+  return Object.assign(dispose,{update(next,nextTheme){snapshot=next||null;theme=nextTheme==="dark"?"dark":"light";failed=false;render();}});
 }
-if(typeof document!=="undefined"&&typeof window!=="undefined")mount();
+if(typeof document!=="undefined"&&typeof window!=="undefined"&&document.getElementById("app")&&document.getElementById("actions"))mount();

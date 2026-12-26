@@ -19,7 +19,10 @@ export function resolveOperationPips(row: EliteOperationRow): ResolvedOperationP
     !Number.isNaN(row.result_pips);
 
   if (manual) {
-    const label = row.result_label?.trim() || formatPipsLabel(row.result_pips);
+    const stored = row.result_label?.trim();
+    // Manual numeric labels can have been rounded by older Admin versions.
+    // Keep the accurately recorded number and retain historical nonnumeric labels.
+    const label = !stored || /^[+\-−]?\d[\d., ]*\s*pips$/i.test(stored) ? formatPipsLabel(row.result_pips) : stored;
     return { pips: row.result_pips, label };
   }
 

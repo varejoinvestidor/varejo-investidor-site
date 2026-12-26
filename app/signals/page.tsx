@@ -21,8 +21,6 @@ import {
 import { ForexBrokerBannerWide } from "../../src/components/ForexBrokerBannerWide";
 import { eliteReportPaths } from "../../src/data/eliteReportPaths";
 import { INSTITUTIONAL_CHARACTER_ART } from "../../src/data/institutionalCharacterArt";
-import { getBundledEliteDashboard } from "../../src/elite/elitePublishedHistory";
-import { EliteHistoryPanel } from "../../src/components/EliteHistoryPanel";
 import { ResearchCardSwitch } from "../../src/components/elite/ResearchCardSwitch";
 import { SelectEditorialArt } from "../../src/components/select/SelectEditorialArt";
 import { ResearchPrintGallery } from "../../src/components/elite/ResearchPrintGallery";
@@ -1344,7 +1342,7 @@ const signalCopyByLocale = {
 } as const;
 
 const reportCtaLabels = {
-  pt: "VER RELATÓRIOS E RESULTADOS",
+  pt: "VER RESULTADOS DO ELITE",
   en: "VIEW REPORTS AND RESULTS",
   es: "VER REPORTES Y RESULTADOS",
   fr: "VOIR RAPPORTS ET RÉSULTATS",
@@ -1365,6 +1363,9 @@ const reportCtaLabels = {
   ko: "리포트와 결과 보기",
   zh: "查看报告与结果",
   tl: "TINGNAN ANG REPORTS AT RESULTA",
+  he: "צפייה בתוצאות Elite",
+  uk: "ПЕРЕГЛЯНУТИ РЕЗУЛЬТАТИ ELITE",
+  ms: "LIHAT KEPUTUSAN ELITE",
 } as const;
 
 export default function SignalsPage() {
@@ -1725,18 +1726,16 @@ export default function SignalsPage() {
                     : signalPageCopy?.historyText ?? "Follow the Elite Channel history, active operations, sent reports, and consolidated results since August 2018."
                 }
               />
-              {!native && <a
+              <a
                 href={eliteReportPaths[locale] ?? eliteReportPaths.en}
                 className="premium-button-gold vi-site-btn vi-site-btn-primary inline-block border px-6 py-4 text-center text-xs font-black uppercase tracking-[0.16em] transition hover:-translate-y-0.5 lg:min-w-[260px]"
               >
                 {reportCtaLabels[locale as keyof typeof reportCtaLabels] ?? reportCtaLabels.en}
-              </a>}
+              </a>
             </div>
           </div>
         </div>
       </section>
-
-      {native ? <p className="mx-auto max-w-7xl px-6 py-5" role="status">{native.reportUnavailable}</p> : <EliteHistoryPanel locale={locale} initialData={getBundledEliteDashboard()} />}
 
       <section id="estrutura-de-envio" className="border-y border-ink/[0.08] bg-white px-5 py-16 md:px-8 md:py-20">
         <div className="mx-auto max-w-7xl">

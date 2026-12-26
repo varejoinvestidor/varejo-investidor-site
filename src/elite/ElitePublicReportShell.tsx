@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import {unstable_noStore as noStore} from "next/cache";
+import {loadPublicEliteHub} from "./loadPublicEliteHub";
+import {projectEliteResearch} from "./reportPreview.mjs";
+import EliteResearchEmbedded from "../components/EliteResearchEmbedded";
+import EliteLimitedActive from "../components/EliteLimitedActive";
 import { DeskLayoutShell } from "../../app/mesa-proprietaria/layout-shell";
 import { localeToHtmlLang } from "../i18n/locales";
 import { verifiedLocalizedPath } from "../i18n/routing";
@@ -33,19 +38,18 @@ export function eliteShellMetadata(locale: ShellLocale): Metadata {
   };
 }
 
-export function ElitePublicReportShell({ locale }: { locale: ShellLocale }) {
+export async function ElitePublicReportShell({ locale }: { locale: ShellLocale }) {
+  noStore();const data=await loadPublicEliteHub();let report:ReturnType<typeof projectEliteResearch>|null=null;try{report=projectEliteResearch(data);}catch{}
   const copy = reportCopy[locale];
   const research = verifiedLocalizedPath("/sinais", locale);
   return (
     <DeskLayoutShell initialLocale={locale}>
-      <main lang={localeToHtmlLang(locale)} className="mx-auto min-h-[60vh] w-full max-w-4xl px-5 py-16 text-ink md:px-8 md:py-24">
+      <main lang={localeToHtmlLang(locale)} className="mx-auto min-h-[60vh] w-full max-w-7xl px-5 py-16 text-ink md:px-8 md:py-24">
         <h1 className="font-serif text-4xl md:text-6xl">{copy.title}</h1>
         <p className="mt-5 text-lg leading-relaxed text-ink/75">{copy.intro}</p>
-        <section aria-labelledby="public-report-status" className="mt-8 rounded-2xl border border-ink/15 bg-paper p-6 md:p-8">
-          <h2 id="public-report-status" className="text-xl font-semibold">{copy.heading}</h2>
-          <p className="mt-3 leading-relaxed text-ink/75">{copy.description}</p>
-          {research && <Link href={research} className="mt-5 inline-block font-semibold underline underline-offset-4">{copy.back}</Link>}
-        </section>
+        <EliteResearchEmbedded locale={locale} report={report} autoRefresh />
+        <EliteLimitedActive locale={locale} source={data.source} operations={data.source.state==='current'?data.activeOperations?.map(({signalNumber,asset,direction})=>({signalNumber,asset,direction})):undefined} last={data.latestOfficialSignalNumber}/>
+        {research && <Link href={research} className="mt-5 inline-block font-semibold underline underline-offset-4">{copy.back}</Link>}
       </main>
     </DeskLayoutShell>
   );

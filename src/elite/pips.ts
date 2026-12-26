@@ -73,7 +73,8 @@ export function computeSignalPips(input: {
   if (input.status === "closed") {
     if (input.closeOutcome === "stop") resultPips = stopPips;
     else if (input.closeOutcome === "manual" && input.manualPips !== undefined) {
-      resultPips = quantizePips(input.manualPips, input.asset);
+      // Preserve the effective result supplied by the verified closing print.
+      resultPips = input.manualPips;
     } else if (input.closeOutcome === "take" || (Number.isFinite(take) && takePips !== 0)) resultPips = takePips;
     else if (Number.isFinite(stop)) resultPips = stopPips;
     resultLabel = formatPipsLabel(resultPips);
