@@ -42,3 +42,7 @@ div.frame main.container > section.section{padding:16px!important;min-height:0;b
 @media(max-width:690px){div.frame main.container > section.section{padding:12px!important}}
 
 .commercialTable{max-width:100%;overflow-x:auto;margin:12px 0}.commercialTable table{border-collapse:collapse;width:100%;min-width:490px;font-size:13px}.commercialTable caption{text-align:left;color:#505050;padding:8px}.commercialTable th,.commercialTable td{border-bottom:1px solid #ddd;padding:9px 8px;text-align:right;white-space:nowrap}.commercialTable th:first-child{text-align:left}.commercialTable thead{background:#262626;color:#fff}.commercialTable tbody tr:nth-child(even){background:#f6f5f4}
+
+.metricLabel{display:grid;gap:6px;font-size:13px;font-weight:600;margin:10px 0}.metricLabel input,.metricLabel select{width:100%;min-width:0;border:1px solid #b9b4b0;padding:9px 10px;border-radius:6px;color:#171717;background:#fff}
+.chart{display:grid;gap:9px;padding:10px 0}.chartRow{display:grid;grid-template-columns:65px minmax(30px,1fr) minmax(100px,auto);gap:8px;align-items:center;font-size:12px}.track{height:12px;display:flex;border-radius:4px;overflow:hidden;background:#e8e6e3}.barVerified,.barDeclared{height:100%;display:block;flex-shrink:0}.barVerified{background:#262626}.barDeclared{background:#9e312d}.legendVerified{color:#262626}.legendDeclared{color:#9e312d}
+@media(max-width:420px){.chartRow{grid-template-columns:60px minmax(0,1fr)}.chartRow>span:last-child{grid-column:2}.metricLabel{margin:5px 0}}

@@ -2,8 +2,6 @@
 
 import { revalidatePath } from "next/cache";
 import { partnershipDb } from "../db";
-import { productionSyncEnabled } from "./client";
-import { importCharges, probeLastlink } from "./sync";
 
 type Result = { ok: true; message: string } | { ok: false; error: string };
 
@@ -12,34 +10,12 @@ function text(form: FormData, key: string) {
   return typeof value === "string" ? value.trim() : "";
 }
 
-export async function testLastlinkConnection(_form?: FormData): Promise<Result> {
-  const gate = await partnershipDb(true);
-  if (!gate.db || !gate.profile) return { ok: false, error: gate.error ?? "Sem acesso." };
-  const result = await probeLastlink(gate.db, gate.profile.id);
-  revalidatePath("/admin/partnership/lastlink");
-  if (!result.ok) return { ok: false, error: result.error };
-  return { ok: true, message: `Conexão autenticada. A primeira página devolveu ${result.shape.count} cobrança(s). A importação de produção continua desligada.` };
+export async function testLastlinkConnection(_form?: FormData):Promise<Result>{
+ return {ok:false,error:"Consulta legada desativada. Use o relatório oficial agregado."};
 }
-
-export async function syncLastlink(form: FormData): Promise<Result> {
-  const gate = await partnershipDb(true);
-  if (!gate.db || !gate.profile) return { ok: false, error: gate.error ?? "Sem acesso." };
-  if (!productionSyncEnabled()) {
-    return { ok: false, error: "Sincronização de produção desligada. Conclua o teste autenticado e só então defina LASTLINK_SYNC_ENABLED=true no servidor." };
-  }
-  const mode = text(form, "mode");
-  if (mode !== "historical" && mode !== "incremental" && mode !== "reprocess") return { ok: false, error: "Modo de importação inválido." };
-  const result = await importCharges(gate.db, {
-    mode,
-    from: text(form, "from") || null,
-    to: text(form, "to") || null,
-    actorId: gate.profile.id,
-  });
-  revalidatePath("/admin/partnership/lastlink");
-  if (!result.ok) return { ok: false, error: result.error };
-  return { ok: true, message: `Importadas ${result.imported}, atualizadas ${result.updated}, com erro ${result.errors}.` };
+export async function syncLastlink(_form:FormData):Promise<Result>{
+ return {ok:false,error:"Importação individual desativada por privacidade."};
 }
-
 export async function associateLastlinkPartner(form: FormData): Promise<Result> {
   const gate = await partnershipDb(true);
   if (!gate.db || !gate.profile) return { ok: false, error: gate.error ?? "Sem acesso." };

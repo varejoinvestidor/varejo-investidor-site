@@ -33,16 +33,8 @@ function rowFrom(charge: NormalizedCharge, source: string) {
     external_id: charge.externalId,
     product: charge.productName,
     product_id: charge.productId,
-    buyer: charge.buyerName,
-    buyer_id: charge.buyerId,
-    buyer_email: charge.buyerEmail,
     affiliate_code: charge.affiliateId,
     affiliate_id: charge.affiliateId,
-    affiliate_name: charge.affiliateName,
-    affiliate_email: charge.affiliateEmail,
-    language: charge.language,
-    country: charge.country,
-    campaign: charge.utmCampaign,
     ordered_at: charge.orderedAt,
     paid_at: charge.paidAt,
     gross_amount: charge.grossAmount,
@@ -69,20 +61,9 @@ function rowFrom(charge: NormalizedCharge, source: string) {
     refund_amount: charge.refundAmount,
     chargeback_amount: charge.chargebackAmount,
     received_amount: charge.receivedAmount,
-    coproducers: charge.coproducers,
-    commissions: charge.commissions,
-    utm_source: charge.utmSource,
-    utm_medium: charge.utmMedium,
-    utm_campaign: charge.utmCampaign,
-    utm_term: charge.utmTerm,
-    utm_content: charge.utmContent,
-    src: charge.src,
-    sck: charge.sck,
-    vtid: charge.vtid,
     source,
     is_test: charge.isTest,
     event_at: charge.eventAt,
-    fields_present: charge.fieldsPresent,
     updated_at: new Date().toISOString(),
   };
 }
@@ -98,7 +79,7 @@ async function rememberChange(db: Db, externalId: string, field: string, previou
 }
 
 async function linkPartner(db: Db, charge: NormalizedCharge) {
-  const affiliateKey = charge.affiliateId || charge.affiliateEmail;
+  const affiliateKey = charge.affiliateId;
   if (!affiliateKey) return { partner_id: null, suggested_leader_id: null, link_status: "unlinked" };
   const saved = await db.from("partnership_lastlink_links").select("partner_id").eq("lastlink_affiliate_id", affiliateKey).maybeSingle();
   const partnerId = saved.data?.partner_id as string | undefined;
@@ -110,10 +91,7 @@ async function linkPartner(db: Db, charge: NormalizedCharge) {
     const byCode = charge.affiliateId
       ? await db.from("partnership_partners").select("id, leader_id").eq("code", charge.affiliateId).limit(2)
       : { data: [] as { id: string; leader_id: string | null }[] };
-    const byEmail = charge.affiliateEmail
-      ? await db.from("partnership_partners").select("id, leader_id").ilike("email", charge.affiliateEmail).limit(2)
-      : { data: [] as { id: string; leader_id: string | null }[] };
-    const matches = [...(byCode.data ?? []), ...(byEmail.data ?? [])];
+    const matches = byCode.data ?? [];
     const unique = [...new Map(matches.map((item) => [item.id, item])).values()];
     partner = unique.length === 1 ? unique[0] : null;
   }
@@ -137,7 +115,7 @@ export async function applyCharge(db: Db, charge: NormalizedCharge, source: stri
     .select("id, event_at, status_raw, gross_amount, paid_amount, fees, platform_fee, affiliate_commission, coproducer_commission, creator_commission, net_amount, refund_amount, chargeback_amount, received_amount, payment_status, partner_id, leader_id")
     .eq("external_id", charge.externalId)
     .maybeSingle();
-  if (readError) return { ok: false as const, error: readError.message, imported: false, updated: false };
+  if (readError) return { ok: false as const, error: "Falha na consulta interna.", imported: false, updated: false };
   if (!reprocess && older(charge.eventAt, existing?.event_at)) {
     await db.from("partnership_lastlink_findings").insert({
       external_id: charge.externalId,
@@ -155,7 +133,7 @@ export async function applyCharge(db: Db, charge: NormalizedCharge, source: stri
     link_status: existing?.partner_id ? "manual" : link.link_status,
   };
   const { error } = await db.from("partnership_lastlink_orders").upsert(row, { onConflict: "external_id" });
-  if (error) return { ok: false as const, error: error.message, imported: false, updated: false };
+  if (error) return { ok: false as const, error: "Falha no registro interno.", imported: false, updated: false };
   if (existing) {
     for (const field of FINANCIAL_FIELDS) {
       const previous = existing[field as keyof typeof existing];
@@ -296,7 +274,7 @@ export async function storeWebhookEvent(db: Db, payload: Record<string, unknown>
     external_id: eventId,
     event_name: typeof payload.Event === "string" ? payload.Event : typeof payload.event === "string" ? payload.event : null,
     charge_external_id: charge?.externalId ?? null,
-    payload,
+    payload: {},
     process_status: "received",
     source_created_at: typeof payload.CreatedAt === "string" ? payload.CreatedAt : null,
   });

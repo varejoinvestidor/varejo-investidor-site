@@ -38,9 +38,35 @@ await check('staff role self-escalation blocked',()=>deny("update public.profile
 await role('service_role');
 await check('service role may preserve authorized staff role',async()=>{await db.query("update public.profiles set role='reviewer' where id=$1",[ids.editor]);await db.query("update public.profiles set role='editor' where id=$1",[ids.editor]);});
 await db.exec('reset role');await db.exec(portalSql);
+await db.exec(await fs.readFile('supabase/migrations/20261226143000_affiliate_portal_performance.sql','utf8'));
+await db.exec(await fs.readFile('supabase/migrations/20261226144000_affiliate_portal_optional_steps.sql','utf8'));
+await db.exec(await fs.readFile('supabase/migrations/20261201190000_partners_portal.sql','utf8'));
+await db.exec(await fs.readFile('supabase/migrations/20261226144100_partners_commercial_review.sql','utf8'));
+await db.exec(await fs.readFile('supabase/migrations/20261226144200_affiliate_portal_step_review_revision.sql','utf8'));
+const commercialRevision=await scalar('select updated_at::text from partners_settings where id=1');
+await role('authenticated',ids.editor);
+await check('editor has no direct commercial write RPC',()=>deny("select partners_review_commercial_split($1,$2,40,20,40,'test')",[ids.editor,commercialRevision]));
+await role('service_role');
+await check('service invocation rejects editor identity',()=>deny("select partners_review_commercial_split($1,$2,39,21,40,'test')",[ids.editor,commercialRevision]));
+await check('commercial rules reject invalid sum and no-op',async()=>{
+ assert.equal(await scalar("select partners_review_commercial_split($1,$2,40,20,41,'test')",[ids.admin,commercialRevision]),false);
+ assert.equal(await scalar("select partners_review_commercial_split($1,$2,40,20,40,'test')",[ids.admin,commercialRevision]),false);
+});
+await check('direction changes exact revision atomically and rejects stale version',async()=>{
+ assert.equal(await scalar("select partners_review_commercial_split($1,$2,39,21,40,'fixture only')",[ids.admin,commercialRevision]),true);
+ assert.equal(await scalar("select partners_review_commercial_split($1,$2,40,20,40,'stale')",[ids.admin,commercialRevision]),false);
+});
+await db.exec('reset role');
+await check('commercial change creates exactly one history row and actor audit',async()=>{
+ assert.equal(await scalar('select count(*)::int from partners_commission_rules'),2);
+ assert.equal(await scalar("select snapshot->>'actor_id' from partners_audit_logs where entity='commercial'"),ids.admin);
+});
+
+await check('optional steps never block required manual pilot; budget mandatory',async()=>{assert.deepEqual(await scalar("select affiliate_portal_step_dependencies('s08')"),['s05','s07']);assert.deepEqual(await scalar("select affiliate_portal_step_dependencies('s11')"),['s03','s05','s07','s08','s09']);});
 await role('anon');
 await check('anon cannot read raw accounts' ,()=>deny('select * from affiliate_portal_accounts'));
 await check('anon cannot claim',()=>deny('select affiliate_portal_claim()'));
+await check('anon cannot read performance tables or RPC',async()=>{await deny('select * from affiliate_portal_network_metrics');await deny('select * from affiliate_portal_sales_metrics');await deny('select affiliate_portal_my_performance()');});
 await role('service_role');
 await check('editor cannot register as direction',()=>deny("select affiliate_portal_register($1,'a@example.invalid','A Pessoa','Brasil','pt-BR')",[ids.editor]));
 const a=await scalar("select affiliate_portal_register($1,'a@example.invalid','A Pessoa','Brasil','pt-BR')",[ids.admin]);
@@ -77,14 +103,77 @@ await role('authenticated',ids.b);
 await check('approved B independently claims',async()=>assert.equal(await scalar('select affiliate_portal_claim()'),true));
 await check('B does not see A data or progress',async()=>{const w=await scalar('select affiliate_portal_my_workspace()');assert.equal(w.name,'B Pessoa');assert.equal(w.steps.length,0);assert.deepEqual(await scalar('select affiliate_portal_my_tickets()'),[]);assert.deepEqual(await scalar('select affiliate_portal_my_networks()'),[]);});
 await role('service_role');
-await check('direction verifies submitted step',async()=>assert.equal(await scalar("select affiliate_portal_review_step($1,$2,'s01',true)",[ids.admin,a]),true));
+await check('direction reviews exactly submitted revision and stale resubmission cannot be accepted',async()=>{
+ const old=await scalar("select submitted_at::text from affiliate_portal_progress where account_id=$1 and step_id='s01'",[a]);
+ assert.equal(await scalar("select affiliate_portal_review_step_version($1,$2,'s01',$3,false)",[ids.admin,a,old]),true);
+ await role('authenticated',ids.a);assert.equal(await scalar("select affiliate_portal_submit_step('s01')"),true);
+ await role('service_role');
+ const fresh=await scalar("select submitted_at::text from affiliate_portal_progress where account_id=$1 and step_id='s01'",[a]);
+ assert.notEqual(old,fresh);
+ assert.equal(await scalar("select affiliate_portal_review_step_version($1,$2,'s01',$3,true)",[ids.admin,a,old]),false);
+ assert.equal(await scalar("select affiliate_portal_review_step_version($1,$2,'s01',$3,true)",[ids.admin,a,fresh]),true);
+});
 await check('direction separate kit release',async()=>assert.equal(await scalar("select affiliate_portal_transition($1,$2,'approved','release_kit')",[ids.admin,a]),true));
 await role('authenticated',ids.a);
 await check('verified step unlocks next and kit',async()=>{let w=await scalar('select affiliate_portal_my_workspace()');assert.equal(w.kit_released,true);assert.ok(w.steps[0].verified_at);assert.equal(await scalar("select affiliate_portal_submit_step('s02')"),true);});
+await check('approved manual path completes mandatory gates without optional n8n or additional networks',async()=>{
+  for(const step of ['s02','s03','s04','s05','s07','s08','s09','s11','s12','s14']){
+    if(step!=='s02') {await role('authenticated',ids.a);assert.equal(await scalar('select affiliate_portal_submit_step($1)',[step]),true);}
+    await role('service_role');const revision=await scalar('select submitted_at::text from affiliate_portal_progress where account_id=$1 and step_id=$2',[a,step]);assert.equal(await scalar('select affiliate_portal_review_step_version($1,$2,$3,$4,true)',[ids.admin,a,step,revision]),true);
+  }
+  await role('authenticated',ids.a);
+  const w=await scalar('select affiliate_portal_my_workspace()');assert.equal(w.steps.filter(x=>x.verified_at).length,11);assert.ok(!w.steps.some(x=>['s06','s10','s13'].includes(x.step_id)));
+});
+await check('all three optional steps remain attainable after mandatory flow',async()=>{
+ for(const step of ['s06','s10','s13']){
+  await role('authenticated',ids.a);assert.equal(await scalar('select affiliate_portal_submit_step($1)',[step]),true);
+  await role('service_role');const revision=await scalar('select submitted_at::text from affiliate_portal_progress where account_id=$1 and step_id=$2',[a,step]);assert.equal(await scalar('select affiliate_portal_review_step_version($1,$2,$3,$4,true)',[ids.admin,a,step,revision]),true);
+ }
+ await role('authenticated',ids.a);assert.equal((await scalar('select affiliate_portal_my_workspace()')).steps.filter(s=>s.verified_at).length,14);
+});
+await check('all eight official network destinations can be registered, no actual accounts created',async()=>{
+ const urls={facebook:'https://facebook.com/fixture',x:'https://x.com/conta_teste',instagram:'https://instagram.com/fixture',threads:'https://threads.com/@fixture',youtube:'https://youtube.com/@fixture',binance:'https://binance.com/pt/square/profile/fixture',whatsapp_formiga:'https://whatsapp.com/channel/ExampleFormiga',whatsapp_lobo:'https://whatsapp.com/channel/ExampleLobo'};
+ for(const [network,url] of Object.entries(urls))assert.equal(await scalar("select affiliate_portal_save_network($1,$2)",[network,url]),true);
+ assert.equal((await scalar('select affiliate_portal_my_networks()')).length,8);
+ assert.equal(await scalar("select affiliate_portal_save_network('whatsapp_formiga','https://chat.whatsapp.com/PrivateFixture')"),false);
+});
+await check('support ticket follows admin triage, waiting and resolution, with stale decisions refused',async()=>{
+ const ticket=(await scalar('select affiliate_portal_my_tickets()'))[0];
+ await role('service_role');
+ assert.equal(await scalar("select affiliate_portal_review_ticket($1,$2,'open','triage')",[ids.admin,ticket.id]),true);
+ assert.equal(await scalar("select affiliate_portal_review_ticket($1,$2,'open','resolved')",[ids.admin,ticket.id]),false);
+ assert.equal(await scalar("select affiliate_portal_review_ticket($1,$2,'triage','waiting_affiliate')",[ids.admin,ticket.id]),true);
+ assert.equal(await scalar("select affiliate_portal_review_ticket($1,$2,'waiting_affiliate','resolved')",[ids.admin,ticket.id]),true);
+ await role('authenticated',ids.a);
+ assert.equal((await scalar('select affiliate_portal_my_tickets()'))[0].state,'resolved');
+});
+const period=await scalar("select date_trunc('month',current_date)::date::text");
+await check('affiliate reports own registered network monthly',async()=>assert.equal(await scalar("select affiliate_portal_report_network('x',$1,100,200,15,20,3)",[period]),true));
+await check('affiliate reports own BRL monthly sales, no automatic payout',async()=>assert.equal(await scalar("select affiliate_portal_report_sales($1,'BRL','monthly',4,2,98400,null)",[period]),true));
+await check('metric records are self-reported not verified and lack other identities',async()=>{const v=await scalar('select affiliate_portal_my_performance()');assert.equal(v.networks[0].review_state,'reported');assert.equal(v.networks[0].followers,100);assert.equal(v.sales[0].review_state,'reported');assert.equal(v.sales[0].paid_commission_cents,null);assert.ok(!('account_id' in v.networks[0]));});
+await check('unknown network and future period refused',async()=>{assert.equal(await scalar("select affiliate_portal_report_network('unknown',$1,100,200,15,20,3)",[period]),false);assert.equal(await scalar("select affiliate_portal_report_network('x',(date_trunc('month',current_date)+interval '1 month')::date,100,200,15,20,3)"),false);});
+await check('negative and invalid sales amounts refused',()=>deny("select affiliate_portal_report_sales($1,'BRL','monthly',-1,2,98400,null)",[period]));
+await check('affiliate cannot access or directly forge raw metric state',async()=>{await deny("select * from affiliate_portal_network_metrics");await deny("update affiliate_portal_sales_metrics set review_state='verified'");await deny("select affiliate_portal_review_metric($1,'network',$2,now(),true)",[ids.a,a]);});
+await role('authenticated',ids.b);
+await check('B cannot see any A performance data',async()=>assert.deepEqual(await scalar('select affiliate_portal_my_performance()'),{networks:[],sales:[]}));
+await role('service_role');
+const net=(await db.query("select id,updated_at::text as revision from affiliate_portal_network_metrics where account_id=$1",[a])).rows[0];
+const sale=(await db.query("select id,updated_at::text as revision from affiliate_portal_sales_metrics where account_id=$1",[a])).rows[0];
+await check('editor cannot verify affiliate metrics',()=>deny("select affiliate_portal_review_metric($1,'network',$2,$3,true)",[ids.editor,net.id,net.revision]));
+await check('direction verifies network and sales exact submitted revision',async()=>{assert.equal(await scalar("select affiliate_portal_review_metric($1,'network',$2,$3,true)",[ids.admin,net.id,net.revision]),true);assert.equal(await scalar("select affiliate_portal_review_metric($1,'sales',$2,$3,true)",[ids.admin,sale.id,sale.revision]),true);});
+await check('stale review cannot be repeated',async()=>assert.equal(await scalar("select affiliate_portal_review_metric($1,'network',$2,$3,true)",[ids.admin,net.id,net.revision]),false));
+await role('authenticated',ids.a);
+await check('identical network resubmission preserves verification',async()=>{assert.equal(await scalar("select affiliate_portal_report_network('x',$1,100,200,15,20,3)",[period]),true);assert.equal((await scalar('select affiliate_portal_my_performance()')).networks[0].review_state,'verified');});
+await check('changed network report invalidates verification and remains isolated',async()=>{assert.equal(await scalar("select affiliate_portal_report_network('x',$1,120,240,21,25,4)",[period]),true);let v=await scalar('select affiliate_portal_my_performance()');assert.equal(v.networks[0].review_state,'reported');assert.equal(v.networks[0].followers,120);assert.equal(v.sales[0].review_state,'verified');});
+await role('service_role');
+const netUpdated=(await db.query("select id,updated_at::text as revision from affiliate_portal_network_metrics where account_id=$1",[a])).rows[0];
+await check('direction can return a report without verifying it',async()=>assert.equal(await scalar("select affiliate_portal_review_metric($1,'network',$2,$3,false)",[ids.admin,netUpdated.id,netUpdated.revision]),true));
+await role('authenticated',ids.a);
+await check('returned report can resubmit same numbers for new verification',async()=>{assert.equal(await scalar("select affiliate_portal_report_network('x',$1,120,240,21,25,4)",[period]),true);assert.equal((await scalar('select affiliate_portal_my_performance()')).networks[0].review_state,'reported');});
 await role('service_role');
 await check('direction suspends and revokes kit',async()=>assert.equal(await scalar("select affiliate_portal_transition($1,$2,'approved','suspend')",[ids.admin,a]),true));
 await role('authenticated',ids.a);
-await check('suspension immediately denies session reads and writes',async()=>{assert.equal(await scalar('select affiliate_portal_my_workspace()'),null);assert.equal(await scalar('select affiliate_portal_my_tickets()'),null);assert.equal(await scalar('select affiliate_portal_my_networks()'),null);assert.equal(await scalar("select affiliate_portal_submit_step('s03')"),false);assert.equal(await scalar("select affiliate_portal_ticket('outro','Teste de bloqueio')"),false);});
+await check('suspension immediately denies session reads and writes',async()=>{assert.equal(await scalar('select affiliate_portal_my_workspace()'),null);assert.equal(await scalar('select affiliate_portal_my_tickets()'),null);assert.equal(await scalar('select affiliate_portal_my_networks()'),null);assert.equal(await scalar("select affiliate_portal_submit_step('s03')"),false);assert.equal(await scalar("select affiliate_portal_ticket('outro','Teste de bloqueio')"),false);assert.equal(await scalar('select affiliate_portal_my_performance()'),null);assert.equal(await scalar("select affiliate_portal_report_sales($1,'USD','monthly',1,0,3000,null)",[period]),false);});
 await role('authenticated',ids.b);
 await check('suspension A does not affect B',async()=>assert.equal((await scalar('select affiliate_portal_my_workspace()')).name,'B Pessoa'));
 await role('service_role');

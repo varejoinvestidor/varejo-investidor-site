@@ -5,7 +5,7 @@ import { SiteChrome, SupportFooter, useSiteLocale } from "../SiteSections";
 import { EditorialCardIllustration, type CardIllustration } from "../EditorialCardIllustration";
 import { LANGUAGE_CATALOG } from "../../i18n/languageCatalog";
 import { verifiedLocalizedPath } from "../../i18n/routing";
-import type { PartnersPublicSettings } from "../../partners/publicSettings";
+import type { PartnersPublicSettings } from "../../partners/publicSettingsModel";
 import { INSTITUTIONAL_CHARACTER_ART } from "../../data/institutionalCharacterArt";
 import { CommercialDonut, CommercialSimulator, EquitySimulator, PartnerFaq, exampleRows } from "./CommercialTools";
 import { localizedPartnersCopy } from "./localizedPartnersCopy";

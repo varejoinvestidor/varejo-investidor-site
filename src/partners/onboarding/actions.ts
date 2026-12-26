@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { createPublisherServerClient, getPublisherSession } from "../../publisher/supabase/server";
 import { createPublisherServiceClient } from "../../publisher/supabase/service";
 import { getPrivatePortalConfig, MATERIAL_BUCKET } from "./privateMaterials";
+import {decimalCents,networkLabels,planLabels} from "./performance";
 import { SITE_URL } from "../../config/site";
 
 export type PortalResult = { ok: true; message: string } | { ok: false; error: string };
@@ -75,9 +76,9 @@ export async function changeAffiliateStatus(form: FormData): Promise<PortalResul
 }
 export async function reviewAffiliateStep(form: FormData): Promise<PortalResult> {
   const gate=await direction();if(!gate)return failure("Acesso não autorizado.");
-  const id=field(form,"id"),sid=field(form,"step_id"),decision=field(form,"decision");
-  if(!validUuid(id)||!step(sid)||!["accept","return"].includes(decision)||field(form,"review_confirm")!=="yes")return failure("Revise a evidência e confirme a ação.");
-  const {data,error}=await gate.db.rpc("affiliate_portal_review_step",{p_actor:gate.actor,p_id:id,p_step:sid,p_accept:decision==="accept"});
+  const id=field(form,"id"),sid=field(form,"step_id"),decision=field(form,"decision"),expected=field(form,"expected_submitted_at");
+  if(!validUuid(id)||!step(sid)||!Number.isFinite(Date.parse(expected))||!["accept","return"].includes(decision)||field(form,"review_confirm")!=="yes")return failure("Revise a evidência e confirme a ação.");
+  const {data,error}=await gate.db.rpc("affiliate_portal_review_step_version",{p_actor:gate.actor,p_id:id,p_step:sid,p_expected_submitted_at:expected,p_accept:decision==="accept"});
   if(error||data!==true)return failure("Não foi aplicado. Confira a evidência, dependências e estado.");
   revalidatePath("/admin/partnership/implantacao");
   return success("Revisão registrada. Não concede cargo, comissão ou acesso a outro sistema.");
@@ -106,4 +107,42 @@ export async function saveAffiliateNetwork(form:FormData):Promise<PortalResult>{
  const {data,error}=await client.rpc("affiliate_portal_save_network",{p_network:network,p_url:url});
  if(error||data!==true)return failure("Link não aceito. Use a URL oficial do perfil público ou canal, sem parâmetros.");
  revalidatePath("/afiliado");return success("Perfil declarado. Ainda não validado pela equipe.");
+}
+
+
+function whole(form:FormData,key:string,max:number,optional=false):number|null{
+ const raw=field(form,key);
+ if(!raw&&optional)return null;
+ if(!/^\d+$/.test(raw))throw new Error("Número inválido");
+ const n=Number(raw);if(!Number.isSafeInteger(n)||n>max)throw new Error("Número inválido");return n;
+}
+function period(form:FormData){const v=field(form,"period");if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(v))throw new Error("Mês inválido");return v+"-01";}
+export async function reportNetworkPerformance(form:FormData):Promise<PortalResult>{
+ const c=createPublisherServerClient();if(!c)return failure("Acesso indisponível.");
+ const {data:{user},error}=await c.auth.getUser();if(error||!user?.email_confirmed_at)return failure("Acesso não autorizado.");
+ try{
+ const network=field(form,"network");if(!Object.prototype.hasOwnProperty.call(networkLabels,network))return failure("Rede inválida.");
+ const r=await c.rpc("affiliate_portal_report_network",{p_network:network,p_period:period(form),p_followers:whole(form,"followers",1000000000),p_views:whole(form,"views",1000000000,true),p_external_interactions:whole(form,"external_interactions",1000000000,true),p_posts:whole(form,"posts",1000000,true),p_qualified_entries:whole(form,"qualified_entries",1000000000,true)});
+ if(r.error||r.data!==true)return failure("Não salvo. Confira a rede registrada, o período e as quantidades.");
+ revalidatePath("/afiliado");revalidatePath("/admin/partnership/implantacao");return success("Dados declarados. Verificação interna pendente ou mantida se não houve mudança.");
+ }catch{return failure("Informe números inteiros válidos e o período.");}
+}
+export async function reportSalesPerformance(form:FormData):Promise<PortalResult>{
+ const c=createPublisherServerClient();if(!c)return failure("Acesso indisponível.");
+ const {data:{user},error}=await c.auth.getUser();if(error||!user?.email_confirmed_at)return failure("Acesso não autorizado.");
+ try{
+ const plan=field(form,"plan"),currency=field(form,"currency");
+ if(!Object.prototype.hasOwnProperty.call(planLabels,plan)||!["USD","BRL"].includes(currency))return failure("Plano ou moeda inválidos.");
+ const r=await c.rpc("affiliate_portal_report_sales",{p_plan:plan,p_currency:currency,p_period:period(form),p_initial:whole(form,"initial",1000000),p_renewals:whole(form,"renewals",1000000),p_eligible_base_cents:decimalCents(field(form,"base")),p_paid_commission_cents:decimalCents(field(form,"paid"))});
+ if(r.error||r.data!==true)return failure("Não salvo. Confira período, plano e valores.");
+ revalidatePath("/afiliado");revalidatePath("/admin/partnership/implantacao");return success("Dados declarados; isso não gera repasse. A equipe pode verificar a evidência.");
+ }catch{return failure("Informe quantidades inteiras e valores monetários válidos.");}
+}
+export async function reviewPerformanceMetric(form:FormData):Promise<PortalResult>{
+ const gate=await direction();if(!gate)return failure("Acesso não autorizado.");
+ const kind=field(form,"kind"),id=field(form,"id"),stamp=field(form,"expected_updated_at"),decision=field(form,"decision");
+ if(!["network","sales"].includes(kind)||!validUuid(id)||!stamp||!Number.isFinite(Date.parse(stamp))||!["accept","return"].includes(decision)||field(form,"review_confirm")!=="yes")return failure("Revise a evidência e confirme.");
+ const r=await gate.db.rpc("affiliate_portal_review_metric",{p_actor:gate.actor,p_kind:kind,p_id:id,p_expected_updated_at:stamp,p_accept:decision==="accept"});
+ if(r.error||r.data!==true)return failure("O registro mudou ou está indisponível. Recarregue e revise a versão atual.");
+ revalidatePath("/afiliado");revalidatePath("/admin/partnership/implantacao");return success("Revisão registrada; nenhum pagamento efetuado.");
 }
