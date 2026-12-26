@@ -10,11 +10,12 @@ import { commercialAuditLabels } from "../../data/commercialAuditLabels";
 import { localizedPath } from "../../i18n/routing";
 import { partnersCopyFor, type PartnerCategory } from "../../partners/copy";
 import { portalCopy } from "../../partners/portalCopy";
-import { DEFAULT_PARTNERS_PUBLIC, type PartnersPublicSettings } from "../../partners/publicSettings";
+import { DEFAULT_PARTNERS_PUBLIC, type PartnersPublicSettings } from "../../partners/publicSettingsModel";
 import { INSTITUTIONAL_CHARACTER_ART } from "../../data/institutionalCharacterArt";
 import { PartnersFeatureArt } from "./PartnersFeatureArt";
 import { PartnerEditorialVisuals } from "./PartnerEditorialVisuals";
 import mobile from "./PartnersMobileLayout.module.css";
+import {PartnersPortuguese} from "./PartnersPortuguese";
 import { CommercialDonut, CommercialSimulator, EquitySimulator, PartnerFaq, exampleRows } from "./CommercialTools";
 
 const eliteBrazilAttribution = "No Elite Brasil, a indicação pelo link de afiliado na Lastlink vale por até 45 dias após o clique. Se o comprador clicar em links de mais de um afiliado, a comissão vai para o último clique elegível. Se houver cupom ativo, ele pode ser digitado no checkout: o cupom aplica o desconto, mas não identifica o afiliado.";
@@ -32,7 +33,7 @@ const affiliateRoleMarks = ["growth", "reserve", "world"] as const satisfies rea
 
 const onboardingArt: readonly CardIllustration[] = ["formiga", "conversation", "analysis", "institutions", "strategy"];
 
-export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { settings?: PartnersPublicSettings }) {
+export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC, publicPtGroupUrl = null }: { settings?: PartnersPublicSettings; publicPtGroupUrl?: string|null }) {
   const { locale, changeLocale, t } = useSiteLocale();
   const copy = portalCopy(locale);
   const [siteLanguageLabel, equityCardLabel] = commercialAuditLabels(locale);
@@ -54,19 +55,25 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
   };
   const rows = exampleRows(locale, settings.affiliate, settings.leader, settings.house);
   const faq = settings.faq.length ? settings.faq : copy.faq;
-  const faqItems = locale === "pt" ? faq.map((item) =>
+  const faqItems = locale === "pt" ? [...faq.map((item) =>
     item.q.trim() === "Como são atribuídas as vendas?" && !item.a.includes(eliteBrazilAttribution)
       ? { ...item, a: `${item.a.trim()} ${eliteBrazilAttribution}`.trim() }
       : item,
-  ) : faq;
+  ), ...[
+    {q:"Como acesso a área do afiliado?",a:"Solicite o cadastro à equipe. Depois da aprovação interna, use o e-mail cadastrado para receber acesso individual. Materiais e convites do portal têm liberação própria. Entrar no grupo de WhatsApp não aprova o cadastro."},
+    {q:"Quais são as seis possibilidades de receita?",a:"Vendas elegíveis dos produtos do Varejo Investidor, Facebook, X, YouTube, Binance Square e indicação IB a corretoras. Cada uma exige elegibilidade, autorização e cumprimento das regras aplicáveis. Não há promessa de renda."},
+    {q:"Como acompanho minha operação?",a:"No portal individual, o afiliado acompanha as 14 etapas, as redes, os relatórios comerciais, o suporte e materiais autorizados. Dados declarados e verificados permanecem separados."},
+  ].filter(item=>!faq.some(x=>x.q.trim()===item.q))] : faq;
   const commercialHeaders = ["Receita elegível","Afiliado","Líder","Varejo Investidor"];
   const roleHeaders = ["Modalidade","Objetivo","Participação","Estrutura","Atuação"];
   const roles = [
     ["Formiga · Afiliado","Desenvolver clientes",`${settings.affiliate}% comercial`,"Comercial","Distribuição"],
     ["Lobo · Líder","Desenvolver mercados",`${settings.leader}% da operação liderada`,"Comercial","Liderança"],
-    ["Harpia · Sócio","Desenvolver a organização",`Indireta, pela sociedade de ${settings.equity}%`,"Societária","Construção empresarial"],
+    ["Harpia · Sócio","Desenvolver a organização",settings.equitySection ? `Indireta, pela sociedade de ${settings.equity}%` : "Sujeita a avaliação e contrato","Societária","Construção empresarial"],
   ];
   const rate = (key: "affiliate" | "leader" | "equity") => (key === "affiliate" ? settings.affiliate : key === "leader" ? settings.leader : settings.equity);
+
+  if(locale==="pt")return <PartnersPortuguese settings={settings} groupUrl={publicPtGroupUrl}/>;
 
   return (
     <div className="partners-page min-h-screen bg-ink text-paper">
@@ -82,6 +89,7 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a href="#ecossistema" className={btn}>{copy.ctaEco}</a>
                 <a href={contactHref("affiliate")} className={ghost}>{copy.ctaJoin}</a>
+                {locale==="pt"&&publicPtGroupUrl&&<a href="#grupo-afiliados-pt" className={ghost}>Grupo de afiliados</a>}
               </div>
               <ul className="mt-8 flex flex-wrap gap-6 text-sm text-paper/70">
                 <li>{copy.since}</li>
@@ -117,7 +125,7 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
                     <Image src={stage.src} unoptimized={stage.rate === "leader"} alt={stage.name} width={stage.width} height={stage.height} className="max-h-[300px] w-auto max-w-full object-contain object-bottom" />
                   </div>
                   <p className="mt-4 min-h-[3.5rem] text-sm leading-7 text-paper/75">{stage.phrase}</p>
-                  <a href={stage.rate === "equity" ? stage.href : contactHref(stage.rate)} className={`${btn} mt-auto`}>{stage.cta}</a>
+                  <a href={stage.rate === "equity" ? (settings.equitySection?stage.href:contactHref("economic")) : contactHref(stage.rate)} className={`${btn} mt-auto`}>{stage.cta}</a>
                 </article>
               ))}
             </div>
@@ -156,6 +164,13 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
                     ))}
                   </ol>
                   <a href={contactHref("affiliate")} className="mt-5 inline-block text-sm font-semibold underline underline-offset-4">Falar com a equipe de parcerias</a>
+                  <div className="mt-5 border-t border-white/10 pt-5">
+                    <h4 className="font-serif text-xl">Grupo oficial dos afiliados</h4>
+                    <p className="mt-2 text-sm leading-6 text-paper/75">Conheça o programa em português, tire dúvidas e acompanhe as orientações de implantação. Entrar no grupo não significa aprovação no portal, autorização comercial ou recebimento de comissão.</p>
+                    {publicPtGroupUrl&&<a id="grupo-afiliados-pt" href={publicPtGroupUrl} target="_blank" rel="noopener noreferrer" className={`${btn} mt-4 max-w-full rounded-md text-center`}>Entrar no grupo de afiliados · WhatsApp</a>}
+                    <p className="mt-3 text-xs leading-6 text-paper/60">O WhatsApp pode exibir seu número aos demais participantes. Nunca compartilhe credenciais, dados de clientes ou materiais privados no grupo.</p>
+                    <a href="/afiliado/login" className={`${ghost} mt-4 max-w-full rounded-md text-center`}>Área do afiliado · acesso aprovado</a>
+                  </div>
                 </div>
               ) : (
                 <a href={contactHref("affiliate")} className={`${btn} mt-8`}>{copy.affiliateAction}</a>
@@ -183,6 +198,37 @@ export default function PartnersPage({ settings = DEFAULT_PARTNERS_PUBLIC }: { s
             <PartnerEditorialVisuals locale={locale} area="affiliate" />
           </div>
         </section>
+
+        {locale==="pt"&&<section id="operacao-parceiros" className="border-t border-white/10 px-5 py-16 md:px-8">
+          <div className="mx-auto max-w-6xl min-w-0">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-paper/65">Estrutura de implantação</p>
+            <h2 className="mt-3 font-serif text-4xl">Você não começa um negócio do zero.</h2>
+            <p className="mt-4 max-w-3xl leading-7 text-paper/75">Use uma estrutura construída desde 2018: produtos, metodologia, tecnologia, modelos de conteúdo e orientações de operação. Sua responsabilidade é desenvolver sua própria audiência e seus canais, com autoria, qualidade e atendimento adequado.</p>
+            <h3 className="mt-8 font-serif text-2xl">Seis possibilidades de receita</h3>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                ["Varejo Investidor",`Referência comercial de ${settings.affiliate}% sobre vendas elegíveis do Elite atribuídas ao afiliado. Outros produtos seguem acordo específico.`],
+                ["Facebook","Monetização de conteúdo próprio na sua Página, se elegível pelo programa da Meta."],
+                ["X","Recompensas por conteúdo autoral, conforme as regras de monetização da plataforma."],
+                ["YouTube","Receita de criador por anúncios e outras funcionalidades, quando aprovado no programa."],
+                ["Binance Square","Receitas de criador conforme elegibilidade e termos do programa, sem duplicar indicações."],
+                ["IB de corretoras","Comissões sobre spreads e taxas elegíveis conforme contrato, autorização e mercado."]
+              ].map(([name,description])=><article key={name} className="min-w-0 rounded-lg border border-white/10 p-5"><h4 className="font-serif text-xl">{name}</h4><p className="mt-2 text-sm leading-6 text-paper/75">{description}</p></article>)}
+            </div>
+            <p className="mt-4 text-xs leading-6 text-paper/65">São possibilidades independentes, não rendimento garantido. Cada uma depende de elegibilidade, regras locais, atribuição, custos e receita efetivamente liquidada.</p>
+            <h3 className="mt-9 font-serif text-2xl">Da inscrição à operação própria</h3>
+            <ol className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ["Afiliação e cadastro","Afilie-se ao Elite na Lastlink, manifeste interesse e aguarde a análise interna."],
+                ["Estrutura de mídia","Com acesso aprovado, acompanhe o checklist de 14 etapas e configure suas próprias redes."],
+                ["Implantação e validação","Receba materiais liberados, configure conteúdo e ferramentas; teste as rotas antes de publicar. Crie os canais gratuitos por último."],
+                ["Acompanhamento e evolução","Acompanhe vendas atribuídas, comissões, suporte e evolução. Liderança, sociedade e funções profissionais dependem de avaliação própria."]
+              ].map(([title,description],i)=><li key={title} className="min-w-0 border border-white/10 p-4"><p className="text-xs font-bold text-paper/65">0{i+1}</p><h4 className="mt-2 font-serif text-xl">{title}</h4><p className="mt-2 text-sm leading-6 text-paper/75">{description}</p></li>)}
+            </ol>
+            <p className="mt-5 text-sm leading-6 text-paper/75">O Elite oferece sinais e análises pelo WhatsApp e aulas sobre seu próprio operacional; a Formação é separada. Confira os quatro planos no <a href="/sinais" className="font-semibold underline underline-offset-4">site oficial do Elite</a>. O afiliado não executa ordens nem recebe pagamentos em nome do cliente.</p>
+            <div className="mt-6 flex flex-wrap gap-3"><a href={contactHref("affiliate")} className={btn}>Solicitar cadastro</a><a href="/afiliado/login" className={ghost}>Acessar a área do afiliado</a></div>
+          </div>
+        </section>}
 
         <section id="lideres" className="border-t border-white/10 px-5 py-16 md:px-8">
           <div className="mx-auto grid max-w-6xl items-center gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">

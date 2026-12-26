@@ -2,7 +2,7 @@ export const DEFAULT_COMMERCIAL = { affiliate: 40, leader: 20, house: 40 } as co
 export const DEFAULT_EQUITY = 20;
 
 export function ratesValid(affiliate: number, leader: number, house: number) {
-  return affiliate >= 0 && leader >= 0 && house >= 0 && Math.round((affiliate + leader + house) * 100) === 10000;
+  return [affiliate,leader,house].every(v=>Number.isFinite(v)&&v>=0&&v<=100&&Math.abs(v*100-Math.round(v*100))<1e-7) && [affiliate,leader,house].reduce((sum,v)=>sum+Math.round(v*100),0)===10000;
 }
 
 export function splitCommercial(gross: number, rates: { affiliate: number; leader: number; house: number } = DEFAULT_COMMERCIAL) {

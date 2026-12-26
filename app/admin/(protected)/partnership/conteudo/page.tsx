@@ -3,12 +3,13 @@ import { savePartnersHero } from "../../../../../src/partners/adminActions";
 import { createPublisherServiceClient } from "../../../../../src/publisher/supabase/service";
 
 export default async function PartnersContentPage({ searchParams }: { searchParams?: { language?: string } }) {
-  const language = searchParams?.language || "pt";
+  const language = SUPPORTED_LOCALES.find(l=>l===searchParams?.language)||"pt";
   const db = createPublisherServiceClient();
   const current = db ? (await db.from("partners_page_content").select("*").eq("language", language).maybeSingle()).data : null;
   return (
     <div className="space-y-6">
       <h2 className="font-serif text-3xl">Conteúdo da página</h2>
+      {language==="pt"&&<p className="text-sm text-paper/70">A reestruturação de dezembro possui uma nova redação padrão. Textos anteriores permanecem guardados e só substituem o novo texto após revisão e publicação aqui.</p>}
       <form className="flex flex-wrap gap-2 text-xs">
         {SUPPORTED_LOCALES.map((locale) => <button key={locale} name="language" value={locale} className="border border-white/15 px-2 py-1">{locale}</button>)}
       </form>

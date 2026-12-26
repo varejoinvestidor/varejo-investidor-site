@@ -1,8 +1,11 @@
+import Link from "next/link";
+import { requireAdminPage } from "../../../../../src/publisher/admin/requireAdminPage";
 import { listRows } from "../../../../../src/partnership/db";
 import { savePartner, setPartnerStatus } from "../../../../../src/partnership/actions";
 import { ActionForm, DataTable, ExportButton, Field, SelectField } from "../../../../../src/partnership/ui";
 
 export default async function PartnersPage({ searchParams }: { searchParams?: { q?: string; kind?: string; status?: string } }) {
+  await requireAdminPage();
   const listed = await listRows("partnership_partners");
   const events = await listRows("partnership_partner_events", 40);
   const q = (searchParams?.q ?? "").toLowerCase();
@@ -17,11 +20,11 @@ export default async function PartnersPage({ searchParams }: { searchParams?: { 
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h2 className="font-serif text-3xl text-paper">Partners</h2>
-        <ExportButton filename="partners.csv" rows={rows} />
+        <ExportButton filename="partners.csv" rows={rows.map(({name,kind,country,language,code,status})=>({name,kind,country,language,code,status}))} />
       </div>
       {listed.error ? <p className="text-sm text-fall">{listed.error}</p> : null}
       <p className="text-sm text-paper/60">
-        Participação econômica é contratual e não equivale a participação societária. O cadastro econômico exige perfil de direção.
+        Esta é a base comercial e contratual, não a aprovação de acesso ao portal. Para novos afiliados, use <Link href="/admin/partnership/implantacao" className="underline">Cadastro e implantação</Link>. Participação econômica é contratual e não equivale a participação societária. O cadastro econômico exige perfil de direção.
       </p>
       <form className="flex flex-wrap gap-2">
         <input name="q" placeholder="Buscar" defaultValue={searchParams?.q} className="rounded border border-line/20 bg-transparent px-3 py-2 text-sm" />
@@ -42,7 +45,7 @@ export default async function PartnersPage({ searchParams }: { searchParams?: { 
         <button className="rounded border border-line/25 px-3 py-2 text-xs font-bold uppercase">Filtrar</button>
       </form>
       <section className="admin-panel p-5">
-        <h3 className="mb-4 text-sm font-bold uppercase tracking-wider">Novo cadastro</h3>
+        <h3 className="mb-4 text-sm font-bold uppercase tracking-wider">Novo registro comercial</h3>
         <ActionForm action={savePartner}>
           <div className="grid gap-3 md:grid-cols-2">
             <SelectField

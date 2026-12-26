@@ -8,7 +8,7 @@ export default async function FaqAdminPage() {
   return (
     <div className="space-y-6">
       <h2 className="font-serif text-3xl">Perguntas frequentes</h2>
-      <p className="text-sm text-paper/60">Sem perguntas publicadas neste idioma, a página usa o conjunto institucional do código. Publicar aqui substitui esse conjunto naquele idioma.</p>
+      <p className="text-sm text-paper/60">Sem perguntas publicadas neste idioma, a página usa o conjunto institucional do código. No português, perguntas publicadas após 26/12/2026 são acrescentadas à nova base, ou substituem uma pergunta com o mesmo enunciado. As antigas permanecem guardadas para revisão. Nos demais idiomas, as publicadas substituem a base.</p>
       <form action={saveFaq} className="grid max-w-2xl gap-2">
         <select name="language" className="border border-white/15 bg-transparent px-3 py-2">
           {SUPPORTED_LOCALES.map((locale) => <option key={locale} value={locale}>{locale}</option>)}

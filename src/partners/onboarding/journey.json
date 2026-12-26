@@ -262,7 +262,6 @@
       "required": true,
       "depends_on": [
         "s05",
-        "s06",
         "s07"
       ],
       "evidence": [
@@ -329,7 +328,7 @@
         "s05",
         "s07",
         "s08",
-        "s10"
+        "s09"
       ],
       "evidence": [
         "edition_id",
@@ -407,7 +406,7 @@
       "help": "Só solicitar escala se houver capacidade, demanda e qualidade observadas"
     }
   ],
-  "dependency_policy": "Etapa dependente exige upstream approved ou not_applicable com motivo e aprovação aplicáveis. Etapa opcional não aplicável não impede independente. Em cada rota, ausência de integração aprovada significa preparo/manual autorizado ou rascunho; nunca autorização implícita de POST. Afiliação suspensa ou credencial vencida bloqueia somente escopo correspondente.",
+  "dependency_policy": "Etapas obrigatórias exigem pré-requisitos verificados. Redes adicionais, n8n e primeira venda são opcionais e não bloqueiam a operação manual autorizada. A automação n8n exige homologação própria antes do uso. Não presumir autorização de publicação.",
   "promotion_proposal": {
     "status": "proposed_not_approved",
     "candidate_leader_review": "Janelas iniciais sugeridas: 30 dias de implantação, após 60 a 90 dias avaliar capacidade. São critérios de avaliação, nunca metas contratuais.",

@@ -1,0 +1,22 @@
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";import {pathToFileURL} from "node:url";
+const {PGlite}=await import(pathToFileURL(process.env.PGLITE_MODULE).href);const db=new PGlite();
+const admin="10000000-0000-4000-8000-000000000001",editor="20000000-0000-4000-8000-000000000002";
+await db.exec("create role anon;create role authenticated;create role service_role bypassrls;create schema auth;create table auth.users(id uuid primary key);create table public.profiles(id uuid primary key,role text);");
+await db.query("insert into auth.users values($1),($2)",[admin,editor]);await db.query("insert into profiles values($1,'admin'),($2,'editor')",[admin,editor]);
+await db.exec("create table partnership_lastlink_orders(id int);create table partnership_lastlink_events(id int);create table partnership_lastlink_changes(id int);create table partnership_lastlink_findings(id int);create table partnership_lastlink_sync_runs(id int);create table partnership_lastlink_links(id int);grant select on partnership_lastlink_orders,partnership_lastlink_events to authenticated;");
+await db.exec(await fs.readFile("supabase/migrations/20261226150000_partners_lastlink_affiliate_import.sql","utf8"));
+let count=0;async function check(n,fn){await fn();console.log("PASS",n);count++}const r={affiliate_ref:"e".repeat(64),product:"Fixture Elite",status:"Ativo",commission_bps:2500,created_at_source:"2026-01-01",total_commission_cents:250,sales_count:1};
+async function rpc(actor,hash,rows){return (await db.query("select partners_import_lastlink_affiliates($1,$2,current_date,$3::jsonb) as v",[actor,hash,JSON.stringify(rows)])).rows[0].v}
+await db.exec("set role anon");
+await check("anonymous cannot read raw or import",async()=>{await assert.rejects(db.query("select * from partners_lastlink_affiliate_records"));await assert.rejects(rpc(admin,"a".repeat(64),[r]));});
+await db.exec("reset role;set role authenticated");
+await check("authenticated cannot read raw or import",async()=>{await assert.rejects(db.query("select * from partnership_lastlink_orders"));await assert.rejects(db.query("select * from partnership_lastlink_events"));await assert.rejects(db.query("select * from partners_lastlink_affiliate_records"));await assert.rejects(rpc(admin,"a".repeat(64),[r]));});
+await db.exec("reset role;set role service_role");
+await check("editor cannot import even via service role",()=>assert.rejects(rpc(editor,"a".repeat(64),[r])));
+await check("admin imports one snapshot and exact repeat is idempotent",async()=>{assert.deepEqual(await rpc(admin,"a".repeat(64),[r]),{created:true,count:1});assert.deepEqual(await rpc(admin,"a".repeat(64),[r]),{created:false,count:0});});
+await check("different product on same anonymous reference is another affiliation",async()=>assert.deepEqual(await rpc(admin,"b".repeat(64),[r,{...r,product:"Another"}]),{created:true,count:2}));
+await check("legacy rates remain unchanged; malformed import rolls back atomically",async()=>{await assert.rejects(rpc(admin,"c".repeat(64),[r,{...r,commission_bps:11000}]));const b=(await db.query("select count(*)::int as n from partners_lastlink_affiliate_batches")).rows[0].n;assert.equal(b,2);const v=(await db.query("select count(*)::int as n from partners_lastlink_affiliate_records where commission_bps=2500")).rows[0].n;assert.equal(v,3);});
+await check("direct raw insert blocked even for service role",()=>assert.rejects(db.query("insert into partners_lastlink_affiliate_batches(fingerprint,source_date,row_count,actor_id) values($1,current_date,1,$2)",["d".repeat(64),admin])));
+await check("reject raw email or any unexpected personal field",async()=>{await assert.rejects(rpc(admin,"f".repeat(64),[{...r,email:"private@example.test"}]));await assert.rejects(rpc(admin,"f".repeat(64),[{...r,buyer:"private"}]));const cols=(await db.query("select column_name from information_schema.columns where table_name='partners_lastlink_affiliate_records'")).rows;assert.ok(!cols.some(x=>/email|buyer|phone|document/i.test(x.column_name)));});
+await db.close();console.log(count+"/"+count+" isolated checks passed");

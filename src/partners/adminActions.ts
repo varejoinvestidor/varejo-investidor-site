@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { requireAdminPage, requirePartnershipPage } from "../publisher/admin/requireAdminPage";
 import { createPublisherServiceClient } from "../publisher/supabase/service";
 import { ratesValid } from "./split";
+import {isSupportedLocale} from "../i18n/locales";
 
 async function db() {
   const client = createPublisherServiceClient();
@@ -12,18 +13,20 @@ async function db() {
 }
 
 export async function saveCommercialRule(formData: FormData) {
-  await requirePartnershipPage();
+  const profile=await requireAdminPage();
+  if (formData.get("confirm") !== "yes" || !String(formData.get("note")??"").trim()) throw new Error("Confirme a revisão e informe a nota da versão.");
+  if (["affiliate","leader","house"].some(k=>!String(formData.get(k)??"").trim())) throw new Error("Informe os três percentuais.");
   const affiliate = Number(formData.get("affiliate"));
   const leader = Number(formData.get("leader"));
   const house = Number(formData.get("house"));
   if (!ratesValid(affiliate, leader, house)) throw new Error("A soma comercial precisa ser 100%.");
   const client = await db();
-  const row = { affiliate_percent: affiliate, leader_percent: leader, house_percent: house, updated_at: new Date().toISOString() };
-  const saved = await client.from("partners_settings").update(row).eq("id", 1);
-  if (saved.error) throw new Error(saved.error.message);
-  await client.from("partners_commission_rules").insert({ ...row, note: String(formData.get("note") ?? "") });
-  await client.from("partners_audit_logs").insert({ entity: "commercial", action: "update", snapshot: row });
+  const expected=String(formData.get("expected_updated_at")??"");
+  if(!Number.isFinite(Date.parse(expected)))throw new Error("Configuração indisponível; recarregue antes de alterar.");
+  const saved=await client.rpc("partners_review_commercial_split",{p_actor:profile.id,p_expected:expected,p_affiliate:affiliate,p_leader:leader,p_house:house,p_note:String(formData.get("note")??"").trim()});
+  if(saved.error||saved.data!==true)throw new Error("Regra não alterada. Confira a versão atual, os percentuais e a disponibilidade da revisão.");
   revalidatePath("/partners");
+  revalidatePath("/admin/partnership/comissoes");
 }
 
 export async function saveEquityPublication(formData: FormData) {
@@ -44,6 +47,7 @@ export async function savePartnersHero(formData: FormData) {
   await requirePartnershipPage();
   const client = await db();
   const language = String(formData.get("language") ?? "pt");
+  if(!isSupportedLocale(language))throw new Error("Idioma inválido.");
   const row = {
     language,
     hero_title: String(formData.get("hero_title") ?? "").trim(),
@@ -85,6 +89,8 @@ export async function saveCorporateMember(formData: FormData) {
 
 export async function saveFaq(formData: FormData) {
   await requirePartnershipPage();
+  if(!isSupportedLocale(String(formData.get("language")??"pt")))throw new Error("Idioma inválido.");
+  if(!String(formData.get("question")??"").trim()||!String(formData.get("answer")??"").trim())throw new Error("Preencha pergunta e resposta.");
   const client = await db();
   const saved = await client.from("partners_faq").insert({
     language: String(formData.get("language") ?? "pt"),

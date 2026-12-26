@@ -23,11 +23,11 @@ function done(path: string): Result {
 }
 
 export async function savePartner(form: FormData): Promise<Result> {
-  const gate = await partnershipDb(text(form, "kind") === "economic");
+  const gate = await partnershipDb(true);
   if (!gate.db || !gate.profile) return { ok: false, error: gate.error ?? "Sem acesso." };
   const name = text(form, "name");
   const kind = text(form, "kind");
-  if (!name || !kind) return { ok: false, error: "Nome e tipo são obrigatórios." };
+  if (!name || !["affiliate","leader","coproducer","economic"].includes(kind)) return { ok: false, error: "Nome e tipo são obrigatórios." };
   const code = text(form, "code") || `${kind.slice(0, 3)}-${crypto.randomUUID().slice(0, 8)}`;
   const percent = text(form, "approved_percent");
   const { error } = await gate.db.from("partnership_partners").insert({
@@ -54,11 +54,11 @@ export async function savePartner(form: FormData): Promise<Result> {
 }
 
 export async function setPartnerStatus(form: FormData): Promise<Result> {
-  const gate = await partnershipDb();
+  const gate = await partnershipDb(true);
   if (!gate.db || !gate.profile) return { ok: false, error: gate.error ?? "Sem acesso." };
   const id = text(form, "id");
   const status = text(form, "status");
-  if (!id || !status) return { ok: false, error: "Registro inválido." };
+  if (!id || !["active","suspended","closed","pending"].includes(status)) return { ok: false, error: "Registro inválido." };
   const { error } = await gate.db
     .from("partnership_partners")
     .update({ status, updated_at: new Date().toISOString() })
