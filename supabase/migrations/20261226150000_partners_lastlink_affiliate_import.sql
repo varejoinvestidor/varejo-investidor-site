@@ -41,7 +41,12 @@ end;$$;
 revoke all on function public.partners_import_lastlink_affiliates(uuid,text,date,jsonb) from public,anon,authenticated;
 grant execute on function public.partners_import_lastlink_affiliates(uuid,text,date,jsonb) to service_role;
 -- Defense in depth: historical tables remain intact, but cannot be read directly by the browser.
-revoke all on public.partnership_lastlink_orders, public.partnership_lastlink_events,
- public.partnership_lastlink_changes, public.partnership_lastlink_findings,
- public.partnership_lastlink_sync_runs, public.partnership_lastlink_links
- from public, anon, authenticated;
+do $privacy$
+declare t text;
+begin
+ foreach t in array array['partnership_lastlink_orders','partnership_lastlink_events','partnership_lastlink_changes','partnership_lastlink_findings','partnership_lastlink_sync_runs','partnership_lastlink_links'] loop
+  if to_regclass(format('public.%I',t)) is not null then
+   execute format('revoke all on public.%I from public, anon, authenticated',t);
+  end if;
+ end loop;
+end;$privacy$;
