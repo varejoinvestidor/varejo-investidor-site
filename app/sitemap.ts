@@ -8,10 +8,11 @@ import { isLimitedWebsiteLocale, isLimitedWebsitePath, SUPPORTED_LOCALES } from 
 import { marketSearchLocales, resourceSearchLocales } from "../src/seo/localizedSearch";
 import { localizedPath } from "../src/i18n/routing";
 import { allArchivePosts } from "../src/data/insights/contingencyArchive";
+import { isSupabaseConfigured } from "../src/publisher/env";
 import { getPublisherSitemapEntries } from "../src/publisher/public/queries";
 
 // Revalidate the complete XML route as well as the batched Publisher index.
-export const revalidate = 900;
+export const revalidate = 300;
 
 const localizedPages = [
   "/",
@@ -85,7 +86,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   } catch {
     // Keep verified routes available, but do not freeze this incomplete response.
     unstable_noStore();
-    console.warn("[sitemap] Publisher index unavailable; serving known routes only.");
+    console.warn("[sitemap] Publisher index unavailable");
+    // An incomplete XML during a configured-origin outage is not a fresh, complete sitemap.
+    if (isSupabaseConfigured()) throw new Error("Publisher sitemap temporarily unavailable");
   }
 
   try {

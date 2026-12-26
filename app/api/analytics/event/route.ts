@@ -43,7 +43,10 @@ export async function POST(request: Request) {
   if (!payload) return new NextResponse(null,{status:400,headers:noStore});
 
   const admin = createPublisherServiceClient();
-  if (!admin) return new NextResponse(null,{status:503,headers:noStore});
+  if (!admin) {
+    console.warn("[site-analytics] service unavailable");
+    return new NextResponse(null,{status:503,headers:noStore});
+  }
   const base = { p_visit_id:payload.id, p_path_group:payload.group };
   let failed: boolean;
   if (payload.kind === "click") {
@@ -61,6 +64,8 @@ export async function POST(request: Request) {
     });
     failed = Boolean(response.error);
   }
+  // Log the operational category only; never log IDs, consent values, IPs or URLs.
+  if (failed) console.warn("[site-analytics] RPC unavailable");
   // No legacy fallback: it would reintroduce raw fields and a second tracking regime.
   return new NextResponse(null,{status:failed ? 503 : 204,headers:noStore});
 }

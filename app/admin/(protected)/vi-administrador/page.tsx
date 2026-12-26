@@ -1,5 +1,7 @@
 import { AdminGrowthOverview } from "../../../../src/analytics/admin/AdminGrowthOverview";
 import { Suspense } from "react";
+import { ArticleEngagementPanel } from "../../../../src/analytics/admin/ArticleEngagementPanel";
+import { SearchConsolePanel } from "../../../../src/analytics/admin/SearchConsolePanel";
 import { ViConsentAnalyticsPanel } from "../../../../src/analytics/admin/ViConsentAnalyticsPanel";
 import { loadConsentPanel } from "../../../../src/analytics/admin/loadConsentPanel";
 import { requireSiteAnalyticsPage } from "../../../../src/publisher/admin/requireAdminPage";
@@ -29,12 +31,15 @@ export default async function ViAdministradorOverviewPage({ searchParams }: Prop
       </Suspense>
 
       <ViConsentAnalyticsPanel data={consent} />
+      <Suspense fallback={null}><ArticleEngagementPanel period={period} enabled={consent.state==="ready"} /></Suspense>
+      <Suspense fallback={<p className="text-sm text-paper/65">Consultando dados consolidados da busca orgânica…</p>}><SearchConsolePanel period={period} /></Suspense>
 
       <AdminGrowthOverview summary={summary} publisherViews={publisherCounts?.views}
         periodLabel={dashboard?.range.label} publisherTopPaths={dashboard?.usingPublisherPaths ?? false} />
 
       <section className="min-w-0 rounded-xl border border-line/12 bg-paper/[0.02] p-4 sm:p-6">
-        <h3 className="text-sm font-bold uppercase tracking-wider text-paper/70">Visualizações no período</h3>
+        <h3 className="text-sm font-bold uppercase tracking-wider text-paper/70">Histórico de visualizações registradas</h3>
+        <p className="mt-2 text-xs text-paper/65">Inclui registros legados e a nova coleta quando disponível. Não compare diretamente o período anterior e posterior à adoção do consentimento em 22/12/2026.</p>
         {dashboard ? (
           <div className="mt-5">
             <AnalyticsAccessChart data={dashboard.series} grain={dashboard.range.grain} metric="page_views" />

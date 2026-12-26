@@ -97,7 +97,7 @@ export function ArticleListTable({ items, isAdmin }: Props) {
             <th className="px-4 py-3">Título</th>
             <th className="px-4 py-3">Status</th>
             <th className="px-4 py-3">Vídeo</th>
-            <th className="px-4 py-3">Views</th>
+            <th className="px-4 py-3" title="Visualizações registradas acumuladas; a coleta vigente exige consentimento">Views</th>
             <th className="px-4 py-3">Idioma</th>
             <th className="px-4 py-3">Categoria</th>
             <th className="px-4 py-3">Autor</th>

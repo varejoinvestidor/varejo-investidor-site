@@ -26,8 +26,16 @@ export async function POST(request: Request) {
   }
   if (!isPublisherArticleId(id)) return empty(400);
   const db = createPublisherServiceClient();
-  if (!db) return empty(503);
+  if (!db) {
+    console.warn("[publisher-article-view] service unavailable");
+    return empty(503);
+  }
   // Existing RPC checks published status and publication date in the database.
   const { error } = await db.rpc("increment_article_views", { article_id: id });
-  return empty(error ? 503 : 204);
+  if (error) {
+    // Operational diagnostic only: no identifiers, URLs, cookie or message contents.
+    console.warn("[publisher-article-view] RPC unavailable");
+    return empty(503);
+  }
+  return empty(204);
 }

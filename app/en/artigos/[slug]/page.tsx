@@ -5,7 +5,7 @@ import {
 } from "../../../../src/publisher/public/articleRoutes";
 import "../../../insights-research.css";
 
-export const revalidate = 3600;
+export const revalidate = 300;
 
 type Props = { params: { slug: string } };
 

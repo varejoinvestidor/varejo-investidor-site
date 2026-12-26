@@ -24,15 +24,16 @@ export function AdminGrowthOverview({ summary, publisherViews, periodLabel, publ
     <a href="/admin/vi-administrador/regioes" className="mt-2 inline-block text-sm font-semibold text-gold hover:underline">Ver países registrados e idiomas</a></header>
     <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-4">
       <Group title="Alcance" description="Navegadores são identificadores locais distintos, não pessoas, sessões nem a soma dos países.">
-        <Item name="Visualizações observadas" value={summary?.page_views} />
-        <Item name="Navegadores observados" value={summary?.unique_sessions} />
+        <Item name="Visualizações registradas (histórico misto)" value={summary?.page_views} />
+        <Item name="Navegadores registrados (histórico misto)" value={summary?.unique_sessions} />
         <Item name="Sessões (30 min) / pessoas únicas" />
         <Item name="Países confirmados por fonte" />
       </Group>
       <Group title="Aquisição" description={publisherTopPaths ? "O ranking abaixo usa contadores editoriais; não representa páginas de entrada, nem este período." : "O ranking abaixo mostra páginas visualizadas, não entradas; origem e busca não estão agregadas."}>
         <Item name="Visualizações de artigos (Publisher, acumuladas)" value={publisherViews} />
         <Item name="Sessões por origem de tráfego" />
-        <Item name="Cliques de busca orgânica" />
+        <p className="text-xs text-paper/65">Busca orgânica: consulte o painel independente do Search Console.</p>
+        <Item name="Leitura completa comprovada" />
       </Group>
       <Group title="Conversão" description="Um clique não confirma ingresso no WhatsApp nem compra. Sem vínculo verificável, não atribuímos vendas ao site.">
         <Item name="Interações rastreadas (todas)" value={summary?.clicks} />

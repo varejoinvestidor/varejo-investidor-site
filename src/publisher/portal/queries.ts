@@ -1,5 +1,5 @@
 import { unstable_cache } from "next/cache";
-import { publicSourceFetch } from "../supabase/public";
+import { optionalPublisherSourceFetch } from "../supabase/public";
 import { whatsappChannels, siteLocaleToWhatsAppLocale } from "../../data/whatsappChannels";
 import { createPublisherServiceClient } from "../supabase/service";
 import { DEFAULT_PORTAL_BLOCKS, type PortalBlock } from "./copy";
@@ -44,7 +44,7 @@ type WindowedBanner = PortalBanner & { starts_at?: string | null; ends_at?: stri
 type WindowedVideo = PortalVideo & { starts_at?: string | null; ends_at?: string | null };
 
 const readPortalSurface = unstable_cache(async (language: string) => {
-  const client = createPublisherServiceClient({ fetch: publicSourceFetch });
+  const client = createPublisherServiceClient({ fetch: optionalPublisherSourceFetch });
   if (!client) throw new Error("Publisher portal source unavailable");
   const queryGallery = (format: "horizontal" | "vertical") => client.from("article_featured_videos")
     .select("id, language, format, platform, source_url, title, description, category, duration_label, published_on, status, pinned, show_in_gallery, starts_at, ends_at")

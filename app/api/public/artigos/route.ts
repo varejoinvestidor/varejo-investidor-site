@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { absoluteSiteUrl } from "../../../../src/config/site";
 import { getPublisherArticlePath } from "../../../../src/publisher/public/paths";
 import { getPublicArticleCatalog } from "../../../../src/publisher/public/queries";
+import { catalogCdnFreshSeconds } from "../../../../src/publisher/public/catalog-cache-policy";
 import { hasArticleVideo, primaryVideoId } from "../../../../src/publisher/types/video";
 
 export const dynamic = "force-dynamic";
@@ -10,10 +11,11 @@ export async function GET() {
   const catalog = await getPublicArticleCatalog("pt");
   const current = catalog.status === "current";
   const unavailable = catalog.status === "unavailable";
+  const remaining = current ? catalogCdnFreshSeconds(catalog.capturedAt, Date.now()) : 0;
   const headers = {
     "Access-Control-Allow-Origin": "*",
     "Cache-Control": current ? "public, max-age=0, must-revalidate" : "no-store",
-    "Vercel-CDN-Cache-Control": current ? "public, s-maxage=300" : "no-store",
+    "Vercel-CDN-Cache-Control": remaining > 0 ? `public, s-maxage=${remaining}` : "no-store",
   };
   const entries = catalog.articles.map((a) => {
         const key = hasArticleVideo(a.videos) ? primaryVideoId(a.videos) : null;

@@ -8,19 +8,16 @@ import { SUPPORTED_LOCALES, type SupportedLocale } from "../../../../src/i18n/lo
 import { localeToUrlSegment, normalizeUrlLocaleSegment } from "../../../../src/i18n/routing";
 import "../../../insights-research.css";
 
-export const revalidate = 3600;
+export const revalidate = 300;
 
 type Props = { params: { locale: string; slug: string } };
 
 export async function generateStaticParams() {
   const locales = SUPPORTED_LOCALES.filter((l) => l !== "pt" && l !== "en");
   const params: { locale: string; slug: string }[] = [];
-  for (const locale of locales) {
-    const segment = localeToUrlSegment(locale as SupportedLocale) || locale;
-    const slugs = await staticParamsForPublisherAndLegacy(locale, locale);
-    for (const { slug } of slugs) {
-      params.push({ locale: segment, slug });
-    }
+  for (let i=0;i<locales.length;i+=4) {
+    const batch=await Promise.all(locales.slice(i,i+4).map(async locale=>({segment:localeToUrlSegment(locale as SupportedLocale)||locale,slugs:await staticParamsForPublisherAndLegacy(locale,locale)})));
+    for(const {segment,slugs} of batch)for(const {slug} of slugs)params.push({locale:segment,slug});
   }
   return params;
 }

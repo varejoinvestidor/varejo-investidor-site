@@ -31,12 +31,18 @@ import { articleNextStep, relatedArticlesHeading } from "../../publisher/public/
 
 export function PublisherArticleView({
   article,
-  related,
+  related = [],
+  relatedSlot,
+  authorCardSlot,
+  authorAvatarSlot,
   bulk,
   countryMap,
 }: {
   article: PublicArticleDetail;
-  related: PublicArticleSummary[];
+  related?: PublicArticleSummary[];
+  relatedSlot?: ReactNode;
+  authorCardSlot?: ReactNode;
+  authorAvatarSlot?: ReactNode;
   bulk?: EditorialExamplesView;
   countryMap?: ReactNode;
 }) {
@@ -124,23 +130,8 @@ export function PublisherArticleView({
           {article.references_text}
         </div>
       ) : null}
-      {article.author_card && article.author_avatar_url ? (
-        <section className="my-12 border-t border-gold/20 pt-8" aria-labelledby="article-author-heading">
-          <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-5 rounded-lg border border-gold/20 bg-paper/5 p-6 md:flex-nowrap">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={article.author_avatar_url} width={72} height={72} alt="" loading="lazy" decoding="async" className="size-[72px] shrink-0 rounded-full object-cover" />
-            <div className="min-w-0">
-              <h2 id="article-author-heading" className="text-sm font-bold text-gold">
-                {AUTHOR_CARD_TITLES[lang] ?? AUTHOR_CARD_TITLES.en}
-              </h2>
-              <p className="mt-1 break-words font-serif text-2xl text-paper">{article.author_card.name}</p>
-              {article.author_card.description ? (
-                <p className="mt-2 whitespace-pre-line break-words text-sm leading-6 text-paper/75">{article.author_card.description}</p>
-              ) : null}
-            </div>
-          </div>
-        </section>
-      ) : null}
+      {authorCardSlot ?? <PublisherArticleAuthorCard presentation={article} language={lang} />}
+
       <PublisherArticleBanners banners={legacyBanners} placement="bottom" language={lang} />
       {!nativeBannerPresets.has("lobo") && <LoboChannelArticleBanner slug={article.slug} language={lang} banners={legacyBanners} />}
       <div className="insight-share mt-12">
@@ -221,11 +212,7 @@ export function PublisherArticleView({
                 <p className="mt-5 font-serif text-2xl leading-snug tracking-[-0.03em] text-gold md:text-3xl">{article.subtitle}</p>
               ) : null}
               <div className="mt-5 flex items-center justify-center gap-3 text-sm text-paper/[0.72]">
-                {article.author_avatar_url ? (
-                  // The server permits only publisher-media portraits bound to the article author's profile.
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={article.author_avatar_url} alt="" width={40} height={40} className="size-10 shrink-0 rounded-full object-cover" />
-                ) : null}
+                {authorAvatarSlot ?? (article.author_avatar_url ? <PublisherArticleAuthorAvatar presentation={article} /> : null)}
                 <span>{article.author_name}</span>
               </div>
               </div>
@@ -273,16 +260,8 @@ export function PublisherArticleView({
             </section>
           ) : null}
 
-          {related.length ? (
-            <section className="border-t border-gold/[0.14] px-5 py-14 md:px-8">
-              <div className="mx-auto max-w-5xl">
-                <h2 className="font-serif text-3xl tracking-tight">
-                  {relatedArticlesHeading(lang)}
-                </h2>
-                <RelatedArticleList items={related} hrefFor={articlePath} watchLabel={videoLabels.watch} />
-              </div>
-            </section>
-          ) : null}
+          {relatedSlot ?? <PublisherArticleRelatedSection items={related} language={lang} />}
+
         </article>
 
         {!nativeBannerPresets.has("formiga") && <ArticleChannelFooterBanner slug={article.slug} language={lang} banners={legacyBanners} />}
@@ -290,6 +269,32 @@ export function PublisherArticleView({
       </main>
     </>
   );
+}
+
+export function PublisherArticleAuthorAvatar({presentation}:{presentation:Pick<PublicArticleDetail,"author_avatar_url">}) {
+  return presentation.author_avatar_url ? <img src={presentation.author_avatar_url} alt="" width={40} height={40} loading="lazy" decoding="async" className="size-10 shrink-0 rounded-full object-cover" /> : null;
+}
+export function PublisherArticleAuthorCard({presentation,language}:{presentation:Pick<PublicArticleDetail,"author_avatar_url"|"author_card">;language:string}) {
+  const article=presentation, lang=language;
+  return article.author_card && article.author_avatar_url ? (
+        <section className="my-12 border-t border-gold/20 pt-8" aria-labelledby="article-author-heading">
+          <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-5 rounded-lg border border-gold/20 bg-paper/5 p-6 md:flex-nowrap">
+            <img src={article.author_avatar_url} width={72} height={72} alt="" loading="lazy" decoding="async" className="size-[72px] shrink-0 rounded-full object-cover" />
+            <div className="min-w-0"><h2 id="article-author-heading" className="text-sm font-bold text-gold">{AUTHOR_CARD_TITLES[lang] ?? AUTHOR_CARD_TITLES.en}</h2>
+              <p className="mt-1 break-words font-serif text-2xl text-paper">{article.author_card.name}</p>
+              {article.author_card.description ? <p className="mt-2 whitespace-pre-line break-words text-sm leading-6 text-paper/75">{article.author_card.description}</p> : null}
+            </div>
+          </div>
+        </section>
+  ) : null;
+}
+export function PublisherArticleRelatedSection({items,language}:{items:PublicArticleSummary[];language:string}) {
+  if (!items.length) return null;
+  const watchLabel = language === "en" ? "Watch on this page" : language === "es" ? "Ver en esta página" : "Assistir nesta página";
+  return <section className="border-t border-gold/[0.14] px-5 py-14 md:px-8"><div className="mx-auto max-w-5xl">
+    <h2 className="font-serif text-3xl tracking-tight">{relatedArticlesHeading(language)}</h2>
+    <RelatedArticleList items={items} hrefFor={slug=>getPublisherArticlePath(language,slug)} watchLabel={watchLabel} />
+  </div></section>;
 }
 
 const AUTHOR_CARD_TITLES: Record<string, string> = {

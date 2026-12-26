@@ -54,7 +54,7 @@ function articleShareExcerpt(content: Record<string, unknown>): string {
   return paragraph.length <= 185 ? paragraph : paragraph.slice(0, 185).replace(/\s+\S*$/, "") + "…";
 }
 
-export function publisherArticleMetadata(article: PublicArticleDetail): Metadata {
+export function publisherArticleMetadata(article: PublicArticleDetail, languages?: Record<string, string>): Metadata {
   const title = article.seo_title || article.title;
   const description = [article.seo_description, article.excerpt, article.subtitle].find((text) => Boolean(text?.trim()))?.trim() || articleShareExcerpt(article.content) || article.title;
   const url = publisherArticleUrl(article.slug, article.language);
@@ -63,7 +63,7 @@ export function publisherArticleMetadata(article: PublicArticleDetail): Metadata
   return {
     title: `${title} | ${SITE_NAME}`,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, ...(languages ? { languages } : {}) },
     openGraph: {
       title,
       description,

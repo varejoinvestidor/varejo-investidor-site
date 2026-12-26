@@ -2,7 +2,7 @@
 
 import { randomUUID } from "crypto";
 import { revalidatePath, revalidateTag } from "next/cache";
-import { PUBLISHER_CATALOG_TAG } from "../public/catalog-cache-policy";
+import { publicationTags } from "../public/cache-tags";
 import { requireAdminPassword } from "../admin/adminAuth";
 import { canEditArticle, canPublish } from "../permissions";
 import { sanitizeTipTapForSave } from "../editor/youtubeEmbed";
@@ -97,8 +97,8 @@ export type ActionResult<T = void> =
   | { ok: true; data?: T }
   | { ok: false; error: string };
 
-function revalidateArticlePaths(slug?: string, language?: string) {
-  revalidateTag(PUBLISHER_CATALOG_TAG);
+function revalidateArticlePaths(slug?: string, language?: string, group?: string | null) {
+  if (slug && language) { for (const tag of publicationTags([{slug,language,translation_group_id:group}])) revalidateTag(tag); }
   revalidatePath("/admin");
   revalidatePath("/admin/artigos");
   revalidatePath("/admin/agendamentos");
@@ -106,12 +106,7 @@ function revalidateArticlePaths(slug?: string, language?: string) {
     revalidatePath(getPublisherHubPath(language));
     if (slug) revalidatePath(getPublisherArticlePath(language, slug));
   } else {
-    revalidatePath("/artigos");
-    revalidatePath("/en/artigos");
-    if (slug) {
-      revalidatePath(`/artigos/${slug}`);
-      revalidatePath(`/en/artigos/${slug}`);
-    }
+    // Draft-only changes never invalidate public content.
   }
 }
 
@@ -606,7 +601,7 @@ export async function saveArticle(
   const { supabase, user, profile } = ctx;
   const { data: row, error: readError } = await supabase
     .from("articles")
-    .select("id, author_id, slug, language, status, title")
+    .select("id, author_id, slug, language, status, title, translation_group_id")
     .eq("id", input.id)
     .maybeSingle();
 
@@ -674,10 +669,9 @@ export async function saveArticle(
   void logActivity(supabase, user.id, "article.saved", input.id);
   if (options?.revalidate !== false) {
     if (row.status === "published") {
-      revalidateArticlePaths(data.slug, input.language);
+      revalidateArticlePaths(data.slug, input.language, row.translation_group_id);
       if (data.slug !== row.slug || input.language !== row.language) {
-        revalidatePath(getPublisherArticlePath(row.language, row.slug));
-        if (input.language !== row.language) revalidatePath(getPublisherHubPath(row.language));
+        revalidateArticlePaths(row.slug, row.language, row.translation_group_id);
       }
     } else {
       revalidatePath("/admin/artigos");
@@ -701,7 +695,7 @@ export async function saveAndPublishArticle(
 
   const { data: row, error: readError } = await supabase
     .from("articles")
-    .select("id, author_id, slug, language, status")
+    .select("id, author_id, slug, language, status, translation_group_id")
     .eq("id", input.id)
     .maybeSingle();
 
@@ -751,7 +745,8 @@ export async function saveAndPublishArticle(
 
   await syncArticleTags(supabase, input.id, input.tag_ids);
   void logActivity(supabase, user.id, "article.published", input.id);
-  revalidateArticlePaths(data.slug, input.language);
+  revalidateArticlePaths(data.slug, input.language, row.translation_group_id);
+  if (row.status === "published" && (row.slug !== data.slug || row.language !== input.language)) revalidateArticlePaths(row.slug,row.language,row.translation_group_id);
 
   return { ok: true, data: { updated_at: data.updated_at, slug: data.slug } };
 }
@@ -767,7 +762,7 @@ export async function changeArticleStatus(
   const { supabase, user, profile } = ctx;
   const { data: article, error: readError } = await supabase
     .from("articles")
-    .select("id, title, slug, language, status, author_id")
+    .select("id, title, slug, language, status, author_id, translation_group_id")
     .eq("id", id)
     .maybeSingle();
 
@@ -803,7 +798,8 @@ export async function changeArticleStatus(
   if (error) return { ok: false, error: error.message };
 
   void logActivity(supabase, user.id, "article.status", id, { status, scheduledAt });
-  revalidateArticlePaths(article.slug, article.language);
+  if (status === "published" || article.status === "published") revalidateArticlePaths(article.slug, article.language, article.translation_group_id);
+  else revalidateArticlePaths();
 
   return { ok: true };
 }
@@ -820,11 +816,14 @@ export async function deleteArticle(id: string, adminPassword?: string): Promise
   const auth = await requireAdminPassword(adminPassword);
   if (!auth.ok) return auth;
 
+  const { data: existing, error: readError } = await supabase.from("articles").select("slug,language,status,translation_group_id").eq("id",id).maybeSingle();
+  if (readError || !existing) return {ok:false,error:"Não foi possível identificar o artigo antes da exclusão."};
   const { error } = await supabase.from("articles").delete().eq("id", id);
   if (error) return { ok: false, error: error.message };
 
   await logActivity(supabase, user.id, "article.deleted", id);
-  revalidateArticlePaths();
+  if (existing.status === "published") revalidateArticlePaths(existing.slug,existing.language,existing.translation_group_id);
+  else revalidateArticlePaths();
 
   return { ok: true };
 }
@@ -898,7 +897,7 @@ export async function backfillAllArticleBannerEmbeds(): Promise<
 
   const { data: rows, error: listError } = await supabase
     .from("articles")
-    .select("id, slug, language, content, banners, status");
+    .select("id, slug, language, content, banners, status, translation_group_id");
 
   if (listError) return { ok: false, error: listError.message };
 
@@ -925,7 +924,7 @@ export async function backfillAllArticleBannerEmbeds(): Promise<
 
     updated += 1;
     if (row.status === "published") {
-      revalidateArticlePaths(row.slug, row.language);
+      revalidateArticlePaths(row.slug, row.language, row.translation_group_id);
     }
   }
 

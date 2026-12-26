@@ -23,6 +23,7 @@ export type PublicArticleSummary = {
 };
 
 export type PublicArticleDetail = PublicArticleSummary & {
+  translation_group_id?: string | null;
   author_avatar_url?: string;
   author_card?: { name: string; description?: string };
   content: Record<string, unknown>;

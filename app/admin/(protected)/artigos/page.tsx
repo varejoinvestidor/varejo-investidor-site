@@ -47,6 +47,12 @@ export default async function AdminArtigosPage({ searchParams }: Props) {
         <p className="mt-2 text-sm text-paper/55">
           {items.length} nesta página. Use os filtros para explorar o catálogo completo.
         </p>
+        <p className="mt-2 text-xs leading-relaxed text-paper/70">
+          Visualizações registradas são contagens acumuladas de artigos. Na coleta atual, somente acessos com
+          consentimento são contabilizados. Zero não comprova ausência de leitores; os registros anteriores
+          permanecem no histórico e não são diretamente comparáveis à nova coleta.
+          {" "}<Link className="font-semibold text-gold hover:underline" href="/admin/vi-administrador">Ver medição do site</Link>.
+        </p>
       </div>
 
       <ArticleListFilters categories={categories} filters={filters} />

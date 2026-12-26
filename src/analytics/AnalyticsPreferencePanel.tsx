@@ -50,7 +50,7 @@ export function AnalyticsPreferencePanel({ locale }: {locale:string}) {
   return (
     <aside id="analytics-preferences" data-vi-no-track lang={lang} dir={dir} aria-label={heading}
       className="mx-auto my-6 max-w-xl px-4 text-sm">
-      <details className="rounded-md border border-current/25 p-4">
+      <details open={state === "unset" || state === "unavailable" ? true : undefined} className="rounded-md border border-current/25 p-4">
         <summary className="cursor-pointer font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
           {heading}
         </summary>

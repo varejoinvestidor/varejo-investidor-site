@@ -137,3 +137,9 @@ test("real Next measurement handler rejects old/denied/foreign requests; calls o
   }
 });
 
+
+
+ test("encoded non-Latin article slugs map only to fixed aggregate groups",()=>{
+  for(const [lang,slug] of [["ja","投資の基本"],["ar","الاستثمار"],["hi","निवेश"],["uk","інвестиції"],["zh","资产"]]){const path=`/${lang}/artigos/${encodeURIComponent(slug)}`;assert.equal(measurementPath(path),"/artigos");assert.equal(measurementLocale(path),lang);}
+  for(const path of ["/ja/artigos/%2Fprivate","/ja/artigos/%252Fprivate","/ja/artigos/%2E%2E","/ja/artigos/%3Fsecret","/ja/artigos/%6cogin","/ja/%61rtigos/123","/ja/artigos/%E0%A4%A"])assert.equal(measurementPath(path),null,path);
+ });

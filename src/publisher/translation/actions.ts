@@ -2,7 +2,7 @@
 
 import { revalidatePath, revalidateTag } from "next/cache";
 import { getPublisherArticlePath, getPublisherHubPath } from "../public/paths";
-import { PUBLISHER_CATALOG_TAG } from "../public/catalog-cache-policy";
+import { publicationTags } from "../public/cache-tags";
 import { randomUUID } from "crypto";
 import { getArticle, type ActionResult } from "../articles/actions";
 import { emptyTipTapDocument, slugifyTitle } from "../articles/slug";
@@ -209,7 +209,7 @@ export async function applyAutoTranslateToArticle(
     revalidatePath("/admin/artigos");
     revalidatePath(`/admin/artigos/${articleId}`);
     if (row.status === "published") {
-      revalidateTag(PUBLISHER_CATALOG_TAG);
+      for (const tag of publicationTags([{slug,language: targetLanguage,translation_group_id:row.translation_group_id}])) revalidateTag(tag);
       revalidatePath(getPublisherHubPath(targetLanguage));
       revalidatePath(getPublisherArticlePath(targetLanguage, slug));
     }

@@ -1,5 +1,5 @@
 import { revalidateTag } from "next/cache";
-import { PUBLISHER_CATALOG_TAG } from "../../../../src/publisher/public/catalog-cache-policy";
+import { publicationTags } from "../../../../src/publisher/public/cache-tags";
 import { NextResponse } from "next/server";
 import { createPublisherServiceClient } from "../../../../src/publisher/supabase/service";
 import { assertCronBearer } from "../../../../src/publisher/security/cronAuth";
@@ -24,7 +24,7 @@ export async function GET(request: Request) {
 
   const { data: due, error: selectError } = await supabase
     .from("articles")
-    .select("id, slug")
+    .select("id, slug, language, translation_group_id")
     .eq("status", "scheduled")
     .lte("scheduled_at", now);
 
@@ -37,23 +37,25 @@ export async function GET(request: Request) {
     return NextResponse.json({ ok: true, published: 0 });
   }
 
-  const { error: updateError } = await supabase
+  const { data: published, error: updateError } = await supabase
     .from("articles")
     .update({
       status: "published",
       published_at: now,
       scheduled_at: null,
     })
-    .in("id", ids);
+    .in("id", ids).eq("status","scheduled").lte("scheduled_at",now).select("id,slug,language,translation_group_id");
 
   if (updateError) {
     return NextResponse.json({ ok: false, error: updateError.message }, { status: 500 });
   }
 
-  revalidateTag(PUBLISHER_CATALOG_TAG);
+  const verified = published ?? [];
+  if (!verified.length) return NextResponse.json({ok:true,published:0});
+  for (const tag of publicationTags(verified)) revalidateTag(tag);
 
   await supabase.from("activity_logs").insert(
-    ids.map((id) => ({
+    verified.map(({id}) => ({
       action: "article.cron_published",
       entity_type: "article",
       entity_id: id,
@@ -61,5 +63,5 @@ export async function GET(request: Request) {
     })),
   );
 
-  return NextResponse.json({ ok: true, published: ids.length, slugs: due?.map((d) => d.slug) });
+  return NextResponse.json({ ok: true, published: verified.length, slugs: verified.map((d) => d.slug) });
 }

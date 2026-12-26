@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { canPublish } from "../permissions";
 import { getPublisherSession } from "../supabase/server";
-import { PUBLISHER_CATALOG_TAG } from "../public/catalog-cache-policy";
+import { publicationTags } from "../public/cache-tags";
 import { getPublisherArticlePath, getPublisherHubPath } from "../public/paths";
 import { isExampleCorrectionId, parseExampleCorrectionManifest, planExamplePatch, type ExamplePatch, type ExampleRow } from "./publishedExampleCorrections";
 
@@ -126,7 +126,7 @@ export async function applyPublishedExampleCorrections(
       revalidatePath(getPublisherArticlePath(row.language, row.slug));
       revalidatePath(getPublisherHubPath(row.language));
       revalidatePath(`/admin/artigos/${row.id}`);
-      revalidateTag(PUBLISHER_CATALOG_TAG);
+      for (const tag of publicationTags([{slug:row.slug,language:row.language,translation_group_id:batch.group}])) revalidateTag(tag);
       const audit = await batch.supabase.from("activity_logs").insert({
         actor_id: batch.userId, entity_type: "article", entity_id: row.id,
         action: "article.hypothetical_currency_corrected",

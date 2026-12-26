@@ -1,4 +1,4 @@
-import { cache } from "react";
+import { cache, Suspense } from "react";
 import { unstable_noStore } from "next/cache";
 import { serializeJsonLd } from "../../security/serializeJsonLd";
 import type { Metadata } from "next";
@@ -7,7 +7,7 @@ import { notFound } from "next/navigation";
 import { PublisherArtigosHub } from "../../components/publisher/PublisherArtigosHub";
 import { PublisherArticleViewCounter } from "../../components/publisher/PublisherArticleViewCounter";
 import { renderArticleCountryMap } from "../../components/publisher/ArticleCountryMap";
-import { PublisherArticleView } from "../../components/publisher/PublisherArticleView";
+import { PublisherArticleView, PublisherArticleAuthorCard, PublisherArticleAuthorAvatar, PublisherArticleRelatedSection } from "../../components/publisher/PublisherArticleView";
 import { InsightPostPage } from "../../components/InsightPostPage";
 import type { Locale } from "../../i18n";
 import { getPost, getPostsByLocale, getInsightsPath, getCategoryLabel } from "../../data/insightsContent";
@@ -20,6 +20,8 @@ import { createInsightPostMetadata } from "../../data/insightsMetadata";
 import { getPublisherHubCopy } from "./hubCopy";
 import {
   getCachedPublishedArticle,
+  getPublishedArticleAuthorPresentation,
+  getPublishedArticleAlternates,
   getPublishedArticleIndex,
   getPublicArticleCatalog,
   getRelatedPublishedArticles,
@@ -89,8 +91,8 @@ export async function PublisherArticlesHubPage({
   language: string;
   pageLocale: Locale;
 }) {
-  const catalog = await getPublicArticleCatalog(language);
-  const surface = catalog.status === "current" && !isLimitedWebsiteLocale(language) ? await loadPortalSurface(language) : null;
+  const [catalog,optionalSurface] = await Promise.all([getPublicArticleCatalog(language),isLimitedWebsiteLocale(language)?Promise.resolve(null):loadPortalSurface(language)]);
+  const surface = catalog.status === "current" ? optionalSurface : null;
   if (catalog.status !== "current") unstable_noStore();
   const limited = isLimitedWebsiteLocale(language);
   const archive = limited ? archivedSummaries(pageLocale) : [];
@@ -154,13 +156,15 @@ export async function createPublisherSlugMetadata(language: string, pageLocale: 
   const fixed = isLimitedWebsiteLocale(language) ? archiveArticle(pageLocale, slug) : null;
   if (fixed) return createInsightPostMetadata(pageLocale, slug, { post: fixed, alternates: archiveAlternates(fixed.translationKey) });
   const { article, unavailable } = await getRouteArticle(language, slug);
-  if (article) return publisherArticleMetadata(article);
+  if (article) return publisherArticleMetadata(article, await getPublishedArticleAlternates(article));
   const archived = archiveArticle(pageLocale, slug);
   if (archived) {
     return createInsightPostMetadata(pageLocale, slug, { post: archived, alternates: archiveAlternates(archived.translationKey) });
   }
   if (unavailable) {
-    return { title: getPublisherHubCopy(language).title, robots: { index: false, follow: true } };
+    // Temporary outage is a server failure, never a directive to deindex a known URL.
+    unstable_noStore();
+    throw new Error("Publisher article temporarily unavailable");
   }
   if (getPost(pageLocale, slug)) return createInsightPostMetadata(pageLocale, slug);
   return { title: "Artigo não encontrado" };
@@ -190,7 +194,9 @@ export async function PublisherArticleSlugPage({
   }
   const { article, unavailable } = await getRouteArticle(language, slug);
   if (article) {
-    const related = await getRelatedPublishedArticles(article);
+    const {internalAuthorId: _internalAuthorId, ...publicArticle} = article;
+    const authorPresentation = getPublishedArticleAuthorPresentation(article);
+    const related = getRelatedPublishedArticles(article);
     const jsonLd = publisherArticleJsonLd(article);
     const pilot = editorialExampleCatalog(article.language, article.slug, article.content, article.cover_image,
       hasArticleVideo(article.videos) ? primaryVideoId(article.videos) : null);
@@ -199,7 +205,10 @@ export async function PublisherArticleSlugPage({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(publisherBreadcrumbJsonLd(article)) }} />
         <PublisherArticleViewCounter id={article.id} />
-        <PublisherArticleView article={pilot ? { ...article,content:pilot.content } : article} related={related} bulk={pilot?.view}
+        <PublisherArticleView article={pilot ? { ...publicArticle,content:pilot.content } : publicArticle} bulk={pilot?.view}
+          relatedSlot={<Suspense fallback={null}><DeferredRelated items={related} language={language} /></Suspense>}
+          authorCardSlot={<Suspense fallback={null}><DeferredAuthorCard presentation={authorPresentation} language={language} /></Suspense>}
+          authorAvatarSlot={<Suspense fallback={null}><DeferredAuthorAvatar presentation={authorPresentation} /></Suspense>}
           countryMap={pilot?.view.examples.length ? renderArticleCountryMap(article.language,article.slug) : undefined} />
       </>
     );
@@ -212,7 +221,7 @@ export async function PublisherArticleSlugPage({
   }
   if (unavailable) {
     unstable_noStore();
-    return <PublisherArtigosHub articles={[]} language={language} pageLocale={pageLocale} copy={getPublisherHubCopy(language)} notice={{ kind: "unavailable" }} />;
+    throw new Error("Publisher article temporarily unavailable");
   }
   const legacy = getPost(pageLocale, slug);
   if (!legacy) {
@@ -222,3 +231,7 @@ export async function PublisherArticleSlugPage({
   const related = getPostsByLocale(pageLocale).filter(item => item.slug !== slug).slice(0, 3).map(relatedCard);
   return <InsightPostPage pageLocale={pageLocale} post={legacy} related={related} />;
 }
+
+async function DeferredRelated({items,language}:{items:Promise<PublicArticleSummary[]>;language:string}) {return <PublisherArticleRelatedSection items={await items} language={language} />;}
+async function DeferredAuthorCard({presentation,language}:{presentation:ReturnType<typeof getPublishedArticleAuthorPresentation>;language:string}) {return <PublisherArticleAuthorCard presentation={await presentation} language={language} />;}
+async function DeferredAuthorAvatar({presentation}:{presentation:ReturnType<typeof getPublishedArticleAuthorPresentation>}) {return <PublisherArticleAuthorAvatar presentation={await presentation} />;}

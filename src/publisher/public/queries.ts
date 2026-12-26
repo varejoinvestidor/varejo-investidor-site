@@ -3,17 +3,20 @@ import { createPublisherServiceClient } from "../supabase/service";
 import { unstable_cache } from "next/cache";
 import { absoluteSiteUrl } from "../../config/site";
 import { getPublisherArticlePath } from "./paths";
-import { createPublisherPublicClient, publicSourceFetch } from "../supabase/public";
+import { publishedTranslationAlternates, type PublishedTranslation } from "./articleAlternates";
+import { createPublisherPublicClient, optionalPublisherSourceFetch } from "../supabase/public";
 import { resolveArticleBannersList } from "../types/banner";
 import { emptyArticleVideos, resolveArticleVideos } from "../types/video";
 import type { PublicArticleDetail, PublicArticleSummary } from "./types";
 
-import { PUBLISHER_CATALOG_TAG, PUBLISHER_CATALOG_TTL_SECONDS, classifyCatalogSnapshot, publicCatalogImage } from "./catalog-cache-policy";
+import { PUBLISHER_SITEMAP_TAG, publisherArticleTags, publisherLanguageTags, publisherTranslationTags } from "./cache-tags";
+import { PUBLISHER_CATALOG_TAG, PUBLISHER_CATALOG_TTL_SECONDS, PUBLISHER_CATALOG_RECOVERY_AFTER_SECONDS, classifyCatalogSnapshot, publicCatalogImage } from "./catalog-cache-policy";
 
 
 type ArticleRow = {
   id: string;
   language?: string;
+  translation_group_id?: string | null;
   slug: string;
   title: string;
   subtitle: string;
@@ -36,8 +39,9 @@ type ArticleRow = {
   video_primary?: string | null;
 };
 
-async function hydrateSummaries(rows: ArticleRow[], strictClient?: NonNullable<ReturnType<typeof createPublisherPublicClient>>): Promise<PublicArticleSummary[]> {
-  const supabase = strictClient ?? createPublisherPublicClient();
+async function hydrateSummaries(rows: ArticleRow[]): Promise<PublicArticleSummary[]> {
+  // Taxonomy and author labels enrich verified public rows, never determine availability.
+  const supabase = createPublisherPublicClient({ optional: true });
   if (!supabase || !rows.length) {
     return rows.map((row) => mapSummary(row, null, null));
   }
@@ -47,16 +51,14 @@ async function hydrateSummaries(rows: ArticleRow[], strictClient?: NonNullable<R
 
   const [categoryResult, authorResult] = await Promise.all([
     categoryIds.length
-      ? supabase.from("categories").select("id, slug, name_pt").in("id", categoryIds)
+      ? Promise.resolve(supabase.from("categories").select("id, slug, name_pt").in("id", categoryIds)).catch(() => ({ data: null }))
       : Promise.resolve({ data: [] as { id: string; slug: string; name_pt: string }[] }),
     authorIds.length
-      ? supabase.from("profiles").select("id, full_name").in("id", authorIds)
+      ? Promise.resolve(supabase.from("profiles").select("id, full_name").in("id", authorIds)).catch(() => ({ data: null }))
       : Promise.resolve({ data: [] as { id: string; full_name: string | null }[] }),
   ]);
 
-  if (strictClient && (
-    ("error" in categoryResult && categoryResult.error) || ("error" in authorResult && authorResult.error)
-  )) throw new Error("Publisher catalog taxonomy source unavailable");
+  // A secondary lookup error leaves only the affected label absent.
   const categoryMap = new Map((categoryResult.data ?? []).map((c) => [c.id, c]));
   const authorMap = new Map((authorResult.data ?? []).map((a) => [a.id, a.full_name]));
 
@@ -106,6 +108,7 @@ function mapDetail(row: ArticleRow, summary: PublicArticleSummary): PublicArticl
 
   return {
     ...summary,
+    translation_group_id: row.translation_group_id ?? null,
     content: (row.content as Record<string, unknown>) ?? { type: "doc", content: [] },
     references_text: row.references_text,
     sources,
@@ -119,7 +122,7 @@ const videoColumns = "youtube_horizontal, youtube_vertical, video_primary";
 // PostgREST projects the one legacy metadata key instead of transferring the entire article document.
 const listColumnsLegacy = `${commonColumns}, publisher_videos:content->publisher_videos`;
 const listColumns = `${listColumnsLegacy}, ${videoColumns}`;
-const detailColumnsLegacy = `${commonColumns}, content, references_text, sources`;
+const detailColumnsLegacy = `${commonColumns}, translation_group_id, content, references_text, sources`;
 const detailColumns = `${detailColumnsLegacy}, ${videoColumns}, banners`;
 const catalogOrder = "published_at";
 
@@ -146,11 +149,11 @@ async function fetchPublishedArticles(language: string): Promise<PublicArticleSu
     rows.push(...(data as ArticleRow[]));
     if (data.length < pageSize) break;
   }
-  return hydrateSummaries(rows, supabase);
+  return hydrateSummaries(rows);
 }
 type ArticleIndexEntry = Pick<ArticleRow, "slug" | "published_at" | "updated_at">;
 
-const readPublishedArticleIndex = unstable_cache(async (language: string): Promise<ArticleIndexEntry[]> => {
+const readPublishedArticleIndex = (language: string) => unstable_cache(async (): Promise<ArticleIndexEntry[]> => {
   const db = createPublisherPublicClient({ sourceRead: true });
   if (!db) throw new Error("Publisher index source unavailable");
   const { data, error } = await db.from("articles")
@@ -162,7 +165,7 @@ const readPublishedArticleIndex = unstable_cache(async (language: string): Promi
     .limit(500);
   if (error || !data) throw new Error("Publisher index source unavailable");
   return data;
-}, ["publisher-public-route-index-v1"], { revalidate: 900, tags: [PUBLISHER_CATALOG_TAG] });
+}, ["publisher-public-route-index-v2",language], { revalidate: 300, tags: publisherLanguageTags(language) })();
 
 export async function getPublishedArticleIndex(language: string): Promise<ArticleIndexEntry[]> {
   try {
@@ -174,7 +177,7 @@ export async function getPublishedArticleIndex(language: string): Promise<Articl
 }
 
 const searchArticleColumns = "id, slug, language, title, subtitle, excerpt, published_at, author_id, category_id";
-const readPublisherArticleSearch = unstable_cache(async (language: string, complete: boolean) => {
+const readPublisherArticleSearch = (language: string, complete: boolean) => unstable_cache(async () => {
   const db = createPublisherPublicClient({ sourceRead: true });
   if (!db) throw new Error("Publisher search source unavailable");
   const pageSize = 400;
@@ -192,11 +195,11 @@ const readPublisherArticleSearch = unstable_cache(async (language: string, compl
     articleRows.push(...(data as ArticleRow[]));
     if (!complete || data.length < pageSize) break;
   }
-  const rows = await hydrateSummaries(articleRows, db);
+  const rows = await hydrateSummaries(articleRows);
   return rows.map(({ id, slug, language, title, subtitle, excerpt, category_name, author_name }) => ({
     id, slug, language, title, subtitle, excerpt, category_name, author_name,
   }));
-}, ["publisher-public-search-index-v2"], { revalidate: 600, tags: [PUBLISHER_CATALOG_TAG] });
+}, ["publisher-public-search-index-v3",language,String(complete)], { revalidate: 300, tags: publisherLanguageTags(language) })();
 
 export async function getPublisherArticleSearchIndex(language: string, complete = false, strict = false) {
   try {
@@ -221,19 +224,19 @@ async function refreshCatalog(language: string) {
     })),
   };
 }
-const catalogCacheOptions = { revalidate: PUBLISHER_CATALOG_TTL_SECONDS, tags: [PUBLISHER_CATALOG_TAG] };
-const getCachedCatalog = unstable_cache(refreshCatalog, ["publisher-catalog-v5-full-language"], catalogCacheOptions);
+const catalogCacheOptions = (language: string) => ({ revalidate: PUBLISHER_CATALOG_TTL_SECONDS, tags: publisherLanguageTags(language) });
+const getCachedCatalog = (language: string) => unstable_cache(() => refreshCatalog(language), ["publisher-catalog-v6-full-language",language], catalogCacheOptions(language))();
 // A long-stalled SWR cache can persist at a regional edge. The emergency key
 // shares a bounded, independently cached source read across requests, only
-// after three refresh intervals without a fresh verification.
-const readRecoveryCatalog = unstable_cache(async (language: string) => {
+// after two refresh intervals without a fresh verification.
+const readRecoveryCatalog = (language: string) => unstable_cache(async () => {
   try {
     return await refreshCatalog(language);
   } catch {
     console.warn("[publisher-catalog] Recovery source unavailable", language);
     return null; // Cache this failed recovery for the interval, without a freshness timestamp.
   }
-}, ["publisher-catalog-recovery-v1"], catalogCacheOptions);
+}, ["publisher-catalog-recovery-v2",language], catalogCacheOptions(language))();
 
 type PublicCatalogResult =
   | { status: "current" | "snapshot"; capturedAt: string; articles: PublicArticleSummary[] }
@@ -242,7 +245,7 @@ type PublicCatalogResult =
 export async function getPublicArticleCatalog(language: string): Promise<PublicCatalogResult> {
   try {
     let snapshot = await getCachedCatalog(language);
-    if (Date.now() - Date.parse(snapshot.capturedAt) >= PUBLISHER_CATALOG_TTL_SECONDS * 3 * 1000) {
+    if (Date.now() - Date.parse(snapshot.capturedAt) >= PUBLISHER_CATALOG_RECOVERY_AFTER_SECONDS * 1000) {
       try {
         const recovered = await readRecoveryCatalog(language);
         if (recovered && Date.parse(recovered.capturedAt) > Date.parse(snapshot.capturedAt)) snapshot = recovered;
@@ -263,7 +266,8 @@ export async function getPublicArticleCatalog(language: string): Promise<PublicC
   return { status: "unavailable", capturedAt: null, articles: [] };
 }
 
-export async function getPublishedArticleBySlug(slug: string, language = "pt", strict = false): Promise<PublicArticleDetail | null> {
+type VerifiedArticle = PublicArticleDetail & { internalAuthorId: string | null };
+export async function getPublishedArticleBySlug(slug: string, language = "pt", strict = false): Promise<VerifiedArticle | null> {
   const supabase = createPublisherPublicClient(strict ? { sourceRead: true } : undefined);
   if (!supabase) {
     if (strict) throw new Error("Publisher article source unavailable");
@@ -296,53 +300,47 @@ export async function getPublishedArticleBySlug(slug: string, language = "pt", s
   if (!result.data) return null;
 
   const row = result.data as unknown as ArticleRow;
-  const [summary] = await hydrateSummaries([row], strict ? client : undefined);
-  const detail = mapDetail(row, summary);
-  // This lookup runs only after the anonymous client has verified the published article.
-  if (!row.author_id || !row.published_at || row.published_at > now) return detail;
-  try {
-    const service = createPublisherServiceClient({ fetch: publicSourceFetch });
-    if (!service) return detail;
-    const { data: author } = await service.from("profiles")
-      .select("avatar_url, full_name").eq("id", row.author_id).maybeSingle();
-    const avatar = author?.avatar_url ? new URL(author.avatar_url) : null;
-    const prefix = `/storage/v1/object/public/publisher-media/author-portraits/${row.author_id}/`;
-    const base = service.storage.from("publisher-media").getPublicUrl("author-portraits").data.publicUrl;
-    if (
-      avatar && avatar.origin === new URL(base).origin && avatar.pathname.startsWith(prefix)
-      && /^[a-f0-9-]{36}\.webp$/.test(avatar.pathname.slice(prefix.length))
-      && !avatar.search && !avatar.hash && !avatar.username && !avatar.password
-    ) {
-      // Request the single editorial setting matching this published author ID and locale.
-      const { data: setting } = await service.from("site_settings").select("value")
-        .eq("key", `publisher_author_card:${row.author_id}:${detail.language}`).maybeSingle();
-      const value = setting?.value;
-      const safeName = typeof value?.name === "string" ? value.name.trim().slice(0, 100) : "";
-      const description = typeof value?.description === "string" ? value.description.trim().slice(0, 420) : "";
-      const name = safeName || author?.full_name?.trim().slice(0, 100);
-      return {
-        ...detail,
-        author_avatar_url: avatar.href,
-        ...(name ? { author_card: { name, ...(description ? { description } : {}) } } : {}),
-      };
-    }
-  } catch {
-    // A missing or unavailable portrait must not prevent the article from opening.
-  }
-  return detail;
+  const [summary] = await hydrateSummaries([row]);
+  return { ...mapDetail(row, summary), internalAuthorId: row.author_id };
+}
+
+// Called with an already verified published row; the service query exposes only a validated portrait/name.
+const readAuthorPresentation = (authorId: string, language: string) => unstable_cache(async (): Promise<Pick<PublicArticleDetail,"author_card"|"author_avatar_url">> => {
+  const service = createPublisherServiceClient({ fetch: optionalPublisherSourceFetch });
+  if (!service) return {};
+  const [profileResult,settingsResult] = await Promise.all([
+    service.from("profiles").select("avatar_url, full_name").eq("id", authorId).maybeSingle(),
+    service.from("site_settings").select("value").eq("key", `publisher_author_card:${authorId}:${language}`).maybeSingle(),
+  ]);
+  if (profileResult.error) throw Error("Publisher author unavailable");
+  const author = profileResult.data;
+  const avatar = author?.avatar_url ? new URL(author.avatar_url) : null;
+  const prefix = `/storage/v1/object/public/publisher-media/author-portraits/${authorId}/`;
+  const base = service.storage.from("publisher-media").getPublicUrl("author-portraits").data.publicUrl;
+  if (!avatar || avatar.origin !== new URL(base).origin || !avatar.pathname.startsWith(prefix) ||
+      !/^[a-f0-9-]{36}\.webp$/.test(avatar.pathname.slice(prefix.length)) || avatar.search || avatar.hash || avatar.username || avatar.password) return {};
+  const value = settingsResult.data?.value;
+  const safeName = typeof value?.name === "string" ? value.name.trim().slice(0,100) : "";
+  const description = typeof value?.description === "string" ? value.description.trim().slice(0,420) : "";
+  const name = safeName || author?.full_name?.trim().slice(0,100);
+  return { author_avatar_url: avatar.href, ...(name ? {author_card:{name,...(description ? {description}: {})}} : {}) };
+},["publisher-public-author-presentation-v1",authorId,language],{revalidate:300,tags:[PUBLISHER_CATALOG_TAG]})();
+export async function getPublishedArticleAuthorPresentation(article: VerifiedArticle) {
+  if (!article.internalAuthorId || !article.published_at || Date.parse(article.published_at)>Date.now()) return {};
+  try { return await readAuthorPresentation(article.internalAuthorId,article.language); } catch { return {}; }
 }
 
 class PublishedArticleNotFound extends Error {}
 
 /** Cache verified public rows, not origin failures or arbitrary missing paths. */
-const readCachedPublishedArticle = unstable_cache(async (slug: string, language: string) => {
+const readCachedPublishedArticle = (slug: string, language: string) => unstable_cache(async () => {
   const article = await getPublishedArticleBySlug(slug, language, true);
   if (!article) throw new PublishedArticleNotFound();
   return article;
-}, ["publisher-public-article-detail-v2-reading-time"], {
+}, ["publisher-public-article-detail-v4-translations",language,slug], {
   revalidate: PUBLISHER_CATALOG_TTL_SECONDS,
-  tags: [PUBLISHER_CATALOG_TAG],
-});
+  tags: publisherArticleTags(language,slug),
+})();
 
 export async function getCachedPublishedArticle(slug: string, language: string) {
   try {
@@ -353,8 +351,33 @@ export async function getCachedPublishedArticle(slug: string, language: string) 
   }
 }
 
-const readRelatedPool = unstable_cache(async (language: string, category: string | null, count: number) => {
-  const supabase = createPublisherPublicClient({ sourceRead: true });
+// Shared across all translated article routes, not a 24-language fan-out per request.
+const readPublishedTranslationGroup = (group: string) => unstable_cache(async (): Promise<PublishedTranslation[]> => {
+  const db = createPublisherPublicClient({ optional: true });
+  if (!db) throw new Error("Publisher translation source unavailable");
+  const { data, error } = await db.from("articles")
+    .select("language, slug, published_at, status")
+    .eq("translation_group_id", group)
+    .eq("status", "published")
+    .lte("published_at", new Date().toISOString())
+    .limit(25);
+  if (error || !data || data.length > 24) throw new Error("Publisher translation group unavailable");
+  return data;
+}, ["publisher-public-translation-group-v2",group], {revalidate:300,tags:publisherTranslationTags(group)})();
+
+export async function getPublishedArticleAlternates(article: PublicArticleDetail) {
+  const group = article.translation_group_id;
+  if (!group || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(group)) return undefined;
+  try {
+    return publishedTranslationAlternates(await readPublishedTranslationGroup(group), article);
+  } catch {
+    // The canonical URL remains available; never advertise unverified siblings.
+    return undefined;
+  }
+}
+
+const readRelatedPool = (language: string, category: string | null, count: number) => unstable_cache(async () => {
+  const supabase = createPublisherPublicClient({ optional: true });
   if (!supabase) throw new Error("Publisher related source unavailable");
   function read(columns: string) {
     let query = supabase!.from("articles").select(columns)
@@ -370,11 +393,11 @@ const readRelatedPool = unstable_cache(async (language: string, category: string
   let { data, error } = await read(listColumns);
   if (error && /youtube_|video_primary|column/i.test(error.message)) ({ data, error } = await read(listColumnsLegacy));
   if (error || !data) throw new Error("Publisher related source unavailable");
-  return hydrateSummaries(data as unknown as ArticleRow[], supabase);
-}, ["publisher-public-related-by-category-v3-reading-time"], {
+  return hydrateSummaries(data as unknown as ArticleRow[]);
+}, ["publisher-public-related-by-category-v4",language,category??"",String(count)], {
   revalidate: PUBLISHER_CATALOG_TTL_SECONDS,
-  tags: [PUBLISHER_CATALOG_TAG],
-});
+  tags: publisherLanguageTags(language),
+})();
 
 export async function getRelatedPublishedArticles(article: PublicArticleDetail, limit = 3): Promise<PublicArticleSummary[]> {
   try {
@@ -411,7 +434,7 @@ const readPublishedSitemapRows = unstable_cache(async () => {
     if (data.length < pageSize) break;
   }
   return rows;
-}, ["publisher-public-sitemap-index-v3"], { revalidate: 900, tags: [PUBLISHER_CATALOG_TAG] });
+}, ["publisher-public-sitemap-index-v4"], { revalidate: 300, tags: [PUBLISHER_CATALOG_TAG,PUBLISHER_SITEMAP_TAG] });
 
 export async function getPublisherSitemapEntries(): Promise<{ url: string; lastModified?: Date }[]> {
   const { SUPPORTED_LOCALES } = await import("../../i18n/locales");

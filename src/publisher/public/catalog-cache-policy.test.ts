@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { classifyCatalogSnapshot, publicCatalogImage } from "./catalog-cache-policy";
+import { catalogCdnFreshSeconds, PUBLISHER_CATALOG_RECOVERY_AFTER_SECONDS, classifyCatalogSnapshot, publicCatalogImage } from "./catalog-cache-policy";
 
 const site = "https://www.varejoinvestidor.com";
 const storage = "https://project.supabase.co";
@@ -35,4 +35,15 @@ test("snapshot age distinguishes current, stale and expired without inventing fr
   assert.equal(classifyCatalogSnapshot(capturedAt, capturedMs + 86_399_999), "snapshot");
   assert.equal(classifyCatalogSnapshot(capturedAt, capturedMs + 86_400_000), "unavailable");
   assert.equal(classifyCatalogSnapshot("invalid", capturedMs), "unavailable");
+});
+
+test("a verified response cannot remain fresh past its remaining age", () => {
+  const at = "2026-12-26T21:57:05.453Z";
+  const base = Date.parse(at);
+  assert.equal(catalogCdnFreshSeconds(at,base),60);
+  assert.equal(catalogCdnFreshSeconds(at,base+280000),20);
+  assert.equal(catalogCdnFreshSeconds(at,base+300000),0);
+  assert.equal(catalogCdnFreshSeconds(at,base+600000),0);
+  assert.equal(catalogCdnFreshSeconds(null,base),0);
+  assert.equal(PUBLISHER_CATALOG_RECOVERY_AFTER_SECONDS,600);
 });

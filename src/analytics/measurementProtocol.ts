@@ -91,9 +91,22 @@ const aliases = new Map([
 ]);
 const privateSegments = new Set("admin afiliado api auth account conta login signin sign-in members membro membros checkout private painel area-de-membros painel-do-aluno privacidade".split(" "));
 export function measurementPath(path: string): string | null {
-  if (!path.startsWith("/") || path.includes("//") || path.length > 500 || /[%\\?#\u0000-\u0020]/.test(path)) return null;
-  const parts = path.slice(1).toLowerCase().split("/").filter(Boolean);
-  if (parts[0] === "fil" || MEASUREMENT_LOCALES.has(parts[0])) parts.shift();
+  if (!path.startsWith("/") || path.includes("//") || path.length > 3000 || /[\\?#\u0000-\u0020]/.test(path)) return null;
+  const parts = path.slice(1).split("/").filter(Boolean);
+  const firstPart=parts[0]?.toLowerCase();
+  if (firstPart === "fil" || MEASUREMENT_LOCALES.has(firstPart)) parts.shift();
+  // Next can deliver a percent-encoded non-Latin article slug. Only admit exactly one valid
+  // article slug, never pass it (or any arbitrary URL) to analytics; return the fixed group.
+  if (path.includes("%")) {
+    if (parts.length!==2 || parts[0]!=="artigos") return null;
+    try {
+      const slug=decodeURIComponent(parts[1]).normalize("NFC");
+      if (!/^[\p{L}\p{N}][\p{L}\p{M}\p{N}_-]{0,239}$/u.test(slug) || privateSegments.has(slug.toLowerCase())) return null;
+      return "/artigos";
+    } catch { return null; }
+  }
+  if(path.length>500)return null;
+  for(let i=0;i<parts.length;i++)parts[i]=parts[i].toLowerCase();
   if (parts.length === 1 && parts[0] === "private") return "/private";
   if (parts.some(p => privateSegments.has(p))) return null;
   const first = parts[0] ?? "";
