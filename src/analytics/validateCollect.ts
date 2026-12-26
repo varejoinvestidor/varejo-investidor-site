@@ -1,6 +1,6 @@
 import type { AnalyticsCollectPayload, AnalyticsEventKind } from "./types";
 
-const BLOCKED_PATH_PREFIXES = ["/admin", "/api/", "/_next", "/auth/"];
+const BLOCKED_PATH_PREFIXES = ["/admin", "/afiliado", "/api/", "/_next", "/auth/"];
 
 export function normalizeAnalyticsPath(path: string): string | null {
   if (!path || typeof path !== "string") return null;

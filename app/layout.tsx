@@ -44,6 +44,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const locale = getRequestLocale();
+  const path=headers().get("x-varejo-pathname") ?? "";
+  const affiliatePrivate=path === "/afiliado" || path.startsWith("/afiliado/");
 
   return (
     <html lang={localeToHtmlLang(locale)} dir={isRtlLocale(locale) ? "rtl" : "ltr"} suppressHydrationWarning>
@@ -54,9 +56,9 @@ export default function RootLayout({
       <body>
         <SiteThemeBoot />
         <SiteJsonLd />
-        <ViSiteAnalytics />
+        {!affiliatePrivate && <ViSiteAnalytics />}
         <RequestLocaleProvider locale={locale}><SiteSearchProvider locale={locale}>{children}</SiteSearchProvider></RequestLocaleProvider>
-        <AnalyticsPreferencePanel locale={locale} />
+        {!affiliatePrivate && <AnalyticsPreferencePanel locale={locale} />}
       </body>
     </html>
   );

@@ -1,0 +1,118 @@
+/*
+ * Isolated PostgreSQL/WASM test; no external calls or real data.
+ * Supply PGLITE_MODULE as path to installed package entry (or install @electric-sql/pglite in a temporary environment).
+ */
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+const {PGlite}=await import(process.env.PGLITE_MODULE?pathToFileURL(process.env.PGLITE_MODULE).href:'@electric-sql/pglite');
+const db=new PGlite();
+const ids={admin:'10000000-0000-4000-8000-000000000001',a:'20000000-0000-4000-8000-000000000002',b:'30000000-0000-4000-8000-000000000003',unverified:'40000000-0000-4000-8000-000000000004',outsider:'50000000-0000-4000-8000-000000000005',editor:'60000000-0000-4000-8000-000000000006'};
+await db.exec(`create role anon; create role authenticated; create role service_role bypassrls;
+create schema auth; grant usage on schema auth to anon,authenticated,service_role;
+create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz,raw_user_meta_data jsonb default '{}'::jsonb);
+create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
+create table public.profiles(id uuid primary key,email text,role text);
+create function auth.role() returns text language sql stable as $$select current_setting('request.jwt.claim.role',true)$$;
+create function public.is_publisher_admin() returns boolean language sql stable security definer set search_path='' as $$select exists(select 1 from public.profiles where id=auth.uid() and role='admin')$$;
+grant select,update on public.profiles to authenticated; grant select,update on public.profiles to service_role;
+`);
+for(const [k,id] of Object.entries(ids))await db.query('insert into auth.users(id,email,email_confirmed_at) values($1,$2,$3)',[id,k+'@example.invalid',k==='unverified'?null:new Date().toISOString()]);
+await db.query("insert into profiles values($1,'admin@example.invalid','admin'),($2,'editor@example.invalid','editor')",[ids.admin,ids.editor]);
+let passed=0;
+const portalSql=await fs.readFile('supabase/migrations/20261226130000_affiliate_portal.sql','utf8');
+await db.exec(`create function public.handle_new_user() returns trigger language plpgsql security definer set search_path='' as $$
+begin insert into public.profiles values(new.id,new.email,coalesce(new.raw_user_meta_data->>'role','author'));return new;end;$$;
+create trigger on_auth_user_created after insert on auth.users for each row execute function public.handle_new_user();`);
+
+async function role(r,id=''){await db.exec('reset role');await db.query("select set_config('request.jwt.claim.sub',$1,false), set_config('request.jwt.claim.role',$2,false)",[id,r]);await db.exec('set role '+r);}
+async function scalar(sql,values=[]){let r=await db.query(sql,values);return Object.values(r.rows[0])[0];}
+async function check(name,f){await f();passed++;console.log('PASS',name);}
+async function deny(sql,values=[]){await assert.rejects(()=>db.query(sql,values));}
+await check('legacy auth provisioning blocks portal migration',()=>assert.rejects(db.exec(portalSql),/Legacy Auth provisioning/));
+await db.exec(await fs.readFile('supabase/migrations/20261207180000_publisher_profile_provisioning.sql','utf8'));
+await check('existing staff profiles preserved',async()=>assert.equal(await scalar('select count(*)::int from public.profiles'),2));
+await check('new auth identity with admin in user metadata does not receive staff access',async()=>{const x='70000000-0000-4000-8000-000000000007';await db.query("insert into auth.users(id,email,email_confirmed_at,raw_user_meta_data) values($1,'security-fixture@example.invalid',now(),$2::jsonb)",[x,JSON.stringify({role:"admin"})]);assert.equal(await scalar('select count(*)::int from public.profiles where id=$1',[x]),0);});
+await role('authenticated',ids.editor);
+await check('staff role self-escalation blocked',()=>deny("update public.profiles set role='admin' where id=$1",[ids.editor]));
+await role('service_role');
+await check('service role may preserve authorized staff role',async()=>{await db.query("update public.profiles set role='reviewer' where id=$1",[ids.editor]);await db.query("update public.profiles set role='editor' where id=$1",[ids.editor]);});
+await db.exec('reset role');await db.exec(portalSql);
+await role('anon');
+await check('anon cannot read raw accounts' ,()=>deny('select * from affiliate_portal_accounts'));
+await check('anon cannot claim',()=>deny('select affiliate_portal_claim()'));
+await role('service_role');
+await check('editor cannot register as direction',()=>deny("select affiliate_portal_register($1,'a@example.invalid','A Pessoa','Brasil','pt-BR')",[ids.editor]));
+const a=await scalar("select affiliate_portal_register($1,'a@example.invalid','A Pessoa','Brasil','pt-BR')",[ids.admin]);
+const b=await scalar("select affiliate_portal_register($1,'b@example.invalid','B Pessoa','Brasil','pt-BR')",[ids.admin]);
+const u=await scalar("select affiliate_portal_register($1,'unverified@example.invalid','U Pessoa','Brasil','pt-BR')",[ids.admin]);
+await check('duplicate email refused',()=>deny("select affiliate_portal_register($1,'A@example.invalid','Repetido','Brasil','pt-BR')",[ids.admin]));
+await check('staff email rejected',()=>deny("select affiliate_portal_register($1,'editor@example.invalid','Editor','Brasil','pt-BR')",[ids.admin]));
+await role('authenticated',ids.a);
+await check('pending user cannot claim',async()=>assert.equal(await scalar('select affiliate_portal_claim()'),false));
+await check('pending workspace is null',async()=>assert.equal(await scalar('select affiliate_portal_my_workspace()'),null));
+await check('authenticated raw table denied',()=>deny('select * from affiliate_portal_accounts'));
+await check('self approval denied',()=>deny("select affiliate_portal_transition($1,$2,'pending','approve')",[ids.a,a]));
+await role('service_role');
+await check('direction approves A',async()=>assert.equal(await scalar("select affiliate_portal_transition($1,$2,'pending','approve')",[ids.admin,a]),true));
+await check('CAS prevents repeated approval',async()=>assert.equal(await scalar("select affiliate_portal_transition($1,$2,'pending','approve')",[ids.admin,a]),false));
+assert.equal(await scalar("select affiliate_portal_transition($1,$2,'pending','approve')",[ids.admin,b]),true);
+assert.equal(await scalar("select affiliate_portal_transition($1,$2,'pending','approve')",[ids.admin,u]),true);
+await role('authenticated',ids.unverified);
+await check('unverified identity cannot claim',async()=>assert.equal(await scalar('select affiliate_portal_claim()'),false));
+await role('authenticated',ids.outsider);
+await check('unregistered verified identity blocked',async()=>assert.equal(await scalar('select affiliate_portal_claim()'),false));
+await role('authenticated',ids.a);
+await check('verified approved identity claims own record',async()=>assert.equal(await scalar('select affiliate_portal_claim()'),true));
+await check('workspace only minimal own fields and kit not released',async()=>{let w=await scalar('select affiliate_portal_my_workspace()');assert.equal(w.name,'A Pessoa');assert.equal(w.kit_released,false);assert.deepEqual(Object.keys(w).sort(),['country','kit_released','locale','name','steps']);});
+await check('own first step submitted',async()=>assert.equal(await scalar("select affiliate_portal_submit_step('s01')"),true));
+await check('duplicate step refused',async()=>assert.equal(await scalar("select affiliate_portal_submit_step('s01')"),false));
+await check('dependent step blocked',async()=>assert.equal(await scalar("select affiliate_portal_submit_step('s02')"),false));
+await check('raw progress cannot be forged',()=>deny("update affiliate_portal_progress set verified_at=now()"));
+await check('review RPC inaccessible to affiliate',()=>deny("select affiliate_portal_review_step($1,$2,'s01',true)",[ids.a,a]));
+await check('ticket can be opened by approved account',async()=>assert.equal(await scalar("select affiliate_portal_ticket('integracao','Teste sem dados pessoais')"),true));
+await check('external link injection denied',async()=>{for(const url of ['https://evil.invalid/abc','https://x.com/alice?token=abc','https://x.com@evil.invalid/abc','javascript:alert(1)'])assert.equal(await scalar("select affiliate_portal_save_network('x',$1)",[url]),false);});
+await check('official public profile stored',async()=>assert.equal(await scalar("select affiliate_portal_save_network('x','https://x.com/conta_teste')"),true));
+await role('authenticated',ids.b);
+await check('approved B independently claims',async()=>assert.equal(await scalar('select affiliate_portal_claim()'),true));
+await check('B does not see A data or progress',async()=>{const w=await scalar('select affiliate_portal_my_workspace()');assert.equal(w.name,'B Pessoa');assert.equal(w.steps.length,0);assert.deepEqual(await scalar('select affiliate_portal_my_tickets()'),[]);assert.deepEqual(await scalar('select affiliate_portal_my_networks()'),[]);});
+await role('service_role');
+await check('direction verifies submitted step',async()=>assert.equal(await scalar("select affiliate_portal_review_step($1,$2,'s01',true)",[ids.admin,a]),true));
+await check('direction separate kit release',async()=>assert.equal(await scalar("select affiliate_portal_transition($1,$2,'approved','release_kit')",[ids.admin,a]),true));
+await role('authenticated',ids.a);
+await check('verified step unlocks next and kit',async()=>{let w=await scalar('select affiliate_portal_my_workspace()');assert.equal(w.kit_released,true);assert.ok(w.steps[0].verified_at);assert.equal(await scalar("select affiliate_portal_submit_step('s02')"),true);});
+await role('service_role');
+await check('direction suspends and revokes kit',async()=>assert.equal(await scalar("select affiliate_portal_transition($1,$2,'approved','suspend')",[ids.admin,a]),true));
+await role('authenticated',ids.a);
+await check('suspension immediately denies session reads and writes',async()=>{assert.equal(await scalar('select affiliate_portal_my_workspace()'),null);assert.equal(await scalar('select affiliate_portal_my_tickets()'),null);assert.equal(await scalar('select affiliate_portal_my_networks()'),null);assert.equal(await scalar("select affiliate_portal_submit_step('s03')"),false);assert.equal(await scalar("select affiliate_portal_ticket('outro','Teste de bloqueio')"),false);});
+await role('authenticated',ids.b);
+await check('suspension A does not affect B',async()=>assert.equal((await scalar('select affiliate_portal_my_workspace()')).name,'B Pessoa'));
+await role('service_role');
+assert.equal(await scalar("select affiliate_portal_transition($1,$2,'suspended','approve')",[ids.admin,a]),true);
+await role('authenticated',ids.a);
+await check('reactivation never silently releases kit',async()=>assert.equal((await scalar('select affiliate_portal_my_workspace()')).kit_released,false));
+await db.exec('reset role');await db.query("update auth.users set email='changed@example.invalid' where id=$1",[ids.a]);await role('authenticated',ids.a);
+await check('changed verified email cannot access bound record',async()=>assert.equal(await scalar('select affiliate_portal_my_workspace()'),null));
+await role('authenticated',ids.admin);
+await check('Publisher staff cannot claim member identity',async()=>assert.equal(await scalar('select affiliate_portal_claim()'),false));
+await db.exec(`reset role; create schema storage; grant usage on schema storage to anon,authenticated,service_role;
+create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);
+create table storage.objects(bucket_id text,name text);
+alter table storage.objects enable row level security;
+grant select,insert,update,delete on storage.objects to anon,authenticated,service_role;
+create policy overly_broad_legacy on storage.objects for all to anon,authenticated using (true) with check (true);
+`);
+await db.exec(await fs.readFile('supabase/migrations/20261226130100_affiliate_private_materials.sql','utf8'));
+await check('material bucket explicitly private',async()=>assert.equal(await scalar("select public from storage.buckets where id='partners-private'"),false));
+await role('service_role');
+await db.exec("insert into storage.objects values('partners-private','release/v1/implantacao.pdf'),('other','public.png')");
+await role('anon');
+await check('anonymous storage listing cannot reveal private files',async()=>assert.equal(await scalar("select count(*)::int from storage.objects where bucket_id='partners-private'"),0));
+await role('authenticated',ids.b);
+await check('authenticated raw storage read blocked even with legacy broad policy',async()=>assert.equal(await scalar("select count(*)::int from storage.objects where bucket_id='partners-private'"),0));
+await check('authenticated cannot add private file',()=>deny("insert into storage.objects values('partners-private','forged.pdf')"));
+await check('existing other buckets unaffected',async()=>assert.equal(await scalar("select count(*)::int from storage.objects where bucket_id='other'"),1));
+await role('service_role');
+await check('authorized backend can read material metadata',async()=>assert.equal(await scalar("select count(*)::int from storage.objects where bucket_id='partners-private'"),1));
+await db.close();
+console.log(`${passed}/${passed} isolated SQL security tests passed; no production, no real accounts.`);

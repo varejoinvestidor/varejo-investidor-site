@@ -1,0 +1,25 @@
+/** Public prices in the official Elite offer, checked on 26/12/2026.
+ * BRL references are dated 19/12 and subject to checkout; no future price guarantee.
+ * These simulations are educational commercial calculations, not reconciled revenue.
+ */
+export const ELITE_PLANS = [
+ {label:"Mensal",months:1,usdCents:3000,brlCents:16400},
+ {label:"Trimestral",months:3,usdCents:8000,brlCents:43700},
+ {label:"Semestral",months:6,usdCents:14500,brlCents:80500},
+ {label:"Anual",months:12,usdCents:24000,brlCents:133500},
+] as const;
+export const AFFILIATE_RATE_BPS=4000;
+export const money=(cents:number,currency:"USD"|"BRL")=>new Intl.NumberFormat("pt-BR",{style:"currency",currency}).format(cents/100);
+export function illustrativeCommission(cents:number,transactions:number){
+ if(!Number.isSafeInteger(cents)||cents<0||!Number.isSafeInteger(transactions)||transactions<0)throw new Error("Invalid scenario");
+ return Math.round(cents*AFFILIATE_RATE_BPS/10000)*transactions;
+}
+export function cohortYear(months:number,newPerMonth=10,renewals=[8,6,4]){
+ if(!Number.isSafeInteger(months)||months<1||!Number.isSafeInteger(newPerMonth)||newPerMonth<0||renewals.some((n,i)=>!Number.isSafeInteger(n)||n<0||n>(i===0?newPerMonth:renewals[i-1])))throw new Error("Invalid cohort");
+ let first=0,renewed=0;
+ for(let cohort=0;cohort<12;cohort++){
+  first+=newPerMonth;
+  renewals.forEach((n,i)=>{if(cohort+months*(i+1)<12)renewed+=n;});
+ }
+ return {first,renewed,total:first+renewed};
+}

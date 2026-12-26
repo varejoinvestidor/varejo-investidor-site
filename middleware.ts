@@ -8,6 +8,7 @@ import { refreshPublisherSession } from "./src/publisher/supabase/middleware";
 function canonicalPublicRedirect(pathname: string) {
   if (
     pathname.startsWith("/admin") ||
+    pathname.startsWith("/afiliado") ||
     pathname.startsWith("/api") ||
     pathname.startsWith("/auth") ||
     pathname.startsWith("/banners-preview") ||
@@ -64,7 +65,7 @@ function isAdminPath(pathname: string) {
 }
 
 function isPublisherPath(pathname: string) {
-  return isAdminPath(pathname) || pathname.startsWith("/auth/");
+  return isAdminPath(pathname) || pathname === "/afiliado" || pathname.startsWith("/afiliado/") || pathname.startsWith("/auth/");
 }
 
 function getLocaleFromRequest(request: NextRequest) {
@@ -72,7 +73,7 @@ function getLocaleFromRequest(request: NextRequest) {
   const [firstSegment, secondSegment] = pathname.split("/").filter(Boolean);
   const urlLocale = normalizeUrlLocaleSegment(firstSegment);
   // Admin is written in Brazilian Portuguese, even under a localized alias.
-  if (isAdminPath(pathname) || (urlLocale && secondSegment === "admin")) return "pt";
+  if (isAdminPath(pathname) || pathname === "/afiliado" || pathname.startsWith("/afiliado/") || (urlLocale && secondSegment === "admin")) return "pt";
   if (urlLocale) return urlLocale;
   if (!firstSegment) return "pt";
   const reportLocale = getEliteReportLocale(request.nextUrl.pathname);

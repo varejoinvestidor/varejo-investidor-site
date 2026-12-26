@@ -1,3 +1,7 @@
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import Link from "next/link";
+import { ADMIN_PREVIEW_COOKIE } from "../../../../src/publisher/admin/access";
 import { countRows, pending } from "../../../../src/partnership/db";
 import { createPublisherServiceClient } from "../../../../src/publisher/supabase/service";
 
@@ -6,6 +10,7 @@ export default async function PartnershipOverviewPage({
 }: {
   searchParams?: { status?: string; language?: string; country?: string };
 }) {
+  if(cookies().get(ADMIN_PREVIEW_COOKIE)?.value==="afiliado") redirect("/admin/partnership/minha-operacao");
   const partners = await countRows("partnership_partners");
   const schemaMissing = partners.error?.includes("partnership_partners") || partners.error?.includes("schema cache");
   const db = createPublisherServiceClient();
@@ -71,6 +76,7 @@ export default async function PartnershipOverviewPage({
   return (
     <div className="space-y-6">
       <h2 className="font-serif text-3xl text-paper">Overview</h2>
+      <div className="flex flex-wrap gap-3"><Link href="/admin/partnership/implantacao" className="rounded border border-line/30 px-3 py-2 text-sm">Cadastro, aprovação e implantação</Link><Link href="/admin/partnership/minha-operacao" className="rounded border border-line/30 px-3 py-2 text-sm">Prévia do afiliado</Link></div>
       {schemaMissing ? (
         <p className="rounded border border-gold/30 bg-gold/10 px-4 py-3 text-sm text-paper/80">
           As tabelas do Partnership ainda não foram aplicadas no Supabase. Os indicadores permanecem sem números inventados.
