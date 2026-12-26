@@ -793,7 +793,7 @@ export default function ServicesPage() {
                 <a href="#contato" className="mt-4 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">{t.support.button}</a>
               </div>
             ) : (
-              <ElitePaymentCards isPt={isPt} primaryCheckoutUrl={locale === "en" ? ELITE_LASTLINK_EN_URL : undefined} />
+              <ElitePaymentCards isPt={isPt} locale={locale} primaryCheckoutUrl={locale === "en" ? ELITE_LASTLINK_EN_URL : undefined} />
             )}
           </div>
         </div>

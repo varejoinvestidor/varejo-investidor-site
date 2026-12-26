@@ -34,3 +34,17 @@ export function parseAffiliateCsv(input:string):AffiliateImportRow[]{
  });
 }
 export function affiliateCsvStats(rows:(AffiliateImportRow|AffiliateSnapshotRow)[]){return {records:rows.length,distinctEmails:new Set(rows.map(x=>"email" in x?x.email:x.affiliate_ref)).size,active:rows.filter(x=>x.status==="Ativo").length,pending:rows.filter(x=>x.status==="Pendente").length,inactive:rows.filter(x=>x.status==="Inativo").length,sales:rows.reduce((n,x)=>n+x.sales_count,0)};}
+
+/** Only one validated provider export at a time. Rows are cumulative, never period sales. */
+export function rankAffiliateSnapshot(rows:AffiliateSnapshotRow[]){
+ const groups=new Map<string,{sales:number;commission:number;products:{product:string;sales:number;commission:number}[]}>();
+ for(const r of rows){
+  const g=groups.get(r.affiliate_ref)??{sales:0,commission:0,products:[]};
+  if(g.products.some(p=>p.product===r.product))throw new Error("Vínculo repetido na fotografia.");
+  g.sales+=r.sales_count;g.commission+=r.total_commission_cents;
+  if(!Number.isSafeInteger(g.sales)||!Number.isSafeInteger(g.commission))throw new Error("Total da fotografia inválido.");
+  g.products.push({product:r.product,sales:r.sales_count,commission:r.total_commission_cents});
+  groups.set(r.affiliate_ref,g);
+ }
+ return [...groups].sort((a,b)=>b[1].sales-a[1].sales||b[1].commission-a[1].commission).map(([ref,g])=>({ref:ref.slice(0,12),...g,products:g.products.sort((a,b)=>b.sales-a.sales)}));
+}

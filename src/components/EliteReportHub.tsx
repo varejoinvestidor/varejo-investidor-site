@@ -1,5 +1,6 @@
 "use client";
 
+import {attributedCheckoutUrl} from "../partnership/finance/attribution";
 import { commercialAuditLabels } from "../data/commercialAuditLabels";
 
 import { VarejoTimeline } from "./VarejoTimeline";
@@ -622,7 +623,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
   const copy = copyByLocale[locale] ?? copyByLocale.en;
   const historyCopy = useMemo(() => archiveCopyFor(locale), [locale]);
   const archiveList = archiveListCopyFor(locale);
-  const ctaHref = locale === "pt" ? ELITE_LASTLINK_URL : ELITE_STRIPE_LINKS[3];
+  const ctaHref = attributedCheckoutUrl(locale === "pt" ? ELITE_LASTLINK_URL : ELITE_STRIPE_LINKS[3],locale);
   const selectedYearSummary = getYearSummary(selectedYear, reportsData, completedOperationsData);
   const selectedMonth =
     reportsData.find((report) => report.year === selectedYear && `${report.year}-${report.monthIndex}` === selectedMonthKey) ??

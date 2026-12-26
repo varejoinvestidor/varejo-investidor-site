@@ -1,5 +1,6 @@
 "use client";
 
+import { attributedCheckoutUrl } from "../partnership/finance/attribution";
 import { isLimitedWebsiteLocale } from "../i18n/locales";
 import { propDeskNames } from "../i18n/propDeskNames";
 import { motion } from "framer-motion";
@@ -83,12 +84,12 @@ function resolveLanguageMeta(locale: Locale) {
 }
 
 export function getElitePlanHref(locale: Locale, planIndex: number) {
-  return locale === "pt" ? ELITE_LASTLINK_URL : ELITE_STRIPE_LINKS[planIndex] ?? ELITE_STRIPE_LINKS[3];
+  return attributedCheckoutUrl(locale === "pt" ? ELITE_LASTLINK_URL : ELITE_STRIPE_LINKS[planIndex] ?? ELITE_STRIPE_LINKS[3],locale);
 }
 
 export function getEliteHref(locale: Locale, fallback = "/sinais") {
   void fallback;
-  return locale === "pt" ? ELITE_LASTLINK_URL : ELITE_STRIPE_LINKS[3];
+  return attributedCheckoutUrl(locale === "pt" ? ELITE_LASTLINK_URL : ELITE_STRIPE_LINKS[3],locale);
 }
 
 export function getEliteTargetProps(locale: Locale) {

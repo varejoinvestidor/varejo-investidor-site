@@ -5,6 +5,7 @@ type TokenCache = { value: string; expiresAt: number };
 type Scope="sales:read"|"subscriptions:read"|"charges:read";
 const tokenCache=new Map<Scope,TokenCache>();
 let lastCall = 0;
+let paceQueue:Promise<void>=Promise.resolve();
 
 export class LastlinkError extends Error {
   status: number;
@@ -28,10 +29,10 @@ export function productionSyncEnabled() {
   return process.env.LASTLINK_SYNC_ENABLED === "true";
 }
 
-async function pace() {
-  const wait = 200 - (Date.now() - lastCall);
-  if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
-  lastCall = Date.now();
+function pace() {
+  const slot=paceQueue.then(async()=>{const wait=200-(Date.now()-lastCall);if(wait>0)await new Promise<void>(resolve=>setTimeout(resolve,wait));lastCall=Date.now();});
+  paceQueue=slot.catch(()=>{});
+  return slot;
 }
 
 export async function getLastlinkToken(scope:Scope="sales:read") {
