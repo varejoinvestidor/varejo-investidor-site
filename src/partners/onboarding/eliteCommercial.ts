@@ -23,3 +23,12 @@ export function cohortYear(months:number,newPerMonth=10,renewals=[8,6,4]){
  }
  return {first,renewed,total:first+renewed};
 }
+/** Integer retention at each permitted cycle; hypothetical only. */
+export function scenarioCohorts(months:number,n:number,retentionPercent:number,cycles:number){
+ if(!Number.isSafeInteger(n)||n<0||n>100000||!Number.isSafeInteger(retentionPercent)||retentionPercent<0||retentionPercent>100||!Number.isSafeInteger(cycles)||cycles<0||cycles>3)throw new Error("Invalid assumptions");
+ const renewals:number[]=[];let r=n;
+ for(let i=0;i<cycles;i++){r=Math.floor(r*retentionPercent/100);renewals.push(r);}
+ const annual=cohortYear(months,n,renewals);
+ const monthly=Array.from({length:12},(_,month)=>({initial:n,renewed:renewals.reduce((sum,qty,i)=>sum+(month>=months*(i+1)?qty:0),0)}));
+ return {annual,monthly,renewals};
+}

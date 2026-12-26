@@ -5,6 +5,8 @@ import { affiliateSignOut, openAffiliateTicket, submitAffiliateStep, saveAffilia
 import { CopyPrompt,PortalForm } from "./PortalControls";
 import styles from "./portal.module.css";
 import {EliteCommercial} from "./EliteCommercial";
+import {PerformanceDashboard,CommissionCalculator} from "./PerformanceDashboard";
+import type {Performance} from "./performance";
 
 const labels:Record<string,string>={open:"Aberto",triage:"Em triagem",waiting_affiliate:"Aguardando afiliado",resolved:"Resolvido"};
 const quickLinks=[
@@ -15,7 +17,7 @@ const quickLinks=[
  ["n8n, planos e limites","https://n8n.io/pricing/"],["Documentação n8n","https://docs.n8n.io/"],
  ["Select","https://www.varejoinvestidor.com/select"],["Private","https://www.varejoinvestidor.com/private"],
 ];
-export function AffiliateWorkspaceView({workspace,tickets,networks=null,preview=false,config=null}:{workspace:AffiliateWorkspace|null;tickets:AffiliateTicket[]|null;networks?:AffiliateNetwork[]|null;preview?:boolean;config?:PortalConfig|null}){
+export function AffiliateWorkspaceView({workspace,tickets,networks=null,preview=false,config=null,performance=null}:{workspace:AffiliateWorkspace|null;tickets:AffiliateTicket[]|null;networks?:AffiliateNetwork[]|null;preview?:boolean;config?:PortalConfig|null;performance?:Performance|null}){
  const steps=journey.onboarding_steps;
  const records=new Map(workspace?.steps.map(s=>[s.step_id,s])??[]);
  const verified=steps.filter(s=>records.get(s.id)?.verified_at).length;
@@ -27,7 +29,7 @@ export function AffiliateWorkspaceView({workspace,tickets,networks=null,preview=
  {preview?<span className={styles.badge}>Prévia de revisão · sem dados reais</span>:<form action={affiliateSignOut}><button type="submit" className={styles.secondary}>Sair</button></form>}</header>
  <div className={styles.hero}><div><span className={styles.eyebrow}>Você não começa do zero</span><h1>{workspace?("Olá, "+workspace.name):"Sua estrutura de implantação"}</h1>
  <p>Construa sua própria audiência com a metodologia, produtos, ferramentas e estrutura desenvolvidos desde 2018. Os dados da sua conta não são compartilhados com outros afiliados.</p></div><img src="/characters/partners-trio-formal.webp" alt="Formiga, Lobo e Harpia" /></div>
- <nav className={styles.nav} aria-label="Navegação do afiliado">{journey.navigation.map(x=><a key={x.id} href={"#"+x.id}>{x.label}</a>)}</nav>
+ <nav className={styles.nav} aria-label="Navegação do afiliado">{journey.navigation.map(x=><a key={x.id} href={"#"+x.id}>{x.label}</a>)}<a href="#performance">Desempenho</a><a href="#calculator">Calculadora</a></nav>
  <section id="overview" className={styles.section}><h2>Visão geral</h2>
  <div className={styles.statgrid}><div className={styles.card}><span className={styles.eyebrow}>Implantação</span><div className={styles.stat}>{preview?"N/D":verified+"/"+steps.length}</div><p>Etapas verificadas pela equipe.</p></div>
  <div className={styles.card}><span className={styles.eyebrow}>Função</span><div className={styles.stat}>Afiliado</div><p>Não se confunde com maturidade ou promoção.</p></div>
@@ -35,8 +37,13 @@ export function AffiliateWorkspaceView({workspace,tickets,networks=null,preview=
  {!preview&&<><p>{eligible.length?"Próxima etapa disponível: "+eligible[0].label:"Acompanhe as etapas em revisão."}</p><progress className={styles.progress} aria-label="Etapas verificadas" max={steps.length} value={verified}/></>}
  </section>
  <section id="journey" className={styles.section}><h2>Começar e implantar</h2><p>Acompanhe as 14 etapas. Ao marcar concluído você solicita revisão; isso não equivale a aprovação. As etapas desbloqueiam conforme evidências forem validadas.</p>
+ <div className={styles.statgrid}>
+ <div className={styles.card}><span className={styles.eyebrow}>Etapas concluídas</span><div className={styles.stat}>{preview?"N/D":verified+"/14"}</div><small>Verificadas pela direção</small></div>
+ <div className={styles.card}><span className={styles.eyebrow}>Em revisão</span><div className={styles.stat}>{preview?"N/D":steps.filter(s=>records.get(s.id)?.submitted_at&&!records.get(s.id)?.verified_at).length}</div><small>Enviadas pelo afiliado</small></div>
+ <div className={styles.card}><span className={styles.eyebrow}>Disponíveis</span><div className={styles.stat}>{preview?"N/D":eligible.length}</div><small>Pré-requisitos cumpridos</small></div>
+ </div>
  <ol className={styles.steps}>{steps.map((s,i)=>{const rec=records.get(s.id),canSubmit=!preview&&!!workspace&&!rec?.submitted_at&&!rec?.verified_at&&s.depends_on.every(dep=>records.get(dep)?.verified_at);
- return <li key={s.id} className={styles.step}><span className={styles.num}>{i+1}</span><div><h3>{s.label}</h3><p>{s.help}</p><p className={styles.muted}><b>Como comprovar:</b> {s.done_when}</p><p className={styles.muted}>Responsável: {s.owner} · Revisão: {s.reviewer}</p></div><div>
+ return <li key={s.id} className={styles.step}><span className={styles.num} aria-label={rec?.verified_at?"Etapa concluída":"Etapa "+(i+1)}>{rec?.verified_at?"✓":i+1}</span><div><h3>{s.label}</h3><p>{s.help}</p><p className={styles.muted}><b>Como comprovar:</b> {s.done_when}</p><p className={styles.muted}>Responsável: {s.owner} · Revisão: {s.reviewer}</p></div><div>
  <span className={styles.badge}>{rec?.verified_at?"Verificado":rec?.submitted_at?"Em revisão":preview?"Exemplo":canSubmit?"Disponível":"Aguardando"}</span>
  {canSubmit&&<PortalForm action={submitAffiliateStep} label="Solicitar revisão"><input type="hidden" name="step_id" value={s.id}/></PortalForm>}
  </div></li>})}</ol></section>
@@ -54,8 +61,10 @@ export function AffiliateWorkspaceView({workspace,tickets,networks=null,preview=
  {unlocked&&<div className={styles.links}><a href="/afiliado/materiais/n8n-homologacao">Baixar ZIP n8n de homologação</a></div>}
  {(unlocked||preview)&&prompts.slice(5).map(p=><details className={styles.details} key={p.id}><summary>{p.id}. {p.title}</summary><pre className={styles.prompt}>{p.text}</pre><CopyPrompt value={p.text}/></details>)}
  <p className={styles.notice}>Não ativar publicação antes da homologação de conta, rota, cotas e recibos. Não copiar credenciais do Varejo.</p></section>
+ <section id="performance" className={styles.section}><h2>Desempenho da operação</h2><PerformanceDashboard data={performance} networks={networks} preview={preview}/></section>
+ <section id="calculator" className={styles.section}><h2>Calculadora comercial</h2><CommissionCalculator/></section>
  <section id="sales" className={styles.section}><h2>Vendas e comissões</h2><EliteCommercial/><p>O Partners informa 40% sobre vendas elegíveis atribuídas ao afiliado conforme as regras vigentes do Elite. A comissão não equivale ao faturamento; Select e Private têm condições próprias e dependem de anexo e liberação. Select não tem comissão de líder. Não há promessa de renda.</p>
- <div className={styles.statgrid}>{journey.metrics.map(m=><div className={styles.card} key={m.id}><span className={styles.eyebrow}>{m.label}</span><div className={styles.stat}>N/D</div><p>{m.source}</p></div>)}</div><p className={styles.muted}>Integração de dados individuais pendente de homologação; N/D indica ausência de evidência, não zero.</p></section>
+<p className={styles.muted}>Consulte o desempenho mensal acima. Não há integração financeira automática; dados declarados e verificados permanecem separados.</p></section>
  <section id="career" className={styles.section}><h2>Carreira e liderança</h2><p>Os mascotes indicam modalidades do Partners; não são níveis da Formação. A evolução depende da avaliação de contribuição, qualidade, contrato e autorização formal.</p>
  <div className={styles.statgrid}>{journey.role_model.map((r,i)=><div className={styles.card} key={r.role_id}><img src={["/characters/partners-etapa-formiga.webp","/characters/partners-etapa-lobo.webp","/characters/partners-etapa-harpia.webp"][i]} alt="" style={{width:"100%",height:100,objectFit:"contain"}}/><h3>{r.name}</h3><p>{r.scope}</p><p>{r.grant}</p></div>)}</div>
  <h3>Marcos de maturidade da operação</h3><ul>{journey.maturity_model.map(m=><li key={m.id}><b>{m.label}:</b> {m.criteria}</li>)}</ul></section>
