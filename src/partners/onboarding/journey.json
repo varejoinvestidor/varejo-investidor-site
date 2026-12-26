@@ -1,0 +1,766 @@
+{
+  "schema_version": "1.0.0",
+  "status": "draft_for_review",
+  "title": "Varejo Investidor Partners | Jornada, carreira e suporte",
+  "as_of": "2026-12-26",
+  "scope": "Piloto interno; nenhum acesso, promoção, pagamento ou automação real habilitado por esta configuração",
+  "official_links": {
+    "partners": "https://www.varejoinvestidor.com/partners",
+    "elite_lastlink_invite": "https://lastlink.com/p/CE761BB8E/affiliate",
+    "binance_referral": "https://www.binance.com/register?ref=453580362"
+  },
+  "navigation": [
+    {
+      "id": "overview",
+      "label": "Visão geral"
+    },
+    {
+      "id": "journey",
+      "label": "Começar e implantar"
+    },
+    {
+      "id": "accounts",
+      "label": "Minhas redes"
+    },
+    {
+      "id": "content",
+      "label": "Produção e acervo"
+    },
+    {
+      "id": "automation",
+      "label": "Automação e testes"
+    },
+    {
+      "id": "sales",
+      "label": "Vendas e comissões"
+    },
+    {
+      "id": "career",
+      "label": "Carreira e liderança"
+    },
+    {
+      "id": "support",
+      "label": "Suporte"
+    }
+  ],
+  "role_model": [
+    {
+      "role_id": "affiliate",
+      "name": "Formiga · Afiliado",
+      "kind": "comercial",
+      "scope": "Desenvolver a própria audiência e captar clientes elegíveis",
+      "commercial_rule": "40% sobre vendas elegíveis atribuídas conforme contrato; fora do Elite Brasil, somente habilitação e regra aprovadas",
+      "grant": "Avaliação/aprovação conforme modalidade e produto; vínculo Lastlink confirmado pelo meio autorizado"
+    },
+    {
+      "role_id": "leader",
+      "name": "Lobo · Líder",
+      "kind": "comercial",
+      "scope": "Orientar equipes atribuídas e organizar operação de mercado autorizado",
+      "commercial_rule": "20% sobre vendas elegíveis da operação liderada quando produto e contrato permitirem; Select sem líder; sem comissão por recrutamento",
+      "grant": "Manifestação de interesse, avaliação, aprovação humana e formalização; nunca por conclusão de etapas"
+    },
+    {
+      "role_id": "partner",
+      "name": "Harpia · Sócio",
+      "kind": "societário",
+      "scope": "Contribuir para organização e expansão, mediante instrumento jurídico",
+      "commercial_rule": "Participação indireta prevista através de sociedade independente; 20% é a participação prevista dessa sociedade no Varejo Investidor, não comissão ou percentual individual",
+      "grant": "Processo societário separado, diligência e instrumento formal; sem acesso automático, aporte ou pagamento pelo formulário de interesse"
+    }
+  ],
+  "role_policy": "Um afiliado pode também ser líder somente se as duas funções forem aprovadas. Cargo de analista, sinais, pesquisa privada, gestão financeira, remuneração societária e escritório constituem trilhas e permissões distintas. Nível de educação e maturidade operacional não alteram função comercial nem comissão automaticamente.",
+  "maturity_model": [
+    {
+      "id": "m0",
+      "label": "Cadastro",
+      "criteria": "Termos aplicáveis, identidade comercial, produto e mercado verificados"
+    },
+    {
+      "id": "m1",
+      "label": "Implantação",
+      "criteria": "Identidade própria, redes, canais, ferramentas e evidências de segurança liberados"
+    },
+    {
+      "id": "m2",
+      "label": "Primeira publicação",
+      "criteria": "Piloto real por rota escolhida e comprovante no destino"
+    },
+    {
+      "id": "m3",
+      "label": "Operação acompanhada",
+      "criteria": "Calendário e revisão semanal registrados; métricas honestas e incidentes tratados"
+    },
+    {
+      "id": "m4",
+      "label": "Operação consistente",
+      "criteria": "Evidência de consistência, retenção, atribuição e revisão, sem promessa de venda"
+    },
+    {
+      "id": "m5",
+      "label": "Elegível a avaliação",
+      "criteria": "Critérios propostos de mérito e formação preenchidos; candidatura não é promoção"
+    }
+  ],
+  "step_status": [
+    "not_started",
+    "in_progress",
+    "waiting_review",
+    "approved",
+    "blocked",
+    "not_applicable",
+    "revoked"
+  ],
+  "evidence_status": [
+    "missing",
+    "submitted",
+    "verified",
+    "rejected",
+    "expired"
+  ],
+  "onboarding_steps": [
+    {
+      "id": "s01",
+      "order": 1,
+      "label": "Perfil e mercado",
+      "owner": "Afiliado",
+      "reviewer": "Central Partners",
+      "required": true,
+      "depends_on": [],
+      "evidence": [
+        "affiliate_id",
+        "display_name",
+        "country_code",
+        "locale",
+        "timezone_iana",
+        "approved_market_scope",
+        "approved_products"
+      ],
+      "done_when": "Produto e mercado permitidos; país/idioma não são autorização por si",
+      "help": "Apresente seu perfil no Partners; não cole documento ou senha em chat"
+    },
+    {
+      "id": "s02",
+      "order": 2,
+      "label": "Afiliação Lastlink Elite Brasil",
+      "owner": "Afiliado",
+      "reviewer": "Central comercial",
+      "required": true,
+      "depends_on": [
+        "s01"
+      ],
+      "evidence": [
+        "provider_affiliate_status",
+        "provider_reference",
+        "verified_at"
+      ],
+      "done_when": "Afiliação ativa verificada pelo painel ou fonte autorizada; convite não é comprovante",
+      "help": "Abra o convite oficial. Demais produtos dependem de habilitação específica"
+    },
+    {
+      "id": "s03",
+      "order": 3,
+      "label": "Link pessoal, contrato e repasse",
+      "owner": "Afiliado e Central comercial",
+      "reviewer": "Central comercial",
+      "required": true,
+      "depends_on": [
+        "s02"
+      ],
+      "evidence": [
+        "individual_link_verified",
+        "agreement_version",
+        "agreement_accepted_at",
+        "commercial_rule_version",
+        "payout_ready_status"
+      ],
+      "done_when": "Link individual validado, termos vigentes e configuração de repasse confirmados sem coletar dados bancários",
+      "help": "Cupom e convite não atribuem vendedor; não usar link de outro afiliado"
+    },
+    {
+      "id": "s04",
+      "order": 4,
+      "label": "Identidade e acessos",
+      "owner": "Afiliado",
+      "reviewer": "Central editorial",
+      "required": true,
+      "depends_on": [
+        "s03"
+      ],
+      "evidence": [
+        "brand_kit_version",
+        "profile_name_review",
+        "own_avatar_review",
+        "disclosure_review",
+        "two_factor_status"
+      ],
+      "done_when": "Identidade própria sem fingir conta oficial; 2FA conforme disponibilidade",
+      "help": "Usar nome, retrato próprio e marca somente conforme licença; jamais retrato do fundador"
+    },
+    {
+      "id": "s05",
+      "order": 5,
+      "label": "Facebook e X próprios",
+      "owner": "Afiliado",
+      "reviewer": "Central editorial",
+      "required": true,
+      "depends_on": [
+        "s04"
+      ],
+      "evidence": [
+        "facebook_account_id",
+        "facebook_profile_url",
+        "x_account_id",
+        "x_profile_url",
+        "account_ownership_review"
+      ],
+      "done_when": "Contas do afiliado no idioma/mercado aprovado; revisar bio, escopo, acesso e rota",
+      "help": "Começar por Facebook e X; criar somente contas realmente necessárias"
+    },
+    {
+      "id": "s06",
+      "order": 6,
+      "label": "Demais redes elegíveis",
+      "owner": "Afiliado",
+      "reviewer": "Central editorial",
+      "required": false,
+      "depends_on": [
+        "s05"
+      ],
+      "evidence": [
+        "account_registry",
+        "network_eligibility_review"
+      ],
+      "done_when": "Instagram, Threads, YouTube e Binance Square conforme aptidão e estratégia; marcar demais não aplicável com motivo",
+      "help": "Não confundir cadastro e elegibilidade de monetização; não duplicar contas"
+    },
+    {
+      "id": "s07",
+      "order": 7,
+      "label": "Pesquisa e conteúdo",
+      "owner": "Afiliado",
+      "reviewer": "Central editorial",
+      "required": true,
+      "depends_on": [
+        "s04"
+      ],
+      "evidence": [
+        "editorial_brief_version",
+        "source_records",
+        "media_rights_review",
+        "sample_review"
+      ],
+      "done_when": "Amostra autoral localizada, fontes e mídia licenciada, riscos e CTA correto",
+      "help": "Use prompts e acervo liberado; não publique material restrito do Elite"
+    },
+    {
+      "id": "s08",
+      "order": 8,
+      "label": "Canal gratuito WhatsApp",
+      "owner": "Afiliado",
+      "reviewer": "Central Partners",
+      "required": true,
+      "depends_on": [
+        "s05",
+        "s06",
+        "s07"
+      ],
+      "evidence": [
+        "channel_url",
+        "channel_locale",
+        "channel_level",
+        "admin_invitation_status",
+        "channel_owner_review",
+        "bio_link_review"
+      ],
+      "done_when": "Canal próprio Formiga ou Lobo conforme acordo; link testado; admin e responsabilidade validados",
+      "help": "Criar os canais por último, sem sala Elite própria; dois canais somente se estrutura aprovada"
+    },
+    {
+      "id": "s09",
+      "order": 9,
+      "label": "Ferramentas e orçamento",
+      "owner": "Afiliado",
+      "reviewer": "Central técnico",
+      "required": true,
+      "depends_on": [
+        "s04"
+      ],
+      "evidence": [
+        "tool_registry",
+        "budget_currency",
+        "monthly_budget_cap",
+        "budget_review"
+      ],
+      "done_when": "Plano e custos confirmados com responsável; ferramenta paga não é exigência de entrada",
+      "help": "Adote a estrutura inicial enxuta. Nunca contratar ou ampliar plano automaticamente"
+    },
+    {
+      "id": "s10",
+      "order": 10,
+      "label": "Homologação n8n isolada",
+      "owner": "Afiliado",
+      "reviewer": "Central técnico",
+      "required": false,
+      "depends_on": [
+        "s07",
+        "s09"
+      ],
+      "evidence": [
+        "workflow_template_version",
+        "test_environment_id",
+        "test_report_id",
+        "permission_review",
+        "dedupe_test",
+        "receipt_mock_test"
+      ],
+      "done_when": "Testes sintéticos em ambiente próprio; nenhuma produção ativada nesta etapa",
+      "help": "Importar templates sem segredos; API própria oficial, credenciais no gerenciador do provedor; registrar N/A se rota inexistente"
+    },
+    {
+      "id": "s11",
+      "order": 11,
+      "label": "Primeiro piloto editorial",
+      "owner": "Afiliado",
+      "reviewer": "Central editorial e técnico",
+      "required": true,
+      "depends_on": [
+        "s03",
+        "s05",
+        "s07",
+        "s08",
+        "s10"
+      ],
+      "evidence": [
+        "edition_id",
+        "approved_asset_id",
+        "approved_destination",
+        "publication_receipt_id",
+        "publication_permalink",
+        "published_at"
+      ],
+      "done_when": "Publicação real confirmada por recibo no destino; se 1+4, cinco comprovantes associados; teste não conta",
+      "help": "Uma edição por rota autorizada; se falhar, tratar falha e não reenviar tentativa incerta"
+    },
+    {
+      "id": "s12",
+      "order": 12,
+      "label": "Rotina semanal",
+      "owner": "Afiliado",
+      "reviewer": "Central ou líder autorizado",
+      "required": true,
+      "depends_on": [
+        "s11"
+      ],
+      "evidence": [
+        "calendar_version",
+        "weekly_review_id",
+        "metric_snapshot_id",
+        "open_incidents"
+      ],
+      "done_when": "Plano e relatório com período, fontes, N/D onde indisponíveis, recibos e próximos ajustes",
+      "help": "Concentrar em entradas qualificadas, audiência própria, qualidade e vendas, não volume cego"
+    },
+    {
+      "id": "s13",
+      "order": 13,
+      "label": "Primeira venda atribuída",
+      "owner": "Afiliado e Central comercial",
+      "reviewer": "Central comercial",
+      "required": false,
+      "depends_on": [
+        "s03",
+        "s11"
+      ],
+      "evidence": [
+        "attribution_verified",
+        "external_sale_reference",
+        "product",
+        "sale_currency",
+        "paid_at",
+        "eligible_status",
+        "settlement_status"
+      ],
+      "done_when": "Pagamento e atribuição ao link/identificador comprovados; venda e repasse são eventos separados",
+      "help": "Sem venda, mantenha N/D/aguardando; não bloquear operação editorial nem inventar um resultado"
+    },
+    {
+      "id": "s14",
+      "order": 14,
+      "label": "Revisão 30 dias",
+      "owner": "Central Partners",
+      "reviewer": "Responsável institucional",
+      "required": true,
+      "depends_on": [
+        "s11",
+        "s12"
+      ],
+      "evidence": [
+        "review_id",
+        "metrics_coverage",
+        "customer_retention_indicator",
+        "incident_summary",
+        "action_plan",
+        "next_review_at"
+      ],
+      "done_when": "Avaliação humana, ajustes e plano; primeira venda não é condição automática de promoção",
+      "help": "Só solicitar escala se houver capacidade, demanda e qualidade observadas"
+    }
+  ],
+  "dependency_policy": "Etapa dependente exige upstream approved ou not_applicable com motivo e aprovação aplicáveis. Etapa opcional não aplicável não impede independente. Em cada rota, ausência de integração aprovada significa preparo/manual autorizado ou rascunho; nunca autorização implícita de POST. Afiliação suspensa ou credencial vencida bloqueia somente escopo correspondente.",
+  "promotion_proposal": {
+    "status": "proposed_not_approved",
+    "candidate_leader_review": "Janelas iniciais sugeridas: 30 dias de implantação, após 60 a 90 dias avaliar capacidade. São critérios de avaliação, nunca metas contratuais.",
+    "gates": [
+      "Afiliação e termos/mercado válidos, sem incidente grave de compliance pendente",
+      "Pelo menos quatro revisões semanais completas com fontes e indicadores, não metas de receita presumidas",
+      "Histórico de conteúdo original e recibos; cadência respeitada; capacidade de orientar e corrigir falhas",
+      "Vendas elegíveis e retenção avaliadas por evidência quando disponíveis; proposta de equipe e mercado",
+      "Aprovação institucional formal e autorização de escopo, produto e liderados"
+    ],
+    "society": "Processo independente: manifestação de interesse, avaliação estratégica e jurídica, diligência e instrumento societário. Não definir quantidade de sócios, percentuais individuais, dividendos ou liquidez sem contrato.",
+    "rewards": "Reconhecimento somente se regulamento, meta, disponibilidade e elegibilidade formalmente comprovados. Nenhuma recompensa por indicação de afiliado."
+  },
+  "dashboard": {
+    "default_range": "30d",
+    "visibility": {
+      "affiliate": "Somente seu histórico, links, tarefas, métricas, receitas, tickets e evidências.",
+      "leader": "Somente liderados atribuídos e agregados necessários; não ler credenciais, membros Elite ou dados de cliente não necessários.",
+      "central": "Somente função autorizada; financeiro separado de editorial/técnico; auditoria de acesso.",
+      "partner": "Participação societária não concede papéis administrativos; direitos seguem instrumento formal."
+    },
+    "fields": {
+      "profile": [
+        "affiliate_id",
+        "display_name",
+        "country_code",
+        "locale",
+        "timezone_iana",
+        "official_role_ids",
+        "maturity_id",
+        "approved_market_scope",
+        "approved_products",
+        "agreement_version",
+        "commercial_rule_version",
+        "affiliate_status",
+        "created_at",
+        "updated_at"
+      ],
+      "journey": [
+        "step_id",
+        "status",
+        "owner_id",
+        "reviewer_id",
+        "evidence_id",
+        "evidence_status",
+        "submitted_at",
+        "reviewed_at",
+        "due_at",
+        "reason_code",
+        "next_action",
+        "revision",
+        "audit_event_id"
+      ],
+      "accounts": [
+        "account_id",
+        "network",
+        "profile_url",
+        "provider_handle",
+        "country_code",
+        "locale",
+        "timezone_iana",
+        "ownership_status",
+        "route_type",
+        "permission_status",
+        "last_verified_at",
+        "quota_status",
+        "last_receipt_id",
+        "status",
+        "block_reason"
+      ],
+      "publication": [
+        "edition_id",
+        "part_index",
+        "destination_id",
+        "idempotency_key",
+        "status",
+        "scheduled_at",
+        "accepted_at",
+        "confirmed_at",
+        "receipt_id",
+        "permalink",
+        "error_code",
+        "review_revision",
+        "source_ref",
+        "asset_id"
+      ],
+      "sales": [
+        "external_sale_reference",
+        "product_id",
+        "currency",
+        "attribution_status",
+        "sale_status",
+        "eligibility_status",
+        "eligible_base",
+        "affiliate_rate",
+        "leader_rate",
+        "commission_status",
+        "calculated_amount",
+        "settled_amount",
+        "refund_amount",
+        "paid_at",
+        "verified_at",
+        "source_ref",
+        "rule_version"
+      ],
+      "metrics": [
+        "metric_id",
+        "period_start",
+        "period_end",
+        "account_id",
+        "value",
+        "unit",
+        "currency",
+        "coverage",
+        "source",
+        "collected_at",
+        "verified_at",
+        "status",
+        "reason_unavailable"
+      ],
+      "ticket": [
+        "ticket_id",
+        "affiliate_id",
+        "category",
+        "severity",
+        "state",
+        "affected_scope",
+        "reason_code",
+        "evidence_ref",
+        "owner_id",
+        "created_at",
+        "next_update_at",
+        "resolved_at",
+        "resolution",
+        "audit_event_id"
+      ],
+      "audit": [
+        "event_id",
+        "actor_id",
+        "scope_id",
+        "object_id",
+        "event_type",
+        "old_status",
+        "new_status",
+        "occurred_at",
+        "evidence_ref"
+      ]
+    },
+    "presentation_policy": "N/D para dado ausente, indisponível, não verificável ou não autorizado; 0 somente com fonte que confirma zero e cobertura. Campos em proposta, receita esperada, estimada, liquidada e repasse efetivo separados. Mostrar moeda original; conversão só com taxa/fonte/data. Progresso = etapas obrigatórias aprovadas / obrigatórias aplicáveis. Não exibir 100% se pendente portão obrigatório."
+  },
+  "metrics": [
+    {
+      "id": "qualified_entries",
+      "label": "Entradas qualificadas",
+      "definition": "Entradas voluntárias com origem atribuível e aderência ao nível/idioma; sem expor identificadores pessoais",
+      "source": "Canal ou analytics consentido",
+      "unit": "count"
+    },
+    {
+      "id": "followers_net",
+      "label": "Seguidores líquidos",
+      "definition": "Seguidores final menos início no mesmo canal e período",
+      "source": "Painel oficial da rede",
+      "unit": "count"
+    },
+    {
+      "id": "publications_confirmed",
+      "label": "Edições confirmadas",
+      "definition": "Edições com todas as partes exigidas verificadas; não contar resposta própria como edição",
+      "source": "Recibos por destino",
+      "unit": "count"
+    },
+    {
+      "id": "pub_receipt_rate",
+      "label": "Taxa de confirmação",
+      "definition": "Edições completas confirmadas / tentativas autorizadas no período, denominador > 0",
+      "source": "Fila e recibos",
+      "unit": "percent"
+    },
+    {
+      "id": "outbound_clicks",
+      "label": "Cliques atribuíveis",
+      "definition": "Cliques consentidos ou informados pela plataforma, com cobertura registrada",
+      "source": "Links autorizados ou painel",
+      "unit": "count"
+    },
+    {
+      "id": "external_replies",
+      "label": "Interações externas",
+      "definition": "Respostas externas; excluir próprias e duplicatas",
+      "source": "Rede social",
+      "unit": "count"
+    },
+    {
+      "id": "eligible_paid_sales",
+      "label": "Vendas elegíveis pagas",
+      "definition": "Compra paga atribuída, elegibilidade verificada; separar cancelamentos/refunds",
+      "source": "Lastlink/contrato oficial",
+      "unit": "count"
+    },
+    {
+      "id": "commission_settled",
+      "label": "Comissão liquidada",
+      "definition": "Valor efetivamente liquidado segundo plataforma e contrato, não previsão nem faturamento do Varejo",
+      "source": "Demonstrativo financeiro",
+      "unit": "money"
+    },
+    {
+      "id": "commission_paid",
+      "label": "Repasse recebido",
+      "definition": "Pagamento efetivo verificado, com data e moeda",
+      "source": "Demonstrativo autorizado",
+      "unit": "money"
+    },
+    {
+      "id": "retention",
+      "label": "Retenção",
+      "definition": "Coorte elegível ativa no fim / coorte elegível inicial, denominador > 0; fonte e janela comparável",
+      "source": "Dados agregados autorizados",
+      "unit": "percent"
+    },
+    {
+      "id": "operating_cost",
+      "label": "Custo de operação",
+      "definition": "Custo efetivamente incorrido por ferramenta/período, sem planos hipotéticos misturados",
+      "source": "Registro orçamentário",
+      "unit": "money"
+    },
+    {
+      "id": "first_sale_origin",
+      "label": "Origem da primeira venda",
+      "definition": "Canal/identificador comprovado quando disponível; não inferir a partir de ingresso no WhatsApp",
+      "source": "Atribuição oficial",
+      "unit": "category"
+    }
+  ],
+  "support": {
+    "severity": [
+      "critical",
+      "high",
+      "normal",
+      "informational"
+    ],
+    "states": [
+      "open",
+      "triage",
+      "waiting_affiliate",
+      "waiting_central",
+      "blocked",
+      "resolved",
+      "closed"
+    ],
+    "targets": "Proposta para piloto, não SLA garantido: crítico revisão imediata na janela operacional; alto até 1 dia útil; normal até 2 dias úteis; revisar semanalmente. Não prometer retorno fora da disponibilidade.",
+    "triggers": [
+      {
+        "code": "SECURITY",
+        "when": "Conta/credencial exposta ou suspeita de acesso não autorizado",
+        "severity": "critical",
+        "owner": "Central técnico",
+        "action": "Congelar rota afetada; reautorizar oficialmente; nenhum segredo no ticket; registrar incidente"
+      },
+      {
+        "code": "UNAUTHORIZED_CONTENT",
+        "when": "Material privado, sinal não autorizado, perfil enganoso ou risco regulatório",
+        "severity": "critical",
+        "owner": "Central compliance/editorial",
+        "action": "Reter publicação; rever material e escopo; não expor membro"
+      },
+      {
+        "code": "UNCERTAIN_RECEIPT",
+        "when": "Envio sem recibo definitivo ou risco de duplicata",
+        "severity": "high",
+        "owner": "Central técnico",
+        "action": "Quarentena da chave; conciliar destino; não reenviar antes da confirmação"
+      },
+      {
+        "code": "PERMISSION_EXPIRED",
+        "when": "Credencial vencida/restrição da plataforma",
+        "severity": "high",
+        "owner": "Afiliado e Central técnico",
+        "action": "Reautorização oficial mínima; teste somente leitura; sem contornar restrição"
+      },
+      {
+        "code": "ATTRIBUTION_DISPUTE",
+        "when": "Venda atribuída divergente, estornada ou comissão sem prova",
+        "severity": "high",
+        "owner": "Central comercial",
+        "action": "Conciliar referência autorizada e regras vigentes; não prometer pagamento; preservar histórico"
+      },
+      {
+        "code": "PROGRESS_STALLED",
+        "when": "Etapa obrigatória sem evidência por 3 dias úteis desde prazo acordado",
+        "severity": "normal",
+        "owner": "Central Partners",
+        "action": "Perguntar a causa e oferecer próximo passo concreto; marcar bloqueio se persistir"
+      },
+      {
+        "code": "NO_SALE",
+        "when": "Sem venda atribuída comprovada após primeira revisão de 30 dias",
+        "severity": "normal",
+        "owner": "Central comercial",
+        "action": "Diagnosticar audiência, CTA, conversão e oferta; não prometer resultado"
+      },
+      {
+        "code": "WEEKLY_GAP",
+        "when": "Sem relatório semanal ou indicador essencial N/D por 2 revisões",
+        "severity": "normal",
+        "owner": "Central ou líder autorizado",
+        "action": "Identificar lacuna de mensuração e plano; não preencher zero"
+      },
+      {
+        "code": "COST_LIMIT",
+        "when": "Custo efetivo próximo do cap acordado ou acima dele",
+        "severity": "high",
+        "owner": "Afiliado e Central técnico",
+        "action": "Rever ferramentas e orçamento; não contratar automaticamente"
+      }
+    ]
+  },
+  "weekly_routine": [
+    {
+      "day": "Segunda",
+      "owner": "Afiliado",
+      "task": "Revisar pauta e estoque 24-48h; conferir fonte, calendário, mídia, idioma e link."
+    },
+    {
+      "day": "Terça a quinta",
+      "owner": "Afiliado",
+      "task": "Executar só destinos aptos; acompanhar recibos, responder audiência quando pertinente, abrir incidentes."
+    },
+    {
+      "day": "Sexta",
+      "owner": "Afiliado + Central/Líder",
+      "task": "Conferir recibos, indicadores, vendas, custo, retenção e bloqueios; definir 1 a 3 ajustes."
+    },
+    {
+      "day": "Fim de semana",
+      "owner": "Afiliado",
+      "task": "Organizar próxima semana sem compensar vencidos em lote; guardar originais e revisar carência."
+    },
+    {
+      "day": "A cada 15/30 dias",
+      "owner": "Central Partners",
+      "task": "Reavaliar conversão, qualidade, rentabilidade operacional, suporte e proposta de escala; registrar parecer humano."
+    }
+  ],
+  "security_policy": "Mínimo de dados, acesso por vínculo de afiliado e papel autorizado, segregação por tenant no servidor, evidência privada com autorização, expurgo de dados temporários após política de retenção e verificação, sem tokens/senhas/OTP/documentos bancários. Link público não substitui controle de acesso. Metas internas e dados de outros afiliados/membros Elite não expostos.",
+  "non_goals": [
+    "Não efetuar compra ou ordem",
+    "Não selecionar automaticamente sócio ou líder",
+    "Não criar credencial nem publicar conteúdo",
+    "Não atribuir venda por clique isolado",
+    "Não prometer renda, promoção ou benefício",
+    "Não ativar workflow, cobrança ou produção"
+  ]
+}

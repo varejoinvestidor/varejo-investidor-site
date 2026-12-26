@@ -15,3 +15,7 @@ pnpm-debug.log*
 .env.*.local
 .vercel
 .env*
+
+# Partners operational materials are provisioned in private Storage, never Git or public/.
+content/partners-portal/
+src/partners/onboarding/prompts.json

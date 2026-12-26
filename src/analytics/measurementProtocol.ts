@@ -89,7 +89,7 @@ const aliases = new Map([
   ["cripto","/mercados"],["etfs","/mercados"],["ouro","/mercados"],["petroleo","/mercados"],
   ["fundos-imobiliarios","/mercados"],["commodities","/mercados"],
 ]);
-const privateSegments = new Set("admin api auth account conta login signin sign-in members membro membros checkout private painel area-de-membros painel-do-aluno privacidade".split(" "));
+const privateSegments = new Set("admin afiliado api auth account conta login signin sign-in members membro membros checkout private painel area-de-membros painel-do-aluno privacidade".split(" "));
 export function measurementPath(path: string): string | null {
   if (!path.startsWith("/") || path.includes("//") || path.length > 500 || /[%\\?#\u0000-\u0020]/.test(path)) return null;
   const parts = path.slice(1).toLowerCase().split("/").filter(Boolean);

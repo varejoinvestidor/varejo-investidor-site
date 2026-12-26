@@ -1,0 +1,44 @@
+.frame{--paper:#fff;--ink:#171717;--muted:#5b5b5b;--line:#e3dfda;--accent:#a12b28;color:var(--ink);background:var(--paper);font-family:Arial,sans-serif;min-height:70vh;border-radius:12px;max-width:1160px;margin:0 auto}
+.frame *{box-sizing:border-box;overflow-wrap:anywhere}
+.container{padding:clamp(16px,3vw,36px);max-width:1160px;margin:auto}
+.top{border-top:5px solid var(--accent);display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:18px 0}
+.badge{display:inline-block;padding:6px 10px;border:1px solid #ddd7d2;border-radius:999px;font-size:12px;font-weight:700;color:#363636;background:#f6f4f1}
+.hero{display:grid;grid-template-columns:1fr 200px;gap:16px;align-items:center;padding:22px;border:1px solid var(--line);border-radius:12px;background:#faf9f7}
+.hero h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,42px);line-height:1.08;margin:8px 0;color:#161616}
+.hero p,.muted{color:var(--muted);font-size:14px;line-height:1.55}
+.hero img{width:100%;max-height:180px;object-fit:contain}
+.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.10em;font-size:11px;text-transform:uppercase}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.nav a,.secondary{display:inline-flex;align-items:center;min-height:42px;border:1px solid var(--line);border-radius:7px;padding:9px 12px;background:#fff;color:#171717;font-size:13px;font-weight:600}
+.statgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.card,.section{border:1px solid var(--line);border-radius:10px;padding:16px;background:#fff}
+.section{margin-top:18px;scroll-margin-top:18px}
+.section h2{margin:0 0 10px;font-size:23px;font-family:Georgia,serif}
+.section h3,.card h3{font-size:16px;color:var(--ink);margin:5px 0}
+.stat{font-size:24px;font-weight:700;color:var(--accent)}
+.steps{display:grid;gap:10px;list-style:none;padding:0}
+.step{display:grid;grid-template-columns:37px minmax(0,1fr) auto;gap:12px;align-items:start;padding:13px;border:1px solid var(--line);border-radius:8px}
+.num{font-size:14px;font-weight:bold;border:1px solid var(--line);border-radius:50%;width:32px;height:32px;display:grid;place-items:center}
+.step p,.card p,.section p{font-size:14px;line-height:1.55;margin:6px 0}
+.form{display:grid;gap:10px;margin:8px 0}
+.form label{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--ink)}
+.form input,.form textarea,.form select{min-width:0;width:100%;background:#fff;border:1px solid #b9b4b0;border-radius:6px;padding:9px 12px;color:#171717}
+.form input[type=checkbox]{width:auto}
+.button{background:#171717;color:#fff;border-radius:7px;padding:10px 15px;font-size:13px;font-weight:bold;min-height:42px;border:1px solid #171717;width:fit-content}
+.button:disabled{opacity:.55}
+.error{color:#a12b28;font-weight:600}
+.notice{font-size:13px;color:#363636;background:#f8f3ef;border-left:3px solid var(--accent);padding:8px}
+.details{border-top:1px solid var(--line);padding:12px 0}
+.details summary{font-weight:700;color:var(--ink);cursor:pointer}
+.prompt{white-space:pre-wrap;font:inherit;line-height:1.55;font-size:14px;background:#f6f4f1;padding:12px;border-radius:8px;border-left:3px solid var(--accent)}
+.links{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));}
+.links a{color:#8c2321;font-weight:700;text-decoration:underline;padding:9px 0;font-size:14px}
+.progress{width:100%;accent-color:var(--accent);height:13px}
+@media(max-width:690px){.hero{grid-template-columns:1fr}.hero img{max-height:120px}.statgrid,.links{grid-template-columns:1fr}.step{grid-template-columns:32px 1fr}.step>div:last-child{grid-column:2}.section{padding:12px}.frame{border-radius:0}}
+/* Isolate the protected workspace from the public landing-page section spacing. */
+div.frame main.container > section.section{padding:16px!important;min-height:0;background:#fff!important;color:#171717!important}
+.frame{background:#fff!important}
+.frame .eyebrow{color:#a12b28!important}
+@media(max-width:690px){div.frame main.container > section.section{padding:12px!important}}
+
+.commercialTable{max-width:100%;overflow-x:auto;margin:12px 0}.commercialTable table{border-collapse:collapse;width:100%;min-width:490px;font-size:13px}.commercialTable caption{text-align:left;color:#505050;padding:8px}.commercialTable th,.commercialTable td{border-bottom:1px solid #ddd;padding:9px 8px;text-align:right;white-space:nowrap}.commercialTable th:first-child{text-align:left}.commercialTable thead{background:#262626;color:#fff}.commercialTable tbody tr:nth-child(even){background:#f6f5f4}

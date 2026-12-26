@@ -40,7 +40,7 @@ const WORKSPACES: readonly Workspace[] = [
     link(`${partnership}/research`, "Research Desk · analistas e versões"),
   ] },
   { id: "partners", label: "Parcerias e expansão", description: "Acompanhe afiliados, solicitações, mercados e a página Partners.", items: [
-    link(partnership, "Visão geral · Partnership"), link(`${partnership}/solicitacoes`, "Solicitações"),
+    link(partnership, "Visão geral · Partnership"), link(`${partnership}/minha-operacao`, "Minha operação · prévia"), link(`${partnership}/implantacao`, "Implantação · aprovação interna"), link(`${partnership}/solicitacoes`, "Solicitações"),
     link(`${partnership}/parceiros`, "Afiliados e líderes"), link(`${partnership}/mercados`, "Mercados e países"),
     link(`${partnership}/escritorios`, "Escritórios globais"), link(`${partnership}/rewards`, "Recompensas"),
     link(`${partnership}/conteudo`, "Conteúdo da página"), link(`${partnership}/faq`, "Perguntas frequentes"),
