@@ -1,0 +1,18 @@
+import React from 'react';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {writeFileSync,readFileSync} from 'node:fs';
+import {LastlinkDashboard} from '../src/partnership/lastlink/reportDashboard';
+import {summarizeSales,precedingSalesRange} from '../src/partnership/lastlink/salesReport';
+import {collectSubscriptionReport} from '../src/partnership/lastlink/subscriptionReport';
+const now='2026-12-26',from='2026-12-01',to=now,range={from,to};
+const m=(amountCents:number)=>({currency:'BRL',amountCents});
+const fakeSales=Array.from({length:32},(_,i)=>({saleId:`fixture-sale-${i}`,soldAt:`2026-12-${String(1+(i%26)).padStart(2,'0')}T12:00:00-03:00`,status:i<25?'approved':i<29?'expired':'pending',saleType:i%3?'Nova venda':'Renovação',billing:{method:i%2?'Pix':'Cartão de Crédito',recurrenceMonths:i%3===0?3:1},products:[{title:i%5?'Produto de exemplo A':'Produto de exemplo B'}],offer:{name:'Oferta fictícia'},buyer:{email:'NEVER_RENDER@example.test'},amounts:{grossAmount:m(16000),creatorCommission:m(14000),affiliateCommission:m(0),platformFee:{amount:m(2000)}}}));
+const sum={approved:{count:25,amount:m(25*14000)},pending:{count:3,amount:m(3*14000)},lost:{count:4,amount:m(4*14000)}};
+const report=summarizeSales(fakeSales,sum,range);
+const subscriptionPromise=(async()=>collectSubscriptionReport(async()=>({data:Array.from({length:24},(_,i)=>({subscriptionId:`fixture-sub-${i}`,status:i<14?'ACTIVE':i<17?'PAST_DUE':i<20?'CANCELLED':i<22?'EXPIRED':'PENDING',productName:i%4?'Produto de exemplo A':'Produto de exemplo B',recurrency:i%2?1:3,paymentMethod:'card',createdAt:`2026-${String(4+(i%9)).padStart(2,'0')}-01T09:00:00-03:00`,nextBillingAt:'2027-01-02T09:00:00-03:00',buyer:{name:'NEVER_RENDER'}})),nextCursor:null}),100,{from,to,asOf:now}))();
+const markup=async(subError:string|null=null)=>{const subscription=await subscriptionPromise;return renderToStaticMarkup(<LastlinkDashboard {...{now,from,to,compare:true,report,previous:report,subscription:subError?null:subscription,salesError:null,subError,prevError:null,previousRange:precedingSalesRange(from,to)}}/>);};
+test('server render shows aggregate dashboard, privacy and undefined historical churn',async()=>{const html=await markup();for(const term of ['Inteligência comercial Lastlink','Coortes de criação','Churn de assinantes','N/D','Bruto aprovado por mês','Próximas cobranças'])assert.ok(html.includes(term),term);assert.ok(!html.includes('NEVER_RENDER'));assert.ok(!html.includes('fixture-sale-'));assert.ok(!html.includes('fixture-sub-'));});
+test('unavailable subscription endpoint does not hide sales or substitute churn with zero',async()=>{const html=await markup('A credencial precisa de subscriptions:read.');assert.ok(html.includes('Vendas aprovadas'));assert.ok(html.includes('subscriptions:read'));assert.ok(html.includes('Churn de assinantes'));assert.ok(html.includes('N/D'));});
+if(process.env.VI_LASTLINK_LOCAL_PREVIEW){test("render isolated visual fixtures",async()=>{const css=readFileSync(process.env.VI_LASTLINK_LOCAL_PREVIEW!,'utf8')+readFileSync('app/admin/admin.css','utf8');for(const theme of ['light','dark'])writeFileSync(`/tmp/vi-lastlink-preview-${theme}.html`,`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prévia com dados fictícios</title><style>${css}</style></head><body class="admin-shell" data-admin-theme="${theme}"><div style="max-width:1280px;margin:0 auto;padding:16px"><p class="text-sm">PRÉVIA • VALORES FICTÍCIOS PARA TESTE VISUAL</p>${await markup()}</div></body></html>`);});}
