@@ -52,17 +52,17 @@
         },
         {
           "type": "paragraph",
-          "text": "Książka ofert łączy zamiary zakupu i sprzedaży na określonej parze i platformie. Różnica między najlepszym zakupem a najlepszym sprzedażą jest spread. Głębokość jest dostępna ilość w każdym pasku cenowym. Dwie książki mogą mieć ten sam spread, ale zawierają różne zamówienia przed średnią ceną pogorszyć. Porównaj platformy za pomocą tego samego pary, czasu i rozmiaru zamówienia. Historyczny objętość, sam, nie mówi, ile jest teraz dostępny."
+          "text": "Arkusz zleceń gromadzi oferty kupna i sprzedaży dla określonej pary na konkretnej platformie. Spread stanowi różnicę między najwyższą ofertą kupna a najniższą ofertą sprzedaży. Głębokość to ilość dostępna na poszczególnych poziomach cen. Dwa arkusze mogą mieć taki sam spread i bardzo różne ilości w głębi, dlatego mały spread nie gwarantuje jednakowej ceny wykonania większego zlecenia."
         },
         {
           "type": "figure",
           "src": "/markets/card-art/cripto/09.webp",
-          "alt": "Harpia obok warstw bloków, reprezentując poziomy podaży",
-          "caption": "Przeczytaj książkę według warstw: ilość w najlepszej cenie, ilość w następnych poziomach i średnia cena dla całego porządku."
+          "alt": "Harpia przy warstwach arkusza zleceń",
+          "caption": "Sprawdź dostępny wolumen po najlepszej cenie, wolumen na kolejnych poziomach i średnią cenę całego zlecenia."
         },
         {
           "type": "paragraph",
-          "text": "Liczba jest lokalna: jeśli para BTC/USD jest poruszana na jednej platformie, to nie oznacza, że BTC/BRL ma głębokość porównywalną w innej. Waluta, w której zamierzasz zakończyć transakcję jest częścią problemu. Sprzedaż BTC za token, który towarzyszy dolarowi, a następnie wymienić ten token na realne są dwa transakcje, każdy podlega rozprzestrzenianiu, głębokości, stawkach i terminów. Dodatkowe konwersje mogą pogorszyć wynik nawet wtedy, gdy pierwszy zamówienie wydaje się tanie. Jeśli celem jest rachunek w realnym, porównaj wartość netto, która w nim przychodzi, nie tylko koszt pierwszego transakcji."
+          "text": "Płynność jest związana z danym rynkiem. Głębokość pary BTC/USD na jednej platformie nie oznacza podobnej głębokości BTC/PLN na innej. Sprzedaż BTC za token odwzorowujący dolara, a później zamiana tokena na złote to dwie transakcje z odrębnymi spreadami, głębokością, opłatami i czasem wykonania. Porównuj wartość netto na docelowym rachunku, nie sam koszt pierwszej operacji."
         },
         {
           "type": "paragraph",
@@ -71,6 +71,36 @@
         {
           "type": "paragraph",
           "text": "Wyobraź sobie najlepszy zakup za 59.950 USD i najlepszy sprzedaż za 60.050 USD. Spread wynosi 100 USD, około 0,17% średniej wartości 60.000 USD. Natychmiastowa zakup 0,1 BTC kosztuje 6 005 USD; sprzedaż tej samej kwoty szybko później wypłaca 5 995 USD, przy czym oferty są niepełne i wystarczająca głębokość. Różnica 10 USD pojawia się nawet bez zmiany średniej wartości, bez slippage poza najlepszymi ofertami i przed opłatami."
+        },
+        {
+          "type": "table",
+          "caption": "Hipotetyczne rozliczenie sprzedaży Bitcoina",
+          "headers": [
+            "Ilość i cena",
+            "Wartość transakcji",
+            "Odchylenie od odniesienia"
+          ],
+          "rows": [
+            [
+              "0,20 BTC × 240 000 zł",
+              "48 000 zł",
+              "0 zł"
+            ],
+            [
+              "0,10 BTC × 238 800 zł",
+              "23 880 zł",
+              "120 zł"
+            ],
+            [
+              "Razem 0,30 BTC",
+              "71 880 zł",
+              "120 zł"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Punkt odniesienia wynosi 72 000 zł. Średnia cena wykonania to 239 600 zł za BTC. Odchylenie stanowi około 0,167% wartości odniesienia, przed prowizją. To ceny hipotetyczne do analizy głębokości arkusza, nie aktualne notowanie."
         },
         {
           "type": "heading",
@@ -132,38 +162,38 @@
         },
         {
           "type": "table",
-          "caption": "Co każdy rodzaj porządku kontroluje",
+          "caption": "Co można kontrolować za pomocą różnych typów zleceń",
           "headers": [
-            "Rodzaj porządku",
+            "Rodzaj zlecenia",
             "Co można określić",
             "Co pozostaje niepewne"
           ],
           "rows": [
             [
-              "Rynek",
-              "Ilość lub wartość do obrotu, zgodnie z platformą",
-              "Średnia cena, jeśli książka się zmienia lub jeśli najlepsza oferta jest mała"
+              "Rynkowe",
+              "Ilość lub wartość transakcji zależnie od platformy",
+              "Średnia cena przy zmianie arkusza lub małej głębokości"
             ],
             [
-              "Ograniczona",
-              "Maksymalna cena zakupu lub minimalna cena sprzedaży",
-              "Kiedy i w jakim ilościach zostanie wykonana kolejność"
+              "Z limitem",
+              "Maksymalna cena kupna lub minimalna cena sprzedaży",
+              "Czy, kiedy i w jakiej ilości zostanie wykonane"
             ],
             [
-              "Stop na rynku",
-              "Cena strzelaniny, gdy jest dostępna",
-              "Cena wykonania po strzelaninie"
+              "Stop rynkowe",
+              "Cena aktywacji, jeśli dostępna",
+              "Cena wykonania po aktywacji"
             ],
             [
-              "Stop ograniczony",
-              "Wypadek i limit cen, gdy jest dostępny",
-              "Wykonanie po strzelaninie, jeśli cena przekracza limit"
+              "Stop z limitem",
+              "Cena aktywacji i limit, jeśli dostępne",
+              "Czy zlecenie wykona się, jeżeli kurs przekroczy limit"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "Wstrząs stopu nie jest ceną wyjścia. Jeśli zamówienie stopu na rynku sprzedaży jest strzelane do 58 000 USD, a najlepszy dostępny kupujący jest 57.400 USD, wykonanie może rozpocząć się w tej lub innej ofercie. Ograniczona stopu może uniemożliwić sprzedaż poniżej limitu, ale pozostawić inwestorowi pozycję podczas spadku. Warto zauważyć, która cena aktywuje strzał, co się dzieje, jeśli transakcja jest przerwana i czy zamówienie jest ważne podczas całej sesji dostępnej na platformie."
+          "text": "Jeżeli zlecenie sprzedaży stop rynkowe aktywuje się przy cenie 58 000 USD, a najlepsza dostępna oferta kupna wynosi 57 400 USD, wykonanie może rozpocząć się od tej lub innej dostępnej ceny. Zlecenie stop z limitem ogranicza cenę, lecz może pozostawić inwestora z pozycją podczas spadku. Cena aktywacji nie gwarantuje ceny wykonania."
         },
         {
           "type": "paragraph",
@@ -177,13 +207,13 @@
         },
         {
           "type": "paragraph",
-          "text": "W trzeciej czołgowej, dostawca kontroluje klucze: ocenia zasady wycofania, segregacji aktywów i co się dzieje w przypadku przerwania lub upadłości. W samodzielnej czołgowej, inwestor kontroluje klucze i ponosi odpowiedzialność za odzyskanie i bezpieczeństwo. Żadna z opcji nie eliminuje ryzyka. Jednym ze sposobów testowania procesu jest przeniesienie niewielkiej kwoty, potwierdzenie sieci i adresu i potwierdzenie, czy ruch został zakończony. Nigdy nie ujawnia prywatnego klucza lub frazy odzyskania."
+          "text": "Przechowywanie u zewnętrznego dostawcy oznacza, że to on kontroluje klucze. Sprawdź warunki wypłaty, rozdzielenie aktywów i zasady w razie awarii lub niewypłacalności. Przy samodzielnym przechowywaniu inwestor kontroluje klucze i odpowiada za ich zabezpieczenie oraz odzyskanie dostępu. Żadna z metod nie usuwa ryzyka operacyjnego."
         },
         {
           "type": "figure",
           "src": "/markets/card-art/cripto/02.webp",
-          "alt": "Węże z blokiem sprawdzają się między blokiem",
-          "caption": "Transfer ma trzy punkty weryfikacji: adres, sieć i potwierdzenie otrzymania."
+          "alt": "Harpia przy schemacie weryfikacji transferu",
+          "caption": "Trzy punkty weryfikacji transferu: adres, sieć i potwierdzenie odbioru."
         },
         {
           "type": "paragraph",
@@ -209,11 +239,41 @@
         },
         {
           "type": "paragraph",
-          "text": "Hipotetyczny portfel jest wart 100 000 BRL, w tym 5000 BRL w Bitcoinie. Spadek tej pozycji o 40% oznacza stratę 2000 BRL, czyli 2% portfela początkowego, jeśli reszta jest stabilna. Gdy pozostałe 95 000 BRL też traci 10%, łączna strata wynosi 11 500 BRL. Analizuj scenariusze łączne, bo zmieniają się korelacje, a kurs walut wpływa na wynik w realach. To przykład, nie prognoza ani sugestia alokacji."
+          "text": "Hipotetyczny portfel jest wart 80 000 zł, z czego 4 000 zł stanowi Bitcoin. Spadek tej pozycji o 40% oznacza stratę 1 600 zł, czyli 2% początkowej wartości portfela, gdy reszta się nie zmienia. Gdy pozostałe 76 000 zł traci 10%, łączna strata wynosi 9 200 zł. Analizuj scenariusze łączne, ponieważ korelacje się zmieniają, a kurs wpływa na wynik w złotych. To przykład, nie prognoza lub rekomendacja alokacji."
         },
         {
           "type": "paragraph",
-          "text": "Przykład pomaga rozdzielić zmianę ceny od wpływu waluty. Spadek z 60 000 do 54 000 USD daje −10% w dolarach. Jeśli jednocześnie dolar rośnie z 5,00 do 5,50 BRL, teoretyczna wartość 1 BTC spada z 300 000 do 297 000 BRL, czyli o 1%, przed opłatami i bez różnic między rynkami. Należy pomnożyć czynniki 0,90 i 1,10, zamiast dodawać procenty. Wyniki portfela zapisuj w walucie celów i wydatków, a ekspozycję walutową monitoruj osobno."
+          "text": "Gdy BTC tanieje z 60 000 do 54 000 USD, cena w dolarach spada o 10%. Jeżeli równocześnie hipotetyczny USD/PLN wzrasta z 4,00 do 4,40 zł, przeliczona cena jednego BTC maleje z 240 000 do 237 600 zł. To spadek o 1% przed opłatami i bez różnic między rynkami. Pomnóż czynniki 0,90 i 1,10 zamiast dodawać procenty. Osobno zapisuj ekspozycję walutową."
+        },
+        {
+          "type": "table",
+          "caption": "Hipotetyczny test portfela o wartości 200 tys. zł",
+          "headers": [
+            "Początkowa wartość",
+            "Zmiana",
+            "Strata"
+          ],
+          "rows": [
+            [
+              "Bitcoin 20 000 zł",
+              "Spadek o 40%",
+              "8 000 zł"
+            ],
+            [
+              "Pozostałe aktywa 180 000 zł",
+              "Spadek o 5%",
+              "9 000 zł"
+            ],
+            [
+              "Razem 200 000 zł",
+              "Scenariusz łączny",
+              "17 000 zł (8,5%)"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Wartość końcowa to 183 000 zł. Niewielki udział Bitcoina nie eliminuje ryzyka jednoczesnego spadku innych aktywów. Sprawdź łączną stratę oraz potrzeby płynnościowe bez przewidywania ceny."
         },
         {
           "type": "paragraph",
@@ -231,7 +291,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Kupowanie Bitcoin w perspektywie, używanie handlowego produktu na giełdzie, który śledzi cenę i handlować pochodnym są różne sposoby uzyskania ekspozycji. Pierwszy przypadek wymaga decydowania, kto kontroluje klucze i gdzie wyjść w gotówce. Produkt wymieniony może przenieść opiekę do profesjonalnej struktury, ale dodaje stawkę administracyjną, zasady handlu i możliwe różnice między ceną produktu a wartością aktywa. Likuidność produktu zależy również od własnego rynku i czasu, nie tylko handlu Bitcoin."
+          "text": "Zakup Bitcoina na rynku kasowym, produkt giełdowy odwzorowujący jego cenę i instrument pochodny zapewniają różne rodzaje ekspozycji. W pierwszym przypadku ważne jest przechowywanie kluczy i dostęp do gotówki. Produkt giełdowy ma własny model przechowywania, opłaty i zasady. Instrumenty pochodne mają warunki kontraktu, depozyt zabezpieczający oraz ryzyko przymusowego zamknięcia pozycji."
         },
         {
           "type": "paragraph",
@@ -301,8 +361,8 @@
           "answer": "Spread to różnica między najlepszą ofertą kupna i sprzedaży. Poślizg to odchylenie ceny wykonania od wybranego wcześniej punktu odniesienia. Prowizja to jawna opłata. Jasno określ odniesienie, by nie policzyć kosztu dwa razy."
         },
         {
-          "question": "Dlaczego BTC/BRL i BTC/USD mogą zachowywać się inaczej?",
-          "answer": "Cena w realach zależy od ceny Bitcoina w USD i kursu dolara do reala. Obie pary mają osobne arkusze zleceń. Porównuj notowania z tego samego momentu."
+          "question": "Dlaczego BTC/PLN i BTC/USD mogą zachowywać się inaczej?",
+          "answer": "Cena w złotych zależy od ceny BTC w dolarach i kursu dolara do złotego. Obie pary mają odrębne arkusze zleceń. Porównuj notowania w tym samym momencie i oddziel wpływ kursu, różnice cen oraz koszty wymiany."
         },
         {
           "question": "Kto odpowiada za dostęp, gdy samodzielnie przechowuję klucze?",
@@ -359,8 +419,8 @@
         {
           "type": "figure",
           "src": "/markets/card-art/acoes/04.webp",
-          "alt": "Formuj przed ramy reprezentujące różne działania i sektory gospodarki",
-          "caption": "Spójrzmy, co porusza dochód każdego sektora: konsumpcja, kredyt i popyt zewnętrzny niekoniecznie rozwijają się razem."
+          "alt": "Formiga obserwuje różne sektory gospodarcze",
+          "caption": "Sprawdź, co wpływa na przychody każdego sektora: konsumpcja, kredyt i popyt zewnętrzny nie zawsze rosną razem."
         },
         {
           "type": "heading",
@@ -388,27 +448,27 @@
         },
         {
           "type": "table",
-          "caption": "Trzy sygnały do porównania w trakcie różnych publikacji",
+          "caption": "Trzy wskaźniki do porównywania publikacji danych",
           "headers": [
-            "Sygnał",
-            "Gdzie obserwować",
-            "Uważaj na interpretację"
+            "Wskaźnik",
+            "Co obserwować",
+            "Warunek interpretacji"
           ],
           "rows": [
             [
-              "Aktywność",
-              "Prawdziwy PKB, produkcja i zatrudnienie",
-              "Porównaj okresy równoważne; można przeglądać publikację."
+              "Aktywność gospodarcza",
+              "Realny PKB, produkcja i zatrudnienie",
+              "Porównuj takie same okresy; dane mogą podlegać rewizji."
             ],
             [
-              "inflacja",
-              "IPCA i jej składniki",
-              "Spadek inflacji nie oznacza, że ceny spadają."
+              "Inflacja",
+              "Brazylijski IPCA i jego składniki jako przykład",
+              "Spowolnienie inflacji nie oznacza spadku poziomu cen."
             ],
             [
-              "kredyt",
-              "Opłaty dla odbiorcy, koncesje i niewykonanie",
-              "Podstawowy stopień nie jest ostatecznym stopem pożyczki."
+              "Kredyt",
+              "Koszt kredytu, jego udzielanie i zaległości",
+              "Stopa banku centralnego nie jest końcowym kosztem kredytu."
             ]
           ]
         },
@@ -464,7 +524,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Wyobraź sobie rodzinę z 6000 BRL miesięcznego dochodu, 4500 BRL w wydatkach podstawowych, w tym parcel, i 9000 BRL w rezerwie dostępnej. Jeśli dochód spadnie o 30% i wydatki wzrosną 300 BRL, dochód przekracza się do 4200 BRL przed 4800 BRL rachunków. Deficyt 600 BRL miesięcznie różni się od utraty całego dochodu: bez żadnego wejścia, te same rachunki będą zużywać 4800 BRL miesięcznie."
+          "text": "Wyobraźmy sobie rodzinę, której hipotetyczny miesięczny dochód wynosi 4 800 zł, podstawowe wydatki wraz z ratami 3 600 zł, a dostępna rezerwa 7 200 zł. Jeżeli dochód spadnie o 30%, a wydatki wzrosną o 240 zł, dochód wyniesie 3 360 zł przy wydatkach 3 840 zł. Deficyt 480 zł miesięcznie różni się od całkowitej utraty dochodu: bez wpływów te wydatki pochłaniają 3 840 zł co miesiąc."
         },
         {
           "type": "scene",
@@ -478,33 +538,33 @@
               "items": [
                 {
                   "label": "Miesięczny dochód",
-                  "value": "6 000 BRL"
+                  "value": "4 800 zł"
                 },
                 {
                   "label": "Miesięczne wydatki",
-                  "value": "4 500 BRL"
+                  "value": "3 600 zł"
                 },
                 {
                   "label": "Miesięczne saldo",
-                  "value": "+1 500 BRL"
+                  "value": "+1 200 zł"
                 }
               ]
             },
             {
               "label": "Niższy dochód",
-              "description": "Przy deficycie 600 BRL miesięcznie rezerwa 9000 BRL wystarczy na 15 miesięcy, o ile założenia się nie zmienią.",
+              "description": "Przy deficycie 480 zł miesięcznie rezerwa 7 200 zł wystarczy na 15 miesięcy, o ile założenia się nie zmienią.",
               "items": [
                 {
                   "label": "Miesięczny dochód",
-                  "value": "4 200 BRL"
+                  "value": "3 360 zł"
                 },
                 {
                   "label": "Miesięczne wydatki",
-                  "value": "4 800 BRL"
+                  "value": "3 840 zł"
                 },
                 {
                   "label": "Miesięczne saldo",
-                  "value": "−600 BRL"
+                  "value": "−480 zł"
                 }
               ]
             },
@@ -514,15 +574,15 @@
               "items": [
                 {
                   "label": "Miesięczny dochód",
-                  "value": "0 BRL"
+                  "value": "0 zł"
                 },
                 {
                   "label": "Miesięczne wydatki",
-                  "value": "4 800 BRL"
+                  "value": "3 840 zł"
                 },
                 {
                   "label": "Miesięczne saldo",
-                  "value": "−4 800 BRL"
+                  "value": "−3 840 zł"
                 }
               ]
             }
@@ -533,6 +593,36 @@
           "persona": "formiga",
           "title": "Formiga",
           "text": "Zapisz podstawowe wydatki i parcel, a następnie symuluj częściową stratę i całkowitą stratę dochodu. Porównaj dwa deficyty z rezerwą, którą możesz uratować w wymaganej terminie."
+        },
+        {
+          "type": "table",
+          "caption": "Hipotetyczna rezerwa płynności i saldo budżetu",
+          "headers": [
+            "Miesięczny dochód i wydatki",
+            "Saldo",
+            "Rezerwa 18 000 zł"
+          ],
+          "rows": [
+            [
+              "12 000 zł i 9 000 zł",
+              "+3 000 zł",
+              "Nienaruszona"
+            ],
+            [
+              "8 000 zł i 9 000 zł",
+              "−1 000 zł",
+              "18 miesięcy"
+            ],
+            [
+              "0 zł i 9 000 zł",
+              "−9 000 zł",
+              "2 miesiące"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Każdy scenariusz zakłada niezmienione dochody i wydatki, brak kosztów nadzwyczajnych i zysków z rezerwy. Przy ujemnym saldzie zweryfikuj bieżące zobowiązania i wysokość nowych wpłat inwestycyjnych przed sprzedażą długoterminowych aktywów."
         },
         {
           "type": "heading",
@@ -550,7 +640,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Powyższe testy kasy przewidują stałe wydatki po uderzeniu i rezerwacji bez przychodów lub nowych przychodów. W praktyce, reorganizacje, ewentualne wydatki i nielegalne przychody zmieniają ścieżkę. Aby zmierzyć różnicę, zastosować fikcyjne jednorazowe wydatki w wysokości 2,400 BRL do rezerwy 9,000 BRL: pozostałe 6,600 BRL, które utrzymują 11 miesięcy deficytu w wysokości 600 BRL, w porównaniu z 15 przed wydatkami. Simulacja kalendarza miesiąc za miesiąc pokazuje, dlaczego dwa budżety o tej samej średniej rocznej mogą mieć różne ryzyko."
+          "text": "Test zakłada stałe wydatki po szoku, brak zysków z rezerwy i kolejnych wpłat. Gdy jednorazowy hipotetyczny wydatek 1 920 zł pochłonie część rezerwy 7 200 zł, pozostałe 5 280 zł wystarczy na 11 miesięcy deficytu 480 zł zamiast 15. Nieregularne dochody i nieprzewidziane koszty zmieniają ścieżkę. Dlatego dwa budżety o tej samej średniej rocznej mogą mieć inne ryzyko."
         },
         {
           "type": "heading",
@@ -560,7 +650,42 @@
         },
         {
           "type": "paragraph",
-          "text": "Przedsiębiorstwo może utrzymać sprzedaż pomimo spadku i nadal tracić marżę. Wyobraź sobie firmę z miesięcznymi sprzedażami w wysokości 100.000 BRL, zmiennymi kosztami w wysokości 60.000 BRL i stałymi wydatkami operacyjnymi w wysokości 30.000 BRL. 10.000 BRL pozostaje przed odsetkami i podatkami. Jeśli sprzedaż spada 10% i zmienne koszty pozostają w 60% zysku, wynik spada do 6000 BRL: redukcja w wysokości 40%, ponieważ stałe wydatki nie towarzyszyły sprzedażom."
+          "text": "Przyjmijmy hipotetyczną miesięczną sprzedaż 80 000 zł, koszty zmienne 48 000 zł i stałe koszty operacyjne 24 000 zł. Zysk przed odsetkami i podatkami wynosi 8 000 zł. Jeśli sprzedaż spadnie o 10%, a koszty zmienne nadal stanowią 60% przychodów, zysk wyniesie 4 800 zł, czyli spadnie o 40%. Koszty stałe nie maleją wraz ze sprzedażą."
+        },
+        {
+          "type": "table",
+          "caption": "Wpływ sprzedaży na zysk operacyjny (hipoteza)",
+          "headers": [
+            "Pozycja miesięczna",
+            "Przed",
+            "Po spadku sprzedaży o 20%"
+          ],
+          "rows": [
+            [
+              "Sprzedaż",
+              "250 000 zł",
+              "200 000 zł"
+            ],
+            [
+              "Koszty zmienne (60%)",
+              "150 000 zł",
+              "120 000 zł"
+            ],
+            [
+              "Koszty stałe",
+              "75 000 zł",
+              "75 000 zł"
+            ],
+            [
+              "Zysk operacyjny",
+              "25 000 zł",
+              "5 000 zł"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Sprzedaż maleje o 20%, ale zysk operacyjny o 80%, bo koszty stałe nie spadają wraz z przychodem. Przykład nie obejmuje odsetek ani podatków. Oceniaj także gotówkę i terminy spłat zadłużenia."
         },
         {
           "type": "paragraph",
@@ -731,7 +856,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Jednostka kwota zmienia interpretację. Jeśli para USD/BRL przekracza 5,00 do 5,50, dolar kupuje 10% bardziej realne. real, mierzony w dolarach, przekracza od 0,20 do około 0,1818 dol. spadnie około 9,09%. Procenty nie są symetryczne, ponieważ denominator zmienia. Porównując grafiki, najpierw zdefiniuj, czy mierzysz wartość dolara w lokalnej walucie lub wartość lokalnej waluty w dolarach."
+          "text": "Jednostka notowania zmienia interpretację. Jeżeli hipotetyczny kurs USD/PLN rośnie z 4,00 do 4,40 zł za dolara, dolar kupuje o 10% więcej złotych. Wartość złotego w dolarach spada wówczas o około 9,09%, ponieważ zmienia się mianownik. Określ, czy mierzysz wartość dolara w złotych, czy wartość złotego w dolarach."
         },
         {
           "type": "paragraph",
@@ -745,7 +870,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Firma zarabia w walucie lokalnej, a jej dług wynosi 100 000 USD. Jeżeli 1 dolar drożeje z 5,00 do 5,50 jednostek waluty lokalnej, wartość zadłużenia wzrasta z 500 000 do 550 000 jednostek, bez odsetek i przed zabezpieczeniem. Wpływy w dolarach mogą częściowo zrównoważyć tę zmianę, ale liczą się kwoty i terminy: przychód z przyszłego roku nie spłaci długu wymagalnego jutro."
+          "text": "Firma otrzymuje przychody w złotych i ma hipotetyczny dług 100 000 USD. Wzrost kursu z 4,00 do 4,40 zł za dolara zwiększa równowartość zobowiązania z 400 000 do 440 000 zł, przed odsetkami i zabezpieczeniem. Wpływy w dolarach mogą częściowo skompensować efekt, jednak liczą się kwoty i terminy: wpływy za rok nie spłacą zobowiązania wymagalnego jutro."
         },
         {
           "type": "scene",
@@ -755,7 +880,7 @@
           "states": [
             {
               "label": "Kurs początkowy",
-              "description": "Przy kursie 5,00 dług wynosi 500 000 jednostek waluty lokalnej.",
+              "description": "Przy hipotetycznym kursie 4,00 zł za dolara dług wynosi 400 000 zł.",
               "items": [
                 {
                   "label": "Kapitał",
@@ -763,17 +888,17 @@
                 },
                 {
                   "label": "Kurs wymiany",
-                  "value": "5,00 / USD"
+                  "value": "4,00 zł za USD"
                 },
                 {
-                  "label": "Równowartość w walucie lokalnej",
-                  "value": "500 000"
+                  "label": "Równowartość w PLN",
+                  "value": "400 000 zł"
                 }
               ]
             },
             {
               "label": "Droższy dolar",
-              "description": "Dług w USD się nie zmienia. Przed odsetkami i zabezpieczeniem potrzeba dodatkowych 50 000 jednostek waluty lokalnej.",
+              "description": "Dług w USD się nie zmienia; potrzeba dodatkowych 40 000 zł przed odsetkami i zabezpieczeniem.",
               "items": [
                 {
                   "label": "Kapitał",
@@ -781,11 +906,11 @@
                 },
                 {
                   "label": "Kurs wymiany",
-                  "value": "5,50 / USD"
+                  "value": "4,40 zł za USD"
                 },
                 {
-                  "label": "Równowartość w walucie lokalnej",
-                  "value": "550 000 (+10%)"
+                  "label": "Równowartość w PLN",
+                  "value": "440 000 zł (+10%)"
                 }
               ]
             }
@@ -798,6 +923,36 @@
         {
           "type": "paragraph",
           "text": "Istnieją co najmniej trzy ceny, które warto zobaczyć oddzielnie: waluta widoczna, kurs referencyjny finansowania i różnica odsetek pobieranych od odbiorcy w stosunku do tego referencyjnego. Chociaż główny dług w dolarach nie zmienia się, całkowity koszt w walucie lokalnej może wzrosnąć z powodu devaloracji walutowej, wysokiego kursu referencyjnego, pogorszenia w odbiorze kredytu lub połączenia trzech. Jeśli zobowiązanie ma już stałą stawkę, nowe referencje nie zmieniają kuponu, który został umówiony, ale mogą zmienić koszt refinansowania, gdy wygra."
+        },
+        {
+          "type": "table",
+          "caption": "Hipotetyczna wrażliwość płatności 1000 USD na kurs",
+          "headers": [
+            "Kurs PLN za USD",
+            "Wartość płatności",
+            "Zmiana względem odniesienia"
+          ],
+          "rows": [
+            [
+              "4,00 zł",
+              "4 000 zł",
+              "0 zł"
+            ],
+            [
+              "4,20 zł",
+              "4 200 zł",
+              "+200 zł"
+            ],
+            [
+              "3,80 zł",
+              "3 800 zł",
+              "−200 zł"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Dług w dolarach pozostaje taki sam. Zmiana kursu o 5% względem odniesienia zmienia potrzebną kwotę o 200 zł przed kosztami wymiany. Ustal termin płatności oraz dostępne środki; to nie aktualne kursy."
         },
         {
           "type": "paragraph",
@@ -823,27 +978,27 @@
         },
         {
           "type": "table",
-          "caption": "Możliwości do badań, a nie zasady przewidywania",
+          "caption": "Hipotezy do sprawdzenia, nie reguły prognozowania",
           "headers": [
-            "hipoteza",
-            "ścieżki do obserwacji",
-            "Co sprawdzić przed zakończeniem"
+            "Hipoteza",
+            "Co obserwować",
+            "Co sprawdzić przed wyciągnięciem wniosku"
           ],
           "rows": [
             [
-              "Zaskoczony odsetek w USA",
-              "Krótkoterminowe przychody rosną, a dolar wzrasta po ogłoszeniu.",
-              "Czy ruch przekracza oczekiwane i pojawia się w kilku parach?"
+              "Niespodziewana zmiana stóp w USA",
+              "Krótkoterminowe rentowności i dolar rosną po ogłoszeniu.",
+              "Czy ruch przekracza oczekiwania i widać go na kilku parach?"
             ],
             [
-              "Stres w kredycie",
-              "W tym przypadku różnica w dochodach między zadłużeniem prywatnym a równoważnymi papierami publicznymi jest większa.",
-              "Czy istnieją oznaki popytu na gotówkę i trudności z finansowaniem?"
+              "Napięcia na rynku kredytowym",
+              "Rośnie spread rentowności długu prywatnego wobec porównywalnego długu publicznego.",
+              "Czy widać popyt na dolary i trudności z finansowaniem?"
             ],
             [
-              "Specyficzny czynnik kraju",
-              "Lokalna waluta traci wartość, podczas gdy szeroka kosza zmienia się niewiele.",
-              "Czy ruch spotyka się z lokalnym wydarzeniem? inne porównywalne waluty zrobiły to samo?"
+              "Czynnik specyficzny dla kraju",
+              "Waluta lokalna traci, szeroki indeks dolara niewiele się zmienia.",
+              "Czy ruch zbiega się z lokalnym wydarzeniem? Jak zachowują się porównywalne waluty?"
             ]
           ]
         },
@@ -866,6 +1021,36 @@
           "text": "Istnieje ekspozycja walutowa, w której wyciąg nie pokazuje waluty zagranicznej. Akcja handlowana w walucie lokalnej może reprezentować firmę o dużej części przychodów w dolarach lub z odpowiednim zadłużeniem zewnętrznym. Z drugiej strony, zakup kwoty handlowanej w innej walucie nie określa samodzielnie, które waluty rządzą wynikiem funduszu. Co ważne jest zestaw aktywów i zobowiązań, waluty przepływów i istnienie ochrony. Rozróżnienie waluty handlowej, waluty referencyjnej i ryzyka gospodarczego unika liczenia tej samej ekspozycji dwa razy."
         },
         {
+          "type": "table",
+          "caption": "Hipotetyczna stopa zwrotu z aktywa dolarowego w PLN",
+          "headers": [
+            "Kapitał początkowy 100 000 zł",
+            "Czynnik aktywa × kursu",
+            "Wartość brutto na końcu"
+          ],
+          "rows": [
+            [
+              "Aktywo +10%; USD +5%",
+              "1,10 × 1,05",
+              "115 500 zł"
+            ],
+            [
+              "Aktywo +10%; USD −5%",
+              "1,10 × 0,95",
+              "104 500 zł"
+            ],
+            [
+              "Aktywo −10%; USD +5%",
+              "0,90 × 1,05",
+              "94 500 zł"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Wyniki w złotych wynoszą odpowiednio +15,5%, +4,5% i −5,5% przed kosztami i podatkami. Zmiana kursu może zwiększyć lub zmniejszyć efekt zmiany ceny w USD. Należy pomnożyć współczynniki, a nie dodawać procenty."
+        },
+        {
           "type": "paragraph",
           "text": "Ochrona ma również termin i koszt, a może być częściowe. pokrycie 50% szacowanej wydatków zmniejsza wpływ wymiany na pokryte udziały w warunkach umowy. Nie eliminuje ryzyka pozostałej strony ani nie gwarantuje, że pokryta wartość będzie nadal odpowiednia, jeśli wydatki stają się większe, mniejsze lub opóźnione. Aby przeanalizować produkt, przeczytaj dokument, który wyjaśnia cel ochrony, częstotliwość dostosowania i jakie waluty są pokryte. Wynik może być inny niż pozycja bez ochrony, nawet gdy aktyw pochodzenia jest równy."
         },
@@ -877,11 +1062,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Rodzina z dochodu w realnych i miesięczności uniwersyteckiej w dolarach musi spojrzeć na wymianę z innym pytaniem niż kto inwestuje przez dziesięciolecia. Dla rodziny, wartość w dolarach i wydatki są znane; punkt do pomiaru jest to, ile gotówki w realnych może być potrzebne, jeśli wymiana się różni. Dla tych, którzy mają długoterminową pozycję, oprócz wymiany, importować wydajność aktywów, koszty i rzeczywisty horyzont użytkowania. traktowanie obu potrzeb jako pojedyncza stawka na kierunku dolara utrudnia planowanie."
+          "text": "Rodzina osiągająca dochód w złotych, która musi płacić za naukę w dolarach, stoi przed innym problemem niż inwestor na kilkadziesiąt lat. Rodzina zna kwotę i termin płatności w USD; potrzebuje oszacowania gotówki w PLN przy zmianie kursu. Inwestor długoterminowy uwzględnia również wyniki aktywów, opłaty i termin wykorzystania środków. Traktowanie obu zadań jako jednej przewidywanej zmiany kursu utrudnia planowanie."
         },
         {
           "type": "paragraph",
-          "text": "Użyj arkusza do testowania scenariuszy, nie do prognozowania. Wydatek w wysokości 2000 USD przy kursach 4,75, 5,00 i 5,50 wyniesie odpowiednio 9500, 10 000 i 11 000 BRL przed kosztami. Jeżeli dochód w realach nie wystarcza w najdroższym scenariuszu, dowiadujesz się, jak wrażliwe jest zobowiązanie. To nie prognoza kursu 5,50. Sprawdź też rzeczywiste koszty przewalutowania i termin, w którym środki muszą być dostępne."
+          "text": "Przetestuj scenariusze zamiast prognozować. Dla wydatku 2 000 USD zastosuj hipotetyczne kursy 3,80, 4,00 i 4,40 zł za dolara. Kwoty brutto wynoszą odpowiednio 7 600, 8 000 i 8 800 zł. Brak wystarczających dochodów w PLN w najdroższym wariancie wskazuje na wrażliwość zobowiązania, a nie przewidywaną wartość kursu. Porównaj także koszty rzeczywistej wymiany i termin dostępności środków."
         },
         {
           "type": "paragraph",
@@ -1015,7 +1200,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Wyobraź sobie trzy pule środków o różnych terminach. Rodzina, która za pół roku potrzebuje 18 000 BRL, nie może traktować tego wydatku jak celu za 15 lat. Oddzielenie bliskich zobowiązań zmniejsza ryzyko przymusowej sprzedaży akcji podczas spadków. Ustal, jaka część kapitału może podlegać wahaniom, i dopiero wtedy zaplanuj udział globalnego trzonu i pojedynczych pozycji. Jeśli pensje rodziny zależą od tego samego sektora co nabywane akcje, ryzyko sektorowe powstaje także poza portfelem."
+          "text": "Wyobraźmy sobie trzy pule środków o różnych terminach. Rodzina potrzebująca 14 400 zł za pół roku nie może traktować tego jak celu za 15 lat. Wyodrębnienie najbliższych zobowiązań ogranicza ryzyko przymusowej sprzedaży akcji przy spadku. Dopiero potem ustal część kapitału mogącą podlegać wahaniom i udział globalnego trzonu oraz pozycji uzupełniających. Gdy dochody zależą od tego samego sektora co zakupione akcje, ryzyko istnieje poza portfelem."
         },
         {
           "type": "paragraph",
@@ -1023,27 +1208,27 @@
         },
         {
           "type": "table",
-          "caption": "Co każda pozycja musi rozwiązać",
+          "caption": "Funkcja każdej części portfela",
           "headers": [
-            "Źródło",
+            "Część portfela",
             "Funkcja",
-            "Ryzyko obserwacji"
+            "Ryzyko do obserwacji"
           ],
           "rows": [
             [
-              "Leki na zobowiązania",
-              "Zapłacić przewidywalne wydatki bez sprzedaży aktywów wędrówkowych",
-              "Rozbieżność między terminem i walutą wydatków"
+              "Płynność na zobowiązania",
+              "Pokrycie przewidywanych wydatków bez sprzedaży zmiennych aktywów",
+              "Niedopasowanie terminu i waluty wydatków"
             ],
             [
-              "Globalny akcjonariusz",
-              "Rozprowadzanie ekspozycji na firmy i rynki",
-              "Koncentracja wskaźnika w kilku krajach lub grupach"
+              "Globalny trzon akcyjny",
+              "Ekspozycja na firmy i rynki",
+              "Koncentracja indeksu w kilku krajach lub grupach"
             ],
             [
-              "Pozycje satelitarne",
-              "Zwiększenie intencyjnej ekspozycji na tezę",
-              "Nadmiar, konkretne straty i koszty konserwacji"
+              "Pozycje uzupełniające",
+              "Świadome zwiększenie ekspozycji na hipotezę",
+              "Nadmierna waga, specyficzne straty i koszty utrzymania"
             ]
           ]
         },
@@ -1104,11 +1289,41 @@
         },
         {
           "type": "paragraph",
-          "text": "W innym fikcyjnym przykładzie, 60 000 R$ znajduje się w ETF z 25% technologii i 40 000 R$ znajduje się w sektorze z całą technologią. To 15 000 R$ technologii w pierwszym pojazdie i 40 000 R$ w drugim, lub 55% portfela. Oddzielenie produktów za brokera nie zmienia tego konta. Sprawdź również datę pliku pozycji: mierzenie dzisiaj z kompozycją miesięcy temu może ukryć zmiany w indeksie i wagi."
+          "text": "W hipotetycznym przykładzie 48 000 zł znajduje się w ETF-ie zawierającym 25% spółek technologicznych, a 32 000 zł w funduszu wyłącznie technologicznym. Ekspozycja na technologię wynosi 12 000 zł przez pierwszy fundusz i 32 000 zł przez drugi, czyli 55% portfela. Rozdzielenie produktów między brokerów nie zmienia tego wyniku. Sprawdź daty danych o składzie funduszy, aby nie pominąć aktualizacji wag."
         },
         {
           "type": "paragraph",
           "text": "Firma, która pojawia się więcej niż raz może mieć klasy akcji lub przychody handlowane na różnych giełdach. Dodaj te pozycje przez emitenta, aby ocenić koncentrację. Następnie oddzielić dwa mapy: dom firmy i ekonomiczny pochodzenie przychodów, gdy raporty ujawniają tę otwarcie. Spółka wymieniona w Stanach Zjednoczonych może sprzedawać w wielu krajach; portfel firm z różnych krajów może być zależny od tego samego łańcucha półprzewodników lub tego samego klienta końcowego. Żadna z tych map nie zastępuje drugiego."
+        },
+        {
+          "type": "table",
+          "caption": "Udział jednej spółki w dwóch ETF-ach (hipoteza)",
+          "headers": [
+            "Inwestycja",
+            "Udział spółki X",
+            "Ekspozycja na spółkę X"
+          ],
+          "rows": [
+            [
+              "ETF A: 120 000 zł",
+              "8%",
+              "9 600 zł"
+            ],
+            [
+              "ETF B: 80 000 zł",
+              "15%",
+              "12 000 zł"
+            ],
+            [
+              "Portfel 200 000 zł",
+              "10,8%",
+              "21 600 zł"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Dwa fundusze mogą zawierać częściowo te same spółki. Łączna ekspozycja na fikcyjną spółkę X wynosi 21 600 zł. Użyj danych o składzie z porównywalnych dat; przykład nie dotyczy konkretnego emitenta."
         },
         {
           "type": "heading",
@@ -1118,19 +1333,19 @@
         },
         {
           "type": "paragraph",
-          "text": "Jeśli inwestycja wzrasta o 10% w dolarach, a dolar spada o 8% w realach, brutto zwrot w realach wynosi 1,10 × 0,92 − 1 = 1,2%. To uwzględnia konwersję na początku i na końcu, bez kosztów ani podatków. Waluta używana do handlu kwotą nie ujawnia sama w sobie całej ekspozycji walutowej: bada aktywów funduszu i istnienia hedge, lub ochrony walutowej."
+          "text": "Jeśli aktywo rośnie o 10% w dolarach, a dolar spada o 8% względem złotego, stopa zwrotu w złotych brutto wynosi 1,10 × 0,92 − 1 = 1,2%. Przyjmujemy wymianę na początku i końcu, bez opłat i podatków. Waluta, w której handlujesz jednostką funduszu, nie określa całej ekspozycji walutowej. Sprawdź bazowe aktywa oraz zasady ewentualnego zabezpieczenia walutowego."
         },
         {
           "type": "paragraph",
-          "text": "Trzymaj trzy kolumny na tabeli: waluta, w której kwota jest handlowana, waluta referencyjna raportu funduszu i waluty lub rynki, na które aktywa narażają portfel. ETF handlowany w realnych może towarzyszyć zagranicznym indeksem bez neutralizacji wymiany. ETF handlowany w dolarach może posiadać akcje z wynikami gospodarczymi w jenach, euro lub innych walutach. Znajomość waluty kwoty jest niezbędna do obliczenia zwrotu w walucie wydatków, ale nie wystarczy, aby zidentyfikować, skąd pochodzi ryzyko."
+          "text": "Zapisz osobno walutę notowań, walutę sprawozdawczą funduszu oraz waluty lub rynki bazowych aktywów. ETF notowany w złotych może śledzić zagraniczny indeks bez zabezpieczenia kursu. ETF notowany w dolarach może posiadać akcje spółek zarabiających w jenach, euro i innych walutach. Waluta notowań jest ważna przy obliczaniu wyniku w walucie wydatków, ale nie wyznacza całego źródła ryzyka."
         },
         {
           "type": "paragraph",
-          "text": "Przy kursie 5,00 BRL za dolara z 10 000 BRL otrzymujemy 2000 USD. Po wzroście inwestycji o 10% mamy 2200 USD. Przy kursie 4,60 BRL za dolara daje to 10 120 BRL; przy 5,40 BRL za dolara byłoby to 11 880 BRL. W obu przypadkach aktywo i stopa zwrotu w dolarach są takie same. Nie dodawaj procentów: przewalutowanie dotyczy salda, które już się zmieniło."
+          "text": "Po wymianie 8 000 zł przy hipotetycznym kursie 4,00 zł za USD otrzymujemy 2 000 USD. Wzrost inwestycji o 10% daje 2 200 USD. Przy kursie 3,68 zł otrzymamy 8 096 zł, a przy 4,32 zł otrzymamy 9 504 zł. Aktywo i jego wynik dolarowy są identyczne; przeliczaj zmiany przez mnożenie czynników."
         },
         {
           "type": "paragraph",
-          "text": "Klasa z ochroną walutową może zmniejszyć część ekspozycji, którą polityka zamierza pokryć, ale nie chroni przed upadkiem akcji. Sprawdź, jaką walutę próbuje chronić, czy ochrona jest integralna lub częściowa, jak często jest dostosowana i ile to kosztuje. Jeśli celem jest zapłacić przyszłe wydatki w innej walucie, porównaj ekspozycję z tą zobowiązaniem, nie tylko z saldo konwertowanym w rzeczywistości w aplikacji."
+          "text": "Klasa funduszu z zabezpieczeniem walutowym może ograniczyć tę część ekspozycji, którą obejmuje jego polityka, ale nie chroni przed spadkiem cen akcji. Sprawdź, która waluta jest zabezpieczona, w jakim stopniu, jak często odnawia się zabezpieczenie i jaki jest koszt. Przy przyszłym wydatku w innej walucie mierz ryzyko względem tego zobowiązania, a nie wyłącznie salda w złotych."
         },
         {
           "type": "heading",
@@ -1150,7 +1365,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Porównaj koszty, które występują w różnych momentach. Stopa funduszu wpływa powtarzająco i zmniejsza wartość kwoty z czasem. Już spread jest odległość między najlepszą ceną zakupu i najlepszą dostępną ceną sprzedaży w realizacji. W hipotecznej książce z zakupem w 99,90 BRL i sprzedażą w 100,10 BRL, spread jest 0,20 BRL, lub 0,20% na średnim punkcie w 100 BRL. Kup za cenę sprzedaży i odsprzedaż natychmiast za cenę zakupu, z tymi samymi ofertami i wystarczającą ilością, kosztowałoby 0,20 BRL za kwotę przed innymi wydatkami. Większa porządek może znaleźć różne ceny."
+          "text": "Koszty występują w różnych momentach. Powtarzające się opłaty funduszu zmniejszają jego wartość z czasem. W hipotetycznym arkuszu najlepsza oferta kupna wynosi 79,92 zł, sprzedaży 80,08 zł, więc spread 0,16 zł stanowi 0,20% ceny środkowej 80 zł. Przy niezmienionych ofertach zakup i natychmiastowa odsprzedaż kosztują 0,16 zł na jednostkę przed innymi opłatami."
         },
         {
           "type": "paragraph",
@@ -1168,7 +1383,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Przy cenie jednostki 102 BRL i ostatniej opublikowanej wartości aktywów netto 100 BRL pozorna premia wynosi 2%. Jeżeli aktywa bazowe od tego czasu zdrożały, całość lub część różnicy może wynikać z innej godziny pomiaru. Sprawdź godziny, metodę wyceny i głębokość arkusza. Liczą się nie tylko obroty widoczne na ekranie, lecz także rynki składników koszyka i dostępność kontrahentów."
+          "text": "Jeżeli hipotetyczna cena jednostki wynosi 81,60 zł, a ostatnia wartość aktywów netto na jednostkę 80 zł, widoczna premia stanowi 2%. Jeżeli aktywa bazowe od tego czasu podrożały, część lub całość różnicy może wynikać z odmiennej godziny pomiaru. Sprawdź czas publikacji, metodę wyceny i głębokość arkusza."
         },
         {
           "type": "heading",
@@ -1182,7 +1397,37 @@
         },
         {
           "type": "paragraph",
-          "text": "Przykładowa stała opłata 20 BRL stanowi 4% wpłaty 500 BRL i 0,4% wpłaty 5000 BRL, przed spreadem i wymianą waluty. Łączenie transakcji zmniejsza względny koszt, ale pieniądze dłużej pozostają poza rynkiem. Porównaj opłatę początkową z okresową i z faktycznym kosztem przechowywania, przelewu oraz reinwestycji. Nie zakładaj identycznych skutków podatkowych przy różnych jurysdykcjach, typach rachunków i rezydencjach."
+          "text": "Hipotetyczna stała opłata 16 zł stanowi 4% wpłaty 400 zł i 0,4% wpłaty 4 000 zł, przed spreadem i wymianą walut. Łączenie wpłat zmniejsza udział opłaty, ale środki dłużej pozostają poza rynkiem. Zestaw opłatę początkową z kosztami okresowymi, przechowywania, transferu i reinwestycji. Nie zakładaj identycznych reguł podatkowych przy różnych produktach i rezydencjach."
+        },
+        {
+          "type": "table",
+          "caption": "Stała hipotetyczna prowizja a wysokość wpłaty",
+          "headers": [
+            "Wpłata",
+            "Stała prowizja",
+            "Udział prowizji"
+          ],
+          "rows": [
+            [
+              "500 zł",
+              "10 zł",
+              "2%"
+            ],
+            [
+              "2 000 zł",
+              "10 zł",
+              "0,5%"
+            ],
+            [
+              "5 000 zł",
+              "10 zł",
+              "0,2%"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Większa wpłata zmniejsza procentowy udział opłaty stałej. Porównanie nie uwzględnia spreadu, wymiany walut, kosztów funduszu, podatków i czasu oczekiwania. To nie rzeczywista taryfa brokera."
         },
         {
           "type": "paragraph",
@@ -1196,7 +1441,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Portfel o wartości 100 000 BRL dzieli się na trzon 77 000 BRL i pozycje uzupełniające za 23 000 BRL. Bez zmian cen wpłata 10 000 BRL tylko do części uzupełniającej podnosi wartość do 110 000 BRL, z czego 77 000 i 33 000 BRL stanowią dokładnie 70% i 30%. Wpłata 5000 BRL obniżyłaby udział trzonu do około 73,3%, czyli już w granicach przedziału. Ustal zawczasu, czy celem ma być sam przedział, czy dokładna waga."
+          "text": "Hipotetyczny portfel 80 000 zł dzieli się na trzon 61 600 zł i pozycje uzupełniające 18 400 zł. Przy stałych cenach wpłata 8 000 zł do drugiej części daje portfel 88 000 zł, z czego 61 600 zł i 26 400 zł odpowiadają 70% i 30%. Wpłata 4 000 zł obniża udział trzonu do około 73,3%. Z góry ustal, czy potrzebujesz docelowej wagi, czy tylko wyznaczonego zakresu."
         },
         {
           "type": "paragraph",
@@ -1216,11 +1461,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Przypuszczamy, że 60% portfela jest w globalnym ETF akcji, 20% w pojedynczych akcjach i 20% w gotówce, wszystkie wagi mierzone na początku scenariusza. Jeśli ETF spada 15% i pojedyncze akcje spadają 30%, oba w rzeczywistości, podczas gdy kasa staje się stabilna, portfel traci 15%: 9 punktów procentowych ETF i 6 akcji. Jeśli te zwrotki zostały już przekształcone w rzeczywistości, ponownie zastosowanie spadku dolara podwoi efekt wymiany walutowej."
+          "text": "Modeluj kilka szoków i zapisuj założenia. Załóżmy, że 60% portfela to globalne ETF-y akcji, 20% pojedyncze akcje i 20% gotówka. Gdy ETF-y spadają o 15%, akcje o 30% w PLN, a gotówka jest stabilna, strata portfela wynosi 15%. Wkłady do straty wynoszą 9 i 6 punktów procentowych. Jeżeli wyniki zostały już przeliczone na PLN, ponowne uwzględnienie kursu podwoiłoby wpływ waluty."
         },
         {
           "type": "paragraph",
-          "text": "Zrób drugi test z zobowiązaniem, nie tylko z kwotą. Jeśli rezerwacja jest warta 20 000 R$ i przewidywane wydatki wynoszą 18 000 R$, nadwyżka 2 000 R$. Jeśli dodatkowe wydatki 5 000 R$ pojawiają się przed następnym składem, brakuje 3 000 R$, nawet jeśli długoterminowe przydziały nadal są w pasach. Test pokazuje słabość płynności. Określ porządek wykorzystania zasobów i zaznacz daty przeglądu przed pilną decyzję."
+          "text": "Wykonaj oddzielny test zobowiązań. Gdy rezerwa wynosi hipotetycznie 16 000 zł, a planowane wydatki 14 400 zł, pozostaje 1 600 zł. Dodatkowy wydatek 4 000 zł przed następną wpłatą powoduje niedobór 2 400 zł, nawet gdy długoterminowe wagi portfela są prawidłowe. Ustal kolejność wykorzystania środków i datę ponownej oceny."
         },
         {
           "type": "paragraph",
@@ -1251,7 +1496,7 @@
           "answer": "Nie. Jeśli oba posiadają akcje tych samych spółek w podobnych proporcjach, rzeczywista ekspozycja zmieni się nieznacznie."
         },
         {
-          "question": "Czy obrót w realach usuwa ryzyko walutowe?",
+          "question": "Czy obrót ETF-em w złotych usuwa ryzyko walutowe?",
           "answer": "Niekoniecznie. Waluta obrotu określa rozliczenie transakcji; na ryzyko walutowe wpływa polityka funduszu i jego aktywa."
         },
         {
@@ -1275,7 +1520,7 @@
       "status": "published",
       "title": "Forex, złoto i ropa: jak łączą się rynki",
       "subtitle": "Jak rozróżnić szok podażowy, ruch dolara i zmianę popytu",
-      "description": "Symulacja oddziela zmianę ceny baryłki w dolarach od zmiany jej kosztu w realach brazylijskich.",
+      "description": "Symulacja oddziela zmianę ceny baryłki w dolarach od zmiany jej kosztu w złotych.",
       "category": "forex",
       "author": "Varejo Investidor Research",
       "personaLead": "lobo",
@@ -1297,7 +1542,7 @@
         "ciclos-economicos-varejo"
       ],
       "seoTitle": "Forex, złoto i ropa: jak łączą się rynki | Varejo Investidor",
-      "seoDescription": "Symulacja oddziela zmianę ceny baryłki w dolarach od zmiany jej kosztu w realach brazylijskich.",
+      "seoDescription": "Symulacja oddziela zmianę ceny baryłki w dolarach od zmiany jej kosztu w złotych.",
       "introduction": "Brent drożeje, złoto tanieje, a dolar się umacnia. Te ruchy nie są sprzeczne, bo każdy rynek reaguje na inne siły. Lobo sprawdza, co zmieniło się najpierw, jak szok może się przenieść oraz które dane podważyłyby hipotezę.",
       "blocks": [
         {
@@ -1308,7 +1553,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Forex handluje względne ceny: w USD/BRL, kwota wskazuje, ile realów kupują dolar. wymiana odpowiada oczekiwanym odsetkom, przepływom kapitału i lokalnym czynnikom. Dlatego indeks, który mierzy dolar w stosunku do koszyka może wzrosnąć, podczas gdy USD/BRL spada. Aby przekształcić wydatki w dolar, użyj pary waluty, w której wydatki zostaną zapłacone."
+          "text": "Forex to rynek relatywnych cen walut. USD/PLN wskazuje, ile złotych kosztuje dolar amerykański. Kurs reaguje na oczekiwane stopy procentowe, przepływy kapitału i lokalne czynniki. Szeroki indeks dolara może wzrosnąć, podczas gdy USD/PLN spada. Przeliczając wydatki, używaj pary walutowej rzeczywistej płatności."
         },
         {
           "type": "paragraph",
@@ -1316,7 +1561,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Również oddzielić kwotę faktycznie zamontowanego kosztów. Refinaria może zamknąć część wymiany w poprzedniej umowie, nawet jeśli cena referencyjna ropy naftowej nadal płynie. Wariant USD/BRL pomaga obliczyć koszt nowego zakupu bez ochrony, ale nie automatycznie opisuje kasy, która już ustawiła walutę. Przed podsumowaniem efektu szoku, dowiedź się, jaka cena jest otwarta, kiedy zostanie zapłacona i jak transakcja została zamontowana."
+          "text": "Oddziel bieżący kurs od kosztu ustalonego wcześniej w umowie. Rafineria mogła zabezpieczyć część waluty, chociaż cena referencyjna ropy nadal się zmienia. USD/PLN pozwala obliczyć koszt nowego niezabezpieczonego zakupu, ale nie opisuje automatycznie przepływów nabywcy, który ustalił kurs. Sprawdź otwartą cenę, termin płatności oraz warunki transakcji."
         },
         {
           "type": "heading",
@@ -1378,31 +1623,31 @@
         },
         {
           "type": "table",
-          "caption": "Fictywny przykład: jak koszty dostarczone mogą wzrosnąć z spadkobiercą Brenta",
+          "caption": "Hipotetyczny przykład: koszt dostawy rośnie mimo spadku Brent",
           "headers": [
-            "Składnik na baryl",
+            "Składnik za baryłkę",
             "Przed",
-            "Następnie"
+            "Po"
           ],
           "rows": [
             [
-              "Międzynarodowe referencje",
+              "Międzynarodowy punkt odniesienia",
               "80 USD",
-              "USD 78"
+              "78 USD"
             ],
             [
-              "Nagroda za ładunek",
+              "Premia za ładunek",
               "4 USD",
               "7 USD"
             ],
             [
-              "Fret",
+              "Fracht",
               "3 USD",
               "6 USD"
             ],
             [
-              "Całkowita dostawa, bez podatków",
-              "USD 87",
+              "Całkowity koszt dostawy przed podatkami",
+              "87 USD",
               "91 USD"
             ]
           ]
@@ -1442,42 +1687,42 @@
         {
           "type": "scene",
           "kind": "flow",
-          "title": "Od ceny ropy w USD do kosztu w realach",
-          "summary": "Trzy fikcyjne scenariusze pokazują wpływ ceny Brent, kursu oraz połączenia obu zmian względem 400 BRL za baryłkę, bez transportu i podatków.",
+          "title": "Od ceny ropy w USD do kosztu w złotych",
+          "summary": "Trzy hipotetyczne scenariusze pokazują wpływ Brent, kursu oraz obu zmian razem względem 320 zł za baryłkę, bez frachtu i podatków.",
           "states": [
             {
               "label": "Rośnie tylko dolar",
-              "description": "Brent w dolarach się nie zmienia, ale dolar kosztuje więcej reali.",
+              "description": "Brent w dolarach się nie zmienia, lecz dolar kosztuje więcej złotych.",
               "items": [
                 {
                   "label": "Brent",
                   "value": "80 USD"
                 },
                 {
-                  "label": "USD/BRL",
-                  "value": "5,50"
+                  "label": "USD/PLN",
+                  "value": "4,40 zł"
                 },
                 {
                   "label": "Koszt za baryłkę",
-                  "value": "440 BRL (+10%)"
+                  "value": "352 zł (+10%)"
                 }
               ]
             },
             {
               "label": "Drożeje tylko Brent",
-              "description": "Kurs pozostaje stały. Zmiana w realach wynika tylko z ceny międzynarodowej.",
+              "description": "Kurs pozostaje stały. Zmiana w złotych wynika jedynie z ceny międzynarodowej.",
               "items": [
                 {
                   "label": "Brent",
                   "value": "90 USD"
                 },
                 {
-                  "label": "USD/BRL",
-                  "value": "5,00"
+                  "label": "USD/PLN",
+                  "value": "4,00 zł"
                 },
                 {
                   "label": "Koszt za baryłkę",
-                  "value": "450 BRL (+12,5%)"
+                  "value": "360 zł (+12,5%)"
                 }
               ]
             },
@@ -1490,12 +1735,12 @@
                   "value": "90 USD"
                 },
                 {
-                  "label": "USD/BRL",
-                  "value": "5,50"
+                  "label": "USD/PLN",
+                  "value": "4,40 zł"
                 },
                 {
                   "label": "Koszt za baryłkę",
-                  "value": "495 BRL (+23,75%)"
+                  "value": "396 zł (+23,75%)"
                 }
               ]
             }
@@ -1503,7 +1748,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Zwiększ międzynarodową cenę w kwocie USD/BRL: USD 80 × 5,00 BRL = 400 BRL; USD 90 × 5,50 BRL = 495 BRL. Wynik to wartość konwertowanego baryła, a nie cena litru w miejscu. Derywy, refini, zapasy, ładunki, podatki i polityka handlowa wpływają na to, ile i kiedy szok dotyka konsumenta."
+          "text": "Pomnóż cenę międzynarodową przez hipotetyczny USD/PLN: 80 USD × 4,00 zł = 320 zł; 90 USD × 4,40 zł = 396 zł. To przeliczona cena baryłki, nie detaliczna cena litra. Pochodne produkty, przerób ropy, zapasy, fracht, podatki i polityka handlowa określają, jak szybko i w jakim stopniu szok dociera do konsumenta."
         },
         {
           "type": "heading",
@@ -1539,27 +1784,27 @@
         },
         {
           "type": "table",
-          "caption": "Porównanie szans, a nie prognozy",
+          "caption": "Porównywanie hipotez, a nie prognoz",
           "headers": [
-            "hipoteza",
-            "Co dać najpierw",
-            "Co będzie sprzeciwiało się czytaniu"
+            "Hipoteza",
+            "Co sprawdzić najpierw",
+            "Co osłabia hipotezę"
           ],
           "rows": [
             [
-              "Natychmiastowy brak ropy",
-              "Bliskie wygrane, zapasy i drogi dostawy",
-              "Ceny w najbliższym czasie wzrosną bez sygnałów fizycznego napięcia; przeglądaj region, godziny i dane"
+              "Niedobór ropy do natychmiastowej dostawy",
+              "Bliskie kontrakty, zapasy i trasy dostaw",
+              "Ceny bliskich kontraktów rosną bez fizycznego niedoboru; sprawdź region, terminy i dane."
             ],
             [
-              "Silniejsza globalna popyt",
+              "Wzrost popytu globalnego",
               "Konsumpcja, działalność przemysłowa i transport",
-              "Wysoka koncentracja w korytarzu lub jakości oleju"
+              "Wzrost ogranicza się do jednego korytarza lub rodzaju ropy."
             ],
             [
-              "Zmiana kosztów szans złota",
-              "Prawdziwy dolar, realny dolar i reakcja metalu w tym samym oknie",
-              "Złoto odporuje na realny wzrost stóp procentowych; bada innych nabywców i przepływów"
+              "Zmiana kosztu alternatywnego złota",
+              "Realne stopy, dolar i zachowanie złota w tym samym okresie",
+              "Złoto pozostaje odporne pomimo wzrostu realnych stóp; sprawdź innych nabywców i przepływy."
             ]
           ]
         },
@@ -1583,11 +1828,41 @@
         },
         {
           "type": "paragraph",
-          "text": "Wynik powinien trafić do budżetu, nie tylko na wykres. Zakup 10 000 baryłek po 80 USD, przy kursie 5 BRL za dolara, kosztuje 4 mln BRL. Po wzroście ceny do 88 USD i kursu do 5,25 BRL szacunkowy koszt wynosi 4,62 mln BRL przed pozostałymi kosztami. Różnica 620 000 BRL nie jest miarą straty firmy: część zakupów mogła mieć już ustaloną cenę, a koszty mogą wpłynąć na ceny sprzedaży. To miara ekspozycji, która w tym scenariuszu nie została jeszcze zabezpieczona."
+          "text": "Przelicz hipotetyczny budżet. Zakup 10 000 baryłek po 80 USD przy kursie 4,00 zł kosztuje 3 200 000 zł. Po wzroście ceny do 88 USD i kursu do 4,20 zł koszt wynosi 3 696 000 zł przed pozostałymi opłatami. Różnica 496 000 zł nie jest automatyczną stratą: część zakupów mogła mieć stałą cenę, a koszty wpłynąć na cenę sprzedaży. To pomiar niezabezpieczonej ekspozycji."
         },
         {
           "type": "paragraph",
-          "text": "Jeżeli firma zabezpieczyła połowę płatności po kursie 5 BRL za dolara, a drugą połowę rozlicza po kursie bieżącym, średni kurs wyniesie 5,125 BRL za dolara przed kosztem zabezpieczenia. Przy 88 USD za baryłkę wydatek sięgnie 4,51 mln BRL. Zabezpieczenie ogranicza wpływ kursu, ale surowiec wciąż może drożeć. W przypadku złota najpierw ustal, czy chodzi o siłę nabywczą, ryzyko walutowe czy spadek wartości określonego portfela."
+          "text": "Jeśli firma zabezpieczyła połowę płatności po 4,00 zł za USD, a drugą połowę rozlicza po 4,20 zł, średni kurs to 4,10 zł przed opłatami za zabezpieczenie. Przy 88 USD za baryłkę, zakup 10 000 baryłek kosztuje 3 608 000 zł. Zabezpieczenie kursu zmniejsza wpływ dolara, ale nie usuwa ryzyka droższej ropy. W przypadku złota ustal, czy chronisz siłę nabywczą, ekspozycję walutową, czy wartość portfela."
+        },
+        {
+          "type": "table",
+          "caption": "Hipotetyczny zakup 1000 baryłek i zabezpieczenie kursu",
+          "headers": [
+            "Scenariusz",
+            "Średni kurs PLN za USD",
+            "Koszt bez innych opłat"
+          ],
+          "rows": [
+            [
+              "80 USD za baryłkę, kurs początkowy 4,00 zł",
+              "4,00 zł",
+              "320 000 zł"
+            ],
+            [
+              "88 USD za baryłkę, kurs 4,40 zł, bez zabezpieczenia",
+              "4,40 zł",
+              "387 200 zł"
+            ],
+            [
+              "88 USD za baryłkę, połowa płatności zabezpieczona",
+              "4,20 zł",
+              "369 600 zł"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Jeśli połowa płatności jest ustalona po 4,00 zł, a połowa po 4,40 zł za USD, średni kurs wynosi 4,20 zł. Różnica 17 600 zł względem braku zabezpieczenia nie obejmuje kosztów kontraktu. Cena surowca i kurs stanowią odrębne źródła ryzyka."
         },
         {
           "type": "heading",

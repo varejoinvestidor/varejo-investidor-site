@@ -223,6 +223,36 @@
       "text": "Anote despesas essenciais e parcelas, depois simule uma perda parcial e uma perda total de renda. Compare os dois déficits com a reserva que pode resgatar no prazo necessário."
     },
     {
+      "type": "table",
+      "caption": "Reserva de emergência e fluxo de caixa (hipótese)",
+      "headers": [
+        "Situação mensal",
+        "Saldo mensal",
+        "Reserva inicial de R$ 18.000"
+      ],
+      "rows": [
+        [
+          "Renda R$ 6.000; contas R$ 4.500",
+          "+R$ 1.500",
+          "Sem necessidade de saque"
+        ],
+        [
+          "Renda R$ 3.000; contas R$ 4.500",
+          "−R$ 1.500",
+          "12 meses"
+        ],
+        [
+          "Sem renda; contas R$ 4.500",
+          "−R$ 4.500",
+          "4 meses"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Os valores são fictícios, sem rendimento, aportes ou gastos extraordinários. Uma reserva pode durar muito menos quando a renda cessa do que em um choque parcial. Antes de alterar a carteira de longo prazo, registre o calendário das despesas e o prazo de resgate de cada ativo."
+    },
+    {
       "type": "heading",
       "id": "divida-e-liquidez",
       "level": 2,
@@ -249,6 +279,41 @@
     {
       "type": "paragraph",
       "text": "Um negócio pode manter as vendas apesar da desaceleração e ainda perder margem. Imagine uma empresa com vendas mensais de R$ 100.000, custos variáveis de R$ 60.000 e despesas operacionais fixas de R$ 30.000. Restam R$ 10.000 antes de juros e impostos. Se as vendas caírem 10% e os custos variáveis permanecerem em 60% da receita, o resultado cai para R$ 6.000: redução de 40%, porque as despesas fixas não acompanharam as vendas."
+    },
+    {
+      "type": "table",
+      "caption": "Como o lucro operacional reage à redução de vendas (hipótese)",
+      "headers": [
+        "Componente mensal",
+        "Antes",
+        "Vendas caem 20%"
+      ],
+      "rows": [
+        [
+          "Faturamento",
+          "R$ 250.000",
+          "R$ 200.000"
+        ],
+        [
+          "Custo variável (60%)",
+          "R$ 150.000",
+          "R$ 120.000"
+        ],
+        [
+          "Custo operacional fixo",
+          "R$ 75.000",
+          "R$ 75.000"
+        ],
+        [
+          "Lucro operacional",
+          "R$ 25.000",
+          "R$ 5.000"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "O faturamento diminui 20%, mas o lucro operacional cai 80% porque os gastos fixos não acompanham a queda das vendas. Ainda não há juros nem impostos no cálculo. O exemplo não representa uma companhia real. Para avaliar uma empresa, examine também sua posição de caixa, estoques, prazos de recebimento e vencimentos da dívida."
     },
     {
       "type": "paragraph",

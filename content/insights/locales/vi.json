@@ -22,7 +22,7 @@
       "description": "Đọc sổ lệnh Bitcoin, so sánh các loại lệnh và phương thức lưu ký, đồng thời ước tính tác động của một đợt giảm giá lên danh mục.",
       "category": "crypto",
       "author": "Varejo Investidor Research",
-      "personaLead": "Lobo",
+      "personaLead": "lobo",
       "datePublished": "2026-03-04",
       "dateModified": "2026-12-08",
       "image": "/markets/card-art/cripto/08.webp",
@@ -57,12 +57,12 @@
         {
           "type": "figure",
           "src": "/markets/card-art/cripto/09.webp",
-          "alt": "Harpia bên cạnh các lớp khối, đại diện cho mức độ cung cấp",
-          "caption": "Đọc sách theo lớp: số lượng ở mức giá tốt nhất, số lượng ở mức độ sau và giá trung bình cho toàn bộ thứ tự."
+          "alt": "Harpia đứng bên các lớp của sổ lệnh",
+          "caption": "Đọc độ sâu sổ lệnh theo từng mức giá: khối lượng tại giá tốt nhất, các mức tiếp theo và giá khớp bình quân."
         },
         {
           "type": "paragraph",
-          "text": "Thanh khoản phụ thuộc từng cặp và sàn. BTC/USD giao dịch sôi động ở một sàn không có nghĩa BTC/BRL cũng có độ sâu như vậy tại sàn khác. Bán BTC lấy token neo USD rồi đổi sang BRL là hai giao dịch, mỗi giao dịch có spread, độ sâu, phí và thời gian riêng. Nếu đích cuối là tài khoản ngân hàng bằng BRL, so sánh số tiền ròng đến tài khoản thay vì chỉ nhìn chi phí lần bán đầu."
+          "text": "Thanh khoản phụ thuộc từng cặp và sàn. BTC/USD giao dịch sôi động ở một sàn không có nghĩa BTC/VND cũng có độ sâu như vậy tại sàn khác. Bán BTC lấy token neo USD rồi đổi sang VND là hai giao dịch, mỗi giao dịch có spread, độ sâu, phí và thời gian riêng. Nếu đích cuối là tài khoản ngân hàng bằng VND, so sánh số tiền ròng đến tài khoản thay vì chỉ nhìn chi phí lần bán đầu."
         },
         {
           "type": "paragraph",
@@ -71,6 +71,36 @@
         {
           "type": "paragraph",
           "text": "Giả sử giá mua cao nhất là 59.950 USD và giá bán thấp nhất là 60.050 USD. Spread là 100 USD, tương đương khoảng 0,17% giá giữa 60.000 USD. Mua ngay 0,1 BTC tốn 6.005 USD; bán lại ngay cùng khối lượng thu về 5.995 USD nếu lệnh vẫn còn đủ. Chênh lệch 10 USD xuất hiện ngay cả khi giá giữa không đổi, không có trượt giá ngoài hai mức tốt nhất và chưa tính phí. Sao kê không nhất thiết kê khoản này riêng."
+        },
+        {
+          "type": "table",
+          "caption": "Chi phí bán 0,3 BTC (giả định)",
+          "headers": [
+            "Khối lượng",
+            "Giá mỗi BTC",
+            "Tiền nhận"
+          ],
+          "rows": [
+            [
+              "0,2 BTC",
+              "1.500.000.000 VND",
+              "300.000.000 VND"
+            ],
+            [
+              "0,1 BTC",
+              "1.490.000.000 VND",
+              "149.000.000 VND"
+            ],
+            [
+              "Tổng 0,3 BTC",
+              "Bình quân 1.496.666.667 VND",
+              "449.000.000 VND"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Nếu đủ khối lượng ở giá đầu tiên, số tiền tham chiếu là 450 triệu đồng. Chênh lệch một triệu đồng, khoảng 0,22%, chưa tính phí. Ví dụ không phải báo giá và không giả định mọi sàn có độ sâu giống nhau; hãy so sánh giá khớp bình quân trên toàn bộ lệnh."
         },
         {
           "type": "heading",
@@ -132,32 +162,32 @@
         },
         {
           "type": "table",
-          "caption": "Những gì mỗi loại lệnh kiểm soát",
+          "caption": "Khả năng kiểm soát của từng loại lệnh",
           "headers": [
             "Loại lệnh",
-            "Những gì bạn có thể định nghĩa",
-            "Điều gì vẫn không chắc chắn"
+            "Có thể xác định",
+            "Không được bảo đảm"
           ],
           "rows": [
             [
-              "Thị trường",
-              "Số lượng hoặc giá trị để giao dịch, theo nền tảng",
-              "Giá trung bình nếu sách thay đổi hoặc nếu ưu đãi tốt nhất là nhỏ"
+              "Lệnh thị trường",
+              "Số lượng hoặc giá trị giao dịch",
+              "Giá khớp bình quân"
             ],
             [
-              "Giới hạn",
-              "Giá bán tối đa hoặc giá bán tối thiểu",
-              "Khi nào và số lượng nào thì sẽ được thực hiện"
+              "Lệnh giới hạn",
+              "Giá mua tối đa hoặc giá bán tối thiểu",
+              "Khớp lệnh, thời điểm và số lượng"
             ],
             [
-              "Stop thị trường",
-              "Giá bán khi có sẵn",
-              "Giá cả sau khi bắn"
+              "Lệnh dừng thị trường",
+              "Giá kích hoạt nếu có",
+              "Giá khớp sau kích hoạt"
             ],
             [
-              "Stop hạn chế",
-              "Giá và giá hạn khi có sẵn",
-              "- Thực hiện sau khi bắn nếu giá vượt quá giới hạn"
+              "Lệnh dừng giới hạn",
+              "Giá kích hoạt và giới hạn",
+              "Khớp khi giá vượt giới hạn"
             ]
           ]
         },
@@ -182,8 +212,8 @@
         {
           "type": "figure",
           "src": "/markets/card-art/cripto/02.webp",
-          "alt": "Cây bùn kiểm tra với một lúp các vòng tròn giữa các khối",
-          "caption": "Chuyển hàng có ba điểm xác minh: địa chỉ, mạng lưới và xác nhận nhận."
+          "alt": "Formiga dùng kính lúp kiểm tra các bước chuyển tài sản",
+          "caption": "Ba điểm kiểm tra khi chuyển tài sản: địa chỉ, mạng lưới và xác nhận giao dịch."
         },
         {
           "type": "paragraph",
@@ -191,11 +221,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Sự phân biệt sở hữu, bảo tồn và thực hiện tránh sự nhầm lẫn chung. Một môi giới có thể tập trung giao dịch và giữ tài sản với một người bảo tồn khác; một ví bảo tồn có thể lưu trữ chìa khóa nhưng không cung cấp thị trường hoặc rút tiền ngân hàng. Hãy hỏi ai hoạt động mỗi giai đoạn, ai trả lời cho sự không sẵn dùng và làm thế nào bạn xác định rằng chuyển động đã hoàn thành. Ý tưởng rằng hai dịch vụ khác nhau thay thế cần phải được thể hiện với các dòng chảy này, không được giả định."
+          "text": "Phân biệt sở hữu, lưu ký và khớp lệnh. Môi giới có thể cung cấp dịch vụ giao dịch nhưng giao việc lưu ký cho đơn vị khác; ví tự quản giúp kiểm soát khóa nhưng không mặc nhiên có thị trường hoặc khả năng rút trực tiếp về ngân hàng. Hãy xác định bên thực hiện từng chức năng, phí và thời gian chuyển tài sản."
         },
         {
           "type": "paragraph",
-          "text": "Khi so sánh các nhà cung cấp, hãy tìm kiếm theo quy định sở hữu hợp pháp của các tài sản, giới hạn rút tiền, khả năng sử dụng tài sản của khách hàng và xử lý dự kiến trong trường hợp thất bại. Một tuyên bố về các khoản tiền đặt cọc, một cách riêng biệt, không trả lời tất cả các câu hỏi này: xem tài sản không đủ để biết tất cả các nghĩa vụ của nhà cung cấp, bảo đảm của bạn cho bên thứ ba hoặc thời hạn trả lại. Bảo vệ và thủ tục có thể khác nhau tùy thuộc vào thẩm quyền và hợp đồng."
+          "text": "Khi so sánh nhà cung cấp, kiểm tra quyền sở hữu pháp lý, cách tài sản khách hàng được tách biệt, điều kiện rút tài sản và quy trình khi dịch vụ gián đoạn. Không dựa vào số dư hiển thị để suy ra khả năng thực hiện giao dịch."
         },
         {
           "type": "paragraph",
@@ -209,19 +239,49 @@
         },
         {
           "type": "paragraph",
-          "text": "Trong danh mục giả định trị giá 100.000 BRL, Bitcoin chiếm 5.000 BRL. Nếu vị thế này mất 40% trong khi phần còn lại đứng yên, danh mục mất 2.000 BRL, tức 2% giá trị ban đầu. Nếu 95.000 BRL tài sản còn lại cũng giảm 10%, khoản lỗ chung là 11.500 BRL. Hãy thử nhiều cú sốc đồng thời: tương quan có thể đổi và tỷ giá có thể làm khác lợi nhuận tính bằng BRL. Đây không phải dự báo giá hay khuyến nghị phân bổ."
+          "text": "Trong danh mục giả định trị giá 500.000.000 VND, Bitcoin chiếm 25.000.000 VND. Nếu vị thế này mất 40% trong khi phần còn lại đứng yên, danh mục mất 10.000.000 VND, tức 2% giá trị ban đầu. Nếu 475.000.000 VND tài sản còn lại cũng giảm 10%, khoản lỗ chung là 57.500.000 VND. Hãy thử nhiều cú sốc đồng thời: tương quan có thể đổi và tỷ giá có thể làm khác lợi nhuận tính bằng VND. Đây không phải dự báo giá hay khuyến nghị phân bổ."
         },
         {
           "type": "paragraph",
-          "text": "Ví dụ về tỷ giá: BTC giảm từ 60.000 USD xuống 54.000 USD, tức −10%. Nếu đồng đô la đồng thời tăng từ 5,00 BRL lên 5,50 BRL, giá quy đổi lý thuyết của 1 BTC giảm từ 300.000 BRL xuống 297.000 BRL, tức giảm 1%, chưa kể phí hay chênh lệch giữa thị trường. Không cộng phần trăm; hãy nhân hai hệ số 0,90 và 1,10. Theo dõi danh mục bằng đồng tiền dùng cho mục tiêu và chi tiêu, đồng thời ghi riêng phần chịu rủi ro tỷ giá."
+          "text": "Ví dụ về tỷ giá: BTC giảm từ 60.000 USD xuống 54.000 USD, tức −10%. Nếu đồng đô la đồng thời tăng từ 25.000 VND lên 27.500 VND, giá quy đổi lý thuyết của 1 BTC giảm từ 1.500.000.000 VND xuống 1.485.000.000 VND, tức giảm 1%, chưa kể phí hay chênh lệch giữa thị trường. Không cộng phần trăm; hãy nhân hai hệ số 0,90 và 1,10. Theo dõi danh mục bằng đồng tiền dùng cho mục tiêu và chi tiêu, đồng thời ghi riêng phần chịu rủi ro tỷ giá."
         },
         {
           "type": "paragraph",
-          "text": "Tỷ lệ lãi, điều kiện tín dụng và thèm ăn rủi ro có thể ảnh hưởng đồng thời đến Bitcoin, cổ phiếu và trao đổi. Nếu BTC và một chỉ số công nghệ rơi vào cùng một tuần, điều này không thể tiết lộ một mình lý do hay bằng chứng rằng họ sẽ luôn rơi cùng nhau. Harpia so sánh các cửa sổ khác nhau và kiểm tra xem mối quan hệ có tái xuất hiện trong các tình huống căng thẳng. Nó cũng phân biệt một sự kiện riêng của mạng từ một sự thay đổi trong cơ sở hạ tầng giao dịch: cả hai có thể di chuyển trong tỷ lệ, nhưng ảnh hưởng đến khả năng giữ hoặc chuyển đổi theo các con đường khác nhau."
+          "text": "Lãi suất, tín dụng và khẩu vị rủi ro có thể tác động cùng lúc đến Bitcoin, cổ phiếu và trái phiếu. Tương quan lịch sử là kết quả quan sát trong một giai đoạn cụ thể, không phải cam kết về mối quan hệ trong tương lai. Hãy thử thêm kịch bản nhiều nhóm tài sản cùng giảm."
         },
         {
           "type": "paragraph",
           "text": "Hãy bắt đầu bằng mức lỗ có thể chịu. Nếu ngân sách lỗ dành cho vị thế là 2% danh mục và giả định cú sốc −40%, lấy 2% chia 40% được tỷ trọng ban đầu 5%, nếu phần còn lại đứng yên. Đây không phải giới hạn lỗ được bảo đảm: phí, giá khớp xấu hơn, gián đoạn truy cập hoặc cú sốc lớn hơn sẽ làm kết quả khác. Phép tính chỉ dùng để đo mức phơi nhiễm."
+        },
+        {
+          "type": "table",
+          "caption": "Kiểm tra mức lỗ danh mục giả định",
+          "headers": [
+            "Vị thế",
+            "Kịch bản",
+            "Tác động"
+          ],
+          "rows": [
+            [
+              "BTC 50.000.000 VND",
+              "Giảm 40%",
+              "−20.000.000 VND"
+            ],
+            [
+              "Tài sản khác 450.000.000 VND",
+              "Giảm 5%",
+              "−22.500.000 VND"
+            ],
+            [
+              "Tổng 500.000.000 VND",
+              "Cú sốc đồng thời",
+              "−42.500.000 VND (−8,5%)"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Nếu hai nhóm tài sản cùng giảm, số dư còn 457,5 triệu đồng trước phí và thuế. Phân bổ 10% vào BTC không có nghĩa mức lỗ tối đa là 10%; phần còn lại cũng chịu các yếu tố rủi ro. Dùng bài kiểm tra để đánh giá khả năng đáp ứng nghĩa vụ tiền mặt."
         },
         {
           "type": "heading",
@@ -320,7 +380,7 @@
       "description": "Nhận biết các giai đoạn của chu kỳ, đọc dữ liệu hoạt động, lạm phát và tín dụng, rồi kiểm tra ngân sách trước cú sốc thu nhập.",
       "category": "risk",
       "author": "Varejo Investidor Research",
-      "personaLead": "Formiga",
+      "personaLead": "formiga",
       "datePublished": "2026-02-26",
       "dateModified": "2026-12-08",
       "image": "/banners/artes/formiga-harpia-v2.webp",
@@ -359,8 +419,8 @@
         {
           "type": "figure",
           "src": "/markets/card-art/acoes/04.webp",
-          "alt": "Tạo ra trước các khuôn khổ đại diện cho các hoạt động và lĩnh vực khác nhau của nền kinh tế",
-          "caption": "Hãy xem những gì di chuyển thu nhập của mỗi ngành: tiêu thụ, tín dụng và nhu cầu bên ngoài không nhất thiết phải phát triển cùng nhau."
+          "alt": "Formiga trước các biểu tượng hoạt động kinh tế",
+          "caption": "Tiêu dùng, tín dụng và nhu cầu bên ngoài không nhất thiết tăng cùng nhau; xem yếu tố ảnh hưởng từng ngành."
         },
         {
           "type": "heading",
@@ -370,7 +430,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Hoạt động đo những gì mọi người và các công ty sản xuất và mua. tín dụng đáp ứng cả khả năng vay và mong muốn lấy tiền vay. Vì giá của một tài sản phản ánh kỳ vọng về kết quả trong tương lai, chi phí chờ đợi cho họ và tiền thưởng cần thiết để có thể chịu rủi ro. Do đó, chứng khoán có thể phản ứng trước khi sản xuất, và tín dụng có thể vẫn đắt tiền ngay cả khi một ngành bắt đầu phục hồi."
+          "text": "Chỉ báo hoạt động phản ánh sản xuất, thu nhập và chi tiêu. Tín dụng phản ánh khả năng và mức sẵn lòng vay, còn chứng khoán phản ánh kỳ vọng về lợi nhuận và chi phí vốn tương lai. Các chu kỳ có thể diễn biến lệch nhau."
         },
         {
           "type": "paragraph",
@@ -388,27 +448,27 @@
         },
         {
           "type": "table",
-          "caption": "3 dấu hiệu để so sánh trong suốt nhiều phát hành",
+          "caption": "Ba nhóm dữ liệu cần đối chiếu qua nhiều kỳ",
           "headers": [
-            "Dấu hiệu",
-            "Nơi nhìn",
-            "Cẩn thận với giải thích"
+            "Chỉ báo",
+            "Dữ liệu cần xem",
+            "Lưu ý"
           ],
           "rows": [
             [
               "Hoạt động",
-              "GDP thực tế, sản xuất và việc làm",
-              "So sánh các khoảng thời gian tương đương; một bản tiết lộ có thể được xem xét."
+              "GDP thực, sản xuất và việc làm",
+              "So sánh cùng kỳ; dữ liệu có thể được điều chỉnh."
             ],
             [
-              "Tỷ lệ lạm phát",
-              "IPCA và các thành phần của nó",
-              "Tỷ lệ lạm phát giảm không có nghĩa là giá đã giảm."
+              "Lạm phát",
+              "CPI và các nhóm thành phần; IPCA là ví dụ tại Brazil.",
+              "Lạm phát chậm lại không đồng nghĩa giá giảm."
             ],
             [
               "Tín dụng",
-              "Thuế cho người nhận, khoản giao và bất hợp lệ",
-              "Tỷ lệ cơ bản không phải là tỷ lệ cuối cùng của khoản vay."
+              "Chi phí vay, khối lượng tín dụng và nợ quá hạn",
+              "Lãi suất chính sách không phải chi phí vay cuối cùng."
             ]
           ]
         },
@@ -446,7 +506,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Trong một cuộc xung đột nhu cầu, các gia đình hoặc doanh nghiệp đi tiêu ít hơn, và sản xuất có thể mất sức mạnh. Trong một cuộc xung đột cung cấp, sự hạn chế phát sinh trong khả năng sản xuất hoặc cung cấp: năng lượng đắt hơn, một thu nhỏ hơn hoặc một con đường logistics bị gián đoạn có thể làm tăng chi phí ngay cả với hoạt động yếu. Vì một sự căng thẳng tài chính có thể tạo ra khó khăn để tái tạo nợ và duy trì vốn quay trước khi vấn đề xuất hiện trong nhu cầu cuối cùng."
+          "text": "Trong cú sốc cầu, hộ gia đình và doanh nghiệp giảm chi tiêu, làm sản lượng và việc làm chịu áp lực. Trong cú sốc cung, chi phí đầu vào tăng hoặc hàng hóa khó tìm dù nhu cầu không tăng. Thắt chặt tài chính có thể làm chi phí vốn tăng và hạn chế tái cấp vốn. Cần nhận diện cơ chế trước khi suy luận về thị trường."
         },
         {
           "type": "paragraph",
@@ -464,7 +524,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Một gia đình có thu nhập tháng 6.000 BRL, chi thiết yếu gồm cả trả góp 4.500 BRL và dự phòng có thể sử dụng 9.000 BRL. Nếu thu nhập giảm 30% và chi phí tăng 300 BRL, thu nhập còn 4.200 BRL trong khi hóa đơn là 4.800 BRL. Thiếu 600 BRL mỗi tháng khác với mất hẳn thu nhập: khi không còn khoản thu nào, các hóa đơn vẫn tiêu tốn 4.800 BRL một tháng."
+          "text": "Một gia đình có thu nhập tháng 30.000.000 VND, chi thiết yếu gồm cả trả góp 22.500.000 VND và dự phòng có thể sử dụng 45.000.000 VND. Nếu thu nhập giảm 30% và chi phí tăng 1.500.000 VND, thu nhập còn 21.000.000 VND trong khi hóa đơn là 24.000.000 VND. Thiếu 3.000.000 VND mỗi tháng khác với mất hẳn thu nhập: khi không còn khoản thu nào, các hóa đơn vẫn tiêu tốn 24.000.000 VND một tháng."
         },
         {
           "type": "scene",
@@ -478,33 +538,33 @@
               "items": [
                 {
                   "label": "Thu nhập tháng",
-                  "value": "6.000 BRL"
+                  "value": "30.000.000 VND"
                 },
                 {
                   "label": "Chi tiêu tháng",
-                  "value": "4.500 BRL"
+                  "value": "22.500.000 VND"
                 },
                 {
                   "label": "Số dư tháng",
-                  "value": "+1.500 BRL"
+                  "value": "+7.500.000 VND"
                 }
               ]
             },
             {
               "label": "Giảm thu nhập",
-              "description": "Thiếu 600 BRL mỗi tháng sẽ dùng hết dự phòng 9.000 BRL trong 15 tháng nếu các giả định giữ nguyên.",
+              "description": "Thiếu 3.000.000 VND mỗi tháng sẽ dùng hết dự phòng 45.000.000 VND trong 15 tháng nếu các giả định giữ nguyên.",
               "items": [
                 {
                   "label": "Thu nhập tháng",
-                  "value": "4.200 BRL"
+                  "value": "21.000.000 VND"
                 },
                 {
                   "label": "Chi tiêu tháng",
-                  "value": "4.800 BRL"
+                  "value": "24.000.000 VND"
                 },
                 {
                   "label": "Số dư tháng",
-                  "value": "−600 BRL"
+                  "value": "−3.000.000 VND"
                 }
               ]
             },
@@ -514,15 +574,15 @@
               "items": [
                 {
                   "label": "Thu nhập tháng",
-                  "value": "0 BRL"
+                  "value": "0 VND"
                 },
                 {
                   "label": "Chi tiêu tháng",
-                  "value": "4.800 BRL"
+                  "value": "24.000.000 VND"
                 },
                 {
                   "label": "Số dư tháng",
-                  "value": "−4.800 BRL"
+                  "value": "−24.000.000 VND"
                 }
               ]
             }
@@ -533,6 +593,36 @@
           "persona": "formiga",
           "title": "Formiga",
           "text": "Ghi lại chi phí cơ bản và các chi phí, sau đó mô phỏng một mất mát một phần và một mất thu nhập tổng. So sánh hai thâm hụt với dự trữ mà bạn có thể tiết kiệm trong thời gian cần thiết."
+        },
+        {
+          "type": "table",
+          "caption": "Ngân sách tháng và tiền dự phòng (giả định)",
+          "headers": [
+            "Tình huống",
+            "Dòng tiền tháng",
+            "Dự phòng 36 triệu đồng"
+          ],
+          "rows": [
+            [
+              "Thu 24 triệu, chi 18 triệu VND",
+              "+6 triệu VND",
+              "Có thể bổ sung"
+            ],
+            [
+              "Thu 15 triệu, chi 18 triệu VND",
+              "−3 triệu VND",
+              "12 tháng"
+            ],
+            [
+              "Thu 0, chi 18 triệu VND",
+              "−18 triệu VND",
+              "2 tháng"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Không tính chi phí phát sinh hoặc lãi trên số dư. Thời gian cạn dự phòng phụ thuộc mức thiếu hụt hàng tháng, không phải tỷ lệ suy giảm thu nhập riêng lẻ. Khi dòng tiền âm, hãy xác định khoản góp đầu tư nào có thể điều chỉnh mà không ảnh hưởng nghĩa vụ đến hạn."
         },
         {
           "type": "heading",
@@ -550,7 +640,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Mô phỏng này giả định sau cú sốc, chi phí không đổi và dự phòng không sinh lãi hay được bổ sung. Ngoài đời, giá, khoản chi phát sinh và thu nhập không đều sẽ thay đổi diễn biến. Nếu phải chi đột xuất 2.400 BRL từ dự phòng 9.000 BRL, còn 6.600 BRL, đủ 11 tháng thiếu 600 BRL mỗi tháng, thay vì 15 tháng trước đó. Lập lịch từng tháng để thấy vì sao cùng mức chi bình quân năm vẫn có rủi ro khác."
+          "text": "Mô phỏng này giả định sau cú sốc, chi phí không đổi và dự phòng không sinh lãi hay được bổ sung. Ngoài đời, giá, khoản chi phát sinh và thu nhập không đều sẽ thay đổi diễn biến. Nếu phải chi đột xuất 12.000.000 VND từ dự phòng 45.000.000 VND, còn 33.000.000 VND, đủ 11 tháng thiếu 3.000.000 VND mỗi tháng, thay vì 15 tháng trước đó. Lập lịch từng tháng để thấy vì sao cùng mức chi bình quân năm vẫn có rủi ro khác."
         },
         {
           "type": "heading",
@@ -560,7 +650,42 @@
         },
         {
           "type": "paragraph",
-          "text": "Một doanh nghiệp có thể giữ được doanh số trong giai đoạn chậm lại nhưng vẫn bị thu hẹp biên lợi nhuận. Ví dụ doanh thu tháng là 100.000 BRL, chi phí biến đổi 60.000 BRL và chi phí vận hành cố định 30.000 BRL, còn 10.000 BRL trước lãi vay và thuế. Nếu doanh thu giảm 10% nhưng chi phí biến đổi vẫn bằng 60% doanh thu, kết quả còn 6.000 BRL, giảm 40% do chi phí cố định không giảm theo doanh số."
+          "text": "Một doanh nghiệp có thể giữ được doanh số trong giai đoạn chậm lại nhưng vẫn bị thu hẹp biên lợi nhuận. Ví dụ doanh thu tháng là 500.000.000 VND, chi phí biến đổi 300.000.000 VND và chi phí vận hành cố định 150.000.000 VND, còn 50.000.000 VND trước lãi vay và thuế. Nếu doanh thu giảm 10% nhưng chi phí biến đổi vẫn bằng 60% doanh thu, kết quả còn 30.000.000 VND, giảm 40% do chi phí cố định không giảm theo doanh số."
+        },
+        {
+          "type": "table",
+          "caption": "Doanh số và đòn bẩy hoạt động (giả định)",
+          "headers": [
+            "Khoản mục",
+            "Ban đầu",
+            "Doanh số giảm 20%"
+          ],
+          "rows": [
+            [
+              "Doanh số",
+              "500 triệu VND",
+              "400 triệu VND"
+            ],
+            [
+              "Chi phí biến đổi 60%",
+              "300 triệu VND",
+              "240 triệu VND"
+            ],
+            [
+              "Chi phí cố định",
+              "150 triệu VND",
+              "150 triệu VND"
+            ],
+            [
+              "Lợi nhuận hoạt động",
+              "50 triệu VND",
+              "10 triệu VND"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Doanh số giảm 20% nhưng lợi nhuận hoạt động giảm 80% vì chi phí cố định vẫn phải trả. Chưa tính lãi vay và thuế. Cần xem thêm khả năng thu tiền từ khách hàng, lượng hàng tồn kho và kỳ hạn trả nợ trước khi kết luận về sức khỏe doanh nghiệp."
         },
         {
           "type": "paragraph",
@@ -655,7 +780,7 @@
       "description": "Tìm hiểu cách kỳ vọng lãi suất và vốn vay bằng USD ảnh hưởng tới tỷ giá, tín dụng và lợi nhuận danh mục.",
       "category": "monetary-policy",
       "author": "Varejo Investidor Research",
-      "personaLead": "Harpia",
+      "personaLead": "harpia",
       "datePublished": "2026-02-10",
       "dateModified": "2026-12-08",
       "image": "/markets/card-art/forex/05.webp",
@@ -716,8 +841,8 @@
         {
           "type": "figure",
           "src": "/banners/artes/corretora-forex-harpia-v1.webp",
-          "alt": "Vòng bạc của nhà đầu tư bao quanh bởi các biểu tượng của tiền tệ và hàng hóa",
-          "caption": "Giá của đồng đô la trong một chiếc hộp rộng và tỷ lệ của một cặp cá nhân đáp ứng với các lực lượng khác nhau."
+          "alt": "Harpia quan sát các đồng tiền và hàng hóa",
+          "caption": "Chỉ số USD theo rổ tiền và tỷ giá từng cặp chịu ảnh hưởng của những yếu tố khác nhau."
         },
         {
           "type": "heading",
@@ -731,11 +856,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Cách yết giá quyết định cách đọc. Khi USD/BRL tăng từ 5,00 lên 5,50, một USD mua được nhiều hơn 10% BRL; một BRL tính bằng USD giảm từ 0,20 USD xuống khoảng 0,1818 USD, tức khoảng 9,09%. Hai tỷ lệ không đối xứng vì mẫu số thay đổi. Trước khi đối chiếu đồ thị, hãy xác định bạn đang đo USD bằng nội tệ hay nội tệ bằng USD."
+          "text": "Cách yết giá quyết định cách đọc. Trong ví dụ giả định, USD/VND tăng từ 25.000 lên 27.500: một USD mua được nhiều hơn 10% VND. Ngược lại, giá một VND tính bằng USD giảm từ 0,000040 xuống khoảng 0,00003636 USD, tức khoảng 9,09%. Tỷ lệ không đối xứng vì mẫu số thay đổi. Cần xác định rõ đồng tiền cơ sở khi so sánh."
         },
         {
           "type": "paragraph",
-          "text": "Mức độ tỷ lệ và tốc độ di chuyển cũng nói những điều khác nhau. Một đồng tiền tương đối ổn định ở 5,50 có thể tương thích với các hợp đồng đã được điều chỉnh ở mức đó. Một mức cao từ 5,00 đến 5,50 trong một thời gian ngắn có thể tạo ra sự thiếu tiền mặt trong các công ty chưa nhận được trong đô la hoặc cần phải khôi phục kho nhanh chóng. Trong chuyển sang giá, xem xét kho, cạnh tranh, thời gian giao hàng, tỷ lệ tiền tệ và khả năng chuyển chi phí. Một biến đổi tiền tệ không tự động biến đổi tương tự trong giá của cửa hàng."
+          "text": "Mức tỷ giá và tốc độ biến động có ý nghĩa khác nhau. Tỷ giá ổn định ở 27.500 VND/USD có thể đã được phản ánh trong hợp đồng, nhưng tăng nhanh từ 25.000 lên 27.500 có thể gây thiếu hụt dòng tiền cho doanh nghiệp chưa phòng hộ hoặc cần bổ sung hàng tồn kho. Các mức này là giả định, không phải tỷ giá hôm nay."
         },
         {
           "type": "heading",
@@ -745,17 +870,17 @@
         },
         {
           "type": "paragraph",
-          "text": "Doanh nghiệp thu nội tệ và nợ 100.000 USD. Nếu mỗi USD tăng từ 5,00 lên 5,50 đơn vị nội tệ, nghĩa vụ tăng từ 500.000 lên 550.000 đơn vị, chưa tính lãi và không có phòng hộ. Doanh thu USD có thể bù một phần nhưng phải tính đúng giá trị và thời hạn: doanh thu năm sau không trả được nợ đáo hạn ngày mai."
+          "text": "Doanh nghiệp giả định thu VND và nợ 100.000 USD. Khi tỷ giá tăng từ 25.000 lên 27.500 VND/USD, nghĩa vụ quy đổi tăng từ 2,5 tỷ lên 2,75 tỷ đồng, trước lãi vay và khi chưa phòng hộ. Doanh thu USD có thể bù đắp nhưng phải khớp giá trị và thời hạn; thu nhập năm sau không thể tự thanh toán khoản nợ đáo hạn ngày mai."
         },
         {
           "type": "scene",
           "kind": "flow",
           "title": "Mô phỏng 3D: từ tỷ giá đến dòng tiền",
-          "summary": "So sánh hai tỷ giá đối với cùng một khoản nợ giả định bằng USD.",
+          "summary": "So sánh hai tỷ giá giả định VND/USD đối với cùng khoản nợ USD.",
           "states": [
             {
               "label": "Tỷ giá ban đầu",
-              "description": "Ở tỷ giá 5,00, khoản nợ tương đương 500.000 đơn vị nội tệ.",
+              "description": "Tại 25.000 VND/USD, khoản nợ tương đương 2,5 tỷ VND.",
               "items": [
                 {
                   "label": "Nợ gốc",
@@ -763,17 +888,17 @@
                 },
                 {
                   "label": "Tỷ giá",
-                  "value": "5,00 nội tệ/USD"
+                  "value": "25.000 VND/USD"
                 },
                 {
                   "label": "Giá trị quy đổi",
-                  "value": "500.000"
+                  "value": "2.500.000.000 VND"
                 }
               ]
             },
             {
               "label": "Đồng USD đắt hơn",
-              "description": "Nợ tính bằng USD không đổi. Doanh nghiệp cần thêm 50.000 đơn vị nội tệ, trước lãi vay và phòng hộ.",
+              "description": "Nợ USD không đổi, cần thêm 250 triệu VND trước lãi vay và phòng hộ.",
               "items": [
                 {
                   "label": "Nợ gốc",
@@ -781,11 +906,11 @@
                 },
                 {
                   "label": "Tỷ giá",
-                  "value": "5,50 nội tệ/USD"
+                  "value": "27.500 VND/USD"
                 },
                 {
                   "label": "Giá trị quy đổi",
-                  "value": "550.000 (+10%)"
+                  "value": "2.750.000.000 VND (+10%)"
                 }
               ]
             }
@@ -798,6 +923,36 @@
         {
           "type": "paragraph",
           "text": "Tách ba mức giá: tỷ giá giao ngay, lãi suất tham chiếu cho khoản vay và phần bù lãi suất mà người vay phải trả so với mốc đó. Ngay cả khi gốc USD không đổi, chi phí nội tệ có thể tăng vì tỷ giá, lãi tham chiếu, rủi ro tín dụng hoặc cả ba. Với nợ lãi suất cố định, lãi tham chiếu mới không đổi tiền lãi hợp đồng nhưng có thể làm khác chi phí tái cấp vốn khi đáo hạn."
+        },
+        {
+          "type": "table",
+          "caption": "Khoản nghĩa vụ 1.000 USD (giả định)",
+          "headers": [
+            "Tỷ giá VND/USD",
+            "Số tiền cần",
+            "Chênh lệch"
+          ],
+          "rows": [
+            [
+              "25.000",
+              "25.000.000 VND",
+              "0 VND"
+            ],
+            [
+              "26.250",
+              "26.250.000 VND",
+              "+1.250.000 VND"
+            ],
+            [
+              "23.750",
+              "23.750.000 VND",
+              "−1.250.000 VND"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Khoản nợ gốc bằng USD giữ nguyên. Mỗi kịch bản thay đổi tỷ giá 5% so với mốc giả định làm số tiền cần thay đổi 1,25 triệu đồng, chưa tính phí chuyển đổi. Xác định ngày cần thanh toán và dòng tiền sẵn có trước khi đánh giá nhu cầu phòng hộ."
         },
         {
           "type": "paragraph",
@@ -823,27 +978,27 @@
         },
         {
           "type": "table",
-          "caption": "Khả năng nghiên cứu, không phải quy tắc dự đoán",
+          "caption": "Các giả thuyết có thể kiểm chứng, không phải quy tắc dự báo",
           "headers": [
-            "Cơ hội",
-            "Những con đường để quan sát",
-            "Điều gì để kiểm tra trước khi hoàn thành"
+            "Giả thuyết",
+            "Chỉ báo theo dõi",
+            "Kiểm tra trước khi kết luận"
           ],
           "rows": [
             [
-              "Thật bất ngờ về lãi suất ở Mỹ",
-              "Thu nhập ngắn hạn tăng lên và đồng đô la tăng mạnh sau khi thông báo.",
-              "Liệu chuyển động vượt quá mong đợi và xuất hiện trong nhiều cặp?"
+              "Bất ngờ về lãi suất Mỹ",
+              "Lợi suất ngắn hạn và USD tăng sau công bố",
+              "Mức thay đổi có vượt kỳ vọng và xuất hiện ở nhiều cặp tiền?"
             ],
             [
-              "Stress trong tín dụng",
-              "Sự khác biệt về thu nhập giữa nợ công và nợ công tương đương là lớn hơn.",
-              "Có dấu hiệu của nhu cầu tiền mặt và khó khăn tài chính?"
+              "Căng thẳng tín dụng",
+              "Chênh lệch lợi suất trái phiếu doanh nghiệp và chính phủ cùng kỳ hạn nới rộng",
+              "Có dấu hiệu tăng nhu cầu tiền mặt và khó khăn huy động vốn?"
             ],
             [
-              "Một yếu tố cụ thể của một quốc gia",
-              "Đồng tiền địa phương mất giá trị trong khi túi rộng không thay đổi chút nào.",
-              "Liệu các đồng tiền khác có tương tự như các đồng tiền khác không?"
+              "Yếu tố riêng của một quốc gia",
+              "Nội tệ mất giá trong khi chỉ số USD rộng ít thay đổi",
+              "Đồng tiền tương tự có phản ứng như vậy không?"
             ]
           ]
         },
@@ -866,6 +1021,36 @@
           "text": "Có một sự tiếp xúc ngoại hối đến mức chi tiết không hiển thị tiền tệ nước ngoài. Một hành động giao dịch trong tiền tệ địa phương có thể đại diện cho một công ty với một phần lớn thu nhập trong đô la hoặc với nợ bên ngoài có liên quan. Mặt khác, mua một phần giao dịch trong tiền tệ khác không tự quyết định những tiền tệ nào kiểm soát kết quả của quỹ. Điều quan trọng là bộ các tài sản và nghĩa vụ, tiền tệ của dòng chảy và sự tồn tại của sự bảo vệ. Sự khác biệt giữa tiền tệ giao dịch, tiền tệ tham chiếu và rủi ro kinh tế ngăn chặn tính toán cùng một tiếp xúc hai lần."
         },
         {
+          "type": "table",
+          "caption": "Tài sản USD và tỷ giá trong danh mục VND (giả định)",
+          "headers": [
+            "Vốn ban đầu 50 triệu VND",
+            "Hệ số tài sản × tỷ giá",
+            "Vốn cuối"
+          ],
+          "rows": [
+            [
+              "Tài sản +10%; USD +5%",
+              "1,10 × 1,05",
+              "57.750.000 VND"
+            ],
+            [
+              "Tài sản +10%; USD −5%",
+              "1,10 × 0,95",
+              "52.250.000 VND"
+            ],
+            [
+              "Tài sản −10%; USD +5%",
+              "0,90 × 1,05",
+              "47.250.000 VND"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Lợi nhuận quy đổi lần lượt là +15,5%, +4,5% và −5,5%, trước chi phí và thuế. Tỷ giá có thể tăng hoặc giảm ảnh hưởng của giá tài sản. Nhân hai hệ số để phản ánh đúng số dư sau biến động; không cộng trực tiếp các phần trăm."
+        },
+        {
           "type": "paragraph",
           "text": "Bảo vệ cũng có thời hạn và chi phí, và có thể là một phần. Chấp 50% chi phí ước tính giảm tác động ngoại hối trên cổ phần được bao phủ trong điều kiện hợp đồng. Nó không loại bỏ rủi ro của bên còn lại và cũng không đảm bảo rằng giá trị bao phủ sẽ vẫn phù hợp nếu chi phí trở nên lớn hơn, thấp hơn hoặc chậm lại. Để phân tích một sản phẩm, hãy đọc tài liệu giải thích mục đích của bảo vệ, tần suất của các điều chỉnh và tiền tệ nào được bao phủ. Kết quả có thể khác với một vị trí không được bảo vệ ngay cả khi tài sản nguồn gốc là tương đương."
         },
@@ -881,7 +1066,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Lập bảng để kiểm tra, không phải để dự báo. Giả sử khoản phải chi trong tương lai là 2.000 USD, lần lượt thử tỷ giá 4,75, 5,00 và 5,50 BRL/USD. Tổng chi quy đổi lần lượt là 9.500, 10.000 và 11.000 BRL. Nếu thu nhập sẵn có bằng BRL không đủ trong tình huống đắt nhất, điều đó cho biết khoản chi nhạy với tỷ giá đến mức nào; không có nghĩa tỷ giá sẽ lên 5,50. Hãy so sánh cả chi phí chuyển đổi thực tế và hạn cần có tiền."
+          "text": "Thử độ nhạy, không dự báo tỷ giá. Khoản chi giả định 2.000 USD tại các mức 23.750, 25.000 và 27.500 VND/USD lần lượt cần 47,5 triệu, 50 triệu và 55 triệu đồng. Nếu thu nhập VND không đủ trong kịch bản đắt nhất, khoản chi có rủi ro tỷ giá đáng kể. Tính thêm phí và ngày cần có tiền."
         },
         {
           "type": "paragraph",
@@ -975,7 +1160,7 @@
       "description": "Nhận diện tài sản trùng lặp, tính ảnh hưởng của tỷ giá và đặt quy tắc tái cân bằng danh mục quốc tế.",
       "category": "wealth",
       "author": "Varejo Investidor Research",
-      "personaLead": "Formiga",
+      "personaLead": "formiga",
       "datePublished": "2026-03-08",
       "dateModified": "2026-12-08",
       "image": "/mercados/editorial/etfs-v1.webp",
@@ -1015,7 +1200,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Hãy chia tiền theo ba mốc sử dụng. Gia đình cần 18.000 BRL trong sáu tháng không nên xử lý khoản đó như mục tiêu sau 15 năm. Tách tiền phải dùng sớm giúp giảm rủi ro buộc bán cổ phiếu lúc giá giảm. Sau khi ước lượng phần vốn chịu được biến động, mới quyết định bao nhiêu thuộc phần lõi toàn cầu và bao nhiêu dành cho vị thế riêng lẻ. Nếu thu nhập gia đình cũng phụ thuộc vào ngành của cổ phiếu dự định mua thì đã có rủi ro cùng ngành ngay cả ngoài danh mục."
+          "text": "Hãy chia tiền theo ba mốc sử dụng. Gia đình cần 90.000.000 VND trong sáu tháng không nên xử lý khoản đó như mục tiêu sau 15 năm. Tách tiền phải dùng sớm giúp giảm rủi ro buộc bán cổ phiếu lúc giá giảm. Sau khi ước lượng phần vốn chịu được biến động, mới quyết định bao nhiêu thuộc phần lõi toàn cầu và bao nhiêu dành cho vị thế riêng lẻ. Nếu thu nhập gia đình cũng phụ thuộc vào ngành của cổ phiếu dự định mua thì đã có rủi ro cùng ngành ngay cả ngoài danh mục."
         },
         {
           "type": "paragraph",
@@ -1023,27 +1208,27 @@
         },
         {
           "type": "table",
-          "caption": "Những gì mỗi vấn đề cần giải quyết",
+          "caption": "Vai trò của mỗi phần danh mục",
           "headers": [
-            "Lớp",
+            "Phần danh mục",
             "Chức năng",
-            "Rủi ro theo dõi"
+            "Rủi ro cần theo dõi"
           ],
           "rows": [
             [
-              "Liquidity cho cam kết",
-              "Tận dụng chi phí mà không bán tài sản",
-              "Sự khác biệt giữa thời hạn và tiền tệ chi phí"
+              "Thanh khoản cho nghĩa vụ",
+              "Chi trả khoản dự kiến mà không bán tài sản biến động",
+              "Lệch kỳ hạn và đồng tiền"
             ],
             [
-              "Hãng cổ phiếu toàn cầu",
-              "Chia sẻ tiếp xúc với các doanh nghiệp và thị trường",
-              "Tỷ lệ tăng trưởng ở một số quốc gia hoặc nhóm"
+              "Cổ phiếu toàn cầu",
+              "Tiếp cận nhiều doanh nghiệp và thị trường",
+              "Chỉ số tập trung vào một số quốc gia, tập đoàn"
             ],
             [
-              "Vị trí vệ tinh",
-              "Tăng cường tiếp xúc ý định với luận án",
-              "Hạn chế, mất mát cụ thể và chi phí bảo trì"
+              "Vị thế bổ sung",
+              "Tăng tỷ trọng có chủ đích cho một giả thuyết",
+              "Tập trung, lỗ riêng lẻ và chi phí duy trì"
             ]
           ]
         },
@@ -1104,11 +1289,41 @@
         },
         {
           "type": "paragraph",
-          "text": "Áp dụng cả theo ngành, quốc gia và tập đoàn. Giả sử 60.000 BRL nằm trong ETF gồm 25% công nghệ, còn 40.000 BRL nằm trong quỹ thuần công nghệ. Phần công nghệ lần lượt là 15.000 BRL và 40.000 BRL, tức 55% danh mục. Dùng hai môi giới không thay đổi kết quả. Kiểm tra ngày công bố thành phần quỹ; dữ liệu từ nhiều tháng trước có thể bỏ sót thay đổi về chỉ số hoặc trọng số."
+          "text": "Áp dụng cả theo ngành, quốc gia và tập đoàn. Giả sử 300.000.000 VND nằm trong ETF gồm 25% công nghệ, còn 200.000.000 VND nằm trong quỹ thuần công nghệ. Phần công nghệ lần lượt là 75.000.000 VND và 200.000.000 VND, tức 55% danh mục. Dùng hai môi giới không thay đổi kết quả. Kiểm tra ngày công bố thành phần quỹ; dữ liệu từ nhiều tháng trước có thể bỏ sót thay đổi về chỉ số hoặc trọng số."
         },
         {
           "type": "paragraph",
           "text": "Công ty xuất hiện nhiều hơn một lần có thể có các lớp cổ phiếu hoặc thu được giao dịch trên các sàn giao dịch khác nhau. Thêm những vị trí này bởi nhà phát hành để đánh giá sự tập trung. Sau đó, chia hai bản đồ: nơi cư trú của công ty và nguồn gốc kinh tế của thu nhập, khi báo cáo tiết lộ sự mở rộng này. Một công ty được liệt kê ở Hoa Kỳ có thể bán ở nhiều quốc gia; một danh mục của công ty từ nhiều quốc gia có thể phụ thuộc vào cùng một chuỗi bán lẻ hoặc cùng một khách hàng cuối cùng. Không một trong những bản đồ này thay thế một trong những khác."
+        },
+        {
+          "type": "table",
+          "caption": "Tỷ trọng một doanh nghiệp qua hai ETF (giả định)",
+          "headers": [
+            "Khoản đầu tư",
+            "Tỷ trọng công ty X",
+            "Tiếp xúc với X"
+          ],
+          "rows": [
+            [
+              "ETF A 120 triệu VND",
+              "8%",
+              "9,6 triệu VND"
+            ],
+            [
+              "ETF B 80 triệu VND",
+              "15%",
+              "12 triệu VND"
+            ],
+            [
+              "Tổng 200 triệu VND",
+              "10,8%",
+              "21,6 triệu VND"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Hai quỹ có thể chứa cùng công ty X. Cộng 9,6 và 12 triệu đồng rồi chia cho tổng danh mục để đo tỷ trọng kinh tế. Bảng thành phần công bố của quỹ cần cùng ngày tham chiếu; công ty X là minh họa, không phải khuyến nghị."
         },
         {
           "type": "heading",
@@ -1118,7 +1333,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Nếu một khoản đầu tư tăng 10% trong đô la và đô la giảm 8% trong thực, lợi nhuận thu nhập là 1,10 × 0,92 − 1 = 1,2%. Điều này xem xét chuyển đổi ở đầu và cuối, không có chi phí hoặc thuế. đồng tiền được sử dụng để giao dịch một khoản tiền tệ không tiết lộ, một mình, toàn bộ tiếp xúc ngoại hối: điều tra các tài sản của quỹ và sự tồn tại của bảo hiểm, hoặc bảo vệ ngoại hối."
+          "text": "Nếu khoản đầu tư tăng 10% bằng USD và USD giảm 8% so với VND, lợi nhuận quy đổi là 1,10 × 0,92 − 1 = 1,2%, trước phí và thuế. Đây là ví dụ giả định; không cộng đơn giản 10% và −8%."
         },
         {
           "type": "paragraph",
@@ -1126,11 +1341,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Đổi 10.000 BRL theo tỷ giá 5,00 BRL/USD để có 2.000 USD. Nếu khoản đầu tư tăng 10%, số dư là 2.200 USD. Đổi lại theo tỷ giá 4,60 BRL/USD được 10.120 BRL. Nếu tỷ giá là 5,40 BRL/USD, kết quả là 11.880 BRL. Tài sản và tỷ suất tính bằng USD không đổi giữa hai trường hợp. Không cộng trực tiếp hai tỷ lệ thay đổi: tỷ giá tác động lên số dư sau biến động tài sản."
+          "text": "Đổi 50.000.000 VND theo tỷ giá 25.000 VND/USD để có 2.000 USD. Nếu khoản đầu tư tăng 10%, số dư là 2.200 USD. Đổi lại theo tỷ giá 23.000 VND/USD được 50.600.000 VND. Nếu tỷ giá là 27.000 VND/USD, kết quả là 59.400.000 VND. Tài sản và tỷ suất tính bằng USD không đổi giữa hai trường hợp. Không cộng trực tiếp hai tỷ lệ thay đổi: tỷ giá tác động lên số dư sau biến động tài sản."
         },
         {
           "type": "paragraph",
-          "text": "Một lớp học có bảo vệ tiền tệ có thể giảm một phần của tiếp xúc mà chính sách đề xuất để bao gồm, nhưng không bảo vệ chống lại sự sụp đổ của cổ phiếu. Tìm hiểu tiền tệ nào nó cố gắng bảo vệ, liệu bảo vệ là toàn bộ hay một phần, thường xuyên nào nó được điều chỉnh và chi phí bao nhiêu. Nếu mục tiêu là trả một chi phí tương lai trong một đồng tiền khác, so sánh tiếp xúc với nghĩa vụ đó, không chỉ với dư dư được chuyển đổi thành thực tại ứng dụng."
+          "text": "Một lớp chứng chỉ quỹ có phòng hộ tỷ giá có thể giảm một phần tiếp xúc mà chính sách phòng hộ nhắm tới. Phòng hộ có chi phí và sai lệch theo dõi, không loại bỏ rủi ro giá tài sản. Đọc đồng tiền bảo hiểm và phương pháp của quỹ."
         },
         {
           "type": "heading",
@@ -1145,12 +1360,12 @@
         {
           "type": "figure",
           "src": "/markets/card-art/etfs/07.webp",
-          "alt": "Loài sói cân bằng các nhóm tài sản khác nhau trong một cân bằng",
-          "caption": "Tăng cân bằng trả về mỗi vị trí cho vai trò được thiết lập cho nó, mà không phụ thuộc vào dự báo thị trường."
+          "alt": "Lobo cân các nhóm tài sản",
+          "caption": "Tái cân bằng đưa mỗi vị thế về vai trò và trọng số mục tiêu đã đặt trước, không cần dự báo thị trường."
         },
         {
           "type": "paragraph",
-          "text": "Phí quỹ thu định kỳ làm giảm giá trị chứng chỉ theo thời gian. Spread là chênh lệch giá mua cao nhất và giá bán thấp nhất tại lúc giao dịch. Với bid 99,90 BRL, ask 100,10 BRL, spread là 0,20 BRL, tức 0,20% của điểm giữa 100 BRL. Mua ở ask rồi bán ngay ở bid với đủ khối lượng và giá không đổi tốn 0,20 BRL mỗi chứng chỉ trước chi phí khác. Lệnh lớn hơn có thể khớp ở giá khác."
+          "text": "Phí quỹ thu định kỳ làm giảm giá trị chứng chỉ theo thời gian. Spread là chênh lệch giá mua cao nhất và giá bán thấp nhất tại lúc giao dịch. Với bid 499.500 VND, ask 500.500 VND, spread là 1.000 VND, tức 0,20% của điểm giữa 500.000 VND. Mua ở ask rồi bán ngay ở bid với đủ khối lượng và giá không đổi tốn 1.000 VND mỗi chứng chỉ trước chi phí khác. Lệnh lớn hơn có thể khớp ở giá khác."
         },
         {
           "type": "paragraph",
@@ -1168,7 +1383,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Nếu giá chứng chỉ là 102 BRL và NAV gần nhất là 100 BRL, mức cao hơn biểu kiến là 2%. Nếu rổ tài sản đã tăng mà NAV chưa cập nhật, toàn bộ hoặc một phần chênh lệch có thể do khác thời điểm. Hãy kiểm tra giờ định giá, phương pháp và độ sâu sổ lệnh. Khối lượng trên màn hình chỉ là một tín hiệu; thanh khoản còn tùy thị trường cơ sở và khả năng có đối tác giao dịch."
+          "text": "Nếu giá chứng chỉ là 510.000 VND và NAV gần nhất là 500.000 VND, mức cao hơn biểu kiến là 2%. Nếu rổ tài sản đã tăng mà NAV chưa cập nhật, toàn bộ hoặc một phần chênh lệch có thể do khác thời điểm. Hãy kiểm tra giờ định giá, phương pháp và độ sâu sổ lệnh. Khối lượng trên màn hình chỉ là một tín hiệu; thanh khoản còn tùy thị trường cơ sở và khả năng có đối tác giao dịch."
         },
         {
           "type": "heading",
@@ -1182,7 +1397,37 @@
         },
         {
           "type": "paragraph",
-          "text": "Một khoản phí cố định giả định 20 BRL bằng 4% khoản góp 500 BRL, nhưng chỉ bằng 0,4% khi góp 5.000 BRL, trước spread và chi phí đổi tiền. Gộp các lần góp làm giảm tỷ trọng phí nhưng giữ một phần tiền ngoài thị trường lâu hơn. So sánh phí ban đầu với phí định kỳ, lưu ký, chuyển tiền và tái đầu tư thực sự phát sinh. Không áp dụng cùng quy tắc thuế cho các nơi đăng ký quỹ, loại tài khoản hoặc nơi cư trú thuế khác nhau."
+          "text": "Một khoản phí cố định giả định 100.000 VND bằng 4% khoản góp 2.500.000 VND, nhưng chỉ bằng 0,4% khi góp 25.000.000 VND, trước spread và chi phí đổi tiền. Gộp các lần góp làm giảm tỷ trọng phí nhưng giữ một phần tiền ngoài thị trường lâu hơn. So sánh phí ban đầu với phí định kỳ, lưu ký, chuyển tiền và tái đầu tư thực sự phát sinh. Không áp dụng cùng quy tắc thuế cho các nơi đăng ký quỹ, loại tài khoản hoặc nơi cư trú thuế khác nhau."
+        },
+        {
+          "type": "table",
+          "caption": "Phí giao dịch cố định và mức góp vốn (giả định)",
+          "headers": [
+            "Khoản góp",
+            "Phí cố định",
+            "Tỷ trọng phí"
+          ],
+          "rows": [
+            [
+              "500.000 VND",
+              "10.000 VND",
+              "2%"
+            ],
+            [
+              "2.000.000 VND",
+              "10.000 VND",
+              "0,5%"
+            ],
+            [
+              "5.000.000 VND",
+              "10.000 VND",
+              "0,2%"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Bảng chỉ đo phần phí cố định; chưa có chênh lệch giá mua bán, phí chuyển đổi, thuế hay chi phí cơ hội của việc chờ gom tiền. Hãy so sánh chi phí tổng thể theo tần suất dự kiến và điều kiện của từng sản phẩm, không xem các con số giả định là biểu phí của môi giới."
         },
         {
           "type": "paragraph",
@@ -1196,7 +1441,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Giả sử 100.000 BRL gồm 77.000 BRL phần lõi và 23.000 BRL phần bổ sung. Nếu giá không đổi, góp thêm 10.000 BRL vào phần bổ sung sẽ đưa tổng lên 110.000 BRL: 77.000 BRL phần lõi và 33.000 BRL phần bổ sung, đúng tỷ lệ 70% và 30%. Góp 5.000 BRL đưa phần lõi về khoảng 73,3%, nằm trong biên nhưng chưa đạt trọng số mục tiêu. Chọn trở lại mốc mục tiêu hay chỉ vào trong biên theo quy tắc đặt trước."
+          "text": "Giả sử 500.000.000 VND gồm 385.000.000 VND phần lõi và 115.000.000 VND phần bổ sung. Nếu giá không đổi, góp thêm 50.000.000 VND vào phần bổ sung sẽ đưa tổng lên 550.000.000 VND: 385.000.000 VND phần lõi và 165.000.000 VND phần bổ sung, đúng tỷ lệ 70% và 30%. Góp 25.000.000 VND đưa phần lõi về khoảng 73,3%, nằm trong biên nhưng chưa đạt trọng số mục tiêu. Chọn trở lại mốc mục tiêu hay chỉ vào trong biên theo quy tắc đặt trước."
         },
         {
           "type": "paragraph",
@@ -1216,11 +1461,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Thử nhiều cú sốc và ghi các giả định. Danh mục ban đầu gồm 60% ETF cổ phiếu toàn cầu, 20% cổ phiếu riêng lẻ và 20% tiền mặt. Nếu tính bằng BRL, ETF giảm 15%, cổ phiếu riêng lẻ giảm 30% và tiền mặt không đổi, danh mục giảm 15%: 9 điểm phần trăm từ ETF và 6 điểm từ cổ phiếu. Không áp thêm cú sốc tỷ giá nếu các tỷ suất đã được quy đổi sang BRL."
+          "text": "Thử nhiều cú sốc và ghi các giả định. Danh mục ban đầu gồm 60% ETF cổ phiếu toàn cầu, 20% cổ phiếu riêng lẻ và 20% tiền mặt. Nếu tính bằng VND, ETF giảm 15%, cổ phiếu riêng lẻ giảm 30% và tiền mặt không đổi, danh mục giảm 15%: 9 điểm phần trăm từ ETF và 6 điểm từ cổ phiếu. Không áp thêm cú sốc tỷ giá nếu các tỷ suất đã được quy đổi sang VND."
         },
         {
           "type": "paragraph",
-          "text": "Hãy thử cả một khoản phải chi, thay vì chỉ sốc giá. Quỹ dự phòng 20.000 BRL trừ chi phí đã định 18.000 BRL còn 2.000 BRL. Nếu phát sinh 5.000 BRL trước lần góp vốn tiếp theo, bạn thiếu 3.000 BRL dù tỷ trọng dài hạn vẫn nằm trong biên. Thử nghiệm này phát hiện điểm yếu về thanh khoản. Hãy xác định thứ tự sử dụng tiền và ngày rà soát trước khi bị buộc phải quyết định."
+          "text": "Hãy thử cả một khoản phải chi, thay vì chỉ sốc giá. Quỹ dự phòng 100.000.000 VND trừ chi phí đã định 90.000.000 VND còn 10.000.000 VND. Nếu phát sinh 25.000.000 VND trước lần góp vốn tiếp theo, bạn thiếu 15.000.000 VND dù tỷ trọng dài hạn vẫn nằm trong biên. Thử nghiệm này phát hiện điểm yếu về thanh khoản. Hãy xác định thứ tự sử dụng tiền và ngày rà soát trước khi bị buộc phải quyết định."
         },
         {
           "type": "paragraph",
@@ -1278,7 +1523,7 @@
       "description": "Dùng các kịch bản giả định để hiểu ngoại hối, vàng và dầu mỏ, đồng thời tách giá bằng USD khỏi chi phí bằng BRL.",
       "category": "forex",
       "author": "Varejo Investidor Research",
-      "personaLead": "Lobo",
+      "personaLead": "lobo",
       "datePublished": "2026-02-18",
       "dateModified": "2026-12-08",
       "image": "/mercados/editorial/forex-v1.webp",
@@ -1308,7 +1553,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Forex giao dịch giá tương đối giữa hai đồng tiền. USD/BRL cho biết cần bao nhiêu BRL để mua một USD. Kỳ vọng lãi suất, dòng vốn và các yếu tố trong nước đều tác động đến tỷ giá. Chỉ số USD với một rổ tiền có thể tăng trong khi USD/BRL giảm. Để quy đổi chi phí USD, dùng đúng cặp của đồng tiền dùng để thanh toán."
+          "text": "Forex giao dịch giá tương đối giữa hai đồng tiền. USD/VND cho biết cần bao nhiêu VND để mua một USD. Kỳ vọng lãi suất, dòng vốn và các yếu tố trong nước đều tác động đến tỷ giá. Chỉ số USD với một rổ tiền có thể tăng trong khi USD/VND giảm. Để quy đổi chi phí USD, dùng đúng cặp của đồng tiền dùng để thanh toán."
         },
         {
           "type": "paragraph",
@@ -1316,7 +1561,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Tách tỷ giá niêm yết khỏi chi phí đã chốt. Nhà máy lọc dầu có thể đã khóa tỷ giá cho một phần giao dịch trong hợp đồng cũ, dù giá dầu tham chiếu vẫn biến động. USD/BRL mới giúp tính chi phí giao dịch chưa phòng hộ, không nhất thiết phản ánh dòng tiền đã khóa. Xem mức giá nào còn thả nổi, khi nào phải trả và điều khoản giao dịch."
+          "text": "Tách tỷ giá niêm yết khỏi chi phí đã chốt. Nhà máy lọc dầu có thể đã khóa tỷ giá cho một phần giao dịch trong hợp đồng cũ, dù giá dầu tham chiếu vẫn biến động. USD/VND mới giúp tính chi phí giao dịch chưa phòng hộ, không nhất thiết phản ánh dòng tiền đã khóa. Xem mức giá nào còn thả nổi, khi nào phải trả và điều khoản giao dịch."
         },
         {
           "type": "heading",
@@ -1331,8 +1576,8 @@
         {
           "type": "figure",
           "src": "/mercados/editorial/ouro-v1.webp",
-          "alt": "Harpia nghiên cứu ba thanh vàng",
-          "caption": "Một mức cao của vàng có thể phản ánh nhu cầu bảo vệ ngay cả khi đồng đô la cũng tăng lên."
+          "alt": "Harpia quan sát các thỏi vàng",
+          "caption": "Vàng có thể tăng do nhu cầu bảo vệ ngay cả khi USD tăng."
         },
         {
           "type": "paragraph",
@@ -1359,8 +1604,8 @@
         {
           "type": "figure",
           "src": "/mercados/editorial/petroleo-v1.webp",
-          "alt": "Sư tử bên cạnh các thùng dầu, các cơ sở công nghiệp và một tàu hầm",
-          "caption": "Từ bể bơi đến người mua, vận chuyển và lưu trữ ảnh hưởng đến giá mà nó đạt đến mỗi khu vực."
+          "alt": "Lobo bên các thùng dầu, nhà máy và tàu chở dầu",
+          "caption": "Từ nơi sản xuất tới người mua, vận tải và lưu trữ ảnh hưởng đến giá giao dầu tại từng khu vực."
         },
         {
           "type": "heading",
@@ -1378,32 +1623,32 @@
         },
         {
           "type": "table",
-          "caption": "Ví dụ giả tưởng: làm thế nào chi phí giao hàng có thể tăng với Brent giảm",
+          "caption": "Giả định: chi phí giao hàng tăng dù Brent giảm",
           "headers": [
             "Thành phần mỗi thùng",
             "Trước",
-            "Sau đó"
+            "Sau"
           ],
           "rows": [
             [
-              "Reference quốc tế",
-              "80 USD",
-              "78 USD"
+              "Giá tham chiếu quốc tế",
+              "US$ 80",
+              "US$ 78"
             ],
             [
-              "Giải thưởng tải",
-              "USD 4",
-              "USD 7"
+              "Phụ phí lô hàng",
+              "US$ 4",
+              "US$ 7"
             ],
             [
-              "Frete",
-              "USD 3",
-              "6 USD"
+              "Cước vận chuyển",
+              "US$ 3",
+              "US$ 6"
             ],
             [
-              "Tổng hợp, không có thuế",
-              "USD 87",
-              "USD 91"
+              "Tổng giá giao trước thuế",
+              "US$ 87",
+              "US$ 91"
             ]
           ]
         },
@@ -1442,42 +1687,42 @@
         {
           "type": "scene",
           "kind": "flow",
-          "title": "Từ giá dầu bằng USD đến chi phí bằng BRL",
-          "summary": "Ba kịch bản giả định tách riêng biến động Brent, tỷ giá và tác động kết hợp. Mốc tham chiếu là 400 BRL/thùng, chưa kể vận chuyển và thuế.",
+          "title": "Từ giá dầu bằng USD đến chi phí bằng VND",
+          "summary": "Ba kịch bản giả định tách riêng biến động Brent, tỷ giá và tác động kết hợp. Mốc tham chiếu là 2.000.000 VND/thùng, chưa kể vận chuyển và thuế.",
           "states": [
             {
               "label": "Chỉ tỷ giá tăng",
-              "description": "Brent không đổi bằng USD nhưng mỗi USD cần nhiều BRL hơn.",
+              "description": "Brent không đổi bằng USD nhưng mỗi USD cần nhiều VND hơn.",
               "items": [
                 {
                   "label": "Brent",
                   "value": "80 USD"
                 },
                 {
-                  "label": "USD/BRL",
-                  "value": "5,50"
+                  "label": "USD/VND",
+                  "value": "27.500"
                 },
                 {
                   "label": "Chi phí mỗi thùng",
-                  "value": "440 BRL · +10%"
+                  "value": "2.200.000 VND · +10%"
                 }
               ]
             },
             {
               "label": "Chỉ giá dầu tăng",
-              "description": "Tỷ giá không đổi; chi phí BRL tăng hoàn toàn do giá dầu quốc tế.",
+              "description": "Tỷ giá không đổi; chi phí VND tăng hoàn toàn do giá dầu quốc tế.",
               "items": [
                 {
                   "label": "Brent",
                   "value": "90 USD"
                 },
                 {
-                  "label": "USD/BRL",
-                  "value": "5,00"
+                  "label": "USD/VND",
+                  "value": "25.000"
                 },
                 {
                   "label": "Chi phí mỗi thùng",
-                  "value": "450 BRL · +12,5%"
+                  "value": "2.250.000 VND · +12,5%"
                 }
               ]
             },
@@ -1490,12 +1735,12 @@
                   "value": "90 USD"
                 },
                 {
-                  "label": "USD/BRL",
-                  "value": "5,50"
+                  "label": "USD/VND",
+                  "value": "27.500"
                 },
                 {
                   "label": "Chi phí mỗi thùng",
-                  "value": "495 BRL · +23,75%"
+                  "value": "2.475.000 VND · +23,75%"
                 }
               ]
             }
@@ -1503,7 +1748,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Nhân giá quốc tế với tỷ giá USD/BRL: 80 USD × 5,00 BRL/USD = 400 BRL; 90 USD × 5,50 BRL/USD = 495 BRL. Đây là giá quy đổi của một thùng, không phải giá một lít xăng bán lẻ. Cơ cấu sản phẩm, lọc dầu, tồn kho, vận tải, thuế và chính sách giá ảnh hưởng đến thời điểm và mức truyền dẫn."
+          "text": "Nhân giá quốc tế với tỷ giá USD/VND: 80 USD × 25.000 VND/USD = 2.000.000 VND; 90 USD × 27.500 VND/USD = 2.475.000 VND. Đây là giá quy đổi của một thùng, không phải giá một lít xăng bán lẻ. Cơ cấu sản phẩm, lọc dầu, tồn kho, vận tải, thuế và chính sách giá ảnh hưởng đến thời điểm và mức truyền dẫn."
         },
         {
           "type": "heading",
@@ -1539,27 +1784,27 @@
         },
         {
           "type": "table",
-          "caption": "Những cách để so sánh các cơ hội, không phải dự đoán",
+          "caption": "Đối chiếu các giả thuyết, không phải dự báo",
           "headers": [
-            "Cơ hội",
-            "Những gì để cung cấp trước",
-            "Điều gì sẽ gây tranh cãi cho việc đọc"
+            "Giả thuyết",
+            "Quan sát trước",
+            "Dấu hiệu bác bỏ"
           ],
           "rows": [
             [
-              "Thiếu dầu ngay lập tức",
-              "Tiền lợi, kho và đường giao hàng gần đây",
-              "Giá tăng gần đây không có dấu hiệu căng thẳng; xem khu vực, thời gian và dữ liệu"
+              "Thiếu nguồn cung dầu trước mắt",
+              "Hợp đồng gần hạn, tồn kho, tuyến vận chuyển",
+              "Giá gần hạn tăng nhưng không có dấu hiệu thiếu hụt vật chất."
             ],
             [
-              "Yêu cầu toàn cầu mạnh",
-              "Tính năng, hoạt động công nghiệp và vận chuyển",
-              "- Nồng độ cao trong một hành lang hoặc chất lượng dầu"
+              "Nhu cầu toàn cầu mạnh lên",
+              "Tiêu thụ, công nghiệp và vận tải",
+              "Giá tăng tập trung ở một tuyến hoặc một loại dầu."
             ],
             [
-              "Thay đổi giá cơ hội vàng",
-              "Thật sự, đồng đô la và phản ứng kim loại trong cùng một cửa sổ",
-              "Vàng chống lại mức lãi suất thực; điều tra các người mua khác và dòng chảy"
+              "Chi phí cơ hội của vàng thay đổi",
+              "Lợi suất thực, USD và diễn biến vàng cùng kỳ",
+              "Vàng vững dù lợi suất thực tăng; xem luồng vốn khác."
             ]
           ]
         },
@@ -1583,11 +1828,41 @@
         },
         {
           "type": "paragraph",
-          "text": "Hãy đưa ví dụ vào ngân sách. Mua 10.000 thùng ở 80 USD/thùng và tỷ giá 5,00 BRL/USD tương đương 4 triệu BRL. Nếu giá lên 88 USD và tỷ giá lên 5,25 BRL/USD, mức quy đổi mới là 4,62 triệu BRL trước chi phí khác. Chênh lệch 620.000 BRL không phải khoản lỗ thực tế: giá có thể đã khóa một phần, và doanh nghiệp có thể chuyển một phần chi phí vào giá bán. Đây là cách đo phần rủi ro chưa được khóa theo giả định."
+          "text": "Đưa ví dụ giả định vào ngân sách. Mua 10.000 thùng với giá 80 USD/thùng và tỷ giá 25.000 VND/USD cần 20 tỷ VND. Khi giá lên 88 USD và tỷ giá lên 26.250 VND/USD, chi phí là 23,1 tỷ VND, tăng 3,1 tỷ trước phí khác. Chênh lệch không phải khoản lỗ thực tế vì doanh nghiệp có thể đã khóa giá hoặc chuyển một phần chi phí vào giá bán."
         },
         {
           "type": "paragraph",
-          "text": "Trong cùng ví dụ, nếu doanh nghiệp đã khóa tỷ giá một nửa khoản chi ở 5 BRL/USD và để nửa còn lại thả nổi, tỷ giá quy đổi bình quân là 5,125 BRL/USD, chưa kể phí phòng hộ. Giá 88 USD/thùng đưa chi phí lên 4,51 triệu BRL. Phòng hộ tỷ giá giảm tác động của USD nhưng không xóa rủi ro tăng giá dầu. Với vàng, trước hết phải xác định đối tượng cần bảo vệ: sức mua, rủi ro tỷ giá hay mức lỗ của một danh mục cụ thể."
+          "text": "Nếu doanh nghiệp giả định khóa một nửa nhu cầu USD ở 25.000 VND/USD và thanh toán nửa còn lại ở 26.250, tỷ giá bình quân là 25.625. Với giá 88 USD/thùng và 10.000 thùng, chi phí là 22,55 tỷ VND trước phí phòng hộ. Giảm rủi ro tỷ giá không xóa rủi ro giá dầu. Cần xác định rõ mục tiêu phòng hộ khi áp dụng nguyên tắc cho vàng."
+        },
+        {
+          "type": "table",
+          "caption": "Phòng hộ một phần chi phí dầu nhập khẩu (giả định)",
+          "headers": [
+            "Kịch bản 1.000 thùng",
+            "Tỷ giá bình quân VND/USD",
+            "Chi phí trước phí khác"
+          ],
+          "rows": [
+            [
+              "80 USD/thùng, tỷ giá gốc",
+              "25.000",
+              "2.000.000.000 VND"
+            ],
+            [
+              "88 USD/thùng, USD +10%, không phòng hộ",
+              "27.500",
+              "2.420.000.000 VND"
+            ],
+            [
+              "88 USD/thùng, khóa một nửa USD",
+              "26.250",
+              "2.310.000.000 VND"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Chênh lệch so với trường hợp không phòng hộ là 110 triệu đồng, chưa trừ chi phí hợp đồng. Tỷ giá bình quân giả định bằng một nửa 25.000 cộng một nửa 27.500. Giá dầu vẫn biến động độc lập; phòng hộ tỷ giá không đồng nghĩa phòng hộ giá hàng hóa."
         },
         {
           "type": "heading",

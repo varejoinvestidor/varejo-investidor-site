@@ -105,3 +105,28 @@ test("requires canonical literal slugs; rejects separators, percent-encoding and
     assert.throws(() => parseExampleCorrectionManifest(pack([{ ...patch, slug }])));
   }
 });
+
+test("v2 maps exact reader blocks to native leaves, preserves marks and metadata, and handles safe retry", () => {
+  const row={...make(),excerpt:"Hypothetical BRL"};
+  const v2={version:2,scope:"hypothetical-currency-only",items:[{
+    id:TH,locale:"th",slug:"rebalance",currency:"THB",
+    revision:{title:row.title,publishedAt:row.published_at,updatedAt:row.updated_at},
+    readerEdits:[
+      {index:0,before:{type:"paragraph",runs:[{text:patch.edits[0].before}]},after:{type:"paragraph",runs:[{text:patch.edits[0].after}]}},
+      {index:1,before:{type:"table",headers:[],rows:[["12,000 BRL"]]},after:{type:"table",headers:[],rows:[["12,000 บาท"]]}}
+    ],
+    excerptEdit:{before:"Hypothetical BRL",after:"Hypothetical THB"}
+  }]};
+  const item=parseExampleCorrectionManifest(JSON.stringify(v2))[0];
+  const r=planExamplePatch(row,GROUP,item);
+  assert.equal(r.state,"ready");
+  assert.equal(r.excerpt,"Hypothetical THB");
+  assert.deepEqual(r.doc,planExamplePatch(make(),GROUP,patch).doc);
+  assert.equal(planExamplePatch({...row,content:r.doc,excerpt:r.excerpt,updated_at:"2026-12-23T07:00:00Z"},GROUP,item).state,"already_applied");
+  assert.throws(()=>planExamplePatch({...row,updated_at:"2026-12-23T07:00:00Z"},GROUP,item),/Revisão publicada mudou/);
+  assert.throws(()=>planExamplePatch({...row,excerpt:"Stale"},GROUP,item),/Resumo original/);
+  const duplicate=make();
+  (duplicate.content.content as unknown[]).splice(3,0,example);
+  assert.throws(()=>planExamplePatch({...duplicate,excerpt:row.excerpt},GROUP,item),/único bloco/);
+  assert.throws(()=>planExamplePatch({...row,content:r.doc},GROUP,item),/parciais|parcialmente/);
+});

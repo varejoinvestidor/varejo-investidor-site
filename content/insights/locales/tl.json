@@ -62,7 +62,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Nakadepende ang likididad sa platform at pares. Ang aktibong BTC/USD sa isang platform ay hindi nangangahulugang malalim din ang BTC/BRL sa iba. Mahalaga rin kung anong pera ang kailangan sa huli. Ang pagbenta ng BTC para sa token na sumusunod sa dolyar at ang pagpapalit nito sa real ay dalawang transaksyon, na kapwa may spread, lalim, bayarin at oras ng pagproseso. Maaaring mas mahal ang kabuuan kahit mura ang unang order. Kung bank account sa BRL ang destinasyon, ihambing ang netong pumapasok sa account, hindi lamang ang gastos sa unang palitan."
+          "text": "Lokal ang liquidity. Hindi garantiya ang aktibong BTC/USD sa isang platform na malalim din ang ibang pares sa ibang platform. Ang pagbenta ng BTC para sa token na sumusunod sa dolyar at pagpapalit nito sa piso ay dalawang transaksyon, na may magkahiwalay na spread, lalim, bayarin at oras. Kung account sa piso ang destinasyon, ihambing ang netong halagang darating, hindi lamang ang unang transaksyon."
         },
         {
           "type": "paragraph",
@@ -71,6 +71,36 @@
         {
           "type": "paragraph",
           "text": "Kung US$59,950 ang pinakamataas na bid at US$60,050 ang pinakamababang ask, US$100 ang spread, mga 0.17% ng presyong gitna na US$60,000. Ang agarang pagbili ng 0.1 BTC ay nagkakahalaga ng US$6,005. Kung hindi nagbago ang book at sapat ang dami, ang pagbenta kaagad ng 0.1 BTC ay magbibigay lamang ng US$5,995. Ang US$10 na diperensiya ay nariyan kahit hindi nagbago ang gitna, walang slippage lampas sa dalawang pinakamagandang presyo at wala pang bayarin. Hindi ito laging hiwalay na singil sa statement."
+        },
+        {
+          "type": "table",
+          "caption": "Halimbawang bentahan ng Bitcoin sa Philippine peso",
+          "headers": [
+            "Dami at presyo",
+            "Gross na matatanggap",
+            "Layo sa batayan"
+          ],
+          "rows": [
+            [
+              "0.20 BTC × ₱3,000,000",
+              "₱600,000",
+              "₱0"
+            ],
+            [
+              "0.10 BTC × ₱2,990,000",
+              "₱299,000",
+              "₱1,000"
+            ],
+            [
+              "Kabuuang 0.30 BTC",
+              "₱899,000",
+              "₱1,000"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Kung naibenta ang buong dami sa unang presyo, ₱900,000 sana ang gross na halaga. Ang average na presyo ng aktuwal na bentahan sa ilustrasyon ay humigit-kumulang ₱2,996,667 kada BTC. Ang ₱1,000 na diperensiya ay 0.111% ng batayan bago bayarin. Hindi ito kasalukuyang quote. Suriin ang order-book depth sa eksaktong pares, hindi lamang ang pinakamataas na bid."
         },
         {
           "type": "heading",
@@ -209,11 +239,41 @@
         },
         {
           "type": "paragraph",
-          "text": "Sa halimbawang portfolio na BRL 100,000, ipagpalagay na BRL 5,000 ang Bitcoin. Ang pagbagsak nito ng 40% ay katumbas ng BRL 2,000 na lugi, o 2% ng orihinal na portfolio, kung hindi nagbago ang iba. Kung ang natitirang BRL 95,000 ay bumagsak din ng 10%, BRL 11,500 ang pinagsamang lugi. Suriin ang sabay-sabay na senaryo: nagbabago ang ugnayan ng mga presyo at maaaring mag-iba ang balik na sinusukat sa BRL dahil sa palitan. Hindi ito pagtataya o mungkahi sa alokasyon."
+          "text": "Sa halimbawang portfolio na ₱1,000,000 ipagpalagay na ₱50,000 ang Bitcoin. Ang pagbagsak nito ng 40% ay katumbas ng ₱20,000 na lugi, o 2% ng orihinal na portfolio, kung hindi nagbago ang iba. Kung ang natitirang ₱950,000 ay bumagsak din ng 10%, ₱115,000 ang pinagsamang lugi. Suriin ang sabay-sabay na senaryo: nagbabago ang ugnayan ng mga presyo at maaaring mag-iba ang balik na sinusukat sa PHP dahil sa palitan. Hindi ito pagtataya o mungkahi sa alokasyon."
         },
         {
           "type": "paragraph",
-          "text": "Ihiwalay ang pagbabago ng asset sa epekto ng palitan. Kung bumagsak ang BTC mula US$60,000 tungong US$54,000, −10% ang galaw sa USD. Kung kasabay na tumaas ang dolyar mula BRL 5.00 tungong BRL 5.50, ang 1 BTC ay teoretikal na bababa mula BRL 300,000 tungong BRL 297,000, o 1%, nang walang bayarin o diperensiya sa merkado. Hindi pinagdaragdag ang mga porsiyento: imumultiply ang 0.90 at 1.10. Sukatin ang portfolio sa perang ginagamit sa mga layunin at gastusin, at itala nang hiwalay ang panganib sa palitan."
+          "text": "Sa kathang-isip na senaryo, bumaba ang BTC mula US$60,000 tungong US$54,000, o 10%. Kung tumaas kasabay nito ang palitan mula ₱55.00 tungong ₱60.50 kada USD, bumaba ang teoretikal na halaga ng 1 BTC mula ₱3,300,000 tungong ₱3,267,000: 1%, bago bayarin. Imultiply ang 0.90 at 1.10, huwag basta pag-addin. Hindi ito kasalukuyang quote."
+        },
+        {
+          "type": "table",
+          "caption": "Stress test ng ₱500,000 portfolio (halimbawa lamang)",
+          "headers": [
+            "Unang halaga",
+            "Ipinapalagay na galaw",
+            "Epekto"
+          ],
+          "rows": [
+            [
+              "Bitcoin ₱50,000",
+              "Baba ng 40%",
+              "−₱20,000"
+            ],
+            [
+              "Ibang asset ₱450,000",
+              "Baba ng 5%",
+              "−₱22,500"
+            ],
+            [
+              "Kabuuang ₱500,000",
+              "Pinagsamang senaryo",
+              "−₱42,500 (−8.5%)"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa ilustrasyong ito, ₱457,500 ang matitirang halaga. Hindi limitado sa sariling posisyon ang panganib kung sabay na bumabagsak ang ibang asset. Layunin ng test na makita ang pinagsamang lugi at pangangailangan sa liquidity, hindi hulaan ang presyo. Isama sa susunod na pagsusuri ang bayarin, palitan, at petsa ng mga obligasyon."
         },
         {
           "type": "paragraph",
@@ -301,8 +361,8 @@
           "answer": "Ang spread ay pagitan ng pinakamagandang bid at ask. Ang slippage ay pagitan ng aktuwal na resulta at naunang batayan. Ang bayarin ay tahasang singil. Itala ang batayan para hindi madoble ang gastos."
         },
         {
-          "question": "Bakit maaaring magkaiba ang BTC/BRL at BTC/USD?",
-          "answer": "Ang presyo sa real ay nakadepende sa presyo ng Bitcoin sa dolyar at sa palitan ng USD/BRL. May sariling order book ang bawat pares. Ihambing ang pareho ang oras at ihiwalay ang palitan, diperensiya sa platform, at gastos sa conversion."
+          "question": "Bakit maaaring magkaiba ang BTC/PHP at BTC/USD?",
+          "answer": "Ang presyo sa piso ay nakadepende sa presyo ng Bitcoin sa dolyar at sa palitan ng USD/PHP. May sariling order book ang bawat pares. Ihambing ang pareho ang oras at ihiwalay ang palitan, diperensiya sa platform, at gastos sa conversion."
         },
         {
           "question": "Sino ang mananagot sa access kung self-custody ang gamit ko?",
@@ -402,7 +462,7 @@
             ],
             [
               "Implasyon",
-              "IPCA at mga kategorya nito",
+              "IPCA ng Brazil at mga kategorya nito, bilang halimbawa",
               "Hindi ibig sabihin ng mas mababang implasyon na bumaba ang mga presyo."
             ],
             [
@@ -464,7 +524,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Halimbawa, BRL 6,000 ang buwanang kita, BRL 4,500 ang pangunahing gastusin kasama ang hulog, at BRL 9,000 ang magagamit na reserba. Kung bumaba nang 30% ang kita at tumaas nang BRL 300 ang gastos, BRL 4,200 ang kita laban sa BRL 4,800 na bayarin. Iba ang pagkukulang na BRL 600 kada buwan sa kawalan ng kita, kung kailan mauubos sa bayarin ang BRL 4,800 kada buwan."
+          "text": "Halimbawa, ₱60,000 ang buwanang kita, ₱45,000 ang pangunahing gastusin kasama ang hulog, at ₱90,000 ang magagamit na reserba. Kung bumaba nang 30% ang kita at tumaas nang ₱3,000 ang gastos, ₱42,000 ang kita laban sa ₱48,000 na bayarin. Iba ang pagkukulang na ₱6,000 kada buwan sa kawalan ng kita, kung kailan mauubos sa bayarin ang ₱48,000 kada buwan."
         },
         {
           "type": "scene",
@@ -478,33 +538,33 @@
               "items": [
                 {
                   "label": "Buwanang kita",
-                  "value": "BRL 6,000"
+                  "value": "₱60,000"
                 },
                 {
                   "label": "Buwanang gastos",
-                  "value": "BRL 4,500"
+                  "value": "₱45,000"
                 },
                 {
                   "label": "Buwanang balanse",
-                  "value": "+BRL 1,500"
+                  "value": "+₱15,000"
                 }
               ]
             },
             {
               "label": "Bumaba ang kita",
-              "description": "Kung BRL 600 ang kulang kada buwan, mauubos ang BRL 9,000 sa 15 buwan kung pareho ang mga palagay.",
+              "description": "Kung ₱6,000 ang kulang kada buwan, mauubos ang ₱90,000 sa 15 buwan kung pareho ang mga palagay.",
               "items": [
                 {
                   "label": "Buwanang kita",
-                  "value": "BRL 4,200"
+                  "value": "₱42,000"
                 },
                 {
                   "label": "Buwanang gastos",
-                  "value": "BRL 4,800"
+                  "value": "₱48,000"
                 },
                 {
                   "label": "Buwanang balanse",
-                  "value": "−BRL 600"
+                  "value": "−₱6,000"
                 }
               ]
             },
@@ -514,15 +574,15 @@
               "items": [
                 {
                   "label": "Buwanang kita",
-                  "value": "BRL 0"
+                  "value": "₱0"
                 },
                 {
                   "label": "Buwanang gastos",
-                  "value": "BRL 4,800"
+                  "value": "₱48,000"
                 },
                 {
                   "label": "Buwanang balanse",
-                  "value": "−BRL 4,800"
+                  "value": "−₱48,000"
                 }
               ]
             }
@@ -533,6 +593,36 @@
           "persona": "formiga",
           "title": "Formiga",
           "text": "Ilista ang mahahalagang gastos at hulog, saka subukin ang bahagya at buong pagkawala ng kita. Ihambing ang dalawang kakulangan sa pondong maaaring makuha sa takdang oras."
+        },
+        {
+          "type": "table",
+          "caption": "Badyet at cash reserve sa tatlong senaryo (hypothetical)",
+          "headers": [
+            "Buwanang sitwasyon",
+            "Netong daloy",
+            "Panimulang reserba ₱60,000"
+          ],
+          "rows": [
+            [
+              "Kita ₱45,000; gastos ₱35,000",
+              "+₱10,000",
+              "Hindi kailangan gamitin"
+            ],
+            [
+              "Kita ₱30,000; gastos ₱35,000",
+              "−₱5,000",
+              "12 buwan"
+            ],
+            [
+              "Walang kita; gastos ₱35,000",
+              "−₱35,000",
+              "1.71 buwan"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Ipinapalagay na hindi nagbabago ang kita at gastusin sa bawat sitwasyon at walang bagong ipon, investment return, o biglaang gastos. Kapag may buwanang kakulangan, suriin ang kontribusyon sa investment at ang mga darating na obligasyon bago magbenta ng pangmatagalang asset. Ang reserba ay panangga sa sapilitang bentahan, hindi garantiyang sapat ito sa lahat ng sitwasyon."
         },
         {
           "type": "heading",
@@ -550,7 +640,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Ang test sa itaas ay may pare-parehong gastos matapos ang shock at walang kita o dagdag na hulog sa reserba. Sa totoong buhay, pagbabago ng presyo, di-inaasahang gastos at pabagu-bagong kita ang gumagalaw sa iskedyul. Kung may minsanang gastos na BRL 2,400, BRL 6,600 na lamang mula sa BRL 9,000. Sapat iyon sa 11 buwan na BRL 600 ang deficit, hindi na 15. Ilista bawat buwan: maaaring magkapareho ang taunang average ngunit magkaiba ang panganib."
+          "text": "Ang test sa itaas ay may pare-parehong gastos matapos ang shock at walang kita o dagdag na hulog sa reserba. Sa totoong buhay, pagbabago ng presyo, di-inaasahang gastos at pabagu-bagong kita ang gumagalaw sa iskedyul. Kung may minsanang gastos na ₱24,000 ₱66,000 na lamang mula sa ₱90,000. Sapat iyon sa 11 buwan na ₱6,000 ang deficit, hindi na 15. Ilista bawat buwan: maaaring magkapareho ang taunang average ngunit magkaiba ang panganib."
         },
         {
           "type": "heading",
@@ -560,7 +650,42 @@
         },
         {
           "type": "paragraph",
-          "text": "Isipin ang negosyong may buwang benta na BRL 100,000, variable na gastos na BRL 60,000 at fixed na gastos sa operasyon na BRL 30,000. BRL 10,000 ang natitira bago ang interes at buwis. Kung bumaba ang benta ng 10% at 60% pa rin ng kita sa benta ang variable na gastos, BRL 6,000 na lang ang resulta, 40% na baba. Hindi sumabay sa benta ang fixed na bahagi."
+          "text": "Isipin ang negosyong may buwang benta na ₱1,000,000 variable na gastos na ₱600,000 at fixed na gastos sa operasyon na ₱300,000. ₱100,000 ang natitira bago ang interes at buwis. Kung bumaba ang benta ng 10% at 60% pa rin ng kita sa benta ang variable na gastos, ₱60,000 na lang ang resulta, 40% na baba. Hindi sumabay sa benta ang fixed na bahagi."
+        },
+        {
+          "type": "table",
+          "caption": "Epekto ng pagbaba ng benta sa operating profit (ilustrasyon)",
+          "headers": [
+            "Buwanang bahagi",
+            "Bago",
+            "Benta bumaba ng 20%"
+          ],
+          "rows": [
+            [
+              "Benta",
+              "₱2,500,000",
+              "₱2,000,000"
+            ],
+            [
+              "Variable na gastos (60%)",
+              "₱1,500,000",
+              "₱1,200,000"
+            ],
+            [
+              "Fixed na gastos",
+              "₱750,000",
+              "₱750,000"
+            ],
+            [
+              "Operating profit",
+              "₱250,000",
+              "₱50,000"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Bumaba ng 20% ang benta ngunit 80% ang operating profit; hindi kasabay bumababa ang fixed na gastos. Hindi pa kasama ang interes at buwis. Tingnan din ang cash na magagamit at iskedyul ng utang bago magpasiya kung matatag ang isang negosyo. Ang mga halaga ay kathang-isip lamang."
         },
         {
           "type": "paragraph",
@@ -731,11 +856,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Nag-iiba ang interpretasyon ayon sa paraan ng pag-quote. Kapag tumaas ang USD/BRL mula 5.00 tungong 5.50, 10% pang real ang nabibili ng bawat dolyar. Ang isang real naman ay bumaba mula US$0.20 tungong mga US$0.1818, halos 9.09% na pagbaba. Hindi simetriko ang porsiyento dahil nagbago ang denominator. Sa pagbasa ng tsart, piliin kung sinusukat mo ang halaga ng dolyar sa lokal na pera o ang halaga ng lokal na pera sa dolyar."
+          "text": "Nag-iiba ang interpretasyon ayon sa paraan ng pag-quote. Sa hypothetical na USD/PHP mula 55.00 tungong 60.50, 10% pang piso ang nabibili ng bawat dolyar. Ang isang piso ay bumaba mula humigit-kumulang US$0.01818 tungong US$0.01653, o 9.09%. Hindi simetriko ang porsiyento dahil nagbago ang denominator. Tukuyin muna ang perang sinusukat."
         },
         {
           "type": "paragraph",
-          "text": "Magkaiba ang antas at bilis ng paggalaw. Kung matagal nang matatag malapit sa 5.50 ang rate, maaaring naisaayos na roon ang mga kontrata. Ang mabilis na pag-akyat mula 5.00 tungong 5.50 ay maaaring lumikha ng kakulangan sa cash para sa negosyong hindi pa nakakasingil sa dolyar o kailangang mabilis na magdagdag ng stock. Sa paglipat ng gastos sa presyo, mahalaga ang stock, kompetisyon, oras ng delivery, margin at kakayahang maningil. Hindi eksaktong napapasa sa presyo sa tindahan ang galaw ng palitan."
+          "text": "Mahalaga ang level at bilis ng palitan. Ang matatag na hypothetical na ₱60.50 kada USD ay maaaring nakapaloob na sa mga kasunduan. Ang mabilis na pagbabago mula ₱55 tungong ₱60.50 ay maaaring magdulot ng cash shortfall sa negosyong wala pang natatanggap na dolyar o kailangang bumili ng inventory. Nakadepende sa competition, kontrata at margin ang paglipat ng gastos sa consumer."
         },
         {
           "type": "heading",
@@ -745,7 +870,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Kung lokal na pera ang kinikita ng negosyo ngunit may utang itong US$100,000, ang pagtaas mula 5.00 hanggang 5.50 na lokal na unit sa bawat dolyar ay magpapataas sa obligasyon mula 500,000 tungong 550,000 unit, hindi pa kasama ang interes o hedge. Maaaring bahagyang tumbasan ito ng kita sa dolyar, ngunit dapat magtugma ang halaga at petsa: hindi pambayad sa utang bukas ang kikitain sa susunod na taon."
+          "text": "Halimbawa, kumikita ang kumpanya sa piso at may US$100,000 na utang. Sa pag-akyat ng palitan mula ₱55 tungong ₱60.50, tumataas ang halaga mula ₱5,500,000 tungong ₱6,050,000, bago interes at walang hedge. Maaaring bahagyang salagin ito ng kita sa dolyar, ngunit mahalaga ang petsa at halaga: hindi pambayad bukas ang kita sa susunod na taon."
         },
         {
           "type": "scene",
@@ -755,7 +880,7 @@
           "states": [
             {
               "label": "Panimulang palitan",
-              "description": "Sa rate na 5.00, 500,000 unit ng lokal na pera ang katumbas ng utang.",
+              "description": "Sa ₱55 kada dolyar, ₱5,500,000 ang katumbas ng utang.",
               "items": [
                 {
                   "label": "Prinsipal",
@@ -763,17 +888,17 @@
                 },
                 {
                   "label": "Palitan",
-                  "value": "5.00 bawat dolyar"
+                  "value": "55.00 PHP / USD"
                 },
                 {
                   "label": "Lokal na katumbas",
-                  "value": "500,000"
+                  "value": "₱5,500,000"
                 }
               ]
             },
             {
               "label": "Mas mahal ang dolyar",
-              "description": "Pareho ang utang sa USD. Kailangan ng kumpanya ng dagdag na 50,000 unit ng lokal na pera, bago ang interes o hedge.",
+              "description": "Pareho ang prinsipal sa USD; kailangan ng dagdag na ₱550,000 bago interes o hedge.",
               "items": [
                 {
                   "label": "Prinsipal",
@@ -781,11 +906,11 @@
                 },
                 {
                   "label": "Palitan",
-                  "value": "5.50 bawat dolyar"
+                  "value": "60.50 PHP / USD"
                 },
                 {
                   "label": "Lokal na katumbas",
-                  "value": "550,000 (+10%)"
+                  "value": "₱6,050,000 (+10%)"
                 }
               ]
             }
@@ -798,6 +923,36 @@
         {
           "type": "paragraph",
           "text": "Ihiwalay ang kasalukuyang spot rate, benchmark rate ng financing at dagdag na interes na sinisingil sa borrower. Kahit pareho ang prinsipal sa dolyar, maaaring tumaas ang gastos sa lokal na pera dahil sa paghina ng lokal na pera, pagtaas ng benchmark o pagkasira ng tingin sa kredito. Kung nakapirmi na ang rate, hindi babaguhin ng bagong benchmark ang coupon na napagkasunduan, ngunit maaari nitong baguhin ang gastos sa refinancing pagdating ng maturity."
+        },
+        {
+          "type": "table",
+          "caption": "Halimbawang obligasyong US$1,000 sa piso",
+          "headers": [
+            "Palitan na PHP kada USD",
+            "Halagang kailangan",
+            "Layo sa batayan"
+          ],
+          "rows": [
+            [
+              "₱55.00",
+              "₱55,000",
+              "₱0"
+            ],
+            [
+              "₱60.50",
+              "₱60,500",
+              "+₱5,500"
+            ],
+            [
+              "₱49.50",
+              "₱49,500",
+              "−₱5,500"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Pareho ang dami ng dolyar na babayaran. Kung tumaas ng 10% ang palitan sa halimbawang ito, kailangan ng dagdag na ₱5,500 bago ang conversion fee. Hindi ito tunay na quote. Ilista ang due date at ang perang nakalaan upang makita kung kakayanin ang iba’t ibang sitwasyon."
         },
         {
           "type": "paragraph",
@@ -866,6 +1021,36 @@
           "text": "Maaaring may panganib sa palitan kahit walang nakalistang dayuhang pera sa statement. Ang stock na binibili sa lokal na pera ay maaaring pag-aari ng kumpanyang kumikita sa USD o may malaking dayuhang utang. Hindi rin sapat ang trading currency ng fund share para malaman ang mga perang gumagabay sa balik nito. Tingnan ang mga asset at obligasyon, pera ng mga daloy at anumang hedge. Ihiwalay ang trading currency, reference currency at pang-ekonomiyang exposure para hindi mabilang nang dalawang beses."
         },
         {
+          "type": "table",
+          "caption": "Halimbawang balik ng dolyar na asset sa piso",
+          "headers": [
+            "Panimulang ₱100,000",
+            "Mga factor ng pagbabago",
+            "Gross na huling halaga"
+          ],
+          "rows": [
+            [
+              "Asset +10%; USD +5%",
+              "1.10 × 1.05",
+              "₱115,500"
+            ],
+            [
+              "Asset +10%; USD −5%",
+              "1.10 × 0.95",
+              "₱104,500"
+            ],
+            [
+              "Asset −10%; USD +5%",
+              "0.90 × 1.05",
+              "₱94,500"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa piso, ang balik ay +15.5%, +4.5% at −5.5% bago ang bayarin at buwis. Pinalalaki o binabawasan ng exchange rate ang galaw ng asset. Kailangang imultiply ang factors, sa halip na pag-add lang ng porsiyento. Ipagkumpara ang performance sa iisang pera at panahon."
+        },
+        {
           "type": "paragraph",
           "text": "May gastos at panahon ang hedge at maaaring bahagya lamang ang saklaw. Ang pagprotekta sa 50% ng inaasahang gastusin ay makababawas sa epekto ng palitan sa bahaging sakop ng kontrata. Hindi nito pinoprotektahan ang natitira o tinitiyak na sapat ang saklaw kung nagbago ang halaga o iskedyul ng gastusin. Basahin ang layunin, dalas ng pag-aayos at mga perang sakop bago ihambing sa posisyong walang hedge."
         },
@@ -877,11 +1062,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Ibang tanong ang haharapin ng pamilyang kumikita sa real ngunit nagbabayad ng matrikula sa dolyar kaysa ng nag-iinvest ng ilang dekada. Alam na ng pamilya ang halagang USD at takdang bayad; dapat nitong sukatin kung ilang real ang kakailanganin kung nagbago ang palitan. Sa pangmatagalang posisyon, mahalaga rin ang performance, gastos at tunay na oras ng paggamit. Hindi nakatutulong na ituring ang parehong pangangailangan bilang isang taya sa direksiyon ng dolyar."
+          "text": "Ibang tanong ang haharapin ng pamilyang kumikita sa piso ngunit nagbabayad ng matrikula sa dolyar kaysa ng nag-iinvest ng ilang dekada. Alam na ng pamilya ang halagang USD at takdang bayad; dapat nitong sukatin kung ilang piso ang kakailanganin kung nagbago ang palitan. Sa pangmatagalang posisyon, mahalaga rin ang performance, gastos at tunay na oras ng paggamit. Hindi nakatutulong na ituring ang parehong pangangailangan bilang isang taya sa direksiyon ng dolyar."
         },
         {
           "type": "paragraph",
-          "text": "Gumawa ng spreadsheet para mag-test, hindi para manghula. Para sa darating na bayaring US$2,000, subukin ang 4.75, 5.00 at 5.50 na BRL kada USD. Ang gross na halaga ay BRL 9,500, BRL 10,000 at BRL 11,000. Kung hindi kaya ng perang BRL ang pinakagastos na senaryo, nakikita mo kung gaano kasensitibo ang obligasyon, hindi patunay na aabot sa 5.50. Isama ang tunay na gastos sa conversion at ang takdang araw na dapat magamit na ang pera."
+          "text": "Para sa halimbawang bayaring US$2,000, subukin ang rate na ₱52.25, ₱55.00 at ₱60.50 kada USD. Ang gross na halaga ay ₱104,500, ₱110,000 at ₱121,000. Kung hindi sapat ang perang piso sa pinakamahal na senaryo, nakikita ang sensitivity ng obligasyon; hindi nito hinuhulaan ang rate. Isama ang totoong gastos sa conversion at due date."
         },
         {
           "type": "paragraph",
@@ -1015,7 +1200,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Isipin ang tatlong lalagyan na magkakaiba ang panahon. Ang pamilyang nangangailangan ng BRL 18,000 sa loob ng anim na buwan ay hindi dapat ituring itong layunin para sa loob ng 15 taon. Ang paghihiwalay ng malapit na bayarin ay nagpapababa sa posibilidad na sapilitang magbenta ng stock na bagsak. Saka pumili kung alin ang pangunahing hawak at alin ang tiyak na taya. Kung pareho ang sektor ng trabaho at stock, umiiral na ang panganib na iyon kahit labas ng portfolio."
+          "text": "Isipin ang tatlong lalagyan na magkakaiba ang panahon. Ang pamilyang nangangailangan ng ₱180,000 sa loob ng anim na buwan ay hindi dapat ituring itong layunin para sa loob ng 15 taon. Ang paghihiwalay ng malapit na bayarin ay nagpapababa sa posibilidad na sapilitang magbenta ng stock na bagsak. Saka pumili kung alin ang pangunahing hawak at alin ang tiyak na taya. Kung pareho ang sektor ng trabaho at stock, umiiral na ang panganib na iyon kahit labas ng portfolio."
         },
         {
           "type": "paragraph",
@@ -1104,11 +1289,41 @@
         },
         {
           "type": "paragraph",
-          "text": "Gawin din ito kada industriya, bansa at grupo ng kumpanya. Halimbawa, BRL 60,000 sa ETF na 25% teknolohiya ay may BRL 15,000 na teknolohiya; BRL 40,000 naman ang exposure ng pondong purong teknolohiya. Kabuuang BRL 55,000 iyon, o 55% ng portfolio. Hindi nagbabago ang kuwenta sa paggamit ng magkaibang broker. Tingnan din ang petsa ng komposisyon; maaaring hindi makita ng lumang tala ang pagbabago ng index at timbang."
+          "text": "Gawin din ito kada industriya, bansa at grupo ng kumpanya. Halimbawa, ₱600,000 sa ETF na 25% teknolohiya ay may ₱150,000 na teknolohiya; ₱400,000 naman ang exposure ng pondong purong teknolohiya. Kabuuang ₱550,000 iyon, o 55% ng portfolio. Hindi nagbabago ang kuwenta sa paggamit ng magkaibang broker. Tingnan din ang petsa ng komposisyon; maaaring hindi makita ng lumang tala ang pagbabago ng index at timbang."
         },
         {
           "type": "paragraph",
           "text": "Maaaring makita ang iisang kumpanya bilang magkakaibang share class o receipt sa iba’t ibang palitan. Pagsamahin ayon sa issuer. Pagkatapos, ihiwalay ang lokasyon ng pagpaparehistro ng kumpanya sa mga rehiyong pinagmumulan ng benta, kung iniulat. Maaaring nasa Amerika ang listing ngunit pandaigdigan ang kita. Maaari ring magkakaiba ang tahanan ng mga kumpanya ngunit iisa ang semiconductor supply chain o huling kostumer."
+        },
+        {
+          "type": "table",
+          "caption": "Pagkakapareho ng stock sa dalawang ETF (halimbawa lamang)",
+          "headers": [
+            "Halaga ng hawak",
+            "Timbang ng kumpanyang X",
+            "Exposure sa X"
+          ],
+          "rows": [
+            [
+              "ETF A ₱600,000",
+              "8%",
+              "₱48,000"
+            ],
+            [
+              "ETF B ₱400,000",
+              "15%",
+              "₱60,000"
+            ],
+            [
+              "Portfolio ₱1,000,000",
+              "10.8% na pinagsama",
+              "₱108,000"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Hindi awtomatikong nangangahulugan ang dalawang produkto ng dalawang magkaibang panganib. Ang kabuuang exposure ay ₱48,000 at ₱60,000, o 10.8% ng portfolio. Kathang-isip ang kumpanyang X. Suriin ang magkakatulad na hawak gamit ang komposisyon sa iisang petsa."
         },
         {
           "type": "heading",
@@ -1118,15 +1333,15 @@
         },
         {
           "type": "paragraph",
-          "text": "Kung tumaas nang 10% sa dolyar ang investment at bumaba nang 8% sa real ang dolyar, ang bruto sa lokal na pera ay 1.10 × 0.92 − 1 = 1.2%. Ipinapalagay ang conversion sa simula at dulo, walang gastos o buwis. Hindi sapat ang trading currency para malaman ang panganib; tingnan ang mga asset at kung may proteksyon sa palitan."
+          "text": "Kung tumaas nang 10% sa dolyar ang investment at bumaba nang 8% sa piso ang dolyar, ang bruto sa lokal na pera ay 1.10 × 0.92 − 1 = 1.2%. Ipinapalagay ang conversion sa simula at dulo, walang gastos o buwis. Hindi sapat ang trading currency para malaman ang panganib; tingnan ang mga asset at kung may proteksyon sa palitan."
         },
         {
           "type": "paragraph",
-          "text": "Magtala ng tatlong bagay: trading currency ng share, perang sanggunian sa ulat ng pondo, at mga pera o merkadong nakaaapekto sa aktuwal na hawak. Maaaring nakalista sa real ang ETF na sumusunod sa dayuhang index na walang hedge. Ang ETF na nakalista sa dolyar ay maaari ring humawak ng kumpanyang sensitibo sa yen o euro. Kailangan ang currency ng quote sa pagkukuwenta, ngunit hindi iyon mapa ng pinagmulan ng panganib."
+          "text": "Magtala ng tatlong bagay: trading currency ng share, perang sanggunian sa ulat ng pondo, at mga pera o merkadong nakaaapekto sa aktuwal na hawak. Maaaring nakalista sa piso ang ETF na sumusunod sa dayuhang index na walang hedge. Ang ETF na nakalista sa dolyar ay maaari ring humawak ng kumpanyang sensitibo sa yen o euro. Kailangan ang currency ng quote sa pagkukuwenta, ngunit hindi iyon mapa ng pinagmulan ng panganib."
         },
         {
           "type": "paragraph",
-          "text": "Gawing dolyar ang BRL 10,000 sa palitang BRL 5.00 kada USD: US$2,000 ang simula. Pagkatapos ng 10% pagtaas, US$2,200 ang posisyon. Sa BRL 4.60 kada USD, BRL 10,120 ang katumbas; sa BRL 5.40, BRL 11,880. Pareho ang asset at balik sa USD. Huwag idagdag nang direkta ang mga pagbabago: ang palitan ay tumatama sa balanseng binago na ng unang galaw."
+          "text": "Sa kathang-isip na palitan, ang ₱110,000 sa ₱55 bawat USD ay US$2,000. Pagkatapos ng 10% na pagtaas, US$2,200 ang halaga. Sa ₱50.60 kada USD, ₱111,320 ang katumbas; sa ₱59.40, ₱130,680. Pareho ang asset at balik sa USD. Ang palitan ay inilalapat sa bagong balanse, hindi direktang idinadagdag sa unang porsiyento."
         },
         {
           "type": "paragraph",
@@ -1150,7 +1365,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Magkakaiba ang oras na lumilitaw ang gastos. Tuloy-tuloy ang fee ng pondo; ang spread naman ay agwat ng pinakamagandang bid at ask sa transaksyon. Sa halimbawang bid na BRL 99.90 at ask na BRL 100.10, BRL 0.20 ang spread, o 0.20% ng gitnang BRL 100. Kung bumili ka sa ask at agad nagbenta sa bid nang hindi nagbago ang orders at sapat ang dami, BRL 0.20 bawat share ang gastos bago ang iba pang bayarin. Maaaring ibang presyo ang maabot ng mas malaking order."
+          "text": "Magkakaiba ang oras na lumilitaw ang gastos. Tuloy-tuloy ang fee ng pondo; ang spread naman ay agwat ng pinakamagandang bid at ask sa transaksyon. Sa halimbawang bid na ₱999 at ask na ₱1,001, ₱2 ang spread, o 0.20% ng gitnang ₱1,000. Kung bumili ka sa ask at agad nagbenta sa bid nang hindi nagbago ang orders at sapat ang dami, ₱2 bawat share ang gastos bago ang iba pang bayarin. Maaaring ibang presyo ang maabot ng mas malaking order."
         },
         {
           "type": "paragraph",
@@ -1168,7 +1383,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Kung BRL 102 ang share at BRL 100 ang pinakahuling NAV, 2% ang nakikitang premium. Kung tumaas na ang halaga ng basket bago ma-update ang NAV, maaaring resulta lamang ito ng oras at hindi totoong sobrang presyo. Suriin ang oras, paraan ng pagkukuwenta at order-book depth. Pahiwatig lamang ang volume sa screen: mahalaga rin ang merkado ng mga asset at ang mga maaaring makatransaksyon."
+          "text": "Kung ₱1,020 ang share at ₱1,000 ang pinakahuling NAV, 2% ang nakikitang premium. Kung tumaas na ang halaga ng basket bago ma-update ang NAV, maaaring resulta lamang ito ng oras at hindi totoong sobrang presyo. Suriin ang oras, paraan ng pagkukuwenta at order-book depth. Pahiwatig lamang ang volume sa screen: mahalaga rin ang merkado ng mga asset at ang mga maaaring makatransaksyon."
         },
         {
           "type": "heading",
@@ -1182,7 +1397,37 @@
         },
         {
           "type": "paragraph",
-          "text": "Halimbawa, ang nakapirming bayad na BRL 20 ay 4% ng BRL 500 na hulog at 0.4% ng BRL 5,000, bago ang spread at palitan. Ang pagsasama-sama ng hulog ay maaaring magpaliit sa bahagi ng fee ngunit magpapatagal sa perang nasa labas ng investment. Ipagkumpara ang unang bayad, regular na fee, kustodiya, remittance at reinvestment. Maaaring magkaiba ang buwis ayon sa domicile ng fund, account at tax residency."
+          "text": "Halimbawa, ang nakapirming bayad na ₱200 ay 4% ng ₱5,000 na hulog at 0.4% ng ₱50,000 bago ang spread at palitan. Ang pagsasama-sama ng hulog ay maaaring magpaliit sa bahagi ng fee ngunit magpapatagal sa perang nasa labas ng investment. Ipagkumpara ang unang bayad, regular na fee, kustodiya, remittance at reinvestment. Maaaring magkaiba ang buwis ayon sa domicile ng fund, account at tax residency."
+        },
+        {
+          "type": "table",
+          "caption": "Fixed na fee laban sa laki ng kontribusyon (ilustrasyon)",
+          "headers": [
+            "Kontribusyon",
+            "Fixed na fee",
+            "Bahagi ng kontribusyon"
+          ],
+          "rows": [
+            [
+              "₱5,000",
+              "₱100",
+              "2%"
+            ],
+            [
+              "₱20,000",
+              "₱100",
+              "0.5%"
+            ],
+            [
+              "₱50,000",
+              "₱100",
+              "0.2%"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Mas maliit ang porsiyento ng fixed na bayad kapag mas malaki ang hulog. Ngunit ang paghihintay para pagsamahin ang mga hulog ay maaaring magpahuli sa pag-invest. Hindi kasama rito ang spread, conversion fee, ongoing fee, buwis, o investment return. Hindi ito aktuwal na rate ng anumang broker. Ikumpara ang buong gastos ayon sa layunin ng asset."
         },
         {
           "type": "paragraph",
@@ -1196,7 +1441,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Sa BRL 100,000 na may BRL 77,000 pangunahing hawak at BRL 23,000 na pantulong, ang pagdagdag ng BRL 10,000 sa pantulong lamang ay magbibigay ng kabuuang BRL 110,000, na hati sa BRL 77,000 at BRL 33,000, o eksaktong 70% at 30%. Sa pagdagdag ng BRL 5,000 lang, mga 73.3% ang pangunahing hawak: nasa saklaw pero hindi nasa target. Piliin nang maaga kung target o saklaw ang babalikan."
+          "text": "Sa ₱1,000,000 na may ₱770,000 pangunahing hawak at ₱230,000 na pantulong, ang pagdagdag ng ₱100,000 sa pantulong lamang ay magbibigay ng kabuuang ₱1,100,000 na hati sa ₱770,000 at ₱330,000 o eksaktong 70% at 30%. Sa pagdagdag ng ₱50,000 lang, mga 73.3% ang pangunahing hawak: nasa saklaw pero hindi nasa target. Piliin nang maaga kung target o saklaw ang babalikan."
         },
         {
           "type": "paragraph",
@@ -1216,11 +1461,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Subukan ang maraming pagkabigla at ilista ang mga palagay. Halimbawa, 60% ang global-stock ETF, 20% indibidwal na stock at 20% cash. Kung bumagsak sa BRL ang ETF nang 15%, ang indibidwal na stock nang 30% at hindi gumalaw ang cash, 15% ang lugi: 9 puntong porsiyento mula sa ETF at 6 mula sa stock. Kung na-convert na ang mga balik sa BRL, madodoble ang epekto kung ilalapat ulit ang pagbaba ng dolyar."
+          "text": "Subukan ang maraming pagkabigla at ilista ang mga palagay. Halimbawa, 60% ang global-stock ETF, 20% indibidwal na stock at 20% cash. Kung bumagsak sa PHP ang ETF nang 15%, ang indibidwal na stock nang 30% at hindi gumalaw ang cash, 15% ang lugi: 9 puntong porsiyento mula sa ETF at 6 mula sa stock. Kung na-convert na ang mga balik sa PHP, madodoble ang epekto kung ilalapat ulit ang pagbaba ng dolyar."
         },
         {
           "type": "paragraph",
-          "text": "Subukan din ang obligasyon. Kung BRL 20,000 ang reserba at BRL 18,000 ang nakaplanong gastos, may BRL 2,000 pang sobra. Kung lumitaw ang BRL 5,000 na panibagong gastos bago ang susunod na hulog, BRL 3,000 ang kulang kahit maayos pa ang pangmatagalang timbang. Nakikita rito ang kakulangan sa likididad. Itakda kung alin ang unang gagamiting pondo at ang petsa ng pagsusuri bago mapilitang magdesisyon."
+          "text": "Subukan din ang obligasyon. Kung ₱200,000 ang reserba at ₱180,000 ang nakaplanong gastos, may ₱20,000 pang sobra. Kung lumitaw ang ₱50,000 na panibagong gastos bago ang susunod na hulog, ₱30,000 ang kulang kahit maayos pa ang pangmatagalang timbang. Nakikita rito ang kakulangan sa likididad. Itakda kung alin ang unang gagamiting pondo at ang petsa ng pagsusuri bago mapilitang magdesisyon."
         },
         {
           "type": "paragraph",
@@ -1308,7 +1553,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Relatibo ang presyo sa Forex. Sa USD/BRL, sinasabi ng quote kung ilang real ang kailangan para sa isang dolyar. Tumutugon ang palitan sa inaasahang interes, daloy ng kapital at lokal na salik. Maaari munang tumaas ang dollar index laban sa basket samantalang bumababa ang USD/BRL. Para i-convert ang bayarin sa dolyar, gamitin ang pares ng perang pambayad."
+          "text": "Relatibo ang presyo sa Forex. Halimbawa, ipinapakita ng USD/PHP kung ilang piso ang kailangan para sa isang dolyar. Tumutugon ang palitan sa inaasahang interes, daloy ng kapital at lokal na salik. Maaaring tumaas ang dollar index habang bumababa ang USD/PHP. Para i-convert ang bayarin sa dolyar, gamitin ang pares ng perang pambayad."
         },
         {
           "type": "paragraph",
@@ -1316,7 +1561,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Hindi katumbas ng spot quote ang gastos na nakakontrata. Maaaring naka-lock na ang palitan ng ilang bili ng refinery, kahit gumagalaw pa ang reference price ng langis. Nakakatulong ang USD/BRL sa pagtantiya ng bagong bili na walang proteksyon, ngunit iba ang daloy ng perang may naunang kontrata. Tukuyin kung anong presyo ang bukas pa, kailan ang takdang bayad at ano ang kondisyon ng kontrata."
+          "text": "Hindi katumbas ng spot quote ang gastos na nakakontrata. Maaaring naka-lock na ang palitan sa ilang bili ng refinery kahit gumagalaw ang reference price ng langis. Nakakatulong ang USD/PHP sa pagtantiya ng bagong bili na walang hedge, ngunit hindi nito inilalarawan ang cash flow na may naunang kasunduan."
         },
         {
           "type": "heading",
@@ -1442,60 +1687,60 @@
         {
           "type": "scene",
           "kind": "flow",
-          "title": "Mula sa bariles sa USD hanggang gastos sa BRL",
-          "summary": "Inihihiwalay ng tatlong kathang-isip na senaryo ang Brent, palitan at pinagsamang epekto. BRL 400 ang batayan, bago freight at buwis.",
+          "title": "Mula sa presyo sa USD hanggang gastos sa piso",
+          "summary": "Tatlong kathang-isip na senaryo; ₱4,400 ang batayan bago freight at buwis.",
           "states": [
             {
               "label": "Palitan lang ang tumaas",
-              "description": "Pareho ang Brent sa USD ngunit mas maraming BRL ang kailangan kada dolyar.",
+              "description": "Pareho ang Brent sa USD ngunit mas mahal ang dolyar sa piso.",
               "items": [
                 {
                   "label": "Brent",
                   "value": "US$80"
                 },
                 {
-                  "label": "USD/BRL",
-                  "value": "5.50"
+                  "label": "USD/PHP",
+                  "value": "60.50"
                 },
                 {
                   "label": "Gastos kada bariles",
-                  "value": "BRL 440 · +10%"
+                  "value": "₱4,840 · +10%"
                 }
               ]
             },
             {
               "label": "Langis lang ang tumaas",
-              "description": "Hindi gumalaw ang palitan; puro pandaigdigang presyo ang dahilan.",
+              "description": "Pareho ang palitan; nagbago ang presyo ng langis.",
               "items": [
                 {
                   "label": "Brent",
                   "value": "US$90"
                 },
                 {
-                  "label": "USD/BRL",
-                  "value": "5.00"
+                  "label": "USD/PHP",
+                  "value": "55.00"
                 },
                 {
                   "label": "Gastos kada bariles",
-                  "value": "BRL 450 · +12.5%"
+                  "value": "₱4,950 · +12.5%"
                 }
               ]
             },
             {
               "label": "Parehong tumaas",
-              "description": "Imultiply ang mga factor: 1.125 × 1.10 = 1.2375.",
+              "description": "Imultiply ang 1.125 at 1.10 para sa 1.2375.",
               "items": [
                 {
                   "label": "Brent",
                   "value": "US$90"
                 },
                 {
-                  "label": "USD/BRL",
-                  "value": "5.50"
+                  "label": "USD/PHP",
+                  "value": "60.50"
                 },
                 {
                   "label": "Gastos kada bariles",
-                  "value": "BRL 495 · +23.75%"
+                  "value": "₱5,445 · +23.75%"
                 }
               ]
             }
@@ -1503,7 +1748,7 @@
         },
         {
           "type": "paragraph",
-          "text": "I-multiply ang pandaigdigang presyo sa USD/BRL: US$80 × BRL 5.00 = BRL 400; US$90 × BRL 5.50 = BRL 495. Presyo ito ng na-convert na bariles, hindi presyo ng litro sa gasolinahan. Nakasalalay sa mga produktong pino, refining, imbentaryo, freight, buwis at patakaran sa presyo kung kailan at gaano kalaki ang epekto sa mamimili."
+          "text": "I-multiply ang hypothetical na pandaigdigang presyo sa USD/PHP: US$80 × ₱55.00 = ₱4,400; US$90 × ₱60.50 = ₱5,445. Presyo ito ng na-convert na bariles, hindi ng litro sa gasolinahan. Nakadepende sa refining, imbentaryo, transportasyon, buwis at patakaran sa presyo ang epekto sa mamimili."
         },
         {
           "type": "heading",
@@ -1583,11 +1828,41 @@
         },
         {
           "type": "paragraph",
-          "text": "Sa badyet matatapos ang pagsusuri, hindi sa tsart. Sa 10,000 bariles na US$80 at BRL 5.00 bawat dolyar, BRL 4 milyon ang batayan. Kung US$88 ang langis at BRL 5.25 ang USD, BRL 4.62 milyon ang halaga bago iba pang gastos. Ang BRL 620,000 na pagitan ay hindi tiyak na lugi: maaaring nakapirmi na ang presyo ng ilang bahagi o maipasa ang gastos sa benta. Tantiya ito ng exposure na bukas pa sa ilalim ng mga palagay."
+          "text": "Sa halimbawang badyet ng 10,000 bariles na US$80 at ₱55 kada USD, ₱44 milyon ang batayan. Kung US$88 ang langis at ₱57.75 ang palitan, ₱50.82 milyon ang halaga bago ibang gastos. Ang ₱6.82 milyon na pagitan ay hindi tiyak na lugi: maaaring nakatakda na ang presyo ng ilang bahagi o maipasa ang gastos."
         },
         {
           "type": "paragraph",
-          "text": "Kung na-lock ang palitan ng kalahati sa BRL 5.00 bawat USD at bukas ang kalahati, BRL 5.125 ang average conversion bago ang gastos sa hedge. Sa US$88 bawat bariles, BRL 4.51 milyon ang ilalabas. Nananatili ang panganib sa presyo ng langis: binabawasan ng FX hedge ang epekto ng USD, hindi ang pag-akyat ng raw material. Sa ginto, tukuyin muna ang pinoprotektahan: kapangyarihang bumili, panganib sa palitan o lugi sa partikular na portfolio."
+          "text": "Kung na-lock ang palitan ng kalahati sa ₱55 kada USD at bukas ang kalahati sa ₱57.75, ₱56.375 ang average conversion bago gastos sa hedge. Sa US$88 kada bariles para sa 10,000 bariles, ₱49.61 milyon ang ilalabas. Binabawasan ng FX hedge ang epekto ng USD, ngunit nananatili ang panganib sa presyo ng langis."
+        },
+        {
+          "type": "table",
+          "caption": "Halimbawang FX hedge para sa 1,000 bariles",
+          "headers": [
+            "Hypothetical na sitwasyon",
+            "Average PHP/USD",
+            "Gastos bago ibang bayarin"
+          ],
+          "rows": [
+            [
+              "US$80 kada bariles; rate ₱55",
+              "₱55.00",
+              "₱4,400,000"
+            ],
+            [
+              "US$88; USD +10%; walang hedge",
+              "₱60.50",
+              "₱5,324,000"
+            ],
+            [
+              "US$88; kalahati ng USD naka-lock",
+              "₱57.75",
+              "₱5,082,000"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa ilustrasyon, kalahati ng bayad sa dolyar ay na-lock sa ₱55, habang ang natitirang kalahati ay nasa ₱60.50. ₱242,000 ang pagitan sa sitwasyong walang hedge bago ang gastos ng kontrata. Hindi inaalis ng FX hedge ang pagtaas ng presyo ng langis. Kathang-isip lamang ang mga rate at presyo; hindi ito market quote."
         },
         {
           "type": "heading",

@@ -17,18 +17,18 @@ const labels = {
 export function PublishedExampleCorrections({ sourceId, writable }: { sourceId: string; writable: boolean }) {
   const [preview, setPreview] = useState<Preview | null>(null);
   const [result, setResult] = useState<Result | null>(null);
+  const [pasted, setPasted] = useState("");
   const [raw, setRaw] = useState("");
   const [selected, setSelected] = useState<string[]>([]);
   const [confirmed, setConfirmed] = useState(false);
   const [busy, setBusy] = useState(false);
   const lock = useRef(false);
-  async function previewFile(file: File) {
+  async function previewText(value: string) {
     if (lock.current) return;
     lock.current=true; setBusy(true);
     setRaw(""); setPreview(null); setResult(null); setSelected([]); setConfirmed(false);
     try {
-      if (file.size > 160_000) { setPreview({ ok: false, error: "Pacote acima de 160 KB." }); return; }
-      const value=await file.text();
+      if (new TextEncoder().encode(value).length > 160_000) { setPreview({ ok: false, error: "Pacote acima de 160 KB." }); return; }
       const next=await previewPublishedExampleCorrections(sourceId,value);
       if (next.ok) setRaw(value);
       setPreview(next);
@@ -52,8 +52,12 @@ export function PublishedExampleCorrections({ sourceId, writable }: { sourceId: 
     <p className="mt-2 text-sm">{writable ? "Somente trechos hipotéticos selecionados. Não muda URL, capa, banner, links ou data de publicação." : "Somente prévia. Nada pode ser gravado."}</p>
     <label className="mt-2 block text-sm">Pacote JSON de correções
       <input type="file" accept=".json,application/json" disabled={busy} className="block max-w-full pt-2"
-        onChange={event => { const file=event.target.files?.[0]; event.target.value=""; if (file) void previewFile(file); }}/>
+        onChange={event => { const file=event.target.files?.[0]; event.target.value=""; if (file) void file.text().then(previewText); }}/>
     </label>
+    <label className="mt-2 block text-sm">Ou cole o pacote JSON
+      <textarea value={pasted} onChange={e=>setPasted(e.target.value)} disabled={busy} rows={4} className="block w-full rounded border border-line/20 p-2" />
+    </label>
+    <button type="button" disabled={busy || !pasted.trim()} onClick={()=>void previewText(pasted)} className="mt-2 rounded border border-line/20 px-3 py-2">Conferir pacote colado</button>
     {busy && <p role="status" className="mt-2 text-sm">Conferindo versões…</p>}
     {preview && !preview.ok && <p role="alert">{preview.error}</p>}
     {preview?.ok && <ul aria-label="Versões e diferenças" className="mt-3 grid gap-3">

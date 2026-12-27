@@ -320,6 +320,36 @@
       "text": "Se, no mesmo exemplo, a empresa já fixou o câmbio de metade do desembolso futuro a R$ 5 por dólar e deixou a outra metade aberta, o preço médio de conversão fica em R$ 5,125, sem considerar o custo da proteção. Aos US$ 88 por barril, o desembolso seria de R$ 4,51 milhões. A exposição ao barril permanece: a proteção cambial reduz o efeito do dólar, mas não elimina a alta da matéria-prima. Empregar a mesma lógica para o ouro exige identificar primeiro o que se pretende proteger: poder de compra, risco de moeda ou perda de valor em uma carteira específica."
     },
     {
+      "type": "table",
+      "caption": "Proteção cambial no orçamento de 1.000 barris (hipótese)",
+      "headers": [
+        "Cenário",
+        "Câmbio médio R$/US$",
+        "Custo antes de outras despesas"
+      ],
+      "rows": [
+        [
+          "US$ 80 por barril; base R$ 5,00",
+          "R$ 5,00",
+          "R$ 400.000"
+        ],
+        [
+          "US$ 88 por barril; dólar +10%; sem proteção",
+          "R$ 5,50",
+          "R$ 484.000"
+        ],
+        [
+          "US$ 88; metade do pagamento em dólar protegida",
+          "R$ 5,25",
+          "R$ 462.000"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Se metade do pagamento em dólar fica fixada a R$ 5,00 e metade passa a R$ 5,50, o câmbio médio é R$ 5,25. Sob essas premissas, a diferença ante a compra sem proteção é de R$ 22.000, antes de custos do contrato. A proteção cambial não elimina a alta do petróleo, nem garante que a quantidade, a data e a qualidade contratada coincidam com a entrega. Valores apenas ilustrativos."
+    },
+    {
       "type": "heading",
       "id": "criterios-leitura",
       "level": 2,

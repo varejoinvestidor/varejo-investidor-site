@@ -144,6 +144,36 @@
       "text": "A empresa que aparece mais de uma vez pode ter classes de ações ou recibos negociados em bolsas diferentes. Agregue essas posições pelo emissor para avaliar concentração. Depois, separe dois mapas: o domicílio das empresas e a origem econômica das receitas, quando os relatórios divulgarem essa abertura. Uma companhia listada nos Estados Unidos pode vender em muitos países; uma carteira de empresas de vários países pode depender da mesma cadeia de semicondutores ou do mesmo cliente final. Nenhum desses mapas substitui o outro."
     },
     {
+      "type": "table",
+      "caption": "Concentração indireta em uma empresa por dois ETFs (hipótese)",
+      "headers": [
+        "Investimento",
+        "Peso da empresa X",
+        "Exposição à empresa"
+      ],
+      "rows": [
+        [
+          "ETF A: R$ 60.000",
+          "8%",
+          "R$ 4.800"
+        ],
+        [
+          "ETF B: R$ 40.000",
+          "15%",
+          "R$ 6.000"
+        ],
+        [
+          "Total: R$ 100.000",
+          "10,8% combinado",
+          "R$ 10.800"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Dois fundos podem gerar exposição à mesma companhia. Some R$ 4.800 e R$ 6.000 antes de dividir pelo valor total da carteira. A empresa e os fundos são fictícios. Use composições referentes a datas comparáveis e faça o mesmo exercício para setores e países."
+    },
+    {
       "type": "heading",
       "id": "acoes-globais",
       "level": 2,
@@ -216,6 +246,36 @@
     {
       "type": "paragraph",
       "text": "Teste o efeito dos custos para o seu padrão de aportes. Um custo fixo fictício de R$ 20 consome 4% de um aporte de R$ 500 e 0,4% de um aporte de R$ 5 mil, antes de spread e câmbio. Agrupar aportes pode reduzir o peso da tarifa, mas deixa parte do dinheiro fora do mercado por mais tempo. Compare esse custo inicial com a taxa recorrente e com custos de custódia, remessa e reinvestimento que realmente incidam. Não aplique a mesma regra tributária a domicílios, tipos de conta ou residências fiscais diferentes."
+    },
+    {
+      "type": "table",
+      "caption": "Despesa fixa em relação ao valor do aporte (hipótese)",
+      "headers": [
+        "Aporte",
+        "Custo fixo",
+        "Proporção do aporte"
+      ],
+      "rows": [
+        [
+          "R$ 500",
+          "R$ 10",
+          "2%"
+        ],
+        [
+          "R$ 2.000",
+          "R$ 10",
+          "0,5%"
+        ],
+        [
+          "R$ 5.000",
+          "R$ 10",
+          "0,2%"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Uma despesa fixa representa um percentual menor em um aporte maior. Entretanto, acumular dinheiro para uma ordem posterior pode adiar o investimento. A simulação desconsidera spread, câmbio, tarifas recorrentes, tributos e retorno; também não representa a tabela de nenhuma corretora. Reveja o custo total e o horizonte do objetivo."
     },
     {
       "type": "paragraph",

@@ -59,6 +59,36 @@
       "text": "Imagine a melhor compra a US$ 59.950 e a melhor venda a US$ 60.050. O spread é de US$ 100, cerca de 0,17% do ponto médio de US$ 60.000. Uma compra imediata de 0,1 BTC custa US$ 6.005; vender a mesma quantidade logo depois renderia US$ 5.995, supondo ofertas intactas e profundidade suficiente. A diferença de US$ 10 aparece mesmo sem variação do ponto médio, sem slippage além das melhores ofertas e antes de taxas. No extrato, esse custo não aparece necessariamente como uma cobrança separada."
     },
     {
+      "type": "table",
+      "caption": "Venda fictícia de Bitcoin em dois níveis do livro",
+      "headers": [
+        "Quantidade e preço",
+        "Receita bruta",
+        "Diferença da referência"
+      ],
+      "rows": [
+        [
+          "0,20 BTC × R$ 300.000",
+          "R$ 60.000",
+          "R$ 0"
+        ],
+        [
+          "0,10 BTC × R$ 299.000",
+          "R$ 29.900",
+          "R$ 100"
+        ],
+        [
+          "Total de 0,30 BTC",
+          "R$ 89.900",
+          "R$ 100"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Se toda a quantidade fosse vendida pelo melhor preço, a receita seria R$ 90.000. Na simulação, o preço médio de execução é de aproximadamente R$ 299.666,67 por BTC e a diferença de R$ 100 representa cerca de 0,11% do valor de referência, antes de taxas. Não são cotações atuais. Confira a profundidade para a quantidade que deseja negociar e o valor líquido após conversão e retirada."
+    },
+    {
       "type": "heading",
       "id": "execucao",
       "level": 2,
@@ -153,7 +183,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Dividir a ordem pode reduzir a quantidade que você exige de uma só vez, mas não garante preço melhor. Um mercado que cai durante a execução pode tornar a última parte mais cara de liquidar, e a plataforma pode aplicar tarifas mínimas ou diferentes condições por ordem. Se houver um horário em que o dinheiro precisa estar disponível, inclua o tempo de execução, conversão e saque no plano. O método mais barato com tempo ilimitado pode não servir para uma obrigação com vencimento amanhã."
+      "text": "Dividir uma ordem pode reduzir a quantidade que precisa de liquidez a cada vez, mas não assegura um preço melhor. Se o mercado cair durante a execução, a última parte da venda pode receber um preço menor. A plataforma também pode aplicar tarifas mínimas por ordem. Quando o dinheiro tem data para estar disponível, confira os prazos de liquidação e retirada."
     },
     {
       "type": "heading",
@@ -200,6 +230,36 @@
     {
       "type": "paragraph",
       "text": "Um exemplo cambial ajuda a separar o que aconteceu com o ativo do efeito da moeda. Se o BTC cai de US$ 60.000 para US$ 54.000, a variação em dólares é de −10%. Se, no mesmo período, o dólar sobe de R$ 5,00 para R$ 5,50, 1 BTC passa de R$ 300.000 para R$ 297.000 na conversão teórica, queda de 1%, sem taxas nem diferenças entre mercados. Os percentuais não se somam: multiplicam-se os fatores 0,90 e 1,10. Para acompanhar uma carteira, use como referência a moeda das metas e despesas, e registre à parte a exposição cambial."
+    },
+    {
+      "type": "table",
+      "caption": "Teste de perda conjunta em uma carteira de R$ 100 mil (hipotético)",
+      "headers": [
+        "Posição inicial",
+        "Choque assumido",
+        "Impacto"
+      ],
+      "rows": [
+        [
+          "Bitcoin: R$ 10.000",
+          "Queda de 40%",
+          "−R$ 4.000"
+        ],
+        [
+          "Outros ativos: R$ 90.000",
+          "Queda de 5%",
+          "−R$ 4.500"
+        ],
+        [
+          "Total: R$ 100.000",
+          "Cenário combinado",
+          "−R$ 8.500 (−8,5%)"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Nesse cenário a carteira termina em R$ 91.500. O peso inicial de 10% em Bitcoin não limita a perda total a 4% se outros ativos também caem. A finalidade é enxergar o risco conjunto e a necessidade de liquidez, não prever o preço. Considere custos, câmbio e compromissos que vencem durante o período."
     },
     {
       "type": "paragraph",

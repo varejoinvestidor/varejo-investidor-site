@@ -87,11 +87,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Cara kadar pertukaran disebut mengubah tafsirannya. Jika USD/BRL bergerak daripada 5.00 kepada 5.50, satu dolar membeli 10% lebih banyak real Brazil. Sebaliknya, nilai satu real dalam dolar turun daripada US$ 0.20 kepada kira-kira US$ 0.1818, iaitu penurunan sekitar 9.09%. Peratusan itu tidak simetri kerana asas pengiraannya berbeza. Sebelum membandingkan carta, tentukan sama ada anda mengukur nilai dolar dalam mata wang tempatan atau nilai mata wang tempatan dalam dolar."
+          "text": "Unit sebut harga menentukan tafsirannya. Jika USD/MYR dalam contoh rekaan bergerak daripada RM 5.00 kepada RM 5.50, satu dolar membeli 10% lebih banyak ringgit. Sebaliknya, nilai satu ringgit dalam dolar turun daripada US$ 0.20 kepada kira-kira US$ 0.1818, iaitu sekitar 9.09%. Peratusan tidak simetri kerana asas pengiraannya berlainan. Kadar ini hanyalah andaian pendidikan, bukan sebut harga semasa."
         },
         {
           "type": "paragraph",
-          "text": "Paras kadar dan kelajuan perubahan menyampaikan maklumat berbeza. Kadar yang agak stabil pada 5.50 mungkin sepadan dengan kontrak yang sudah diselaraskan pada paras itu. Kenaikan daripada 5.00 kepada 5.50 dalam masa singkat boleh menyebabkan kekurangan tunai bagi syarikat yang belum menerima hasil dalam dolar atau perlu segera menambah stok. Untuk memahami kesan terhadap harga, pertimbangkan inventori, persaingan, tempoh penghantaran, margin dan keupayaan memindahkan kos kepada pelanggan. Perubahan kadar pertukaran tidak secara automatik menghasilkan perubahan yang sama pada harga di kedai."
+          "text": "Paras kadar dan kelajuan perubahannya membawa maklumat berlainan. Kadar andaian yang agak stabil pada RM 5.50 mungkin sudah diambil kira dalam kontrak. Namun kenaikan daripada RM 5.00 kepada RM 5.50 dalam masa singkat boleh menyebabkan kekurangan tunai bagi syarikat yang belum menerima hasil dolar atau perlu segera menambah stok. Untuk menilai harga runcit, ambil kira inventori, persaingan, penghantaran, margin dan keupayaan memindahkan kos."
         },
         {
           "type": "heading",
@@ -101,17 +101,17 @@
         },
         {
           "type": "paragraph",
-          "text": "Sebuah syarikat menerima hasil dalam mata wang tempatan dan berhutang US$ 100 ribu. Jika setiap dolar berubah daripada 5.00 kepada 5.50 unit mata wang tempatan, tanggungannya naik daripada 500 ribu kepada 550 ribu unit, tanpa mengambil kira faedah atau lindung nilai mata wang. Hasil dalam dolar boleh mengimbangi sebahagian kesan itu, tetapi perlindungan bergantung pada jumlah dan tarikh: hasil tahun depan tidak boleh membayar hutang yang matang esok."
+          "text": "Syarikat menerima hasil dalam ringgit dan mempunyai hutang US$ 100,000. Jika kadar andaian meningkat daripada RM 5.00 kepada RM 5.50 bagi setiap dolar, nilai tanggungan menjadi RM 550,000 berbanding RM 500,000 sebelum faedah dan lindung nilai. Hasil dolar mungkin mengimbangi sebahagian kesan itu, tetapi jumlah dan tarikh penting: hasil tahun depan tidak dapat membayar hutang yang matang esok."
         },
         {
           "type": "scene",
           "kind": "flow",
           "title": "Senario 3D: daripada kadar pertukaran kepada kedudukan tunai",
-          "summary": "Bandingkan dua kadar pertukaran dalam contoh rekaan yang menggunakan jumlah hutang dolar yang sama.",
+          "summary": "Hutang rekaan US$ 100,000 pada dua kadar USD/MYR; bukan kadar pasaran.",
           "states": [
             {
               "label": "Kadar pertukaran awal",
-              "description": "Pada kadar 5.00, hutang ini bersamaan dengan 500 ribu unit mata wang tempatan.",
+              "description": "Pada RM 5.00 bagi setiap dolar, hutang bersamaan RM 500,000.",
               "items": [
                 {
                   "label": "Jumlah pokok",
@@ -119,17 +119,17 @@
                 },
                 {
                   "label": "Kadar pertukaran",
-                  "value": "5.00 bagi setiap dolar"
+                  "value": "RM 5.00 / USD"
                 },
                 {
                   "label": "Nilai dalam mata wang tempatan",
-                  "value": "500 ribu"
+                  "value": "RM 500,000"
                 }
               ]
             },
             {
               "label": "Dolar lebih mahal",
-              "description": "Baki dalam dolar tidak berubah. Syarikat memerlukan tambahan 50 ribu unit mata wang tempatan, sebelum mengambil kira faedah atau lindung nilai.",
+              "description": "Jumlah dolar kekal; tambahan RM 50,000 diperlukan sebelum faedah dan lindung nilai.",
               "items": [
                 {
                   "label": "Jumlah pokok",
@@ -137,11 +137,11 @@
                 },
                 {
                   "label": "Kadar pertukaran",
-                  "value": "5.50 bagi setiap dolar"
+                  "value": "RM 5.50 / USD"
                 },
                 {
                   "label": "Nilai dalam mata wang tempatan",
-                  "value": "550 ribu (+10%)"
+                  "value": "RM 550,000 (+10%)"
                 }
               ]
             }
@@ -154,6 +154,36 @@
         {
           "type": "paragraph",
           "text": "Sekurang-kurangnya tiga harga perlu dinilai secara berasingan: kadar pertukaran lani, kadar penanda aras pembiayaan dan lebihan kadar faedah yang dikenakan kepada peminjam berbanding penanda aras itu. Walaupun jumlah pokok hutang dalam dolar tidak berubah, kos keseluruhan dalam mata wang tempatan boleh naik jika mata wang itu menyusut, kadar penanda aras meningkat, persepsi terhadap risiko kredit memburuk atau ketiga-tiganya berlaku bersama. Bagi obligasi berkadar tetap, penanda aras baharu tidak mengubah kupon dalam kontrak, tetapi boleh mengubah kos pembiayaan semula apabila hutang matang."
+        },
+        {
+          "type": "table",
+          "caption": "Kepekaan bayaran US$ 1,000: kadar pertukaran rekaan",
+          "headers": [
+            "Kadar bagi US$ 1",
+            "Jumlah dalam ringgit",
+            "Beza daripada asas"
+          ],
+          "rows": [
+            [
+              "RM 5",
+              "RM 5,000",
+              "RM 0"
+            ],
+            [
+              "RM 5.25",
+              "RM 5,250",
+              "+RM 250"
+            ],
+            [
+              "RM 4.75",
+              "RM 4,750",
+              "−RM 250"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Jumlah dalam dolar kekal. Perubahan kadar pertukaran 5% daripada andaian asas mengubah bayaran ringgit sebanyak RM 250. Ini kadar pembelajaran, bukan sebut harga semasa. Kenal pasti tarikh komitmen, tunai tersedia dan kos penukaran sebenar."
         },
         {
           "type": "paragraph",
@@ -222,6 +252,36 @@
           "text": "Pendedahan kepada mata wang asing boleh wujud walaupun tidak kelihatan pada penyata. Saham yang didagangkan dalam mata wang tempatan boleh mewakili syarikat yang memperoleh sebahagian besar hasil dalam dolar atau mempunyai hutang luar negara yang besar. Sebaliknya, membeli unit dana yang didagangkan dalam mata wang lain tidak dengan sendirinya menentukan mata wang yang mempengaruhi pulangan dana. Yang penting ialah keseluruhan aset dan liabiliti, mata wang aliran tunai serta kewujudan lindung nilai. Membezakan mata wang dagangan, mata wang rujukan dan risiko ekonomi mengelakkan pendedahan yang sama dikira dua kali."
         },
         {
+          "type": "table",
+          "caption": "Pulangan aset dolar dalam ringgit: senario rekaan",
+          "headers": [
+            "Modal RM 10,000",
+            "Darab faktor perubahan",
+            "Nilai akhir"
+          ],
+          "rows": [
+            [
+              "Aset +10%, dolar +5%",
+              "1.10 × 1.05",
+              "RM 11,550"
+            ],
+            [
+              "Aset +10%, dolar −5%",
+              "1.10 × 0.95",
+              "RM 10,450"
+            ],
+            [
+              "Aset −10%, dolar +5%",
+              "0.90 × 1.05",
+              "RM 9,450"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Pulangan kasar masing-masing +15.5%, +4.5% dan −5.5%, sebelum kos dan cukai. Perubahan mata wang dikenakan ke atas baki selepas harga aset berubah. Darab faktor perubahan, kemudian tolak satu untuk memperoleh pulangan dalam mata wang perbelanjaan."
+        },
+        {
           "type": "paragraph",
           "text": "Lindung nilai juga mempunyai tempoh dan kos, dan perlindungannya boleh menjadi separa. Melindung nilai 50% daripada anggaran perbelanjaan mengurangkan kesan kadar pertukaran terhadap bahagian yang dilindungi mengikut terma kontrak. Ia tidak menghapuskan risiko bahagian selebihnya dan tidak menjamin bahawa jumlah perlindungan masih memadai jika perbelanjaan berubah atau tertangguh. Untuk menilai sesuatu produk, baca dokumen yang menerangkan matlamat lindung nilai, kekerapan pelarasan dan mata wang yang dilindungi. Hasilnya boleh berbeza daripada kedudukan tanpa lindung nilai walaupun aset pendasarnya sama."
         },
@@ -233,11 +293,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Keluarga yang berpendapatan dalam real Brazil tetapi membayar yuran universiti dalam dolar perlu menilai kadar pertukaran dari sudut berbeza berbanding seseorang yang melabur selama beberapa dekad. Bagi keluarga itu, jumlah dolar dan tarikh bayaran sudah diketahui; yang perlu dianggarkan ialah jumlah tunai dalam real Brazil jika kadar berubah. Bagi pelabur jangka panjang, prestasi aset, kos dan tarikh sebenar wang diperlukan turut penting, selain kadar pertukaran. Menganggap kedua-dua keperluan itu sebagai satu pertaruhan tentang arah dolar menyukarkan perancangan."
+          "text": "Keluarga yang berpendapatan dalam ringgit Malaysia tetapi membayar yuran universiti dalam dolar perlu menilai kadar pertukaran dari sudut berbeza berbanding seseorang yang melabur selama beberapa dekad. Bagi keluarga itu, jumlah dolar dan tarikh bayaran sudah diketahui; yang perlu dianggarkan ialah jumlah tunai dalam ringgit Malaysia jika kadar berubah. Bagi pelabur jangka panjang, prestasi aset, kos dan tarikh sebenar wang diperlukan turut penting, selain kadar pertukaran. Menganggap kedua-dua keperluan itu sebagai satu pertaruhan tentang arah dolar menyukarkan perancangan."
         },
         {
           "type": "paragraph",
-          "text": "Sediakan hamparan untuk menguji senario, bukan membuat ramalan. Untuk perbelanjaan akan datang berjumlah US$ 2 ribu, uji kadar 4.75, 5.00 dan 5.50. Jumlah kasar masing-masing ialah R$ 9,500, R$ 10,000 dan R$ 11,000. Jika pendapatan tersedia dalam real tidak mencukupi untuk senario termahal, itu menunjukkan betapa pekanya obligasi tersebut terhadap kadar pertukaran. Ia tidak bermakna kadar akan mencapai 5.50. Bandingkan juga kos penukaran sebenar dan tarikh wang perlu tersedia."
+          "text": "Sediakan jadual untuk menguji senario, bukan membuat ramalan. Untuk bayaran US$ 2,000, gunakan kadar rekaan RM 4.75, RM 5.00, dan RM 5.50. Jumlah sebelum kos penukaran masing-masing RM 9,500, RM 10,000, dan RM 11,000. Jika pendapatan tersedia dalam ringgit tidak mencukupi untuk senario termahal, komitmen itu terdedah kepada turun naik mata wang. Kadar tersebut bukan sebut harga sebenar; bandingkan kos penukaran dan tarikh wang diperlukan."
         },
         {
           "type": "paragraph",
@@ -361,7 +421,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Forex memperdagangkan harga relatif. Dalam USD/BRL, kadar itu menunjukkan berapa real Brazil diperlukan untuk membeli satu dolar AS. Kadar pertukaran bertindak balas terhadap jangkaan kadar faedah, aliran modal dan faktor tempatan. Oleh itu, indeks yang mengukur dolar berbanding sekumpulan mata wang boleh naik walaupun USD/BRL turun. Untuk menukar perbelanjaan dalam dolar, gunakan pasangan dengan mata wang yang akan digunakan untuk membayar perbelanjaan itu."
+          "text": "Forex ialah pasaran harga relatif mata wang. USD/MYR menunjukkan berapa ringgit diperlukan bagi satu dolar AS. Kadar pertukaran bertindak balas terhadap jangkaan kadar faedah, aliran modal dan faktor setempat. Oleh sebab itu, indeks dolar berbanding sekumpulan mata wang boleh naik sedangkan pasangan tertentu bergerak sebaliknya. Untuk menukar perbelanjaan dolar, gunakan mata wang sebenar pembayaran."
         },
         {
           "type": "paragraph",
@@ -369,7 +429,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Bezakan juga sebut harga daripada kos yang benar-benar dipersetujui. Sesebuah kilang penapisan mungkin telah mengunci sebahagian kadar pertukarannya melalui kontrak terdahulu walaupun harga penanda aras minyak masih berubah. Pergerakan USD/BRL membantu mengira kos pembelian baharu tanpa lindung nilai, tetapi tidak semestinya menggambarkan aliran tunai pihak yang sudah menetapkan kadar pertukarannya. Sebelum membuat kesimpulan tentang kesan sesuatu kejutan, kenal pasti harga mana yang masih terbuka, bila ia perlu dibayar dan bagaimana urus niaga itu dikontrakkan."
+          "text": "Bezakan juga sebut harga daripada kos yang benar-benar dipersetujui. Sesebuah kilang penapisan mungkin telah mengunci sebahagian kadar pertukarannya melalui kontrak terdahulu walaupun harga penanda aras minyak masih berubah. Pergerakan USD/MYR membantu mengira kos pembelian baharu tanpa lindung nilai, tetapi tidak semestinya menggambarkan aliran tunai pihak yang sudah menetapkan kadar pertukarannya. Sebelum membuat kesimpulan tentang kesan sesuatu kejutan, kenal pasti harga mana yang masih terbuka, bila ia perlu dibayar dan bagaimana urus niaga itu dikontrakkan."
         },
         {
           "type": "heading",
@@ -495,42 +555,42 @@
         {
           "type": "scene",
           "kind": "flow",
-          "title": "Daripada setong dalam dolar kepada kos dalam real Brazil",
-          "summary": "Tiga senario rekaan mengasingkan kesan harga Brent, kadar pertukaran dan gabungan kedua-duanya. Bandingkan dengan penanda aras R$ 400, tanpa tambang atau cukai.",
+          "title": "Daripada setong dalam dolar kepada kos dalam ringgit Malaysia",
+          "summary": "Tiga senario rekaan mengasingkan kesan harga Brent, kadar pertukaran dan gabungan kedua-duanya. Bandingkan dengan penanda aras RM 400, tanpa tambang atau cukai.",
           "states": [
             {
               "label": "Hanya kadar tukaran meningkat",
-              "description": "Brent kekal sama dalam dolar, tetapi satu dolar memerlukan lebih banyak real Brazil.",
+              "description": "Brent kekal sama dalam dolar, tetapi satu dolar memerlukan lebih banyak ringgit Malaysia.",
               "items": [
                 {
                   "label": "Brent",
                   "value": "US$ 80"
                 },
                 {
-                  "label": "USD/BRL",
-                  "value": "5,50"
+                  "label": "USD/MYR",
+                  "value": "RM 5.50"
                 },
                 {
                   "label": "Kos setong",
-                  "value": "R$ 440 · +10%"
+                  "value": "RM 440 · +10%"
                 }
               ]
             },
             {
               "label": "Hanya harga minyak meningkat",
-              "description": "Kadar pertukaran tidak berubah; kenaikan dalam real Brazil datang sepenuhnya daripada harga antarabangsa.",
+              "description": "Kadar pertukaran tidak berubah; kenaikan dalam ringgit Malaysia datang sepenuhnya daripada harga antarabangsa.",
               "items": [
                 {
                   "label": "Brent",
                   "value": "US$ 90"
                 },
                 {
-                  "label": "USD/BRL",
-                  "value": "5,00"
+                  "label": "USD/MYR",
+                  "value": "RM 5.00"
                 },
                 {
                   "label": "Kos setong",
-                  "value": "R$ 450 · +12,5%"
+                  "value": "RM 450 · +12,5%"
                 }
               ]
             },
@@ -543,12 +603,12 @@
                   "value": "US$ 90"
                 },
                 {
-                  "label": "USD/BRL",
-                  "value": "5,50"
+                  "label": "USD/MYR",
+                  "value": "RM 5.50"
                 },
                 {
                   "label": "Kos setong",
-                  "value": "R$ 495 · +23,75%"
+                  "value": "RM 495 · +23,75%"
                 }
               ]
             }
@@ -556,7 +616,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Darabkan harga antarabangsa dengan kadar USD/BRL: US$ 80 × R$ 5.00 = R$ 400; US$ 90 × R$ 5.50 = R$ 495. Hasilnya ialah nilai setong selepas penukaran, bukan harga seliter di stesen minyak. Produk petroleum, penapisan, stok, tambang, cukai dan dasar komersial menentukan berapa banyak dan bila kesannya sampai kepada pengguna."
+          "text": "Darabkan harga antarabangsa dengan kadar USD/MYR: US$ 80 × RM 5 = RM 400; US$ 90 × RM 5.5 = RM 495. Hasilnya ialah nilai setong selepas penukaran, bukan harga seliter di stesen minyak. Produk petroleum, penapisan, stok, tambang, cukai dan dasar komersial menentukan berapa banyak dan bila kesannya sampai kepada pengguna."
         },
         {
           "type": "heading",
@@ -636,11 +696,41 @@
         },
         {
           "type": "paragraph",
-          "text": "Latihan ini berakhir pada belanjawan, bukan pada carta. Bayangkan pembelian 10 ribu tong pada US$ 80, dengan satu dolar bersamaan R$ 5. Kos rujukannya R$ 4 juta. Jika minyak naik kepada US$ 88 setong dan kadar pertukaran kepada R$ 5.25, kos baharu ialah R$ 4.62 juta sebelum kos lain. Perbezaan R$ 620 ribu bukan ukuran kerugian syarikat: sebahagian pembelian mungkin sudah ditempah pada harga tetap, dan urus niaga itu mungkin mempengaruhi harga jualan. Angka itu digunakan untuk mengukur pendedahan yang belum dikunci di bawah andaian contoh."
+          "text": "Latihan ini berakhir pada belanjawan, bukan pada carta. Bayangkan pembelian 10 ribu tong pada US$ 80, dengan satu dolar bersamaan RM 5. Kos rujukannya RM 4,000,000. Jika minyak naik kepada US$ 88 setong dan kadar pertukaran kepada RM 5.25, kos baharu ialah RM 4,620,000 sebelum kos lain. Perbezaan RM 620,000 bukan ukuran kerugian syarikat: sebahagian pembelian mungkin sudah ditempah pada harga tetap, dan urus niaga itu mungkin mempengaruhi harga jualan. Angka itu digunakan untuk mengukur pendedahan yang belum dikunci di bawah andaian contoh."
         },
         {
           "type": "paragraph",
-          "text": "Dalam contoh sama, jika syarikat telah mengunci kadar pertukaran bagi separuh pembayaran akan datang pada R$ 5 bagi setiap dolar dan membiarkan separuh lagi terbuka, kadar penukaran purata ialah R$ 5.125, tidak termasuk kos lindung nilai. Pada US$ 88 setong, bayaran ialah R$ 4.51 juta. Pendedahan kepada harga minyak kekal: lindung nilai mata wang mengurangkan kesan dolar, tetapi tidak menghapuskan kenaikan kos bahan mentah. Penggunaan logik sama untuk emas perlu bermula dengan mengenal pasti apa yang hendak dilindungi: kuasa beli, risiko mata wang atau kerugian nilai sebuah portfolio tertentu."
+          "text": "Dalam contoh sama, jika syarikat telah mengunci kadar pertukaran bagi separuh pembayaran akan datang pada RM 5 bagi setiap dolar dan membiarkan separuh lagi terbuka, kadar penukaran purata ialah RM 5.125, tidak termasuk kos lindung nilai. Pada US$ 88 setong, bayaran ialah RM 4,510,000. Pendedahan kepada harga minyak kekal: lindung nilai mata wang mengurangkan kesan dolar, tetapi tidak menghapuskan kenaikan kos bahan mentah. Penggunaan logik sama untuk emas perlu bermula dengan mengenal pasti apa yang hendak dilindungi: kuasa beli, risiko mata wang atau kerugian nilai sebuah portfolio tertentu."
+        },
+        {
+          "type": "table",
+          "caption": "Lindung nilai mata wang bagi 1,000 tong minyak: contoh rekaan",
+          "headers": [
+            "Andaian",
+            "Purata kadar bagi US$ 1",
+            "Kos sebelum belanja lain"
+          ],
+          "rows": [
+            [
+              "US$ 80 setong, kadar asas",
+              "RM 5",
+              "RM 400,000"
+            ],
+            [
+              "US$ 88, dolar +10%, tanpa lindung nilai",
+              "RM 5.5",
+              "RM 484,000"
+            ],
+            [
+              "US$ 88, separuh pembayaran dikunci",
+              "RM 5.25",
+              "RM 462,000"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Separuh jumlah dolar dikunci pada RM 5, separuh lagi pada RM 5.5; purata kadar ialah RM 5.25. Beza berbanding tanpa lindung nilai ialah RM 22,000, sebelum kos kontrak. Kadar ini rekaan untuk memahami pengiraan, bukan harga pasaran. Risiko kenaikan harga minyak masih kekal."
         },
         {
           "type": "heading",
@@ -876,7 +966,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Bayangkan sebuah keluarga dengan pendapatan bulanan R$ 6.000, perbelanjaan asas R$ 4.500 termasuk ansuran dan dana simpanan tersedia R$ 9.000. Jika pendapatan jatuh 30% dan perbelanjaan naik R$ 300, pendapatan menjadi R$ 4.200 berbanding bil R$ 4.800. Defisit bulanan R$ 600 berbeza daripada kehilangan semua pendapatan. Jika langsung tiada wang masuk, bil yang sama menggunakan R$ 4.800 sebulan."
+          "text": "Bayangkan sebuah keluarga dengan pendapatan bulanan RM 6,000, perbelanjaan asas RM 4,500 termasuk ansuran dan dana simpanan tersedia RM 9,000. Jika pendapatan jatuh 30% dan perbelanjaan naik RM 300, pendapatan menjadi RM 4,200 berbanding bil RM 4,800. Defisit bulanan RM 600 berbeza daripada kehilangan semua pendapatan. Jika langsung tiada wang masuk, bil yang sama menggunakan RM 4,800 sebulan."
         },
         {
           "type": "scene",
@@ -890,33 +980,33 @@
               "items": [
                 {
                   "label": "Pendapatan sebulan",
-                  "value": "R$ 6.000"
+                  "value": "RM 6,000"
                 },
                 {
                   "label": "Perbelanjaan sebulan",
-                  "value": "R$ 4.500"
+                  "value": "RM 4,500"
                 },
                 {
                   "label": "Baki sebulan",
-                  "value": "+R$ 1.500"
+                  "value": "+RM 1,500"
                 }
               ]
             },
             {
               "label": "Pendapatan berkurang",
-              "description": "Defisit R$ 600 sebulan akan menghabiskan simpanan R$ 9.000 dalam 15 bulan jika andaian tidak berubah.",
+              "description": "Defisit RM 600 sebulan akan menghabiskan simpanan RM 9,000 dalam 15 bulan jika andaian tidak berubah.",
               "items": [
                 {
                   "label": "Pendapatan sebulan",
-                  "value": "R$ 4.200"
+                  "value": "RM 4,200"
                 },
                 {
                   "label": "Perbelanjaan sebulan",
-                  "value": "R$ 4.800"
+                  "value": "RM 4,800"
                 },
                 {
                   "label": "Baki sebulan",
-                  "value": "−R$ 600"
+                  "value": "−RM 600"
                 }
               ]
             },
@@ -926,15 +1016,15 @@
               "items": [
                 {
                   "label": "Pendapatan sebulan",
-                  "value": "R$ 0"
+                  "value": "RM 0"
                 },
                 {
                   "label": "Perbelanjaan sebulan",
-                  "value": "R$ 4.800"
+                  "value": "RM 4,800"
                 },
                 {
                   "label": "Baki sebulan",
-                  "value": "−R$ 4.800"
+                  "value": "−RM 4,800"
                 }
               ]
             }
@@ -945,6 +1035,36 @@
           "persona": "formiga",
           "title": "Formiga",
           "text": "Catat perbelanjaan asas dan ansuran, kemudian simulasikan kehilangan sebahagian dan semua pendapatan. Bandingkan kedua-dua defisit dengan simpanan yang boleh dikeluarkan dalam tempoh diperlukan."
+        },
+        {
+          "type": "table",
+          "caption": "Aliran tunai bulanan keluarga: ujian rekaan",
+          "headers": [
+            "Senario",
+            "Lebihan atau defisit sebulan",
+            "Dana kecemasan RM 9,000"
+          ],
+          "rows": [
+            [
+              "Pendapatan RM 6,000, belanja RM 4,500",
+              "+RM 1,500",
+              "Belum digunakan"
+            ],
+            [
+              "Pendapatan RM 4,200, belanja RM 4,800",
+              "−RM 600",
+              "15 bulan"
+            ],
+            [
+              "Tiada pendapatan, belanja RM 4,800",
+              "−RM 4,800",
+              "1.875 bulan"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Dana kecemasan membayar kekurangan, bukan seluruh belanjawan, jika sebahagian pendapatan masih diterima. Andaian ini tidak memasukkan simpanan baharu, perbelanjaan mengejut atau pulangan dana. Bandingkan tiga keadaan sebelum menentukan jumlah caruman pelaburan."
         },
         {
           "type": "heading",
@@ -962,7 +1082,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Ujian di atas mengandaikan perbelanjaan kekal selepas kejutan dan simpanan tidak menerima pulangan atau caruman baharu. Dalam amalan, perubahan harga, perbelanjaan sekali-sekala dan pendapatan tidak tetap mengubah hasil. Untuk melihat bezanya, tolak satu perbelanjaan rekaan sebanyak R$ 2.400 daripada simpanan R$ 9.000. Bakinya R$ 6.600, yang dapat menampung 11 bulan defisit sebanyak R$ 600 sebulan berbanding 15 bulan sebelum perbelanjaan itu. Simulasi bulan demi bulan menunjukkan mengapa dua belanjawan dengan purata tahunan yang sama boleh mempunyai risiko berlainan."
+          "text": "Ujian di atas mengandaikan perbelanjaan kekal selepas kejutan dan simpanan tidak menerima pulangan atau caruman baharu. Dalam amalan, perubahan harga, perbelanjaan sekali-sekala dan pendapatan tidak tetap mengubah hasil. Untuk melihat bezanya, tolak satu perbelanjaan rekaan sebanyak RM 2,400 daripada simpanan RM 9,000. Bakinya RM 6,600, yang dapat menampung 11 bulan defisit sebanyak RM 600 sebulan berbanding 15 bulan sebelum perbelanjaan itu. Simulasi bulan demi bulan menunjukkan mengapa dua belanjawan dengan purata tahunan yang sama boleh mempunyai risiko berlainan."
         },
         {
           "type": "heading",
@@ -972,7 +1092,42 @@
         },
         {
           "type": "paragraph",
-          "text": "Perniagaan boleh mengekalkan jualan semasa ekonomi perlahan tetapi masih kehilangan margin. Bayangkan syarikat dengan jualan bulanan R$ 100.000, kos berubah R$ 60.000 dan perbelanjaan operasi tetap R$ 30.000. Baki sebelum faedah dan cukai ialah R$ 10.000. Jika jualan turun 10% dan kos berubah kekal pada 60% daripada hasil, baki jatuh kepada R$ 6.000, atau turun 40%, kerana perbelanjaan tetap tidak turun bersama jualan."
+          "text": "Perniagaan boleh mengekalkan jualan semasa ekonomi perlahan tetapi masih kehilangan margin. Bayangkan syarikat dengan jualan bulanan RM 100,000, kos berubah RM 60,000 dan perbelanjaan operasi tetap RM 30,000. Baki sebelum faedah dan cukai ialah RM 10,000. Jika jualan turun 10% dan kos berubah kekal pada 60% daripada hasil, baki jatuh kepada RM 6,000, atau turun 40%, kerana perbelanjaan tetap tidak turun bersama jualan."
+        },
+        {
+          "type": "table",
+          "caption": "Jualan dan keuntungan operasi: contoh rekaan",
+          "headers": [
+            "Komponen bulanan",
+            "Sebelum",
+            "Jualan turun 20%"
+          ],
+          "rows": [
+            [
+              "Jualan",
+              "RM 100,000",
+              "RM 80,000"
+            ],
+            [
+              "Kos berubah (60%)",
+              "RM 60,000",
+              "RM 48,000"
+            ],
+            [
+              "Kos tetap",
+              "RM 30,000",
+              "RM 30,000"
+            ],
+            [
+              "Keuntungan operasi",
+              "RM 10,000",
+              "RM 2,000"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Jualan menurun 20%, tetapi keuntungan operasi menyusut 80% kerana kos tetap tidak turun bersama jualan. Faedah dan cukai belum diambil kira. Semak juga jadual pembayaran hutang, tunai dan struktur kontrak sebelum menyimpulkan bahawa sesebuah syarikat mampu menghadapi kemelesetan."
         },
         {
           "type": "paragraph",
@@ -1106,7 +1261,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Kecairan berbeza mengikut tempat dagangan. BTC/USD boleh aktif pada sebuah platform, tetapi itu tidak bermakna BTC/BRL mempunyai kedalaman yang sebanding pada platform lain. Mata wang yang ingin anda terima pada akhir urus niaga turut mempengaruhi hasil. Menjual BTC untuk token yang menjejaki dolar dan kemudian menukar token itu kepada real Brazil ialah dua urus niaga. Setiap satu tertakluk pada spread, kedalaman, fi dan tempoh yang berbeza. Penukaran tambahan boleh mengurangkan hasil walaupun urus niaga pertama nampak murah. Jika wang akhirnya hendak dimasukkan ke dalam akaun dalam real Brazil, bandingkan jumlah bersih yang diterima, bukan kos urus niaga pertama sahaja."
+          "text": "Kecairan berbeza mengikut tempat dagangan. BTC/USD mungkin aktif di sebuah platform tetapi pasaran Bitcoin dalam ringgit tidak semestinya mempunyai kedalaman yang setara. Menjual BTC untuk token yang menjejaki dolar, kemudian menukar token kepada ringgit, melibatkan dua urus niaga dengan jurang harga, kedalaman, fi dan masa berlainan; ketersediaan penukaran itu perlu disahkan. Bandingkan amaun bersih yang akhirnya diterima dalam akaun, bukan kos urus niaga pertama sahaja."
         },
         {
           "type": "paragraph",
@@ -1115,6 +1270,36 @@
         {
           "type": "paragraph",
           "text": "Bayangkan bida beli tertinggi ialah US$ 59.950 dan tawaran jual terendah ialah US$ 60.050. Spread ialah US$ 100, iaitu kira-kira 0,17% daripada harga pertengahan US$ 60.000. Pembelian segera 0,1 BTC berharga US$ 6.005. Jika jumlah yang sama dijual terus selepas itu, hasilnya US$ 5.995, dengan andaian tawaran tidak berubah dan kedalaman mencukupi. Beza US$ 10 wujud walaupun harga pertengahan tidak berubah, tiada gelinciran melebihi tawaran terbaik dan fi belum diambil kira. Kos ini tidak semestinya muncul sebagai caj berasingan pada penyata."
+        },
+        {
+          "type": "table",
+          "caption": "Contoh rekaan jualan BTC berdasarkan kedalaman buku pesanan",
+          "headers": [
+            "Kuantiti dan harga seunit BTC",
+            "Hasil",
+            "Beza daripada bida terbaik"
+          ],
+          "rows": [
+            [
+              "0.2 BTC × RM 300,000",
+              "RM 60,000",
+              "RM 0"
+            ],
+            [
+              "0.1 BTC × RM 298,000",
+              "RM 29,800",
+              "RM 200"
+            ],
+            [
+              "Jumlah 0.3 BTC",
+              "RM 89,800",
+              "RM 200"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Jika semua unit dijual pada bida terbaik asal, hasil andaian ialah RM 90,000. Hasil bagi dua aras harga dalam contoh ialah RM 89,800. Perbezaan RM 200, kira-kira 0.222%, timbul kerana kuantiti pada aras pertama terhad. Fi, cukai dan kos penukaran tidak termasuk. Semak kedalaman buku pesanan untuk saiz sebenar, bukan harga teratas sahaja. Ini harga hipotesis, bukan sebut harga pasaran."
         },
         {
           "type": "heading",
@@ -1253,11 +1438,41 @@
         },
         {
           "type": "paragraph",
-          "text": "Dalam portfolio andaian bernilai R$ 100.000 dengan R$ 5.000 dalam Bitcoin, kejatuhan 40% pada kedudukan itu mengurangkan nilai sebanyak R$ 2.000, atau 2% daripada jumlah awal, jika aset lain kekal stabil. Jika baki R$ 95.000 turut jatuh 10%, jumlah kerugian menjadi R$ 11.500. Bandingkan senario gabungan. Korelasi berubah, dan kadar tukaran boleh mengubah pulangan yang diukur dalam real Brazil. Contoh ini bukan unjuran harga atau cadangan peruntukan."
+          "text": "Dalam portfolio andaian bernilai RM 100,000 dengan RM 5,000 dalam Bitcoin, kejatuhan 40% pada kedudukan itu mengurangkan nilai sebanyak RM 2,000, atau 2% daripada jumlah awal, jika aset lain kekal stabil. Jika baki RM 95,000 turut jatuh 10%, jumlah kerugian menjadi RM 11,500. Bandingkan senario gabungan. Korelasi berubah, dan kadar tukaran boleh mengubah pulangan yang diukur dalam ringgit Malaysia. Contoh ini bukan unjuran harga atau cadangan peruntukan."
         },
         {
           "type": "paragraph",
-          "text": "Contoh kadar tukaran membantu membezakan perubahan harga aset daripada kesan mata wang. Jika BTC jatuh daripada US$ 60.000 kepada US$ 54.000, perubahan dalam dolar ialah −10%. Jika dolar dalam tempoh sama naik daripada R$ 5,00 kepada R$ 5,50, nilai penukaran teori 1 BTC berubah daripada R$ 300.000 kepada R$ 297.000, iaitu penurunan 1% sebelum fi dan perbezaan antara pasaran. Peratusan tidak ditambah; darabkan faktor 0,90 dan 1,10. Untuk memantau portfolio, gunakan mata wang bagi matlamat dan perbelanjaan anda sebagai rujukan. Rekodkan pendedahan mata wang secara berasingan."
+          "text": "Contoh kadar tukaran membantu membezakan perubahan harga aset daripada kesan mata wang. Jika BTC jatuh daripada US$ 60.000 kepada US$ 54.000, perubahan dalam dolar ialah −10%. Jika dolar dalam tempoh sama naik daripada RM 5 kepada RM 5.5, nilai penukaran teori 1 BTC berubah daripada RM 300,000 kepada RM 297,000, iaitu penurunan 1% sebelum fi dan perbezaan antara pasaran. Peratusan tidak ditambah; darabkan faktor 0,90 dan 1,10. Untuk memantau portfolio, gunakan mata wang bagi matlamat dan perbelanjaan anda sebagai rujukan. Rekodkan pendedahan mata wang secara berasingan."
+        },
+        {
+          "type": "table",
+          "caption": "Ujian tekanan serentak terhadap portfolio rekaan",
+          "headers": [
+            "Nilai awal",
+            "Perubahan andaian",
+            "Kerugian"
+          ],
+          "rows": [
+            [
+              "BTC RM 10,000",
+              "−40%",
+              "−RM 4,000"
+            ],
+            [
+              "Aset lain RM 90,000",
+              "−5%",
+              "−RM 4,500"
+            ],
+            [
+              "Jumlah RM 100,000",
+              "Senario gabungan",
+              "−RM 8,500 (−8.5%)"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Nilai akhir senario ialah RM 91,500. Walaupun Bitcoin hanya 10% daripada portfolio, penyusutan aset lain turut memberi kesan. Ini bukan ramalan harga. Gabungkan senario tekanan dengan jadual keperluan tunai dan pertimbangkan kemungkinan kecairan semakin cetek ketika pasaran bergerak pantas."
         },
         {
           "type": "paragraph",
@@ -1404,7 +1619,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Bayangkan tiga tabung dengan tempoh yang berlainan. Keluarga yang memerlukan R$18 ribu dalam masa enam bulan tidak boleh menganggap komitmen itu sebagai matlamat 15 tahun lagi. Mengasingkan wang untuk komitmen yang perlu dibayar lebih awal mengurangkan risiko terpaksa menjual saham ketika harganya jatuh. Selepas menganggarkan jumlah modal yang boleh terdedah kepada turun naik, barulah tentukan bahagian untuk teras global dan untuk pegangan yang menyokong tesis tertentu. Jika pendapatan keluarga juga bergantung pada sektor saham yang dibelinya, keluarga sudah terdedah kepada risiko sektor itu di luar portfolio."
+          "text": "Bayangkan tiga tabung dengan tempoh yang berlainan. Keluarga yang memerlukan RM 18,000 dalam masa enam bulan tidak boleh menganggap komitmen itu sebagai matlamat 15 tahun lagi. Mengasingkan wang untuk komitmen yang perlu dibayar lebih awal mengurangkan risiko terpaksa menjual saham ketika harganya jatuh. Selepas menganggarkan jumlah modal yang boleh terdedah kepada turun naik, barulah tentukan bahagian untuk teras global dan untuk pegangan yang menyokong tesis tertentu. Jika pendapatan keluarga juga bergantung pada sektor saham yang dibelinya, keluarga sudah terdedah kepada risiko sektor itu di luar portfolio."
         },
         {
           "type": "paragraph",
@@ -1493,11 +1708,41 @@
         },
         {
           "type": "paragraph",
-          "text": "Gunakan cara yang sama untuk sektor, negara dan kumpulan korporat. Dalam contoh rekaan lain, R$60 ribu dilaburkan dalam ETF yang mempunyai wajaran teknologi 25%, manakala R$40 ribu dilaburkan dalam dana sektor yang dikhususkan sepenuhnya kepada teknologi. Ini bersamaan R$15 ribu dalam aset teknologi melalui produk pertama dan R$40 ribu melalui produk kedua, atau 55% daripada portfolio. Mengasingkan kedua-dua produk antara broker tidak mengubah kiraan ini. Semak juga tarikh fail pegangan: kiraan hari ini yang menggunakan komposisi beberapa bulan lalu boleh terlepas perubahan indeks dan wajaran."
+          "text": "Gunakan cara yang sama untuk sektor, negara dan kumpulan korporat. Dalam contoh rekaan lain, RM 60,000 dilaburkan dalam ETF yang mempunyai wajaran teknologi 25%, manakala RM 40,000 dilaburkan dalam dana sektor yang dikhususkan sepenuhnya kepada teknologi. Ini bersamaan RM 15,000 dalam aset teknologi melalui produk pertama dan RM 40,000 melalui produk kedua, atau 55% daripada portfolio. Mengasingkan kedua-dua produk antara broker tidak mengubah kiraan ini. Semak juga tarikh fail pegangan: kiraan hari ini yang menggunakan komposisi beberapa bulan lalu boleh terlepas perubahan indeks dan wajaran."
         },
         {
           "type": "paragraph",
           "text": "Syarikat yang muncul lebih daripada sekali mungkin mempunyai kelas saham berlainan atau resit depositari yang didagangkan di bursa berbeza. Gabungkan pegangan tersebut mengikut penerbit untuk menilai kepekatan. Kemudian bezakan dua peta: tempat syarikat berdomisil dan sumber geografi hasilnya, jika laporan menyediakan pecahan itu. Syarikat tersenarai di Amerika Syarikat mungkin menjual di banyak negara. Begitu juga, syarikat dari beberapa negara dalam satu portfolio mungkin bergantung pada rantaian semikonduktor atau pelanggan akhir yang sama. Kedua-dua peta itu tidak saling menggantikan."
+        },
+        {
+          "type": "table",
+          "caption": "Pendedahan kepada satu syarikat melalui dua ETF: contoh rekaan",
+          "headers": [
+            "Pelaburan",
+            "Wajaran syarikat X",
+            "Pendedahan sebenar"
+          ],
+          "rows": [
+            [
+              "ETF A RM 60,000",
+              "8%",
+              "RM 4,800"
+            ],
+            [
+              "ETF B RM 40,000",
+              "15%",
+              "RM 6,000"
+            ],
+            [
+              "Jumlah RM 100,000",
+              "10.8%",
+              "RM 10,800"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Kedua-dua dana membawa pendedahan gabungan kepada syarikat X sebanyak RM 10,800. Nama produk dan broker yang berbeza tidak semestinya bermaksud risiko berasingan. Gunakan senarai pegangan pada tarikh yang setara untuk menilai pertindihan sebenar."
         },
         {
           "type": "heading",
@@ -1507,19 +1752,19 @@
         },
         {
           "type": "paragraph",
-          "text": "Jika pelaburan naik 10% dalam dolar dan nilai dolar jatuh 8% berbanding real Brazil, pulangan kasar dalam real ialah 1,10 × 0,92 − 1 = 1,2%. Ini mengambil kira penukaran mata wang pada awal dan akhir tempoh, tanpa kos atau cukai. Mata wang dagangan unit dana sahaja tidak menunjukkan seluruh pendedahan mata wang. Semak aset dana dan sama ada lindung nilai mata wang digunakan."
+          "text": "Jika pelaburan naik 10% dalam dolar dan nilai dolar jatuh 8% berbanding ringgit Malaysia, pulangan kasar dalam ringgit ialah 1,10 × 0,92 − 1 = 1,2%. Ini mengambil kira penukaran mata wang pada awal dan akhir tempoh, tanpa kos atau cukai. Mata wang dagangan unit dana sahaja tidak menunjukkan seluruh pendedahan mata wang. Semak aset dana dan sama ada lindung nilai mata wang digunakan."
         },
         {
           "type": "paragraph",
-          "text": "Sediakan tiga lajur dalam hamparan: mata wang dagangan unit, mata wang rujukan dalam laporan dana, dan mata wang atau pasaran yang mendasari pendedahan portfolio. ETF yang didagangkan dalam real boleh menjejaki indeks asing tanpa menghapuskan risiko mata wang. ETF yang didagangkan dalam dolar pula boleh memegang saham syarikat yang memperoleh hasil dalam yen, euro atau mata wang lain. Mata wang sebut harga diperlukan untuk mengira pulangan dalam mata wang yang anda gunakan untuk berbelanja, tetapi tidak memadai untuk mengenal pasti sumber risiko."
+          "text": "Sediakan tiga lajur dalam hamparan: mata wang dagangan unit, mata wang rujukan dalam laporan dana, dan mata wang atau pasaran yang mendasari pendedahan portfolio. ETF yang didagangkan dalam ringgit boleh menjejaki indeks asing tanpa menghapuskan risiko mata wang. ETF yang didagangkan dalam dolar pula boleh memegang saham syarikat yang memperoleh hasil dalam yen, euro atau mata wang lain. Mata wang sebut harga diperlukan untuk mengira pulangan dalam mata wang yang anda gunakan untuk berbelanja, tetapi tidak memadai untuk mengenal pasti sumber risiko."
         },
         {
           "type": "paragraph",
-          "text": "Bayangkan R$10 ribu ditukar pada kadar R$5,00 bagi setiap dolar. Pegangan bermula dengan US$2 ribu. Selepas pelaburan naik 10%, nilainya menjadi US$2.200. Jika kadar pertukaran ialah R$4,60 bagi setiap dolar, jumlah selepas ditukar semula ialah R$10.120. Jika pada ketika yang sama kadar pertukaran ialah R$5,40, jumlahnya menjadi R$11.880. Kedua-dua hasil menggunakan aset dan pulangan dalam dolar yang sama. Jangan terus menjumlahkan dua perubahan itu: perubahan kedua dikira atas baki yang sudah berubah akibat perubahan pertama."
+          "text": "Bayangkan RM 10,000 ditukar pada kadar RM 5 bagi setiap dolar. Pegangan bermula dengan US$2 ribu. Selepas pelaburan naik 10%, nilainya menjadi US$2.200. Jika kadar pertukaran ialah RM 4.6 bagi setiap dolar, jumlah selepas ditukar semula ialah RM 10,120. Jika pada ketika yang sama kadar pertukaran ialah RM 5.4, jumlahnya menjadi RM 11,880. Kedua-dua hasil menggunakan aset dan pulangan dalam dolar yang sama. Jangan terus menjumlahkan dua perubahan itu: perubahan kedua dikira atas baki yang sudah berubah akibat perubahan pertama."
         },
         {
           "type": "paragraph",
-          "text": "Kelas unit dengan lindung nilai mata wang boleh mengurangkan sebahagian pendedahan yang disasarkan oleh dasarnya, tetapi tidak melindungi daripada kejatuhan saham. Semak mata wang yang dilindung nilai, sama ada perlindungan itu penuh atau separa, kekerapan pelarasannya dan kosnya. Jika matlamatnya ialah membayar perbelanjaan masa depan dalam mata wang lain, bandingkan pendedahan dengan komitmen itu, bukan sekadar baki yang ditunjukkan dalam real pada aplikasi."
+          "text": "Kelas unit dengan lindung nilai mata wang boleh mengurangkan sebahagian pendedahan yang disasarkan oleh dasarnya, tetapi tidak melindungi daripada kejatuhan saham. Semak mata wang yang dilindung nilai, sama ada perlindungan itu penuh atau separa, kekerapan pelarasannya dan kosnya. Jika matlamatnya ialah membayar perbelanjaan masa depan dalam mata wang lain, bandingkan pendedahan dengan komitmen itu, bukan sekadar baki yang ditunjukkan dalam ringgit pada aplikasi."
         },
         {
           "type": "heading",
@@ -1539,7 +1784,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Bandingkan kos yang timbul pada masa berbeza. Yuran dana dikenakan secara berkala dan mengurangkan nilai unit dari semasa ke semasa. Jurang bida-tawar pula ialah perbezaan antara harga bida terbaik dan harga tawar terbaik apabila pesanan dilaksanakan. Dalam buku pesanan hipotesis dengan bida R$99,90 dan tawaran R$100,10, jurangnya ialah R$0,20, atau 0,20% daripada harga pertengahan R$100. Jika anda membeli pada harga tawar dan terus menjual semula pada harga bida, dengan sebut harga yang sama dan kuantiti yang mencukupi, kosnya ialah R$0,20 seunit sebelum perbelanjaan lain. Pesanan yang lebih besar mungkin dilaksanakan pada harga yang berbeza."
+          "text": "Bandingkan kos yang timbul pada masa berbeza. Yuran dana dikenakan secara berkala dan mengurangkan nilai unit dari semasa ke semasa. Jurang bida-tawar pula ialah perbezaan antara harga bida terbaik dan harga tawar terbaik apabila pesanan dilaksanakan. Dalam buku pesanan hipotesis dengan bida RM 99.9 dan tawaran RM 100.1, jurangnya ialah RM 0.2, atau 0,20% daripada harga pertengahan RM 100. Jika anda membeli pada harga tawar dan terus menjual semula pada harga bida, dengan sebut harga yang sama dan kuantiti yang mencukupi, kosnya ialah RM 0.2 seunit sebelum perbelanjaan lain. Pesanan yang lebih besar mungkin dilaksanakan pada harga yang berbeza."
         },
         {
           "type": "paragraph",
@@ -1557,7 +1802,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Jika unit berharga R$102 dan nilai aset bersih terakhir yang diumumkan ialah R$100, premium yang kelihatan ialah 2%. Jika nilai aset pendasar sudah naik tetapi nilai rujukan belum dikemas kini, sebahagian atau seluruh perbezaan itu mungkin berpunca daripada waktu penilaian, bukan harga yang terlalu tinggi. Semak waktu penilaian, kaedah pengiraan nilai yang dilaporkan dan kedalaman buku pesanan. Volum dagangan pada skrin memberi petunjuk, tetapi bukan ukuran lengkap kecairan. Pasaran bagi aset dalam bakul dan ketersediaan pihak lawan urus niaga juga penting."
+          "text": "Jika unit berharga RM 102 dan nilai aset bersih terakhir yang diumumkan ialah RM 100, premium yang kelihatan ialah 2%. Jika nilai aset pendasar sudah naik tetapi nilai rujukan belum dikemas kini, sebahagian atau seluruh perbezaan itu mungkin berpunca daripada waktu penilaian, bukan harga yang terlalu tinggi. Semak waktu penilaian, kaedah pengiraan nilai yang dilaporkan dan kedalaman buku pesanan. Volum dagangan pada skrin memberi petunjuk, tetapi bukan ukuran lengkap kecairan. Pasaran bagi aset dalam bakul dan ketersediaan pihak lawan urus niaga juga penting."
         },
         {
           "type": "heading",
@@ -1571,7 +1816,37 @@
         },
         {
           "type": "paragraph",
-          "text": "Uji kesan kos untuk corak caruman anda. Caj tetap hipotesis sebanyak R$20 bersamaan 4% daripada caruman R$500 tetapi 0,4% daripada caruman R$5 ribu, sebelum jurang bida-tawar dan kos mata wang. Menggabungkan caruman boleh mengurangkan bahagian caj, tetapi menyebabkan sebahagian wang berada di luar pasaran lebih lama. Bandingkan kos awal ini dengan yuran berkala serta kos jagaan, pindahan wang dan pelaburan semula yang benar-benar dikenakan. Jangan andaikan peraturan cukai yang sama terpakai kepada domisil, jenis akaun atau status pemastautin cukai yang berbeza."
+          "text": "Uji kesan kos untuk corak caruman anda. Caj tetap hipotesis sebanyak RM 20 bersamaan 4% daripada caruman RM 500 tetapi 0,4% daripada caruman RM 5,000, sebelum jurang bida-tawar dan kos mata wang. Menggabungkan caruman boleh mengurangkan bahagian caj, tetapi menyebabkan sebahagian wang berada di luar pasaran lebih lama. Bandingkan kos awal ini dengan yuran berkala serta kos jagaan, pindahan wang dan pelaburan semula yang benar-benar dikenakan. Jangan andaikan peraturan cukai yang sama terpakai kepada domisil, jenis akaun atau status pemastautin cukai yang berbeza."
+        },
+        {
+          "type": "table",
+          "caption": "Fi tetap sebagai bahagian nilai caruman: contoh rekaan",
+          "headers": [
+            "Nilai caruman",
+            "Fi tetap",
+            "Fi berbanding caruman"
+          ],
+          "rows": [
+            [
+              "RM 500",
+              "RM 10",
+              "2%"
+            ],
+            [
+              "RM 2,000",
+              "RM 10",
+              "0.5%"
+            ],
+            [
+              "RM 5,000",
+              "RM 10",
+              "0.2%"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Fi tetap menjadi peratusan lebih kecil apabila nilai caruman meningkat. Namun mengumpulkan tunai bagi satu urus niaga besar melambatkan penyertaan pasaran. Ini bukan kadar broker sebenar dan tidak meliputi jurang bida-tawar, yuran dana berkala, cukai serta kos mata wang."
         },
         {
           "type": "paragraph",
@@ -1585,7 +1860,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Andaikan R$100 ribu dibahagikan kepada R$77 ribu dalam teras dan R$23 ribu dalam pegangan satelit. Jika harga tidak berubah, menambah R$10 ribu hanya kepada pegangan satelit menjadikan portfolio bernilai R$110 ribu, dengan R$77 ribu dalam teras dan R$33 ribu dalam satelit: tepat 70% dan 30%. Caruman R$5 ribu pula membawa teras kepada kira-kira 73,3%, dalam julat yang ditetapkan tetapi belum mencapai wajaran sasaran. Tetapkan lebih awal sama ada tindakan perlu membawa portfolio kembali ke wajaran sasaran atau sekadar ke dalam julat."
+          "text": "Andaikan RM 100,000 dibahagikan kepada RM 77,000 dalam teras dan RM 23,000 dalam pegangan satelit. Jika harga tidak berubah, menambah RM 10,000 hanya kepada pegangan satelit menjadikan portfolio bernilai RM 110,000, dengan RM 77,000 dalam teras dan RM 33,000 dalam satelit: tepat 70% dan 30%. Caruman RM 5,000 pula membawa teras kepada kira-kira 73,3%, dalam julat yang ditetapkan tetapi belum mencapai wajaran sasaran. Tetapkan lebih awal sama ada tindakan perlu membawa portfolio kembali ke wajaran sasaran atau sekadar ke dalam julat."
         },
         {
           "type": "paragraph",
@@ -1605,11 +1880,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Uji lebih daripada satu kejutan dan catat andaian. Andaikan 60% portfolio berada dalam ETF saham global, 20% dalam saham individu dan 20% dalam tunai, dengan semua wajaran diukur pada permulaan senario. Jika ETF jatuh 15% dan saham individu jatuh 30%, kedua-duanya dalam real, sementara tunai kekal stabil, portfolio susut 15%: 9 mata peratusan daripada ETF dan 6 daripada saham. Jika pulangan itu sudah ditukar kepada real, memasukkan sekali lagi kejatuhan dolar akan mengira kesan mata wang dua kali."
+          "text": "Uji lebih daripada satu kejutan dan catat andaian. Andaikan 60% portfolio berada dalam ETF saham global, 20% dalam saham individu dan 20% dalam tunai, dengan semua wajaran diukur pada permulaan senario. Jika ETF jatuh 15% dan saham individu jatuh 30%, kedua-duanya dalam ringgit, sementara tunai kekal stabil, portfolio susut 15%: 9 mata peratusan daripada ETF dan 6 daripada saham. Jika pulangan itu sudah ditukar kepada ringgit, memasukkan sekali lagi kejatuhan dolar akan mengira kesan mata wang dua kali."
         },
         {
           "type": "paragraph",
-          "text": "Buat ujian kedua berdasarkan komitmen pembayaran, bukan sekadar harga pasaran. Jika simpanan bernilai R$20 ribu dan jangkaan perbelanjaan berjumlah R$18 ribu, bakinya ialah R$2 ribu. Jika perbelanjaan tambahan R$5 ribu muncul sebelum caruman berikutnya, anda akan kekurangan R$3 ribu walaupun peruntukan jangka panjang masih dalam julat. Ujian ini mendedahkan kelemahan kecairan. Tetapkan turutan penggunaan dana dan tarikh semakan sebelum keadaan mendesak memaksa anda membuat keputusan."
+          "text": "Buat ujian kedua berdasarkan komitmen pembayaran, bukan sekadar harga pasaran. Jika simpanan bernilai RM 20,000 dan jangkaan perbelanjaan berjumlah RM 18,000, bakinya ialah RM 2,000. Jika perbelanjaan tambahan RM 5,000 muncul sebelum caruman berikutnya, anda akan kekurangan RM 3,000 walaupun peruntukan jangka panjang masih dalam julat. Ujian ini mendedahkan kelemahan kecairan. Tetapkan turutan penggunaan dana dan tarikh semakan sebelum keadaan mendesak memaksa anda membuat keputusan."
         },
         {
           "type": "paragraph",

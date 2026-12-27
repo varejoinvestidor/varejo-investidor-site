@@ -154,6 +154,36 @@
       "text": "Há pelo menos três preços que merecem ser vistos separadamente: o câmbio à vista, a taxa de referência do financiamento e a diferença de juros cobrada do tomador em relação a essa referência. Mesmo que o principal da dívida em dólar não mude, o custo total em moeda local pode subir por desvalorização cambial, pela alta da taxa de referência, por piora na percepção de crédito ou por uma combinação dos três. Se a obrigação já tem taxa fixa, referências novas não alteram o cupom contratado, mas podem alterar o custo de refinanciar quando ela vencer."
     },
     {
+      "type": "table",
+      "caption": "Custo em reais de uma obrigação de US$ 1.000 (hipótese)",
+      "headers": [
+        "Câmbio em R$ por US$",
+        "Valor do pagamento",
+        "Diferença da referência"
+      ],
+      "rows": [
+        [
+          "R$ 5,00",
+          "R$ 5.000",
+          "R$ 0"
+        ],
+        [
+          "R$ 5,50",
+          "R$ 5.500",
+          "+R$ 500"
+        ],
+        [
+          "R$ 4,50",
+          "R$ 4.500",
+          "−R$ 500"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A quantidade de dólares a pagar permanece igual. Se a moeda americana se valoriza 10% frente ao real na hipótese, são necessários R$ 500 adicionais, antes das despesas de conversão. Não é uma previsão de câmbio. Cruze o custo de cada cenário com o prazo do pagamento e o caixa disponível."
+    },
+    {
       "type": "paragraph",
       "text": "O BIS acompanha crédito em moeda estrangeira para tomadores fora da jurisdição emissora por meio de seus indicadores de liquidez global. Essa medida é diferente da liquidez de uma negociação, que diz respeito à possibilidade de comprar ou vender sem deslocar muito o preço. Mais crédito em dólar não significa que todo mercado tenha profundidade intradiária; pouco volume num horário específico também não prova escassez de financiamento global. São escalas e perguntas distintas."
     },
@@ -218,6 +248,36 @@
     {
       "type": "paragraph",
       "text": "Existe exposição cambial até onde o extrato não mostra moeda estrangeira. Uma ação negociada em moeda local pode representar uma empresa com boa parte da receita em dólar ou com dívida externa relevante. Por outro lado, comprar uma cota negociada em outra moeda não determina, por si só, quais moedas governam o resultado do fundo. O que importa é o conjunto de ativos e passivos, as moedas dos fluxos e a existência de proteção. Distinguir moeda de negociação, moeda de referência e risco econômico evita contar a mesma exposição duas vezes."
+    },
+    {
+      "type": "table",
+      "caption": "Retorno de um ativo em dólares, medido em reais (hipótese)",
+      "headers": [
+        "Capital inicial R$ 20.000",
+        "Fatores de ativo e câmbio",
+        "Valor final bruto"
+      ],
+      "rows": [
+        [
+          "Ativo +10%; dólar +5%",
+          "1,10 × 1,05",
+          "R$ 23.100"
+        ],
+        [
+          "Ativo +10%; dólar −5%",
+          "1,10 × 0,95",
+          "R$ 20.900"
+        ],
+        [
+          "Ativo −10%; dólar +5%",
+          "0,90 × 1,05",
+          "R$ 18.900"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Os três resultados correspondem a +15,5%, +4,5% e −5,5% em reais, antes de custos e tributos. O câmbio pode potencializar ou atenuar o movimento do ativo. Para calcular a variação combinada, multiplique os fatores em vez de somar os percentuais. Use sempre datas e moedas de referência equivalentes."
     },
     {
       "type": "paragraph",

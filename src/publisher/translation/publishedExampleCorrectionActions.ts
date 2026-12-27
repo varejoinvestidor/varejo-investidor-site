@@ -18,7 +18,7 @@ type Receipt = { id: string; locale: string; slug: string; publishedAt?: string;
   state: "updated" | "already_applied" | "stale" | "uncertain" | "not_attempted" };
 const fail = (error: string) => ({ ok: false as const, error });
 const env = () => process.env.PUBLISHER_EXAMPLE_CORRECTION_MODE ?? "";
-const rowFields = "id,title,author_id,language,slug,status,translation_group_id,updated_at,published_at,cover_image,content";
+const rowFields = "id,title,author_id,language,slug,status,translation_group_id,updated_at,published_at,cover_image,content,excerpt";
 
 async function loadBatch(sourceId: string, raw: string) {
   if (!isExampleCorrectionId(sourceId)) return fail("Original inválido.");
@@ -46,7 +46,7 @@ function verify(batch: Extract<Awaited<ReturnType<typeof loadBatch>>, { ok: true
   // Fingerprint of the exact reviewed revision and package, not an authorization token.
   const ticket = createHash("sha256").update(JSON.stringify({
     by: batch.userId, group: batch.group, item, at: row.updated_at, published: row.published_at,
-    body: row.content,
+    body: row.content, excerpt: row.excerpt,
   })).digest("hex");
   return { row, result, ticket };
 }
@@ -104,11 +104,11 @@ export async function applyPublishedExampleCorrections(
     }
     // Single-row CAS with authenticated client and RLS. Content alone is mutable.
     // Never call saveAndPublishArticle: it would set published_at to now.
-    const changed = await batch.supabase.from("articles").update({ content: result.doc })
+    const changed = await batch.supabase.from("articles").update({ content: result.doc, ...(result.excerpt !== undefined ? {excerpt:result.excerpt} : {}) })
       .eq("id", row.id).eq("language", row.language).eq("slug", row.slug)
       .eq("translation_group_id", batch.group).eq("status", "published")
       .eq("published_at", row.published_at!).eq("updated_at", row.updated_at)
-      .select("id,language,slug,status,published_at,cover_image,content").maybeSingle();
+      .select("id,language,slug,status,published_at,cover_image,content,excerpt").maybeSingle();
     if (changed.error) {
       receipts.push({ ...base, state: "uncertain" }); stopped = true; continue;
     }
@@ -121,7 +121,7 @@ export async function applyPublishedExampleCorrections(
       receipts.push({ ...base, state: "uncertain" }); stopped = true; continue;
     }
     try {
-      const replay = planExamplePatch({ ...row, content: receipt.content }, batch.group, item);
+      const replay = planExamplePatch({ ...row, content: receipt.content, excerpt: receipt.excerpt }, batch.group, item);
       if (replay.state !== "already_applied") throw Error();
       revalidatePath(getPublisherArticlePath(row.language, row.slug));
       revalidatePath(getPublisherHubPath(row.language));
@@ -130,7 +130,7 @@ export async function applyPublishedExampleCorrections(
       const audit = await batch.supabase.from("activity_logs").insert({
         actor_id: batch.userId, entity_type: "article", entity_id: row.id,
         action: "article.hypothetical_currency_corrected",
-        metadata: { locale: row.language, currency: item.currency, patch: ticket, edits: item.edits.length },
+        metadata: { locale: row.language, currency: item.currency, patch: ticket, edits: result.edits.length },
       });
       if (audit.error) throw Error();
     } catch {
