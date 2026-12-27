@@ -52,7 +52,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Das Orderbuch vereint Kauf- und Verkaufsintensitäten auf einem bestimmten Paar und Plattform. Der Unterschied zwischen dem besten Kauf und dem besten Verkauf ist der Spread. Die Tiefe ist die verfügbare Menge in jedem Preisbereich. Zwei Bücher können die gleiche Spread haben, aber sehr unterschiedliche Bestellungen vor dem durchschnittlichen Preis verschlechtern. Vergleichen Sie Plattformen mit dem gleichen Paar, Zeit und Bestellgröße. Historische Volume allein, sagt nicht, wie viel jetzt verfügbar ist."
+          "text": "Das Orderbuch bündelt Kauf- und Verkaufsangebote für ein bestimmtes Handelspaar auf einer Plattform. Die Differenz zwischen dem höchsten Kaufgebot und dem niedrigsten Verkaufsangebot ist der Spread. Die Markttiefe bezeichnet die verfügbare Menge auf den einzelnen Preisstufen. Zwei Bücher können denselben Spread, aber eine sehr unterschiedliche Tiefe aufweisen. Vergleichen Sie Handelsplätze mit demselben Paar, Zeitpunkt und Auftragsvolumen. Das historische Handelsvolumen allein zeigt nicht die derzeit verfügbare Liquidität."
         },
         {
           "type": "figure",
@@ -62,15 +62,50 @@
         },
         {
           "type": "paragraph",
-          "text": "Liquidität ist lokal: Wenn ein BTC/USD-Paar auf einer Plattform bewegt wird, bedeutet dies nicht, dass BTC/BRL eine vergleichbare Tiefe in einer anderen hat. Die Währung, in der Sie die Transaktion beenden möchten, ist Teil des Problems. Verkaufen BTC für einen Token, der den Dollar begleitet und dann diesen Token für Real wechseln, sind zwei Transaktionen, die jeweils unterliegen Spread, Tiefe, Gebühren und Fristen. Die zusätzliche Konvertierung kann das Ergebnis verschlechtern, auch wenn die erste Bestellung billig erscheint. Wenn der Ziel ein Real-Konto ist, vergleichen Sie den netto-Wert, der dort kommt, nicht nur die Kosten der ersten Transaktion."
+          "text": "Liquidität hängt vom Handelsplatz und vom Währungspaar ab. Ein liquider BTC/USD-Markt bedeutet nicht, dass BTC/BRL an einem anderen Handelsplatz vergleichbare Tiefe hat. Auch die gewünschte Auszahlungswährung ist entscheidend. Wer etwa für ein brasilianisches Konto Bitcoin in einen an den Dollar gekoppelten Token und diesen anschließend in Real umwandelt, führt zwei Transaktionen aus. Bei beiden sind Spread, Markttiefe, Gebühren und Fristen relevant. Die zusätzliche Umrechnung kann den Nettoerlös schmälern, auch wenn die erste Ausführung günstig erscheint."
         },
         {
           "type": "paragraph",
-          "text": "Anstatt den täglichen Volumen zu vergleichen, beobachten Sie vier Aufzeichnungen gleichzeitig: Besser Kauf, Besser Verkauf, erhöhter Betrag bis zum Preis, den Sie akzeptieren und Unterschied zwischen geschätzten Durchschnittpreis und Referenz. Wiederholen Sie in unterschiedlichen Zeiten und Tagen, um herauszufinden, ob die normale Ausgabe von einer bestimmten Periode abhängt. tun Sie dies ohne Verwechselung von aufgeführten Bestellungen mit festem Engagement: Verhandlungen anderer Teilnehmer und Stories können das Buch ändern, bevor Ihre Bestellung kommt."
+          "text": "Beobachten Sie neben dem täglichen Handelsvolumen vier Größen gleichzeitig: das höchste Kaufgebot, das niedrigste Verkaufsangebot, die kumulierte Menge bis zu Ihrem akzeptierten Preis und die Differenz zwischen geschätztem Durchschnitts- und Referenzpreis. Wiederholen Sie dies zu verschiedenen Tageszeiten und an verschiedenen Tagen. Andere Aufträge und Stornierungen können das sichtbare Orderbuch verändern, bevor Ihre Order ausgeführt wird."
         },
         {
           "type": "paragraph",
-          "text": "Stellen Sie sich vor, dass die beste Kaution für $ 59.950 und die beste Verkauf für $ 60.050 ist. Der Spread ist $ 100, etwa 0,17% des durchschnittlichen Punkts von $ 60.000. Ein unmittelbarer Kaution von $ 0.1 BTC kostet $ 6.005; die gleiche Menge verkaufen würde kurz danach $ 5.995, die unvollständige Angebote und genug Tiefe. Der Unterschied von $ 10 erscheint auch ohne Durchschnittspunktwechsel, ohne Slippage über die besten Angebote und vor Gebühren. In der Ausnahme erscheint dieser Preis nicht unbedingt als separater Gebühr."
+          "text": "Nehmen wir ein hypothetisches BTC/USD-Orderbuch mit einem besten Kaufgebot von 59.950 USD und einem besten Verkaufsangebot von 60.050 USD an. Der Spread beträgt 100 USD, rund 0,17 % des Mittelwerts von 60.000 USD. Ein sofortiger Kauf von 0,1 BTC kostet 6.005 USD. Ein sofortiger Verkauf derselben Menge bringt 5.995 USD, falls die Angebote unverändert bleiben und ausreichen. Die Differenz von 10 USD entsteht ohne Veränderung des Mittelwerts, zusätzliche Slippage oder Handelsgebühren. Sie erscheint nicht zwingend als gesonderter Rechnungsposten."
+        },
+        {
+          "type": "table",
+          "caption": "Hypothetischer Marktverkauf von 0,20 BTC: Erlös in Euro",
+          "headers": [
+            "Ausführung",
+            "Teilbetrag",
+            "Bruttoerlös"
+          ],
+          "rows": [
+            [
+              "0,10 BTC zu 55.000 EUR/BTC",
+              "0,10 BTC",
+              "5.500 EUR"
+            ],
+            [
+              "0,10 BTC zu 54.500 EUR/BTC",
+              "0,10 BTC",
+              "5.450 EUR"
+            ],
+            [
+              "Gewichteter Durchschnitt: 54.750 EUR/BTC",
+              "0,20 BTC",
+              "10.950 EUR"
+            ],
+            [
+              "Vergleich: 0,20 BTC zu 55.000 EUR/BTC",
+              "0,20 BTC",
+              "11.000 EUR"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Die Differenz von 50 EUR entspricht rund 0,45 % des Referenzerlöses von 11.000 EUR. Der gesamte Auftrag bestimmt den durchschnittlichen Ausführungspreis; das erste Gebot allein genügt nicht. Eine Handelsgebühr wäre zusätzlich zu berücksichtigen. Bei sich verändernden Geboten kann der tatsächliche Erlös von beiden Szenarien abweichen."
         },
         {
           "type": "heading",
@@ -80,7 +115,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Eine Bestellung auf dem Markt sucht Ausführung gegen die verfügbaren Angebote. Eine begrenzte Verkaufsorder definiert einen Mindestpreis, aber kann teilweise ausführen oder nicht ausführen. Slippage ist die Unterschied zwischen der Referenzpreis und der erworbenen Preis. Some separat die Plattengebühren und, wenn Sie brauchen, um die Ergebnisse zu ziehen oder umzubauen, die Kosten und die Frist dieser Phase berücksichtigen."
+          "text": "Eine Marketorder sucht die Ausführung gegen verfügbare Gegenangebote. Eine Verkaufslimitorder bestimmt einen Mindestpreis, kann jedoch nur teilweise oder überhaupt nicht ausgeführt werden. Slippage ist die Differenz zwischen Referenz- und tatsächlichem Ausführungspreis. Rechnen Sie Plattformgebühren gesondert hinzu und berücksichtigen Sie Kosten und Dauer eventueller Auszahlungen und Währungsumtauschvorgänge."
         },
         {
           "type": "scene",
@@ -128,42 +163,42 @@
         },
         {
           "type": "paragraph",
-          "text": "Im oben genannten Szenario ist 300 US-Dollar der zusätzliche Kosten im Vergleich zum Gesamtverkauf im besten angezeigten Preis. Wenn die Plattform eine hypothetische Gebühr von 0,20% über die 59.700 US-Dollar tatsächlich verhandelt, werden weitere US-Dollar 119.40 aus dem Gesamt abfallen. Der Nettovertrag fällt auf US-Dollar 59.580,60, der Unterschied von US-Dollar 419,40 gegenüber der ursprünglichen Referenz. In der Praxis variieren die Tariftabelle, die Form der Gebühr und die Volumenstrecken. Vergleichen Sie die Gesamtkosten in einer einzigen Währung, bevor Sie bewerten, ob eine Alternative wirklich billiger ist."
+          "text": "Im dargestellten Szenario entgehen beim Marktverkauf 300 USD brutto gegenüber einer vollständigen Ausführung zum besten angezeigten Preis. Bei einer angenommenen Gebühr von 0,20 % auf den tatsächlichen Erlös von 59.700 USD fallen zusätzlich 119,40 USD an. Der Nettoerlös sinkt auf 59.580,60 USD; die Differenz zur anfänglichen Referenz beträgt 419,40 USD. In der Praxis unterscheiden sich Gebührentabellen, Abrechnungsarten und Volumenstufen. Vergleichen Sie die Gesamtkosten in derselben Währung."
         },
         {
           "type": "table",
-          "caption": "Was jede Art von Ordnung kontrolliert",
+          "caption": "Was die verschiedenen Orderarten bestimmen",
           "headers": [
-            "Art der Ordnung",
-            "Was Sie definieren können",
-            "Was bleibt unsicher"
+            "Orderart",
+            "Festlegbar",
+            "Unsicherheit"
           ],
           "rows": [
             [
-              "Der Markt",
-              "Menge oder Wert, die gemäß der Plattform zu handeln ist",
-              "Durchschnittlicher Preis, wenn das Buch ändert oder wenn die beste Angebote gering sind"
+              "Marketorder",
+              "Menge oder Betrag, je nach Handelsplatz",
+              "Durchschnittlicher Ausführungspreis bei verändertem oder dünnem Orderbuch"
             ],
             [
-              "begrenzt",
-              "Maximale Kaufpreise oder Mindestverkaufpreise",
-              "Wenn, wann und in welcher Menge wird die Bestellung ausgeführt"
+              "Limitorder",
+              "Höchster Kaufpreis oder niedrigster Verkaufspreis",
+              "Ob, wann und in welchem Umfang die Order ausgeführt wird"
             ],
             [
-              "Stop zum Markt",
-              "Schießpreis, wenn verfügbar",
-              "Ausführungsgebühr nach dem Schuss"
+              "Stop-Market-Order",
+              "Auslöseschwelle, sofern angeboten",
+              "Ausführungspreis nach der Aktivierung"
             ],
             [
-              "Grenzschritt stop",
-              "Verlust und Preisbegrenzung, wenn verfügbar",
-              "Durchführung nach dem Schuss, wenn der Preis die Grenze überschreitet"
+              "Stop-Limit-Order",
+              "Auslöseschwelle und Limitpreis, sofern angeboten",
+              "Ausführung nach Aktivierung, wenn der Preis das Limit überschreitet"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "Der Stop-Stop ist nicht der Ausgangspreis. Wenn eine Stop-Stop-Mark-Orde auf $ 58.000 geschossen wird und der beste Käufer verfügbar ist $ 57.400, kann die Ausführung in diesem Angebot oder in einem anderen verfügbaren beginnen. Eine begrenzte Stop kann einen Verkauf unter der Grenze verhindern, aber den Investor während eines Rückgangs mit der Position hinterlassen. Es lohnt sich, zu bestätigen, welcher Preis die Stop aktiviert, was passiert, wenn die Handel unterbrochen wird und wenn die Bestellung während der gesamten Sitzung auf der Plattform verfügbar ist."
+          "text": "Ein Stop-Auslösepreis ist kein garantierter Ausführungspreis. Wird eine Stop-Market-Verkaufsorder bei 58.000 USD aktiviert und liegt das höchste verfügbare Kaufgebot bei 57.400 USD, kann die Ausführung dort oder an weiteren Preisstufen beginnen. Eine Stop-Limit-Order kann den Verkauf unterhalb des Limits ausschließen, aber die Position bei einem Kurssturz unverkauft lassen. Prüfen Sie, welcher Preis die Order auslöst, was bei Handelsunterbrechungen geschieht und wie lange die Order gültig bleibt."
         },
         {
           "type": "paragraph",
@@ -177,7 +212,7 @@
         },
         {
           "type": "paragraph",
-          "text": "In der Dritten-Geschütze kontrolliert der Anbieter die Schlüssel: Bewertet die Regeln der Entladung, der Segregation von Vermögenswerten und was im Fall einer Unterbrechung oder Insolvenz passiert. In der Selbstgeschütze kontrolliert der Anbieter die Schlüssel und übernimmt die Verantwortung für die Erholung und die Sicherheit. Keine der Optionen beseitigt Risiko. Eine Art, um den Prozess zu testen, ist eine kleine Summe zu übermitteln, Netzwerk und Adresse zu bestätigen und zu bestätigen, ob die Bewegung abgeschlossen ist. Erleuchtet niemals die private Schlüssel oder die Erholungsprachigkeit."
+          "text": "Bei der Verwahrung durch Dritte kontrolliert der Anbieter die Schlüssel. Prüfen Sie Abhebungsregeln, die Trennung von Kundenvermögen sowie die Folgen einer Betriebsunterbrechung oder Insolvenz. Bei Selbstverwahrung kontrolliert der Anleger die privaten Schlüssel und trägt selbst Verantwortung für Sicherheit und Wiederherstellung. Keine Variante beseitigt das Risiko. Eine kleine Testübertragung kann helfen, das richtige Netzwerk sowie die Zieladresse zu prüfen und den Eingang zu bestätigen. Geben Sie private Schlüssel oder Wiederherstellungsphrase niemals weiter."
         },
         {
           "type": "figure",
@@ -209,7 +244,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Ein fiktives Portfolio enthält 100.000 BRL, davon 5.000 BRL in Bitcoin. Fällt diese Position um 40 %, kostet das bei unverändertem Rest 2.000 BRL oder 2 % des ursprünglichen Gesamtwerts. Fallen auch die übrigen 95.000 BRL um 10 %, beträgt der gemeinsame Verlust 11.500 BRL. Korrelationen können sich ändern, und der Wechselkurs kann die Rendite in Real beeinflussen. Das Beispiel ist weder Preisprognose noch Empfehlung für die Gewichtung."
+          "text": "Ein fiktives Portfolio in Brasilien enthält 100.000 BRL, davon 5.000 BRL in Bitcoin. Fällt diese Position um 40 %, kostet das bei unverändertem Rest 2.000 BRL oder 2 % des ursprünglichen Gesamtwerts. Fallen auch die übrigen 95.000 BRL um 10 %, beträgt der gemeinsame Verlust 11.500 BRL. Korrelationen können sich ändern, und der Wechselkurs kann die Rendite in Real beeinflussen. Das Beispiel ist weder Preisprognose noch Empfehlung für die Gewichtung."
         },
         {
           "type": "paragraph",
@@ -221,7 +256,37 @@
         },
         {
           "type": "paragraph",
-          "text": "Anstatt eine Größe für die Rückerstattungsverheißung zu wählen, beginnt mit dem Verlust, den das Vermögen absorbieren kann. In diesem Geschäft, wenn die Verluste Grenze, die an die Position zugeschrieben ist, 2% des Portfolios und der Schock betrachtet ist −40%, teilen 2% durch 40% gibt ein Anfangsgewicht von 5%, unter der Annahme, dass der Rest stabil bleibt. Dieses Ergebnis ist nicht eine garantierte Verluste Grenze: Tarife, schlechtere Preise, Zugangsprobleme und größere Abfälle können das Ergebnis ändern."
+          "text": "Beginnen Sie mit einem Verlustbetrag, den Ihr Vermögen im betrachteten Szenario verkraften könnte, nicht mit einem erhofften Gewinn. Beträgt das Verlustbudget für eine Position 2 % des Portfolios und wird ein Kurssturz von 40 % modelliert, ergibt 2 % geteilt durch 40 % ein Anfangsgewicht von 5 %, sofern der Rest unverändert bleibt. Das ist keine garantierte Verlustgrenze: Gebühren, schlechtere Ausführungspreise, Zugangsprobleme und tiefere Kursstürze können das tatsächliche Ergebnis verändern. Die Rechnung unterstützt die Beurteilung des individuellen Risikos."
+        },
+        {
+          "type": "table",
+          "caption": "Belastungstest einer fiktiven Bitcoin-Position in einem Portfolio von 40.000 EUR",
+          "headers": [
+            "BTC-Anteil",
+            "Fall um 35 %",
+            "Verlust gesamt"
+          ],
+          "rows": [
+            [
+              "2.000 EUR (5 %)",
+              "−700 EUR",
+              "−1,75 %"
+            ],
+            [
+              "4.000 EUR (10 %)",
+              "−1.400 EUR",
+              "−3,50 %"
+            ],
+            [
+              "8.000 EUR (20 %)",
+              "−2.800 EUR",
+              "−7,00 %"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Für alle drei Varianten bleiben die übrigen Vermögenswerte unverändert. Der Verlustanteil ergibt sich aus dem anfänglichen Portfoliogewicht multipliziert mit 35 %. In einer gemeinsamen Stressphase können auch andere Anlagen fallen, sodass der Gesamtverlust höher ausfällt. Die Größen dienen ausschließlich dem Rechenvergleich."
         },
         {
           "type": "heading",
@@ -350,7 +415,7 @@
         },
         {
           "type": "paragraph",
-          "text": "In der Expansion, Produktion und Nachfrage wachsen. In der Verlangen kann die Wirtschaft noch wachsen, aber in geringerem Tempo. In der Kontraktion fällt das Aktivitätsniveau in der beobachteten Abnahme. In der Erholung, die Aktivität wieder voran von einem niedrigen Punkt, ohne notwendigerweise wieder das vorherige Niveau. Zum Beispiel, von 100 auf 103 und dann auf 104 zu verschieben, nicht abzuhalten."
+          "text": "In einer Expansion steigen Produktion und Nachfrage. Bei einer Abschwächung kann die Wirtschaft weiter wachsen, jedoch in langsamerem Tempo. Bei einer Kontraktion sinkt das Aktivitätsniveau im betrachteten Zeitraum. In einer Erholung nimmt die Aktivität vom Tiefpunkt aus wieder zu, ohne zwingend das frühere Niveau zu erreichen. Ein Anstieg von 100 auf 103 und danach auf 104 bedeutet daher weiteres Wachstum bei geringerem Tempo, keine Kontraktion."
         },
         {
           "type": "paragraph",
@@ -388,33 +453,33 @@
         },
         {
           "type": "table",
-          "caption": "Drei Zeichen zu vergleichen während der verschiedenen Veröffentlichungen",
+          "caption": "Drei Konjunktursignale über mehrere Datenveröffentlichungen vergleichen",
           "headers": [
             "Signal",
-            "Wo beobachten",
-            "Vorsicht bei der Interpretation"
+            "Beobachtbare Größen",
+            "Worauf zu achten ist"
           ],
           "rows": [
             [
               "Aktivität",
-              "Wirkliches BIP, Produktion und Beschäftigung",
-              "Vergleichen Sie gleichwertige Zeiten; eine Veröffentlichung kann überprüft werden."
+              "Reales BIP, Produktion und Beschäftigung",
+              "Gleichartige Zeiträume vergleichen; Schätzungen können revidiert werden."
             ],
             [
               "Inflation",
-              "IPCA und seine Komponenten",
-              "Ein Rückgang der Inflationsrate bedeutet nicht, dass die Preise fallen."
+              "IPCA und seine Komponenten (brasilianisches Beispiel)",
+              "Eine sinkende Inflationsrate bedeutet nicht, dass das Preisniveau fällt."
             ],
             [
               "Kredit",
-              "Gebühren an den Empfänger, Koncessionen und Unzulänglichkeit",
-              "Die Grundgebühr ist nicht die endgültige Kreditgebühr."
+              "Kreditzinsen, Neuvergabe und Zahlungsausfälle",
+              "Der Leitzins ist nicht der Zinssatz des tatsächlichen Darlehens."
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "IBGE sammelt brasilianische Indikatoren; die Zentralbank beschreibt, wie Zinssätze, Kredit, Währung und Erwartungen die Währungspolitik übertragen. Die OECD veröffentlicht einen Vordergrund Indikator, der versucht, Wendepunkte in Bezug auf die Trend zu signalisieren; es informiert nicht die Größe des nächsten Bewegungs."
+          "text": "Das brasilianische Statistikamt IBGE erhebt Wirtschaftsindikatoren. Die brasilianische Zentralbank erläutert, wie Zinssätze, Kreditvergabe, Wechselkurse und Erwartungen geldpolitische Entscheidungen übertragen. Die OECD veröffentlicht einen Frühindikator, der mögliche konjunkturelle Wendepunkte im Verhältnis zum langfristigen Trend signalisiert, nicht aber das genaue Ausmaß der nächsten Bewegung."
         },
         {
           "type": "heading",
@@ -428,7 +493,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Ein vereinfachtes Beispiel: Wenn ein angepaster Indikator vor einem Jahr 100 war, im vorigen Quartal 104 und jetzt 103, zeigt die gleiche Veröffentlichung eine Höhe von 3% in zwölf Monaten und eine ungefähr 1% Abnahme gegenüber dem vorigen Quartal. Die Zahlen widersprechen nicht; das Vergleichsfenster ist anders. Wenn die Serie nominell ist, kann ein Teil der Variation noch von Preisen kommen, nicht von größerer Produktion oder größerer Kaufkraft."
+          "text": "Ein hypothetischer saisonbereinigter Indikator lag vor einem Jahr bei 100, im Vorquartal bei 104 und heute bei 103. Dieselbe Veröffentlichung ergibt somit einen Anstieg um 3 % gegenüber dem Vorjahresquartal und einen Rückgang um etwa 1 % gegenüber dem Vorquartal. Die Angaben widersprechen einander nicht, weil die Vergleichszeiträume verschieden sind. Bei nominalen Reihen kann ein Teil der Veränderung auf das Preisniveau statt auf höhere Produktion oder Kaufkraft zurückgehen."
         },
         {
           "type": "paragraph",
@@ -464,7 +529,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Stellen Sie sich eine Familie vor, die 6000 R$ monatlich in Einkommen, 4.500 R$ in wesentlichen Ausgaben, einschließlich Parcel, und 9.000 R$ in Reservierung verfügbar. Wenn das Einkommen 30% fallen und die Ausgaben 300 R$ steigen, wird das Einkommen auf 4.200 R$ gegenüber 4.800 R$ Konten. Der 600 BRL-Monat-Abfall ist anders als das Verlust des gesamten Einkommens: ohne Eintritt würden die gleichen Konten 4.800 R$ pro Monat verbrauchen."
+          "text": "Nehmen wir als brasilianisches Vergleichsbeispiel einen Haushalt mit 6.000 BRL monatlichem Einkommen, 4.500 BRL unverzichtbaren Ausgaben einschließlich Raten und 9.000 BRL verfügbaren Rücklagen an. Sinken die Einnahmen um 30 % und steigen die Ausgaben um 300 BRL, stehen 4.200 BRL Einkommen Ausgaben von 4.800 BRL gegenüber. Das monatliche Defizit von 600 BRL unterscheidet sich vom vollständigen Einkommensausfall: Ohne Einnahmen würden dieselben Ausgaben monatlich 4.800 BRL der Rücklage beanspruchen."
         },
         {
           "type": "scene",
@@ -535,6 +600,36 @@
           "text": "Schreiben Sie die wesentlichen Ausgaben und Parcel, dann simulieren Sie einen teilweisen Verlust und einen Gesamtverlust des Einkommens. Vergleichen Sie die beiden Defiziten mit der Reservierung, die Sie innerhalb der erforderlichen Frist retten können."
         },
         {
+          "type": "table",
+          "caption": "Hypothetischer Liquiditätstest mit einer Euro-Rücklage von 9.600 EUR",
+          "headers": [
+            "Monatssaldo",
+            "Reserveverbrauch/Monat",
+            "Reichweite"
+          ],
+          "rows": [
+            [
+              "+300 EUR",
+              "0 EUR",
+              "Kein rechnerischer Abbau"
+            ],
+            [
+              "−800 EUR",
+              "800 EUR",
+              "12 Monate"
+            ],
+            [
+              "−1.200 EUR",
+              "1.200 EUR",
+              "8 Monate"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Die beiden Defizitszenarien gehen von gleichbleibendem Monatsbedarf, unverzinster Reserve und keinen neuen Einzahlungen aus. Bei einem Überschuss wird die vorhandene Rücklage nicht zur Deckung der laufenden Ausgaben aufgebraucht. Unvorhergesehene Zahlungen oder ein weiterer Einkommensrückgang verändern das Ergebnis."
+        },
+        {
           "type": "heading",
           "id": "divida-e-liquidez",
           "level": 2,
@@ -542,7 +637,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Eine Reservierung sollte nicht nur durch den in der Anwendung angezeigten Saldo bewertet werden. Rettungsfrist, Rettungsfrist, mögliche Preisverluste und Verfügbarkeit in unnötigen Tagen beeinflussen, wie viel das Konto erreicht, und wann. Separieren Sie diese Informationen vom Vermögenswert: Ein Immobilien kann einen wichtigen Teil des Nettokontos bewahren und trotzdem nicht Rechnungen mit Ausgaben morgen zahlen."
+          "text": "Eine Rücklage sollte nicht allein anhand des angezeigten Kontostands beurteilt werden. Kündigungs- und Abwicklungsfrist, mögliche Kursverluste und Verfügbarkeit an arbeitsfreien Tagen bestimmen, wann welcher Betrag auf dem Konto eingeht. Trennen Sie diese Liquiditätsmerkmale vom Vermögenswert: Eine Immobilie kann einen erheblichen Teil des Nettovermögens ausmachen, ohne eine morgen fällige Rechnung bezahlen zu können."
         },
         {
           "type": "paragraph",
@@ -560,15 +655,50 @@
         },
         {
           "type": "paragraph",
-          "text": "Ein Geschäft kann die Verkäufe trotz der Verlangsamung halten und immer noch Margen verlieren. Stellen Sie sich ein Unternehmen vor, das monatliche Verkäufe von 100.000 BRL, variable Kosten von 60.000 BRL und fester Betriebskosten von 30.000 BRL hat. 10.000 BRL vor Zinsen und Steuern bleibt. Wenn Verkäufe 10% fallen und variable Kosten 60% des Einnahms bleiben, wird das Ergebnis auf 6.000 BRL: 40% Reduzierung, weil fester Kosten nicht mit den Verkäufen begleiten."
+          "text": "Ein Unternehmen kann bei einer Konjunkturabschwächung selbst bei relativ stabilen Umsätzen unter Margendruck geraten. Ein fiktives brasilianisches Unternehmen erzielt 100.000 BRL Monatsumsatz, hat 60.000 BRL variable und 30.000 BRL fixe Betriebskosten. Somit verbleiben 10.000 BRL vor Zinsen und Steuern. Sinkt der Umsatz um 10 % und bleiben die variablen Kosten bei 60 % des Umsatzes, fällt das Ergebnis auf 6.000 BRL, also um 40 %, weil die Fixkosten nicht proportional sinken."
         },
         {
           "type": "paragraph",
-          "text": "Cashflow kann eine noch andere Geschichte erzählen. Ein Steuern, die vor dem Rückgang in den Verkauf gekauft wird, zieht Geld; Kunden, die später bezahlen, verlängern die Empfangsperiode. So kann ein Geschäft Rechnungsgewinn aufzeichnen und mit Geldmangel konfrontiert werden. Um zu erfahren, ob der Druck passend oder strukturell ist, beobachten Sie die Lager, Terminen mit Kunden und Lieferanten, kurzfristige Schulden und die Fähigkeit, Kosten ohne Volumenverlust zu übernehmen."
+          "text": "Der Cashflow kann eine andere Geschichte erzählen als der Gewinn. Vorräte, die vor dem Umsatzrückgang eingekauft wurden, binden Kapital. Wenn Kunden später bezahlen, dauert es länger, bis Geld eingeht. Ein Unternehmen kann deshalb einen bilanziellen Gewinn ausweisen und gleichzeitig unter Liquiditätsmangel leiden. Beobachten Sie Lagerbestände, Zahlungsziele, kurzfristige Schulden und die Fähigkeit, Kosten zu senken, ohne das Absatzvolumen zu belasten."
         },
         {
           "type": "paragraph",
           "text": "Die Empfindlichkeit hängt von der Geschäftsstruktur ab. Wiederkehrende Einnahmen garantieren keine Schutz; Kunden können abgeben oder neu verhandeln. Index-reinstallierte Preise können den nominellen Einnahmen schützen, aber nicht unbedingt die Marge, wenn Löhne, Energie oder Finanzkosten schneller steigen. Zwei Unternehmen in derselben Branche können auf die Gegenteil reagieren, weil sie unterschiedliche Verträge, Schulden und Märkte haben."
+        },
+        {
+          "type": "table",
+          "caption": "Hypothetischer Margentest eines Unternehmens in EUR pro Monat",
+          "headers": [
+            "Position",
+            "Ausgangslage",
+            "Umsatz −15 %"
+          ],
+          "rows": [
+            [
+              "Umsatz",
+              "80.000 EUR",
+              "68.000 EUR"
+            ],
+            [
+              "Variable Kosten (50 %)",
+              "40.000 EUR",
+              "34.000 EUR"
+            ],
+            [
+              "Fixkosten",
+              "30.000 EUR",
+              "30.000 EUR"
+            ],
+            [
+              "Ergebnis vor Zins/Steuer",
+              "10.000 EUR",
+              "4.000 EUR"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Obwohl der Umsatz um 15 % sinkt, beträgt der Ergebnisrückgang 6.000 EUR oder 60 %. Der angenommene Fixkostenblock bleibt konstant; der variable Kostenanteil folgt dem Umsatz. Dies zeigt die Wirkung des operativen Hebels, nicht die tatsächliche Entwicklung einer bestimmten Firma."
         },
         {
           "type": "heading",
@@ -685,11 +815,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Die US-Zentralbank, die Federal Reserve, hat eine Band für die kurzfristige Basisraten festgelegt. Marktpreise enthalten Erwartungen für die nächsten Monate und Jahre. Wenn die angekündigte Abnahme bereits in den Preisen war, kann der Dollar mehr auf die Mitteilung und die zukünftige Zinssituation reagieren als auf die Abnahme selbst. Zudem ist die US-Zinssituation nur eine Seite der Vergleich: egal, was mit den erwarteten Zinssituationen in dem anderen Land passiert."
+          "text": "Die US-Zentralbank Federal Reserve setzt eine Zielspanne für den kurzfristigen Leitzins fest. Marktpreise spiegeln Erwartungen für die kommenden Monate und Jahre wider. War eine Zinssenkung bereits eingepreist, kann der Dollar stärker auf das begleitende Kommuniqué und den erwarteten künftigen Zinspfad reagieren als auf die eigentliche Senkung. Zudem sind die US-Zinsen nur eine Seite des Vergleichs: Auch die Zinserwartungen im jeweiligen anderen Land spielen eine Rolle."
         },
         {
           "type": "paragraph",
-          "text": "Die Dauer messen die ungefährliche Empfindlichkeit eines Zinss auf eine Veränderung des Marktanteils. Ein Zins mit einer modifizierten Dauer von 6 kann etwa 6% verlieren, wenn das relevante Einkommen einen Prozentsatzpunkt steigt, bevor andere Veränderungen berücksichtigt werden. Das Beispiel ist eine Verlängerung: es ist keine geplante Verlängerung und nicht für die gleiche Variation des Basissums gültig."
+          "text": "Die Duration misst die ungefähre Zinssensitivität eines festverzinslichen Wertpapiers. Bei einer modifizierten Duration von 6 kann der Kurs etwa 6 % verlieren, wenn die relevante Marktrendite um einen Prozentpunkt steigt, bevor andere Einflussgrößen berücksichtigt werden. Das ist eine Annäherung, kein erwarteter Verlust; eine entsprechende Änderung des Leitzinses führt nicht automatisch zu derselben Veränderung der Anleiherendite."
         },
         {
           "type": "paragraph",
@@ -697,11 +827,41 @@
         },
         {
           "type": "paragraph",
-          "text": "Vergleichen Sie auch die Fristen. Das Einkommen eines zweijährigen Zinss ist in der Regel empfindlicher, um den Weg der Geldpolitik auf kurzer Ebene zu überprüfen. Ein zehnjähriger Zinssatz enthält unter anderem Inflationserwartungen und zusätzliche Lohnungen, weil er eine Fristrisiko aufnimmt. Zinssätze von zwei und zehn Jahren können in unterschiedliche Richtungen gehen. Eine Erklärung, die nur die Grundzinssätze verwendet, verliert genau die Informationen über den Ort, an dem sich die Kurve verändert hat."
+          "text": "Vergleichen Sie auch die Laufzeiten. Die Rendite einer zweijährigen Staatsanleihe reagiert oft sensibler auf Veränderungen des kurzfristig erwarteten geldpolitischen Pfads. Die Rendite einer zehnjährigen Anleihe enthält unter anderem Inflationserwartungen und eine Prämie für das Laufzeitrisiko. Zwei- und zehnjährige Renditen können in verschiedene Richtungen gehen. Wer allein auf den Leitzins blickt, verliert die Information darüber, an welchem Abschnitt sich die Renditekurve verändert hat."
         },
         {
           "type": "paragraph",
-          "text": "Es lohnt sich auch, nominale und reale Zinsen zu trennen. Die einfachste Anschauung zum tatsächlichen Zins ist, die erwartete Inflation vom nominalen Zins für die gleiche Periode abzuziehen. Eine nominale Zinsen von 4% mit einer erwarteten Inflation von 2% weist auf etwa 2% reale Zinsen hin; wenn die erwartete Inflation auf 3% steigt, ohne die nominale Zinsen zu ändern, die Anschauung auf 1%. Erwartungen sind geschätzte, keine Inflation bereits aufgetreten. Änderungen in den tatsächlichen Zinsen können die Kosten der Gelegenheit, die Vermögenswerte zu halten, die keine Zinsen zahlen, aber nicht das Verhalten dieser Preise zusammenfassen."
+          "text": "Trennen Sie nominale von erwarteten realen Zinsen. Eine einfache Annäherung an den Realzins ist der Nominalzins abzüglich der erwarteten Inflation für denselben Zeitraum. Ein Nominalzins von 4 % bei erwarteter Inflation von 2 % entspricht ungefähr 2 % Realzins. Steigt die Inflationserwartung bei unverändertem Nominalzins auf 3 %, sinkt die Annäherung auf etwa 1 %. Das kann die relative Attraktivität von Vermögenswerten verändern."
+        },
+        {
+          "type": "table",
+          "caption": "Hypothetischer Zinsstress bei zwei Anleihepositionen von jeweils 10.000 EUR",
+          "headers": [
+            "Modifizierte Duration",
+            "Marktzins +0,5 Prozentpunkte",
+            "Wert nach Schock (ca.)"
+          ],
+          "rows": [
+            [
+              "2",
+              "−100 EUR",
+              "9.900 EUR"
+            ],
+            [
+              "6",
+              "−300 EUR",
+              "9.700 EUR"
+            ],
+            [
+              "10",
+              "−500 EUR",
+              "9.500 EUR"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Die vereinfachte Duration-Rechnung multipliziert die modifizierte Duration mit der negativen Renditeänderung von 0,005. Verglichen werden gleiche Ausgangswerte, aber unterschiedliche Zinssensitivitäten. Konvexität, Kupon, Kreditrisiko, Kursänderungen auf anderen Laufzeiten und Kosten sind nicht berücksichtigt."
         },
         {
           "type": "heading",
@@ -731,7 +891,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Die Quotationsinheit ändert die Interpretation. Wenn der USD/BRL-Parl von 5,00 auf 5,50 steigt, kauft ein Dollar 10% realer. Der Dollar-Real steigt von 0,20 USD auf rund 0,1818 USD, fallen von etwa 9,09%. Die Prozentsätze sind nicht symmetrisch, weil der Anzeige sich ändert. Bei der Vergleich von Grafik definieren Sie zunächst, ob Sie den Wert des Dollars in der lokalen Währung oder den Wert der lokalen Währung in Dollar messen."
+          "text": "Die Kurskonvention ist entscheidend. Im brasilianischen Vergleichsbeispiel steigt USD/BRL von 5,00 auf 5,50: Ein Dollar kauft 10 % mehr Real. Der Kehrwert fällt jedoch von 0,20 USD auf rund 0,1818 USD je Real, also um etwa 9,09 %. Die Prozentsätze sind nicht symmetrisch, weil der Ausgangswert und die Bewertungswährung jeweils verschieden sind."
         },
         {
           "type": "paragraph",
@@ -823,27 +983,27 @@
         },
         {
           "type": "table",
-          "caption": "Chancen für die Untersuchung, nicht Vorschriften für die Vorhersage",
+          "caption": "Prüfansätze für verschiedene Dollarhypothesen, keine Prognoseregeln",
           "headers": [
-            "Die Chance",
-            "Spuren zu beobachten",
-            "Was zu überprüfen, bevor Sie abschließen"
+            "Hypothese",
+            "Beobachtbare Hinweise",
+            "Vor einem Fazit prüfen"
           ],
           "rows": [
             [
-              "Zinser Überraschung in den USA",
-              "Kurzfristige Einkommen steigen und der Dollar stärkt sich nach der Ankündigung.",
-              "Die Bewegung übersteigt das erwartete und erscheint in mehreren Paaren?"
+              "Zinsüberraschung in den USA",
+              "Kurzfristige Anleiherenditen und der Dollar steigen nach der Ankündigung.",
+              "Weicht die Entscheidung von den Erwartungen ab? Betrifft die Bewegung mehrere Währungspaare?"
             ],
             [
-              "Stress im Kredit",
-              "Der Ertragskrank zwischen Privatschulden und gleichwertigen öffentlichen Schuldswerten ist größer.",
-              "Gibt es Anzeichen für Nachfrage nach Geld und Finanzierungsschwierigkeiten?"
+              "Kreditstress",
+              "Der Renditeaufschlag privater Schuldtitel gegenüber vergleichbaren Staatsanleihen wächst.",
+              "Gibt es Hinweise auf erhöhte Liquiditätsnachfrage oder schwierigere Finanzierung?"
             ],
             [
-              "Ein spezifischer Faktor eines Landes",
-              "Die lokale Währung verliert Wert, während die breite Tasche sich wenig ändert.",
-              "Ist der Bewegung mit einem lokalen Ereignis übereinstimmt? andere vergleichbare Münzen haben das gleiche gemacht?"
+              "Länderspezifischer Faktor",
+              "Die lokale Währung wertet ab, der breite Dollarindex verändert sich wenig.",
+              "Passt die Bewegung zu einem lokalen Ereignis? Reagierten vergleichbare Währungen ähnlich?"
             ]
           ]
         },
@@ -870,6 +1030,36 @@
           "text": "Die Schutz hat auch Zeitraum und Kosten, und kann teilweise sein. Die Abdeckung von 50% einer geschätzten Kosten reduziert den Wechselwirkung auf den Teil, der in den Vertragsbedingungen abgedeckt wird. Es beseitigt nicht das Risiko der übrigen Partei und garantiert nicht, dass die Abdeckung Wert angemessen bleibt, wenn die Kosten höher, geringer oder verzögert werden. Um ein Produkt zu analysieren, lesen Sie das Dokument, das das den Schutzziel, die Häufigkeit der Anpassungen und welche Münzen abgedeckt werden erklärt. Das Ergebnis kann anders sein als eine nicht geschützte Position, auch wenn das Ursprungsvermögen gleich ist."
         },
         {
+          "type": "table",
+          "caption": "Hypothetische Dollaranlage: Kursrendite und Wechselkurseffekt in EUR",
+          "headers": [
+            "Szenario",
+            "Umrechnung am Ende",
+            "Endwert"
+          ],
+          "rows": [
+            [
+              "Start: 9.000 EUR bei 0,90 EUR je USD",
+              "10.000 USD",
+              "9.000 EUR"
+            ],
+            [
+              "USD-Anlage +5 %, Dollar schwächer",
+              "10.500 USD × 0,85 EUR je USD",
+              "8.925 EUR"
+            ],
+            [
+              "USD-Anlage +5 %, Dollar stärker",
+              "10.500 USD × 0,95 EUR je USD",
+              "9.975 EUR"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Bei identischer Dollarentwicklung von +5 % ergibt sich im ersten Endzustand eine Euro-Rendite von rund −0,83 %, im zweiten von +10,83 %. Die Werte illustrieren hypothetische Wechselkurse und sind keine aktuellen Notierungen; Steuern, Gebühren und Absicherung bleiben außen vor."
+        },
+        {
           "type": "heading",
           "id": "despesas-e-horizontes",
           "level": 2,
@@ -877,7 +1067,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Eine Familie mit Real-Einkommen und US-Dollar-Monats muss auf den Wechsel mit einer anderen Frage, als wer Jahrzehnte investiert. Für die Familie ist die Dollar-Wert und Ausgaben bekannt; der Punkt zu messen ist, wie viel Real-Kassa erforderlich sein kann, wenn der Wechsel variiert. Für diejenigen, die eine langfristige Position haben, neben dem Wechsel, importieren die Leistung der Vermögenswerte, die Kosten und die tatsächliche Nutzung Horizon. Behandeln Sie die beiden Bedürfnisse als eine einzige Wette auf die Richtung des Dollars schwierig Planung."
+          "text": "Eine Familie in Brasilien mit Einkommen in Real und Studiengebühren in Dollar hat andere Anforderungen als ein Anleger mit einem Anlagehorizont von mehreren Jahrzehnten. Für den Haushalt ist die Dollarverpflichtung bekannt, entscheidend ist der benötigte Gegenwert in Real bei unterschiedlichen Wechselkursen. Bei einer langfristigen Anlage zählen außerdem Wertentwicklung, Kosten und tatsächlicher Zeitpunkt der Mittelverwendung. Behandeln Sie beide Bedürfnisse nicht als dieselbe Wette auf die Dollarrichtung."
         },
         {
           "type": "paragraph",
@@ -1005,7 +1195,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Ein ETF ist ein Fonds, dessen Quoten auf Börse gehandelt werden. Viele folgen Index, aber der Index kann mehrere Länder abdecken oder sich in einem einzigen Sektor konzentrieren. Ein breiter ETF kann die Kern des Portfolios bilden; eine individuelle Aktion oder ein thematisches ETF kann eine bestimmte Exposition hinzufügen, sofern es eine Gewichtgrenze hat. Liquidität für kurzfristige Ausgaben erfüllt eine andere Rolle."
+          "text": "Ein ETF ist ein Fonds, dessen Anteile an der Börse gehandelt werden. Viele ETFs bilden einen Index nach, der über mehrere Länder streuen oder sich auf einen einzelnen Sektor konzentrieren kann. Ein breiter ETF kann ein Kernportfolio bilden. Eine Einzelaktie oder ein Themen-ETF kann die gezielte zusätzliche Gewichtung eines Anlagethemas übernehmen, sofern ihr Anteil begrenzt ist."
         },
         {
           "type": "persona",
@@ -1023,27 +1213,27 @@
         },
         {
           "type": "table",
-          "caption": "Was jede Position löst",
+          "caption": "Welche Aufgabe jede Portfolioposition erfüllen soll",
           "headers": [
-            "Schicht",
+            "Baustein",
             "Funktion",
-            "Gefahr zu überwachen"
+            "Zu prüfendes Risiko"
           ],
           "rows": [
             [
               "Liquidität für Verpflichtungen",
-              "Zahlung von voraussichtlichen Ausgaben ohne den Verkauf von flüssigen Vermögenswerten",
-              "Abweichung zwischen Zeit und Währung der Ausgaben"
+              "Absehbare Ausgaben ohne Verkauf schwankungsanfälliger Anlagen begleichen",
+              "Unterschiede zwischen Fälligkeit und Ausgabenwährung"
             ],
             [
-              "Globale Aktienkern",
-              "Verbreiten der Exposition an Unternehmen und Märkte",
-              "Konzentration des Index in wenigen Ländern oder Gruppen"
+              "Globales Aktienkernportfolio",
+              "Streuung über Unternehmen und Märkte",
+              "Indexkonzentration in wenigen Ländern oder Konzernen"
             ],
             [
               "Satellitenpositionen",
-              "Erhöhung der absichtlichen Exposition einer These",
-              "Überlastung, spezifische Verluste und Wartungskosten"
+              "Gezielte zusätzliche Gewichtung einer Anlagethese",
+              "Doppelgewichtung, Einzelwertrisiko und laufende Kosten"
             ]
           ]
         },
@@ -1055,7 +1245,7 @@
         },
         {
           "type": "paragraph",
-          "text": "So wie die Gewicht des gleichen Unternehmens in allen Fonds und in direkten Positionen. Wenn das globale ETF 80% des Portfolios besitzt und das Unternehmen Alfa 5% davon wert, dann stellt Alfa bereits 4% des Portfolios dar. Wenn die restlichen 20% die Aktien des eigenen Alfa sind, ist die Gesamt-Exposition 24%. Der zweite Ticker hat die Konzentration in diesem Unternehmen erhöht."
+          "text": "Addieren Sie das Gewicht desselben Unternehmens in allen Fonds und Direktpositionen. Entfallen 80 % des Portfolios auf einen globalen ETF, in dem das fiktive Unternehmen Alfa mit 5 % gewichtet ist, ergibt dies indirekt 4 % des gesamten Portfolios. Bestehen die übrigen 20 % aus direkten Alfa-Aktien, beträgt die Gesamtexposition 24 %. Der zusätzliche Börsenticker hat die Konzentration erhöht."
         },
         {
           "type": "scene",
@@ -1104,7 +1294,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Geben Sie die gleiche Vorstellung auf den Sektor, das Land und die Wirtschaftsgruppe an. In einem anderen fiktiven Beispiel sind 60.000 BRL in einem ETF mit 25% in Technologie und 40.000 BRL in einem sektorlich vollständig technologischen Hintergrund. Es sind 15.000 BRL in der Technologie im ersten Fahrzeug und 40.000 BRL in der Sekunde oder 55% in des Portfolios. Die Produkte pro Broker zu trennen ändert diesen Konto nicht. Überprüfen Sie auch die Date des Positionsdatei: Messen Sie heute mit der Zusammensetzung vor Monaten kann Veränderungen im Index und Gewicht verbergen."
+          "text": "Übertragen Sie dieselbe Rechnung auf Branchen, Länder und Unternehmensgruppen. In einem brasilianischen Rechenbeispiel stecken 60.000 BRL in einem ETF mit 25 % Technologieanteil und 40.000 BRL in einem reinen Technologiefonds. Das sind 15.000 BRL Technologie im ersten und 40.000 BRL im zweiten Fonds, insgesamt 55 % des Portfolios. Verschiedene Wertpapierdepots ändern daran nichts. Prüfen Sie auch das Datum der Positionsdaten, denn eine veraltete Indexzusammensetzung kann veränderte Gewichte verbergen."
         },
         {
           "type": "paragraph",
@@ -1133,6 +1323,36 @@
           "text": "Eine Klasse mit Währungsschutz kann einen Teil der Exposition reduzieren, die die Politik abdeckt, aber nicht vor Aktienabfall schützt. Erforschen Sie, welche Währung sie schützen will, ob die Schutz vollständig oder teilweise ist, wie oft sie angepasst wird und wie viel es kostet. Wenn das Ziel eine zukünftige Ausgaben in eine andere Währung zu zahlen ist, vergleichen Sie die Exposition mit dieser Verpflichtung, nicht nur mit dem in die Anwendung in Real umgewandelte Saldo."
         },
         {
+          "type": "table",
+          "caption": "Hypothetischer Währungstest: gleicher ETF, verschiedene Euro-Wechselkurse",
+          "headers": [
+            "Ausgangswert in USD",
+            "Wechselkurs (EUR je 1 USD)",
+            "Wert in EUR"
+          ],
+          "rows": [
+            [
+              "10.000 USD",
+              "0,90",
+              "9.000 EUR"
+            ],
+            [
+              "11.000 USD nach +10 %",
+              "0,84",
+              "9.240 EUR"
+            ],
+            [
+              "11.000 USD nach +10 %",
+              "0,96",
+              "10.560 EUR"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Der ETF gewinnt in beiden Endzuständen 10 % in Dollar. Im ersten Fall wächst der Euro-Wert um 2,67 %, im zweiten um 17,33 %. Die Rechnungen gelten vor Kosten und Steuern für die angenommenen Wechselkurse. Die Währung des Börsenhandels allein entscheidet nicht über das tatsächliche Wechselkursrisiko."
+        },
+        {
           "type": "heading",
           "id": "custos-e-execucao",
           "level": 2,
@@ -1150,11 +1370,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Vergleichen Sie die Kosten, die in verschiedenen Momenten auftreten. Der Fondsraten betrifft wiederholt und reduziert den Wert der Quote über die Zeit. Der Spread ist die Entfernung zwischen dem besten Kaufpreis und dem besten Verkauf zur Verfügung. In einem hypothetischen Buch mit dem Kauf von 99,90 BRL und Verkauf von 100,10 BRL, der Spread ist 0,20 BRL, oder 0,20% über den durchschnittlichen Punkt von 100 BRL. Kaufen Sie für den Verkaufspreis und verkauf sofort für den Kaufpreis, mit den gleichen Angeboten und genügendem Betrag, würde es kosten 0,20 BRL pro Quote vor anderen Ausgaben. Eine größere Bestellung kann verschiedene Preise finden."
+          "text": "Vergleichen Sie Kosten, die zu unterschiedlichen Zeiten entstehen. Laufende Fondsgebühren belasten den Anteilwert über die Zeit. Der Spread ist die Differenz zwischen dem höchsten Kaufgebot und dem niedrigsten Verkaufsangebot. Bei einem hypothetischen brasilianischen Orderbuch mit 99,90 BRL Kaufgebot und 100,10 BRL Verkaufsangebot beträgt der Spread 0,20 BRL oder 0,20 % des Mittelwerts von 100 BRL. Kauf zum Angebotspreis und sofortiger Verkauf zum Gebotspreis kosten unter sonst gleichen Bedingungen 0,20 BRL je Anteil vor weiteren Kosten. Größere Orders können andere Preise erreichen."
         },
         {
           "type": "paragraph",
-          "text": "Der Rückerstattungsunterschied im Vergleich zum Index sollte in derselben Zeitraum, in der gleichen Währung und mit der gleichen Dividendenbehandlung gemessen werden. Wenn der Gesamt-Return-Index 10,0% und der Quota auf der gleichen Basis 9,6% erteilt hat, war der Unterschied 0,4 Prozentpunkte im Interesse des Index. Steuern, Geldbußen, Proben, Einkommenssteuern und Fonds-Transaktionen können beitragen. Denn die Folgenfehler messen, wie viel der Rückerstattungsunterschied im Laufe der Zeit verschwindet. Ein Fonds kann systematisch unter dem Index für seine Kosten und weiterhin sein Verhalten regelmäßig verfolgen."
+          "text": "Die Renditedifferenz zum Index ist über denselben Zeitraum in derselben Währung und mit gleichartiger Dividendenbehandlung zu messen. Liefert der Gesamtrenditeindex 10,0 % und der Fondsanteil auf gleicher Basis 9,6 %, beträgt die Differenz 0,4 Prozentpunkte zugunsten des Index. Gebühren, Liquiditätsbestände, Stichprobenreplikation, Quellensteuern und Transaktionen können beitragen. Der Tracking Error misst, wie stark die Renditedifferenz im Zeitablauf schwankt. Ein Fonds kann wegen seiner Kosten regelmäßig hinter dem Index zurückbleiben und dessen Entwicklung dennoch zuverlässig nachbilden."
         },
         {
           "type": "heading",
@@ -1164,7 +1384,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Der Einzelinvestor handelt normalerweise bereits bestehende Quoten auf der Börse. Die Erstellung oder Rettung von großen Lotten in Transaktionen mit dem Fonds folgt seinen eigenen Regeln. Wenn diese Mechanismen funktionieren und der Preisunterschied die Kosten kompensiert, können Marktteilnehmer die Quoten und die Vermögenswerte der Kiste handeln, wodurch der Marktpreis dem Wert der Vermögenswerte näher wird. Die Anpassung ist weder automatisch noch garantiert: Die Kiste kann teuer zu handeln sein, in einer anderen Kiste geschlossen oder mit unendlichen Preisen."
+          "text": "Privatanleger handeln an der Börse in der Regel bereits bestehende ETF-Anteile. Ausgabe und Rücknahme großer Anteilspakete direkt über den Fonds folgen eigenen Regeln. Wenn diese Prozesse funktionieren und Preisunterschiede die Kosten decken, können Marktteilnehmer Anteile und Korbwerte handeln und so Marktpreis und Nettoinventarwert einander annähern. Die Anpassung erfolgt nicht automatisch und ist nicht garantiert: Der Handel der Basiswerte kann teuer sein, deren Börse kann geschlossen sein oder die Kurse können veraltet sein."
         },
         {
           "type": "paragraph",
@@ -1200,7 +1420,37 @@
         },
         {
           "type": "paragraph",
-          "text": "Stellen Sie sich ein Ziel von 70% für den Kern und 30% für die Satelliten vor, mit einer Überprüfung, wenn der Kern von 65% bis 75% aus dem Bandbreite geht. Wenn er 77% erreicht, signalisiert die Regel eine Überprüfung. In einigen Fällen reduziert die Richtung neuer Beiträge an die Satelliten die Abweichung ohne Verkauf; wenn dies nicht ausreicht, vergleichen Sie die Kosten, Steuern und das Risiko, dass das Portfolio aus dem Bandbreite verlassen wird."
+          "text": "Ein hypothetisches Ziel sieht 70 % für das Kernportfolio und 30 % für die Satelliten vor. Eine Überprüfung erfolgt, wenn der Kern den Korridor von 65 % bis 75 % verlässt. Bei 77 % wird eine solche Überprüfung ausgelöst. Neue Beiträge zu Satellitenpositionen können die Abweichung ohne Verkauf verringern. Genügen sie nicht, vergleichen Sie Kosten, Steuern und das Risiko eines fortgesetzten Abweichens vom Korridor."
+        },
+        {
+          "type": "table",
+          "caption": "Hypothetische Neugewichtung ausschließlich mit neuen Einzahlungen in EUR",
+          "headers": [
+            "Variante",
+            "Kern / Satelliten",
+            "Kerngewicht"
+          ],
+          "rows": [
+            [
+              "Start: 25.000 EUR",
+              "19.000 / 6.000 EUR",
+              "76,0 %"
+            ],
+            [
+              "2.000 EUR nur in Satelliten",
+              "19.000 / 8.000 EUR",
+              "70,37 %"
+            ],
+            [
+              "2.500 EUR nur in Satelliten",
+              "19.000 / 8.500 EUR",
+              "69,09 %"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Es wird angenommen, dass sich die Kurse nicht bewegen. Beide Einzahlungen verringern den Kernanteil, ohne dass bestehende Positionen verkauft werden. Ob ein Korridor von beispielsweise 68 % bis 72 % ausreicht, hängt von den vorher festgelegten Regeln, Fristen und Risiken ab; dies ist kein empfohlenes Anlagegewicht."
         },
         {
           "type": "persona",
@@ -1216,7 +1466,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Modell mehr als einen Schock und registriert die Vorurteile. Anschließen Sie, dass 60% des Portfolios in einem globalen Aktien-ETF, 20% in einzelnen Aktien und 20% in Kassen, alle Gewicht gemessen am Anfang des Szenarios. Wenn das ETF 15% fallen und einzelne Aktien 30%, beide in Real, während die Kassen stabil bleibt, verliert das Portfolio 15%: 9 Prozentpunkte des ETF und 6 Aktien. Wenn diese Raten bereits in Real umgewandelt wurden, würde eine erneute Fall des Dollars die Wechselwirkung verdoppeln."
+          "text": "Modellieren Sie mehrere Schocks und halten Sie die Annahmen fest. Ein brasilianisches Beispielportfolio besteht anfänglich zu 60 % aus einem globalen Aktien-ETF, zu 20 % aus Einzelaktien und zu 20 % aus Liquidität. Fällt der ETF um 15 % und die Einzelaktien um 30 %, jeweils in Real gemessen, bei stabiler Liquidität, verliert das Portfolio 15 %: 9 Prozentpunkte entfallen auf den ETF und 6 auf die Aktien. Sind die Renditen bereits in Real angegeben, würde eine erneute Wechselkurskorrektur den Währungseffekt doppelt erfassen."
         },
         {
           "type": "paragraph",
@@ -1308,7 +1558,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Forex verhandelt relative Preise: in USD/BRL zeigt die Quote, wie viele Real einen Dollar kaufen. Der Wechsel entspricht den erwarteten Zinsen, Kapitalflüsse und lokalen Faktoren. Daher kann ein Index, der den Dollar gegen eine Tasche messen, aufsteigen, während der USD/BRL fällt. Um eine Ausgaben in Dollar umzubringen, verwenden Sie das Währungspaar, in dem die Ausgaben bezahlt werden."
+          "text": "Der Devisenmarkt handelt relative Preise. Im Währungspaar USD/BRL gibt der Kurs an, wie viele brasilianische Real für einen US-Dollar erforderlich sind. Wechselkurse reagieren auf erwartete Zinsen, Kapitalflüsse und lokale Faktoren. Ein breiter Dollarindex kann deshalb steigen, obwohl USD/BRL fällt. Für die Umrechnung einer Dollarverpflichtung zählt das tatsächliche Währungspaar, in dem die Ausgabe anfällt."
         },
         {
           "type": "paragraph",
@@ -1336,7 +1586,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Die tatsächliche Marktzinssatz ist nicht die US-Basikrate, weniger als die letzte Inflation veröffentlicht. Eine beobachtbare Anpassung ist die tatsächliche Einnahme eines US-Kurs-Titel vor der Inflation geschützt, wie die TIPS. Für eine informativere Vergleich, wählen Sie eine Ausgaben, z. B. zehn Jahre, und folgen Sie immer das gleiche. Vergleichen Sie die heutige kurze Rate mit der tatsächlichen langfristigen Einnahme Mischung von Horizonten und kann verbergen, welche Erwartungen tatsächlich geändert hat."
+          "text": "Der am Markt beobachtbare Realzins ist nicht der aktuelle US-Leitzins abzüglich der zuletzt gemeldeten Inflation. Ein möglicher Maßstab ist die reale Rendite inflationsgeschützter US-Staatsanleihen (TIPS). Wählen Sie für den Vergleich eine feste Laufzeit, etwa zehn Jahre. Ein Vergleich des heutigen kurzfristigen Leitzinses mit einer langfristigen Realrendite vermischt Zeithorizonte und kann verschleiern, welche Erwartungen sich tatsächlich verändert haben."
         },
         {
           "type": "paragraph",
@@ -1374,15 +1624,15 @@
         },
         {
           "type": "paragraph",
-          "text": "Ein fiktiver Beispiel: eine mit der Refinerie kompatible Ladung hat Brent Plus-Preis von 4 US-Dollar pro Barrel und Fracht von US-Dollar 3. Mit Brent bei 80 US-Dollar ist die Illustrationskosten $ 87, vor Steuern. Nach einer logistischen Einschränkung fällt Brent auf $ 78, aber der Preis geht auf $ 7 und der Fracht auf $ 6. Der Preis steigt auf $ 91. Der scheinbare Widerspruch verschwindet, wenn man den tatsächlichen Preis auf dem Ziel, nicht nur den Index betrachtet."
+          "text": "Ein hypothetisches Fass Rohöl, das für eine Raffinerie geeignet ist, kostet den Brent-Referenzpreis zuzüglich 4 USD Lieferaufschlag und 3 USD Fracht. Bei Brent zu 80 USD kostet die Lieferung vor Steuern 87 USD je Fass. Nach einer logistischen Störung fällt Brent auf 78 USD, doch der Aufschlag steigt auf 7 USD und die Fracht auf 6 USD. Der gelieferte Preis erreicht 91 USD. Der Widerspruch löst sich auf, wenn statt allein der Referenz der tatsächliche Lieferpreis betrachtet wird."
         },
         {
           "type": "table",
-          "caption": "Fiktionelles Beispiel: Wie die Lieferkosten mit dem Brent steigen können",
+          "caption": "Hypothetisch: Lieferkosten steigen trotz fallenden Brent-Preises",
           "headers": [
-            "Komponenten pro Barrel",
+            "Komponente pro Barrel",
             "Vorher",
-            "Nachdem"
+            "Nachher"
           ],
           "rows": [
             [
@@ -1391,17 +1641,17 @@
               "78 USD"
             ],
             [
-              "Preis für die Last",
+              "Aufschlag für die Lieferung",
               "4 USD",
               "7 USD"
             ],
             [
-              "Fröder",
+              "Fracht",
               "3 USD",
               "6 USD"
             ],
             [
-              "Gesamt Lieferung, ohne Steuern",
+              "Gelieferter Gesamtpreis, vor Steuern",
               "87 USD",
               "91 USD"
             ]
@@ -1419,11 +1669,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Jede Ölverluste hat einen eigenen Preis. Die Kurve ist in der Schalt, wenn die weitesten Kontrakte analysiert werden, die mehr als die nächsten kosten, und in der Rückwärtswertung, wenn das Gegenteil passiert. Die Form kann sich durch Schritte ändern: die ersten Verluste können einen unmittelbaren Mangel und die längsten, die Erwartung der Normalisierung. Finanzierungskosten und Lagerung und der Vorteil, dass Öl heute verfügbar sind, beeinflussen diese Beziehung."
+          "text": "Jeder Ölterminkontrakt hat einen eigenen Preis. Contango bezeichnet die Situation, in der weiter entfernte betrachtete Kontrakte teurer als die näheren sind. Bei Backwardation ist es umgekehrt. Die Form der Kurve kann sich je nach Laufzeit unterscheiden: Nahe Kontrakte können unmittelbare Knappheit widerspiegeln, entferntere die Erwartung einer Normalisierung. Finanzierung, Lagerkosten und der Vorteil sofort verfügbaren Öls beeinflussen diese Beziehung."
         },
         {
           "type": "paragraph",
-          "text": "Stellen Sie vor, dass der nächste Vertrag von 80 Dollar auf 88 Dollar und der sechsmonatige, von 80 Dollar auf 82 Dollar überschreitet.Die Differenz zwischen den beiden von 0 Dollar auf 6 Dollar pro Barrel, die mit der größeren Lieferungspurz kompatibel ist. Dies ist nicht genug, um zu schließen, dass Öl in der Welt fehlt. Suchen Sie nach Bestätigung in den Lager und Flüsse der Region und überprüfen Sie den Kalender: Eine Bewegung in der Nähe des Ausgaben kann mit der Lieferung und dem Austausch des am meisten verhandelten Vertrages zusammenhängen."
+          "text": "Angenommen, der nächste Ölterminkontrakt steigt von 80 auf 88 USD je Fass, der sechsmonatige von 80 auf 82 USD. Die Differenz wächst von null auf 6 USD pro Barrel, was mit dringenderem Lieferbedarf vereinbar ist. Das allein beweist keinen weltweiten Mangel. Prüfen Sie Lagerbestände und regionale Lieferflüsse sowie den Kontraktkalender: Bewegungen nahe der Fälligkeit können durch Lieferung oder den Wechsel des liquidesten Kontrakts geprägt sein."
         },
         {
           "type": "paragraph",
@@ -1503,7 +1753,37 @@
         },
         {
           "type": "paragraph",
-          "text": "Multiplizieren Sie den internationalen Preis durch die USD/BRL-Konto: 80 USD × 5,00 BRL = 400 BRL; 90 USD × 5,50 BRL = 495 BRL. Das Ergebnis ist der Wert des konvertierten Barrel, nicht der Preis des Lits im Stand. Derivate, Refinierungen, Lager, Fracht, Steuern und Handelspolitik beeinflussen, wie und wann der Schock den Verbraucher erreicht."
+          "text": "Im brasilianischen Vergleich multipliziert man den internationalen Preis mit USD/BRL: 80 USD × 5,00 BRL je USD = 400 BRL; 90 USD × 5,50 BRL je USD = 495 BRL. Das Ergebnis bezeichnet den umgerechneten Fasspreis, nicht den Literpreis an der Tankstelle. Derivate, Raffination, Lagerbestände, Transport, Steuern und Handelspolitik beeinflussen, wann und in welchem Ausmaß die Veränderung Verbraucher erreicht."
+        },
+        {
+          "type": "table",
+          "caption": "Hypothetische Kosten pro Barrel für einen Käufer im Euroraum",
+          "headers": [
+            "Brent (USD/Barrel)",
+            "EUR je USD",
+            "Wert in EUR"
+          ],
+          "rows": [
+            [
+              "80 USD",
+              "0,90",
+              "72,00 EUR"
+            ],
+            [
+              "80 USD",
+              "0,99",
+              "79,20 EUR"
+            ],
+            [
+              "88 USD",
+              "0,99",
+              "87,12 EUR"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Der zweite Fall isoliert einen um 10 % teureren Dollar. Im dritten Fall steigt zusätzlich die angenommene internationale Ölreferenz um 10 %; zusammen beträgt der Anstieg in Euro 21 % gegenüber 72 EUR. Kosten für Fracht, Raffination, Steuern oder bestehende Lieferverträge können die tatsächliche Rechnung verändern."
         },
         {
           "type": "heading",
@@ -1517,7 +1797,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Stellen Sie sich vor, dass ein Fonds die Position im Vertrag in der Nähe von 80 $ schließt und den nächsten Monat auf $ 83. Es gibt keine sofortige Verluste von $ 3 nur durch den Austausch: Der neue Vertrag beginnt mit einem anderen Preis und die Exposition kann nach den Fondsregeln angepasst werden. Wenn dann der Vertrag von $ 83 auf $ 80 fallt, als der Ausgaben näher kommt, ist der Rückgang dieses Vertrags etwa 3,61%, auch mit der hypotese der stabilen Preis in der Periode. Dieser Konto ist didatisch und sieht nicht die Rückgabe eines tatsächlichen Fonds vor."
+          "text": "Ein Fonds schließt hypothetisch einen nahen Kontrakt bei 80 USD und eröffnet den Folgemonat bei 83 USD. Allein der Wechsel bewirkt keinen sofortigen Verlust von 3 USD: Der neue Kontrakt startet auf einem anderen Preisniveau, und das Exposure kann nach den Fondsregeln angepasst werden. Fällt dieser Kontrakt bis zur Fälligkeit von 83 auf 80 USD, sinkt sein Preis um rund 3,61 %, selbst bei hypothetisch unverändertem Kassapreis. Die Rechnung ist didaktisch und sagt keine tatsächliche Fondsrendite voraus."
         },
         {
           "type": "paragraph",
@@ -1539,27 +1819,27 @@
         },
         {
           "type": "table",
-          "caption": "Pisten, um Chancen zu vergleichen, nicht Prognosen",
+          "caption": "Hinweise zum Vergleich von Hypothesen, keine Prognosen",
           "headers": [
-            "Die Chance",
-            "Was zuerst zu geben",
-            "Was würde die Lesung widersprechen"
+            "Hypothese",
+            "Zuerst prüfen",
+            "Was dagegen sprechen würde"
           ],
           "rows": [
             [
-              "Unmittelbares Ölmangel",
-              "Nächste Gewinne, Lager und Lieferrouten",
-              "Nächste Preise steigen ohne Anzeichen von physischen Aufwand; Region, Zeitplan und Daten zu sehen"
+              "Kurzfristiger Ölmangel",
+              "Nahe Terminkontrakte, Lager und Lieferrouten",
+              "Anstieg naher Kontrakte ohne Hinweise auf physische Knappheit; Region und Datenzeitraum prüfen."
             ],
             [
-              "Stärkeres globale Bedarf",
-              "Verbrauch, Industrieaktivität und Transport",
-              "Hochkonzentriert in einem Korridor oder in einer Ölqualität"
+              "Stärkere globale Nachfrage",
+              "Verbrauch, Industrieproduktion und Transport",
+              "Preisanstieg konzentriert sich auf eine einzelne Route oder Rohölsorte."
             ],
             [
-              "Veränderung der Gold-Chans-Kosten",
-              "Real-Jur, Dollar und Metallreaktion im gleichen Fenster",
-              "Gold widersteht den realen Zinssatz; Erforscht andere Käufer und Flüsse"
+              "Veränderte Opportunitätskosten für Gold",
+              "Realzinsen, Dollar und Goldpreis im gleichen Zeitraum",
+              "Gold bleibt trotz höherer Realzinsen stabil; andere Käufer und Kapitalflüsse untersuchen."
             ]
           ]
         },

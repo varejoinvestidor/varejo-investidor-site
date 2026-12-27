@@ -52,7 +52,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Il libro di offerte riunisce intenzioni di acquisto e vendita su una certa coppia e piattaforma. La differenza tra il miglior acquisto e la migliore vendita è lo spread. La profondità è la quantità disponibile in ogni riga di prezzo. Due libri possono avere lo stesso spread, ma comportare ordini molto diversi prima che il prezzo medio peggiorare. Confronta piattaforme utilizzando lo stesso coppia, il momento e la dimensione dell'ordine. volume storico, solo, non dice quanto è disponibile ora."
+          "text": "Il book di negoziazione raccoglie le offerte di acquisto e di vendita di una determinata coppia su una piattaforma. La differenza fra il miglior prezzo denaro e il miglior prezzo lettera è lo spread. La profondità indica la quantità disponibile ai diversi livelli. Due book possono avere lo stesso spread ma profondità molto differenti. Confronta le piattaforme usando la stessa coppia, lo stesso momento e la stessa dimensione dell’ordine. Il volume storico da solo non dice quanta liquidità è disponibile adesso."
         },
         {
           "type": "figure",
@@ -62,15 +62,50 @@
         },
         {
           "type": "paragraph",
-          "text": "La liquidità è locale: se un paio di BTC/USD si muove su una piattaforma, questo non significa che BTC/BRL ha una profondità comparabile in un'altra. La moneta in cui si intende concludere la transazione è parte del problema. Vendere BTC per un token che accompagna il dollaro e poi scambiare questo token per reali sono due transazioni, ciascuna soggetta a spread, profondità, tasse e tempi. La conversione aggiuntiva può peggiorare il risultato anche quando la prima ordine sembra barata. Se il destino è un conto in reale, confrontare il valore netto che arriva in esso, non solo il costo della prima transazione."
+          "text": "La liquidità dipende dalla coppia e dalla sede di negoziazione. Un BTC/USD liquido su una piattaforma non implica una profondità analoga per BTC/BRL su un’altra. È importante la moneta in cui si desidera incassare. Ad esempio, per un conto brasiliano, vendere Bitcoin contro un token legato al dollaro e convertirlo in real richiede due operazioni. Ognuna comporta spread, profondità, commissioni e tempi. La conversione aggiuntiva può ridurre il ricavo netto anche quando la prima operazione sembra conveniente."
         },
         {
           "type": "paragraph",
-          "text": "Invece di confrontare il volume giornaliero, osservare quattro registrazioni allo stesso tempo: migliore acquisto, migliore vendita, quantità accumulata fino al prezzo che accetti e la differenza tra il prezzo medio stimato e la riferimento. Ripetere in orari e giorni diversi per scoprire se la uscita normale dipende da un periodo specifico. Fai questo senza confondere gli ordini visualizzati con un impegno fermato: le negoziate di altri partecipanti e le cancellazioni possono cambiare il libro prima che il tuo ordine arriva."
+          "text": "Oltre al volume giornaliero, osserva contemporaneamente quattro elementi: miglior prezzo denaro, miglior prezzo lettera, quantità cumulata fino al prezzo che accetti e differenza fra prezzo medio stimato e riferimento. Ripeti l’osservazione in giorni e orari diversi. Non confondere gli ordini visualizzati con un impegno irrevocabile: negoziazioni e cancellazioni possono modificare il book prima dell’arrivo del tuo ordine."
         },
         {
           "type": "paragraph",
-          "text": "Immagina il miglior acquisto a $ 59.950 e il miglior vendita a $ 60.050. Lo spread è di $ 100, circa il 0,17% del punto medio di $ 60.000. Un acquisto immediato di $ 0.1 BTC costa $ 6.005; vendere la stessa quantità subito dopo renderebbe $ 5.995, presuppone offerte intacte e profondità sufficiente. La differenza di $ 10 appare anche senza variazione del punto medio, senza slippage oltre le migliori offerte e prima delle tasse."
+          "text": "Immagina un book BTC/USD con miglior prezzo denaro a 59.950 USD e miglior prezzo lettera a 60.050 USD. Lo spread è di 100 USD, circa lo 0,17% del punto medio di 60.000 USD. L’acquisto immediato di 0,1 BTC costa 6.005 USD; rivendere la stessa quantità subito dopo frutterebbe 5.995 USD, se le offerte restassero invariate e sufficienti. La differenza di 10 USD emerge anche senza variazioni del punto medio, slippage aggiuntivo o commissioni."
+        },
+        {
+          "type": "table",
+          "caption": "Vendita ipotetica di 0,20 BTC: ricavo in euro",
+          "headers": [
+            "Esecuzione",
+            "Quantità",
+            "Ricavo lordo"
+          ],
+          "rows": [
+            [
+              "0,10 BTC a 55.000 EUR/BTC",
+              "0,10 BTC",
+              "5.500 EUR"
+            ],
+            [
+              "0,10 BTC a 54.500 EUR/BTC",
+              "0,10 BTC",
+              "5.450 EUR"
+            ],
+            [
+              "Prezzo medio: 54.750 EUR/BTC",
+              "0,20 BTC",
+              "10.950 EUR"
+            ],
+            [
+              "Riferimento: 0,20 BTC a 55.000 EUR/BTC",
+              "0,20 BTC",
+              "11.000 EUR"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "La differenza di 50 EUR corrisponde a circa lo 0,45% del ricavo di riferimento. Il prezzo medio di esecuzione dipende da tutti i livelli del book effettivamente utilizzati, non soltanto dal migliore prezzo iniziale. Le eventuali commissioni vanno aggiunte; se gli ordini cambiano prima dell’esecuzione, il ricavo può risultare diverso."
         },
         {
           "type": "heading",
@@ -80,7 +115,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Un ordine al mercato cerca esecuzione contro le offerte disponibili. Un ordine di vendita limitato definisce un prezzo minimo, ma può eseguire in parte o non eseguire. Slippage è la differenza tra il prezzo di riferimento e il prezzo ottenuto. Some separatamente le tasse della piattaforma e, se è necessario tirare fuori o convertire il risultato, considerare il costo e il termine di questa fase."
+          "text": "Un ordine a mercato cerca l’esecuzione contro le offerte disponibili. Un ordine limite di vendita determina un prezzo minimo, ma può essere eseguito solo in parte o per nulla. Lo slippage è la differenza fra il prezzo di riferimento e quello effettivamente ottenuto. Aggiungi separatamente le commissioni della piattaforma e, se è necessario prelevare o convertire il ricavo, considera costi e tempi di queste operazioni."
         },
         {
           "type": "scene",
@@ -128,42 +163,42 @@
         },
         {
           "type": "paragraph",
-          "text": "Nella sceneggiatura sopra, $ 300 è il costo aggiuntivo rispetto alla vendita completa al miglior prezzo visualizzato. Se la piattaforma si addebita un tasso ipotetico del 0,20% sui $ 59.700 effettivamente negoziati, più $ 119.40 usciranno dal totale. Il valore netto scende a $ 59.580,60, la differenza di $ 419,40 rispetto alla riferimento iniziale. In pratica, la tabella delle tariffe, la forma di rimborso e le bande di volume variano. Confronta il costo totale in una sola moneta prima di valutare se un'alternativa è davvero più economica."
+          "text": "Nello scenario illustrato, la vendita a mercato produce 300 USD in meno rispetto all’esecuzione integrale al miglior prezzo mostrato. Con una commissione ipotetica dello 0,20% sui 59.700 USD effettivamente negoziati, si sottraggono altri 119,40 USD. Il ricavo netto diventa 59.580,60 USD, ossia 419,40 USD in meno rispetto alla referenza iniziale. Nella realtà, modalità di addebito, commissioni e fasce di volume variano. Confronta i costi complessivi nella stessa moneta."
         },
         {
           "type": "table",
-          "caption": "Che cosa ogni tipo di ordine controlla",
+          "caption": "Che cosa controllano i diversi tipi di ordine",
           "headers": [
             "Tipo di ordine",
-            "Cosa puoi definire",
-            "Cosa rimane incerto"
+            "Che cosa si può definire",
+            "Incertezza residua"
           ],
           "rows": [
             [
-              "Il mercato",
-              "Quantità o valore da negoziare, secondo la piattaforma",
-              "Prezzo medio se il libro cambia o se la migliore offerta è piccola"
+              "Ordine a mercato",
+              "Quantità o importo, secondo la piattaforma",
+              "Prezzo medio se il book cambia o ha poca profondità"
             ],
             [
-              "limitato",
-              "Prezzo massimo di acquisto o prezzo minimo di vendita",
-              "Se, quando e in che quantità l'ordine sarà eseguito"
+              "Ordine limite",
+              "Prezzo massimo di acquisto o minimo di vendita",
+              "Se, quando e per quale quantità verrà eseguito"
             ],
             [
-              "Stop al mercato",
-              "Prezzo di tiro, quando disponibile",
-              "Prezzo di esecuzione dopo il tiro"
+              "Ordine stop a mercato",
+              "Soglia di attivazione, se disponibile",
+              "Prezzo effettivo dopo l’attivazione"
             ],
             [
-              "Stop limitato",
-              "Disparo e prezzo limite, quando disponibile",
-              "Esecuzione dopo il tiro se il prezzo supera il limite"
+              "Ordine stop limite",
+              "Soglia di attivazione e prezzo limite, se disponibili",
+              "Esecuzione dopo l’attivazione se il prezzo supera il limite"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "Il prezzo di partenza non è il prezzo di partenza. Se un ordine di stop al mercato di vendita viene lanciato a $ 58.000 e il miglior acquirente disponibile è a $ 57.400, l'esecuzione può iniziare in questa offerta o in un'altra disponibile. Un stop limitato può impedire una vendita al di sotto del limite, ma lasciare l'investitore con la posizione durante una caduta. Vale la pena confermare quale prezzo attiva il mercato, che cosa succede se la negoziazione è interrotta e se l'ordine vale durante tutta la sessione disponibile sulla piattaforma."
+          "text": "Il prezzo di attivazione dello stop non è un prezzo garantito di esecuzione. Se un ordine stop a mercato di vendita si attiva a 58.000 USD e la migliore offerta in acquisto è a 57.400 USD, l’esecuzione può iniziare a quel livello o a livelli successivi. Uno stop limite può impedire di vendere sotto il limite, ma lasciare l’investitore esposto se il ribasso prosegue. Controlla quale prezzo determina l’attivazione, cosa succede durante le sospensioni e quanto dura la validità dell’ordine."
         },
         {
           "type": "paragraph",
@@ -177,7 +212,7 @@
         },
         {
           "type": "paragraph",
-          "text": "In custodia terzi, il fornitore controlla le chiavi: valuta le regole di rimborso, segregazione di attività e cosa succede in caso di interruzione o insolvenza. In custodia autodeterminata, l'investitore controlla le chiavi e assume la responsabilità per la recupero e la sicurezza. Nessuna delle opzioni elimina il rischio. Un modo per testare il processo è quello di trasferire una piccola somma, confermare la rete e l'indirizzo e confermare se il movimento è stato completato. Non rivelare mai la chiave privata o la frase di recupero."
+          "text": "Con la custodia presso terzi, il fornitore controlla le chiavi: valuta le regole di prelievo, la segregazione dei beni e le conseguenze di interruzioni o insolvenza. In autocustodia, invece, l’investitore controlla direttamente le chiavi e si assume la responsabilità del recupero e della sicurezza. Nessuna delle due opzioni elimina il rischio. Un piccolo trasferimento di prova permette di verificare rete, indirizzo e avvenuta ricezione. Non divulgare mai la chiave privata o la frase di recupero."
         },
         {
           "type": "figure",
@@ -209,7 +244,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Un portafoglio ipotetico vale 100.000 BRL, di cui 5.000 BRL in Bitcoin. Un calo del 40% su questa posizione sottrae 2.000 BRL, pari al 2% del portafoglio, purché il resto non cambi. Se anche i rimanenti 95.000 BRL perdono il 10%, la perdita complessiva sale a 11.500 BRL. Considera shock combinati: le correlazioni cambiano e il cambio incide sui rendimenti espressi in real. L’esempio non è una previsione né una raccomandazione."
+          "text": "Un portafoglio brasiliano ipotetico vale 100.000 BRL, di cui 5.000 BRL in Bitcoin. Un calo del 40% su questa posizione sottrae 2.000 BRL, pari al 2% del portafoglio, purché il resto non cambi. Se anche i rimanenti 95.000 BRL perdono il 10%, la perdita complessiva sale a 11.500 BRL. Considera shock combinati: le correlazioni cambiano e il cambio incide sui rendimenti espressi in real. L’esempio non è una previsione né una raccomandazione."
         },
         {
           "type": "paragraph",
@@ -221,7 +256,37 @@
         },
         {
           "type": "paragraph",
-          "text": "Invece di scegliere una dimensione per la promessa di ritorno, cominciare con la perdita che il patrimonio può assorbire. In questo esercizio, se il limite di perdita attribuibile alla posizione è il 2% della portata e lo shock considerato è −40%, dividere il 2% per 40% dà un peso iniziale del 5%, con l'ipotesi che il resto rimanga stabile. Questo risultato non è un limite di perdita garantito: tariffe, prezzi peggiori, problemi di accesso e perdite maggiori possono cambiare il risultato. Il conto serve per valutare l'esposizione, per non scegliere un percentuale per gli altri."
+          "text": "Anziché scegliere una dimensione della posizione sulla base di un rendimento sperato, parti dalla perdita che il patrimonio può assorbire nello scenario considerato. Se la perdita attribuibile alla posizione non deve superare il 2% del portafoglio nel modello e il ribasso ipotizzato è del 40%, dividendo 2% per 40% si ottiene un peso iniziale del 5%, con il resto invariato. Non è una garanzia: commissioni, peggiori esecuzioni, problemi di accesso e ribassi maggiori possono modificare l’esito. Il calcolo serve a valutare il rischio individuale."
+        },
+        {
+          "type": "table",
+          "caption": "Stress test ipotetico su un portafoglio da 40.000 EUR",
+          "headers": [
+            "Quota Bitcoin",
+            "Ribasso del 35%",
+            "Perdita totale"
+          ],
+          "rows": [
+            [
+              "2.000 EUR (5%)",
+              "−700 EUR",
+              "−1,75%"
+            ],
+            [
+              "4.000 EUR (10%)",
+              "−1.400 EUR",
+              "−3,50%"
+            ],
+            [
+              "8.000 EUR (20%)",
+              "−2.800 EUR",
+              "−7,00%"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In tutti e tre i casi il resto del portafoglio rimane invariato. L’impatto percentuale deriva dal peso iniziale moltiplicato per il ribasso del 35%. In uno scenario di stress simultaneo altre attività possono perdere valore, amplificando il risultato. Gli importi sono puramente illustrativi, non pesi di investimento raccomandati."
         },
         {
           "type": "heading",
@@ -350,7 +415,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Nella crescita, la produzione e la domanda crescono. nella rallentamento, l'economia può ancora crescere, ma a ritmo inferiore. nella contraczione, il livello di attività cade nel taglio osservato. nella recupero, l'attività torna a progredire da un punto basso, senza necessariamente recuperare il livello precedente. Ad esempio, passare da 100 a 103 e poi a 104 è rallentare, non rallentare."
+          "text": "Durante l’espansione crescono produzione e domanda. Nella fase di rallentamento l’economia può continuare a crescere, ma a un ritmo inferiore. Nella contrazione il livello di attività cala nel periodo osservato. Nella ripresa l’attività torna ad avanzare da un punto basso, senza necessariamente recuperare il livello precedente. Passare da 100 a 103 e poi a 104 indica perciò una crescita più lenta, non una contrazione."
         },
         {
           "type": "paragraph",
@@ -388,33 +453,33 @@
         },
         {
           "type": "table",
-          "caption": "Tre segnali da confrontare lungo diverse pubblicazioni",
+          "caption": "Tre segnali da confrontare nelle successive pubblicazioni",
           "headers": [
-            "Il segnale",
-            "Dove osservare",
-            "Attenzione alla interpretazione"
+            "Segnale",
+            "Dove osservarlo",
+            "Cautela nell’interpretazione"
           ],
           "rows": [
             [
               "Attività",
               "PIL reale, produzione e occupazione",
-              "Confronta periodi equivalenti; una divulgazione può essere riveduta."
+              "Confrontare periodi omogenei; una stima può essere rivista."
             ],
             [
               "Inflazione",
-              "IPCA e i suoi componenti",
-              "Una diminuzione dell’inflazione non significa che i prezzi siano diminuiti."
+              "IPCA e componenti (esempio brasiliano)",
+              "Un’inflazione più bassa non significa che i prezzi siano diminuiti."
             ],
             [
-              "credito",
-              "Tariffe al ricevitore, concessioni e inadempienza",
-              "Il tasso di base non è il tasso finale del prestito."
+              "Credito",
+              "Tassi praticati, nuovi finanziamenti e insolvenze",
+              "Il tasso ufficiale non coincide con il tasso effettivo del prestito."
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "L'IBGE raccoglie indicatori brasiliani; la Banca centrale descrive come i tassi di interesse, il credito, il cambio e le aspettative trasmettono la politica monetaria. l'OCDE pubblica un indicatore precedente che cerca di segnalare punti di svolta rispetto alla tendenza; non informa la dimensione del prossimo movimento."
+          "text": "L’IBGE raccoglie gli indicatori economici brasiliani. La banca centrale brasiliana descrive come tassi, credito, cambio e aspettative trasmettono la politica monetaria. L’OCSE pubblica un indicatore anticipatore che cerca di segnalare punti di svolta rispetto alla tendenza di lungo periodo; non indica l’entità esatta del prossimo movimento."
         },
         {
           "type": "heading",
@@ -428,7 +493,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Un esempio semplificato: se un indicatore adeguato era 100 un anno fa, 104 nel trimestre precedente e ora 103, la stessa divulgazione mostra un aumento del 3% in dodici mesi e una diminuzione di circa l'1% rispetto al trimestre precedente. I numeri non si contrastano; la finestra di confronto è diversa. Se la serie è nominale, parte della variazione può ancora venire dai prezzi, e non da maggiore produzione o maggiore potenza di acquisto."
+          "text": "Un esempio ipotetico: un indicatore destagionalizzato era a 100 un anno fa, 104 nel trimestre precedente e oggi è a 103. La stessa pubblicazione mostra una crescita del 3% rispetto allo stesso trimestre dell’anno passato e un calo di circa l’1% rispetto al trimestre precedente. I dati non si contraddicono, perché cambiano gli intervalli di confronto. Se la serie è nominale, parte della variazione può dipendere dai prezzi, non da una maggiore produzione o dal potere d’acquisto."
         },
         {
           "type": "paragraph",
@@ -464,7 +529,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Immaginate una famiglia con 6.000 BRL di reddito mensile, 4.500 BRL in spese essenziali, comprese le parti, e 9.000 BRL in riserva disponibile. Se il reddito scende del 30% e le spese aumentano 300 BRL, il reddito passa a 4.200 BRL di fronte a 4.800 BRL di conti. Il deficit di 600 BRL al mese è diverso da perdere l'intero reddito: senza nessun ingresso, gli stessi conti consumeranno 4.800 BRL al mese."
+          "text": "Considera il seguente esempio brasiliano: una famiglia dispone di 6.000 BRL di reddito mensile, 4.500 BRL di spese essenziali incluse le rate e 9.000 BRL di riserva disponibile. Se il reddito scende del 30% e le spese aumentano di 300 BRL, si hanno 4.200 BRL di entrate e 4.800 BRL di uscite. Il disavanzo di 600 BRL al mese è diverso dalla perdita dell’intero reddito: senza entrate le stesse spese consumerebbero 4.800 BRL ogni mese."
         },
         {
           "type": "scene",
@@ -535,6 +600,36 @@
           "text": "Scrivere spese essenziali e parti, poi simulare una perdita parziale e una perdita totale di reddito. Confronta i due deficit con la riserva che può salvare nel termine necessario."
         },
         {
+          "type": "table",
+          "caption": "Stress test di liquidità ipotetico con riserva di 9.600 EUR",
+          "headers": [
+            "Saldo mensile",
+            "Uso della riserva al mese",
+            "Durata"
+          ],
+          "rows": [
+            [
+              "+300 EUR",
+              "0 EUR",
+              "Nessun consumo teorico"
+            ],
+            [
+              "−800 EUR",
+              "800 EUR",
+              "12 mesi"
+            ],
+            [
+              "−1.200 EUR",
+              "1.200 EUR",
+              "8 mesi"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Il calcolo ipotizza un fabbisogno mensile costante, nessun rendimento della riserva e nessun nuovo versamento. In presenza di un saldo positivo non occorre finanziare le spese ordinarie con la riserva. Una spesa inattesa o un’altra riduzione del reddito possono accorciare la durata; per questo conviene ripetere il test su più periodi."
+        },
+        {
           "type": "heading",
           "id": "divida-e-liquidez",
           "level": 2,
@@ -542,7 +637,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Un'offerta non deve essere valutata solo dal saldo visualizzato nell'applicazione. tempo di riscatto, tempo di liquidazione, possibili perdite di prezzo e disponibilità in giorni non utili influenzano quanto arriva al conto, e quando. Separa queste informazioni dal valore del patrimonio: un patrimonio può sostenere una parte importante del patrimonio netto e tuttavia non pagare i conti con spese domani."
+          "text": "Una riserva non va valutata soltanto dal saldo mostrato nell’app. I termini di rimborso, i tempi di regolamento, le possibili perdite di prezzo e la disponibilità durante i giorni non lavorativi determinano quanto denaro arriverà sul conto e quando. Distingui queste caratteristiche dal valore patrimoniale: un immobile può rappresentare una parte importante del patrimonio netto senza poter pagare una fattura in scadenza domani."
         },
         {
           "type": "paragraph",
@@ -560,15 +655,50 @@
         },
         {
           "type": "paragraph",
-          "text": "Un'azienda può mantenere le vendite nonostante il rallentamento e ancora perdere margine. Immagina un'azienda con vendite mensili di 100.000 BRL, costi variabili di 60.000 BRL e costi operativi fissati di 30.000 BRL. 10.000 BRL rimane prima di interessi e tasse. Se le vendite cadono il 10% e i costi variabili rimangono il 60% del reddito, il risultato scende a 6.000 BRL: una riduzione del 40%, perché i costi fissati non hanno accompagnato le vendite."
+          "text": "Un’impresa può subire pressioni sui margini anche con vendite relativamente stabili durante un rallentamento. Immagina un’impresa brasiliana ipotetica con ricavi mensili di 100.000 BRL, costi variabili di 60.000 BRL e costi operativi fissi di 30.000 BRL. Restano 10.000 BRL prima di interessi e imposte. Se i ricavi scendono del 10% e i costi variabili restano pari al 60% dei ricavi, il risultato scende a 6.000 BRL, ossia del 40%, perché i costi fissi non si riducono in proporzione."
         },
         {
           "type": "paragraph",
-          "text": "Il flusso di cassa può raccontare una storia ancora diversa. Lo stoccaggio acquistato prima della caduta delle vendite prende denaro; i clienti che pagano in seguito prolungano il termine di ricevimento. Così, un'attività può registrare profitti contabili e affrontare la mancanza di cassa. Per sapere se la pressione è passeggeri o strutturale, osservare gli stock, i termini con i clienti e fornitori, il debito a breve termine e la capacità di riprendere i costi senza perdere il volume."
+          "text": "Il flusso di cassa può raccontare una storia diversa dal profitto contabile. Le scorte acquistate prima del calo delle vendite assorbono liquidità; i ritardi nei pagamenti dei clienti rinviano gli incassi. Un’impresa può quindi registrare un utile e trovarsi comunque senza denaro sufficiente. Per valutare se la pressione sia temporanea o strutturale, esamina scorte, termini di pagamento con clienti e fornitori, debito a breve e capacità di ridurre i costi senza perdere volumi."
         },
         {
           "type": "paragraph",
           "text": "La sensibilità dipende dalla struttura aziendale. I redditi recenti non garantiscono protezione; i clienti possono annullare o rinnovare negoziati. I prezzi riassunti per indice possono proteggere il reddito nominale, ma non necessariamente la margina se i salari, l'energia o le spese finanziarie aumentano più velocemente. Due aziende dello stesso settore possono reagire in modo opposto perché hanno contratti, debiti e mercati diversi."
+        },
+        {
+          "type": "table",
+          "caption": "Stress test ipotetico del margine di un’impresa, in EUR mensili",
+          "headers": [
+            "Voce",
+            "Situazione iniziale",
+            "Ricavi −15%"
+          ],
+          "rows": [
+            [
+              "Ricavi",
+              "80.000 EUR",
+              "68.000 EUR"
+            ],
+            [
+              "Costi variabili (50%)",
+              "40.000 EUR",
+              "34.000 EUR"
+            ],
+            [
+              "Costi fissi",
+              "30.000 EUR",
+              "30.000 EUR"
+            ],
+            [
+              "Risultato ante interessi e imposte",
+              "10.000 EUR",
+              "4.000 EUR"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Con ricavi inferiori del 15%, il risultato si riduce di 6.000 EUR, ossia del 60%. I costi fissi non variano e quelli variabili corrispondono sempre a metà dei ricavi. Il modello illustra la leva operativa e non rappresenta dati di una società reale né una previsione per l’economia."
         },
         {
           "type": "heading",
@@ -685,11 +815,11 @@
         },
         {
           "type": "paragraph",
-          "text": "La banca centrale degli Stati Uniti, la Federal Reserve, definisce una banda per il tasso di base a breve termine. I prezzi di mercato incorporano aspettative per i prossimi mesi e anni. Se il taglio annunciato era già nei prezzi, il dollaro può reagire più al comunicato e alla futura traccia dei tassi di interesse che al taglio in sé. Inoltre, il tasso americano è solo un lato della confronto: importa cosa succede con i tassi attesi in un altro paese."
+          "text": "La banca centrale statunitense, la Federal Reserve, stabilisce un intervallo obiettivo per il tasso a breve termine. I prezzi di mercato incorporano aspettative per mesi e anni successivi. Se il taglio annunciato era già scontato, il dollaro può reagire al comunicato e al percorso atteso dei tassi più che al taglio stesso. Il tasso statunitense rappresenta inoltre solo un lato del confronto: conta anche l’evoluzione dei tassi attesi nell’altro Paese."
         },
         {
           "type": "paragraph",
-          "text": "La durata misura la sensibilità approfondita di un titolo a un cambiamento nel reddito di mercato. Un titolo con una durata modificata di 6 può perdere circa il 6% se il reddito rilevante aumenta un punto percentuale prima di considerare altri cambiamenti. L'esempio è un approccio: non è una perdita prevista né vale per la stessa variazione del tasso di base."
+          "text": "La duration misura in modo approssimato la sensibilità del prezzo di un’obbligazione alle variazioni del rendimento di mercato. Un titolo con duration modificata pari a 6 può perdere circa il 6% se il rendimento rilevante aumenta di un punto percentuale, prima di considerare altri fattori. È un’approssimazione, non una perdita attesa né una conseguenza automatica della stessa variazione del tasso ufficiale."
         },
         {
           "type": "paragraph",
@@ -697,11 +827,41 @@
         },
         {
           "type": "paragraph",
-          "text": "Confronta anche i termini. Il reddito di un titolo di due anni è spesso più sensibile alla revisione del percorso della politica monetaria in un breve periodo. Un titolo di dieci anni include, tra gli altri fattori, le aspettative di inflazione e retribuzione aggiuntiva per assumere il rischio di termine. Il reddito di due e dieci anni può andare in direzioni diverse. Una spiegazione che utilizza solo il tasso di base perde esattamente le informazioni su dove la curva è cambiata."
+          "text": "Confronta anche le scadenze. Il rendimento di un titolo a due anni è spesso più sensibile alle revisioni del percorso atteso della politica monetaria a breve termine. Il rendimento decennale incorpora, fra gli altri fattori, aspettative d’inflazione e un premio per il rischio di durata. Rendimenti a due e dieci anni possono muoversi in direzioni differenti. Considerare soltanto il tasso ufficiale nasconde il tratto della curva in cui sono cambiate le aspettative."
         },
         {
           "type": "paragraph",
-          "text": "Vale anche la pena separare i tassi nominali e reali. L'approccio più semplice al tasso reale è quello di rimuovere l'inflazione prevista dal tasso nominale per lo stesso periodo. Un tasso nominale del 4% con l'inflazione prevista del 2% suggerisce circa il 2% dell'interesse reale; se l'inflazione prevista aumenta al 3% senza cambiare il tasso nominale, l'approccio cade al 1%."
+          "text": "Distingui i tassi nominali e quelli reali attesi. Una semplice approssimazione del tasso reale consiste nel sottrarre al tasso nominale l’inflazione attesa per lo stesso periodo. Con tasso nominale del 4% e inflazione attesa del 2%, il tasso reale approssimativo è il 2%; se l’inflazione attesa sale al 3% a tasso nominale invariato, scende intorno all’1%. Questo può modificare l’attrattività relativa delle attività finanziarie."
+        },
+        {
+          "type": "table",
+          "caption": "Sensibilità ipotetica ai tassi di tre obbligazioni da 10.000 EUR ciascuna",
+          "headers": [
+            "Duration modificata",
+            "Rendimenti +0,5 punti percentuali",
+            "Valore stimato"
+          ],
+          "rows": [
+            [
+              "2",
+              "−100 EUR",
+              "9.900 EUR"
+            ],
+            [
+              "6",
+              "−300 EUR",
+              "9.700 EUR"
+            ],
+            [
+              "10",
+              "−500 EUR",
+              "9.500 EUR"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "L’approssimazione usa la duration modificata moltiplicata per la variazione negativa del rendimento, pari a −0,005. A parità di valore iniziale, durate finanziarie diverse producono sensibilità diverse. Non sono inclusi convessità, cedole, rischio di credito, cambiamenti non paralleli della curva o costi."
         },
         {
           "type": "heading",
@@ -731,7 +891,7 @@
         },
         {
           "type": "paragraph",
-          "text": "L'unità di quote cambia l'interpretazione. Se il coppia USD/BRL passa da 5,00 a 5,50, un dollaro acquista il 10% più reale. Il reale, misurato in dollaro, passa da 0,20 USD a circa 0,1818 USD, cadere di circa 9,09%. I percentuali non sono simmetrici perché il denominatore cambia. Al confronto dei grafici, prima definisci se stai misurando il valore del dollaro in valuta locale o il valore della valuta locale in dollari."
+          "text": "La convenzione di quotazione modifica l’interpretazione. Nell’esempio didattico brasiliano, se USD/BRL passa da 5,00 a 5,50, un dollaro compra il 10% di real in più. Il real espresso in dollari passa invece da 0,20 USD a circa 0,1818 USD, con una flessione del 9,09% circa. Le variazioni non sono simmetriche, perché differiscono base di partenza e moneta di misura."
         },
         {
           "type": "paragraph",
@@ -823,27 +983,27 @@
         },
         {
           "type": "table",
-          "caption": "Le possibilità per indagare, non le regole di previsione",
+          "caption": "Ipotesi da indagare, non regole di previsione",
           "headers": [
-            "Opposizione",
-            "Le piste da osservare",
-            "Cosa controllare prima di completare"
+            "Ipotesi",
+            "Segnali da osservare",
+            "Verifiche prima della conclusione"
           ],
           "rows": [
             [
-              "La sorpresa dei tassi negli Stati Uniti",
-              "I redditi a breve termine stanno aumentando e il dollaro si rafforza dopo l'annuncio.",
-              "Il movimento supera quello previsto e appare in diversi paari?"
+              "Sorpresa sui tassi USA",
+              "Rendimenti a breve e dollaro salgono dopo l’annuncio.",
+              "La decisione differisce dalle attese? Il movimento riguarda più coppie valutarie?"
             ],
             [
-              "Lo stress sul credito",
-              "La differenza di reddito tra debito privato e titoli pubblici equivalenti è maggiore.",
-              "Ci sono segni di domanda in contanti e difficoltà di finanziamento?"
+              "Tensione sul credito",
+              "Aumenta lo spread dei debiti privati rispetto a titoli di Stato comparabili.",
+              "Ci sono indizi di domanda di liquidità o difficoltà di finanziamento?"
             ],
             [
-              "Fattore specifico di un paese",
-              "La valuta locale perde valore mentre la scatola larga cambia poco.",
-              "Il movimento coincide con l'evento locale? altre monete paragonabili hanno fatto lo stesso?"
+              "Fattore specifico di un Paese",
+              "La valuta locale si deprezza mentre l’indice ampio del dollaro varia poco.",
+              "Il movimento coincide con un evento locale? Valute comparabili hanno reagito allo stesso modo?"
             ]
           ]
         },
@@ -870,6 +1030,36 @@
           "text": "La protezione ha anche termini e costi, e può essere parziale. coprire il 50% di una spesa stimata riduce l'impatto di cambio sulla quota coperta nelle condizioni del contratto. non elimina il rischio della parte rimanente né garantisce che il valore coperto rimarrà adeguato se la spesa diventa maggiore, inferiore o ritardata. Per analizzare un prodotto, leggi il documento che spiega l'obiettivo della protezione, la frequenza delle ajustamenti e quali monete sono coperte. Il risultato può essere diverso da una posizione senza protezione anche quando l'attività di origine è uguale."
         },
         {
+          "type": "table",
+          "caption": "Scenario ipotetico: investimento in dollari misurato in euro",
+          "headers": [
+            "Scenario",
+            "Conversione finale",
+            "Valore finale"
+          ],
+          "rows": [
+            [
+              "9.000 EUR iniziali a 0,90 EUR per USD",
+              "10.000 USD",
+              "9.000 EUR"
+            ],
+            [
+              "Attivo in USD +5%, dollaro più debole",
+              "10.500 USD × 0,85 EUR per USD",
+              "8.925 EUR"
+            ],
+            [
+              "Attivo in USD +5%, dollaro più forte",
+              "10.500 USD × 0,95 EUR per USD",
+              "9.975 EUR"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Lo stesso rialzo del 5% in dollari comporta nel primo scenario finale una perdita in euro di circa lo 0,83%, nel secondo un guadagno del 10,83%. I cambi utilizzati sono ipotesi didattiche, non quotazioni correnti; il calcolo non include commissioni, imposte o coperture valutarie."
+        },
+        {
           "type": "heading",
           "id": "despesas-e-horizontes",
           "level": 2,
@@ -877,7 +1067,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Una famiglia con reddito in reali e mensile universitario in dollari deve guardare al cambio con una domanda diversa da chi investi per decenni. Per la famiglia, il valore in dollari e il reddito sono noti; il punto da misurare è quanto in reali cassa può essere necessario se il cambio varia. Per chi ha una posizione a lungo termine, oltre al cambio, importano le prestazioni degli atti, i costi e l'orizzonte reale di utilizzo. Trattare le due esigenze come una sola scommessa sulla direzione del dollaro rende difficile la pianificazione."
+          "text": "Una famiglia brasiliana con reddito in real e rette universitarie in dollari ha esigenze diverse da chi investe per decenni. Per la famiglia il valore dell’obbligo in dollari è noto; occorre misurare quanta liquidità in real sarà necessaria a seconda del cambio. Per chi investe a lungo termine contano anche il rendimento degli attivi, i costi e l’orizzonte effettivo di utilizzo. Trattare entrambe le esigenze come un’unica scommessa sulla direzione del dollaro rende più difficile la pianificazione."
         },
         {
           "type": "paragraph",
@@ -1005,7 +1195,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Un ETF è un fondo i cui quote vengono negoziati in borsa. Molti seguono i dati, ma l'indice può coprire diversi paesi o concentrarsi in un unico settore. Un ETF ampio può formare il nucleo della portafoglio; un'azione individuale o un ETF tematico può aggiungere un'esposizione specifica, a condizione che abbia un limite di peso."
+          "text": "Un ETF è un fondo le cui quote sono negoziate in borsa. Molti ETF replicano un indice, che può coprire più Paesi oppure concentrarsi in un solo settore. Un ETF diversificato può costituire il nucleo del portafoglio; un’azione individuale o un ETF tematico possono aggiungere un’esposizione specifica entro un limite di peso prestabilito."
         },
         {
           "type": "persona",
@@ -1023,27 +1213,27 @@
         },
         {
           "type": "table",
-          "caption": "Cosa ogni posizione deve risolvere",
+          "caption": "Il compito di ogni componente del portafoglio",
           "headers": [
-            "Cappella",
+            "Componente",
             "Funzione",
-            "Il rischio di vigilanza"
+            "Rischio da monitorare"
           ],
           "rows": [
             [
               "Liquidità per impegni",
               "Pagare spese previste senza vendere attività volatili",
-              "Differenza tra termine e valuta di spesa"
+              "Differenze tra scadenza e valuta della spesa"
             ],
             [
-              "Il nucleo azionario globale",
-              "Distribuire l'esposizione alle aziende e ai mercati",
-              "Concentrazione dell'indice in pochi paesi o gruppi"
+              "Nucleo azionario globale",
+              "Distribuire l’esposizione tra imprese e mercati",
+              "Concentrazione dell’indice in pochi Paesi o gruppi quotati"
             ],
             [
               "Posizioni satellitari",
-              "Aumentare l'esposizione intenzionale a una tesi",
-              "Sopraffazione, perdita specifica e costi di manutenzione"
+              "Aumentare deliberatamente l’esposizione a una tesi",
+              "Sovrapposizioni, rischio specifico e costi ricorrenti"
             ]
           ]
         },
@@ -1055,7 +1245,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Se l'ETF globale occupa l'80% del portafoglio e l'Alfa vale il 5% del portafoglio, Alfa rappresenta già il 4% del portafoglio. Se il resto del 20% sono azioni di Alfa stessa, l'esposizione totale è del 24%."
+          "text": "Somma l’esposizione alla stessa impresa tramite tutti i fondi e le azioni dirette. Se un ETF globale costituisce l’80% del portafoglio e l’impresa ipotetica Alfa pesa il 5% nell’ETF, Alfa rappresenta già il 4% del portafoglio complessivo. Se il restante 20% è composto da azioni di Alfa, l’esposizione totale arriva al 24%. Un secondo ticker ha aumentato la concentrazione sul medesimo emittente."
         },
         {
           "type": "scene",
@@ -1104,7 +1294,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Applicare lo stesso pensiero al settore, al paese e al gruppo economico. In un altro esempio ipotetici, 60 BRL mila sono in un ETF con il 25% in tecnologia e 40 BRL mila in un fondo settoriale integralmente tecnologico. Sono 15 BRL mila di tecnologia all'interno del primo veicolo e 40 BRL mila all'interno del secondo, o 55% del portafoglio. Separare i prodotti per broker non cambia questo conto. Verificare anche la data del file di posizioni: misurare oggi con la composizione di mesi fa può nascondere cambiamenti di indice e peso."
+          "text": "Applica lo stesso ragionamento a settori, Paesi e gruppi economici. In un esempio brasiliano ipotetico, 60.000 BRL sono investiti in un ETF con il 25% di tecnologia e 40.000 BRL in un fondo interamente tecnologico. L’esposizione tecnologica è quindi di 15.000 BRL nel primo strumento e 40.000 BRL nel secondo, pari al 55% del portafoglio. Separare gli strumenti fra intermediari non modifica il calcolo. Verifica la data delle posizioni: una composizione non aggiornata può nascondere modifiche di indice e pesi."
         },
         {
           "type": "paragraph",
@@ -1133,6 +1323,36 @@
           "text": "Una classe con protezione di cambio può ridurre una parte dell'esposizione che la politica propone di coprire, ma non protegge contro la caduta delle azioni. Scopri quale valuta cerca di proteggere, se la protezione è completa o parziale, con quale frequenza viene adattata e quanto costa. Se l'obiettivo è quello di pagare un futuro spese in un'altra valuta, confrontare l'esposizione con questa obbligazione, non solo con il saldo convertito in reale nell'applicazione."
         },
         {
+          "type": "table",
+          "caption": "Test di cambio ipotetico: stesso ETF, diversi cambi in euro",
+          "headers": [
+            "Valore in USD",
+            "Cambio (EUR per 1 USD)",
+            "Valore in EUR"
+          ],
+          "rows": [
+            [
+              "10.000 USD",
+              "0,90",
+              "9.000 EUR"
+            ],
+            [
+              "11.000 USD dopo +10%",
+              "0,84",
+              "9.240 EUR"
+            ],
+            [
+              "11.000 USD dopo +10%",
+              "0,96",
+              "10.560 EUR"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "L’ETF cresce del 10% in dollari in entrambi i casi finali. In euro, la crescita stimata è rispettivamente del 2,67% e del 17,33%. I valori non includono costi o imposte e usano cambi ipotetici. La moneta di negoziazione non basta da sola a descrivere il rischio valutario degli investimenti sottostanti."
+        },
+        {
           "type": "heading",
           "id": "custos-e-execucao",
           "level": 2,
@@ -1150,11 +1370,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Confronta i costi che si verificano in momenti diversi. Il tasso di fondo incide ripetutamente e riduce il valore della quota nel tempo. Il spread è la distanza tra il miglior prezzo di acquisto e il miglior prezzo di vendita disponibile nell'esecuzione. In un libro ipotetico con acquisto a 99,90 BRL e vendita a 100,10 BRL, il spread è 0,20 BRL, o 0,20% sul punto medio di 100 BRL. Comprare al prezzo di vendita e vendere immediatamente al prezzo di acquisto, con le stesse offerte e quantità sufficienti, sarebbe costato 0,20 BRL per quota prima di altri costi. Un ordine maggiore può trovare prezzi diversi."
+          "text": "Confronta i costi che si manifestano in momenti differenti. Le commissioni ricorrenti del fondo riducono nel tempo il valore della quota. Lo spread è la distanza tra il miglior prezzo denaro e il miglior prezzo lettera disponibile per l’esecuzione. In un book brasiliano ipotetico con denaro a 99,90 BRL e lettera a 100,10 BRL, lo spread è pari a 0,20 BRL, cioè allo 0,20% del punto medio di 100 BRL. Comprare alla lettera e rivendere immediatamente al denaro, con quantità sufficienti e offerte invariate, costerebbe 0,20 BRL per quota prima di altri costi. Un ordine più grande può incontrare prezzi differenti."
         },
         {
           "type": "paragraph",
-          "text": "La differenza di ritorno rispetto all'indice deve essere misurata nello stesso periodo, nella stessa valuta e con lo stesso trattamento dei dividendi. Se l'indice di ritorno totale ha consegnato il 10,0% e la quota, sulla stessa base, ha consegnato il 9,6%, la differenza è stata di 0,4 punti percentuali a favore dell'indice. tasse, cassa, campione, tasse sui redditi e le operazioni del fondo possono contribuire. L'errore di follow-up misura quanto la differenza di ritorno oscilla nel tempo. Un fondo può sistematicamente cadere sotto l'indice per i suoi costi e ancora monitorare il suo comportamento con regolarità."
+          "text": "La differenza di rendimento rispetto all’indice va misurata nello stesso periodo, nella stessa valuta e con il medesimo trattamento dei dividendi. Se l’indice total return ha reso il 10,0% e la quota sulla stessa base il 9,6%, la differenza è di 0,4 punti percentuali a favore dell’indice. Commissioni, liquidità detenuta, replica a campione, ritenute e operazioni del fondo possono contribuire. Il tracking error misura quanto oscilla questa differenza nel tempo. Un fondo può restare sistematicamente al di sotto dell’indice per effetto dei costi, pur replicandone l’andamento con regolarità."
         },
         {
           "type": "heading",
@@ -1164,7 +1384,7 @@
         },
         {
           "type": "paragraph",
-          "text": "L'investitore al dettaglio tradisce di solito quote già esistenti sulla borsa. La creazione o il riscatto di grandi lotti in transazioni con il fondo segue le proprie regole. Quando questi meccanismi funzionano e la differenza di prezzo compensa i costi, i partecipanti al mercato possono negoziare quote e i beni della cassa, aiutando a approcciare il prezzo di mercato al valore dei beni. L'aggiunta non è automatica né garantita: la cassa può essere costosa di negoziare, chiusa in un'altra cassa o con prezzi poco recenti."
+          "text": "L’investitore al dettaglio negozia normalmente in borsa quote già esistenti. La creazione e il rimborso di lotti di grandi dimensioni direttamente con il fondo seguono regole specifiche. Quando questi meccanismi funzionano e lo scarto di prezzo copre i costi, i partecipanti possono negoziare quote e attività del paniere, avvicinando prezzo di borsa e valore patrimoniale netto. Il riallineamento non è automatico né garantito: il paniere può essere costoso da negoziare, quotato su una borsa chiusa o valutato a prezzi non aggiornati."
         },
         {
           "type": "paragraph",
@@ -1200,7 +1420,37 @@
         },
         {
           "type": "paragraph",
-          "text": "Immaginate un obiettivo del 70% per il nucleo e del 30% per i satelliti, con una revisione quando il nucleo uscirà dalla gamma del 65% al 75%. Se raggiunge il 77%, la regola segna una revisione. In alcuni casi, indirizzare nuovi contributi ai satelliti riduce la deviazione senza vendere; se questo non è sufficiente, confrontate i costi, le tasse e il rischio di lasciare il portafoglio fuori dalla gamma."
+          "text": "Immagina un obiettivo del 70% per il nucleo e del 30% per i satelliti, con una revisione se il nucleo esce dall’intervallo fra il 65% e il 75%. Se raggiunge il 77%, si attiva il controllo previsto. Destinare i nuovi versamenti ai satelliti può ridurre lo scostamento senza vendere. Se non basta, confronta costi, imposte e rischi associati al permanere fuori dall’intervallo."
+        },
+        {
+          "type": "table",
+          "caption": "Ribilanciamento ipotetico con nuovi versamenti in EUR",
+          "headers": [
+            "Variante",
+            "Nucleo / satelliti",
+            "Peso del nucleo"
+          ],
+          "rows": [
+            [
+              "Partenza: 25.000 EUR",
+              "19.000 / 6.000 EUR",
+              "76,0%"
+            ],
+            [
+              "2.000 EUR soltanto nei satelliti",
+              "19.000 / 8.000 EUR",
+              "70,37%"
+            ],
+            [
+              "2.500 EUR soltanto nei satelliti",
+              "19.000 / 8.500 EUR",
+              "69,09%"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A prezzi invariati, entrambi i versamenti riducono il peso del nucleo senza vendere posizioni esistenti. Stabilire se sia sufficiente rientrare, ad esempio, in un intervallo tra il 68% e il 72% dipende dalle regole prestabilite, dalle scadenze e dalla capacità di assorbire le oscillazioni. Nessun peso è suggerito come adatto a tutti."
         },
         {
           "type": "persona",
@@ -1216,7 +1466,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Modella più di un shock e registri le premesse. Supponiamo che il 60% del portafoglio sia in un ETF di azioni globali, il 20% in azioni individuali e il 20% in cassa, tutti i pesi misurati all'inizio dello scenario. Se il ETF cade il 15% e le azioni individuali cadono il 30%, entrambi in reali mentre la cassa resta stabile, il portafoglio perde il 15%: 9 punti percentuali dell’ETF e 6 delle azioni. Se questi rendimenti sono già stati convertiti in reali, applicare nuovamente una caduta del dollaro raddoppierebbe l'effetto di cambio."
+          "text": "Modella più di uno shock e registra le ipotesi. Un portafoglio brasiliano ipotetico contiene inizialmente il 60% in un ETF di azioni globali, il 20% in azioni individuali e il 20% in liquidità. Se l’ETF perde il 15% e le azioni il 30% in real, con liquidità stabile, il portafoglio perde il 15%: 9 punti percentuali dall’ETF e 6 dalle azioni. Se questi rendimenti sono già espressi in real, applicare ancora una variazione del cambio significherebbe contarla due volte."
         },
         {
           "type": "paragraph",
@@ -1308,7 +1558,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Forex negozia prezzi relativi: in USD/BRL, la quotazione indica quanti reali acquistano un dollaro. Il cambio risponde ai tassi d'interesse, flussi di capitale e fattori locali. Pertanto, un indice che misura il dollaro contro una scatola può salire mentre USD/BRL cade. Per convertire un costo in dollaro, utilizzare la coppia di valuta in cui il costo sarà pagato."
+          "text": "Il Forex scambia prezzi relativi. Nella coppia USD/BRL la quotazione indica quanti real brasiliani servono per acquistare un dollaro. Il cambio risponde ai tassi attesi, ai flussi di capitale e ai fattori locali. Un indice ampio del dollaro può salire mentre USD/BRL scende. Per convertire una spesa in dollari, considera la coppia valutaria nella moneta effettivamente utilizzata per il pagamento."
         },
         {
           "type": "paragraph",
@@ -1336,7 +1586,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Il mercato reale non è il tasso di base americano meno l'ultima inflazione rivelata. Un approccio osservabile è il reddito reale di un titolo del Tesoro americano protetto dall'inflazione, come i TIPS. Per una comparazione più informativa, scegliere un tasso di spesa, per esempio dieci anni, e sempre seguire lo stesso. Confronto del tasso di oggi con il reddito reale a lungo termine miscelare orizzonti e può nascondere quale aspettativa di fatto è cambiato."
+          "text": "Il rendimento reale osservabile sul mercato non è il tasso ufficiale statunitense meno l’ultima inflazione pubblicata. Un possibile riferimento è il rendimento reale dei titoli del Tesoro USA indicizzati all’inflazione, i TIPS. Per un confronto coerente, scegli una scadenza, per esempio dieci anni, e mantienila nel tempo. Confrontare il tasso a breve odierno con un rendimento reale a lungo termine mescola orizzonti e può nascondere quali aspettative siano davvero cambiate."
         },
         {
           "type": "paragraph",
@@ -1374,36 +1624,36 @@
         },
         {
           "type": "paragraph",
-          "text": "Esempio ipotetici: una carica compatibile con la raffineria ha un prezzo di Brent più 4 dollari per barile e un frattempo di $ 3. con Brent a $ 80, il costo illustrativo consegnato è $ 87, prima delle tasse. Dopo una restrizione logistica, Brent cade a $ 78, ma il premio passa a $ 7 e il frattempo a $ 6. il costo aumenta a $ 91."
+          "text": "Esempio ipotetico: una fornitura di greggio adatta a una raffineria costa il Brent più 4 USD al barile di premio e 3 USD di nolo. Con Brent a 80 USD, il costo consegnato è 87 USD prima delle imposte. Dopo una restrizione logistica, il Brent scende a 78 USD, ma il premio sale a 7 USD e il nolo a 6 USD. Il costo consegnato raggiunge 91 USD."
         },
         {
           "type": "table",
-          "caption": "Esempio fictito: come il costo consegnato può salire con il Brent in calo",
+          "caption": "Esempio ipotetico: costo consegnato in aumento anche se il Brent scende",
           "headers": [
-            "Componente per barile",
-            "Prima di",
-            "Poi"
+            "Componente al barile",
+            "Prima",
+            "Dopo"
           ],
           "rows": [
             [
-              "Referenza internazionale",
-              "80 dollari",
-              "Il 78"
+              "Riferimento internazionale",
+              "80 USD",
+              "78 USD"
             ],
             [
-              "Premio della carica",
-              "4 dollari",
-              "7 dollari"
+              "Premio sulla fornitura",
+              "4 USD",
+              "7 USD"
             ],
             [
-              "Frete",
-              "3 dollari",
-              "6 dollari"
+              "Nolo",
+              "3 USD",
+              "6 USD"
             ],
             [
-              "Totale consegnato, senza tasse",
-              "€ 87 €",
-              "Il dollaro 91"
+              "Totale consegnato, imposte escluse",
+              "87 USD",
+              "91 USD"
             ]
           ]
         },
@@ -1419,11 +1669,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Ogni perdita di petrolio ha un prezzo proprio. La curva è in contante quando i contratti più lontani analizzati costano più di quelli successivi, e in backwardation quando accade il contrario. La forma può cambiare per scadenze: i primi perdite possono indicare la mancanza immediata e i più lunghi, la speranza di normalizzazione. Costi di finanziamento e di stoccaggio e il vantaggio di avere il petrolio disponibile oggi influenzano questa relazione."
+          "text": "Ogni contratto future sul petrolio ha un proprio prezzo. Si parla di contango quando i contratti più lontani analizzati costano più di quelli ravvicinati, e di backwardation nel caso opposto. La forma della curva può variare lungo le scadenze: i contratti vicini possono indicare tensione immediata e quelli lontani aspettative di normalizzazione. Costi di finanziamento, stoccaggio e utilità della disponibilità immediata influiscono sulla relazione."
         },
         {
           "type": "paragraph",
-          "text": "Supponiamo che il prossimo contratto passino da 80 a 88 e quello di sei mesi, da 80 a 82. La differenza tra i due passano da zero a 6 dollari al barile, compatibile con la maggiore urgenza di consegna. Questo non è sufficiente per concludere che ci sarà mancanza di petrolio nel mondo. Cerca conferma nelle scorte e nei flussi della regione e verifica il calendario: un movimento vicino al ritorno può essere legato alla consegna e all'intervento del contratto più negoziato."
+          "text": "Ipotizza che il contratto più vicino passi da 80 a 88 USD per barile e il contratto a sei mesi da 80 a 82 USD. La differenza sale da zero a 6 USD per barile, coerentemente con una maggiore urgenza di consegna. Non basta a dimostrare una carenza mondiale: cerca conferma nelle scorte e nei flussi regionali e controlla il calendario. Movimenti vicini alla scadenza possono dipendere anche dalle consegne e dal passaggio al contratto più negoziato."
         },
         {
           "type": "paragraph",
@@ -1503,7 +1753,37 @@
         },
         {
           "type": "paragraph",
-          "text": "Moltinare il prezzo internazionale per la quotazione USD/BRL: 80 USD × 5,00 BRL = 400 BRL; 90 USD × 5,50 BRL = 495 BRL. Il risultato è il valore del barile convertito, non il prezzo del litro in posizione. Derivati, rifornimento, stock, spedizione, tasse e politica commerciale influenzano quanto e quando lo shock raggiunge il consumatore."
+          "text": "Nell’esempio brasiliano, moltiplica il prezzo internazionale per il cambio USD/BRL: 80 USD × 5,00 BRL per USD = 400 BRL; 90 USD × 5,50 BRL per USD = 495 BRL. Il risultato è il costo teorico del barile convertito, non il prezzo al litro alla pompa. Derivati, raffinazione, scorte, trasporto, imposte e politiche commerciali influenzano quanto e quando la variazione si trasmette ai consumatori."
+        },
+        {
+          "type": "table",
+          "caption": "Costo ipotetico al barile per un acquirente nell’area euro",
+          "headers": [
+            "Brent (USD/barile)",
+            "EUR per USD",
+            "Valore in EUR"
+          ],
+          "rows": [
+            [
+              "80 USD",
+              "0,90",
+              "72,00 EUR"
+            ],
+            [
+              "80 USD",
+              "0,99",
+              "79,20 EUR"
+            ],
+            [
+              "88 USD",
+              "0,99",
+              "87,12 EUR"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "La seconda riga isola un apprezzamento ipotetico del dollaro del 10%. Nella terza cresce del 10% anche il riferimento internazionale del petrolio: rispetto a 72 EUR il costo in euro aumenta del 21%, prima di noli, raffinazione, imposte e coperture. Non è una stima del prezzo al distributore."
         },
         {
           "type": "heading",
@@ -1517,7 +1797,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Immaginate che un fondo chiude la posizione nel contratto vicino a $ 80 e passa a caricare il mese successivo, cotato a $ 83. Non c'è una perdita immediata di $ 3 solo per lo scambio: il nuovo contratto inizia con un prezzo diverso e l'esposizione può essere adeguata secondo le regole del fondo. Se poi il contratto di $ 83 cade a $ 80 a quanto il ritorno si avvicina, la caduta di quel contratto è di circa 3,61%, anche con l'ipotesi di prezzo a vista stabile nel periodo. Questo conto è didatico e non prevede il ritorno di un fondo reale."
+          "text": "Immagina che un fondo chiuda una posizione nel contratto vicino a 80 USD e apra quella del mese successivo, quotata a 83 USD. Il passaggio non comporta automaticamente una perdita immediata di 3 USD: il nuovo contratto parte da un prezzo diverso e l’esposizione può essere adeguata secondo le regole del fondo. Se poi il prezzo del contratto scende da 83 a 80 USD avvicinandosi alla scadenza, il ribasso è di circa il 3,61%, anche nell’ipotesi di prezzo spot stabile nel periodo. È un calcolo didattico, non una previsione di rendimento di un fondo reale."
         },
         {
           "type": "paragraph",
@@ -1539,27 +1819,27 @@
         },
         {
           "type": "table",
-          "caption": "Le possibilità di confrontare le probabilità, non le previsioni",
+          "caption": "Indizi per confrontare ipotesi, non previsioni",
           "headers": [
-            "Opposizione",
-            "Cosa conferirsi prima",
-            "Cosa risponderebbe alla lettura"
+            "Ipotesi",
+            "Prima verifica",
+            "Indizi contrari"
           ],
           "rows": [
             [
-              "La mancanza immediata di petrolio",
-              "Venti prossimi, stock e percorsi di consegna",
-              "I prezzi in arrivo aumentano senza segni di tensione fisica; rivedere regione, orari e dati"
+              "Carenza immediata di petrolio",
+              "Future a breve, scorte e rotte di consegna",
+              "Contratti ravvicinati in rialzo senza tensione fisica evidente; controllare area e date."
             ],
             [
-              "Una domanda globale più forte",
-              "Consumo, attività industriale e trasporti",
-              "Alta concentrazione in un corridoio o in una qualità di olio"
+              "Domanda globale più forte",
+              "Consumi, produzione industriale e trasporto",
+              "Rincaro limitato a un solo corridoio o tipo di greggio."
             ],
             [
-              "Cambiamento del costo dell'opportunità dell'oro",
-              "Giuramento reale, dollaro e reazione del metallo nella stessa finestra",
-              "L'oro risiste all'alto dell'interesse reale; indagare su altri acquirenti e flussi"
+              "Variazione del costo opportunità dell’oro",
+              "Tassi reali, dollaro e oro nello stesso intervallo",
+              "L’oro tiene nonostante il rialzo dei tassi reali; indagare altri acquirenti e flussi."
             ]
           ]
         },

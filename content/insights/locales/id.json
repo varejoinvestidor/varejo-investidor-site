@@ -19,15 +19,15 @@
       "status": "published",
       "title": "Bitcoin, likuiditas, dan risiko: apa yang perlu diperhatikan?",
       "subtitle": "Cara mengukur biaya keluar, dampak pada portofolio, dan risiko penyimpanan aset",
-      "description": "Memahami buku penawaran Bitcoin, bandingkan pesanan dan deposit, dan lihat bagaimana penurunan dapat mempengaruhi dompet Anda.",
+      "description": "Memahami buku pesanan Bitcoin, membandingkan jenis pesanan dan kustodian, serta menghitung dampak penurunan terhadap portofolio.",
       "category": "crypto",
       "author": "Varejo Investidor Research",
       "personaLead": "lobo",
       "datePublished": "2026-03-04",
       "dateModified": "2026-12-08",
       "image": "/markets/card-art/cripto/08.webp",
-      "imageAlt": "Serigala antara sebuah dompet dan graf harga, mewakili penjaga dan volatilitas",
-      "imageCaption": "Kutipan menunjukkan berapa banyak aset yang ada di layar; kebolehan dan kekayaan menentukan apakah Anda dapat berdagang dan menggerakkan aset tersebut.",
+      "imageAlt": "Lobo di antara dompet digital dan grafik harga yang menggambarkan kustodi dan volatilitas.",
+      "imageCaption": "Kuotasi menunjukkan harga acuan; likuiditas dan struktur penyimpanan menentukan bagaimana aset dapat diperdagangkan dan dipindahkan.",
       "tags": [
         "Bitcoin",
         "cryptocurrency yang",
@@ -48,21 +48,21 @@
           "type": "heading",
           "id": "liquidez-24-7",
           "level": 2,
-          "text": "Pasar terbuka tidak berarti likviditas konstan"
+          "text": "1. Pasar yang buka tidak berarti likuiditas selalu tersedia"
         },
         {
           "type": "paragraph",
-          "text": "Buku penawaran mengumpulkan niat membeli dan menjual pada pasangan dan platform tertentu. Perbedaan antara pembelian terbaik dan penjualan terbaik adalah spread. Kedalaman adalah jumlah yang tersedia di setiap jalur harga. Dua buku dapat memiliki spread yang sama, tetapi membawa pesanan yang sangat berbeda sebelum harga rata-rata memburuk. Bandingkan platform menggunakan pasangan yang sama, waktu dan ukuran pesanan. Volume sejarah, sendiri, tidak mengatakan berapa banyak yang tersedia sekarang."
+          "text": "Buku pesanan menyatukan niat membeli dan menjual pada pasangan dan platform tertentu. Selisih antara harga beli tertinggi dan harga jual terendah disebut spread. Kedalaman adalah kuantitas yang tersedia pada setiap tingkatan harga. Dua buku dapat memiliki spread yang sama, tetapi menyediakan kuantitas sangat berbeda di balik harga terbaik. Karena itu, spread kecil tidak menjamin harga eksekusi yang sama untuk pesanan besar."
         },
         {
           "type": "figure",
           "src": "/markets/card-art/cripto/09.webp",
-          "alt": "Harpia di samping lapisan blok, mewakili tingkat penawaran",
-          "caption": "Baca buku dengan lapisan: jumlah pada harga terbaik, jumlah pada tingkat berikutnya, dan harga rata-rata untuk seluruh urutan."
+          "alt": "Harpia di samping lapisan blok yang menunjukkan tingkatan harga dalam buku pesanan.",
+          "caption": "Baca setiap lapisan buku pesanan: kuantitas pada harga terbaik, tingkat berikutnya, serta harga rata-rata seluruh transaksi."
         },
         {
           "type": "paragraph",
-          "text": "Liquidity adalah lokal: jika sepasang BTC/USD bergerak di platform, ini tidak berarti bahwa BTC/BRL memiliki kedalaman yang dapat dibandingkan di platform lain. mata uang di mana Anda berencana untuk menyelesaikan transaksi adalah bagian dari masalah. menjual BTC untuk token yang menyertai dolar dan kemudian menukar token ini untuk real adalah dua perdagangan, masing-masing di bawah spread, kedalaman, biaya dan waktu. Konversi tambahan dapat memburuk hasilnya bahkan ketika perintah pertama terlihat murah. Jika tujuan adalah akun real, bandingkan nilai bersih yang masuk ke dalamnya, bukan hanya biaya perdagangan pertama."
+          "text": "Likuiditas bersifat lokal: kedalaman BTC/USD di satu platform tidak menjamin kedalaman sebanding pada pasangan BTC/IDR di platform lain. Mata uang penyelesaian adalah bagian dari perhitungan. Menjual BTC menjadi token yang mengikuti dolar, kemudian menukarnya menjadi rupiah, berarti menjalankan dua transaksi dengan spread, kedalaman, biaya dan waktu berbeda. Bandingkan rupiah bersih yang masuk ke rekening tujuan, bukan hanya biaya transaksi awal."
         },
         {
           "type": "paragraph",
@@ -73,10 +73,40 @@
           "text": "Bayangkan harga beli tertinggi US$ 59.950 dan harga jual terendah US$ 60.050. Spread-nya US$ 100, sekitar 0,17% dari harga tengah US$ 60.000. Dengan pesanan yang tidak berubah dan kedalaman yang cukup, membeli 0,1 BTC segera membutuhkan US$ 6.005 dan menjualnya kembali menghasilkan US$ 5.995. Selisih US$ 10 tetap muncul tanpa perubahan harga tengah, tanpa selisih eksekusi di luar harga terbaik, dan sebelum komisi. Biaya ini belum tentu tercantum sebagai tagihan terpisah."
         },
         {
+          "type": "table",
+          "caption": "Ilustrasi biaya eksekusi penjualan Bitcoin (hipotetis)",
+          "headers": [
+            "Kuantitas dan harga",
+            "Nilai transaksi",
+            "Selisih dari acuan"
+          ],
+          "rows": [
+            [
+              "0,20 BTC × Rp 900.000.000",
+              "Rp 180.000.000",
+              "Rp 0"
+            ],
+            [
+              "0,10 BTC × Rp 895.000.000",
+              "Rp 89.500.000",
+              "Rp 500.000"
+            ],
+            [
+              "Total 0,30 BTC",
+              "Rp 269.500.000",
+              "Rp 500.000"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Acuan awal adalah Rp 270.000.000 untuk 0,30 BTC. Harga jual rata-rata hasil ilustrasi adalah sekitar Rp 898.333.333 per BTC. Selisih Rp 500.000 merupakan sekitar 0,185% dari nilai acuan, belum termasuk biaya transaksi. Bandingkan harga rata-rata untuk kuantitas yang benar-benar ingin dijual, bukan hanya harga teratas."
+        },
+        {
           "type": "heading",
           "id": "execucao",
           "level": 2,
-          "text": "2. dari kuota ke harga yang Anda terima"
+          "text": "2. Dari kuotasi ke harga eksekusi"
         },
         {
           "type": "paragraph",
@@ -132,38 +162,38 @@
         },
         {
           "type": "table",
-          "caption": "Apa yang setiap jenis perintah mengendalikan",
+          "caption": "Hal yang dapat dikendalikan oleh setiap jenis pesanan",
           "headers": [
-            "Jenis Perintah",
-            "Apa yang dapat Anda definisi",
-            "Apa yang tetap tidak pasti"
+            "Jenis pesanan",
+            "Yang dapat ditentukan",
+            "Yang tetap tidak pasti"
           ],
           "rows": [
             [
-              "Pasar yang",
-              "Jumlah atau nilai yang harus diperdagangkan, sesuai dengan platform",
-              "Harga rata-rata jika buku berubah atau jika penawaran terbaik kecil"
+              "Market",
+              "Jumlah atau nilai transaksi sesuai platform",
+              "Harga rata-rata jika buku pesanan berubah atau kedalamannya kecil"
             ],
             [
-              "Terbatas",
-              "Harga pembelian maksimum atau harga jualan minimum",
-              "Jika, kapan dan berapa jumlah perintah akan dilaksanakan"
+              "Limit",
+              "Harga beli maksimum atau harga jual minimum",
+              "Apakah, kapan, dan berapa banyak pesanan terisi"
             ],
             [
-              "Berhenti di pasar",
-              "Harga tembakan, ketika tersedia",
-              "Harga eksekusi setelah tembakan"
+              "Stop market",
+              "Harga pemicu jika tersedia",
+              "Harga eksekusi setelah terpicu"
             ],
             [
-              "Stop Terbatas",
-              "Harga dan batas harga, ketika tersedia",
-              "Pelaksanaan setelah tembakan jika harga melebihi batas"
+              "Stop limit",
+              "Harga pemicu dan harga batas jika tersedia",
+              "Apakah pesanan terisi jika harga melewati batas"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "Jika order stop di pasar jualan ditembak pada $ 58,000 dan pembeli terbaik yang tersedia adalah $ 57,400, eksekusi dapat dimulai dari tawaran ini atau yang lain yang tersedia. Stop terbatas dapat menghalangi penjualan di bawah batas, tetapi meninggalkan investor dengan posisi selama penurunan. Harganya untuk memastikan harga yang mengaktifkan stop, apa yang terjadi jika perdagangan dihentikan dan jika pesanan berlaku selama sesi penuh yang tersedia di platform."
+          "text": "Jika pesanan jual stop market terpicu pada US$ 58.000 dan harga beli terbaik yang tersedia hanya US$ 57.400, eksekusi dapat dimulai dari harga yang tersedia itu atau harga lainnya. Stop limit dapat mencegah penjualan di bawah batas, tetapi mungkin menyisakan posisi ketika harga turun. Harga pemicu tidak menjamin harga eksekusi."
         },
         {
           "type": "paragraph",
@@ -173,25 +203,25 @@
           "type": "heading",
           "id": "custodia",
           "level": 2,
-          "text": "3.Kota: Siapa yang dapat menggerakkan aset?"
+          "text": "3. Kustodian: siapa yang dapat memindahkan aset?"
         },
         {
           "type": "paragraph",
-          "text": "Dalam penjagaan pihak ketiga, penyedia mengendalikan kunci: menilai aturan pengeluaran, segregasi aset dan apa yang terjadi dalam kasus gangguan atau insolvensi. Dalam penjagaan diri, investor mengendalikan kunci dan bertanggung jawab untuk pemulihan dan keamanan. Tidak ada pilihan yang menghilangkan risiko. Salah satu cara untuk menguji proses adalah untuk memindahkan jumlah kecil, mengkonfirmasi jaringan dan alamat dan mengesahkan apakah pergerakan selesai. Tidak pernah mendedahkan kunci pribadi atau frasa pemulihan."
+          "text": "Dalam kustodi pihak ketiga, penyedia mengendalikan kunci. Nilai aturan penarikan, pemisahan aset, serta perlakuan aset jika terjadi gangguan atau insolvensi. Dalam kustodi mandiri, investor mengendalikan kunci dan bertanggung jawab atas pemulihan serta keamanan. Tidak ada pilihan yang menghilangkan risiko operasional."
         },
         {
           "type": "figure",
           "src": "/markets/card-art/cripto/02.webp",
-          "alt": "Perawan menguji dengan lumpuh elos di antara blok",
+          "alt": "Harpia dan sambungan blok yang menggambarkan verifikasi transfer.",
           "caption": "Transfer memiliki tiga titik verifikasi: alamat, jaringan dan konfirmasi penerimaan."
         },
         {
           "type": "paragraph",
-          "text": "Sebuah dompet menyimpan atau mengelola akses ke kunci yang memungkinkan untuk memungkinkan pergerakan; keseimbangan didaftarkan di jaringan. frasa pemulihan dari dompet yang kompatibel dapat mengembalikan akses ke kunci dalam kasus kehilangan perangkat, tetapi juga dapat memungkinkan orang lain untuk mengontrol dana jika terdedah. Investasi dan perangkat adalah hal yang berbeda: membeli peralatan tidak menyelesaikan, sendiri, penyimpanan pemulihan atau kesinambungan dalam kasus kegagalan."
+          "text": "Dompet menyimpan atau mengelola akses ke kunci yang memungkinkan aset dipindahkan; saldo tercatat pada jaringan. Frasa pemulihan dompet yang kompatibel dapat memulihkan akses jika perangkat hilang, tetapi juga memungkinkan pihak lain mengakses aset bila frasa bocor. Jangan memberikan frasa pemulihan kepada pihak lain."
         },
         {
           "type": "paragraph",
-          "text": "Membedakan pemilikan, penahanan dan eksekusi menghindari kekeliruan umum. Seorang broker dapat memfokuskan perdagangan dan mengekalkan aset dengan penjaga lain; sebuah portfolio penahanan diri dapat menyimpan kunci, tetapi tidak menyediakan pasar atau menarik bank. Tanyakan siapa yang beroperasi setiap langkah, siapa yang bertanggung jawab untuk ketidakupayaan dan bagaimana Anda mengidentifikasi bahwa pergerakan telah selesai. Ide bahwa dua layanan yang berbeda diganti harus dibuktikan dengan aliran ini, tidak dibayangkan."
+          "text": "Bedakan kepemilikan, kustodi dan eksekusi. Broker dapat menyediakan transaksi dan menyimpan aset melalui kustodian lain; dompet mandiri dapat menyimpan kunci tetapi tidak otomatis menyediakan pasar atau penarikan ke bank. Tanyakan siapa yang menjalankan setiap fungsi, berapa biayanya, dan berapa lama aset dapat dipindahkan."
         },
         {
           "type": "paragraph",
@@ -205,15 +235,45 @@
           "type": "heading",
           "id": "macro-cripto",
           "level": 2,
-          "text": "Bagaimana sebuah jatuh sampai ke dompet Anda"
+          "text": "4. Bagaimana penurunan harga memengaruhi portofolio"
         },
         {
           "type": "paragraph",
-          "text": "Dalam portofolio hipotetis R$ 100.000, dengan R$ 5.000 di Bitcoin, penurunan 40% pada posisi ini mengurangi nilai sebesar R$ 2.000 atau 2% dari total awal jika aset lain tetap. Jika R$ 95.000 lainnya juga turun 10%, total kerugian menjadi R$ 11.500. Uji skenario gabungan: korelasi bisa berubah dan kurs bisa memengaruhi imbal hasil dalam real Brasil. Ini bukan proyeksi harga atau saran alokasi."
+          "text": "Dalam portofolio hipotetis Rp 300.000.000 dengan Rp 15.000.000 di Bitcoin, penurunan 40% pada posisi tersebut mengurangi nilai sebesar Rp 6.000.000 atau 2% dari total awal jika aset lain tetap. Jika aset lain senilai Rp 285.000.000 juga turun 10%, total kerugian menjadi Rp 34.500.000. Uji skenario gabungan karena korelasi dapat berubah dan kurs memengaruhi imbal hasil rupiah. Ini bukan proyeksi harga atau rekomendasi alokasi."
         },
         {
           "type": "paragraph",
-          "text": "Jika BTC turun dari US$ 60.000 menjadi US$ 54.000, penurunan dalam dolar adalah 10%. Jika pada periode yang sama dolar naik dari R$ 5,00 menjadi R$ 5,50, nilai teoretis 1 BTC justru turun dari R$ 300.000 ke R$ 297.000. Itu penurunan 1% dalam real, tanpa biaya atau selisih antar pasar. Jangan jumlahkan persentasenya; kalikan faktor 0,90 dan 1,10. Pantau portofolio dalam mata uang tujuan dan pengeluaran, lalu catat eksposur kurs secara terpisah."
+          "text": "Jika BTC turun dari US$ 60.000 menjadi US$ 54.000, penurunan dalam dolar adalah 10%. Jika kurs hipotetis USD/IDR naik dari Rp 15.000 menjadi Rp 16.500, nilai teoretis 1 BTC turun dari Rp 900.000.000 menjadi Rp 891.000.000. Itu penurunan 1% dalam rupiah, sebelum biaya dan selisih antar pasar. Jangan jumlahkan persentase; kalikan faktor 0,90 dan 1,10. Pantau portofolio dalam mata uang tujuan pengeluaran dan catat risiko kurs secara terpisah."
+        },
+        {
+          "type": "table",
+          "caption": "Uji kerugian portofolio senilai Rp 200 juta (hipotetis)",
+          "headers": [
+            "Bagian awal",
+            "Perubahan asumsi",
+            "Dampak"
+          ],
+          "rows": [
+            [
+              "Bitcoin Rp 20.000.000",
+              "Turun 40%",
+              "−Rp 8.000.000"
+            ],
+            [
+              "Aset lain Rp 180.000.000",
+              "Turun 5%",
+              "−Rp 9.000.000"
+            ],
+            [
+              "Total Rp 200.000.000",
+              "Skenario gabungan",
+              "−Rp 17.000.000 (−8,5%)"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Dalam skenario ini nilai akhir menjadi Rp 183.000.000. Walaupun porsi Bitcoin hanya 10%, posisi lain juga mengalami tekanan. Contoh tersebut menunjukkan mengapa kerugian gabungan dan kebutuhan likuiditas sebaiknya diperiksa, bukan untuk memperkirakan arah Bitcoin."
         },
         {
           "type": "paragraph",
@@ -221,17 +281,17 @@
         },
         {
           "type": "paragraph",
-          "text": "Daripada memilih ukuran untuk janji pengembalian, dimulai dengan kerugian yang aset dapat menyerap. Dalam perdagangan ini, jika batas kerugian yang dapat diberikan kepada posisi adalah 2% dari portfolio dan kejutan yang dipertimbangkan adalah −40%, membagi 2% dengan 40% memberikan berat awal 5%, dengan hipotesis bahwa sisa tetap stabil. Hasil ini tidak merupakan batas kerugian yang dijamin: tarif, harga yang lebih buruk, masalah akses dan jatuh yang lebih besar dapat mengubah akhir."
+          "text": "Daripada memilih ukuran posisi berdasarkan potensi keuntungan, mulailah dari kerugian yang dapat ditanggung. Jika batas dampak pada portofolio adalah 2% dan skenario penurunan aset adalah 40%, membagi 2% dengan 40% menghasilkan bobot 5%. Ukuran tersebut hanya hasil skenario sederhana tanpa pergerakan aset lain. Periksa juga kebutuhan kas dan risiko eksekusi."
         },
         {
           "type": "heading",
           "id": "formas-de-exposicao",
           "level": 2,
-          "text": "Bandingkan mobil sebelum membandingkan pengembalian"
+          "text": "5. Bandingkan instrumen sebelum membandingkan imbal hasil"
         },
         {
           "type": "paragraph",
-          "text": "Membeli Bitcoin di depan mata, menggunakan produk yang diperdagangkan di bursa yang mengikuti harga dan perdagangan derivatif adalah cara yang berbeda untuk mendapatkan eksposur. kasus pertama memerlukan untuk memutuskan siapa yang mengendalikan kunci dan di mana untuk keluar dengan uang. produk yang disenaraikan dapat memindahkan penjagaan ke struktur profesional, tetapi menambahkan biaya administrasi, aturan perdagangan dan kemungkinan perbedaan antara harga produk dan nilai aset. Keuangan produk juga tergantung pada pasar dan waktu Anda sendiri, bukan hanya perdagangan Bitcoin."
+          "text": "Membeli Bitcoin di pasar spot, menggunakan produk bursa yang mengikuti harganya, dan berdagang derivatif adalah tiga cara mendapatkan eksposur. Spot membutuhkan keputusan tentang penyimpanan kunci dan akses keluar. Produk bursa memiliki struktur kustodian, biaya, dan aturan. Derivatif memiliki margin, ketentuan kontrak serta potensi likuidasi yang berbeda."
         },
         {
           "type": "paragraph",
@@ -245,7 +305,7 @@
           "type": "heading",
           "id": "rotina",
           "level": 2,
-          "text": "Apa yang harus Anda catat sebelum memutuskan"
+          "text": "6. Catatan yang diperlukan sebelum mengambil keputusan"
         },
         {
           "type": "list",
@@ -301,8 +361,8 @@
           "answer": "Spread adalah selisih harga beli terbaik dan harga jual terbaik. Slippage membandingkan harga eksekusi dengan acuan yang dipilih sebelum pesanan. Komisi adalah biaya eksplisit. Catat acuannya agar dampak yang sama tidak dihitung dua kali."
         },
         {
-          "question": "Mengapa BTC/BRL dan BTC/USD bisa berbeda arah?",
-          "answer": "Harga dalam real dipengaruhi harga Bitcoin dalam dolar dan kurs dolar terhadap real. Buku pesanan setiap pasangan juga berbeda. Bandingkan pada saat yang sama, lalu pisahkan efek kurs, selisih antar pasar, dan biaya konversi."
+          "question": "Mengapa BTC/IDR dan BTC/USD bisa berbeda arah?",
+          "answer": "Harga dalam rupiah dipengaruhi harga Bitcoin dalam dolar dan kurs dolar terhadap rupiah. Buku pesanan setiap pasangan juga berbeda. Bandingkan waktu yang sama dan pisahkan kurs, selisih antar pasar, serta biaya konversi."
         },
         {
           "question": "Siapa yang bertanggung jawab atas akses jika saya menyimpan sendiri?",
@@ -317,15 +377,15 @@
       "status": "published",
       "title": "Mengapa investor ritel perlu memahami siklus ekonomi?",
       "subtitle": "Bagaimana aktivitas ekonomi, kredit, dan inflasi memengaruhi anggaran serta portofolio",
-      "description": "Belajarlah untuk membedakan tahap dari siklus ekonomi, menafsirkan aktivitas, inflasi dan kredit, dan menguji resistensi anggaran terhadap kejutan pendapatan.",
+      "description": "Bedakan fase siklus ekonomi, tafsirkan aktivitas, inflasi dan kredit, serta uji kemampuan anggaran menghadapi penurunan pendapatan.",
       "category": "risk",
       "author": "Varejo Investidor Research",
       "personaLead": "formiga",
       "datePublished": "2026-02-26",
       "dateModified": "2026-12-08",
       "image": "/banners/artes/formiga-harpia-v2.webp",
-      "imageAlt": "Formiga mencatat akun Anda di depan pil mata uang",
-      "imageCaption": "Siklus ini datang ke harian dengan biaya, pendapatan dan biaya kredit.",
+      "imageAlt": "Formiga mencatat arus kas di depan tumpukan koin.",
+      "imageCaption": "Siklus ekonomi terasa melalui pendapatan, pengeluaran dan biaya kredit.",
       "tags": [
         "Siklus",
         "Likuiditas",
@@ -346,7 +406,7 @@
           "type": "heading",
           "id": "fases",
           "level": 2,
-          "text": "4 Tahap, Tanpa Jadual Tetap"
+          "text": "1. Empat fase tanpa jadwal tetap"
         },
         {
           "type": "paragraph",
@@ -359,14 +419,14 @@
         {
           "type": "figure",
           "src": "/markets/card-art/acoes/04.webp",
-          "alt": "Bermutu di depan bingkai yang mewakili berbagai kegiatan dan sektor ekonomi",
-          "caption": "Lihatlah apa yang menggerakkan pendapatan setiap sektor: konsumsi, kredit dan permintaan eksternal tidak selalu berkembang bersama."
+          "alt": "Formiga di depan diagram sektor kegiatan ekonomi.",
+          "caption": "Perhatikan sumber pendapatan tiap sektor: konsumsi, kredit dan permintaan eksternal tidak selalu berkembang bersama."
         },
         {
           "type": "heading",
           "id": "ciclos-paralelos",
           "level": 2,
-          "text": "Mengapa siklus kredit dan siklus bursa tidak berjalan bersama"
+          "text": "2. Mengapa siklus kredit dan siklus bursa tidak selalu sejalan"
         },
         {
           "type": "paragraph",
@@ -384,31 +444,31 @@
           "type": "heading",
           "id": "indicadores",
           "level": 2,
-          "text": "Apa yang harus diperhatikan sebelum membentuk sebuah hipotesis"
+          "text": "3. Apa yang perlu diperhatikan sebelum menyusun hipotesis"
         },
         {
           "type": "table",
-          "caption": "Tiga tanda untuk membandingkan selama berbagai pengumuman",
+          "caption": "Tiga indikator untuk membandingkan rilis data",
           "headers": [
-            "Tanda",
-            "Di mana untuk melihat",
-            "Perhatikan interpretasi"
+            "Indikator",
+            "Data yang perlu dilihat",
+            "Perhatian dalam interpretasi"
           ],
           "rows": [
             [
               "Aktivitas",
-              "KDNK nyata, produksi dan pekerjaan",
-              "Bandingkan periode yang setara; pengungkapan dapat diubah."
+              "PDB riil, produksi dan ketenagakerjaan",
+              "Bandingkan periode setara; data dapat direvisi."
             ],
             [
-              "inflasi",
-              "IPCA dan komponen-komponennya",
-              "Penurunan inflasi tidak berarti bahwa harga telah jatuh."
+              "Inflasi",
+              "IPCA Brasil dan komponennya sebagai contoh indikator",
+              "Inflasi yang melambat tidak berarti harga turun."
             ],
             [
-              "kredit",
-              "Biaya kepada penerima, koncession dan ketidakmampuan",
-              "Biaya dasar bukan biaya akhir pinjaman."
+              "Kredit",
+              "Biaya pinjaman, penyaluran kredit dan gagal bayar",
+              "Suku bunga acuan bukan biaya akhir pinjaman."
             ]
           ]
         },
@@ -420,7 +480,7 @@
           "type": "heading",
           "id": "comparacoes-e-revisoes",
           "level": 2,
-          "text": "Baca jendela data sebelum membaca judul"
+          "text": "4. Periksa periode data sebelum membaca berita utama"
         },
         {
           "type": "paragraph",
@@ -442,7 +502,7 @@
           "type": "heading",
           "id": "choques",
           "level": 2,
-          "text": "Separasi kejutan permintaan, kejutan penawaran dan ketegangan keuangan"
+          "text": "5. Bedakan guncangan permintaan, penawaran dan kondisi keuangan"
         },
         {
           "type": "paragraph",
@@ -460,11 +520,11 @@
           "type": "heading",
           "id": "liquidez-comportamento",
           "level": 2,
-          "text": "Tes kotak: kejutan yang mengubah keputusan"
+          "text": "6. Uji arus kas: guncangan yang mengubah keputusan"
         },
         {
           "type": "paragraph",
-          "text": "Bayangkan rumah tangga dengan pendapatan bulanan R$ 6.000, pengeluaran pokok termasuk cicilan R$ 4.500, dan dana cadangan R$ 9.000. Jika pendapatan turun 30% dan pengeluaran naik R$ 300, pendapatannya menjadi R$ 4.200 dan tagihannya R$ 4.800. Defisit R$ 600 per bulan berbeda dari kehilangan seluruh pendapatan: tanpa pemasukan, tagihan yang sama menghabiskan R$ 4.800 per bulan."
+          "text": "Bayangkan rumah tangga dengan pendapatan bulanan Rp 18.000.000, pengeluaran pokok termasuk cicilan Rp 13.500.000, dan cadangan Rp 27.000.000. Jika pendapatan turun 30% dan pengeluaran naik Rp 900.000, pendapatan menjadi Rp 12.600.000 dan tagihan Rp 14.400.000. Defisit Rp 1.800.000 per bulan berbeda dari kehilangan seluruh pemasukan; tanpa pemasukan, tagihan yang sama menghabiskan Rp 14.400.000 per bulan."
         },
         {
           "type": "scene",
@@ -478,33 +538,33 @@
               "items": [
                 {
                   "label": "Pendapatan bulanan",
-                  "value": "R$ 6.000"
+                  "value": "Rp 18.000.000"
                 },
                 {
                   "label": "Pengeluaran bulanan",
-                  "value": "R$ 4.500"
+                  "value": "Rp 13.500.000"
                 },
                 {
                   "label": "Saldo bulanan",
-                  "value": "+R$ 1.500"
+                  "value": "+Rp 4.500.000"
                 }
               ]
             },
             {
               "label": "Pendapatan turun",
-              "description": "Dengan asumsi ini, defisit R$ 600 per bulan akan menghabiskan cadangan R$ 9.000 dalam 15 bulan.",
+              "description": "Dengan asumsi ini, defisit Rp 1.800.000 per bulan akan menghabiskan cadangan Rp 27.000.000 dalam 15 bulan.",
               "items": [
                 {
                   "label": "Pendapatan bulanan",
-                  "value": "R$ 4.200"
+                  "value": "Rp 12.600.000"
                 },
                 {
                   "label": "Pengeluaran bulanan",
-                  "value": "R$ 4.800"
+                  "value": "Rp 14.400.000"
                 },
                 {
                   "label": "Saldo bulanan",
-                  "value": "−R$ 600"
+                  "value": "−Rp 1.800.000"
                 }
               ]
             },
@@ -514,15 +574,15 @@
               "items": [
                 {
                   "label": "Pendapatan bulanan",
-                  "value": "R$ 0"
+                  "value": "Rp 0"
                 },
                 {
                   "label": "Pengeluaran bulanan",
-                  "value": "R$ 4.800"
+                  "value": "Rp 14.400.000"
                 },
                 {
                   "label": "Saldo bulanan",
-                  "value": "−R$ 4.800"
+                  "value": "−Rp 14.400.000"
                 }
               ]
             }
@@ -535,10 +595,40 @@
           "text": "Catat biaya dasar dan parcel, kemudian simulasikan kerugian parsial dan kerugian total pendapatan. Bandingkan dua defisit dengan reserve yang dapat diselamatkan dalam waktu yang diperlukan."
         },
         {
+          "type": "table",
+          "caption": "Ilustrasi anggaran investasi dan cadangan (hipotetis)",
+          "headers": [
+            "Skenario bulanan",
+            "Arus kas bersih",
+            "Cadangan awal Rp 18.000.000"
+          ],
+          "rows": [
+            [
+              "Pendapatan Rp 12.000.000; kebutuhan Rp 9.000.000",
+              "+Rp 3.000.000",
+              "Tidak terpakai"
+            ],
+            [
+              "Pendapatan Rp 8.000.000; kebutuhan Rp 9.000.000",
+              "−Rp 1.000.000",
+              "18 bulan"
+            ],
+            [
+              "Pendapatan Rp 0; kebutuhan Rp 9.000.000",
+              "−Rp 9.000.000",
+              "2 bulan"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Perhitungan mengandaikan pengeluaran dan pendapatan setiap skenario tetap, tanpa biaya mendadak atau imbal hasil. Ketika arus kas berubah menjadi defisit, evaluasi ukuran setoran investasi dan cadangan sebelum menjual portofolio berjangka panjang."
+        },
+        {
           "type": "heading",
           "id": "divida-e-liquidez",
           "level": 2,
-          "text": "Hutang, Tamat dan Reserve: Di mana Kelemahan Terjadi"
+          "text": "7. Utang, jatuh tempo dan cadangan: letak kerentanan"
         },
         {
           "type": "paragraph",
@@ -546,21 +636,56 @@
         },
         {
           "type": "paragraph",
-          "text": "Mapping hutang dengan tanggal tamat dan kadar yang dipersetujui. Dalam kontrak yang ditetapkan, saham yang sudah ditetapkan tidak secara otomatis meningkat ketika tingkat faedah pasar naik, meskipun pembaharuan mungkin lebih mahal. Dalam kontrak yang diindeks atau dengan kadar variabel, efeknya tergantung pada indeks, bentuk penyesuaian dan tanggal yang diatur dalam kontrak. Sebelum menganggarkan efek, ketahui aturan daripada menerapkan perubahan kadar dasar untuk seluruh saham."
+          "text": "Petakan utang berdasarkan jatuh tempo dan bunga yang disepakati. Pada kontrak berbunga tetap, cicilan yang telah ditetapkan tidak otomatis naik ketika suku bunga pasar naik, meskipun pembaruan pinjaman dapat lebih mahal. Pada kontrak berbunga variabel atau terindeks, dampaknya bergantung pada ketentuan penyesuaian dan batas yang berlaku. Periksa arus kas pada waktu penyesuaian maupun pelunasan."
         },
         {
           "type": "paragraph",
-          "text": "Tes kas di atas mengindikasikan biaya konstan setelah kejutan dan reservasi tanpa pendapatan atau kontribusi baru. Dalam praktik, penyesuaian, biaya yang mungkin dan pendapatan yang tidak teratur mengubah jalur. Untuk mengukur perbedaan, gunakan biaya tunggal fiktif R$ 2,400 untuk reservasi R$ 9,000: R$ 6,600 yang bertahan 11 bulan deficit R$ 600, terhadap 15 sebelum pengeluaran. Simulasi kalender bulan-bulan menunjukkan mengapa dua anggaran dengan rata-rata tahunan yang sama dapat memiliki risiko yang berbeda."
+          "text": "Uji arus kas sebelumnya mengasumsikan pengeluaran tetap setelah guncangan dan cadangan tanpa hasil atau setoran baru. Dalam praktik, penyesuaian, biaya tak terduga dan pendapatan tidak teratur mengubah hasil. Jika ada pengeluaran satu kali hipotetis Rp 7.200.000 dari cadangan Rp 27.000.000, sisanya Rp 19.800.000 menutup defisit Rp 1.800.000 selama 11 bulan, bukan 15 bulan. Simulasi bulanan menunjukkan mengapa dua anggaran dengan rata-rata tahunan sama dapat memiliki risiko berbeda."
         },
         {
           "type": "heading",
           "id": "negocios",
           "level": 2,
-          "text": "Baca margin dan kas, bukan hanya pertumbuhan penjualan"
+          "text": "8. Perhatikan margin dan arus kas, bukan hanya pertumbuhan penjualan"
         },
         {
           "type": "paragraph",
-          "text": "Penjualan bisa bertahan saat ekonomi melambat, tetapi margin usaha tetap bisa menyusut. Bayangkan penjualan bulanan R$ 100.000, biaya variabel R$ 60.000, dan biaya operasional tetap R$ 30.000. Laba sebelum bunga dan pajak R$ 10.000. Jika penjualan turun 10% dan biaya variabel tetap 60% dari pendapatan, laba menjadi R$ 6.000 atau turun 40%, karena biaya tetap tidak ikut turun."
+          "text": "Penjualan bisa bertahan saat ekonomi melambat, tetapi margin usaha tetap bisa menyusut. Bayangkan penjualan bulanan Rp 300.000.000, biaya variabel Rp 180.000.000, dan biaya operasional tetap Rp 90.000.000. Laba sebelum bunga dan pajak Rp 30.000.000. Jika penjualan turun 10% dan biaya variabel tetap 60% dari pendapatan, laba menjadi Rp 18.000.000 atau turun 40%, karena biaya tetap tidak ikut turun."
+        },
+        {
+          "type": "table",
+          "caption": "Dampak penjualan terhadap laba operasi (hipotetis)",
+          "headers": [
+            "Komponen per bulan",
+            "Sebelum",
+            "Penjualan turun 20%"
+          ],
+          "rows": [
+            [
+              "Penjualan",
+              "Rp 250.000.000",
+              "Rp 200.000.000"
+            ],
+            [
+              "Biaya variabel (60%)",
+              "Rp 150.000.000",
+              "Rp 120.000.000"
+            ],
+            [
+              "Biaya tetap",
+              "Rp 75.000.000",
+              "Rp 75.000.000"
+            ],
+            [
+              "Laba operasi",
+              "Rp 25.000.000",
+              "Rp 5.000.000"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Penjualan turun 20%, tetapi laba operasi turun 80%. Biaya tetap yang tidak ikut turun memperbesar dampaknya. Hasil ini belum memperhitungkan bunga dan pajak. Periksa juga ketahanan kas dan jadwal pembayaran utang perusahaan."
         },
         {
           "type": "paragraph",
@@ -574,7 +699,7 @@
           "type": "heading",
           "id": "patrimonio-longo-prazo",
           "level": 2,
-          "text": "Dari ekonomi ke dompet"
+          "text": "9. Dari perekonomian ke portofolio"
         },
         {
           "type": "paragraph",
@@ -596,7 +721,7 @@
           "type": "heading",
           "id": "roteiro-de-acompanhamento",
           "level": 2,
-          "text": "Rutin untuk menguji peluang tanpa menanggapi berita"
+          "text": "10. Rutinitas pengujian peluang tanpa bereaksi terhadap setiap berita"
         },
         {
           "type": "paragraph",
@@ -652,15 +777,15 @@
       "featured": true,
       "title": "Apa yang diungkap dolar tentang pasar global?",
       "subtitle": "Peran ekspektasi suku bunga, kredit, dan nilai tukar dalam harga aset",
-      "description": "Memahami bagaimana harapan bunga dan pembiayaan dolar mempengaruhi pertukaran, kredit, dan pengembalian portofolio.",
+      "description": "Pahami dampak ekspektasi suku bunga, kredit dolar dan nilai tukar terhadap portofolio.",
       "category": "monetary-policy",
       "author": "Varejo Investidor Research",
       "personaLead": "harpia",
       "datePublished": "2026-02-10",
       "dateModified": "2026-12-08",
       "image": "/mercados/editorial/forex-v1.webp",
-      "imageAlt": "Ilustrasi Editorial Investor Berbagai tentang Pasar Mata Wang Internasional",
-      "imageCaption": "Pertukaran menghubungkan keputusan moneter dengan kredit, perdagangan, dan dompet.",
+      "imageAlt": "Ilustrasi Varejo Investidor mengenai pasar valuta asing global.",
+      "imageCaption": "Kurs menghubungkan kebijakan moneter dengan kredit, perdagangan dan portofolio.",
       "tags": [
         "Dolar",
         "Kebijakan Moneter",
@@ -681,7 +806,7 @@
           "type": "heading",
           "id": "liquidez-e-juros",
           "level": 2,
-          "text": "Harga hari ini dan apa yang diharapkan pasar"
+          "text": "1. Harga hari ini dan ekspektasi pasar"
         },
         {
           "type": "paragraph",
@@ -701,13 +826,13 @@
         },
         {
           "type": "paragraph",
-          "text": "Juga bernilai untuk memisahkan tingkat faedah nominal dan real. Pendekatan yang paling mudah untuk tingkat faedah nyata adalah untuk menurunkan inflasi yang diharapkan dari tingkat faedah nominal untuk periode yang sama. tingkat faedah nominal 4% dengan inflasi yang diharapkan dari 2% menunjukkan sekitar 2% dari tingkat faedah nyata; jika inflasi yang diharapkan naik ke 3% tanpa perubahan tingkat nominal, pendekatan jatuh ke 1%."
+          "text": "Pisahkan suku bunga nominal dan riil. Pendekatan sederhana untuk memperkirakan suku bunga riil adalah mengurangi suku bunga nominal dengan inflasi yang diperkirakan untuk periode yang sama. Suku bunga nominal 4% dan ekspektasi inflasi 2% memberikan perkiraan riil 2%; jika ekspektasi inflasi naik menjadi 3% sementara suku bunga nominal tidak berubah, perkiraannya turun menjadi 1%."
         },
         {
           "type": "heading",
           "id": "indice-dolar",
           "level": 2,
-          "text": "Indeks yang luas bukan kuota negara Anda"
+          "text": "2. Indeks luas bukan kurs negara Anda"
         },
         {
           "type": "paragraph",
@@ -723,7 +848,7 @@
           "type": "heading",
           "id": "par-e-cesta",
           "level": 2,
-          "text": "Satu-satunya cerita bisa menceritakan cerita yang berbeda."
+          "text": "3. Penguatan yang sama bisa memiliki penyebab berbeda"
         },
         {
           "type": "paragraph",
@@ -731,7 +856,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Unit kuota mengubah interpretasi. Jika pasangan USD/BRL melonjak dari 5,00 ke 5,50, dolar membeli 10% lebih nyata. Real, diukur dalam dolar, melonjak dari US$ 0,20 ke sekitar US$ 0,1818, jatuh sekitar 9,09%. Peratusan tidak simetrik karena denominator berubah. Ketika membandingkan grafik, pertama-tama menentukan apakah Anda mengukur nilai dolar dalam mata uang lokal atau nilai mata uang lokal dalam dolar."
+          "text": "Satuan kuotasi mengubah interpretasi. Jika kurs hipotetis USD/IDR naik dari Rp 15.000 ke Rp 16.500 per dolar, setiap dolar membeli 10% lebih banyak rupiah. Sebaliknya, nilai rupiah yang diukur dalam dolar turun sekitar 9,09%, karena penyebut berubah. Sebelum membandingkan grafik, tentukan apakah yang diukur adalah harga dolar dalam rupiah atau harga rupiah dalam dolar."
         },
         {
           "type": "paragraph",
@@ -741,11 +866,11 @@
           "type": "heading",
           "id": "credito-em-dolar",
           "level": 2,
-          "text": "Biaya hutang berubah bahkan dengan tetap utama"
+          "text": "4. Biaya utang dapat berubah meski pokok tetap"
         },
         {
           "type": "paragraph",
-          "text": "Sebuah perusahaan memperoleh pendapatan dalam mata uang lokal dan berutang US$ 100.000. Jika nilai dolar naik dari 5,00 menjadi 5,50 satuan mata uang lokal, kewajiban naik dari 500.000 menjadi 550.000 satuan, sebelum bunga dan tanpa lindung nilai. Pendapatan dalam dolar dapat mengimbangi sebagian efeknya, tetapi nilai dan waktu penting: pendapatan tahun depan tidak melunasi utang yang jatuh tempo besok."
+          "text": "Perusahaan dengan pendapatan rupiah memiliki utang US$ 100.000. Jika kurs hipotetis USD/IDR naik dari Rp 15.000 menjadi Rp 16.500, nilai kewajiban meningkat dari Rp 1.500.000.000 menjadi Rp 1.650.000.000, sebelum bunga dan lindung nilai. Pendapatan dolar dapat mengimbangi sebagian efeknya, tetapi nilai serta waktu penting: penerimaan tahun depan tidak melunasi utang yang jatuh tempo besok."
         },
         {
           "type": "scene",
@@ -755,7 +880,7 @@
           "states": [
             {
               "label": "Kurs awal",
-              "description": "Pada kurs 5,00, utang setara dengan 500.000 satuan mata uang lokal.",
+              "description": "Pada kurs hipotetis Rp 15.000 per dolar, pokok utang setara Rp 1.500.000.000.",
               "items": [
                 {
                   "label": "Pokok utang",
@@ -763,17 +888,17 @@
                 },
                 {
                   "label": "Kurs",
-                  "value": "5,00 per dolar"
+                  "value": "Rp 15.000 per USD"
                 },
                 {
-                  "label": "Padanan dalam mata uang lokal",
-                  "value": "500.000"
+                  "label": "Padanan dalam rupiah",
+                  "value": "Rp 1.500.000.000"
                 }
               ]
             },
             {
               "label": "Dolar menguat",
-              "description": "Utang dalam dolar tidak berubah. Perusahaan membutuhkan tambahan 50.000 satuan mata uang lokal, sebelum bunga dan lindung nilai.",
+              "description": "Pokok utang dolar tetap. Tambahan kebutuhan rupiah Rp 150.000.000 sebelum bunga dan lindung nilai.",
               "items": [
                 {
                   "label": "Pokok utang",
@@ -781,11 +906,11 @@
                 },
                 {
                   "label": "Kurs",
-                  "value": "5,50 per dolar"
+                  "value": "Rp 16.500 per USD"
                 },
                 {
-                  "label": "Padanan dalam mata uang lokal",
-                  "value": "550.000 (+10%)"
+                  "label": "Padanan dalam rupiah",
+                  "value": "Rp 1.650.000.000 (+10%)"
                 }
               ]
             }
@@ -800,6 +925,36 @@
           "text": "Ada setidaknya tiga harga yang patut dilihat secara terpisah: mata uang yang terlihat, tingkat referensi pembiayaan dan perbedaan faedah yang dibayar oleh penerima terhadap referensi tersebut. Walaupun hutang utama dalam dolar tidak berubah, biaya total dalam mata uang lokal dapat meningkat dengan devaluasi mata uang, tingkat referensi yang tinggi, penurunan dalam pengambilan kredit atau kombinasi dari tiga. Jika hutang sudah memiliki tingkat tetap, referensi baru tidak mengubah kupon yang dipesan, tetapi dapat mengubah biaya refinansi ketika menang."
         },
         {
+          "type": "table",
+          "caption": "Kurs dan kebutuhan menutup kewajiban US$ 1.000 (hipotetis)",
+          "headers": [
+            "Kurs IDR per USD",
+            "Nilai kewajiban",
+            "Selisih dari acuan"
+          ],
+          "rows": [
+            [
+              "Rp 15.000",
+              "Rp 15.000.000",
+              "Rp 0"
+            ],
+            [
+              "Rp 15.750",
+              "Rp 15.750.000",
+              "+Rp 750.000"
+            ],
+            [
+              "Rp 14.250",
+              "Rp 14.250.000",
+              "−Rp 750.000"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Jumlah dolar yang harus dibayar tetap sama. Perubahan kurs 5% terhadap acuan mengubah kebutuhan rupiah sebesar Rp 750.000, sebelum biaya konversi. Tentukan kapan kewajiban jatuh tempo dan berapa saldo yang tersedia; angka kurs dalam tabel bukan kuotasi pasar."
+        },
+        {
           "type": "paragraph",
           "text": "BIS menyertai kredit mata uang asing untuk penerima di luar yurisdiksi yang mengeluarkan melalui indikator likiditas global mereka. langkah ini berbeda dengan likiditas perdagangan, yang berkaitan dengan kemungkinan membeli atau menjual tanpa banyak menggerakkan harga. kredit lebih banyak dalam dolar tidak berarti bahwa setiap pasar memiliki kedalaman intradiary; volume kecil pada waktu tertentu juga tidak menunjukkan kekurangan pembiayaan global. Ini adalah skala dan pertanyaan yang berbeda."
         },
@@ -807,7 +962,7 @@
           "type": "heading",
           "id": "mercado-e-financiamento",
           "level": 2,
-          "text": "Ketika permintaan tunai menjelaskan lebih dari faedah"
+          "text": "5. Permintaan kas dapat lebih berpengaruh daripada suku bunga"
         },
         {
           "type": "paragraph",
@@ -823,27 +978,27 @@
         },
         {
           "type": "table",
-          "caption": "Peluang untuk meneliti, bukan aturan prediksi",
+          "caption": "Hipotesis untuk diuji, bukan aturan prediksi",
           "headers": [
-            "hipotesis",
-            "Pemandangan yang harus diperhatikan",
-            "Apa yang harus diperiksa sebelum selesai"
+            "Hipotesis",
+            "Gejala yang perlu diamati",
+            "Pemeriksaan sebelum menyimpulkan"
           ],
           "rows": [
             [
-              "Kemenangan Kadar di Amerika Serikat",
-              "Pendapatan jangka pendek naik dan dolar meningkat setelah pengumuman.",
-              "Apakah gerakan melebihi yang diharapkan dan muncul dalam beberapa pasangan?"
+              "Kejutan suku bunga AS",
+              "Imbal hasil jangka pendek dan dolar naik setelah pengumuman.",
+              "Apakah pergerakan melampaui ekspektasi dan terlihat pada sejumlah pasangan?"
             ],
             [
-              "Stres dalam Kredit",
-              "Perbedaan pendapatan antara hutang swasta dan sekunder yang setara.",
-              "Apakah ada tanda-tanda permintaan tunai dan kesulitan pembiayaan?"
+              "Tekanan kredit",
+              "Selisih imbal hasil utang swasta dan pemerintah yang sebanding melebar.",
+              "Adakah tanda permintaan kas dan kesulitan pembiayaan?"
             ],
             [
-              "Faktor spesifik dari suatu negara",
-              "Mata uang lokal kehilangan nilai sementara keranjang yang luas sedikit berubah.",
-              "Apakah pergerakan ini sepadan dengan acara lokal? mata uang lain yang serupa melakukan hal yang sama?"
+              "Faktor khusus suatu negara",
+              "Mata uang lokal melemah sementara keranjang dolar luas sedikit berubah.",
+              "Adakah peristiwa lokal? Bagaimana mata uang negara sejenis bergerak?"
             ]
           ]
         },
@@ -851,7 +1006,7 @@
           "type": "heading",
           "id": "implicacoes-patrimonio",
           "level": 2,
-          "text": "Kembali dari aset dan efek mata uang"
+          "text": "6. Imbal hasil aset dan dampak kurs"
         },
         {
           "type": "paragraph",
@@ -866,6 +1021,36 @@
           "text": "Ada eksposur mata uang sejauh mana ekstrak tidak menunjukkan mata uang asing. Tindakan yang diperdagangkan dalam mata uang lokal dapat mewakili perusahaan dengan sebagian besar pendapatan dalam dolar atau dengan hutang eksternal yang relevan. Di sisi lain, membeli kuota yang diperdagangkan dalam mata uang lain tidak menentukan sendiri mata uang mana yang mengatur hasil dana. Apa yang penting adalah set aset dan pasif, mata uang aliran dan keberadaan perlindungan. Membedakan mata uang perdagangan, mata uang referensi dan risiko ekonomi menghindari menghitung eksposur yang sama dua kali."
         },
         {
+          "type": "table",
+          "caption": "Imbal hasil aset dolar dalam rupiah (hipotetis)",
+          "headers": [
+            "Modal awal Rp 20.000.000",
+            "Faktor aset × kurs",
+            "Nilai akhir bruto"
+          ],
+          "rows": [
+            [
+              "Aset naik 10%; dolar naik 5%",
+              "1,10 × 1,05",
+              "Rp 23.100.000"
+            ],
+            [
+              "Aset naik 10%; dolar turun 5%",
+              "1,10 × 0,95",
+              "Rp 20.900.000"
+            ],
+            [
+              "Aset turun 10%; dolar naik 5%",
+              "0,90 × 1,05",
+              "Rp 18.900.000"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Ketiga hasil masing-masing setara +15,5%, +4,5%, dan −5,5% dalam rupiah sebelum biaya dan pajak. Kurs dapat memperbesar atau mengurangi dampak aset dolar. Imbal hasil lokal dihitung dengan mengalikan faktor, bukan menjumlahkan persentase."
+        },
+        {
           "type": "paragraph",
           "text": "Perlindungan juga memiliki waktu dan biaya, dan dapat menjadi parsial. Menutupi 50% dari biaya yang dianggarkan mengurangi dampak pertukaran pada saham yang ditutupi dalam kondisi kontrak. Tidak menghapus risiko dari pihak yang tersisa dan tidak menjamin bahwa nilai yang ditutupi akan tetap sesuai jika biaya menjadi lebih besar, lebih kecil atau tertunda. Untuk menganalisis produk, baca dokumen yang menjelaskan tujuan perlindungan, frekuensi penyesuaian dan mata uang yang ditutupi. Hasilnya dapat berbeda dari posisi tanpa perlindungan bahkan ketika aset asal sama."
         },
@@ -873,15 +1058,15 @@
           "type": "heading",
           "id": "despesas-e-horizontes",
           "level": 2,
-          "text": "Uang memiliki tanggal dan mata uang penggunaan"
+          "text": "7. Kebutuhan dana memiliki waktu dan mata uang penggunaan"
         },
         {
           "type": "paragraph",
-          "text": "Keluarga dengan pendapatan real dan bulanan universitas dalam dolar perlu melihat ke pertukaran dengan pertanyaan yang berbeda dari siapa yang berinvestasi selama beberapa dekade. Untuk keluarga, nilai dalam dolar dan pengeluaran diketahui; titik untuk mengukur adalah berapa banyak uang tunai real mungkin diperlukan jika pertukaran bervariasi. Untuk mereka yang memiliki posisi jangka panjang, di samping pertukaran, mengimport kinerja aset, biaya dan cakrawala penggunaan nyata. memperlakukan kedua kebutuhan sebagai satu taruhan pada arah dolar mempersulit perencanaan."
+          "text": "Keluarga yang memperoleh pendapatan rupiah dan memiliki biaya kuliah dalam dolar menghadapi pertanyaan berbeda dari seorang investor dengan horizon puluhan tahun. Besarnya kewajiban dolar dan tanggal pembayaran dapat diketahui; yang harus diuji adalah kebutuhan kas dalam rupiah jika kurs bergerak. Untuk investasi jangka panjang, perhatikan juga kinerja aset, biaya, dan horizon penggunaan dana. Menyatukan dua kebutuhan ini dalam satu taruhan arah dolar menyulitkan perencanaan."
         },
         {
           "type": "paragraph",
-          "text": "Buat tabel uji, bukan ramalan. Untuk pengeluaran mendatang US$ 2.000, coba kurs 4,75, 5,00, dan 5,50. Nilai kotornya berturut-turut R$ 9.500, R$ 10.000, dan R$ 11.000. Jika pendapatan dalam real tidak mencukupi skenario termahal, itu menunjukkan seberapa sensitif kewajiban terhadap kurs, bukan bahwa kurs akan mencapai 5,50. Bandingkan juga biaya konversi sesungguhnya dan kapan uang harus tersedia."
+          "text": "Buat tabel uji sensitivitas, bukan ramalan. Untuk pengeluaran mendatang US$ 2.000, coba kurs Rp 14.250, Rp 15.000 dan Rp 16.500 per dolar. Nilai kotornya berturut-turut Rp 28.500.000, Rp 30.000.000 dan Rp 33.000.000. Ketidakcukupan pendapatan rupiah pada skenario termahal menunjukkan kerentanan kewajiban terhadap kurs, bukan bahwa kurs akan mencapainya. Periksa biaya konversi aktual dan tanggal dana harus tersedia."
         },
         {
           "type": "paragraph",
@@ -891,7 +1076,7 @@
           "type": "heading",
           "id": "dados-e-limites",
           "level": 2,
-          "text": "Bagaimana cara membuat sebuah buku yang bisa diubah"
+          "text": "8. Cara menyusun analisis yang dapat diuji kembali"
         },
         {
           "type": "paragraph",
@@ -909,7 +1094,7 @@
           "type": "heading",
           "id": "roteiro-leitura",
           "level": 2,
-          "text": "Apa yang harus dilakukan sebelum selesai"
+          "text": "9. Pemeriksaan sebelum menarik kesimpulan"
         },
         {
           "type": "list",
@@ -1001,7 +1186,7 @@
           "type": "heading",
           "id": "etfs-papel",
           "level": 2,
-          "text": "1. untuk apa ETF di dompet?"
+          "text": "1. Apa peran ETF dalam portofolio?"
         },
         {
           "type": "paragraph",
@@ -1015,7 +1200,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Pertimbangkan tiga kotak dengan waktu yang berbeda. Keluarga yang membutuhkan R$ 18 ribu dalam enam bulan tidak dapat memperlakukan komitmen ini seolah-olah itu adalah target untuk 15 tahun. Memisahkan yang menang awal mengurangi risiko perlu menjual saham yang jatuh. Hanya setelah menganggarkan modal yang dapat berkeliling masuk akal untuk memilih berapa banyak daripadanya akan menjadi inti global dan berapa banyak yang akan tetap dalam posisi persuasif. Jika pendapatan keluarga juga bergantung pada sektor yang sama dari saham yang dibeli, risiko sektor ini sudah ada di luar portfolio."
+          "text": "Bayangkan tiga kebutuhan dengan jangka waktu berbeda. Keluarga yang memerlukan Rp 54.000.000 dalam enam bulan tidak dapat memperlakukan kewajiban ini sebagai target lima belas tahun. Pisahkan kebutuhan terdekat untuk mengurangi risiko terpaksa menjual saham saat turun. Setelah modal jangka panjang ditentukan, tentukan bobot inti global dan posisi satelit. Jika pendapatan keluarga bergantung pada sektor saham yang dibeli, risiko sektor tersebut juga ada di luar portofolio."
         },
         {
           "type": "paragraph",
@@ -1023,27 +1208,27 @@
         },
         {
           "type": "table",
-          "caption": "Apa yang harus diselesaikan setiap posisi",
+          "caption": "Fungsi yang harus dipenuhi setiap posisi",
           "headers": [
-            "Kelas",
+            "Lapisan",
             "Fungsi",
-            "Risiko untuk mengawasi"
+            "Risiko yang perlu diamati"
           ],
           "rows": [
             [
-              "Likuiditas untuk komitmen",
-              "Membayar biaya yang dapat dijangka tanpa menjual aset volatile",
-              "Perbedaan antara waktu dan mata uang"
+              "Likuiditas untuk kewajiban",
+              "Membayar pengeluaran terprediksi tanpa menjual aset volatil",
+              "Ketidakcocokan waktu dan mata uang"
             ],
             [
-              "Aksi global",
-              "Menyerahkan eksposur ke perusahaan dan pasar",
+              "Saham global",
+              "Memberikan eksposur ke perusahaan dan pasar",
               "Konsentrasi indeks di beberapa negara atau kelompok"
             ],
             [
               "Posisi satelit",
-              "Meningkatkan eksposur yang disengaja terhadap tesis",
-              "Kadar kelebihan, kerugian spesifik dan biaya penyelenggaraan"
+              "Memperbesar eksposur secara sengaja terhadap suatu tesis",
+              "Bobot berlebihan, kerugian spesifik dan biaya pemeliharaan"
             ]
           ]
         },
@@ -1051,7 +1236,7 @@
           "type": "heading",
           "id": "sobreposicao",
           "level": 2,
-          "text": "2. berapa banyak aset yang berbeda portfolio sebenarnya memiliki?"
+          "text": "2. Berapa banyak aset berbeda yang sebenarnya dimiliki?"
         },
         {
           "type": "paragraph",
@@ -1104,29 +1289,59 @@
         },
         {
           "type": "paragraph",
-          "text": "Terapkan pertimbangan yang sama untuk sektor, negara dan kelompok ekonomi. Dalam contoh lain yang fiktif, R$ 60 ribu berada di ETF dengan 25% dalam teknologi dan R$ 40 ribu di latar belakang sektor yang sepenuhnya teknologi. Itu adalah R$ 15 ribu teknologi dalam kendaraan pertama dan R$ 40 ribu dalam detik, atau 55% dari dompet. Memisahkan produk per broker tidak mengubah akun itu. Periksa juga tanggal dari file posisi: mengukur hari ini dengan komposisi bulan-bulan yang lalu dapat menyembunyikan perubahan indeks dan berat."
+          "text": "Terapkan metode sama untuk sektor, negara dan kelompok usaha. Contoh fiktif: Rp 180.000.000 pada ETF yang memiliki 25% saham teknologi serta Rp 120.000.000 pada dana khusus teknologi. Eksposur teknologi menjadi Rp 45.000.000 pada produk pertama dan Rp 120.000.000 pada kedua, yaitu 55% portofolio. Memisahkan produk antarbroker tidak mengubah perhitungan. Periksa tanggal komposisi agar bobot tidak memakai data kedaluwarsa."
         },
         {
           "type": "paragraph",
           "text": "Perusahaan yang muncul lebih dari satu kali dapat memiliki kelas saham atau penerimaan yang diperdagangkan di bursa yang berbeda. Tambahkan posisi ini oleh penerbit untuk menilai konsentrasi. Kemudian, memisahkan dua peta: rumah perusahaan dan sumber ekonomi pendapatan, ketika laporan mendedahkan pembukaan tersebut. Sebuah perusahaan yang terdaftar di Amerika Serikat dapat menjual di banyak negara; portfolio perusahaan dari beberapa negara mungkin bergantung pada rantai semikonduktor yang sama atau pelanggan akhir yang sama. Tidak ada peta ini menggantikan yang lain."
         },
         {
+          "type": "table",
+          "caption": "Mengukur konsentrasi saham melalui dua ETF (hipotetis)",
+          "headers": [
+            "Investasi",
+            "Bobot perusahaan X",
+            "Eksposur ke X"
+          ],
+          "rows": [
+            [
+              "ETF A Rp 120.000.000",
+              "8%",
+              "Rp 9.600.000"
+            ],
+            [
+              "ETF B Rp 80.000.000",
+              "15%",
+              "Rp 12.000.000"
+            ],
+            [
+              "Portofolio Rp 200.000.000",
+              "10,8% gabungan",
+              "Rp 21.600.000"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Dua produk tidak otomatis berarti dua sumber risiko yang berbeda. Hitung Rp 9,6 juta dan Rp 12 juta sebagai satu eksposur ekonomi. Gunakan komposisi ETF dari tanggal yang sebanding dan jangan menyamakan ilustrasi perusahaan X dengan emiten nyata."
+        },
+        {
           "type": "heading",
           "id": "acoes-globais",
           "level": 2,
-          "text": "Apa yang berubah ketika pertukaran bergerak?"
+          "text": "3. Apa yang berubah ketika kurs bergerak?"
         },
         {
           "type": "paragraph",
-          "text": "Jika investasi naik 10% dalam dolar dan dolar jatuh 8% dalam real, pulangan bruto dalam real adalah 1,10 × 0,92 − 1 = 1,2%. Ini menganggap konversi pada awal dan akhir, tanpa biaya atau pajak. Mata uang yang digunakan untuk berdagang kuota tidak mengungkapkan eksposisi mata uang penuh: meneliti aset dana dan keberadaan hedge, atau perlindungan mata uang."
+          "text": "Jika investasi naik 10% dalam dolar dan dolar turun 8% terhadap rupiah, imbal hasil bruto dalam rupiah adalah 1,10 × 0,92 − 1 = 1,2%. Ini mengasumsikan konversi pada awal dan akhir, tanpa biaya atau pajak. Mata uang perdagangan ETF sendiri tidak mengungkapkan seluruh risiko kurs; periksa aset dana dan keberadaan lindung nilai."
         },
         {
           "type": "paragraph",
-          "text": "Tetap tiga kolom di tabel: mata uang di mana kuota diperdagangkan, mata uang referensi laporan dana dan mata uang atau pasar di mana aset mengeksposkan portfolio. ETF yang diperdagangkan dalam real dapat mengikuti indeks asing tanpa menetralisir pertukaran. ETF yang diperdagangkan dalam dolar dapat memegang saham dengan hasil ekonomi dalam yen, euro atau mata uang lain. Mengetahui mata uang kuota adalah penting untuk menghitung kembali dalam mata uang pengeluaran Anda, tetapi tidak cukup untuk menentukan dari mana risiko berasal."
+          "text": "Pisahkan tiga informasi: mata uang perdagangan unit, mata uang pelaporan dana, serta mata uang atau pasar aset yang dipegang. ETF yang diperdagangkan dalam rupiah dapat mengikuti indeks asing tanpa menetralkan kurs. ETF dolar juga bisa memegang perusahaan dengan pendapatan dalam yen, euro atau mata uang lainnya. Mata uang unit penting untuk menghitung imbal hasil dalam mata uang pengeluaran, tetapi belum cukup untuk mengetahui sumber risiko."
         },
         {
           "type": "paragraph",
-          "text": "R$ 10.000 yang ditukarkan pada R$ 5,00 per dolar menghasilkan US$ 2.000. Setelah nilai investasi naik 10%, saldo menjadi US$ 2.200. Jika dolar bernilai R$ 4,60, hasil konversi kembali adalah R$ 10.120. Jika dolar justru bernilai R$ 5,40, hasilnya R$ 11.880. Aset dan imbal hasil dalam dolar sama. Jangan langsung menjumlahkan perubahan persentase: perubahan kedua berlaku pada nilai yang sudah berubah karena perubahan pertama."
+          "text": "Rp 30.000.000 yang ditukarkan pada kurs hipotetis Rp 15.000 per dolar menghasilkan US$ 2.000. Setelah investasi naik 10%, saldonya menjadi US$ 2.200. Jika kurs menjadi Rp 13.800, hasil konversi kembali Rp 30.360.000; pada kurs Rp 16.200 hasilnya Rp 35.640.000. Aset dan imbal hasil dolar sama. Faktor nilai aset dan kurs harus dikalikan, bukan ditambahkan."
         },
         {
           "type": "paragraph",
@@ -1136,7 +1351,7 @@
           "type": "heading",
           "id": "custos-e-execucao",
           "level": 2,
-          "text": "4. biaya, harga dan nilai kuota"
+          "text": "4. Biaya, harga dan nilai aset bersih"
         },
         {
           "type": "paragraph",
@@ -1150,7 +1365,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Bandingkan biaya yang terjadi pada saat-saat yang berbeda. Kadar dana berulang-ulang dan mengurangi nilai kuota sepanjang waktu. Spread adalah jarak antara harga beli terbaik dan harga jual terbaik yang tersedia dalam pelaksanaan. Dalam buku hipotetik dengan pembelian R$ 99,90 dan penjualan R$ 100,10, spread adalah R$ 0,20, atau 0,20% pada titik rata-rata R$ 100. Membeli untuk harga jual dan menjual langsung untuk harga beli, dengan penawaran yang sama dan jumlah yang cukup, akan biaya R$ 0,20 per kuota sebelum biaya lain. Pesanan yang lebih besar dapat menemukan harga yang berbeda."
+          "text": "Biaya dapat terjadi pada waktu yang berbeda. Biaya dana yang berulang mengurangi nilai unit dari waktu ke waktu. Dalam buku pesanan hipotetis, jika harga beli terbaik Rp 299.700 dan harga jual terbaik Rp 300.300, spread Rp 600 setara 0,20% dari harga tengah Rp 300.000. Membeli lalu segera menjual dengan pesanan tetap dan kuantitas cukup akan menelan Rp 600 per unit sebelum biaya lain."
         },
         {
           "type": "paragraph",
@@ -1168,13 +1383,13 @@
         },
         {
           "type": "paragraph",
-          "text": "Jika kuota adalah R$ 102 dan nilai aset terakhir yang dikeluarkan adalah R$ 100, hadiah yang terlihat adalah 2%.Jika aset dasar sudah dihargai sementara nilai referensi belum diperbarui, sebagian atau seluruh perbedaan mungkin jam, dan bukan harga berlebihan.Tonton jam, metode nilai yang dikeluarkan dan kedalaman buku.Volume yang diperdagangkan pada layar adalah petunjuk, bukan ukuran likiditas lengkap: mereka juga mengimport pasar keranjang dan ketersediaan kontraktor."
+          "text": "Jika harga unit ETF Rp 306.000 dan nilai aset bersih terakhir Rp 300.000, premi yang tampak adalah 2%. Jika aset dasar sudah naik sementara angka nilai aset bersih belum diperbarui, sebagian selisih dapat berasal dari perbedaan waktu. Bandingkan waktu, metodologi nilai aset dan kedalaman buku pesanan sebelum menyimpulkan harganya terlalu mahal."
         },
         {
           "type": "heading",
           "id": "selecao-veiculos",
           "level": 2,
-          "text": "Dua ETF yang sama dapat memberikan hasil yang berbeda"
+          "text": "6. Dua ETF yang serupa dapat memberikan hasil berbeda"
         },
         {
           "type": "paragraph",
@@ -1182,7 +1397,37 @@
         },
         {
           "type": "paragraph",
-          "text": "Uji efek biaya untuk standar kontribusi Anda. Biaya tetap fiktif R$ 20 mengkonsumsi 4% dari kontribusi R$ 500 dan 0,4% dari kontribusi R$ 5 ribu sebelum spread dan pertukaran. Mengumpulkan kontribusi dapat mengurangi berat tarif, tetapi meninggalkan sebagian uang di luar pasar untuk waktu yang lebih lama. Bandingkan biaya awal ini dengan biaya yang berulang dan dengan biaya penyimpanan, pengiriman dan investasi ulang yang benar-benar mempengaruhi. Jangan menerapkan aturan pajak yang sama untuk rumah, jenis akun atau kediaman pajak yang berbeda."
+          "text": "Uji dampak biaya berdasarkan pola kontribusi. Sebagai ilustrasi terpisah, biaya tetap Rp 60.000 menyerap 4% dari kontribusi Rp 1.500.000 dan 0,4% dari kontribusi Rp 15.000.000 sebelum spread dan kurs. Menggabungkan kontribusi bisa mengurangi porsi tarif, tetapi dana dapat lebih lama di luar pasar. Bandingkan biaya awal dengan biaya dana, kustodi, transfer dan investasi ulang. Perlakuan pajak bergantung pada produk, rekening dan domisili."
+        },
+        {
+          "type": "table",
+          "caption": "Biaya transaksi tetap dan besarnya setoran (hipotetis)",
+          "headers": [
+            "Setoran",
+            "Biaya tetap",
+            "Biaya terhadap setoran"
+          ],
+          "rows": [
+            [
+              "Rp 500.000",
+              "Rp 10.000",
+              "2%"
+            ],
+            [
+              "Rp 2.000.000",
+              "Rp 10.000",
+              "0,5%"
+            ],
+            [
+              "Rp 5.000.000",
+              "Rp 10.000",
+              "0,2%"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Biaya tetap menjadi persentase yang lebih kecil ketika nilai setoran membesar. Contoh ini hanya mengukur biaya tetap; spread, biaya konversi, biaya berulang, pajak, dan kesempatan berinvestasi lebih awal belum dihitung. Jangan gunakan ilustrasi ini sebagai tarif broker aktual."
         },
         {
           "type": "paragraph",
@@ -1192,11 +1437,11 @@
           "type": "heading",
           "id": "rebalanceamento",
           "level": 2,
-          "text": "Bagaimana untuk menyeimbangkan tanpa membingungkan disiplin dengan prediksi"
+          "text": "7. Cara menyeimbangkan kembali tanpa mengandalkan prediksi"
         },
         {
           "type": "paragraph",
-          "text": "Supon R$ 100 ribu didistribusikan di R$ 77 ribu di inti dan R$ 23 ribu di satelit. Tanpa oscillasi, sumbangan R$ 10 ribu hanya di satelit membawa portfolio ke R$ 110 ribu, dengan R$ 77 ribu di inti dan R$ 33 ribu di satelit: tepatnya 70% dan 30%. sumbangan R$ 5 ribu sudah akan membawa inti ke sekitar 73,3%, di dalam jalur, tanpa mencapai berat pusat. Keputusan untuk kembali ke target atau hanya ke jalur harus berada di aturan sebelum operasi."
+          "text": "Misalkan Rp 300.000.000 terbagi menjadi Rp 231.000.000 inti dan Rp 69.000.000 satelit. Tanpa perubahan harga, setoran Rp 30.000.000 ke satelit menaikkan total menjadi Rp 330.000.000, dengan inti Rp 231.000.000 dan satelit Rp 99.000.000, persis 70% dan 30%. Tambahan Rp 15.000.000 saja akan membawa inti ke sekitar 73,3%, sudah dalam rentang walau belum tepat sasaran. Aturan menentukan apakah kembali ke sasaran atau cukup ke rentang."
         },
         {
           "type": "paragraph",
@@ -1212,15 +1457,15 @@
           "type": "heading",
           "id": "teste-estresse",
           "level": 2,
-          "text": "8. tes stres dan pemeriksaan dompet"
+          "text": "8. Uji ketahanan dan evaluasi portofolio"
         },
         {
           "type": "paragraph",
-          "text": "Model lebih dari satu kejutan dan catatan premis. Katakan bahwa 60% portfolio berada di ETF saham global, 20% saham individu dan 20% dalam tunai, semua berat yang diukur pada awal skenario. Jika ETF jatuh 15% dan saham individu jatuh 30%, kedua-duanya dalam real, sementara tunai tetap stabil, portfolio kehilangan 15%: 9 mata peratusan ETF dan 6 saham. Jika pulangan ini sudah ditukar menjadi real, menerapkan kembali penurunan dolar akan menggandakan efek pertukaran."
+          "text": "Modelkan beberapa guncangan dan catat asumsi. Jika 60% portofolio di ETF saham global, 20% saham individual dan 20% kas, lalu ETF turun 15%, saham individual turun 30% dan kas stabil, kerugian portofolio adalah 15%: 9 poin persentase ETF dan 6 poin dari saham. Jika semua imbal hasil telah dikonversi ke rupiah, menerapkan kurs lagi berarti menghitung efek kurs dua kali."
         },
         {
           "type": "paragraph",
-          "text": "Lakukan ujian kedua dengan kewajiban, bukan hanya dengan kuota.Jika reserve bernilai R$ 20 ribu dan biaya yang dijangka berjumlah R$ 18 ribu, R$ 2 ribu.Jika biaya tambahan R$ 5 ribu muncul sebelum sumbangan berikutnya, R$ 3 ribu hilang, bahkan jika peruntukan jangka panjang masih dalam band.Test menunjukkan kelemahan liquidity.Tetapkan urutan penggunaan sumber daya dan catat tanggal revisi sebelum keputusan force kecemasan."
+          "text": "Lakukan uji kedua berdasarkan kewajiban. Jika cadangan Rp 60.000.000 dan biaya yang telah diperkirakan Rp 54.000.000, ruang tersisa Rp 6.000.000. Apabila muncul biaya tambahan Rp 15.000.000 sebelum setoran berikutnya, terjadi kekurangan Rp 9.000.000 meski alokasi jangka panjang masih dalam rentang. Uji ini memperlihatkan kerentanan likuiditas. Tentukan urutan penggunaan dana dan tanggal evaluasi sebelum panik."
         },
         {
           "type": "paragraph",
@@ -1251,7 +1496,7 @@
           "answer": "Tidak. Jika keduanya memegang perusahaan yang sama dengan bobot serupa, eksposur akhir mungkin hanya berubah sedikit."
         },
         {
-          "question": "Apakah ETF yang diperdagangkan dalam real menghilangkan risiko kurs?",
+          "question": "Apakah ETF yang diperdagangkan dalam rupiah menghilangkan risiko kurs?",
           "answer": "Belum tentu. Mata uang perdagangan menunjukkan mata uang pembayaran di bursa. Eksposur kurs ditentukan oleh kebijakan dan aset dana."
         },
         {
@@ -1275,7 +1520,7 @@
       "status": "published",
       "title": "Forex, emas, dan minyak: bagaimana ketiga pasar terhubung?",
       "subtitle": "Cara membedakan guncangan pasokan, pergerakan dolar, dan perubahan permintaan",
-      "description": "Memahami hubungan antara mata uang, emas dan minyak dengan simulator skenario dan contoh yang memisahkan harga dalam dolar dari biaya dalam real.",
+      "description": "Pahami hubungan mata uang, emas dan minyak melalui simulasi yang membedakan harga minyak dalam dolar dari biaya dalam rupiah.",
       "category": "forex",
       "author": "Varejo Investidor Research",
       "personaLead": "lobo",
@@ -1304,11 +1549,11 @@
           "type": "heading",
           "id": "eixo-dolar",
           "level": 2,
-          "text": "Membedakan Dolar Global dari Dolar di Negara Anda"
+          "text": "1. Bedakan dolar global dari kurs dolar di negara Anda"
         },
         {
           "type": "paragraph",
-          "text": "Forex berdagang harga relatif: dalam USD/BRL, kuota menunjukkan berapa banyak real yang membeli dolar. pertukaran bertindak balas terhadap tingkat bunga yang diharapkan, aliran modal dan faktor lokal. Oleh karena itu, indeks yang mengukur dolar terhadap keranjang dapat naik sementara USD/BRL jatuh. Untuk menukar perbelanjaan menjadi dolar, gunakan pasangan mata uang di mana perbelanjaan akan dibayar."
+          "text": "Forex memperdagangkan harga relatif. Pada USD/IDR, kurs menunjukkan jumlah rupiah yang diperlukan untuk membeli satu dolar AS. Kurs merespons ekspektasi suku bunga, arus modal dan faktor lokal. Indeks yang mengukur dolar terhadap keranjang mata uang bisa naik sementara USD/IDR turun. Untuk mengonversi suatu kewajiban, gunakan pasangan mata uang dalam pembayaran yang sebenarnya."
         },
         {
           "type": "paragraph",
@@ -1316,13 +1561,13 @@
         },
         {
           "type": "paragraph",
-          "text": "Juga memisahkan kuota biaya yang benar-benar dipekerjakan. sebuah refinery mungkin telah menutup sebagian mata uang dalam kontrak sebelumnya, meskipun harga referensi minyak terus berfluktuasi. variasi USD/BRL membantu menghitung biaya pembelian baru tanpa perlindungan, tetapi tidak secara otomatis menggambarkan kas dari siapa yang telah menetapkan mata uang. Sebelum mencatat efek kejutan, ketahui harga apa yang terbuka, kapan akan dibayar dan bagaimana transaksi itu dipekerjakan."
+          "text": "Pisahkan kurs pasar dari biaya yang telah dikontrak. Kilang mungkin telah mengunci sebagian kurs pada kontrak sebelumnya, sementara harga acuan minyak terus berubah. Perubahan USD/IDR membantu menghitung biaya pembelian baru tanpa lindung nilai, tetapi tidak otomatis menggambarkan kas pihak yang sudah mengunci kurs. Periksa harga terbuka, waktu pembayaran, serta ketentuan transaksi sebelum mengukur dampak guncangan."
         },
         {
           "type": "heading",
           "id": "ouro",
           "level": 2,
-          "text": "2. emas: perhatikan biaya kesempatan"
+          "text": "2. Emas: perhatikan biaya peluang"
         },
         {
           "type": "paragraph",
@@ -1350,7 +1595,7 @@
           "type": "heading",
           "id": "energia",
           "level": 2,
-          "text": "Baca juga: Harga Minyak yang Sama Bisa Bercerita Dua Kisah"
+          "text": "3. Kenaikan harga minyak yang sama bisa memiliki dua penyebab"
         },
         {
           "type": "paragraph",
@@ -1366,7 +1611,7 @@
           "type": "heading",
           "id": "qualidade-e-entrega",
           "level": 2,
-          "text": "Baril dari tajuk bukanlah baril yang dibeli oleh setiap perbaikan."
+          "text": "4. Harga acuan per barel bukan harga beli setiap kilang"
         },
         {
           "type": "paragraph",
@@ -1378,32 +1623,32 @@
         },
         {
           "type": "table",
-          "caption": "Contoh fiktif: bagaimana biaya yang disampaikan dapat naik dengan Brent jatuh",
+          "caption": "Contoh hipotetis: biaya pengiriman bisa naik saat Brent turun",
           "headers": [
             "Komponen per barel",
-            "Sebelumnya",
-            "Setelah itu"
+            "Sebelum",
+            "Sesudah"
           ],
           "rows": [
             [
-              "Referensi Internasional",
-              "$ 80",
-              "Jumlah USD 78"
+              "Harga acuan internasional",
+              "US$ 80",
+              "US$ 78"
             ],
             [
-              "Penghargaan Kargo",
+              "Premi kargo",
               "US$ 4",
               "US$ 7"
             ],
             [
-              "Fret",
+              "Ongkos pengiriman",
               "US$ 3",
               "US$ 6"
             ],
             [
-              "Total diserahkan, tanpa pajak",
-              "Jumlahnya 87",
-              "Jumlah US$ 91"
+              "Total biaya sampai tujuan, sebelum pajak",
+              "US$ 87",
+              "US$ 91"
             ]
           ]
         },
@@ -1415,7 +1660,7 @@
           "type": "heading",
           "id": "curva-e-estoques",
           "level": 2,
-          "text": "Apa yang dibicarakan oleh pemberian segera"
+          "text": "5. Apa yang ditunjukkan kurva kontrak berjangka tentang pasokan saat ini"
         },
         {
           "type": "paragraph",
@@ -1437,47 +1682,47 @@
           "type": "heading",
           "id": "simulacao-cambial",
           "level": 2,
-          "text": "Simulasi biaya barel dalam mata uang lokal"
+          "text": "6. Simulasikan biaya barel dalam mata uang lokal"
         },
         {
           "type": "scene",
           "kind": "flow",
-          "title": "Dari harga barel dalam dolar ke biaya dalam real",
-          "summary": "Tiga skenario hipotetis memisahkan pengaruh harga Brent, kurs, dan gabungan keduanya. Bandingkan dengan acuan R$ 400, sebelum ongkos angkut dan pajak.",
+          "title": "Dari harga barel dalam dolar ke biaya rupiah",
+          "summary": "Tiga skenario hipotetis memperlihatkan dampak harga Brent, kurs dan gabungannya. Bandingkan dengan acuan Rp 1.200.000 sebelum angkutan dan pajak.",
           "states": [
             {
               "label": "Hanya kurs dolar yang naik",
-              "description": "Harga Brent dalam dolar tetap, tetapi setiap dolar membutuhkan lebih banyak real.",
+              "description": "Harga Brent dalam dolar tetap, tetapi setiap dolar membutuhkan lebih banyak rupiah.",
               "items": [
                 {
                   "label": "Brent",
                   "value": "US$ 80"
                 },
                 {
-                  "label": "USD/BRL",
-                  "value": "5,50"
+                  "label": "USD/IDR",
+                  "value": "Rp 16.500"
                 },
                 {
                   "label": "Biaya per barel",
-                  "value": "R$ 440 · +10%"
+                  "value": "Rp 1.320.000 · +10%"
                 }
               ]
             },
             {
               "label": "Hanya harga minyak yang naik",
-              "description": "Kurs tetap. Seluruh kenaikan dalam real berasal dari harga minyak internasional.",
+              "description": "Kurs tetap. Seluruh kenaikan dalam rupiah berasal dari harga minyak internasional.",
               "items": [
                 {
                   "label": "Brent",
                   "value": "US$ 90"
                 },
                 {
-                  "label": "USD/BRL",
-                  "value": "5,00"
+                  "label": "USD/IDR",
+                  "value": "Rp 15.000"
                 },
                 {
                   "label": "Biaya per barel",
-                  "value": "R$ 450 · +12,5%"
+                  "value": "Rp 1.350.000 · +12,5%"
                 }
               ]
             },
@@ -1490,12 +1735,12 @@
                   "value": "US$ 90"
                 },
                 {
-                  "label": "USD/BRL",
-                  "value": "5,50"
+                  "label": "USD/IDR",
+                  "value": "Rp 16.500"
                 },
                 {
                   "label": "Biaya per barel",
-                  "value": "R$ 495 · +23,75%"
+                  "value": "Rp 1.485.000 · +23,75%"
                 }
               ]
             }
@@ -1503,7 +1748,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Memperbesar harga internasional dengan kuota USD/BRL: USD 80 × R$ 5,00 = R$ 400; USD 90 × R$ 5,50 = R$ 495. Hasilnya adalah nilai barel yang diubah, bukan harga liter di tempat. Derivate, refin, stok, kargo, pajak dan kebijakan perdagangan mempengaruhi berapa banyak dan kapan kejutan mencapai konsumen."
+          "text": "Kalikan harga internasional dengan kurs USD/IDR: US$ 80 × Rp 15.000 = Rp 1.200.000; US$ 90 × Rp 16.500 = Rp 1.485.000. Hasilnya adalah nilai konversi per barel, bukan harga eceran per liter. Produk turunan, proses kilang, persediaan, angkutan, pajak dan kebijakan perdagangan memengaruhi besarnya serta waktu dampak terhadap konsumen."
         },
         {
           "type": "heading",
@@ -1527,7 +1772,7 @@
           "type": "heading",
           "id": "leitura-intermercado",
           "level": 2,
-          "text": "Melintasi tiga pasar tanpa memaksa mereka untuk menceritakan kisah yang sama"
+          "text": "8. Bandingkan ketiga pasar tanpa memaksakan satu penjelasan"
         },
         {
           "type": "paragraph",
@@ -1539,27 +1784,27 @@
         },
         {
           "type": "table",
-          "caption": "Cara membandingkan peluang, bukan prediksi",
+          "caption": "Membandingkan hipotesis, bukan prediksi",
           "headers": [
-            "hipotesis",
-            "Apa yang harus diberikan terlebih dahulu",
-            "Apa yang akan membantah bacaan"
+            "Hipotesis",
+            "Indikator awal",
+            "Yang akan melemahkan hipotesis"
           ],
           "rows": [
             [
-              "Kekurangan minyak segera",
-              "Kemenangan dekat, stok dan jalur pengiriman",
-              "Harga mendatang naik tanpa tanda-tanda ketegangan fisik; melihat wilayah, jam dan data"
+              "Kekurangan minyak untuk pengiriman segera",
+              "Kontrak bervade dekat, persediaan dan jalur pengiriman",
+              "Kontrak naik tanpa tanda kekurangan fisik; periksa wilayah, waktu dan data"
             ],
             [
-              "Permintaan Global yang Lebih Tinggi",
+              "Permintaan global lebih tinggi",
               "Konsumsi, kegiatan industri dan transportasi",
-              "tinggi terkonsentrasi di koridor atau kualitas minyak"
+              "Kenaikan terkonsentrasi pada satu jalur atau satu jenis minyak"
             ],
             [
-              "Perubahan harga peluang emas",
-              "Juru nyata, dolar dan reaksi logam di jendela yang sama",
-              "Emas Menahan Tingkat Kadar Real; Meneliti Pembeli Lain dan Aliran"
+              "Perubahan biaya peluang emas",
+              "Suku bunga riil, dolar dan reaksi emas dalam periode sama",
+              "Emas bertahan meski suku bunga riil naik; cek pembeli dan arus dana lain"
             ]
           ]
         },
@@ -1571,7 +1816,7 @@
           "type": "heading",
           "id": "caso-lobo",
           "level": 2,
-          "text": "Kajian kasus: judul bercampur dengan dunia atau dengan jalur?"
+          "text": "9. Studi kasus: guncangan global atau gangguan pada satu jalur?"
         },
         {
           "type": "paragraph",
@@ -1583,17 +1828,47 @@
         },
         {
           "type": "paragraph",
-          "text": "Biaya ini berakhir di anggaran, bukan di grafis. bayangkan pembelian 10 ribu barel untuk $ 80, dengan dolar untuk R$ 5. biaya referensi sama dengan R$ 4 juta. Jika barel pergi ke $ 88 dan pertukaran ke R$ 5,25, kuota baru menunjukkan R$ 4,62 juta sebelum biaya lain. Perbedaan R$ 620 ribu tidak mengukur kerugian perusahaan: bagian dari pembelian dapat dipekerjakan pada harga tetap, dan transaksi dapat mempengaruhi harga jualan. nilai digunakan untuk menghitung ukuran eksposur yang belum ditutup di bawah hipotesis yang ditunjukkan."
+          "text": "Uji dampak pada anggaran. Pembelian 10.000 barel seharga US$ 80 dengan kurs Rp 15.000 per dolar membutuhkan Rp 12.000.000.000. Jika harga menjadi US$ 88 dan kurs Rp 15.750, kebutuhan berubah menjadi Rp 13.860.000.000 sebelum biaya lain. Selisih Rp 1.860.000.000 bukan otomatis kerugian perusahaan; sebagian pembelian bisa dikontrak tetap dan biaya dapat memengaruhi harga jual. Hitungan mengukur eksposur dalam skenario yang belum terlindung."
         },
         {
           "type": "paragraph",
-          "text": "Jika perusahaan sudah mengunci kurs untuk separuh pembayaran pada R$ 5 per dolar dan membiarkan separuh lainnya terbuka, kurs konversi rata-rata adalah R$ 5,125 sebelum biaya lindung nilai. Pada harga US$ 88 per barel, total pembayaran menjadi R$ 4,51 juta. Lindung nilai mata uang mengurangi dampak dolar, tetapi tidak menghilangkan risiko kenaikan harga minyak. Untuk emas, tentukan dulu apa yang ingin dilindungi: daya beli, eksposur mata uang, atau nilai portofolio tertentu."
+          "text": "Jika perusahaan mengunci separuh pembayaran dolar pada Rp 15.000 dan membiarkan separuh lainnya terbuka pada Rp 15.750, kurs rata-rata Rp 15.375 sebelum biaya kontrak. Dengan harga US$ 88 per barel, total pembayaran untuk 10.000 barel menjadi Rp 13.530.000.000. Lindung nilai kurs mengurangi dampak dolar, bukan risiko kenaikan harga minyak. Untuk emas, tentukan terlebih dulu apa yang dilindungi: daya beli, risiko kurs, atau nilai portofolio tertentu."
+        },
+        {
+          "type": "table",
+          "caption": "Ilustrasi lindung nilai biaya pembelian 1.000 barel minyak",
+          "headers": [
+            "Skenario hipotetis",
+            "Kurs rata-rata (IDR/USD)",
+            "Biaya sebelum ongkos lain"
+          ],
+          "rows": [
+            [
+              "US$ 80/barel; kurs awal Rp 15.000",
+              "Rp 15.000",
+              "Rp 1.200.000.000"
+            ],
+            [
+              "US$ 88/barel; kurs naik 10%; tanpa lindung nilai",
+              "Rp 16.500",
+              "Rp 1.452.000.000"
+            ],
+            [
+              "US$ 88/barel; separuh nilai USD dikunci",
+              "Rp 15.750",
+              "Rp 1.386.000.000"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Dengan separuh pembayaran dolar dikunci pada Rp 15.000 dan separuh pada Rp 16.500, kurs rata-rata menjadi Rp 15.750. Selisih Rp 66 juta terhadap skenario tanpa lindung nilai adalah hasil asumsi ini, belum dikurangi biaya kontrak. Harga minyak dan kurs tetap merupakan risiko yang berbeda."
         },
         {
           "type": "heading",
           "id": "criterios-leitura",
           "level": 2,
-          "text": "Sebelum menghubungkan gerakan, coba hipotesis Anda"
+          "text": "10. Uji hipotesis sebelum menghubungkan pergerakan"
         },
         {
           "type": "list",

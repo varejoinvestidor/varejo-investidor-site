@@ -19,15 +19,15 @@
       "status": "published",
       "title": "Bitcoin, likidite ve risk: nelere bakmalı?",
       "subtitle": "Çıkış maliyeti, portföy etkisi ve saklama riski nasıl ölçülür?",
-      "description": "Bitcoin teklif kitabını anlayın, siparişleri ve tutarları karşılaştırın ve bir düşüş portföyünüzü nasıl etkileyebileceğini görün.",
+      "description": "Bitcoin emir defterini, işlem türlerini ve saklama seçeneklerini karşılaştırın; düşüşün portföye etkisini hesaplayın.",
       "category": "crypto",
       "author": "Varejo Investidor Research",
       "personaLead": "lobo",
       "datePublished": "2026-03-04",
       "dateModified": "2026-12-08",
       "image": "/markets/card-art/cripto/08.webp",
-      "imageAlt": "Bir kasanın ve bir fiyat grafikinin arasındaki kurt, tutucu ve volatiliteyi temsil eder",
-      "imageCaption": "Sayı, ekranda ne kadar değerli bir varlığın ne kadar değerli olduğunu gösterir; likidite ve tutma, ticaret yapıp hareket edebileceğinizi belirler.",
+      "imageAlt": "Dijital cüzdan ve fiyat grafiğinin yanında saklama ve oynaklığı temsil eden Lobo.",
+      "imageCaption": "Kotasyon referans fiyatı gösterir; likidite ile saklama koşulları varlığın nasıl işlem görebileceğini belirler.",
       "tags": [
         "Bitcoin için",
         "Kripto para birimi",
@@ -48,21 +48,21 @@
           "type": "heading",
           "id": "liquidez-24-7",
           "level": 2,
-          "text": "1. Açık pazar, sabit likidite anlamına gelmez"
+          "text": "1. Piyasanın açık olması likiditenin sabit olduğu anlamına gelmez"
         },
         {
           "type": "paragraph",
-          "text": "Teklif kitabı belirli bir çift ve platformda satın alma ve satış niyetini bir araya getirir. en iyi satın alma ve en iyi satış arasındaki fark spread'dır. derinlik her fiyat aralığında mevcut miktardır. iki kitap aynı spread olabilir, ancak ortalama fiyat kötüleşmeden önce çok farklı siparişler içerir. aynı çift, zaman ve sipariş boyutu kullanarak platformları karşılaştırın. tarihi hacim, yalnız, şimdi ne kadar mevcut olduğunu söylemez."
+          "text": "Emir defteri belirli bir parite ile platformdaki alış ve satış emirlerini bir araya getirir. En yüksek alış ile en düşük satış fiyatı arasındaki fark spread’dir. Derinlik, her fiyat seviyesinde işlem görmeye hazır miktardır. İki emir defterinin spread’i aynı olsa bile en iyi fiyatın arkasında çok farklı miktarlar bulunabilir. Küçük spread, büyük emrin aynı fiyattan gerçekleşeceğini garanti etmez."
         },
         {
           "type": "figure",
           "src": "/markets/card-art/cripto/09.webp",
-          "alt": "Blok katmanlarının yanında harpia, teklif seviyelerini temsil eder",
-          "caption": "Kitap katmanları: en iyi fiyat miktarı, aşağıdaki seviyelerde miktarı ve tüm sipariş için ortalama fiyatı."
+          "alt": "Harpia emir defterindeki fiyat seviyelerini gösteren katmanların yanında.",
+          "caption": "Emir defterinin katmanlarını okuyun: en iyi fiyattaki miktar, sonraki fiyat seviyeleri ve tüm emir için ortalama fiyat."
         },
         {
           "type": "paragraph",
-          "text": "likidite yerel: eğer bir BTC/USD çift bir platformda hareket ediyorsa, bu BTC/BRL'nin diğerinde karşılaştırılabilir derinlikleri olduğu anlamına gelmez. işlemin bitmesini istediğiniz para birimi sorunun bir parçasıdır. BTC'yi doların eşlik eden bir token için satmak ve sonra bu token'i gerçek olarak değiştirmek iki işlemdir, her biri spread, derinlik, ücretler ve zamanlama ile geçerlidir. ek dönüşüm, ilk sipariş ucuz görünse bile sonuçları kötüleştirebilir."
+          "text": "Likidite piyasaya özeldir. Bir platformdaki BTC/USD derinliği, başka bir platformdaki BTC/TRY paritesinin aynı derinliğe sahip olduğunu göstermez. İşlemin tamamlanacağı para birimi önemlidir. Bitcoin’i dolar fiyatını izleyen bir token karşılığında satıp sonra tokeni TL’ye çevirmek iki işlemdir; her birinin alış satış farkı, derinliği, ücreti ve işlem süresi farklıdır. Yalnızca ilk işlemin ücretini değil, hesaba ulaşan net TL tutarını karşılaştırın."
         },
         {
           "type": "paragraph",
@@ -73,10 +73,40 @@
           "text": "En iyi alış 59.950 ABD doları, en iyi satış 60.050 ABD doları olsun. 100 dolarlık alış–satış farkı, 60.000 dolarlık orta fiyatın yaklaşık %0,17’sidir. Emirler değişmez ve derinlik yeterliyse 0,1 BTC’yi hemen almak 6.005 ABD dolarına mal olur, hemen satmak 5.995 ABD doları getirir. Orta fiyat değişmese ve en iyi fiyatların ötesinde kayma olmasa bile, komisyonlar öncesinde 10 dolar fark oluşur; bu tutar ekstrede ayrı bir ücret olarak görünmeyebilir."
         },
         {
+          "type": "table",
+          "caption": "Bitcoin satış emrinde gerçekleşen fiyat (varsayımsal)",
+          "headers": [
+            "Miktar ve fiyat",
+            "İşlem tutarı",
+            "Referansa göre fark"
+          ],
+          "rows": [
+            [
+              "0,20 BTC × ₺2.400.000",
+              "₺480.000",
+              "₺0"
+            ],
+            [
+              "0,10 BTC × ₺2.380.000",
+              "₺238.000",
+              "₺2.000"
+            ],
+            [
+              "Toplam 0,30 BTC",
+              "₺718.000",
+              "₺2.000"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "İlk referans tutar 0,30 BTC için ₺720.000’dir. Gerçekleşen ortalama satış fiyatı BTC başına yaklaşık ₺2.393.333 olur. ₺2.000 fark, referansın yaklaşık %0,278’i olup komisyonlar hariçtir. Ekrandaki tek fiyattan ziyade satılmak istenen miktarın ortalama fiyatı önemlidir."
+        },
+        {
           "type": "heading",
           "id": "execucao",
           "level": 2,
-          "text": "2. Aldığınız fiyat için ödeme yapın"
+          "text": "2. Ekrandaki fiyattan gerçekleşen işlem fiyatına"
         },
         {
           "type": "paragraph",
@@ -132,32 +162,32 @@
         },
         {
           "type": "table",
-          "caption": "Her tür düzenin kontrolü",
+          "caption": "Her emir türünde nelerin kontrol edilebildiği",
           "headers": [
-            "düzen türü",
-            "Neyi tanımlayabilirsin",
-            "Şüphesiz olanlar"
+            "Emir türü",
+            "Belirlenebilen",
+            "Belirsiz kalan"
           ],
           "rows": [
             [
-              "Piyasaya",
-              "Satışa sunulan miktar veya değer, platformun",
-              "Kitap değişirse veya en iyi teklif küçükse ortalama fiyat"
+              "Piyasa emri",
+              "Platforma göre miktar veya işlem tutarı",
+              "Emir defteri değişir veya derinlik yetersizse ortalama fiyat"
             ],
             [
-              "Sınırlı",
-              "Maksimum Satış Fiyatı veya Minimum Satış Fiyatı",
-              "Ne zaman ve ne kadar sipariş verilecek"
+              "Limit emir",
+              "Azami alış veya asgari satış fiyatı",
+              "Emrin gerçekleşip gerçekleşmeyeceği, zamanı ve miktarı"
             ],
             [
-              "Piyasayı durdur",
-              "Fiyatı: Kullanılabilir olduğunda",
-              "Atış sonrası fiyatı"
+              "Stop piyasa emri",
+              "Varsa tetikleme fiyatı",
+              "Tetiklenmeden sonraki gerçekleşme fiyatı"
             ],
             [
-              "Sınırlı durak",
-              "Fiyat sınırı ve fiyat sınırı, mevcut olduğunda",
-              "Fiyat sınırı aştığında atış sonrası uygulama"
+              "Stop limit emir",
+              "Varsa tetikleme ve limit fiyatı",
+              "Fiyat limiti aşarsa emrin gerçekleşip gerçekleşmeyeceği"
             ]
           ]
         },
@@ -173,17 +203,17 @@
           "type": "heading",
           "id": "custodia",
           "level": 2,
-          "text": "3. Gümrük: Kimler varlıkları hareket edebilir?"
+          "text": "3. Saklama: varlıkları kim hareket ettirebilir?"
         },
         {
           "type": "paragraph",
-          "text": "Üçüncü taraf tutarında, sağlayıcı anahtarları kontrol eder: çekme kurallarını, varlıkların ayrılması ve kesintiler veya iflas durumunda ne olduğunu değerlendirir. Kendi tutarında, yatırımcı anahtarları kontrol eder ve geri dönüş ve güvenlik sorumluluğunu üstlenir. Hiçbir seçenek riski ortadan kaldırmaz. Süreci test etmenin bir yolu küçük bir miktarı aktarmaktır, ağ ve adresi doğrulamak ve hareketin tamamlandığını doğrulamak. Hiçbir zaman özel anahtarı veya geri dönüş cümlesini ortaya çıkarmaz."
+          "text": "Üçüncü taraf saklamada anahtarları hizmet sağlayıcı kontrol eder. Para çekme kuralları, varlıkların ayrı tutulması ve operasyon kesintisi veya iflas durumundaki işlemler incelenmelidir. Kendi saklama yönteminde anahtarları yatırımcı kontrol eder; kurtarma ve güvenlik sorumluluğu da yatırımcıya aittir. Hiçbir yöntem operasyonel riski tamamen ortadan kaldırmaz."
         },
         {
           "type": "figure",
           "src": "/markets/card-art/cripto/02.webp",
-          "alt": "Bir kuyruk, bloklar arasındaki elleri bir lupa ile inceler",
-          "caption": "Transfer üç kontrol noktası vardır: adres, ağ ve alım doğrulama."
+          "alt": "Harpia transferi doğrulamayı gösteren bağlantılı blokların yanında.",
+          "caption": "Transferin üç kontrol noktası vardır: adres, ağ ve alıcının teslimi doğrulaması."
         },
         {
           "type": "paragraph",
@@ -202,18 +232,52 @@
           "text": "Ayrıca, platformun hala bilanço gösterdiği durumun planını da planlayın, ancak güvenlik incelemesi için transferin engellenmesi. Bir alternatif sadece zaten erişilebilir ve içinde hareketli bir bilanço varsa yararlıdır; başka bir yerde kayıt olması, ilk tutulan varlıkları aktarmaz. Her işlemin tarih, miktar, ücret ve kimlik kaydı saklayın, bu kayıtta şifre veya geri dönüş cümleleri saklamadan. önceden hangi destek iletişimlerinin meşru olduğunu kontrol edin."
         },
         {
+          "type": "paragraph",
+          "text": "Küçük bir deneme transferi, tüm varlıkların aynı koşullarda taşınabileceğini kanıtlamaz. Ancak kullanılan ağın, doğru adresin, platformun desteklediği yatırma ve çekme koşullarının ve işlem süresinin anlaşılmasına yardımcı olabilir. Bu işlemin ücretini ve onay süresini kaydettikten sonra, piyasa sert hareket ederken alternatif yolların gerçekten kullanılabilir olup olmadığını değerlendirin. Örneğin, ikinci platformda hesabınızın bulunması birinci platformdaki varlıkların otomatik olarak erişilebilir olacağı anlamına gelmez. Yatırımcının hedefi yalnızca fiyat değişimini ölçmek değil, ihtiyaç duyduğu para birimine ne zaman ve hangi koşullarda ulaşabileceğini de bilmektir. Bu karşılaştırmayı portföyün hedefinden, piyasa fiyatından ve işlem aracından ayrı kaydedin."
+        },
+        {
           "type": "heading",
           "id": "macro-cripto",
           "level": 2,
-          "text": "4. Bir düşüş cüzdanınıza nasıl ulaşır"
+          "text": "4. Fiyat düşüşü portföyü nasıl etkiler?"
         },
         {
           "type": "paragraph",
-          "text": "Varsayımsal R$ 100.000’lik portföyün R$ 5.000’i Bitcoin olsun. Bu pozisyon %40 düşerse ve geri kalanı değişmezse kayıp R$ 2.000, yani başlangıç toplamının %2’sidir. Kalan R$ 95.000 de %10 düşerse birlikte kayıp R$ 11.500 olur. Senaryoları birlikte inceleyin: korelasyonlar değişebilir, kur da Brezilya realiyle ölçülen getiriyi etkiler. Bu bir fiyat tahmini veya portföy dağılımı önerisi değildir."
+          "text": "Varsayımsal ₺800.000 portföyün ₺40.000 tutarı Bitcoin olsun. Pozisyon %40 düşer ve diğer varlıklar değişmezse kayıp ₺16.000, yani toplamın %2’sidir. Kalan ₺760.000 de %10 düşerse toplam kayıp ₺92.000 olur. Senaryoları birlikte inceleyin; korelasyonlar değişebilir, kur TL cinsinden getiriyi etkiler. Bu bir fiyat tahmini veya portföy dağılımı önerisi değildir."
         },
         {
           "type": "paragraph",
-          "text": "BTC US$ 60.000’den US$ 54.000’e inerse dolar cinsinden %10 düşer. Aynı dönemde doların kuru R$ 5,00’dan R$ 5,50’ye çıkarsa, kuramsal dönüşümde 1 BTC’nin karşılığı R$ 300.000’den R$ 297.000’e iner. Komisyonlar ve piyasa farkları hariç bu, real cinsinden %1 düşüştür. Yüzdeleri toplamak yerine 0,90 ile 1,10 çarpılır. Portföyü hedef ve giderlerinizin para birimiyle izleyin, kur riskini ayrıca kaydedin."
+          "text": "BTC US$ 60.000’den US$ 54.000’e gerilerse dolar bazında %10 düşer. Aynı dönemde varsayımsal USD/TRY kuru ₺40’tan ₺44’e çıkarsa, kuramsal 1 BTC karşılığı ₺2.400.000’den ₺2.376.000’e iner. Masraflar ve piyasalar arası fiyat farkı hariç TL cinsinden %1 düşüştür. Yüzdeleri toplamak yerine 0,90 ile 1,10 çarpılır. Portföyü hedeflerinizin para birimiyle izleyin ve kur riskini ayrıca kaydedin."
+        },
+        {
+          "type": "table",
+          "caption": "₺500 bin portföy için kayıp testi (varsayımsal)",
+          "headers": [
+            "Başlangıç tutarı",
+            "Değişim varsayımı",
+            "Kayıp"
+          ],
+          "rows": [
+            [
+              "Bitcoin ₺50.000",
+              "%40 düşüş",
+              "−₺20.000"
+            ],
+            [
+              "Diğer varlıklar ₺450.000",
+              "%5 düşüş",
+              "−₺22.500"
+            ],
+            [
+              "Toplam ₺500.000",
+              "Birleşik senaryo",
+              "−₺42.500 (%8,5)"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Bu varsayımda portföyün son değeri ₺457.500 olur. Bitcoin ağırlığı yalnızca %10 olsa da diğer varlıklar da baskı altındadır. Senaryonun amacı fiyat tahmini yapmak değil, toplam risk ve likidite ihtiyacını önceden görünür kılmaktır."
         },
         {
           "type": "paragraph",
@@ -227,11 +291,11 @@
           "type": "heading",
           "id": "formas-de-exposicao",
           "level": 2,
-          "text": "5. Geri dönüşü karşılaştırmadan önce araç karşılaştırın"
+          "text": "5. Getiriden önce yatırım araçlarını karşılaştırın"
         },
         {
           "type": "paragraph",
-          "text": "Bitcoin'i göz önünde satın almak, fiyatı izleyen bir borsada ticaret edilen bir ürünü kullanmak ve bir türev ticareti, maruz kalmanın farklı yollarıdır. Birincisi, anahtarları kim kontrol ettiğini ve nereden para kazanabileceğini belirlemesini gerektirir. Bir listelenen ürün, bir profesyonel yapıya tutarını aktarabilir, ancak yönetim ücretini, ticaret kurallarını ve ürün fiyatı ve varlık değerinin olası farklılıklarını ekler. Ürün likiditesi ayrıca kendi pazarı ve saatine ve sadece Bitcoin işlemlerine bağlıdır."
+          "text": "Spot Bitcoin alımı, fiyatını izleyen borsa ürünü ve türev işlem farklı maruziyetler oluşturur. Spot yatırımda anahtarların kimde olduğu ve nakde dönüş yolu belirlenir. Borsa ürününde saklama, ücret ve işleyiş kuralları vardır. Türevde teminat, sözleşme koşulları ve pozisyonun tasfiye riski önem taşır."
         },
         {
           "type": "paragraph",
@@ -245,7 +309,7 @@
           "type": "heading",
           "id": "rotina",
           "level": 2,
-          "text": "6. Karar vermeden önce ne kaydetmelisiniz"
+          "text": "6. Karar vermeden önce neler kaydedilmeli?"
         },
         {
           "type": "list",
@@ -301,8 +365,8 @@
           "answer": "Alış–satış farkı en iyi alış ile satış fiyatı arasındadır. Kayma, gerçekleşen fiyatı işlem öncesi referansla karşılaştırır. Komisyon açıkça kesilen ücrettir. Aynı maliyeti iki kez saymamak için referansı yazın."
         },
         {
-          "question": "BTC/BRL ve BTC/USD neden farklı hareket edebilir?",
-          "answer": "Real cinsinden fiyat hem Bitcoin’in dolar fiyatına hem dolar/real kuruna bağlıdır. Her paritenin kendi emir defteri de vardır. Aynı anı karşılaştırın ve kur, piyasalar arası fark, dönüşüm gideri etkilerini ayrı değerlendirin."
+          "question": "BTC/TRY ile BTC/USD neden farklı hareket edebilir?",
+          "answer": "TL cinsinden fiyat, Bitcoin’in dolar fiyatı ve dolar/TL kurundan etkilenir. Her paritenin kendi emir defteri vardır. Aynı zamanı karşılaştırın, kur ile piyasalar arası fark ve dönüşüm ücretlerini ayrı ölçün."
         },
         {
           "question": "Varlıklarımı kendim saklarsam erişimden kim sorumlu?",
@@ -317,7 +381,7 @@
       "status": "published",
       "title": "Bireysel yatırımcı ekonomik döngüleri neden anlamalı?",
       "subtitle": "Ekonomik faaliyet, kredi ve enflasyon bütçeyi ve portföyü nasıl etkiler?",
-      "description": "Bir ekonomik döngünün aşamalarını ayırt etmeyi, faaliyet, enflasyon ve krediyi yorumlamayı ve bütçenin gelir şokuya dayanıklılığını test etmeyi öğrenin.",
+      "description": "Ekonomik döngünün aşamalarını ayırt edin, faaliyet, enflasyon ve kredi verilerini yorumlayın ve gelir şoklarına karşı bütçenizi test edin.",
       "category": "risk",
       "author": "Varejo Investidor Research",
       "personaLead": "formiga",
@@ -346,7 +410,7 @@
           "type": "heading",
           "id": "fases",
           "level": 2,
-          "text": "4 aşama, sabit bir takvim yok"
+          "text": "1. Dört aşama, sabit bir takvim yok"
         },
         {
           "type": "paragraph",
@@ -366,7 +430,7 @@
           "type": "heading",
           "id": "ciclos-paralelos",
           "level": 2,
-          "text": "Neden kredi döngüsü ve borsalı döngü bir arada gitmiyor"
+          "text": "2. Kredi ve borsa döngüleri neden her zaman eşzamanlı değildir?"
         },
         {
           "type": "paragraph",
@@ -384,31 +448,31 @@
           "type": "heading",
           "id": "indicadores",
           "level": 2,
-          "text": "Bir olasılık oluşturmadan önce ne gözlemlenir"
+          "text": "3. Hipotez kurmadan önce neler izlenmeli?"
         },
         {
           "type": "table",
-          "caption": "3 işaretler farklı yayınlar boyunca karşılaştırmak için",
+          "caption": "Veri açıklamalarında karşılaştırılacak üç gösterge",
           "headers": [
-            "işaret",
-            "Nerede gözlem",
-            "Yorum yapmaya dikkat edin"
+            "Gösterge",
+            "İzlenecek veri",
+            "Yorumlarken dikkat"
           ],
           "rows": [
             [
-              "faaliyetleri",
-              "Gerçek GSYİH, Üretim ve İş",
-              "Eşit dönemleri karşılaştırın; bir açıklama yeniden gözden geçirilebilir."
+              "Ekonomik faaliyet",
+              "Reel GSYH, üretim ve istihdam",
+              "Eşdeğer dönemleri karşılaştırın; veri revize edilebilir."
             ],
             [
-              "inflasyon",
-              "IPCA ve bileşenleri",
-              "Bir enflasyon düşüşü, fiyatların düştüğü anlamına gelmez."
+              "Enflasyon",
+              "Brezilya IPCA endeksi ve bileşenleri örneği",
+              "Enflasyonun yavaşlaması fiyatların düştüğü anlamına gelmez."
             ],
             [
               "Kredi",
-              "Alıcıya ücretler, koncessyonlar ve uygunsuzluk",
-              "Temel ücret kredi son ücret değildir."
+              "Borçlanma maliyeti, kredi kullandırımı ve temerrüt",
+              "Politika faizi kredinin nihai maliyeti değildir."
             ]
           ]
         },
@@ -420,7 +484,7 @@
           "type": "heading",
           "id": "comparacoes-e-revisoes",
           "level": 2,
-          "text": "Başlık okuma okumadan önce veri penceresini okuyun"
+          "text": "4. Başlığı okumadan önce veri dönemini inceleyin"
         },
         {
           "type": "paragraph",
@@ -442,7 +506,7 @@
           "type": "heading",
           "id": "choques",
           "level": 2,
-          "text": "İhtiyaç şoku, teklif şoku ve finansal sıkıntıları ayırın"
+          "text": "5. Talep şoku, arz şoku ve finansal stresi ayırın"
         },
         {
           "type": "paragraph",
@@ -460,11 +524,11 @@
           "type": "heading",
           "id": "liquidez-comportamento",
           "level": 2,
-          "text": "Kasa Test: Kararını Değiştiren Şok"
+          "text": "6. Nakit akışı testi: kararı değiştiren şok"
         },
         {
           "type": "paragraph",
-          "text": "Bir ailenin aylık geliri R$ 6.000, taksitler dahil temel giderleri R$ 4.500 ve kullanılabilir birikimi R$ 9.000 olsun. Gelir %30 düşer, giderler R$ 300 artarsa R$ 4.200 gelire karşı R$ 4.800 gider kalır. Aylık R$ 600 açık, gelirin tümünü kaybetmekten farklıdır: hiç gelir olmazsa aynı giderler ayda R$ 4.800 birikim tüketir."
+          "text": "Bir hanenin aylık geliri ₺48.000, taksitler dâhil temel giderleri ₺36.000, kullanılabilir birikimi ₺72.000 olsun. Gelir %30 düşerken giderler ₺2.400 artarsa, ₺33.600 gelir ve ₺38.400 gider kalır. Aylık ₺4.800 açık, gelirin tamamının ortadan kalkmasından farklıdır. Hiç gelir yoksa aynı giderler ayda ₺38.400 birikim tüketir."
         },
         {
           "type": "scene",
@@ -478,33 +542,33 @@
               "items": [
                 {
                   "label": "Aylık gelir",
-                  "value": "R$ 6.000"
+                  "value": "₺48.000"
                 },
                 {
                   "label": "Aylık gider",
-                  "value": "R$ 4.500"
+                  "value": "₺36.000"
                 },
                 {
                   "label": "Aylık bakiye",
-                  "value": "+R$ 1.500"
+                  "value": "+₺12.000"
                 }
               ]
             },
             {
               "label": "Gelir azaldı",
-              "description": "Bu varsayımlarda aylık R$ 600 açık, R$ 9.000 birikimi 15 ayda tüketir.",
+              "description": "Bu varsayımlarda aylık ₺4.800 açık, ₺72.000 birikimi 15 ayda tüketir.",
               "items": [
                 {
                   "label": "Aylık gelir",
-                  "value": "R$ 4.200"
+                  "value": "₺33.600"
                 },
                 {
                   "label": "Aylık gider",
-                  "value": "R$ 4.800"
+                  "value": "₺38.400"
                 },
                 {
                   "label": "Aylık bakiye",
-                  "value": "−R$ 600"
+                  "value": "−₺4.800"
                 }
               ]
             },
@@ -514,15 +578,15 @@
               "items": [
                 {
                   "label": "Aylık gelir",
-                  "value": "R$ 0"
+                  "value": "₺0"
                 },
                 {
                   "label": "Aylık gider",
-                  "value": "R$ 4.800"
+                  "value": "₺38.400"
                 },
                 {
                   "label": "Aylık bakiye",
-                  "value": "−R$ 4.800"
+                  "value": "−₺38.400"
                 }
               ]
             }
@@ -535,10 +599,40 @@
           "text": "Temel harcamaları ve parcelleri kaydedin, sonra kısmi kayıp ve toplam gelir kaybını simüle edin. iki eksikliği gerekli süre içinde kurtarabileceğiniz rezervle karşılaştırın."
         },
         {
+          "type": "table",
+          "caption": "Aylık nakit akışı ve acil durum birikimi (varsayımsal)",
+          "headers": [
+            "Aylık durum",
+            "Net nakit akışı",
+            "₺90.000 başlangıç rezervi"
+          ],
+          "rows": [
+            [
+              "Gelir ₺45.000; gider ₺30.000",
+              "+₺15.000",
+              "Rezerv kullanılmaz"
+            ],
+            [
+              "Gelir ₺25.000; gider ₺30.000",
+              "−₺5.000",
+              "18 ay"
+            ],
+            [
+              "Gelir ₺0; gider ₺30.000",
+              "−₺30.000",
+              "3 ay"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Her senaryoda gelir ve giderin sabit kaldığı, ek harcama ve getiri olmadığı varsayılmıştır. Nakit açığı başladığında, uzun vadeli varlıkları aceleyle satmadan önce yatırım katkıları ve rezervin ne kadar süre yeteceği değerlendirilir."
+        },
+        {
           "type": "heading",
           "id": "divida-e-liquidez",
           "level": 2,
-          "text": "Borç, zaman ve rezerv: zayıflık nerede ortaya çıkar"
+          "text": "7. Borç, vade ve rezerv: kırılganlık nerede ortaya çıkar?"
         },
         {
           "type": "paragraph",
@@ -550,17 +644,52 @@
         },
         {
           "type": "paragraph",
-          "text": "Yukarıdaki nakit testi, şoktan sonra giderlerin sabit kaldığını ve birikimin getiri veya yeni ödeme almadığını varsayar. Gerçekte fiyat ayarlamaları, beklenmedik giderler ve düzensiz gelir sonucu değiştirir. R$ 9.000’lik birikimden tek seferlik varsayımsal R$ 2.400 gider düşün: kalan R$ 6.600, aylık R$ 600 açığı 15 ay yerine 11 ay karşılar. Aylık simülasyon, yıllık ortalaması aynı iki bütçenin neden farklı riskler taşıyabildiğini gösterir."
+          "text": "Nakit testi, şok sonrası giderlerin sabit kaldığı ve rezervin getiri veya yeni ödeme almadığı varsayımına dayanır. Gerçekte fiyat değişimleri, beklenmedik giderler ve düzensiz gelir sonucu etkiler. ₺72.000 rezervden tek seferde varsayımsal ₺19.200 gider çıkarsa, geriye kalan ₺52.800 aylık ₺4.800 açığı 15 ay yerine 11 ay karşılar. Aylık simülasyon, yıllık ortalamaları aynı iki bütçenin neden farklı risk taşıdığını gösterir."
         },
         {
           "type": "heading",
           "id": "negocios",
           "level": 2,
-          "text": "Marj ve kasayı okuyun, sadece satış artışı değil"
+          "text": "8. Yalnızca satış artışına değil, marjlara ve nakde bakın"
         },
         {
           "type": "paragraph",
-          "text": "Ekonomi yavaşlarken bir şirket satışlarını korusa bile kâr marjı daralabilir. Aylık satış R$ 100.000, değişken maliyet R$ 60.000 ve sabit faaliyet gideri R$ 30.000 olsun. Faiz ve vergiden önce R$ 10.000 kalır. Satış %10 azalır ve değişken maliyet gelirin %60’ı olarak kalırsa sonuç R$ 6.000’e, yani %40 düşer; sabit giderler satışla birlikte düşmez."
+          "text": "Ekonomi yavaşlarken bir şirket satışlarını korusa bile kâr marjı daralabilir. Aylık satış ₺800.000, değişken maliyet ₺480.000, sabit faaliyet gideri ₺240.000 olsun. Faiz ve vergiden önce ₺80.000 kalır. Satış %10 azalır ve değişken maliyet satışların %60’ı olarak kalırsa kâr ₺48.000’e, yani %40 düşer; sabit giderler satışla birlikte otomatik olarak azalmaz."
+        },
+        {
+          "type": "table",
+          "caption": "Satış değişiminin faaliyet kârına etkisi (varsayımsal)",
+          "headers": [
+            "Aylık bileşen",
+            "Başlangıç",
+            "Satış %20 düşünce"
+          ],
+          "rows": [
+            [
+              "Satışlar",
+              "₺500.000",
+              "₺400.000"
+            ],
+            [
+              "Değişken gider (%60)",
+              "₺300.000",
+              "₺240.000"
+            ],
+            [
+              "Sabit gider",
+              "₺150.000",
+              "₺150.000"
+            ],
+            [
+              "Faaliyet kârı",
+              "₺50.000",
+              "₺10.000"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Satışlar %20 düşerken faaliyet kârı %80 azalır. Sabit giderler satışlarla birlikte gerilemediğinden kâr daha sert tepki verir. Bu örnek faiz ve vergileri içermez; şirketin ayrıca nakit akışı, borç vadeleri ve likiditesi incelenmelidir."
         },
         {
           "type": "paragraph",
@@ -574,7 +703,7 @@
           "type": "heading",
           "id": "patrimonio-longo-prazo",
           "level": 2,
-          "text": "Ekonomi’den Portföy’e"
+          "text": "9. Ekonomiden portföye"
         },
         {
           "type": "paragraph",
@@ -596,7 +725,7 @@
           "type": "heading",
           "id": "roteiro-de-acompanhamento",
           "level": 2,
-          "text": "Her haber için tepki vermeden fırsatları test etme rutin"
+          "text": "10. Her habere tepki vermeden fırsatları değerlendirme rutini"
         },
         {
           "type": "paragraph",
@@ -681,7 +810,7 @@
           "type": "heading",
           "id": "liquidez-e-juros",
           "level": 2,
-          "text": "Piyasa fiyatları ve piyasa beklediği fiyatlar"
+          "text": "1. Bugünkü fiyat ve piyasanın beklentisi"
         },
         {
           "type": "paragraph",
@@ -707,7 +836,7 @@
           "type": "heading",
           "id": "indice-dolar",
           "level": 2,
-          "text": "Büyük bir endeks ülkesinin tahmini değildir"
+          "text": "2. Geniş dolar endeksi ülkenizin döviz kuru değildir"
         },
         {
           "type": "paragraph",
@@ -723,7 +852,7 @@
           "type": "heading",
           "id": "par-e-cesta",
           "level": 2,
-          "text": "Aynı yüksek farklı hikayeler anlatabilir"
+          "text": "3. Aynı yükseliş farklı nedenlerden kaynaklanabilir"
         },
         {
           "type": "paragraph",
@@ -731,7 +860,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Birim fiyatı yorumunu değiştirir. eğer USD/BRL çift 5,00'den 5,50'ye geçerse, bir dolar daha gerçek% 10'u satın alır. dolar olarak ölçülen gerçek% 0,20'den 0,1818'e kadar, yaklaşık% 9,09'a düşer. Yüzde oranları simetrik değildir çünkü dener değişir. grafikleri karşılaştırırken, öncelikle yerel para biriminde doların değerini veya yerel para biriminin değerini dolar olarak ölçüyorsanız belirleyin."
+          "text": "Kotasyonun birimi yorumu değiştirir. Varsayımsal USD/TRY kuru ₺40’tan ₺44’e yükselirse, dolar %10 daha fazla TL satın alır. Tersinden, TL’nin dolar cinsinden değeri yaklaşık %9,09 azalır. Yüzde değişimleri simetrik değildir; payda değişir. Grafikleri karşılaştırırken doların yerel para birimiyle değerini mi, yoksa yerel paranın dolarla değerini mi ölçtüğünüzü belirleyin."
         },
         {
           "type": "paragraph",
@@ -741,11 +870,11 @@
           "type": "heading",
           "id": "credito-em-dolar",
           "level": 2,
-          "text": "Borç maliyeti, ana sabitle bile değişir."
+          "text": "4. Anapara sabitken bile borç maliyeti değişebilir"
         },
         {
           "type": "paragraph",
-          "text": "Bir şirket yerel para biriminde alır ve 100 bin dolar borçlu olur. eğer her dolar yerel para biriminin 5,00'den 5,50'ye geçerse, borç 500 bin'den 550 bin'e geçerse, faiz sayılmaz ve döviz koruması yoktur. dolar gelirleri bu etkiyi bir kısmını telafi edebilir, ancak koruma değerlere ve tarihlere bağlıdır: gelecek yıl gelir yarın kazanan borçları ödemez."
+          "text": "TL geliri olan bir şirketin US$ 100.000 borcu olsun. Varsayımsal USD/TRY kuru ₺40’tan ₺44’e yükselirse, faiz ve kur koruması hariç karşılık ₺4.000.000’dan ₺4.400.000’a çıkar. Dolar geliri etkinin bir bölümünü telafi edebilir; ancak tutarlar ve tarihler önemlidir. Gelecek yıl elde edilecek gelir yarın vadesi dolacak borcu karşılayamaz."
         },
         {
           "type": "scene",
@@ -755,7 +884,7 @@
           "states": [
             {
               "label": "Başlangıç kuru",
-              "description": "Kur 5,00 iken borç 500.000 yerel para birimine karşılık gelir.",
+              "description": "Varsayımsal kur dolar başına ₺40 iken borç ₺4.000.000’a karşılık gelir.",
               "items": [
                 {
                   "label": "Borç anaparası",
@@ -763,17 +892,17 @@
                 },
                 {
                   "label": "Döviz kuru",
-                  "value": "5,00 dolar başına"
+                  "value": "₺40/USD"
                 },
                 {
-                  "label": "Yerel para karşılığı",
-                  "value": "500.000"
+                  "label": "TL karşılığı",
+                  "value": "₺4.000.000"
                 }
               ]
             },
             {
               "label": "Dolar pahalandı",
-              "description": "Dolar borcu aynı kalır. Faiz ve kur koruması hariç şirketin 50.000 yerel para birimine daha ihtiyacı vardır.",
+              "description": "Dolar borcu değişmez. Faiz ve kur koruması hariç şirketin ₺400.000 daha fazla TL’ye ihtiyacı vardır.",
               "items": [
                 {
                   "label": "Borç anaparası",
@@ -781,11 +910,11 @@
                 },
                 {
                   "label": "Döviz kuru",
-                  "value": "5,50 dolar başına"
+                  "value": "₺44/USD"
                 },
                 {
-                  "label": "Yerel para karşılığı",
-                  "value": "550.000 (+10%)"
+                  "label": "TL karşılığı",
+                  "value": "₺4.400.000 (+%10)"
                 }
               ]
             }
@@ -800,6 +929,36 @@
           "text": "Görüntülenen değişim, finansman referans oranı ve bu referansla ilgili alıcı tarafından ödenen faiz farkı ayrı ayrı görmeye değer en az üç fiyat vardır. dolar borçunun ana değişmediği halde, yerel para birimindeki toplam maliyet, döviz devalüasyonu, referans oranının yüksekliği, kredi çekiminde kötüleşme veya üçün bir kombinasyonu ile yükselebilir. borçun zaten sabit bir oranı varsa, yeni referanslar sözleşmeli kuponunu değiştirmez, ancak kazanırken yeniden finanse etme maliyetini değiştirebilir."
         },
         {
+          "type": "table",
+          "caption": "US$ 1.000 tutarındaki ödemeye kur etkisi (varsayımsal)",
+          "headers": [
+            "USD başına TRY",
+            "Ödeme tutarı",
+            "Referansa göre fark"
+          ],
+          "rows": [
+            [
+              "₺40",
+              "₺40.000",
+              "₺0"
+            ],
+            [
+              "₺42",
+              "₺42.000",
+              "+₺2.000"
+            ],
+            [
+              "₺38",
+              "₺38.000",
+              "−₺2.000"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Dolar cinsinden borç değişmez. Referansa göre %5 kur hareketi, dönüşüm maliyetleri hariç ₺2.000 fark yaratır. Ödeme tarihini ve o tarihte kullanılabilecek likiditeyi birlikte değerlendirin; bu kurlar güncel piyasa verisi değildir."
+        },
+        {
           "type": "paragraph",
           "text": "BIS, küresel likidite göstergeleri aracılığıyla yayıncı yetkisi dışındaki alıcılar için yabancı para biriminde kredi eşlik eder. Bu ölçüm, fiyatı çok fazla harekete geçmeden satın alma veya satma olasılığı ile ilgili bir ticaretin likiditesinden farklıdır. Dolarda daha fazla kredi, her pazarın intradiary derinliğe sahip olduğu anlamına gelmez; belirli bir saatte az miktar da küresel finansman eksikliğine işaret etmez. Farklı ölçekler ve sorular vardır."
         },
@@ -807,7 +966,7 @@
           "type": "heading",
           "id": "mercado-e-financiamento",
           "level": 2,
-          "text": "Para talep faizlerden daha fazlasını açıklıyor"
+          "text": "5. Nakit talebi faizden daha açıklayıcı olduğunda"
         },
         {
           "type": "paragraph",
@@ -823,27 +982,27 @@
         },
         {
           "type": "table",
-          "caption": "Araştırma fırsatları, tahmin kuralları değil",
+          "caption": "Araştırılacak hipotezler, tahmin kuralları değil",
           "headers": [
-            "İhtiyaç",
-            "İzlenmesi gereken yollar",
-            "Tamamlanmadan önce ne kontrol etmeliyiz"
+            "Hipotez",
+            "İzlenecek göstergeler",
+            "Sonuçtan önce kontrol"
           ],
           "rows": [
             [
-              "ABD'de faiz şaşkınlığı",
-              "Kısa vadeli gelirler yükseliyor ve dolar duyurulduktan sonra güçleniyor.",
-              "Hareket beklenenden daha fazlasını aşar ve birkaç çiftte ortaya çıkar mı?"
+              "ABD faiz sürprizi",
+              "Açıklamadan sonra kısa vadeli getiriler ve dolar yükselir.",
+              "Hareket beklentiyi aşıyor ve birden fazla paritede görülüyor mu?"
             ],
             [
-              "Kredi Stresi",
-              "Özel borç ve eşdeğer kamu borçları arasındaki gelir farkı daha yüksektir.",
-              "Para talep ve finansman zorlukları belirtileri var mı?"
+              "Kredi stresi",
+              "Özel sektör borçları ile eşdeğer kamu borçları arasındaki getiri farkı genişler.",
+              "Nakit talebi ve finansman zorluğu belirtileri var mı?"
             ],
             [
-              "Bir ülkenin özel faktörü",
-              "Yerel para birimi değerini kaybeder, geniş kasta ise az değişir.",
-              "Hareket yerel etkinlikle aynı mı? diğer benzer para birimleri aynı mı yaptı?"
+              "Ülkeye özgü etken",
+              "Yerel para değer kaybederken geniş dolar sepeti çok az değişir.",
+              "Yerel olayla örtüşüyor mu? Benzer para birimleri aynı yönde mi hareket ediyor?"
             ]
           ]
         },
@@ -851,7 +1010,7 @@
           "type": "heading",
           "id": "implicacoes-patrimonio",
           "level": 2,
-          "text": "Varlıkların geri dönüşü ve para biriminin etkisi"
+          "text": "6. Varlık getirisi ve döviz kurunun etkisi"
         },
         {
           "type": "paragraph",
@@ -866,6 +1025,36 @@
           "text": "Bir para birimi dışarı çıkış göstermediği kadar para birimi maruz kalma vardır. yerel para biriminde ticaret yapan bir eylem, dolar gelirinin büyük bir kısmını veya ilgili dış borçlu bir şirket temsil edebilir. Öte yandan, başka bir para biriminde ticaret yapan bir pay satın almak, fonun sonucu hangi para birimlerini kendiliğinden belirlemez. Önemli olan varlık ve borçların, akışların para birimlerinin ve koruma varlığıdır. ticaret para birimi, referans para birimi ve ekonomik risk arasındaki farkı ayırt etmek, aynı maruz kalmayı iki kez saymaktan kaçınır."
         },
         {
+          "type": "table",
+          "caption": "Dolar bazlı yatırımın TL cinsinden getirisi (varsayımsal)",
+          "headers": [
+            "Başlangıç ₺100.000",
+            "Varlık × kur katsayısı",
+            "Son brüt değer"
+          ],
+          "rows": [
+            [
+              "Varlık +%10; dolar +%5",
+              "1,10 × 1,05",
+              "₺115.500"
+            ],
+            [
+              "Varlık +%10; dolar −%5",
+              "1,10 × 0,95",
+              "₺104.500"
+            ],
+            [
+              "Varlık −%10; dolar +%5",
+              "0,90 × 1,05",
+              "₺94.500"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Bu sonuçlar masraf ve vergi öncesi sırasıyla TL cinsinden +%15,5, +%4,5 ve −%5,5 getiri anlamına gelir. Kur, dolar cinsinden fiyat değişiminin etkisini artırabilir veya azaltabilir. Yüzdeleri toplamak yerine değişim katsayıları çarpılır."
+        },
+        {
           "type": "paragraph",
           "text": "Koruma ayrıca bir süre ve maliyet vardır ve kısmi olabilir. tahmini bir harcamanın% 50'sini kapatmak sözleşme koşullarında kapalı parça üzerindeki döviz etkilerini azaltır. kalan tarafın riski ortadan kaldırmaz ve kapalı değerin daha büyük, daha az veya gecikme olursa uygun kalmasını garanti etmez. bir ürünü incelemek için, koruma amacını, ayarların sıklığını ve hangi para birimlerinin kaplandığını açıklayan belgeyi okuyun. sonuç, kaynak varlığı eşit olduğunda bile koruma olmayan bir pozisyondan farklı olabilir."
         },
@@ -873,7 +1062,7 @@
           "type": "heading",
           "id": "despesas-e-horizontes",
           "level": 2,
-          "text": "Para biriminin kullanımı ve para birimi vardır."
+          "text": "7. Paranın kullanılacağı tarih ve para birimi"
         },
         {
           "type": "paragraph",
@@ -881,7 +1070,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Bir tahmin tablosu değil, duyarlılık tablosu hazırlayın. Gelecekte US$ 2.000 harcama için 4,75, 5,00 ve 5,50 kurlarını deneyin. Brüt tutarlar sırasıyla R$ 9.500, R$ 10.000 ve R$ 11.000’dir. Real cinsinden gelir en pahalı senaryoyu karşılamıyorsa, bu yükümlülüğün kura duyarlılığını gösterir; kurun 5,50’ye ulaşacağı anlamına gelmez. Dönüşümün gerçek maliyetini ve paraya ihtiyaç duyulacak tarihi de karşılaştırın."
+          "text": "Tahmin yerine duyarlılık tablosu hazırlayın. US$ 2.000 tutarında gelecekteki bir ödeme için dolar başına varsayımsal ₺38, ₺40 ve ₺44 kurlarını deneyin. Brüt ödemeler sırasıyla ₺76.000, ₺80.000 ve ₺88.000 olur. TL gelirinin en pahalı senaryoya yetmemesi kur duyarlılığını gösterir; kurun ₺44’e ulaşacağı anlamına gelmez. Gerçek dönüşüm maliyetini ve ödeme tarihini de inceleyin."
         },
         {
           "type": "paragraph",
@@ -891,7 +1080,7 @@
           "type": "heading",
           "id": "dados-e-limites",
           "level": 2,
-          "text": "Nasıl bir okuma yapılır ve nasıl incelenebilir"
+          "text": "8. Yeniden sınanabilir bir analiz nasıl yapılır?"
         },
         {
           "type": "paragraph",
@@ -909,7 +1098,7 @@
           "type": "heading",
           "id": "roteiro-leitura",
           "level": 2,
-          "text": "tamamlamadan önce ne yapmalıyız"
+          "text": "9. Sonuca varmadan önce neler kontrol edilmeli?"
         },
         {
           "type": "list",
@@ -972,15 +1161,15 @@
       "status": "published",
       "title": "Servet birikiminde ETF’ler ve küresel hisseler",
       "subtitle": "Küresel çekirdek, tekil pozisyonlar ve döviz riskini bir araya getirmek",
-      "description": "Tekrarlanan varlıkları tanımayı, döviz etkilerini hesaplamayı ve uluslararası bir portföyün dengelenmesi için kuralları belirlemeyi öğrenin.",
+      "description": "Örtüşen varlıkları belirleyin, döviz etkisini hesaplayın ve uluslararası portföyü yeniden dengelemek için kurallar oluşturun.",
       "category": "wealth",
       "author": "Varejo Investidor Research",
       "personaLead": "formiga",
       "datePublished": "2026-03-08",
       "dateModified": "2026-12-08",
       "image": "/mercados/editorial/etfs-v1.webp",
-      "imageAlt": "Xylogravura'da Harpia, iki küresel varlık kabuğunu gözlemliyor",
-      "imageCaption": "Kestilerin bileşimi, farklı risk kaynakları olup olmadığını veya aynı varlıklar için sadece iki araç olup olmadığını gösterir.",
+      "imageAlt": "Harpia iki küresel varlık sepetini inceliyor.",
+      "imageCaption": "Sepetlerin bileşimi, iki farklı araç mı yoksa farklı risk kaynakları mı bulunduğunu gösterir.",
       "tags": [
         "ETF’ler",
         "Uluslararası eylemler",
@@ -1001,7 +1190,7 @@
           "type": "heading",
           "id": "etfs-papel",
           "level": 2,
-          "text": "1. ETF portföyünde ne için kullanılır?"
+          "text": "1. ETF’nin portföydeki işlevi nedir?"
         },
         {
           "type": "paragraph",
@@ -1015,7 +1204,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Farklı zamanlarla üç kutuyu düşünün. altı ayda 18 bin R$'a ihtiyacı olan bir aile bu taahhütü 15 yıl içinde bir hedef gibi ele alamaz. erken kazananı ayırmak, düşen hisse senetlerini satmak zorunda kalma riskini azaltır. sadece düşen sermayeyi tahmin ettikten sonra, küresel çekirdek ne kadar olacağını ve ne kadar ikna pozisyonlarında kalacağını seçmek anlamlıdır. ailenin geliri de satın aldığı hisse senetlerinin aynı sektörüne bağlı ise, bu sektörün riski zaten portföyün dışında mevcuttur."
+          "text": "Üç farklı vadeye sahip hedef düşünün. Altı ay içinde ₺144.000 harcaması olan bir hane, bu yükümlülüğü 15 yıllık hedefi gibi değerlendiremez. Yakın giderleri ayırmak, düşen hisse senetlerini zorunlu olarak satma riskini azaltır. Ancak uzun vadede kullanılabilecek sermaye belirlendikten sonra küresel çekirdek ve uydu pozisyonların ağırlıkları seçilir. Hane geliri de satın aldığı hisselerin sektörüne bağlıysa sektör riski portföy dışına taşar."
         },
         {
           "type": "paragraph",
@@ -1023,27 +1212,27 @@
         },
         {
           "type": "table",
-          "caption": "Her pozisyonun çözmesi gerekenler",
+          "caption": "Her pozisyonun portföydeki görevi",
           "headers": [
-            "katman",
-            "fonksiyonu",
-            "Gözlemleme riski"
+            "Katman",
+            "İşlevi",
+            "İzlenecek risk"
           ],
           "rows": [
             [
-              "Likişli sözleşmeler için",
-              "Volatile varlıkları satmadan tahmin edilebilir harcamaları ödemek",
-              "Tarih ve para birimi arasındaki boşluk"
+              "Yükümlülükler için likidite",
+              "Oynak varlıkları satmadan öngörülebilir giderleri karşılamak",
+              "Vade ve para birimi uyumsuzluğu"
             ],
             [
               "Küresel hisseler",
-              "İşletmelere ve pazarlara maruz kalma",
-              "Birkaç ülkede veya gruplarda endeks konsantrasyonu"
+              "Şirketlere ve piyasalara yatırım maruziyeti sağlamak",
+              "Endeksin birkaç ülke veya grupta yoğunlaşması"
             ],
             [
-              "Satellite pozisyonları",
-              "Bir tez için kasıtlı maruz kalma artışı",
-              "Yüzey, özel kayıp ve bakım maliyeti"
+              "Uydu pozisyonlar",
+              "Belirli bir teze yönelik maruziyeti bilinçli artırmak",
+              "Aşırı ağırlık, varlığa özgü kayıp ve sürdürme maliyeti"
             ]
           ]
         },
@@ -1051,7 +1240,7 @@
           "type": "heading",
           "id": "sobreposicao",
           "level": 2,
-          "text": "2. Portföyün gerçekten kaç farklı varlığı var?"
+          "text": "2. Portföy gerçekten kaç farklı varlık içeriyor?"
         },
         {
           "type": "paragraph",
@@ -1104,39 +1293,69 @@
         },
         {
           "type": "paragraph",
-          "text": "Aynı düşünceyi sektör, ülke ve ekonomik grup için uygulayın. başka bir fantezi örneğinde, R$ 60 bin, teknoloji %25 ile bir ETF'de ve R$ 40 bin, tamamen teknolojik bir sektör tabanında. ilk araçta R$ 15 bin ve ikinci içinde R$ 40 bin veya portföyün %55'i. Ürünleri broker başına ayırmak bu hesabı değiştirmez. Ayrıca pozisyon dosyası tarihini kontrol edin: aylar önce kompozisyonla bugün ölçmek, endeks ve ağırlık değişikliklerini gizleyebilir."
+          "text": "Aynı hesabı sektör, ülke ve ekonomik gruplar için uygulayın. Varsayımsal ₺480.000 tutarında ETF’nin %25’i teknoloji, ₺320.000 tutarındaki ikinci fonun tamamı teknoloji olsun. İlk üründeki teknoloji maruziyeti ₺120.000, ikinci üründeki ₺320.000 olup toplam portföyün %55’idir. Ürünleri farklı aracı kurumlarda tutmak bu hesabı değiştirmez. Pozisyon listesinin tarihini de kontrol edin."
         },
         {
           "type": "paragraph",
           "text": "Birden fazla kez görünen bir şirket farklı borsalarda ticaret sınıfları veya gelirleri olabilir. konsantrasyonu değerlendirmek için yayıncı tarafından bu pozisyonları ekleyin. Sonra iki harita ayırın: şirketlerin ev ve gelirlerin ekonomik kaynağı, raporlar bu açılımı açıkladığında. Bir ABD listelenen şirket birçok ülkede satabilir; Birden fazla ülkeden bir şirket portföyü aynı yarı sürücü zinciri veya aynı nihai müşteriye bağlı olabilir. Bu haritalar hiçbiri diğerini değiştirmez."
         },
         {
+          "type": "table",
+          "caption": "İki ETF içindeki aynı şirketin toplam ağırlığı (varsayımsal)",
+          "headers": [
+            "Yatırım",
+            "X şirketinin ağırlığı",
+            "X maruziyeti"
+          ],
+          "rows": [
+            [
+              "ETF A ₺300.000",
+              "%8",
+              "₺24.000"
+            ],
+            [
+              "ETF B ₺200.000",
+              "%15",
+              "₺30.000"
+            ],
+            [
+              "Portföy ₺500.000",
+              "Toplam %10,8",
+              "₺54.000"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "İki ürün aynı riskin iki farklı kaynağı olmayabilir. ₺24.000 ile ₺30.000 tutarlarını tek bir ekonomik maruziyet olarak değerlendirin. Farklı ETF’lerin aynı tarihli bileşimlerini kullanın; X gerçek bir şirketi veya önerilen yatırımı temsil etmez."
+        },
+        {
           "type": "heading",
           "id": "acoes-globais",
           "level": 2,
-          "text": "3. Değişim hareket ederken ne değişir?"
+          "text": "3. Döviz kuru değiştiğinde ne değişir?"
         },
         {
           "type": "paragraph",
-          "text": "Bir yatırım% 10 yükselir ve dolar% 8 düşerse, gerçekte brüt geri dönüş 1,10 × 0,92 − 1 = 1,2%. Bu, başlangıçta ve sonunda dönüşüm, maliyetler ve vergi olmadan göz önünde bulundurulur. bir hisse senedi ticareti için kullanılan para birimi, tek başına tüm döviz maruz kalmasını ortaya çıkarmaz: fonun varlıklarını ve varlığını inceleyin, hedge veya döviz koruması."
+          "text": "Bir yatırım dolar cinsinden %10 yükselir, dolar TL karşısında %8 düşerse TL cinsinden brüt getiri 1,10 × 0,92 − 1 = %1,2’dir. Başlangıç ve bitişte dönüşüm yapıldığı, maliyet ve vergi olmadığı varsayılır. Bir ETF’nin işlem gördüğü para birimi tüm kur riskini tek başına göstermez. Fonun dayanak varlıklarını ve kur koruması politikasını inceleyin."
         },
         {
           "type": "paragraph",
-          "text": "Tablo üzerinde üç sütun tutun: para birimi, kvota ticaret yapılır, fon raporu referans para birimi ve varlıkların portföyünü maruz kalan para birimi veya piyasalar. gerçek olarak ticaret edilen bir ETF, dövizü nötralize etmeden yabancı bir endeksle eşlik edebilir. dolar olarak ticaret edilen bir ETF, yen, euro veya diğer para birimlerinde ekonomik sonuçları olan hisse senetlerini tutabilir. kvota para birimini bilmek, harcamalarınızın para biriminde geri dönüşü hesaplamak için gereklidir, ancak riskin nereden geldiğini belirlemek için yeterli değildir."
+          "text": "Üç bilgiyi ayrı sütunlara kaydedin: payın işlem gördüğü para, fonun raporlama para birimi ve dayanak varlıkların maruz kaldığı para birimleri veya piyasalar. TL cinsinden işlem gören ETF, kur riskini ortadan kaldırmadan yabancı endeksi izleyebilir. Dolarla işlem gören bir fon, yen veya avro üzerinden gelir elde eden şirketleri de tutabilir. Harcama para birimiyle getiri hesaplamak için işlem para birimi önemlidir, ancak riskin kaynağını belirlemeye tek başına yetmez."
         },
         {
           "type": "paragraph",
-          "text": "R$ 10.000’i dolar başına R$ 5,00’dan çevirince başlangıçta US$ 2.000 elde edilir. Yatırım %10 yükselirse bakiye US$ 2.200 olur. Dolar R$ 4,60 ise geri dönüşüm R$ 10.120; dolar R$ 5,40 olsaydı R$ 11.880 ederdi. Her iki durumda da varlık ve dolar getirisi aynı. Değişimleri doğrudan toplamayın: ikinci değişim, ilkinin değiştirdiği tutar üzerinde gerçekleşir."
+          "text": "₺80.000 tutarını dolar başına varsayımsal ₺40 kurundan çevirdiğinizde US$ 2.000 elde edersiniz. Yatırım %10 yükselirse bakiye US$ 2.200 olur. Dolar ₺36,80 olursa dönüşüm ₺80.960; ₺43,20 olursa ₺95.040 eder. Varlığın dolar getirisi iki senaryoda da aynıdır. İkinci değişim, ilkinin değiştirdiği tutara uygulandığından katsayılar çarpılır."
         },
         {
           "type": "paragraph",
-          "text": "Bir döviz koruması olan bir sınıf, politikaların kapsayacağı maruz kalmanın bir kısmını azaltabilir, ancak hisse senetlerinin düşmesine karşı koruyamaz. Hangi para birimini korumaya çalıştığını, korumanın tamamını veya kısmen olup olmadığını, ne sıklıkla ayarlandığını ve ne kadar maliyeti olduğunu araştırın. Bir gelecekteki harcamayı başka bir para biriminde ödemek istiyorsanız, maruz kalmayı bu yükümlülüğe kıyasla, yalnızca uygulamada gerçek olarak dönüştürülen bilanço ile değil."
+          "text": "Kur korumalı bir pay sınıfı belirli bir döviz maruziyetini azaltabilir, ancak hisse fiyatlarının düşüşüne karşı otomatik koruma sağlamaz. Korunan para birimini, koruma oranını, ayarlama sıklığını ve maliyetini inceleyin. Gelecekte başka bir para birimiyle ödeme yapacaksanız maruziyeti uygulamadaki TL karşılığı ile değil, öncelikle o ödeme yükümlülüğüyle kıyaslayın."
         },
         {
           "type": "heading",
           "id": "custos-e-execucao",
           "level": 2,
-          "text": "4. Fiyat, maliyet ve fiyat"
+          "text": "4. Maliyet, fiyat ve net varlık değeri"
         },
         {
           "type": "paragraph",
@@ -1150,7 +1369,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Maliyetleri meydana geldikleri ana göre karşılaştırın. Fon ücreti düzenli olarak alınır ve zamanla payın değerini azaltır. Alış–satış farkı ise gerçekleşmeye açık en iyi alış ve satış fiyatları arasındaki farktır. Varsayımsal olarak alış R$ 99,90, satış R$ 100,10 ise fark R$ 0,20 veya R$ 100 orta fiyatın %0,20’sidir. Emirler değişmez ve miktar yeterliyse satış fiyatından alıp hemen alış fiyatından satmak, diğer masraflar öncesinde pay başına R$ 0,20 tutar. Daha büyük bir emir farklı fiyatlardan gerçekleşebilir."
+          "text": "Maliyetler farklı zamanlarda oluşur. Düzenli fon gideri payın değerini zamanla azaltır. Alış satış farkı, en yüksek alış ve en düşük satış fiyatı arasındaki farktır. Varsayımsal alış ₺799,20, satış ₺800,80 ise fark ₺1,60 veya ₺800 orta fiyatın %0,20’sidir. Emirler değişmediğinde ve yeterli miktar varken alıp anında satmak diğer ücretler öncesi pay başına ₺1,60 maliyet yaratır."
         },
         {
           "type": "paragraph",
@@ -1160,7 +1379,7 @@
           "type": "heading",
           "id": "criacoes-resgates",
           "level": 2,
-          "text": "5. Neden bir sermaye değeri sermaye değeri kaçabilir?"
+          "text": "5. ETF payının piyasa fiyatı neden net varlık değerinden farklı olabilir?"
         },
         {
           "type": "paragraph",
@@ -1168,13 +1387,13 @@
         },
         {
           "type": "paragraph",
-          "text": "Eğer kvota R$ 102'de ve son açıklanan varlık değeri R$ 100 ise, görünen ödül% 2'dir. referans değeri henüz güncellenmemişken temel varlıklar zaten değerlendirilmişse, bir kısmı veya tüm sapma saatlik olabilir, aşırı fiyat değil. zamanlamaları, bilgilendirilmiş değer metodolojisi ve kitap derinliği inceleyin. Ekran üzerinde ticaret edilen hacim bir ipucu, tam bir likidite ölçümü değil: aynı zamanda kâğıt pazarlarını ve karşı tarafların mevcutluğunu ithal ederler."
+          "text": "ETF payı ₺816’dan işlem görüyor ve son açıklanan net varlık değeri ₺800 ise görünen prim %2’dir. Dayanak varlıklar yükselmiş ancak referans değer henüz güncellenmemişse farkın tamamı veya bir bölümü zamanlamadan kaynaklanabilir. Aşırı fiyat sonucuna varmadan önce yayımlanma saatini, değerleme metodunu ve emir defteri derinliğini kontrol edin."
         },
         {
           "type": "heading",
           "id": "selecao-veiculos",
           "level": 2,
-          "text": "6. İki benzer ETF farklı sonuçlar verebilir"
+          "text": "6. Benzer iki ETF farklı getiriler sağlayabilir"
         },
         {
           "type": "paragraph",
@@ -1182,7 +1401,37 @@
         },
         {
           "type": "paragraph",
-          "text": "Düzenli yatırdığınız tutara göre maliyeti hesaplayın. R$ 20 tutarında varsayımsal sabit ücret, alış–satış farkı ve kur masrafı öncesinde, R$ 500 yatırımın %4’ü ve R$ 5.000 yatırımın %0,4’üdür. Yatırımları birleştirmek komisyonun payını azaltabilir, ancak paranın bir kısmı daha uzun süre piyasa dışında kalır. İlk masrafı düzenli fon ücreti ve fiilen uygulanan saklama, havale ve yeniden yatırım masraflarıyla karşılaştırın. Farklı hesap türleri, fon veya yatırımcı yerleşimleri için aynı vergi kuralını varsaymayın."
+          "text": "Düzenli yatırım tutarınız üzerindeki sabit ücretin etkisini hesaplayın. Ayrı bir varsayımda ₺160 sabit ücret, alış satış farkı ve kur masrafı öncesinde ₺4.000 yatırımın %4’ü, ₺40.000 yatırımın %0,4’üdür. Yatırımları birleştirmek komisyon oranını azaltabilir; ancak paranın bir bölümü daha uzun süre piyasa dışında kalır. İlk masraf ile düzenli fon, saklama, transfer ve yeniden yatırım masraflarını karşılaştırın. Farklı fon, hesap veya vergi yerleşimlerinde aynı vergi kuralını varsaymayın."
+        },
+        {
+          "type": "table",
+          "caption": "Sabit işlem ücreti ve yatırım tutarı (varsayımsal)",
+          "headers": [
+            "Yatırım tutarı",
+            "Sabit ücret",
+            "Ücret oranı"
+          ],
+          "rows": [
+            [
+              "₺2.500",
+              "₺50",
+              "%2"
+            ],
+            [
+              "₺10.000",
+              "₺50",
+              "%0,5"
+            ],
+            [
+              "₺25.000",
+              "₺50",
+              "%0,2"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Sabit ücretin yatırılan tutara oranı, tutar büyüdükçe düşer. Bu örnek yalnızca sabit ücreti ölçer; alış satış farkı, döviz maliyeti, düzenli fon ücreti, vergi ve yatırımın gecikmesi hesaba katılmamıştır. Rakamlar herhangi bir aracı kurumun gerçek tarifesi değildir."
         },
         {
           "type": "paragraph",
@@ -1192,11 +1441,11 @@
           "type": "heading",
           "id": "rebalanceamento",
           "level": 2,
-          "text": "7. Disiplin ve tahminleri karıştırmadan nasıl yeniden dengelenir"
+          "text": "7. Tahmin yürütmeden disiplinli yeniden dengeleme"
         },
         {
           "type": "paragraph",
-          "text": "R$ 100.000’lik portföyde R$ 77.000 çekirdekte, R$ 23.000 uydu pozisyonlarda olsun. Fiyatlar sabitken uydulara R$ 10.000 eklemek portföyü R$ 110.000’e çıkarır; çekirdek R$ 77.000, uydular R$ 33.000, yani tam %70 ve %30 olur. R$ 5.000’lik ekleme çekirdeği yaklaşık %73,3’e, hedef orana değil ama belirlenen aralığa getirir. İşlemden önce hedefe mi, yalnızca aralığa mı dönüleceğini belirleyin."
+          "text": "₺800.000 portföyün ₺616.000 tutarı çekirdekte, ₺184.000 tutarı uydu pozisyonlarda olsun. Fiyatlar sabitken uyduya ₺80.000 eklemek portföyü ₺880.000’e çıkarır: ₺616.000 çekirdek ve ₺264.000 uydu, tam %70 ve %30. ₺40.000 ekleme çekirdeğin oranını yaklaşık %73,3’e getirir. Önceden belirlenen kural, hedefe mi yoksa yalnızca hedef aralığına mı dönüleceğini tanımlamalıdır."
         },
         {
           "type": "paragraph",
@@ -1216,15 +1465,19 @@
         },
         {
           "type": "paragraph",
-          "text": "Bir şoktan fazla model ve tahminleri kaydedin. Portföyün% 60'ının küresel hisse senedi ETF'de,% 20'sinin bireysel hisse senedi ve% 20'sinin nakit olarak, tüm ağırlıklar sahne başında ölçülür. ETF'nin% 15 düşmesi ve bireysel hisse senedi% 30 düşmesi durumunda, her ikisi de gerçek olarak, nakit sabit kalırken, portföyün% 15'i kaybeder: ETF'nin yüzde 9'u ve hisse senedi 6'sı. Bu geri dönüşler zaten gerçek olarak dönüştürülmüşse, doların düşüşünü yeniden uygulamak döviz etkisi iki katına çıkarır."
+          "text": "Birden fazla şoku modelleyin ve varsayımları kaydedin. Portföyün %60’ı küresel hisse ETF’sinde, %20’si tekil hisselerde, %20’si nakitte olsun. TL cinsinden ETF %15, hisseler %30 düşerken nakit değişmezse portföy %15 kaybeder; ETF’nin katkısı 9, hisselerin katkısı 6 yüzde puandır. Getiriler zaten TL’ye çevrilmişse kur hareketini tekrar uygulamak aynı etkiyi iki kez saymak olur."
         },
         {
           "type": "paragraph",
-          "text": "Bir borçla ikinci bir test yapın, sadece bir not ile değil. rezervasyon 20 bin R$ değerinde ise ve tahmini harcamalar 18 bin R$'a eşit ise, 2 bin R$'a eşittir. bir sonraki katkıdan önce 5 bin R$'a eşit ise, uzun vadeli dağıtım hala bandlar içinde olsa bile 3 bin R$ eksik. test likidite hassasiyetini ortaya çıkarır. kaynakların kullanımını düzenleyin ve acil kararlar zorlamadan önce inceleme tarihlerini işaretleyin."
+          "text": "Bir yükümlülük testi yapın. Rezerv ₺160.000, öngörülen harcamalar ₺144.000 ise ₺16.000 kalır. Bir sonraki yatırım katkısından önce ₺40.000 ek harcama çıkarsa ₺24.000 açık oluşur; uzun vadeli dağılım hâlâ hedef aralıkta olsa bile likidite yetersizdir. Kaynakların kullanım sırasını ve yeniden değerlendirme tarihlerini önceden belirleyin."
         },
         {
           "type": "paragraph",
           "text": "Bir sayfada hedef, harcama para birimi, çekirdeği oluşturan varlıkları, her uydunun maksimum ağırlığı, yeniden dengelenme aralığı ve pozisyonları güncelleştirmek için kullanılan kaynağı kaydeder. Bu belgeyi, ufuk, gelir, borçlar veya fon yapısını değiştirdiğinizde yeniden kaydeder. Fiyat artışı, tek başına, bir tez daha sağlam hale gelmez; bir düşüş, tek başına, orijinal varsayımın değişmediğini göstermez."
+        },
+        {
+          "type": "paragraph",
+          "text": "Yeniden dengelemenin uygulamadaki maliyeti, portföy ağırlıkları kadar önemlidir. Örneğin, hedef aralığından çıkan bir fonu hemen satmak yerine sonraki katkıları daha düşük ağırlığa sahip varlığa yönlendirmek işlemleri azaltabilir. Ancak nakit akışı yetersizse bu yöntem zaman alır ve yoğunlaşma riski devam eder. Önce sapmanın büyüklüğünü, hedefe yaklaşmak için gereken yeni katkıyı, gerçekleşecek işlem masrafını ve kendi likidite takviminizi karşılaştırın. Düzenli katkıyı artırmak, acil durum rezervini tüketmek anlamına gelmemelidir. Bu kararın hangi koşullarda erteleneceği ve hangi koşullarda yeniden gözden geçirileceği önceden yazılırsa yatırımcı yalnızca günlük piyasa hareketine tepki vermek yerine kendi önceden belirlediği portföy politikasına göre hareket edebilir."
         }
       ],
       "sources": [
@@ -1251,7 +1504,7 @@
           "answer": "Hayır. İkisi aynı şirketleri benzer ağırlıklarda tutuyorsa portföyün son maruziyeti çok az değişebilir."
         },
         {
-          "question": "Brezilya realiyle işlem gören ETF kur riskini kaldırır mı?",
+          "question": "TL cinsinden işlem gören ETF kur riskini kaldırır mı?",
           "answer": "Her zaman değil. İşlem para birimi borsada neyle ödeme yapıldığını gösterir. Kur riskini fonun varlıkları ve politikası belirler."
         },
         {
@@ -1275,15 +1528,15 @@
       "status": "published",
       "title": "Forex, altın ve petrol: piyasalar nasıl bağlantılı?",
       "subtitle": "Arz şokunu, dolardaki hareketi ve talepteki değişimi birbirinden ayırmak",
-      "description": "Bir senaryo simülatörü ile para birimi, altın ve petrol arasındaki ilişkiyi ve dolar fiyatını gerçek maliyetten ayıran bir örnek anlayın.",
+      "description": "Döviz, altın ve petrol arasındaki ilişkiyi; dolar fiyatını TL cinsinden maliyetten ayıran senaryolarla anlayın.",
       "category": "forex",
       "author": "Varejo Investidor Research",
       "personaLead": "lobo",
       "datePublished": "2026-02-18",
       "dateModified": "2026-12-08",
       "image": "/mercados/editorial/forex-v1.webp",
-      "imageAlt": "Xylogravura'daki kurt, para birimi pillerinin yanında bir küresel ticaret yollarını gözlemliyor",
-      "imageCaption": "Kurt, paranın ve malların nereden geçtiğini, fiyatı yorumlamadan önce gözlemler.",
+      "imageAlt": "Lobo para birimleri yanında küresel ticaret rotalarını inceliyor.",
+      "imageCaption": "Lobo, fiyatları yorumlamadan önce para ve mal akışlarını inceler.",
       "tags": [
         "Forex",
         "Altın",
@@ -1304,11 +1557,11 @@
           "type": "heading",
           "id": "eixo-dolar",
           "level": 2,
-          "text": "1. Ülkenizdeki doların küresel dolarını ayırın"
+          "text": "1. Küresel dolar ile ülkenizdeki dolar kurunu ayırın"
         },
         {
           "type": "paragraph",
-          "text": "Forex ilişkili fiyatları ticaret: USD/BRL'de, tahmini bir dolar satın almak için ne kadar gerçek olduğunu gösterir. Değişim beklenen faiz, sermaye akışları ve yerel faktörlere cevap verir. Bu nedenle, bir dolar karşısında bir kasayı ölçen bir endeks USD/BRL düşerken yükselebilir. bir harcamayı dolar dönüştürmek için, harcamaların ödeneceği para birimi çiftini kullanın."
+          "text": "Forex piyasasında göreli fiyatlar işlem görür. USD/TRY kotasyonu bir ABD doları için kaç Türk lirası gerektiğini gösterir. Kur; beklenen faizlere, sermaye akışlarına ve yerel etkenlere tepki verir. Bu nedenle doları geniş bir sepete göre ölçen endeks yükselirken USD/TRY düşebilir. Harcama dönüşümünde fiilen ödenecek para birimi çiftini kullanın."
         },
         {
           "type": "paragraph",
@@ -1316,13 +1569,13 @@
         },
         {
           "type": "paragraph",
-          "text": "Ayrıca, gerçekten işe alınan maliyetin katkısı da ayrılır. Bir rafinerinin önceki sözleşmede bir değişim kısmını engellemiş olmasına rağmen, petrol referans fiyatı hala dalgalanmaya devam edebilir. USD/BRL değişimi, koruma olmadan yeni bir satın alma maliyetini hesaplamaya yardımcı olur, ancak para birimini zaten belirleyen kasayı otomatik olarak tanımlamaz. Bir şok etkisi çıkarmadan önce, hangi fiyatın açıldığını, ne zaman ödeneceğini ve işlemin nasıl işe alındığını öğrenin."
+          "text": "Ekrandaki kur ile sözleşmeye bağlanmış maliyeti ayırın. Bir rafineri önceki sözleşmede kurun bir bölümünü sabitlemiş olabilir; petrolün referans fiyatı ise dalgalanmaya devam eder. USD/TRY hareketi korunmasız yeni alımın maliyetini ölçmeye yardım eder ama kuru zaten sabitlemiş şirketin nakit akışını otomatik olarak açıklamaz. Hangi fiyatın açıkta olduğunu, ne zaman ödeneceğini ve sözleşme koşullarını inceleyin."
         },
         {
           "type": "heading",
           "id": "ouro",
           "level": 2,
-          "text": "2. Altın: fırsat maliyetini gözlemleyin"
+          "text": "2. Altın: fırsat maliyetini izleyin"
         },
         {
           "type": "paragraph",
@@ -1331,8 +1584,8 @@
         {
           "type": "figure",
           "src": "/mercados/editorial/ouro-v1.webp",
-          "alt": "Harpia altınla üç çubuklu çubuk çalışıyor",
-          "caption": "Altın yüksekliği, doların da yükseldiği zaman bile koruma talebini yansıtabilir."
+          "alt": "Harpia altın külçeleriyle.",
+          "caption": "Dolar yükselirken bile altındaki artış korunma talebini yansıtabilir."
         },
         {
           "type": "paragraph",
@@ -1350,7 +1603,7 @@
           "type": "heading",
           "id": "energia",
           "level": 2,
-          "text": "3. Petrol: Aynı yükseklik iki hikaye anlatabilir"
+          "text": "3. Petrol: aynı fiyat artışının iki farklı nedeni olabilir"
         },
         {
           "type": "paragraph",
@@ -1359,14 +1612,14 @@
         {
           "type": "figure",
           "src": "/mercados/editorial/petroleo-v1.webp",
-          "alt": "Petrol barillerinin yanında bir kurt, endüstri tesisleri ve bir tank gemisi",
-          "caption": "Kayadan alıcıya kadar, nakliye ve depolama, her bölgeye ulaşan fiyatı etkiler."
+          "alt": "Lobo petrol varilleri, tesis ve tanker yanında.",
+          "caption": "Üretim noktasından alıcıya kadar nakliye ve depolama bölgesel maliyeti etkiler."
         },
         {
           "type": "heading",
           "id": "qualidade-e-entrega",
           "level": 2,
-          "text": "4. Başlık barili, her rafine tarafından satın alınan baril değildir."
+          "text": "4. Referans varil fiyatı her rafinerinin alış fiyatı değildir"
         },
         {
           "type": "paragraph",
@@ -1378,32 +1631,32 @@
         },
         {
           "type": "table",
-          "caption": "Fiksyon Örneği: Brent düşüşle teslim edilen maliyet nasıl yükselebilir",
+          "caption": "Varsayımsal örnek: Brent düşerken teslim maliyeti nasıl artabilir?",
           "headers": [
-            "Barrel başına bileşen",
-            "Önceki",
+            "Varil başına bileşen",
+            "Önce",
             "Sonra"
           ],
           "rows": [
             [
-              "Uluslararası Referans",
-              "80 dolar",
-              "78 dolar"
+              "Uluslararası referans",
+              "US$ 80",
+              "US$ 78"
             ],
             [
-              "Yük Ödülü",
-              "4 dolar",
-              "7 dolar"
+              "Kargo primi",
+              "US$ 4",
+              "US$ 7"
             ],
             [
-              "Frete",
-              "3 USD Üç",
-              "6 dolar"
+              "Navlun",
+              "US$ 3",
+              "US$ 6"
             ],
             [
-              "Tüm teslimat, vergi olmadan",
-              "87 dolar",
-              "91 dolar"
+              "Vergi öncesi teslim maliyeti",
+              "US$ 87",
+              "US$ 91"
             ]
           ]
         },
@@ -1415,7 +1668,7 @@
           "type": "heading",
           "id": "curva-e-estoques",
           "level": 2,
-          "text": "5. Ödeme, anında teklif hakkında ne gösterir"
+          "text": "5. Vade eğrisi anlık arz hakkında ne gösterir?"
         },
         {
           "type": "paragraph",
@@ -1437,47 +1690,47 @@
           "type": "heading",
           "id": "simulacao-cambial",
           "level": 2,
-          "text": "6. Yerel para biriminde barrel maliyetini simüle edin"
+          "text": "6. Varil maliyetini yerel para biriminde hesaplayın"
         },
         {
           "type": "scene",
           "kind": "flow",
-          "title": "Varilin dolar fiyatından real cinsinden maliyete",
-          "summary": "Üç varsayımsal senaryo Brent fiyatı ve döviz kurunun ayrı ayrı ve birlikte etkisini gösterir. Navlun ve vergi hariç R$ 400 referansıyla karşılaştırın.",
+          "title": "Varilin dolar fiyatından TL cinsinden maliyete",
+          "summary": "Üç varsayımsal senaryo Brent fiyatı ve döviz kurunun ayrı ayrı ve birlikte etkisini gösterir. Navlun ve vergi hariç ₺3.200 referansıyla karşılaştırın.",
           "states": [
             {
               "label": "Yalnızca dolar kuru yükseliyor",
-              "description": "Brent’in dolar fiyatı aynı kalır; her dolar için daha fazla real ödenir.",
+              "description": "Brent’in dolar fiyatı sabit kalır; her dolar için daha fazla TL ödenir.",
               "items": [
                 {
                   "label": "Brent",
                   "value": "US$ 80"
                 },
                 {
-                  "label": "USD/BRL",
-                  "value": "5,50"
+                  "label": "USD/TRY",
+                  "value": "₺44"
                 },
                 {
                   "label": "Varil başına maliyet",
-                  "value": "R$ 440 · +10%"
+                  "value": "₺3.520 · +10%"
                 }
               ]
             },
             {
               "label": "Yalnızca varil fiyatı yükseliyor",
-              "description": "Kur değişmez. Real cinsinden artışın tamamı uluslararası fiyattan gelir.",
+              "description": "Kur değişmez. TL cinsinden artışın tamamı uluslararası fiyattan gelir.",
               "items": [
                 {
                   "label": "Brent",
                   "value": "US$ 90"
                 },
                 {
-                  "label": "USD/BRL",
-                  "value": "5,00"
+                  "label": "USD/TRY",
+                  "value": "₺40"
                 },
                 {
                   "label": "Varil başına maliyet",
-                  "value": "R$ 450 · +12,5%"
+                  "value": "₺3.600 · +12,5%"
                 }
               ]
             },
@@ -1490,12 +1743,12 @@
                   "value": "US$ 90"
                 },
                 {
-                  "label": "USD/BRL",
-                  "value": "5,50"
+                  "label": "USD/TRY",
+                  "value": "₺44"
                 },
                 {
                   "label": "Varil başına maliyet",
-                  "value": "R$ 495 · +23,75%"
+                  "value": "₺3.960 · +23,75%"
                 }
               ]
             }
@@ -1503,13 +1756,13 @@
         },
         {
           "type": "paragraph",
-          "text": "Uluslararası fiyatı USD/BRL ile çoğaltın: USD 80 × R$ 5,00 = R$ 400; USD 90 × R$ 5,50 = R$ 495. Sonuç, dönüştürülen baril değeri değil, litre fiyatı. Derivatlar, rafine, stoklar, nakliye, vergi ve ticaret politikası, çarpışmanın ne kadar ve ne zaman tüketiciye ulaştığını etkiler."
+          "text": "Uluslararası fiyatı USD/TRY kuruyla çarpın: US$ 80 × ₺40 = ₺3.200; US$ 90 × ₺44 = ₺3.960. Sonuç, litre cinsinden perakende fiyatı değil, varil başına dönüştürülmüş maliyettir. Türev ürünler, rafinaj, stoklar, nakliye, vergi ve ticaret politikası şokun tüketiciye ne zaman ve ne ölçüde yansıyacağını etkiler."
         },
         {
           "type": "heading",
           "id": "rolagem-e-instrumentos",
           "level": 2,
-          "text": "7. Neden bir baril ve bir gelecek fonu farklı gidebilir"
+          "text": "7. Petrol fiyatı ile vadeli işlem fonu neden farklı hareket edebilir?"
         },
         {
           "type": "paragraph",
@@ -1527,7 +1780,7 @@
           "type": "heading",
           "id": "leitura-intermercado",
           "level": 2,
-          "text": "8. Aynı hikayeyi anlatmaya zorlamadan üç pazarı geçin"
+          "text": "8. Üç piyasayı tek bir hikâyeye zorlamadan karşılaştırın"
         },
         {
           "type": "paragraph",
@@ -1539,27 +1792,27 @@
         },
         {
           "type": "table",
-          "caption": "İnançları karşılaştırmak için yollar, tahminler değil",
+          "caption": "Tahmin değil, hipotezleri karşılaştırma yolları",
           "headers": [
-            "İhtiyaç",
-            "Önce ne vereceğiz",
-            "Okuma ile ilgili ne olurdu"
+            "Hipotez",
+            "Önce ne izlenmeli?",
+            "Hipotezi ne zayıflatır?"
           ],
           "rows": [
             [
-              "Petrol eksikliği",
-              "Yakın Kazançlar, stoklar ve teslimat yolları",
-              "Yakın fiyatlar fiziksel sıkıntı belirtileri olmadan yükseliyor; bölge, saatler ve verileri inceleyin"
+              "Anlık petrol arz sıkıntısı",
+              "Yakın vadeli kontratlar, stoklar ve teslimat rotaları",
+              "Yakın fiyatların fiziksel sıkıntı belirtisi olmadan yükselmesi; bölge, saatler ve veriyi inceleyin"
             ],
             [
-              "Küresel talep daha güçlü",
-              "Tüketim, Endüstriyel Faaliyet ve Ulaşım",
-              "Yüksek konsantre bir koridorda veya bir yağ kalitesinde"
+              "Küresel talebin güçlenmesi",
+              "Tüketim, sanayi faaliyeti ve ulaşım",
+              "Artışın tek bir koridora veya petrol türüne yoğunlaşması"
             ],
             [
-              "Altın fırsat maliyetinde değişiklik",
-              "Gerçek, dolar ve metal reaksiyonu aynı pencerede",
-              "Altın gerçek faiz artışına karşı çıkıyor; diğer alıcıları ve akışları araştırıyor"
+              "Altının fırsat maliyetindeki değişim",
+              "Reel faiz, dolar ve altının aynı zaman aralığındaki tepkisi",
+              "Reel faiz artarken altının direnmesi; diğer alıcı ve para akışlarını inceleyin"
             ]
           ]
         },
@@ -1571,7 +1824,7 @@
           "type": "heading",
           "id": "caso-lobo",
           "level": 2,
-          "text": "9. Örnek çalışması: başlık dünyayla mi karıştı yoksa bir yolla mi?"
+          "text": "9. Vaka çalışması: küresel şok mu, belirli bir rotada aksama mı?"
         },
         {
           "type": "paragraph",
@@ -1583,17 +1836,47 @@
         },
         {
           "type": "paragraph",
-          "text": "Hesabı bütçede bitirin. Varil başına US$ 80’den 10.000 varil ve dolar başına R$ 5 kuruyla başlangıç maliyeti R$ 4 milyondur. Varil US$ 88’e, dolar R$ 5,25’e çıkarsa diğer masraflar öncesinde maliyet R$ 4,62 milyona yükselir. R$ 620.000 fark şirketin zararı değildir; alımın bir bölümü sabit fiyatlı olabilir ve maliyet satış fiyatına yansıyabilir. Bu varsayımlarda hesap, henüz korunmamış maruziyeti ölçer."
+          "text": "Hesabı bütçede tamamlayın. US$ 80 fiyatla 10.000 varil ve varsayımsal dolar başına ₺40 kuruyla ilk maliyet ₺32.000.000’dir. Varil US$ 88’e, kur ₺42’ye çıkarsa, diğer masraflar öncesi maliyet ₺36.960.000’e yükselir. ₺4.960.000 fark otomatik şirket zararı değildir; bir bölümün fiyatı sabitlenmiş olabilir, maliyet satış fiyatına da yansıyabilir. Bu hesabın amacı korunmamış maruziyeti ölçmektir."
         },
         {
           "type": "paragraph",
-          "text": "Şirket gelecekteki ödemenin yarısını dolar başına R$ 5’ten sabitlemiş, yarısını açık bırakmışsa korunma masrafı hariç ortalama kur R$ 5,125 olur. Varil fiyatı US$ 88 iken ödeme R$ 4,51 milyondur. Döviz koruması doların etkisini azaltır, petrol fiyatı artışını ortadan kaldırmaz. Aynı mantığı altına uygulamadan önce neyi korumak istediğinizi ayırın: alım gücü, kur riski ya da belli bir portföydeki değer kaybı."
+          "text": "Şirket dolar ödemesinin yarısını ₺40 kurundan sabitlemiş, kalan yarısını ₺42’den açık bırakmışsa korunma maliyeti hariç ortalama kur ₺41 olur. Varil US$ 88 iken 10.000 varilin maliyeti ₺36.080.000’dir. Kur koruması dolar etkisini azaltır, petrol fiyatı artışını ortadan kaldırmaz. Altına aynı mantığı uygulamadan önce alım gücü mü, kur riski mi, yoksa portföydeki değer düşüşü mü korunmak isteniyor, belirleyin."
+        },
+        {
+          "type": "table",
+          "caption": "1.000 varil petrol alımında kur koruması (varsayımsal)",
+          "headers": [
+            "Senaryo",
+            "Ortalama kur (TRY/USD)",
+            "Diğer masraflar öncesi tutar"
+          ],
+          "rows": [
+            [
+              "US$ 80/varil; ilk kur ₺40",
+              "₺40",
+              "₺3.200.000"
+            ],
+            [
+              "US$ 88/varil; kur %10 artıyor; korunmasız",
+              "₺44",
+              "₺3.872.000"
+            ],
+            [
+              "US$ 88/varil; dolar ödemesinin yarısı sabit",
+              "₺42",
+              "₺3.696.000"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Dolar ödemesinin yarısı ₺40, yarısı ₺44 kurundan yapılırsa ortalama kur ₺42 olur. Korunmasız senaryoya göre ₺176.000 fark bu varsayımın sonucudur; korunma sözleşmesinin maliyeti henüz yoktur. Petrol fiyatı ve kur riski birbirinden ayrı kalır."
         },
         {
           "type": "heading",
           "id": "criterios-leitura",
           "level": 2,
-          "text": "10. Hareketleri bağlamadan önce, olasılığını test edin"
+          "text": "10. Hareketleri ilişkilendirmeden önce hipotezi sınayın"
         },
         {
           "type": "list",

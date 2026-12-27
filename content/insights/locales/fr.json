@@ -57,8 +57,8 @@
         {
           "type": "figure",
           "src": "/markets/card-art/cripto/09.webp",
-          "alt": "Harpion à côté de couches de blocs, représentant des niveaux d'offre",
-          "caption": "Lire le livre par couches: quantité au meilleur prix, quantité au niveau suivant et prix moyen pour l'ordre entier."
+          "alt": "Harpia observe des couches de blocs représentant les niveaux d’offre",
+          "caption": "Lisez le carnet par niveaux : quantité au meilleur prix, quantité aux niveaux suivants et prix moyen de l’ordre entier."
         },
         {
           "type": "paragraph",
@@ -182,7 +182,7 @@
         {
           "type": "figure",
           "src": "/markets/card-art/cripto/02.webp",
-          "alt": "La formière inspecte avec une lupa les élois entre blocs",
+          "alt": "Formiga examine à la loupe les liens entre les blocs",
           "caption": "Le transfert a trois points de vérification : adresse, réseau et confirmation de réception."
         },
         {
@@ -202,6 +202,36 @@
           "text": "Prévoyez aussi le cas où la plateforme affiche toujours votre solde mais bloque les transferts le temps d’un contrôle de sécurité. Une solution de secours n’est utile que si elle est déjà accessible et si vous y disposez d’un solde mobilisable. Ouvrir un compte ailleurs ne déplace pas les fonds bloqués. Notez la date, le montant, les frais et l’identifiant de chaque opération, sans consigner de mots de passe ni de phrases de récupération dans ce registre. Vérifiez d’avance les canaux d’assistance officiels."
         },
         {
+          "type": "table",
+          "caption": "Exemple fictif : solde affiché et fonds disponibles",
+          "headers": [
+            "Situation",
+            "Montant examiné",
+            "Disponible ou écart"
+          ],
+          "rows": [
+            [
+              "Accès normal",
+              "4 000 €",
+              "4 000 €"
+            ],
+            [
+              "Blocage de 60 %",
+              "4 000 €",
+              "1 600 €"
+            ],
+            [
+              "Dépense urgente",
+              "1 800 €",
+              "Manque : 200 €"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Supposons que le solde de bitcoins représente 4 000 € et qu’un contrôle bloque l’accès à 60 % de ce montant. Même si sa valeur reste stable, seuls 1 600 € sont accessibles avant conversion. Pour une dépense de 1 800 €, il manque au moins 200 €, hors frais de conversion éventuels. Cet exercice mesure le risque d’accès aux avoirs et ne présume pas que leur vente soit garantie."
+        },
+        {
           "type": "heading",
           "id": "macro-cripto",
           "level": 2,
@@ -209,7 +239,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Dans un portefeuille fictif de 100 000 BRL, dont 5 000 BRL en bitcoin, une baisse de 40 % sur cette position représente une perte de 2 000 BRL, soit 2 % du total initial, si le reste ne bouge pas. Si les autres 95 000 BRL perdent aussi 10 %, la perte combinée atteint 11 500 BRL. Comparez plusieurs chocs combinés : les corrélations changent et le change peut modifier le rendement mesuré en réaux. L’exemple n’est ni une prévision de prix ni une suggestion d’allocation."
+          "text": "Dans un portefeuille fictif de 100 000 EUR, dont 5 000 EUR en bitcoin, une baisse de 40 % sur cette position représente une perte de 2 000 EUR, soit 2 % du total initial, si le reste ne bouge pas. Si les autres 95 000 EUR perdent aussi 10 %, la perte combinée atteint 11 500 EUR. Comparez plusieurs chocs combinés : les corrélations changent et le change peut modifier le rendement mesuré en euros. L’exemple n’est ni une prévision de prix ni une suggestion d’allocation."
         },
         {
           "type": "paragraph",
@@ -222,6 +252,36 @@
         {
           "type": "paragraph",
           "text": "Plutôt que de dimensionner votre position en fonction d’une promesse de rendement, partez de la perte que le patrimoine peut absorber. Dans cet exemple, si la perte maximale que vous souhaitez attribuer à cette position est de 2 % du portefeuille et que le choc testé est de −40 %, diviser 2 % par 40 % donne une pondération initiale de 5 %, à condition que le reste du portefeuille ne bouge pas. Ce n’est pas un plafond de perte garanti : les frais, un prix d’exécution moins bon, des problèmes d’accès ou une baisse plus importante peuvent changer le résultat. Le calcul sert à mesurer l’exposition, pas à fixer un pourcentage pour quelqu’un d’autre."
+        },
+        {
+          "type": "table",
+          "caption": "Exemple fictif : perte selon le poids du bitcoin",
+          "headers": [
+            "Poids en BTC",
+            "Exposition (EUR)",
+            "Baisse de 35 %"
+          ],
+          "rows": [
+            [
+              "2 %",
+              "1 000 €",
+              "−350 €"
+            ],
+            [
+              "6 %",
+              "3 000 €",
+              "−1 050 €"
+            ],
+            [
+              "10 %",
+              "5 000 €",
+              "−1 750 €"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Les trois scénarios partent d’un portefeuille de 50 000 € dont les autres actifs restent stables. Selon le poids initial, la perte correspondrait à 0,7 %, 2,1 % ou 3,5 % du patrimoine. Le scénario ne fixe pas de perte maximale et ne recommande aucune allocation : il permet de comparer la contribution d’un actif au risque total."
         },
         {
           "type": "heading",
@@ -350,7 +410,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Dans l'expansion, la production et la demande croissent. Dans le ralentissement, l'économie peut encore croître, mais à un rythme plus faible. Dans la contraction, le niveau d'activité tombe dans le recul observé. Dans la récupération, l'activité revient à avancer d'un point bas, sans nécessairement récupérer le niveau précédent. Par exemple, passer de 100 à 103 et ensuite à 104 est ralentissement, ne pas ralentir."
+          "text": "En phase d’expansion, la production et la demande augmentent. Lors du ralentissement, l’économie peut continuer à croître, mais à un rythme inférieur. Dans une contraction, le niveau d’activité diminue au cours de la période observée. Pendant la reprise, l’activité progresse à partir d’un point bas sans forcément retrouver son niveau antérieur. Par exemple, un passage de 100 à 103 puis à 104 constitue un ralentissement, pas une contraction."
         },
         {
           "type": "paragraph",
@@ -359,8 +419,8 @@
         {
           "type": "figure",
           "src": "/markets/card-art/acoes/04.webp",
-          "alt": "Formage devant des cadres qui représentent différentes activités et secteurs de l'économie",
-          "caption": "Regardez ce qui déplace les recettes de chaque secteur: la consommation, le crédit et la demande extérieure ne se développent pas nécessairement ensemble."
+          "alt": "Formiga devant des tableaux représentant différentes activités et différents secteurs économiques",
+          "caption": "Observez les facteurs qui déterminent les recettes de chaque secteur : la consommation, le crédit et la demande extérieure n’évoluent pas nécessairement au même rythme."
         },
         {
           "type": "heading",
@@ -464,7 +524,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Imaginez un ménage qui perçoit 6 000 BRL par mois, dépense 4 500 BRL pour ses besoins essentiels, mensualités de crédit comprises, et dispose de 9 000 BRL de réserve. Si ses revenus baissent de 30 % et ses dépenses augmentent de 300 BRL, il ne perçoit plus que 4 200 BRL pour 4 800 BRL de dépenses. Un déficit de 600 BRL par mois n’a pas le même effet qu’une perte totale de revenus : en l’absence de toute rentrée, les mêmes dépenses absorbent 4 800 BRL par mois."
+          "text": "Imaginez un ménage qui perçoit 6 000 EUR par mois, dépense 4 500 EUR pour ses besoins essentiels, mensualités de crédit comprises, et dispose de 9 000 EUR de réserve. Si ses revenus baissent de 30 % et ses dépenses augmentent de 300 EUR, il ne perçoit plus que 4 200 EUR pour 4 800 EUR de dépenses. Un déficit de 600 EUR par mois n’a pas le même effet qu’une perte totale de revenus : en l’absence de toute rentrée, les mêmes dépenses absorbent 4 800 EUR par mois."
         },
         {
           "type": "scene",
@@ -478,33 +538,33 @@
               "items": [
                 {
                   "label": "Revenus mensuels",
-                  "value": "6 000 BRL"
+                  "value": "6 000 EUR"
                 },
                 {
                   "label": "Dépenses mensuelles",
-                  "value": "4 500 BRL"
+                  "value": "4 500 EUR"
                 },
                 {
                   "label": "Solde mensuel",
-                  "value": "+1 500 BRL"
+                  "value": "+1 500 EUR"
                 }
               ]
             },
             {
               "label": "Revenus en baisse",
-              "description": "Un déficit mensuel de 600 BRL épuiserait une réserve de 9 000 BRL en 15 mois si les hypothèses restent valables.",
+              "description": "Un déficit mensuel de 600 EUR épuiserait une réserve de 9 000 EUR en 15 mois si les hypothèses restent valables.",
               "items": [
                 {
                   "label": "Revenus mensuels",
-                  "value": "4 200 BRL"
+                  "value": "4 200 EUR"
                 },
                 {
                   "label": "Dépenses mensuelles",
-                  "value": "4 800 BRL"
+                  "value": "4 800 EUR"
                 },
                 {
                   "label": "Solde mensuel",
-                  "value": "−600 BRL"
+                  "value": "−600 EUR"
                 }
               ]
             },
@@ -514,15 +574,15 @@
               "items": [
                 {
                   "label": "Revenus mensuels",
-                  "value": "0 BRL"
+                  "value": "0 EUR"
                 },
                 {
                   "label": "Dépenses mensuelles",
-                  "value": "4 800 BRL"
+                  "value": "4 800 EUR"
                 },
                 {
                   "label": "Solde mensuel",
-                  "value": "−4 800 BRL"
+                  "value": "−4 800 EUR"
                 }
               ]
             }
@@ -550,7 +610,42 @@
         },
         {
           "type": "paragraph",
-          "text": "Le test de caisse ci-dessus suppose des dépenses constantes après le choc et la réserve sans revenu ou de nouveaux apports. En pratique, les ajustements, les dépenses éventuelles et les revenus irréguliers changent la trajectoire. Pour mesurer la différence, appliquez une dépense unique fictive de R$ 2,400 à la réserve de R$ 9,000: R$ 6,600, qui maintiennent 11 mois de déficit de R$ 600, contre 15 avant la dépense. Simuler le calendrier mois à mois révèle pourquoi deux budgets avec la même moyenne annuelle peuvent avoir des risques différents."
+          "text": "Le test de trésorerie suppose des dépenses constantes après le choc, une réserve sans rendement et aucun apport nouveau. Dans la pratique, les ajustements, les imprévus et les revenus irréguliers changent la trajectoire. Pour mesurer la différence, déduisez une dépense unique fictive de 2 400 EUR de la réserve de 9 000 EUR : il reste 6 600 EUR, soit 11 mois de déficit à 600 EUR, contre 15 avant la dépense. Une simulation mois par mois révèle pourquoi deux budgets présentant la même moyenne annuelle peuvent comporter des risques différents."
+        },
+        {
+          "type": "table",
+          "caption": "Exemple fictif : une échéance avant un encaissement",
+          "headers": [
+            "Date",
+            "Mouvement",
+            "Trésorerie"
+          ],
+          "rows": [
+            [
+              "Jour 1",
+              "Solde initial",
+              "2 100 €"
+            ],
+            [
+              "Jour 10",
+              "Paiement de 1 400 €",
+              "700 €"
+            ],
+            [
+              "Jour 20",
+              "Paiement de 900 €",
+              "−200 €"
+            ],
+            [
+              "Jour 25",
+              "Encaissement de 1 800 €",
+              "1 600 €"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "La trésorerie termine le mois en positif, mais le manque atteint 200 € cinq jours avant l’encaissement. Le solde négatif représente un besoin de financement, pas un découvert autorisé. Lorsque le crédit devient plus difficile à obtenir, la date effective des encaissements compte autant que le résultat mensuel. Intérêts et frais sont exclus."
         },
         {
           "type": "heading",
@@ -560,7 +655,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Une entreprise peut maintenir ses ventes malgré le ralentissement et voir sa marge se réduire. Prenons un chiffre d’affaires mensuel de 100 000 BRL, des coûts variables de 60 000 BRL et des charges d’exploitation fixes de 30 000 BRL. Il reste 10 000 BRL avant intérêts et impôts. Si les ventes reculent de 10 % et que les coûts variables restent à 60 % du chiffre d’affaires, le résultat tombe à 6 000 BRL. Il baisse de 40 %, car les charges fixes ne diminuent pas avec les ventes."
+          "text": "Une entreprise peut maintenir ses ventes malgré le ralentissement et voir sa marge se réduire. Prenons un chiffre d’affaires mensuel de 100 000 EUR, des coûts variables de 60 000 EUR et des charges d’exploitation fixes de 30 000 EUR. Il reste 10 000 EUR avant intérêts et impôts. Si les ventes reculent de 10 % et que les coûts variables restent à 60 % du chiffre d’affaires, le résultat tombe à 6 000 EUR. Il baisse de 40 %, car les charges fixes ne diminuent pas avec les ventes."
         },
         {
           "type": "paragraph",
@@ -569,6 +664,41 @@
         {
           "type": "paragraph",
           "text": "La sensibilité dépend de la structure de l'entreprise. Les recettes récurrentes ne garantissent pas la protection; les clients peuvent annuler ou renegocier. Les prix réajustés par index peuvent protéger les recettes nominales, mais pas nécessairement la marge si les salaires, l'énergie ou les dépenses financières augmentent plus rapidement. Deux entreprises du même secteur peuvent réagir de la manière opposée parce qu'elles ont des contrats, des dettes et des marchés différents."
+        },
+        {
+          "type": "table",
+          "caption": "Exemple fictif : bénéfice et encaissements différents",
+          "headers": [
+            "Poste",
+            "Montant (EUR)",
+            "Effet"
+          ],
+          "rows": [
+            [
+              "Ventes du mois",
+              "40 000 €",
+              "Produit comptable"
+            ],
+            [
+              "Charges payées",
+              "35 000 €",
+              "Décaissement"
+            ],
+            [
+              "Encaissements",
+              "30 000 €",
+              "Entrée de fonds"
+            ],
+            [
+              "Résultat avant impôt",
+              "5 000 €",
+              "Trésorerie : −5 000 €"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Supposons que les charges comptabilisées soient également payées et qu’il n’existe aucun autre poste. Le bénéfice comptable est de 5 000 €, mais le flux de trésorerie mensuel est négatif du même montant. Les 10 000 € de créances non encaissées ne sont pas disponibles. Si les clients règlent plus tard, comparez votre réserve de liquidités aux échéances à payer."
         },
         {
           "type": "heading",
@@ -689,11 +819,11 @@
         },
         {
           "type": "paragraph",
-          "text": "La durée mesure la sensibilité approximative d'un titre à un changement dans les revenus du marché. Un titre avec une durée modifiée de 6 peut perdre environ 6 % si le revenu pertinent monte un point de pourcentage avant de considérer d'autres changements. L'exemple est une approche: ce n'est pas une perte prévue ni valable pour la même variation du taux de base."
+          "text": "La duration mesure la sensibilité approximative du prix d’un titre à une variation du rendement de marché. Un titre dont la duration modifiée est de 6 peut perdre environ 6 % si le rendement pertinent augmente d’un point de pourcentage, toutes choses égales par ailleurs. C’est une approximation, pas une perte annoncée ni une réaction automatique à une variation du taux directeur."
         },
         {
           "type": "paragraph",
-          "text": "Une façon d'organiser l'analyse est de enregistrer deux choses avant l'annonce: ce qui semble précisé pour la réunion et ce que le marché attend des réunions suivantes. Imaginez que la banque centrale a coupé le taux de 0,25 points de pourcentage dans deux réunions différentes. Dans la première, le marché a déjà comptabilisé ce coup et reçoit l'indication que les prochaines dépendront des données. Dans la deuxième, l'attitude était d'un coup de 0,50 points et le communiqué suggère une pause. La décision observée est identique; la combinaison de surprise et trajectoire n'est pas. Les réactions peuvent différer sans contradiction."
+          "text": "Pour structurer l’analyse, notez avant l’annonce ce qui paraît intégré dans les prix pour la prochaine décision et ce que le marché attend des réunions suivantes. Imaginez deux réunions où la banque centrale abaisse son taux de 0,25 point de pourcentage. Dans la première, le marché attendait cette baisse et apprend que les décisions suivantes dépendront des données. Dans la deuxième, il attendait une baisse de 0,50 point et le communiqué suggère une pause. La décision observée est identique ; la surprise et la trajectoire anticipée diffèrent. Les réactions peuvent donc diverger sans contradiction."
         },
         {
           "type": "paragraph",
@@ -704,6 +834,36 @@
           "text": "Distinguez également les taux nominaux et réels. Pour obtenir une approximation simple du taux réel, soustrayez du taux nominal l’inflation attendue pour la même période. Un taux nominal de 4 % et une inflation attendue de 2 % donnent un taux réel proche de 2 %. Si l’inflation attendue monte à 3 % sans variation du taux nominal, le taux réel estimé tombe à 1 %. Ne confondez pas les anticipations avec une inflation déjà observée et utilisez des horizons comparables. Une variation des taux réels peut modifier le coût d’opportunité de détenir des actifs qui ne versent pas d’intérêts, sans expliquer à elle seule leur cours."
         },
         {
+          "type": "table",
+          "caption": "Exemple fictif : duration et hausse des rendements",
+          "headers": [
+            "Duration modifiée",
+            "Valeur initiale",
+            "Variation estimée"
+          ],
+          "rows": [
+            [
+              "2",
+              "10 000 €",
+              "−100 €"
+            ],
+            [
+              "5",
+              "10 000 €",
+              "−250 €"
+            ],
+            [
+              "8",
+              "10 000 €",
+              "−400 €"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Appliquons une hausse de rendement de 0,50 point de pourcentage. La formule approchée est : variation du prix ≈ −duration modifiée × variation du rendement. Les baisses illustratives sont de 1 %, 2,5 % et 4 %. Cette approximation linéaire ne tient compte ni de la convexité, ni des coupons courus, ni du risque de crédit, des frais ou des impôts. Elle ne constitue pas une prévision du cours d’une obligation."
+        },
+        {
           "type": "heading",
           "id": "indice-dolar",
           "level": 2,
@@ -711,13 +871,13 @@
         },
         {
           "type": "paragraph",
-          "text": "L'indice large de la Réserve fédérale compare le dollar à une boîte de pièces, en utilisant des poids liés au commerce des États-Unis. Il peut monter même lorsque la monnaie de votre pays est valorisée face au dollar. Pour ceux qui vont payer une dépense spécifique, il vaut le taux du couple de pièces de cette obligation. Pour comprendre un changement global, il vaut la peine de comparer la boîte, les intérêts et les indicateurs de crédit."
+          "text": "L’indice large de la Réserve fédérale compare le dollar à un panier de devises, avec des pondérations liées au commerce des États-Unis. Il peut monter alors qu’une paire suivie par un investisseur évolue différemment. N’assimilez pas le mouvement du panier à la variation du taux de change qui détermine vos dépenses."
         },
         {
           "type": "figure",
           "src": "/banners/artes/corretora-forex-harpia-v1.webp",
-          "alt": "Harpion du Varejo Investidor entouré de symboles de pièces et de marchandises",
-          "caption": "Le prix du dollar dans un large coffre et la cotisation d'un couple individuel répondent à des forces différentes."
+          "alt": "Harpia du Varejo Investidor entourée de symboles de devises et de matières premières",
+          "caption": "Le cours du dollar dans un panier large et celui d’une paire de devises répondent à des forces différentes."
         },
         {
           "type": "heading",
@@ -731,7 +891,7 @@
         },
         {
           "type": "paragraph",
-          "text": "L'unité de cotation change l'interprétation. Si le couple USD/BRL passe de 5,00 à 5,50, un dollar achète 10 % plus réel. Le réel, mesuré en dollar, passe de 0,20 $ US à environ 0,1818 $ US, baisse d'environ 9,09 %. Les pourcentages ne sont pas symétriques parce que le nommaire change. Lorsque vous comparez les graphiques, définissez d'abord si vous mesurez la valeur du dollar en monnaie locale ou la valeur de la monnaie locale en dollars."
+          "text": "L’unité de cotation change l’interprétation. Si la paire USD/BRL passe de 5,00 à 5,50 dans cet exemple brésilien, un dollar achète 10 % de réaux supplémentaires. Le réal, exprimé en dollar, passe de 0,20 USD à environ 0,1818 USD, soit une baisse d’environ 9,09 %. Les pourcentages ne sont pas symétriques parce que le dénominateur change. Avant de comparer des graphiques, définissez la devise dans laquelle la valeur est mesurée."
         },
         {
           "type": "paragraph",
@@ -855,7 +1015,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Imaginez un actif qui tombe 8 % en dollar tout en montrant que le dollar monte 10 % contre votre monnaie. Le retour converti est calculé en multipliant les facteurs: 0,92 × 1,10 − 1 = 1,2 %, avant les coûts et les impôts. Sommaire −8 % et 10 % donnerait 2 %, un résultat erroné. Si la position a une protection de change, l'effet de la monnaie peut être différent."
+          "text": "Imaginez un actif qui baisse de 8 % en dollars pendant que le dollar s’apprécie de 10 % face à votre devise. Le rendement converti se calcule en multipliant les facteurs : 0,92 × 1,10 − 1 = 1,2 %, hors frais et impôts. Additionner −8 % et 10 % donnerait 2 %, un résultat erroné. Si la position comporte une couverture de change, l’effet de la devise peut être différent."
         },
         {
           "type": "paragraph",
@@ -881,11 +1041,41 @@
         },
         {
           "type": "paragraph",
-          "text": "Préparez un tableau de simulation plutôt qu’une prévision. Pour une dépense future de 2 000 USD, testez des taux de 4,75, 5,00 et 5,50 BRL par dollar. L’équivalent brut est de 9 500 BRL, 10 000 BRL ou 11 000 BRL. Si le revenu disponible en réaux ne couvre pas le scénario le plus cher, cela mesure la sensibilité de l’engagement : ce n’est pas une indication que le taux atteindra 5,50. Comparez aussi les frais de conversion effectifs et la date à laquelle l’argent devra être disponible."
+          "text": "Préparez un tableau de simulation plutôt qu’une prévision. Dans le cas brésilien d’une dépense future de 2 000 USD, testez des taux de 4,75, 5,00 et 5,50 BRL par dollar. L’équivalent brut est de 9 500 BRL, 10 000 BRL ou 11 000 BRL. Si le revenu disponible en réaux ne couvre pas le scénario le plus cher, cela mesure la sensibilité de l’engagement : ce n’est pas une indication que le taux atteindra 5,50. Comparez aussi les frais de conversion effectifs et la date à laquelle l’argent devra être disponible."
         },
         {
           "type": "paragraph",
           "text": "Dans l'analyse du risque, une petite différence est importante: avoir une exposition en dollar et dépendre du dollar sont des situations distinctes. Une personne peut avoir une partie du portefeuille exposée sans avoir à utiliser les ressources à court terme. Une entreprise avec un fichier de paiement en monnaie locale et une partie pertinente de la dette en dollar peut dépendre de la relation entre le prix et le délai. Liste des engagements avant de faire une projection de rendement. Il est plus facile de définir quels risques ont besoin de suivi lorsque vous savez quels dépenses chaque source de trésorerie doit répondre."
+        },
+        {
+          "type": "table",
+          "caption": "Exemple fictif : une obligation en dollars",
+          "headers": [
+            "EUR par USD",
+            "Montant dû",
+            "Coût en EUR"
+          ],
+          "rows": [
+            [
+              "0,85",
+              "12 000 USD",
+              "10 200 €"
+            ],
+            [
+              "0,90",
+              "12 000 USD",
+              "10 800 €"
+            ],
+            [
+              "0,95",
+              "12 000 USD",
+              "11 400 €"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Une entreprise de la zone euro qui a réservé 11 000 € pour payer 12 000 USD dispose d’une marge de 800 € dans le premier scénario et de 200 € dans le deuxième ; dans le dernier, 400 € manquent. Le taux est exprimé en euros par dollar, et non l’inverse. Les taux sont hypothétiques, pas des cotations actuelles ; ils excluent les frais bancaires et la couverture."
         },
         {
           "type": "heading",
@@ -1015,7 +1205,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Imaginez trois poches dont les horizons diffèrent. Un ménage qui doit disposer de 18 000 BRL dans six mois ne peut traiter cette obligation comme un objectif à 15 ans. Isoler les dépenses proches réduit le risque de devoir vendre des actions en pleine baisse. Ce n’est qu’après avoir estimé le capital qui peut fluctuer qu’il devient utile de choisir la part du cœur mondial et celle des positions de conviction. Si le revenu du ménage dépend du même secteur que ses actions, le risque sectoriel existe déjà en dehors du portefeuille."
+          "text": "Imaginez trois poches dont les horizons diffèrent. Un ménage qui doit disposer de 18 000 EUR dans six mois ne peut traiter cette obligation comme un objectif à 15 ans. Isoler les dépenses proches réduit le risque de devoir vendre des actions en pleine baisse. Ce n’est qu’après avoir estimé le capital qui peut fluctuer qu’il devient utile de choisir la part du cœur mondial et celle des positions de conviction. Si le revenu du ménage dépend du même secteur que ses actions, le risque sectoriel existe déjà en dehors du portefeuille."
         },
         {
           "type": "paragraph",
@@ -1104,11 +1294,46 @@
         },
         {
           "type": "paragraph",
-          "text": "Appliquez le même raisonnement au secteur, au pays et au groupe économique. Dans un autre exemple fictif, 60 000 BRL sont placés dans un ETF contenant 25 % de valeurs technologiques et 40 000 BRL dans un fonds entièrement consacré à la technologie. Le premier contient 15 000 BRL d’exposition au secteur et le second 40 000 BRL, soit 55 % du portefeuille. Répartir les produits entre courtiers ne change pas ce calcul. Vérifiez la date du relevé des positions : une composition datant de plusieurs mois peut masquer un changement d’indice ou de pondération."
+          "text": "Appliquez le même raisonnement au secteur, au pays et au groupe économique. Dans un autre exemple fictif, 60 000 EUR sont placés dans un ETF contenant 25 % de valeurs technologiques et 40 000 EUR dans un fonds entièrement consacré à la technologie. Le premier contient 15 000 EUR d’exposition au secteur et le second 40 000 EUR, soit 55 % du portefeuille. Répartir les produits entre courtiers ne change pas ce calcul. Vérifiez la date du relevé des positions : une composition datant de plusieurs mois peut masquer un changement d’indice ou de pondération."
         },
         {
           "type": "paragraph",
           "text": "Une entreprise qui apparaît plus d'une fois peut avoir des classes d'actions ou des recettes négociées sur différentes bourse. Ajouter ces positions par l'émitateur pour évaluer la concentration. Puis, séparer deux cartes: le domicile des entreprises et l'origine économique des recettes, lorsque les rapports révèlent cette ouverture. Une société énumérée aux États-Unis peut vendre dans de nombreux pays; un portefeuille d'entreprises de plusieurs pays peut dépendre de la même chaîne de semis-conducteurs ou du même client final. Aucun de ces cartes ne remplacera l'autre."
+        },
+        {
+          "type": "table",
+          "caption": "Exemple fictif : exposition sectorielle de trois positions",
+          "headers": [
+            "Position",
+            "Capital",
+            "Technologie"
+          ],
+          "rows": [
+            [
+              "ETF large · 20 % tech.",
+              "6 000 €",
+              "1 200 €"
+            ],
+            [
+              "ETF sectoriel · 100 % tech.",
+              "2 500 €",
+              "2 500 €"
+            ],
+            [
+              "Autres actifs · 0 % tech.",
+              "1 500 €",
+              "0 €"
+            ],
+            [
+              "Total · 37 % tech.",
+              "10 000 €",
+              "3 700 €"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "La part directement consacrée à la technologie est de 25 % du portefeuille, mais l’exposition totale atteint 37 % avec les titres détenus par l’ETF large. Le calcul utilise des compositions hypothétiques à une même date de référence. Vérifier les recoupements permet de distinguer le nombre de produits détenus du risque sectoriel de l’ensemble."
         },
         {
           "type": "heading",
@@ -1118,7 +1343,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Si un investissement monte 10 % en dollars et le dollar tombe 8 % en réels, le rendement brut en réels est de 1,10 × 0,92 − 1 = 1,2 %.Cela considère la conversion au début et à la fin, sans coûts ni taxes.La monnaie utilisée pour négocier une cote ne révèle pas tout l'exposition de change en soi: enquête sur les actifs du fonds et l'existence d'un hedge, ou la protection de la monnaie."
+          "text": "Dans un exemple brésilien, si un investissement progresse de 10 % en dollars tandis que le dollar recule de 8 % face au réal, le rendement brut en réaux est de 1,10 × 0,92 − 1 = 1,2 %. Ce calcul considère une conversion au début et à la fin, hors frais et impôts. La devise dans laquelle une part est négociée ne révèle pas à elle seule l’exposition au change : examinez les actifs du fonds et l’existence d’une éventuelle couverture."
         },
         {
           "type": "paragraph",
@@ -1126,7 +1351,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Prenez 10 000 BRL convertis au taux de 5,00 BRL par dollar. La position vaut au départ 2 000 USD. Après une hausse de l’investissement de 10 %, le solde atteint 2 200 USD. À 4,60 BRL par dollar, la reconversion donne 10 120 BRL ; à 5,40 BRL par dollar, elle donnerait 11 880 BRL. Les deux résultats partent du même actif et du même rendement en dollars. N’additionnez pas les variations : la seconde s’applique à un solde déjà modifié par la première."
+          "text": "Dans une comparaison avec le Brésil, prenez 10 000 BRL convertis au taux de 5,00 BRL par dollar. La position vaut au départ 2 000 USD. Après une hausse de l’investissement de 10 %, le solde atteint 2 200 USD. À 4,60 BRL par dollar, la reconversion donne 10 120 BRL ; à 5,40 BRL par dollar, elle donnerait 11 880 BRL. Les deux résultats partent du même actif et du même rendement en dollars. N’additionnez pas les variations : la seconde s’applique à un solde déjà modifié par la première."
         },
         {
           "type": "paragraph",
@@ -1140,21 +1365,56 @@
         },
         {
           "type": "paragraph",
-          "text": "La valeur du patrimoine par cote est la part des actifs net du fonds attribués à chaque cote. Le prix sur le marché peut être au-dessus ou au-dessous de ce montant. Avant de comparer les produits, lisez le prospectus et vérifiez le taux récurrent, le spread entre achat et vente, les coûts de change et la différence de rendement entre le fonds et son index. Pour les actions individuelles, vérifiez également les recettes par région, les marges et la dette."
+          "text": "La valeur liquidative par part correspond à la fraction de l’actif net du fonds attribuable à cette part. Le prix sur le marché peut être supérieur ou inférieur. Comparez des valeurs relatives aux mêmes dates et horaires et distinguez le prix d’exécution des frais récurrents."
         },
         {
           "type": "figure",
           "src": "/markets/card-art/etfs/07.webp",
-          "alt": "Le loup pèse différents groupes d'actifs dans un bilan",
-          "caption": "Le reéquilibrage retourne chaque position au rôle qui lui est fixé, sans dépendre d'une prévision de marché."
+          "alt": "Lobo pèse différents groupes d’actifs sur une balance",
+          "caption": "Le rééquilibrage ramène chaque position vers le rôle qui lui a été attribué, sans dépendre d’une prévision de marché."
         },
         {
           "type": "paragraph",
-          "text": "Comparaison des coûts qui se produisent à différents moments. Le taux de fonds affecte de façon répétée et réduit la valeur de la cote au fil du temps. Le spread est la distance entre le meilleur prix d'achat et le meilleur prix de vente disponible dans l'exécution. Dans un livre hypothétique avec achat à R$ 99,90 et vente à R$ 100,10, le spread est R$ 0,20, ou 0,20 % sur le point moyen de R$ 100. Acheter au prix de vente et vendre immédiatement au prix d'achat, avec les mêmes offres et quantités suffisantes, coûterait R$ 0,20 par cote avant d'autres dépenses. Une ordre plus grande peut trouver des prix différents."
+          "text": "Comparez les coûts qui interviennent à différents moments. Les frais de gestion diminuent de façon récurrente la valeur de la part. L’écart acheteur-vendeur est la différence entre le meilleur prix acheteur et le meilleur prix vendeur disponibles à l’exécution. Dans un carnet fictif, avec un prix acheteur de 99,90 EUR et un prix vendeur de 100,10 EUR, l’écart atteint 0,20 EUR, soit 0,20 % du point médian de 100 EUR. Acheter au prix vendeur puis revendre immédiatement au prix acheteur, si les offres ne changent pas et si la quantité disponible suffit, coûterait 0,20 EUR par part, hors autres frais. Un ordre plus important peut rencontrer des prix différents."
         },
         {
           "type": "paragraph",
           "text": "La différence de rendement par rapport à l'indice doit être mesurée dans la même période, dans la même monnaie et avec le même traitement des dividendes. Si l'indice de rendement total a livré 10,0 % et la cote, sur la même base, a livré 9,6 %, la différence a été de 0,4 points de pourcentage en faveur de l'indice. Taxes, caisses, échantillons, taxes sur les revenus et les opérations du fonds peuvent contribuer. Depuis l'erreur de suivi mesure combien la différence de rendement oscille au fil du temps. Un fond peut être systématiquement inférieur à l'indice par ses coûts et toujours suivre son comportement régulièrement."
+        },
+        {
+          "type": "table",
+          "caption": "Exemple fictif : première comparaison des frais",
+          "headers": [
+            "Poste",
+            "Fonds A",
+            "Fonds B"
+          ],
+          "rows": [
+            [
+              "Valeur investie",
+              "8 000 €",
+              "8 000 €"
+            ],
+            [
+              "Coût annuel estimé",
+              "16 €",
+              "40 €"
+            ],
+            [
+              "Coût à l’entrée",
+              "12 €",
+              "5 €"
+            ],
+            [
+              "Total première année",
+              "28 €",
+              "45 €"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Prenons un montant initial de 8 000 €, dont la valeur reste stable. Les frais annuels supposés sont de 0,20 % pour A et de 0,50 % pour B ; le coût à l’entrée regroupe les frais ponctuels fictifs. Le total indicatif équivaut respectivement à 0,35 % et 0,5625 % du capital initial. Le rendement et la fiscalité ne sont pas calculés : examinez les documents de chaque fonds et l’écart de performance avec son indice."
         },
         {
           "type": "heading",
@@ -1168,7 +1428,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Si la cote est à R$ 102 et le dernier capital dévoilé est R$ 100, le prix apparent est de 2 %. Si les actifs de base ont déjà été valorisés pendant que le taux de référence n'a pas encore été mis à jour, une partie ou toute la déviation peut être horaire, et non de prix excessif. Consultez les horaires, la méthodologie du prix dévoilé et la profondeur du livre. Le volume négocié sur l'écran est une piste, pas une mesure complète de liquidité: ils importent également les marchés de la boîte et la disponibilité des contreparties."
+          "text": "Si la part cote 102 EUR et que la dernière valeur liquidative publiée est de 100 EUR, la prime apparente est de 2 %. Si les actifs sous-jacents ont déjà été réévalués alors que la valeur de référence n’a pas été actualisée, tout ou partie de l’écart peut s’expliquer par les horaires plutôt que par un prix excessif. Consultez les horaires, la méthodologie de la valeur publiée et la profondeur du carnet. Le volume négocié n’est qu’un indice de liquidité : les marchés des titres sous-jacents et la disponibilité des contreparties comptent aussi."
         },
         {
           "type": "heading",
@@ -1182,7 +1442,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Testez l’effet des coûts avec la taille et la fréquence de vos versements. Un coût fixe hypothétique de 20 BRL absorbe 4 % d’un versement de 500 BRL et 0,4 % d’un versement de 5 000 BRL, avant l’écart acheteur-vendeur et le change. Regrouper des versements réduit parfois le poids des frais, mais laisse une partie de l’argent hors du marché plus longtemps. Comparez ce coût initial aux frais récurrents ainsi qu’aux frais de conservation, de transfert et de réinvestissement effectivement applicables. N’appliquez pas une même règle fiscale à des domiciles de fonds, des types de comptes ou des résidences fiscales différents."
+          "text": "Testez l’effet des coûts avec la taille et la fréquence de vos versements. Un coût fixe hypothétique de 20 EUR absorbe 4 % d’un versement de 500 EUR et 0,4 % d’un versement de 5 000 EUR, avant l’écart acheteur-vendeur et le change. Regrouper des versements réduit parfois le poids des frais, mais laisse une partie de l’argent hors du marché plus longtemps. Comparez ce coût initial aux frais récurrents ainsi qu’aux frais de conservation, de transfert et de réinvestissement effectivement applicables. N’appliquez pas une même règle fiscale à des domiciles de fonds, des types de comptes ou des résidences fiscales différents."
         },
         {
           "type": "paragraph",
@@ -1196,7 +1456,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Supposez un portefeuille de 100 000 BRL, dont 77 000 BRL dans le cœur et 23 000 BRL dans les positions satellites. Sans mouvement de marché, un versement de 10 000 BRL aux seuls satellites porte le total à 110 000 BRL : 77 000 BRL dans le cœur et 33 000 BRL dans les satellites, soit exactement 70 % et 30 %. Un versement de 5 000 BRL suffirait déjà à ramener le cœur à environ 73,3 %, dans la fourchette, sans atteindre le poids cible. Précisez avant l’opération si la règle consiste à retrouver la cible ou simplement à revenir dans la fourchette."
+          "text": "Supposez un portefeuille de 100 000 EUR, dont 77 000 EUR dans le cœur et 23 000 EUR dans les positions satellites. Sans mouvement de marché, un versement de 10 000 EUR aux seuls satellites porte le total à 110 000 EUR : 77 000 EUR dans le cœur et 33 000 EUR dans les satellites, soit exactement 70 % et 30 %. Un versement de 5 000 EUR suffirait déjà à ramener le cœur à environ 73,3 %, dans la fourchette, sans atteindre le poids cible. Précisez avant l’opération si la règle consiste à retrouver la cible ou simplement à revenir dans la fourchette."
         },
         {
           "type": "paragraph",
@@ -1216,11 +1476,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Supposons que 60 % du portefeuille est dans un ETF d'actions mondiales, 20 % dans les actions individuelles et 20 % dans la caisse, tous les poids mesurés au début du scénario. Si l'ETF tombe 15 % et les actions individuelles tombe 30 %, les deux en réel, tandis que la caisse est stable, le portefeuille perd 15 %: 9 points pourcentage de l'ETF et 6 de l'actions. Si ces revenus ont déjà été convertis en réels, appliquer à nouveau une baisse du dollar doublerait l'effet de change."
+          "text": "Supposons que 60 % du portefeuille est dans un ETF d'actions mondiales, 20 % dans les actions individuelles et 20 % dans la caisse, tous les poids mesurés au début du scénario. Si l'ETF tombe 15 % et les actions individuelles tombe 30 %, les deux en euros, tandis que la caisse est stable, le portefeuille perd 15 %: 9 points pourcentage de l'ETF et 6 de l'actions. Si ces revenus ont déjà été convertis en euros, appliquer à nouveau une baisse du dollar doublerait l'effet de change."
         },
         {
           "type": "paragraph",
-          "text": "Faites un deuxième test avec un engagement à payer, pas seulement avec une cotation. Si la réserve vaut 20 000 BRL et que les dépenses prévues atteignent 18 000 BRL, il reste 2 000 BRL. Si une dépense de 5 000 BRL survient avant le prochain versement, il manque 3 000 BRL, même si l’allocation de long terme reste dans les fourchettes prévues. Ce test révèle une fragilité de trésorerie. Fixez l’ordre de mobilisation des ressources et les dates de révision avant de devoir décider dans l’urgence."
+          "text": "Faites un deuxième test avec un engagement à payer, pas seulement avec une cotation. Si la réserve vaut 20 000 EUR et que les dépenses prévues atteignent 18 000 EUR, il reste 2 000 EUR. Si une dépense de 5 000 EUR survient avant le prochain versement, il manque 3 000 EUR, même si l’allocation de long terme reste dans les fourchettes prévues. Ce test révèle une fragilité de trésorerie. Fixez l’ordre de mobilisation des ressources et les dates de révision avant de devoir décider dans l’urgence."
         },
         {
           "type": "paragraph",
@@ -1336,7 +1596,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Le jury de marché réel n'est pas le taux de base américain moins la dernière inflation révélée. Une approche observable est le revenu réel d'un titre du trésor américain protégé de l'inflation, comme les TIPS. Pour une comparaison plus informative, choisissez un délai, par exemple dix ans, et accompagnez toujours le même. Comparer le taux courte d'aujourd'hui avec le revenu réel à long terme mélange les horizons et peut cacher quelles attentes ont changé."
+          "text": "Le rendement réel de marché n’est pas le taux directeur américain diminué de la dernière inflation publiée. Une approximation observable est le rendement réel des titres du Trésor indexés sur l’inflation, pour une échéance donnée. Comparez des maturités équivalentes et n’oubliez pas que la demande de ces titres influence également leur rendement."
         },
         {
           "type": "paragraph",
@@ -1359,8 +1619,8 @@
         {
           "type": "figure",
           "src": "/mercados/editorial/petroleo-v1.webp",
-          "alt": "Le loup à côté de barils de pétrole, installations industrielles et un navire-tanque",
-          "caption": "De la poussière à l’acheteur, le transport et le stockage influencent le prix qui arrive dans chaque région."
+          "alt": "Lobo à côté de barils de pétrole, d’installations industrielles et d’un pétrolier",
+          "caption": "Du port de chargement à l’acheteur, le transport et le stockage influencent le prix livré dans chaque région."
         },
         {
           "type": "heading",
@@ -1374,7 +1634,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Exemple fictif: une charge compatible avec la raffinage a le prix de Brent plus 4 $ US par baril et le prix de la marchandise de US$ 3. Avec Brent à US$ 80, le coût illustratif livré est de US$ 87, avant les impôts. Après une restriction logistique, Brent tombe à US$ 78, mais le prix passe à US$ 7 et le prix à US$ 6. Le coût monte à US$ 91. La contradiction apparente disparaît lorsque vous regardez le prix effectif dans la destination, pas seulement l'indice."
+          "text": "Exemple fictif : une cargaison adaptée à la raffinerie est proposée au prix du Brent, majoré d’une prime de 4 USD par baril et de frais de transport de 3 USD. Avec un Brent à 80 USD, le coût livré est de 87 USD avant impôts. Après une restriction logistique, le Brent tombe à 78 USD, mais la prime passe à 7 USD et le transport à 6 USD. Le coût atteint 91 USD. La contradiction apparente disparaît lorsque l’on observe le prix effectif à destination, et non le seul indice."
         },
         {
           "type": "table",
@@ -1419,7 +1679,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Chaque dépense de pétrole a son propre prix. La courbe est en cours lorsque les contrats les plus lointains analysés coûtent plus que les prochains, et en backwardation lorsque le contraire se produit. La forme peut changer par étapes: les premiers dépenses peuvent indiquer un manque immédiat et les plus longs, l'attente de normalisation. coûts de financement et de stockage et le bénéfice d'avoir le pétrole disponible aujourd'hui influencent cette relation."
+          "text": "Chaque échéance du pétrole a son propre prix. La courbe est en contango lorsque les contrats éloignés coûtent davantage que les contrats proches, et en backwardation dans le cas inverse. La courbe reflète notamment les attentes, le stockage et le financement ; elle ne constitue pas une prévision directe du prix au comptant."
         },
         {
           "type": "paragraph",
@@ -1427,7 +1687,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Lorsque vous analysez les stocks, ne comparez pas simplement « s’est baissé » avec « cage ». Une baisse peut venir de petites importations, de plus grandes exportations, de plus grande réfine ou de moins de production. Les stocks de dérivés et de pétrole brut ne doivent pas réagir dans la même direction. Une refinerie qui augmente la transformation tend à consommer du pétrole et peut augmenter l’offre de carburant, en fonction du rythme de vente et de livraison. Vérifiez également si le don couvre une région ou tout le pays."
+          "text": "Lorsque vous analysez les stocks, ne regardez pas seulement s’ils montent ou baissent. Une baisse peut résulter d’importations moindres, d’exportations plus importantes, d’une activité de raffinage accrue ou de décisions commerciales. Comparez l’ensemble des données et la saisonnalité avant de conclure à une pénurie."
         },
         {
           "type": "paragraph",
@@ -1504,6 +1764,41 @@
         {
           "type": "paragraph",
           "text": "Multiplier le prix international par la cotation USD/BRL: US$ 80 × R$ 5,00 = R$ 400; US$ 90 × R$ 5,50 = R$ 495. Le résultat est la valeur du baril converti, pas le prix du litre sur le poste. Derivés, raffinement, stock, livraison, taxes et politique commerciale affectent combien et quand le choc arrive au consommateur."
+        },
+        {
+          "type": "table",
+          "caption": "Exemple fictif : effet du pétrole et du change en euros",
+          "headers": [
+            "Scénario",
+            "USD/baril · EUR par USD",
+            "EUR/baril"
+          ],
+          "rows": [
+            [
+              "Référence",
+              "80 · 0,90",
+              "72,00 €"
+            ],
+            [
+              "Dollar plus cher seul",
+              "80 · 0,96",
+              "76,80 €"
+            ],
+            [
+              "Baril plus cher seul",
+              "88 · 0,90",
+              "79,20 €"
+            ],
+            [
+              "Les deux variations",
+              "88 · 0,96",
+              "84,48 €"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Le coût converti du dernier scénario augmente de 17,33 % par rapport aux 72 € initiaux : il faut multiplier les facteurs du cours du baril et du change. Un achat de 1 000 barils coûterait 12 480 € de plus, hors transport, impôts ou couverture. Le facteur de conversion est exprimé en euros par dollar ; les valeurs sont fictives et complètent l’exemple brésilien du schéma, sans reprendre une cotation actuelle."
         },
         {
           "type": "heading",
