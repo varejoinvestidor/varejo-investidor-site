@@ -43,4 +43,10 @@ do $$declare q jsonb;begin
  if public.vi_video_record_production('fixture-video-a','v1','ready',repeat('a',64),'v2',repeat('c',64),'60000000-0000-0000-0000-000000000002')->>'repeated'<>'true' then raise exception 'lifecycle replay';end if;
 end $$;
 reset role;
+do $$begin
+ begin
+   update public.vi_video_destinations set account_key='fb-pt',evidence_state='reported',receipt_id='r1' where edition_key='fixture-video-b' and network='facebook';
+   raise exception 'duplicate receipt admitted';
+ exception when unique_violation then null;end;
+end $$;
 select 'PASS video inventory null account/time, exact scope, receipt CAS/replay, no confirmation or agent import' as result;

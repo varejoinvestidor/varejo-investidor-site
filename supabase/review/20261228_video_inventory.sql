@@ -38,6 +38,8 @@ create table public.vi_video_destinations(
  check(evidence_state<>'scheduled' or (slot_at is not null and account_key is not null)),
  check(public.vi_video_permalink_ok(network,permalink))
 );
+create unique index vi_video_receipt_unique on public.vi_video_destinations(network,account_key,receipt_id) where account_key is not null and receipt_id is not null;
+create unique index vi_video_permalink_unique on public.vi_video_destinations(network,permalink) where permalink is not null;
 create index vi_video_dest_scope on public.vi_video_destinations(network,account_key,edition_key);
 alter table public.vi_video_inventory enable row level security;
 alter table public.vi_video_destinations enable row level security;
