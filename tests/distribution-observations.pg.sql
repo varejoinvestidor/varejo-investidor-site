@@ -51,7 +51,7 @@ do $$declare x jsonb; n integer;begin
  if (select count(*) from public.vi_distribution_current where 'duplicate_receipt'=any(conflict_codes))<>2 then raise exception 'duplicated receipt missing';end if;
   x:=public.vi_distribution_report('2026-01-01','2026-01-04','{}'::jsonb,1,12);
   if x->>'total_parts'<>'2' or x->>'complete'<>'0' or x#>>'{states,conflict}'<>'2' then raise exception 'report conflict count mismatch';end if;
-end $;
+end $$;
 select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000002',false);
 do $$begin
  if (select count(*) from public.vi_distribution_current)<>0 or (select count(*) from public.vi_distribution_observations)<>0 then raise exception 'editor can read';

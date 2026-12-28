@@ -92,7 +92,7 @@ export function DistributionPanel({data,articleCounts,inventory,range,query}:{
     <header className="space-y-2">
       <p className="text-xs font-semibold uppercase tracking-wide text-paper/65">Publicação e conteúdo · direção · Varejo Investidor</p>
       <h1 id="distribution-title" className="text-3xl font-serif text-paper">Distribuição e acompanhamento</h1>
-      <p className="max-w-4xl text-sm leading-relaxed text-paper/75">Histórico operacional consolidado por edição, parte, destino, formato e ambiente. Story, status, vídeo, artigo, post e respostas são entregas distintas. Um agendamento, aceite, QA de mídia ou recibo de exportação nunca equivale a publicação confirmada no destino.</p>
+      <p className="max-w-4xl text-sm leading-relaxed text-paper/75">Histórico operacional consolidado por edição, parte, destino, formato e ambiente. Story, status, vídeo, artigo, post e respostas são entregas distintas. A confirmação é a evidência registrada pela fonte; este Admin não consulta automaticamente cada feed. Agendamento, aceite, QA de mídia ou recibo de exportação não equivale a confirmação no destino.</p>
       <div className="flex flex-wrap gap-4 text-sm"><a className="underline" href="/admin/vi-administrador/redes-sociais">Perfis e crescimento</a><a className="underline" href="/admin/vi-administrador/conexoes">Saúde das conexões</a><a className="underline" href="/admin/agendamentos">Agenda Publisher</a></div>
       <p className="text-xs text-paper/65">n8n pausado nesta operação. Este painel é uma projeção de observações existentes, não outra fila ou publicador. Consulta {formatInstant(data.checkedAt,"America/Sao_Paulo")} BRT; Muse é independente.</p>
     </header>
