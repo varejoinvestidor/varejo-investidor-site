@@ -1,8 +1,13 @@
+export const HOLD_REASONS={qa_conflict:"Divergência de qualidade",license_unverified:"Licença não verificada",integrity_conflict:"Divergência de integridade",other_review:"Outra revisão"} as const;
+export const RELEASE_REASONS={qa_revalidated:"Qualidade revalidada",license_verified:"Licença verificada",manual_reconciled:"Conciliação manual concluída"} as const;
+export type VideoHold={hold_id:string;reason:keyof typeof HOLD_REASONS;reference:string;version:string;sha:string;recorded_at:string};
 export type VideoChecklistItem = {
   edition_key:string; topic_key:string; recorded_on:string; locale:string; version:string;
   production_state:string; media_sha256:string|null; network:string; account_key:string|null;
   slot_at:string|null; evidence_state:string; version_match:string; receipt_id:string|null;
   permalink:string|null; observed_at:string|null; updated_at:string;
+  /** Undefined means the review migration is not installed; null means no active hold. */
+  hold?:VideoHold|null;
 };
 export type VideoChecklistSummary={total:number;ready:number;review:number;held:number};
 export type ChecklistPage={items:VideoChecklistItem[];summary:VideoChecklistSummary};
@@ -44,11 +49,34 @@ export async function loadCompleteVideoChecklist(fetchPage:(page:number)=>Promis
   if(partial)break;
  }
  const seen=new Set<string>();const unique=items.filter(i=>{const k=i.edition_key+":"+i.network;if(seen.has(k)){partial=true;return false;}seen.add(k);return true;});
- if(groupVideoEditions(unique).length!==summary.total)partial=true;
+ const groups=groupVideoEditions(unique);
+ if(groups.length!==summary.total||groups.some(({edition,destinations})=>Object.values(destinations).some(d=>d.version!==edition.version||d.production_state!==edition.production_state||d.media_sha256!==edition.media_sha256||JSON.stringify(d.hold)!==JSON.stringify(edition.hold))))partial=true;
  return {items:unique,summary,partial};
 }
 
 /** Only unpublished, unambiguous QA items may transition. The RPC repeats this check under locks. */
 export function canCompleteVideoQA(edition:VideoChecklistItem,destinations:VideoChecklistItem[],partial=false){
- return !partial&&["review","held"].includes(edition.production_state)&&destinations.length>0&&destinations.every(d=>["nd","pending","not_planned"].includes(d.evidence_state)&&!d.receipt_id&&!d.permalink&&d.version_match==="nd"&&!d.slot_at);
+ return !partial&&((edition.production_state==="review"&&edition.hold==null)||(edition.production_state==="held"&&edition.hold===null))&&destinations.length>0&&destinations.every(d=>["nd","pending","not_planned"].includes(d.evidence_state)&&!d.receipt_id&&!d.permalink&&d.version_match==="nd"&&!d.slot_at);
+}
+
+const hasKey=(o:object,k:string)=>Object.prototype.hasOwnProperty.call(o,k);
+const validSha=(s:unknown):s is string=>typeof s==="string"&&/^[a-f0-9]{64}$/.test(s);
+const validHoldId=(s:unknown):s is string=>typeof s==="string"&&/^[1-9][0-9]{0,18}$/.test(s)&&(s.length<19||s<="9223372036854775807");
+const validReference=(s:unknown):s is string=>typeof s==="string"&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$/.test(s);
+export function hasActiveVideoHold(edition:VideoChecklistItem):edition is VideoChecklistItem&{hold:VideoHold}{
+ const h=edition.hold;return edition.production_state==="held"&&!!h&&validHoldId(h.hold_id)&&hasKey(HOLD_REASONS,h.reason)&&validReference(h.reference)&&h.version===edition.version&&validSha(h.sha)&&h.sha===edition.media_sha256;
+}
+export function videoHoldControl(edition:VideoChecklistItem,admin:boolean,importEnabled:boolean,partial=false):"suspend"|"release"|"blocked"|null{
+ if(!admin||partial||!validSha(edition.media_sha256))return null;
+ if(edition.production_state==="ready"&&edition.hold===null)return "suspend";
+ if(hasActiveVideoHold(edition))return importEnabled?"release":"blocked";
+ return null;
+}
+/** Parse submitted identifiers only. Current role, gate and exact version are checked by server and RPC. */
+export function parseVideoHoldRequest(form:FormData){
+ const val=(k:string)=>String(form.get(k)??"").trim();
+ const action=val("holdAction"),edition=val("edition"),version=val("version"),sha=val("sha"),reason=val("reason"),reference=val("reference"),id=val("holdId"),operation=val("operation");
+ if(form.get("holdAttestation")!=="yes"||!validReference(edition)||!validReference(version)||version.length>80||!validSha(sha)||!validReference(reference)||! /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(operation))return null;
+ if(action==="video_hold"?id!==""||!hasKey(HOLD_REASONS,reason):action==="video_release_hold"?!validHoldId(id)||!hasKey(RELEASE_REASONS,reason):true)return null;
+ return {p_edition:edition,p_version:version,p_sha:sha,p_action:action,p_hold_id:id||null,p_reason:reason,p_reference:reference,p_operation:operation};
 }
