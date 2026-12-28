@@ -43,6 +43,7 @@ export const ADMIN_AREAS: AdminArea[] = [
   { href: "/admin/videos", label: "Vídeo", group: "Publisher", min: "equipe" },
   { href: "/admin/midia", label: "Biblioteca de mídia", group: "Publisher", min: "equipe" },
   { href: "/admin/agendamentos", label: "Agendamentos", group: "Publisher", min: "equipe" },
+  { href: "/admin/distribuicao", label: "Distribuição e acompanhamento", group: "Publisher", min: "equipe", directionOnly: true },
   { href: "/admin/eventos", label: "Eventos", group: "Publisher", min: "equipe" },
   { href: "/admin/relatorio-elite", label: "Relatório Elite", group: "VI Research", min: "socio" },
   { href: "/admin/relatorio-elite/desempenho", label: "Desempenho & lotes", group: "VI Research", min: "socio" },
@@ -91,6 +92,7 @@ export const ADMIN_AREAS: AdminArea[] = [
   { href: "/admin/recrutamento/departamentos", label: "Departamentos", group: "Recrutamento", min: "equipe" },
   { href: "/admin/recrutamento/paises", label: "Países", group: "Recrutamento", min: "equipe" },
   { href: "/admin/recrutamento/configuracoes", label: "Configurações", group: "Recrutamento", min: "equipe", directionOnly: true },
+  { href: "/admin/editorial-acessos", label: "Acessos editoriais de IA", group: "Conta", min: "equipe", directionOnly: true },
   { href: "/admin/usuarios", label: "Usuários", group: "Conta", min: "equipe", directionOnly: true },
   { href: "/admin/configuracoes", label: "Configurações", group: "Conta", min: "equipe" },
 ];

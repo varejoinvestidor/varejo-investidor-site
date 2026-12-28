@@ -29,6 +29,7 @@ const product = (name: "select" | "private", brand: string) => [
 const WORKSPACES: readonly Workspace[] = [
   { id: "editorial", label: "Publicação e conteúdo", description: "Escreva artigos, organize mídia e planeje a agenda editorial.", items: [
     link(publisher, "Artigos"), link(`${publisher}/novo`, "Novo artigo"), link("/admin/agendamentos", "Agendamentos"),
+    link("/admin/distribuicao", "Distribuição e acompanhamento"),
     link("/admin/midia", "Biblioteca de mídia"), link("/admin/videos", "Vídeos"), link("/admin/eventos", "Eventos"),
   ] },
   { id: "portal", label: "Vitrine de artigos", description: "Organize o fluxo público, os vídeos fixados e os relatórios de leitura.", items: [
@@ -66,7 +67,7 @@ const WORKSPACES: readonly Workspace[] = [
     link(`${analytics}/conexoes`, "Saúde das conexões"),
   ] },
   { id: "settings", label: "Equipe e configurações", description: "Encontre categorias, tags, autores e gestão de usuários.", items: [
-    link("/admin/configuracoes", "Configurações"), link("/admin/usuarios", "Usuários"),
+    link("/admin/configuracoes", "Configurações"), link("/admin/usuarios", "Usuários"), link("/admin/editorial-acessos", "Acessos editoriais de IA"),
   ] },
 ];
 
