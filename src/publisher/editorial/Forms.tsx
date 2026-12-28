@@ -1,7 +1,7 @@
 "use client";
 import {useFormState,useFormStatus} from "react-dom";
 import {useState} from "react";
-import {recordEditorialReceipt,saveEditorialArticle,configureEditorialAgent,inviteEditorialIdentity} from "./actions";
+import {recordEditorialReceipt,saveEditorialArticle,configureEditorialAgent,inviteEditorialIdentity,importVideoChecklist,recordVideoChecklistReceipt,confirmVideoChecklistReceipt,assignVideoChecklistAccount} from "./actions";
 
 const css="w-full rounded border border-line/20 bg-ink px-3 py-2 text-sm text-paper";
 function Submit({label}:{label:string}){const {pending}=useFormStatus();return <button type="submit" disabled={pending} className="rounded bg-gold px-4 py-2 text-sm font-bold text-ink disabled:opacity-50">{pending?"Salvando…":label}</button>}
@@ -43,4 +43,21 @@ export function AgentInviteForm(){
  const [state,action]=useFormState(inviteEditorialIdentity,null);
  return <form action={action} className="grid gap-3"><label>E-mail exclusivo do agente<input name="email" required type="email" className={css}/></label>
  <label>Senha da direção<input name="adminPassword" required type="password" autoComplete="current-password" className={css}/></label><Submit label="Enviar convite sem acesso"/><Result state={state}/></form>
+}
+
+export function VideoChecklistImport(){
+ const [state,action]=useFormState(importVideoChecklist,null);
+ return <form action={action} className="grid gap-2"><Op/><label>Manifesto VI-video-inventory-v1<textarea name="manifest" rows={6} required className={css}/></label><Submit label="Importar checklist"/><Result state={state}/></form>
+}
+export function VideoChecklistReceipt({edition,network,expected}:{edition:string;network:string;expected:string}){
+ const [state,action]=useFormState(recordVideoChecklistReceipt,null);
+ return <form action={action} className="grid gap-2"><Op/><input type="hidden" name="edition" value={edition}/><input type="hidden" name="network" value={network}/><input type="hidden" name="expected" value={expected}/><label>ID do post<input name="receipt" className={css}/></label><label>Link direto<input name="permalink" className={css}/></label><label><input type="checkbox" name="exactVersion" value="yes" required/> Conferi que o recibo pertence a esta versão exata, sem reenviar.</label><Submit label="Registrar recibo sem reenviar"/><Result state={state}/></form>
+}
+export function VideoChecklistConfirm({edition,network,expected}:{edition:string;network:string;expected:string}){
+ const [state,action]=useFormState(confirmVideoChecklistReceipt,null);
+ return <form action={action} className="grid gap-2"><Op/><input type="hidden" name="edition" value={edition}/><input type="hidden" name="network" value={network}/><input type="hidden" name="expected" value={expected}/><label><input type="checkbox" name="nativeVerified" value="yes" required/> Conferi a publicação no destino, na conta correta, e o recibo corresponde a esta versão.</label><Submit label="Confirmar observação independente"/><Result state={state}/></form>
+}
+export function VideoChecklistAssign({edition,network,expected}:{edition:string;network:string;expected:string}){
+ const [state,action]=useFormState(assignVideoChecklistAccount,null);
+ return <form action={action} className="grid gap-2"><Op/><input type="hidden" name="edition" value={edition}/><input type="hidden" name="network" value={network}/><input type="hidden" name="expected" value={expected}/><label>Conta oficial verificada<input name="account" required className={css}/></label><label><input type="checkbox" name="nativeVerified" value="yes" required/> Conferi a identidade oficial desta conta. Sem envio ou concessão de acesso.</label><Submit label="Atribuir conta desconhecida"/><Result state={state}/></form>
 }

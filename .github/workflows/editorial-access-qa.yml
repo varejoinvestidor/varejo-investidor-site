@@ -9,6 +9,8 @@ on:
       - 'src/publisher/admin/workspace.ts'
       - 'src/analytics/admin/distribution/model.ts'
       - 'supabase/review/20261228_editorial_access.sql'
+      - 'supabase/review/20261228_video_inventory.sql'
+      - 'tests/video-inventory.pg.sql'
       - 'tests/editorial-*'
       - '.github/workflows/editorial-access-qa.yml'
 permissions:
@@ -30,7 +32,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: psql -h 127.0.0.1 -U postgres -d editorial_qa -f tests/editorial-access.pg.sql
+      - run: psql -h 127.0.0.1 -U postgres -d editorial_qa -f tests/video-inventory.pg.sql
         env:
           PGPASSWORD: fixture-only
   app:

@@ -62,3 +62,35 @@ export async function inviteEditorialIdentity(_previous:Result|null,form:FormDat
  if(error||!data.user?.id)return fail("Convite não confirmado. Confira a identidade antes de repetir; nenhum acesso foi atribuído.");
  return {ok:true,message:"Convite criado sem acesso. Use o ID abaixo para aprovar escopos.",id:data.user.id};
 }
+export async function importVideoChecklist(_previous:Result|null,form:FormData):Promise<Result>{
+ const s=await directionSession();if(!s?.supabase||process.env.VI_DISTRIBUTION_IMPORT_ENABLED!=="1")return fail();
+ try{
+ const manifest=JSON.parse(val(form,"manifest"));const {data,error}=await s.supabase.rpc("vi_video_import",{p_manifest:manifest,p_operation:val(form,"operation")});
+ if(error)return fail("Importação recusada ou incerta. Concilie antes de repetir.");
+ revalidatePath("/admin/distribuicao"); return {ok:true,message:"Inventário registrado: "+data.inserted+" novos, "+data.repeated+" já existentes."};
+ }catch{return fail("Entrada inválida ou resposta incerta.");}
+}
+export async function recordVideoChecklistReceipt(_previous:Result|null,form:FormData):Promise<Result>{
+ const s=await agentSession()??(process.env.VI_DISTRIBUTION_IMPORT_ENABLED==="1"?await directionSession():null);if(!s?.supabase||form.get("exactVersion")!=="yes")return fail();
+ try{
+ const {error}=await s.supabase.rpc("vi_video_record_receipt",{p_edition:val(form,"edition"),p_network:val(form,"network"),p_expected:val(form,"expected"),p_receipt:val(form,"receipt")||null,p_permalink:val(form,"permalink")||null,p_operation:val(form,"operation")});
+ if(error)return fail("Recibo recusado ou incerto. Concilie antes de repetir.");
+ revalidatePath(EDITORIAL_PATH);revalidatePath("/admin/distribuicao");return {ok:true,message:"Recibo registrado, não confirmado independentemente."};
+ }catch{return fail("Resposta incerta. Concilie antes de repetir.");}
+}
+export async function confirmVideoChecklistReceipt(_previous:Result|null,form:FormData):Promise<Result>{
+ const s=await directionSession();if(!s?.supabase||process.env.VI_DISTRIBUTION_IMPORT_ENABLED!=="1"||form.get("nativeVerified")!=="yes")return fail();
+ try{
+ const {error}=await s.supabase.rpc("vi_video_confirm_receipt",{p_edition:val(form,"edition"),p_network:val(form,"network"),p_expected:val(form,"expected"),p_operation:val(form,"operation")});
+ if(error)return fail("Confirmação recusada ou incerta. Concilie antes de repetir.");
+ revalidatePath("/admin/distribuicao");return {ok:true,message:"Verificação independente registrada."};
+ }catch{return fail("Resposta incerta. Concilie antes de repetir.");}
+}
+export async function assignVideoChecklistAccount(_previous:Result|null,form:FormData):Promise<Result>{
+ const s=await directionSession();if(!s?.supabase||process.env.VI_DISTRIBUTION_IMPORT_ENABLED!=="1"||form.get("nativeVerified")!=="yes")return fail();
+ try{
+ const {error}=await s.supabase.rpc("vi_video_assign_account",{p_edition:val(form,"edition"),p_network:val(form,"network"),p_expected:val(form,"expected"),p_account:val(form,"account"),p_operation:val(form,"operation")});
+ if(error)return fail("Atribuição recusada ou incerta. Concilie antes de repetir.");
+ revalidatePath("/admin/distribuicao");return {ok:true,message:"Conta atribuída sem alterar janela ou estado de evidência."};
+ }catch{return fail("Resposta incerta. Concilie antes de repetir.");}
+}

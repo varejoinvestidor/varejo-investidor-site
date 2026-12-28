@@ -14,7 +14,7 @@ create table public.vi_editorial_agents (
 create table public.vi_editorial_scopes (
   user_id uuid not null references public.vi_editorial_agents(user_id) on delete restrict,
   network text not null check(network in ('site','facebook','instagram','threads','youtube','x','binance','tiktok','linkedin','okx')),
-  account_key text not null check(account_key ~ '^[a-z0-9][a-z0-9_.:-]{0,119}$'),
+  account_key text not null check(account_key ~ '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$'),
   locale text not null check(locale in ('pt','en','es','fr','hi','ar','fa','tr','ja','de','it','ru','id','pl','tl','ko','vi','th','bn','zh','ur','he','uk','ms')),
   operation text not null check((network='site' and account_key='publisher' and operation='article_draft') or (network<>'site' and operation='receipt')),
   primary key(user_id,network,account_key,locale,operation)

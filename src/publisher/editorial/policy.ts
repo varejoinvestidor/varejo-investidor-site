@@ -11,7 +11,7 @@ export function parseEditorialScopes(raw:string): unknown[] {
   const seen=new Set<string>();
   for(const x of value){
     if(!x||typeof x!=="object"||Object.keys(x).sort().join(",")!=="account_key,locale,network,operation")throw new Error("Escopo inválido.");
-    if(!EDITORIAL_LOCALES.includes(x.locale)||typeof x.account_key!=="string"||! /^[a-z0-9][a-z0-9_.:-]{0,119}$/.test(x.account_key))throw new Error("Conta ou idioma inválido.");
+    if(!EDITORIAL_LOCALES.includes(x.locale)||typeof x.account_key!=="string"||! /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$/.test(x.account_key))throw new Error("Conta ou idioma inválido.");
     if(x.network==="site" ? x.account_key!=="publisher"||x.operation!=="article_draft" : !EDITORIAL_NETWORKS.includes(x.network)||x.operation!=="receipt")throw new Error("Operação não autorizada.");
     const k=[x.network,x.account_key,x.locale,x.operation].join(":");if(seen.has(k))throw new Error("Escopo repetido.");seen.add(k);
   }

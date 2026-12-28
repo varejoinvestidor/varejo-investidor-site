@@ -1,6 +1,7 @@
 import {redirect} from "next/navigation";
 import Link from "next/link";
 import {getPublisherPageSession} from "../../../src/publisher/supabase/server";
+import {VideoChecklist} from "../../../src/publisher/editorial/VideoChecklist";
 import {ArticleForm,ReceiptForm} from "../../../src/publisher/editorial/Forms";
 import {canEnterEditorial} from "../../../src/publisher/editorial/policy";
 
@@ -16,6 +17,7 @@ export default async function EditorialPage({searchParams}:{searchParams?:{page?
  const {data,error}=await supabase.rpc("vi_editorial_workspace",{p_page:page});
  const allowed=canEnterEditorial({user:!!user,profile:!!profile,approved:!error&&!!data,enabled});
  if(!allowed)return <p className="mx-auto max-w-xl p-10 text-paper">Acesso editorial não aprovado ou indisponível.</p>;
+ const checklist=await supabase.rpc("vi_video_checklist",{p_page:page});
  const locales=Array.isArray(data.article_locales)?data.article_locales as string[]:[];
  const parts:Part[]=Array.isArray(data.parts)?data.parts:[];
  return <main className="mx-auto max-w-5xl space-y-8 p-4 text-paper sm:p-8">
@@ -28,6 +30,7 @@ export default async function EditorialPage({searchParams}:{searchParams?:{page?
  <p>Estado: {p.conflict_codes.length?"Conflito, conciliar":p.status}</p>{p.receipt_id?<p>Recibo: {p.receipt_id}</p>:null}{p.permalink?<p>Link: {p.permalink}</p>:null}
  {!p.conflict_codes.length&&["ready","reserved","scheduled","accepted"].includes(p.status)?<ReceiptForm key={p.observed_at} identity={p.identity_key} expected={p.observed_at}/>:null}
  </article>)}</section>
+ <VideoChecklist items={checklist.error?null:checklist.data?.items??null} admin={false}/>
  <nav className="flex gap-4">{page>1?<Link href={`?page=${page-1}`}>Anterior</Link>:null}<span>Página {page}</span><Link href={`?page=${page+1}`}>Próxima</Link></nav>
  </main>;
 }
