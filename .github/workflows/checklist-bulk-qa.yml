@@ -1,0 +1,96 @@
+name: Isolated checklist bulk regression
+on:
+  push:
+    branches: ['qa/vi-checklist-batch-20261228']
+    paths: ['.github/workflows/checklist-bulk-qa.yml']
+permissions:
+  contents: read
+jobs:
+  fixture-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      pg:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: fixture-only
+          POSTGRES_DB: checklist_qa
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGPASSWORD: fixture-only
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install review migrations in disposable Postgres via existing fixture
+        run: psql -h 127.0.0.1 -U postgres -d checklist_qa -v ON_ERROR_STOP=1 -f tests/video-inventory.pg.sql
+      - name: Bulk manifest replay, complete pagination, scope and atomic rollback
+        run: |
+          psql -h 127.0.0.1 -U postgres -d checklist_qa -v ON_ERROR_STOP=1 <<'SQL'
+          SET statement_timeout TO '30s';
+          SET ROLE authenticated;
+          SELECT set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000001',false);
+          DO $$
+          DECLARE
+            m jsonb; r jsonb; items jsonb; ids int; p int; bad jsonb; baseline bigint;
+          BEGIN
+            SELECT jsonb_build_object('schema','VI-video-inventory-v1','records',jsonb_agg(
+              jsonb_build_object('edition_key','bulk-fixture-'||n,'topic_key','fixture-'||n,
+                'recorded_on','2026-01-01','locale',CASE WHEN n%2=0 THEN 'pt' ELSE 'en' END,
+                'version','v1','production_state','ready','media_sha256',repeat('d',64),
+                'destinations',(
+                  SELECT jsonb_agg(jsonb_build_object('network', net,
+                    'account_key',CASE WHEN net='facebook' THEN CASE WHEN n%2=0 THEN 'fb-pt' ELSE 'fb-en' END END,
+                    'slot_at',null,'evidence_state',CASE WHEN net='facebook' THEN 'pending' ELSE 'not_planned' END,
+                    'receipt_id',null,'permalink',null,'observed_at',null,'version_match','nd') ORDER BY net)
+                  FROM unnest(ARRAY['facebook','instagram','threads','youtube','x','tiktok','binance','linkedin','okx']) net
+                )) ORDER BY n))
+            INTO m FROM generate_series(1,72) n;
+            r:=public.vi_video_import(m,'90000000-0000-0000-0000-000000000001');
+            IF r->>'inserted'<>'72' OR r->>'repeated'<>'0' THEN RAISE EXCEPTION 'bulk count mismatch'; END IF;
+            r:=public.vi_video_import(m,'90000000-0000-0000-0000-000000000001');
+            IF r->>'inserted'<>'72' THEN RAISE EXCEPTION 'operation replay mismatch'; END IF;
+            r:=public.vi_video_import(m,'90000000-0000-0000-0000-000000000002');
+            IF r->>'inserted'<>'0' OR r->>'repeated'<>'72' THEN RAISE EXCEPTION 'manifest replay mismatch'; END IF;
+            IF public.vi_video_checklist(1)#>>'{summary,total}'<>'74' THEN RAISE EXCEPTION 'summary mismatch'; END IF;
+            items:='[]'::jsonb;
+            FOR p IN 1..8 LOOP items:=items||(public.vi_video_checklist(p)->'items'); END LOOP;
+            SELECT count(DISTINCT (x->>'edition_key',x->>'network')) INTO ids FROM jsonb_array_elements(items) x;
+            IF jsonb_array_length(items)<>651 OR ids<>651 OR jsonb_array_length(public.vi_video_checklist(8)->'items')<>0 THEN RAISE EXCEPTION 'pagination count or uniqueness mismatch';END IF;
+            bad:=jsonb_build_object('schema','VI-video-inventory-v1','records',jsonb_build_array(
+              jsonb_set(jsonb_set(m#>'{records,0}','{edition_key}','"atomic-a"'),'{topic_key}','"atomic-a"'),
+              jsonb_set(jsonb_set(jsonb_set(m#>'{records,1}','{edition_key}','"atomic-b"'),'{topic_key}','"atomic-b"'),'{destinations,0,evidence_state}','"confirmed"')));
+            BEGIN
+              PERFORM public.vi_video_import(bad,'90000000-0000-0000-0000-000000000003');
+              RAISE EXCEPTION 'unverified confirmation accepted';
+            EXCEPTION WHEN invalid_parameter_value THEN NULL;
+            END;
+            IF public.vi_video_checklist(1)#>>'{summary,total}'<>'74' THEN RAISE EXCEPTION 'partial insert after rejected batch'; END IF;
+          END $$;
+          SELECT set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000003',false);
+          DO $$ DECLARE q jsonb; BEGIN
+            q:=public.vi_video_checklist(1);
+            IF jsonb_array_length(q->'items')<>37 OR EXISTS(
+              SELECT 1 FROM jsonb_array_elements(q->'items') x WHERE x->>'network'<>'facebook' OR x->>'locale'<>'pt' OR x->>'account_key'<>'fb-pt')
+            THEN RAISE EXCEPTION 'scope count mismatch'; END IF;
+          END $$;
+          RESET ROLE;
+          UPDATE public.vi_distribution_gate SET import_enabled=false;
+          UPDATE public.vi_editorial_gate SET enabled=false;
+          SET ROLE authenticated;
+          SELECT set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000001',false);
+          DO $$ BEGIN
+            BEGIN PERFORM public.vi_video_import('{}','90000000-0000-0000-0000-000000000004');
+              RAISE EXCEPTION 'closed gate permitted import'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+          END $$;
+          SELECT set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000003',false);
+          DO $$ BEGIN
+            BEGIN PERFORM public.vi_video_checklist(1);
+              RAISE EXCEPTION 'closed gate permitted agent'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+          END $$;
+          RESET ROLE;
+          SELECT 'PASS fixture-only bulk, pagination, replay, atomic rollback, scope, gates closed' AS result;
+          SQL
