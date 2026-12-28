@@ -56,7 +56,7 @@ async function readPublicEliteHub(): Promise<ServerSnapshot> {
 }
 
 /** Reuse one upstream fetch across routes and locales, with SWR on the data only. */
-const readCachedEliteHub = unstable_cache(async () => packPublicEliteCache(await readPublicEliteHub()), ["elite-public-hub-snapshot-v4"], {
+const readCachedEliteHub = unstable_cache(async () => packPublicEliteCache(await readPublicEliteHub()), ["elite-public-hub-snapshot-v5-preserve-summaries"], {
   revalidate: ELITE_SOURCE_REFRESH_SECONDS,
   tags: [ELITE_PUBLIC_CACHE_TAG],
 });
@@ -85,3 +85,4 @@ export async function loadEliteMonthSource() {
   const source = eliteSourceAt(snapshot?.confirmedAt ?? null, now);
   return { source, snapshot: source.state === "archive" ? undefined : snapshot, archive: source.state === "archive" ? embeddedEliteHistory : archive };
 }
+

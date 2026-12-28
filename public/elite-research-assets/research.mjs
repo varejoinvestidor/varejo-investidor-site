@@ -1,4 +1,4 @@
-import {COPY, EXTRA, COVERAGE, AUDIT} from "./copy.mjs";
+import {COPY, EXTRA, COVERAGE, AUDIT, PUBLICATION_COPY} from "./copy.mjs";
 
 export const LOCALES = Object.keys(COPY.r);
 export const RTL = new Set(["ar","fa","ur","he"]);
@@ -23,7 +23,7 @@ export function validateReport(d) {
     || (d.source.state==="archive" ? d.source.confirmedAt!==null : !okDate)) throw Error("Invalid response");
   const seen=new Set();
   for(const p of d.periods){
-    if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(p.key)||Number(p.key.slice(0,4))<1900||Number(p.key.slice(0,4))>2200||seen.has(p.key)||!Number.isSafeInteger(p.signals)||p.signals<0||!(p.reportedPips===null||Number.isFinite(p.reportedPips))||!(p.indexPoints===null||Number.isFinite(p.indexPoints))||!Number.isSafeInteger(p.documentedOperations)||p.documentedOperations<0||!(p.documentedPips===null||Number.isFinite(p.documentedPips))||!Array.isArray(p.assets)||p.assets.some(a=>typeof a!=="string"||a.length>47))throw Error("Invalid period");
+    if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(p.key)||Number(p.key.slice(0,4))<1900||Number(p.key.slice(0,4))>2200||seen.has(p.key)||!Number.isSafeInteger(p.signals)||p.signals<0||!(p.reportedPips===null||Number.isFinite(p.reportedPips))||!(p.indexPoints===null||Number.isFinite(p.indexPoints))||!Number.isSafeInteger(p.documentedOperations)||p.documentedOperations<0||!(p.documentedPips===null||Number.isFinite(p.documentedPips))||(p.provisional!==undefined&&typeof p.provisional!=="boolean")||!Array.isArray(p.assets)||p.assets.some(a=>typeof a!=="string"||a.length>47))throw Error("Invalid period");
     seen.add(p.key);
   }
   return d;
@@ -50,7 +50,8 @@ export function saoPauloMonth(date=new Date()) {
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 export const localPath=(locale,path)=>(locale==="pt"?"":locale==="tl"?"/fil":"/"+locale)+path;
 const num=(x,locale,d=0)=>Number.isFinite(x)?new Intl.NumberFormat(locale==="pt"?"pt-BR":locale==="zh"?"zh-CN":locale,{maximumFractionDigits:d,minimumFractionDigits:d}).format(x):"N/D";
-const curr=["USD","BRL","EUR","GBP","JPY","CHF","CAD","AUD","NZD","CNY","INR","AED","MXN","PLN","TRY","KRW","IDR","MYR","UAH","ILS","THB","PHP","VND","BDT","PKR"];
+const curr=["USD","BRL","EUR","GBP","JPY","CHF","CAD","AUD","NZD","CNY","INR","AED","MXN","PLN","TRY","KRW","IDR","MYR","UAH","ILS","THB","PHP","VND","BDT","PKR","SAR","IRR","RUB"];
+export const LOCALE_CURRENCY={pt:"BRL",en:"USD",es:"EUR",fr:"EUR",de:"EUR",it:"EUR",ar:"AED",fa:"IRR",hi:"INR",ur:"PKR",bn:"BDT",tr:"TRY",ru:"RUB",id:"IDR",vi:"VND",th:"THB",tl:"PHP",zh:"CNY",ja:"JPY",ko:"KRW",pl:"PLN",he:"ILS",uk:"UAH",ms:"MYR"};
 const option=(v,n,selected)=>'<option value="'+esc(v)+'"'+(v===selected?" selected":"")+'>'+esc(n)+'</option>';
 const sign=x=>x>0?"positive":x<0?"negative":"";
 const money=(value,currency,locale)=>Number.isFinite(value)?currency+" "+num(value,locale,2):"N/D";
@@ -62,7 +63,7 @@ export function mount(root=document, win=window, options={}) {
   let locale=options.locale||new URL(win.location.href).searchParams.get("lang")||"pt"; if(!LOCALES.includes(locale))locale="pt";
   let snapshot=options.initialSnapshot||null,failed=false,busy=false,year="all",month="all",market="all",theme=options.theme==="dark"?"dark":"light",first=true;
   let mobilePanel="charts";
-  let fx={amount:"",from:"USD",to:"BRL",rate:""},goal={daily:"",days:"20"};
+  let fx={amount:"",from:"USD",to:"BRL",rate:""},goal={daily:"",days:"20",goalCurrency:LOCALE_CURRENCY[locale]||"USD"};
   try{if(!embedded)theme=win.localStorage.getItem("vi-elite-research-theme")==="dark"?"dark":"light";}catch{}
   const monthName=k=>new Intl.DateTimeFormat(locale==="pt"?"pt-BR":locale,{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(k+"-01T12:00:00Z"));
   const format=(value,d=0)=>num(value,locale,d);
@@ -71,10 +72,10 @@ export function mount(root=document, win=window, options={}) {
   const card=(label,value,unit,coverage,cls="")=>'<article class="metric"><span>'+esc(label)+'</span><strong class="'+cls+'"><bdi>'+esc(value)+'</bdi></strong><small>'+esc(unit)+'</small><small>'+esc(coverage)+'</small></article>';
   function capture(){
     for(const id of ["amount","from","to","rate"])if(el(id))fx[id]=el(id).value;
-    for(const id of ["daily","days"])if(el(id))goal[id]=el(id).value;
+    for(const id of ["daily","days","goalCurrency"])if(el(id))goal[id]=el(id).value;
   }
   function render(){
-    capture();const r=COPY.r[locale],x=COPY.x[locale],l=COPY.l[locale],e=EXTRA[locale],c=COVERAGE[locale],a=AUDIT[locale],rows=snapshot?.periods||[];
+    capture();const r=COPY.r[locale],x=COPY.x[locale],l=COPY.l[locale],e=EXTRA[locale],c=COVERAGE[locale],a=AUDIT[locale],pub=PUBLICATION_COPY[locale],rows=snapshot?.periods||[];
     root.documentElement.lang=locale==="pt"?"pt-BR":locale==="zh"?"zh-CN":locale;
     root.documentElement.dir=RTL.has(locale)?"rtl":"ltr";root.documentElement.dataset.theme=theme;
     const years=[...new Set(calendarKeys(rows).map(k=>k.slice(0,4)))].sort().reverse();
@@ -89,6 +90,7 @@ export function mount(root=document, win=window, options={}) {
     const cover=v=>format(v.coverage)+" / "+format(shownKeys.length)+" "+a[0];
     const openMonth=saoPauloMonth(options.now?.()??new Date());
     const openNotice=shownKeys.includes(openMonth)?'<p role="note">'+esc(monthName(openMonth)+": "+a[1])+'</p>':"";
+    const provisionalNotice=selected.some(p=>p.provisional)?'<p role="note" class="provisional-note">'+esc(pub[6])+'</p>':"";
     const state=failed?"error":snapshot?.source.state||"unavailable";
     const age=snapshot?.source.confirmedAt?Date.now()-Date.parse(snapshot.source.confirmedAt):Infinity;
     const sourceText=state==="error"?(snapshot?.source.confirmedAt?r[1]:snapshot?r[2]+" "+r[3]:r[3]):state==="current"&&age<60000&&age>=0?r[0]:state==="current"||state==="snapshot"?r[1]:state==="archive"?r[2]:r[3];
@@ -101,27 +103,27 @@ export function mount(root=document, win=window, options={}) {
     const bars=(field,max)=>shownKeys.map(k=>{
       const p=byKey.get(k),v=p?.[field]??null,available=Number.isFinite(v),label=monthName(k);
       const percent=available?Math.min(100,Math.abs(v)/max*100):0;
-      return '<button class="bar-row" data-month="'+k+'" title="'+esc(label+": "+(field==="signals"?format(v):signed(v)))+'"><span>'+esc(label)+'</span><span class="track '+(field==="signals"?"counts":"diverge")+'">'+(available?'<i class="'+(v<0?"loss":"gain")+'" style="--w:'+percent.toFixed(3)+'%"></i>':"")+'</span><b class="'+sign(v)+'"><bdi>'+esc(available?(field==="signals"?format(v):signed(v)):"N/D")+'</bdi></b></button>';
+      return '<button class="bar-row" data-month="'+k+'" aria-pressed="'+String(month===k)+'" title="'+esc(label+": "+(field==="signals"?format(v):signed(v)))+'"><span>'+esc(label)+'</span><span class="track '+(field==="signals"?"counts":"diverge")+'">'+(available?'<i class="'+(v<0?"loss":"gain")+'" style="--w:'+percent.toFixed(3)+'%"></i>':"")+'</span><b class="'+sign(v)+'"><bdi>'+esc(available?(field==="signals"?format(v):signed(v)):"N/D")+'</bdi></b></button>';
     }).join("");
     const monthSlugs=["janeiro","fevereiro","marco","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
-    const table=shownKeys.map(k=>{const p=byKey.get(k),name=esc(monthName(k)),monthLink=embedded&&p?'<a class="month-link" href="/historico/'+monthSlugs[Number(k.slice(5))-1]+'-'+k.slice(0,4)+'">'+name+'</a>':name;return '<tr><td>'+monthLink+'</td><td><bdi>'+esc(format(p?.signals))+'</bdi></td><td class="'+sign(p?.reportedPips)+'"><bdi>'+esc(signed(p?.reportedPips))+'</bdi></td><td class="'+sign(p?.indexPoints)+'"><bdi>'+esc(signed(p?.indexPoints,2))+'</bdi></td><td><bdi>'+esc(p?.documentedOperations?format(p.documentedOperations):p?c[3]:r[27])+'</bdi></td><td><bdi>'+esc(signed(p?.documentedPips))+'</bdi></td><td>'+esc(p?p.assets.join(" · ")||"N/D":r[27])+'</td></tr>';}).join("");
+    const table=shownKeys.map(k=>{const p=byKey.get(k),name=esc(monthName(k)),monthLink=embedded&&p?'<a class="month-link" href="/historico/'+monthSlugs[Number(k.slice(5))-1]+'-'+k.slice(0,4)+'">'+name+'</a>':name;return '<tr><td>'+monthLink+(p?.provisional?'<span class="month-provisional" title="'+esc(pub[6])+'" aria-label="'+esc(pub[6])+'"> *</span>':"")+'</td><td><bdi>'+esc(format(p?.signals))+'</bdi></td><td class="'+sign(p?.reportedPips)+'"><bdi>'+esc(signed(p?.reportedPips))+'</bdi></td><td class="'+sign(p?.indexPoints)+'"><bdi>'+esc(signed(p?.indexPoints,2))+'</bdi></td><td><bdi>'+esc(p?.documentedOperations?format(p.documentedOperations):p?c[3]:r[27])+'</bdi></td><td><bdi>'+esc(signed(p?.documentedPips))+'</bdi></td><td>'+esc(p?p.assets.join(" · ")||"N/D":r[27])+'</td></tr>';}).join("");
     const mobileMonths=shownKeys.map(k=>{const p=byKey.get(k);
       const name=esc(monthName(k)), fields=[[c[0],format(p?.signals)],[c[1],signed(p?.reportedPips)],[x[16],signed(p?.indexPoints,2)],[r[5],p?.documentedOperations?format(p.documentedOperations):p?c[3]:r[27]],[c[2],signed(p?.documentedPips)],[r[23],p?p.assets.join(" · ")||"N/D":r[27]]];
-      return '<details class="month-card"><summary><span>'+name+'</span><bdi class="'+sign(p?.reportedPips)+'">'+esc(signed(p?.reportedPips))+' '+esc(l[5])+'</bdi></summary><dl>'+fields.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd><bdi>'+esc(value)+'</bdi></dd></div>').join("")+'</dl>'+(embedded&&p?'<a class="month-link" href="/historico/'+monthSlugs[Number(k.slice(5))-1]+'-'+k.slice(0,4)+'">'+name+' ↗</a>':"")+'</details>';
+      return '<details class="month-card"><summary><span>'+name+(p?.provisional?'<span class="month-provisional" title="'+esc(pub[6])+'" aria-label="'+esc(pub[6])+'"> *</span>':"")+'</span><bdi class="'+sign(p?.reportedPips)+'">'+esc(signed(p?.reportedPips))+' '+esc(l[5])+'</bdi></summary><dl>'+fields.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd><bdi>'+esc(value)+'</bdi></dd></div>').join("")+'</dl>'+(embedded&&p?'<a class="month-link" href="/historico/'+monthSlugs[Number(k.slice(5))-1]+'-'+k.slice(0,4)+'">'+name+' ↗</a>':"")+'</details>';
     }).join("");
     el("app").dataset.mobilePanel=mobilePanel;
     el("app").innerHTML=
-      '<section class="hero"><div><'+(embedded?'h2':'h1')+'>'+esc(r[10])+'</'+(embedded?'h2':'h1')+'><p>'+esc(r[12])+'</p><div class="toolbar"><button id="refresh" class="action primary" '+(busy?"disabled":"")+'>'+esc(x[10])+'</button><button class="action outline" id="print">'+esc(x[22])+'</button><button class="action outline" id="share">'+esc(x[11])+'</button></div></div><img src="/formacao/lobo.webp" alt="" width="180" height="180"></section>'+
+      '<section class="hero"><div><'+(embedded?'h2':'h1')+'>'+esc(r[10])+'</'+(embedded?'h2':'h1')+'><p>'+esc(r[12])+'</p><div class="toolbar"><button id="refresh" class="action primary" '+(busy?"disabled":"")+'>'+esc(x[10])+'</button><a class="action outline" href="/elite-research-editions?lang='+esc(locale)+'">'+esc(pub[0])+'</a><button class="action outline" id="print">'+esc(x[22])+'</button><button class="action outline" id="share">'+esc(x[11])+'</button></div></div><img src="/formacao/lobo.webp" alt="" width="180" height="180"></section>'+
       '<section class="source" role="status"><span class="dot '+(!failed&&state==="current"&&age<60000?"ok":"")+'"></span><div><strong>'+esc(sourceText)+'</strong>'+(date?'<small>'+esc(date)+'</small>':"")+'</div></section>'+
       '<section class="filters"><label>'+esc(r[18])+'<select id="year">'+option("all",x[1],year)+years.map(k=>option(k,k,year)).join("")+'</select></label><label>'+esc(r[19])+'<select id="month">'+option("all",x[1],month)+keys.map(k=>option(k,monthName(k),month)).join("")+'</select></label></section>'+
-      '<section class="metrics">'+card(c[0],format(stats.signals.value),"",cover(stats.signals))+card(c[1],signed(stats.pips.value),l[5],cover(stats.pips),sign(stats.pips.value))+card(r[5],format(stats.docs.value),"",cover(stats.docs))+card(c[2],signed(stats.docsPips.value),l[5],cover(stats.docsPips),sign(stats.docsPips.value))+card(x[16],signed(stats.points.value,2),"",cover(stats.points),sign(stats.points.value))+card(r[22],format(stats.months),"",cover(stats.signals))+'</section>'+openNotice+
+      '<section class="metrics">'+card(c[0],format(stats.signals.value),"",cover(stats.signals))+card(c[1],signed(stats.pips.value),l[5],cover(stats.pips),sign(stats.pips.value))+card(r[5],format(stats.docs.value),"",cover(stats.docs))+card(c[2],signed(stats.docsPips.value),l[5],cover(stats.docsPips),sign(stats.docsPips.value))+card(x[16],signed(stats.points.value,2),"",cover(stats.points),sign(stats.points.value))+card(r[22],format(stats.months),"",cover(stats.signals))+'</section>'+openNotice+provisionalNotice+
       '<nav class="research-mobile-nav" aria-label="'+esc(r[10])+'">'+[["charts",r[21]],["history",r[16]],["markets",x[2]],["tools",x[12]]].map(([id,label])=>'<button class="action" data-view="'+id+'" aria-pressed="'+(mobilePanel===id)+'">'+esc(label)+'</button>').join("")+'</nav>'+
       '<section class="charts" data-mobile-panel="charts"><article class="panel"><h2>'+esc(r[21])+' · '+esc(l[5])+'</h2><div class="barlist">'+(bars("reportedPips",maxP)||esc(r[27]))+'</div></article><article class="panel"><h2>'+esc(r[20])+'</h2><div class="barlist">'+(bars("signals",maxN)||esc(r[27]))+'</div></article></section>'+
       '<section class="panel" data-mobile-panel="history"><h2>'+esc(r[16])+'</h2><div class="table-wrap"><table><thead><tr><th>'+esc(r[19])+'</th><th>'+esc(c[0])+'</th><th>'+esc(c[1])+'</th><th>'+esc(x[16])+'</th><th>'+esc(r[5])+'</th><th>'+esc(c[2])+'</th><th>'+esc(r[23])+'</th></tr></thead><tbody>'+(table||'<tr><td colspan="7">'+esc(r[27])+'</td></tr>')+'</tbody></table></div><div class="mobile-months">'+(mobileMonths||esc(r[27]))+'</div></section>'+
       '<section class="panel" data-mobile-panel="markets"><h2>'+esc(x[2])+'</h2><p>'+esc(a[2])+'</p><div class="tabs">'+[["all",x[1]],...groups.map(g=>[g.c,x[3+g.i]])].map(([id,label])=>'<button class="action outline" data-market="'+id+'" aria-pressed="'+(market===id)+'">'+esc(label)+'</button>').join("")+'</div><div class="markets">'+groups.filter(g=>market==="all"||g.c===market).map(g=>'<article><h3>'+esc(x[3+g.i])+'</h3><strong>'+format(g.assets.length)+'</strong><small>'+esc(x[17])+'</small><p dir="ltr">'+esc(g.assets.join(" · ")||x[18])+'</p>'+(marketRoutes[g.i]?link(marketRoutes[g.i],x[3+g.i]):"")+'</article>').join("")+'</div></section>'+
       '<section class="panel tools" data-mobile-panel="tools"><div class="toolhead"><div><h2>'+esc(x[12])+'</h2><div class="toolbar">'+link("/ferramentas/calculadora-forex",x[13])+link("/ferramentas/calculadora-juros-compostos",x[14])+link("/educacao",x[24])+'</div></div><div class="characters"><img src="/formacao/formiga.webp" alt=""><img src="/formacao/harpia.webp" alt=""></div></div>'+
       '<div class="toolgrid"><article><h3>'+esc(x[15])+'</h3><div class="fields"><label>'+esc(e[3])+'<input type="number" min="0" step="any" id="amount" value="'+esc(fx.amount)+'"></label><label>'+esc(e[2])+'<input type="number" min="0" step="any" id="rate" value="'+esc(fx.rate)+'"></label><label>'+esc(e[4])+'<select id="from">'+curr.map(c=>option(c,c,fx.from)).join("")+'</select></label><label>'+esc(e[5])+'<select id="to">'+curr.map(c=>option(c,c,fx.to)).join("")+'</select></label></div><output id="fxResult" aria-live="polite">N/D</output></article>'+
-      '<article><h3>'+esc(e[6])+'</h3><div class="fields"><label>'+esc(e[7])+' (USD)<input id="daily" type="number" min="0" step="any" value="'+esc(goal.daily)+'"></label><label>'+esc(e[8])+'<input id="days" type="number" min="1" max="31" step="1" value="'+esc(goal.days)+'"></label></div><small>'+esc(e[9])+'</small><output id="monthlyGoal">N/D</output><small>'+esc(e[10])+'</small><output id="yearlyGoal">N/D</output><p>'+esc(e[11])+'</p></article></div></section>'+
+      '<article><h3>'+esc(e[6])+'</h3><div class="fields"><label>'+esc(e[7])+'<input id="daily" type="number" min="0" step="any" value="'+esc(goal.daily)+'"></label><label>'+esc(e[8])+'<input id="days" type="number" min="1" max="31" step="1" value="'+esc(goal.days)+'"></label><label>'+esc(pub[5])+'<select id="goalCurrency">'+curr.map(c=>option(c,c,goal.goalCurrency)).join("")+'</select></label></div><small>'+esc(e[9])+'</small><output id="monthlyGoal">N/D</output><small>'+esc(e[10])+'</small><output id="yearlyGoal">N/D</output><p>'+esc(e[11])+'</p></article></div></section>'+
       '<section class="method"><p>'+esc(x[19])+'</p><p>'+esc(x[20])+'</p><p>'+esc(c[4])+'</p><p>'+esc(r[2])+'</p></section><footer>Varejo Investidor · Elite Research · '+esc(x[23])+'</footer>';
     root.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{mobilePanel=b.dataset.view;el("app").dataset.mobilePanel=mobilePanel;root.querySelectorAll("[data-view]").forEach(item=>item.setAttribute("aria-pressed",String(item.dataset.view===mobilePanel)))});
     if(el("lang"))el("lang").onchange=()=>{locale=el("lang").value;const u=new URL(win.location.href);u.searchParams.set("lang",locale);win.history.replaceState(null,"",u);render()};
@@ -132,8 +134,9 @@ export function mount(root=document, win=window, options={}) {
     root.querySelectorAll("[data-market]").forEach(b=>b.onclick=()=>{market=b.dataset.market;render()});
     el("refresh").onclick=refresh;el("print").onclick=()=>win.print();
     el("share").onclick=()=>{const u=new URL(win.location.href);if(!embedded)u.searchParams.set("lang",locale);win.open("https://wa.me/?text="+encodeURIComponent("Varejo Investidor | Elite Research\n"+x[23]+"\n"+u.href),"_blank","noopener")};
-    function calculate(){capture();const a=numeric(fx.amount),rate=numeric(fx.rate),daily=numeric(goal.daily),days=numeric(goal.days);el("fxResult").textContent=a!==null&&a>=0&&(fx.from===fx.to||(rate!==null&&rate>0))?money(a*(fx.from===fx.to?1:rate),fx.to,locale):"N/D";const m=daily!==null&&daily>=0&&Number.isInteger(days)&&days>=1&&days<=31?daily*days:null;el("monthlyGoal").textContent=money(m,"USD",locale);el("yearlyGoal").textContent=money(m===null?null:m*12,"USD",locale)}
+    function calculate(){capture();const a=numeric(fx.amount),rate=numeric(fx.rate),daily=numeric(goal.daily),days=numeric(goal.days);el("fxResult").textContent=a!==null&&a>=0&&(fx.from===fx.to||(rate!==null&&rate>0))?money(a*(fx.from===fx.to?1:rate),fx.to,locale):"N/D";const m=daily!==null&&daily>=0&&Number.isInteger(days)&&days>=1&&days<=31?daily*days:null;el("monthlyGoal").textContent=money(m,curr.includes(goal.goalCurrency)?goal.goalCurrency:"USD",locale);el("yearlyGoal").textContent=money(m===null?null:m*12,curr.includes(goal.goalCurrency)?goal.goalCurrency:"USD",locale)}
     for(const id of ["amount","rate","daily","days"])el(id).oninput=calculate;
+    el("goalCurrency").onchange=calculate;
     for(const id of ["from","to"])el(id).onchange=()=>{el("rate").value="";calculate()};
     calculate();
   }

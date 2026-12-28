@@ -52,3 +52,19 @@
  .vi-research-root .markets,.vi-research-root .toolgrid{grid-template-columns:1fr}
  .vi-research-root .method{padding:6px 10px;font-size:11px}
 }
+
+/* VI brand: warm paper, graphite, restrained financial color, accessible focus. */
+.vi-research-root{--page:#fbfaf7;--panel:#fff;--ink:#181a18;--line:#e4e1da;--soft:#f1f0eb;--good:#175e43;--bad:#a82b2b;--button:#202420}
+.vi-research-root[data-theme=dark]{--page:#191b19;--panel:#222522;--ink:#f7f3eb;--muted:#c6c5bc;--line:#41443e;--soft:#2b2e2a;--good:#84c9a5;--bad:#f5a29a;--button:#f7f3eb}
+.vi-research-root .metric{box-shadow:0 4px 14px #171d1707;border-radius:12px}
+.vi-research-root .panel{border-radius:12px}
+.vi-research-root .action{min-height:44px;border-radius:8px}
+.vi-research-root .bar-row[aria-pressed=true]{background:var(--soft);box-shadow:inset 3px 0 var(--good)}
+.vi-research-root .provisional-note{padding:12px;border:1px solid var(--line);border-inline-start:3px solid var(--muted);border-radius:7px;margin:0}
+@media screen and (min-width:900px){.vi-research-root .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{.vi-research-root,.vi-research-root[data-theme=dark]{--page:#fff;--panel:#fff;--ink:#181a18;--muted:#615d57;--line:#ddd;--soft:#f1f0eb;--good:#175e43;--bad:#a82b2b;--button:#202420}}
+.vi-research-root .hero>div,.vi-research-root .toolbar,.vi-research-root .action{min-width:0;max-width:100%}
+.vi-research-root .action{white-space:normal;text-align:center;overflow-wrap:anywhere}
+.vi-research-root .bar-row b{min-width:0;overflow-wrap:anywhere}
+
+.month-provisional{font-weight:800;opacity:.8}

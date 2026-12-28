@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { join } from "node:path";
+import {LOCALES,RTL,LOCALE_CURRENCY} from "../public/elite-research-assets/research.mjs";
 
 // Only the pinned test dependencies installed in the isolated runner temp dir.
 const depRoot = process.env.VI_PW_DIR;
@@ -47,10 +48,10 @@ const fixture = {
 const origin = "https://research-fixture.invalid";
 const placeholder = '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><rect width="160" height="160" fill="#ece8de"/></svg>';
 
-test("Real Chromium: PT, AR, HE at 360 and 390 CSS px, data and RTL render without page overflow", { timeout: 120_000 }, async (t) => {
+test("Real Chromium: 24 languages at 360 and 390 CSS px, data and RTL render without page overflow", { timeout: 360_000 }, async (t) => {
   const browser = await chromium.launch({headless:true,...(process.env.VI_CHROMIUM_EXECUTABLE?{executablePath:process.env.VI_CHROMIUM_EXECUTABLE}:{})});
   try {
-    for (const width of [360,390]) for (const locale of ["pt","ar","he"]) {
+    for (const width of [360,390]) for (const locale of (width===360?["pt","ar","fa","ur","he"]:LOCALES)) {
       await t.test(locale + " " + width + "px", async () => {
         const context = await browser.newContext({ viewport:{width,height:844}, deviceScaleFactor:1, isMobile:true, hasTouch:true, serviceWorkers:"block" });
         const external = [], unexpected = [], errors = [];
@@ -96,7 +97,7 @@ test("Real Chromium: PT, AR, HE at 360 and 390 CSS px, data and RTL render witho
           const expectedLocale = locale === "pt" ? "pt-BR" : locale;
           assert.equal(light.viewport,width);
           assert.equal(light.clientWidth,width);
-          assert.equal(light.dir,locale==="pt"?"ltr":"rtl");
+          assert.equal(light.dir,RTL.has(locale)?"rtl":"ltr");
           assert.equal(light.lang,expectedLocale);
           assert.match(light.title,/Varejo Investidor/);
           assert.equal(light.cards[0],new Intl.NumberFormat(expectedLocale,{maximumFractionDigits:0,minimumFractionDigits:0}).format(88));
@@ -125,6 +126,12 @@ test("Real Chromium: PT, AR, HE at 360 and 390 CSS px, data and RTL render witho
           assert.equal(await page.locator(".markets").isVisible(),true);
           await page.locator('[data-view="tools"]').click();
           assert.equal(await page.locator(".toolgrid").isVisible(),true);
+          assert.equal(await page.locator("#goalCurrency").inputValue(),LOCALE_CURRENCY[locale]);
+          await page.locator("#daily").fill("10");
+          await page.locator("#days").fill("20");
+          await page.locator("#goalCurrency").selectOption("EUR");
+          assert.match(await page.locator("#monthlyGoal").textContent(),/^EUR /);
+          assert.match(await page.locator("#yearlyGoal").textContent(),/^EUR /);
           await page.locator("#refresh").click();
           assert.equal(await page.evaluate(()=>window.refreshCount),1);
           assert.equal(apiCalls,0);
@@ -136,3 +143,4 @@ test("Real Chromium: PT, AR, HE at 360 and 390 CSS px, data and RTL render witho
     }
   } finally { await browser.close(); }
 });
+

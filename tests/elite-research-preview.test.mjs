@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {projectEliteResearch} from "../src/elite/reportPreview.mjs";
 import {LOCALES, RTL, classify, validateReport, summarize, localPath, calendarKeys, saoPauloMonth} from "../public/elite-research-assets/research.mjs";
-import {COPY, EXTRA, AUDIT} from "../public/elite-research-assets/copy.mjs";
+import {COPY, EXTRA, AUDIT, PUBLICATION_COPY} from "../public/elite-research-assets/copy.mjs";
 const row=(year,monthIndex,signals,result,pips,assets=[])=>({year,monthIndex,signals,result,pips,assets,id:"secret",entryPrice:1,stopPrice:2});
 const source={state:"current",confirmedAt:"2026-12-23T15:00:00.000Z"};
 const sample={source,monthly:[row(2026,0,72,"+13.113 pips",13113,["EUR/USD","XAU/USD"]),row(2026,2,64,"−604,8 pips",-604.8,["BTC/USD"]),row(2026,8,72,"-618,2 pips; +9,52 pontos em 3 operações de índice",-618.2,["US500"]),row(2026,10,4,"sem resultado",0,["SPY","AAPL","UNKNOWN"])],completedOperations:[{status:"closed",reportMonth:"01/2026",pips:12.5,entryPrice:12,stopPrice:23,secret:"secret"}]};
@@ -30,7 +30,7 @@ test("market classes do not manufacture instruments",()=>{
 });
 test("all 24 complete dictionaries and four RTL locales; locale formatting and localized tools",()=>{
  assert.equal(LOCALES.length,24);assert.equal(RTL.size,4);
- for(const c of LOCALES){for(const [group,size] of [[COPY.r,30],[COPY.l,6],[COPY.x,25],[EXTRA,13],[AUDIT,3]]){assert.equal(group[c].length,size,c);assert.ok(group[c].every(x=>typeof x==="string"&&x.trim().length))}
+ for(const c of LOCALES){for(const [group,size] of [[COPY.r,30],[COPY.l,6],[COPY.x,25],[EXTRA,13],[AUDIT,3],[PUBLICATION_COPY,7]]){assert.equal(group[c].length,size,c);assert.ok(group[c].every(x=>typeof x==="string"&&x.trim().length))}
  assert.ok(new Intl.NumberFormat(c).format(13113));assert.ok(new Intl.DateTimeFormat(c,{month:"long"}).format(new Date("2026-01-01")));
  assert.equal(localPath(c,"/ferramentas/calculadora-forex"),(c==="pt"?"":c==="tl"?"/fil":"/"+c)+"/ferramentas/calculadora-forex");
  }
@@ -78,4 +78,11 @@ test("project archives with localized or spaced month keys without inventing rec
  ]});
  assert.equal(data.periods[1].documentedOperations,3);
  assert.equal(data.periods[1].documentedPips,5);
+});
+
+test("provisional source state survives through browser validation without rewriting values",()=>{
+ const s=projectEliteResearch({...sample,monthly:[{...sample.monthly[0],status:"Provisório (operações)"}]});
+ assert.equal(s.periods[0].provisional,true);
+ assert.equal(s.periods[0].signals,sample.monthly[0].signals);
+ assert.equal(validateReport(s).periods[0].provisional,true);
 });

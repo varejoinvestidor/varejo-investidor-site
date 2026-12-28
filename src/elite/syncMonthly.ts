@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { formatPipsLabel } from "./pips";
 import { parseReportMonth } from "./reportMonth";
-import { reconcileMonthlyFromOperations } from "./reconcileMonthly";
+import { reconcileMonthlyFromOperations, PROVISIONAL_MONTH } from "./reconcileMonthly";
 import type { EliteOperationRow } from "./types";
 
 export async function syncEliteMonthlyForReportMonth(
@@ -11,6 +11,10 @@ export async function syncEliteMonthlyForReportMonth(
   const parsed = parseReportMonth(reportMonth);
   if (!parsed) return { ok: false, error: "Formato de mês inválido (use Maio/2026 ou 11/2026)." };
 
+  const existing = await supabase.from("elite_monthly_reports").select("id,status_label,updated_at")
+    .eq("year",parsed.year).eq("month_index",parsed.month_index).maybeSingle();
+  if(existing.error) return {ok:false,error:existing.error.message};
+  if(existing.data && existing.data.status_label !== PROVISIONAL_MONTH) return {ok:true};
   // Historic records store both named and numeric months. Fetch the candidate year
   // with stable pagination, then compare parsed month keys rather than raw labels.
   const pageSize = 500;
@@ -28,7 +32,9 @@ export async function syncEliteMonthlyForReportMonth(
     if (page.length < pageSize) break;
   }
   const [computed] = reconcileMonthlyFromOperations([], list);
-  const { signals = 0, pips = 0, assets = [], status_label = "Disponível" } = computed ?? {};
+  // No source rows does not prove zero signals. Preserve prior provisional data for review.
+  if(!computed) return {ok:true};
+  const { signals, pips, assets } = computed;
 
   const row = {
     year: parsed.year,
@@ -37,12 +43,21 @@ export async function syncEliteMonthlyForReportMonth(
     signals,
     pips,
     result_label: formatPipsLabel(pips),
-    status_label,
+    status_label: PROVISIONAL_MONTH,
     assets,
     updated_at: new Date().toISOString(),
   };
 
-  const { error } = await supabase.from("elite_monthly_reports").upsert(row, { onConflict: "year,month_index" });
-  if (error) return { ok: false, error: error.message };
+  // Never upsert over an independently edited summary. A competing insert is safe to retry later.
+  if(existing.data){
+    const update=await supabase.from("elite_monthly_reports").update(row).eq("id",existing.data.id)
+      .eq("status_label",PROVISIONAL_MONTH).eq("updated_at",existing.data.updated_at).select("id");
+    if(update.error) return {ok:false,error:update.error.message};
+    if(!update.data?.length) return {ok:false,error:"Relatório mensal alterado durante a sincronização; confira novamente."};
+  }else{
+    const insert=await supabase.from("elite_monthly_reports").insert(row);
+    if(insert.error && insert.error.code!=="23505") return {ok:false,error:insert.error.message};
+  }
   return { ok: true };
 }
+

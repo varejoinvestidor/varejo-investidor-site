@@ -46,10 +46,12 @@ export function projectEliteResearch(data) {
       documentedPips: operationMonths.get(key)?.known ? Math.round(operationMonths.get(key).pips*10)/10 : null,
       reportedPips: pip ? number(pip[1], row.pips) : null,
       indexPoints: index ? number(index[1]) : null,
+      ...(row.status==="Provisório (operações)"?{provisional:true}:{}),
       assets: Array.isArray(row.assets) ? [...new Set(row.assets.filter(a => typeof a === "string" && /^[\p{L}\p{N}./_ -]{1,47}$/u.test(a)))].sort() : [],
     });
   }
   periods.sort((a,b) => a.key.localeCompare(b.key));
   return { schemaVersion: 1, source: {state,confirmedAt}, periods: state === "unavailable" ? [] : periods };
 }
+
 

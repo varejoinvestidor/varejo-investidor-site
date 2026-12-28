@@ -6,7 +6,8 @@ import type { EliteMonthlyReportRow, EliteOperationRow } from "./types";
 type ParsedMonth = NonNullable<ReturnType<typeof parseReportMonth>>;
 const monthKey = (year: number, index: number) => `${year}:${index}`;
 
-/** Recompute complete row-backed months; retain summary-only months as legacy data. */
+export const PROVISIONAL_MONTH = "Provisório (operações)";
+/** Stored summaries have independent provenance. Only explicitly provisional or missing months can be reconstructed from rows. */
 export function reconcileMonthlyFromOperations(
   monthly: EliteMonthlyReportRow[],
   operations: EliteOperationRow[],
@@ -25,9 +26,11 @@ export function reconcileMonthlyFromOperations(
     else groups.set(key, { parsed, rows: [operation] });
   }
 
-  const byMonth = new Map(monthly.map((row) => [monthKey(row.year, row.month_index), row]));
+  const stored = new Map(monthly.map((row) => [monthKey(row.year, row.month_index), row]));
+  const byMonth = new Map(monthly.filter(row=>row.status_label!==PROVISIONAL_MONTH).map((row) => [monthKey(row.year, row.month_index), row]));
   for (const [key, { parsed, rows }] of groups) {
-    const previous = byMonth.get(key);
+    const previous = stored.get(key);
+    if (previous && previous.status_label !== PROVISIONAL_MONTH) continue;
     const closed = rows.filter((row) => row.status === "closed");
     const pips = closed.reduce((sum, row) => sum + resolveOperationPips(row).pips, 0);
     byMonth.set(key, {
@@ -39,9 +42,10 @@ export function reconcileMonthlyFromOperations(
       signals: rows.length,
       pips,
       result_label: formatPipsLabel(pips),
-      status_label: closed.length === rows.length ? "Finalizado" : "Em andamento",
+      status_label: PROVISIONAL_MONTH,
       assets: Array.from(new Set(rows.map((row) => row.asset).filter(Boolean))),
     });
   }
   return [...byMonth.values()].sort((a, b) => a.year - b.year || a.month_index - b.month_index);
 }
+

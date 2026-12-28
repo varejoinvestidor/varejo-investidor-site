@@ -58,3 +58,31 @@ export const AUDIT = {
   uk:["календарних місяців","Поточний місяць; дані можуть змінитися.","Фільтр ринку змінює лише список активів, а не результати періоду."],
   ms:["bulan kalendar","Bulan semasa; data mungkin berubah.","Penapis pasaran hanya mengubah senarai aset, bukan hasil tempoh."],
 };
+
+// Shared public catalog, provisional-source disclosure, and goal currency.
+export const PUBLICATION_COPY = {
+ pt:["Edições certificadas","Nenhuma edição certificada disponível neste filtro.","Não foi possível consultar as edições.","Anterior","Próxima","Moeda da meta","Provisório: operações disponíveis, sem cobertura certificada."],
+ en:["Certified editions","No certified editions match this filter.","Certified editions could not be retrieved.","Previous","Next","Goal currency","Provisional: available trades, coverage not certified."],
+ es:["Ediciones certificadas","No hay ediciones certificadas para este filtro.","No se pudieron consultar las ediciones.","Anterior","Siguiente","Moneda de la meta","Provisional: operaciones disponibles, cobertura sin certificar."],
+ fr:["Éditions certifiées","Aucune édition certifiée pour ce filtre.","Impossible de consulter les éditions.","Précédente","Suivante","Devise de l’objectif","Provisoire : opérations disponibles, couverture non certifiée."],
+ de:["Zertifizierte Ausgaben","Keine zertifizierten Ausgaben für diesen Filter.","Ausgaben konnten nicht abgerufen werden.","Zurück","Weiter","Zielwährung","Vorläufig: verfügbare Trades, Abdeckung nicht zertifiziert."],
+ it:["Edizioni certificate","Nessuna edizione certificata con questo filtro.","Impossibile consultare le edizioni.","Precedente","Successiva","Valuta dell’obiettivo","Provvisorio: operazioni disponibili, copertura non certificata."],
+ ar:["الإصدارات المعتمدة","لا توجد إصدارات معتمدة لهذا المرشح.","تعذر استرداد الإصدارات.","السابق","التالي","عملة الهدف","مؤقت: الصفقات المتاحة، التغطية غير معتمدة."],
+ fa:["نسخه‌های تأییدشده","نسخه تأییدشده‌ای برای این فیلتر موجود نیست.","دریافت نسخه‌ها ممکن نشد.","قبلی","بعدی","ارز هدف","موقت: معاملات موجود، پوشش تأیید نشده است."],
+ hi:["प्रमाणित संस्करण","इस फ़िल्टर के लिए कोई प्रमाणित संस्करण नहीं है।","संस्करण प्राप्त नहीं किए जा सके।","पिछला","अगला","लक्ष्य मुद्रा","अस्थायी: उपलब्ध ट्रेड, कवरेज प्रमाणित नहीं है।"],
+ ur:["تصدیق شدہ ایڈیشنز","اس فلٹر کے لیے کوئی تصدیق شدہ ایڈیشن نہیں۔","ایڈیشن حاصل نہیں کیے جا سکے۔","پچھلا","اگلا","ہدف کی کرنسی","عارضی: دستیاب ٹریڈز، کوریج تصدیق شدہ نہیں۔"],
+ bn:["প্রত্যয়িত সংস্করণ","এই ফিল্টারের জন্য কোনো প্রত্যয়িত সংস্করণ নেই।","সংস্করণ পাওয়া যায়নি।","আগের","পরের","লক্ষ্যের মুদ্রা","অস্থায়ী: উপলব্ধ ট্রেড, কভারেজ প্রত্যয়িত নয়।"],
+ tr:["Onaylı raporlar","Bu filtreye uygun onaylı rapor yok.","Raporlar alınamadı.","Önceki","Sonraki","Hedef para birimi","Geçici: mevcut işlemler, kapsam onaylanmadı."],
+ ru:["Подтверждённые выпуски","Для этого фильтра нет подтверждённых выпусков.","Не удалось получить выпуски.","Назад","Далее","Валюта цели","Предварительно: доступные сделки, охват не подтверждён."],
+ id:["Edisi tersertifikasi","Tidak ada edisi tersertifikasi untuk filter ini.","Edisi tidak dapat diambil.","Sebelumnya","Berikutnya","Mata uang target","Sementara: transaksi tersedia, cakupan belum tersertifikasi."],
+ vi:["Ấn bản đã xác nhận","Không có ấn bản đã xác nhận phù hợp bộ lọc.","Không thể tải các ấn bản.","Trước","Tiếp theo","Tiền tệ mục tiêu","Tạm thời: giao dịch hiện có, phạm vi chưa được xác nhận."],
+ th:["รายงานฉบับรับรอง","ไม่มีรายงานฉบับรับรองตรงกับตัวกรองนี้","ไม่สามารถเรียกดูรายงานได้","ก่อนหน้า","ถัดไป","สกุลเงินเป้าหมาย","ชั่วคราว: รายการซื้อขายที่มีอยู่ ยังไม่รับรองความครอบคลุม"],
+ tl:["Mga sertipikadong edisyon","Walang sertipikadong edisyon para sa filter na ito.","Hindi makuha ang mga edisyon.","Nakaraan","Susunod","Salapi ng target","Pansamantala: mga available na trade; hindi sertipikado ang saklaw."],
+ zh:["已认证报告","此筛选条件下没有已认证报告。","无法获取报告。","上一页","下一页","目标货币","临时：仅现有交易记录，覆盖范围未经认证。"],
+ ja:["認証済みレポート","この条件に一致する認証済みレポートはありません。","レポートを取得できませんでした。","前へ","次へ","目標通貨","暫定：利用可能な取引のみ、対象範囲は未認証。"],
+ ko:["인증된 보고서","이 필터에 해당하는 인증된 보고서가 없습니다.","보고서를 불러올 수 없습니다.","이전","다음","목표 통화","잠정: 현재 거래 기록, 포함 범위는 미인증 상태입니다."],
+ pl:["Certyfikowane wydania","Brak certyfikowanych wydań dla tego filtra.","Nie udało się pobrać wydań.","Poprzednia","Następna","Waluta celu","Tymczasowe: dostępne transakcje, zakres niecertyfikowany."],
+ he:["מהדורות מאושרות","אין מהדורות מאושרות עבור מסנן זה.","לא ניתן לאחזר את המהדורות.","הקודם","הבא","מטבע היעד","זמני: העסקאות הזמינות בלבד, הכיסוי לא אושר."],
+ uk:["Підтверджені випуски","Немає підтверджених випусків за цим фільтром.","Не вдалося отримати випуски.","Попередня","Наступна","Валюта цілі","Попередньо: доступні угоди, охоплення не підтверджено."],
+ ms:["Edisi diperakui","Tiada edisi diperakui untuk penapis ini.","Edisi tidak dapat diperoleh.","Sebelumnya","Seterusnya","Mata wang sasaran","Sementara: dagangan tersedia, liputan belum diperakui."],
+};
