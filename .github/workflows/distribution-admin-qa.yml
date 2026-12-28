@@ -1,0 +1,65 @@
+name: Distribution admin isolated QA
+on:
+  pull_request:
+    paths:
+      - 'app/admin/(protected)/distribuicao/**'
+      - 'src/analytics/admin/distribution/**'
+      - 'src/publisher/admin/access.ts'
+      - 'src/publisher/admin/workspace.ts'
+      - 'supabase/review/20261228_distribution_observations.sql'
+      - 'tests/distribution-*'
+      - '.github/workflows/distribution-admin-qa.yml'
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      pg:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: fixture-only
+          POSTGRES_DB: distribution_qa
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test additive review SQL on disposable database
+        env:
+          PGPASSWORD: fixture-only
+        run: psql -h 127.0.0.1 -U postgres -d distribution_qa -f tests/distribution-observations.pg.sql
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install repository lockfile
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Model, navigation and TypeScript checks
+        run: |
+          npx --no-install tsx --test tests/distribution-panel.test.ts
+          npx --no-install tsc --noEmit --incremental false
+      - name: Real Chromium test of rendered panel
+        run: |
+          printf '@tailwind base;\n@tailwind components;\n@tailwind utilities;\n' > /tmp/vi-dist-input.css
+          npx --no-install tailwindcss -i /tmp/vi-dist-input.css -o /tmp/vi-dist.css --content './src/analytics/admin/distribution/**/*.{tsx,ts}'
+          npx --no-install playwright install --with-deps chromium
+          npx --no-install tsx --test tests/distribution-panel.browser.test.tsx
+      - name: Actual unauthenticated Admin route
+        run: |
+          npm run dev -- --hostname 127.0.0.1 --port 3107 > /tmp/vi-dist-next.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for i in $(seq 1 60); do
+            if curl -s --max-time 15 -D /tmp/vi-dist-route.headers -o /tmp/vi-dist-route.html http://127.0.0.1:3107/admin/distribuicao && grep -Ei '^HTTP/.* (307|308|302)' /tmp/vi-dist-route.headers && grep -Ei '^location: .*/admin/login|^location: /admin/login' /tmp/vi-dist-route.headers; then exit 0; fi
+            sleep 2
+          done
+          tail -40 /tmp/vi-dist-next.log
+          exit 1
