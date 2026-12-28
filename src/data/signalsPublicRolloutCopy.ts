@@ -123,7 +123,7 @@ export const limitedSignalsCopy = {
       "now": "Оформити підписку"
     },
     "select": {
-      "title": "Вже маєте капітал понад R$ 250 000?",
+      "title": "Ви вже володієте активами на суму щонайменше 50 000 доларів США?",
       "text": "Дізнайтеся, як Varejo Investidor Select автоматизує виконання операцій без ручного копіювання кожного сигналу.",
       "cta": "Дізнатися про Select",
       "compare": [
@@ -646,7 +646,7 @@ export const limitedSignalsCopy = {
       "now": "Langgan sekarang"
     },
     "select": {
-      "title": "Sudah memiliki kekayaan melebihi R$ 250,000?",
+      "title": "Adakah anda sudah memiliki aset bernilai sekurang-kurangnya US$ 50,000?",
       "text": "Kenali Varejo Investidor Select untuk pelaksanaan dagangan automatik tanpa perlu menyalin isyarat secara manual setiap hari.",
       "cta": "Terokai Select",
       "compare": [
