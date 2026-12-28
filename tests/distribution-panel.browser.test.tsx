@@ -57,3 +57,62 @@ test("video checklist compact: one row per edition, nine networks, mobile no ove
   await page.close();
  }}finally{await browser.close()}
 });
+
+import {build} from "esbuild";
+test("interactive hold controls: ready, suspended, release gate, direction scope and responsive layout",async()=>{
+ const ready:VideoChecklistItem={edition_key:"fixture-ready",topic_key:"fixture-ready",recorded_on:"2026-01-01",locale:"pt",version:"fixture",production_state:"ready",media_sha256:"a".repeat(64),network:"facebook",account_key:"fixture-fb",slot_at:null,evidence_state:"confirmed",version_match:"exact",receipt_id:"fixture-receipt",permalink:null,observed_at:null,updated_at:"2026-01-01T00:00:00Z",hold:null};
+ const held:VideoChecklistItem={...ready,edition_key:"fixture-held",topic_key:"fixture-held",production_state:"held",hold:{hold_id:"9223372036854775807",reason:"license_unverified",reference:"fixture-license",version:ready.version,sha:ready.media_sha256!,recorded_at:"2026-01-01T00:00:00Z"}};
+ // Browser fixture uses the real matrix and real fields, but intercepts submit locally.
+ // No Next server action or external service is invoked.
+ const harness=await build({stdin:{contents:`import React from "react";
+ import {createRoot} from "react-dom/client";
+ import {VideoChecklistMatrix} from "./src/publisher/editorial/VideoChecklistMatrix";
+ import {VideoHoldFields,VideoHoldNotice} from "./src/publisher/editorial/VideoHoldFields";
+ import {hasActiveVideoHold} from "./src/publisher/editorial/videoChecklistModel";
+ const fixtures=${JSON.stringify([ready,held])};
+ const params=new URLSearchParams(location.search);
+ const admin=params.get("admin")!=="0",gate=params.get("gate")==="1";
+ createRoot(document.getElementById("root")!).render(<VideoChecklistMatrix items={admin?fixtures:fixtures.slice(0,1)} admin={admin} importEnabled={gate} renderHold={edition=><><VideoHoldNotice edition={edition} releaseEnabled={gate}/>{(!hasActiveVideoHold(edition)||gate)&&<form onSubmit={e=>{e.preventDefault();document.body.dataset.payload=JSON.stringify(Object.fromEntries(new FormData(e.currentTarget)));}}><VideoHoldFields edition={edition} release={hasActiveVideoHold(edition)}/><button type="submit">Registrar teste</button></form>}</>}/>);`,resolveDir:process.cwd(),loader:"tsx"},bundle:true,write:false,platform:"browser",jsx:"automatic",define:{"process.env.NODE_ENV":'"production"'}});
+ const css=readFileSync(process.env.VI_DIST_CSS??"/tmp/vi-dist.css","utf8");
+ const browser=await chromium.launch({headless:true});
+ try{
+  for(const width of [390,1280]){
+   const page=await browser.newPage({viewport:{width,height:850}});
+   for(const [admin,gate] of [[1,1],[1,0],[0,1]]){
+    await page.route("https://fixture.invalid/**",route=>route.fulfill({contentType:"text/html",body:'<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+css+'</style></head><body><div id="root" style="padding:12px;max-width:100%"></div></body></html>'}));
+    await page.goto("https://fixture.invalid/?admin="+admin+"&gate="+gate);
+    await page.addScriptTag({content:harness.outputFiles[0].text});
+    await page.getByRole("heading",{name:"Checklist de vídeos e redes"}).waitFor();
+    assert.equal(await page.getByRole("button",{name:/Suspender versão/}).count(),admin?1:0);
+    assert.equal(await page.getByRole("button",{name:/Ver suspensão/}).count(),admin?1:0);
+    if(admin){
+     await page.getByRole("button",{name:/Suspender versão/}).click();
+     await page.getByLabel("Motivo").selectOption("qa_conflict");
+     await page.getByLabel("Referência da evidência").fill("fixture-check");
+     await page.getByLabel(/Confirmo a suspensão/).check();
+     await page.getByRole("button",{name:"Registrar teste"}).click();
+     const payload=JSON.parse(await page.locator("body").getAttribute("data-payload")??"{}");
+     assert.equal(payload.holdAction,"video_hold");assert.equal(payload.edition,"fixture-ready");assert.equal(payload.holdId,"");
+     await page.getByRole("button",{name:/Ver suspensão/}).click();
+     await page.getByText("Suspensão ativa: Licença não verificada").waitFor();
+     assert.equal(await page.getByRole("button",{name:"Editar QA"}).count(),0);
+     if(gate){
+      assert.deepEqual(await page.getByLabel("Motivo").locator("option").evaluateAll(options=>options.map(o=>(o as HTMLOptionElement).value)),["","license_verified"]);
+      await page.getByLabel("Motivo").selectOption("license_verified");
+      await page.getByLabel("Referência da evidência").fill("fixture-license-proof");
+      await page.getByLabel(/Conferi a evidência/).check();
+      await page.getByRole("button",{name:"Registrar teste"}).click();
+      const released=JSON.parse(await page.locator("body").getAttribute("data-payload")??"{}");
+      assert.equal(released.holdAction,"video_release_hold");assert.equal(released.holdId,"9223372036854775807");
+     }else{
+      await page.getByText(/Liberação indisponível enquanto/).waitFor();
+      assert.equal(await page.locator("form").count(),0);
+     }
+    }
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),true);
+    await page.unroute("https://fixture.invalid/**");
+   }
+   await page.close();
+  }
+ }finally{await browser.close()}
+});
