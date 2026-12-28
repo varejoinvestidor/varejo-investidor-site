@@ -1,7 +1,7 @@
-name: Exact-version video hold disposable QA
+name: Video hold interface and PostgreSQL disposable QA
 on:
   push:
-    branches: ['qa/vi-video-hold-20261228']
+    branches: ['qa/vi-video-hold-interface-20261228']
 permissions:
   contents: read
 jobs:
@@ -25,3 +25,21 @@ jobs:
         run: psql -h 127.0.0.1 -U postgres -d editorial_qa -f tests/video-hold.pg.sql
         env:
           PGPASSWORD: fixture-only
+  interface:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Model, access and TypeScript tests
+        run: |
+          npx --no-install tsx --test tests/editorial-policy.test.ts tests/distribution-panel.test.ts tests/distribution-video-checklist.test.ts
+          npx --no-install tsc --noEmit --incremental false
+      - name: Chromium desktop and mobile
+        run: |
+          printf '@tailwind base;\n@tailwind components;\n@tailwind utilities;\n' > /tmp/vi-dist-input.css
+          npx --no-install tailwindcss -i /tmp/vi-dist-input.css -o /tmp/vi-dist.css --content './src/analytics/admin/distribution/**/*.{tsx,ts},./src/publisher/editorial/**/*.{tsx,ts}'
+          npx --no-install playwright install --with-deps chromium
+          npx --no-install tsx --test tests/distribution-panel.browser.test.tsx
