@@ -94,7 +94,7 @@ test("Real Chromium: 24 languages at 360 and 390 CSS px, data and RTL render wit
             };
           });
           const light = await inspect();
-          const expectedLocale = locale === "pt" ? "pt-BR" : locale;
+          const expectedLocale = locale === "pt" ? "pt-BR" : locale === "zh" ? "zh-CN" : locale;
           assert.equal(light.viewport,width);
           assert.equal(light.clientWidth,width);
           assert.equal(light.dir,RTL.has(locale)?"rtl":"ltr");
