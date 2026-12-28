@@ -159,7 +159,7 @@ begin
     foreach k in array array['part_index','part_count','attempts','prepare_seconds','reserve_seconds','send_seconds','receipt_seconds'] loop
       if jsonb_typeof(v->k)='null' and k<>'part_index' then continue; end if;
       if jsonb_typeof(v->k)<>'number' or v->>k !~ '^[0-9]{1,8}$' then raise exception 'invalid_number' using errcode='22023'; end if;
-      if (v->>k)::integer>case when k in ('part_index','part_count') then 20 when k='attempts' then 10000 else 2678400 end then raise exception 'number_out_of_range' using errcode='22023'; end if;
+      if (v->>k)::integer>(case when k in ('part_index','part_count') then 20 when k='attempts' then 10000 else 2678400 end) then raise exception 'number_out_of_range' using errcode='22023'; end if;
     end loop;
     v_index:=(v->>'part_index')::integer;v_count:=(v->>'part_count')::integer;
     if v_index<1 or (v_count is not null and v_count<v_index) or (ptype in ('root','standalone') and v_index<>1)
@@ -204,4 +204,104 @@ begin
 end $$;
 revoke all on function public.vi_distribution_import(jsonb) from public,anon,authenticated,service_role;
 grant execute on function public.vi_distribution_import(jsonb) to authenticated;
+
+-- One read-only statement for accurate counts/percentiles across the entire requested
+-- period. Paginate by edition, retaining siblings (including parts crossing the BRT
+-- day) for completeness; never report a capped browser sample as a global total.
+create function public.vi_distribution_report(
+  p_from timestamptz,p_to timestamptz,p_filters jsonb,p_page integer default 1,p_limit integer default 12
+) returns jsonb language plpgsql stable security invoker set search_path='' as $$
+declare result jsonb;
+begin
+  if not coalesce(public.is_publisher_admin(),false) then raise exception 'insufficient_privilege' using errcode='42501';end if;
+  if p_from is null or p_to is null or p_to<=p_from or p_to-p_from>interval '91 days'
+    or p_page is null or p_page not between 1 and 100000 or p_limit is null or p_limit not between 1 and 25
+    or p_filters is null or jsonb_typeof(p_filters)<>'object'
+    or exists(select 1 from jsonb_each(p_filters) j where j.key not in ('network','account','locale','format','status','environment','level','reason')
+       or jsonb_typeof(j.value)<>'string' or length(j.value#>>'{}')>120) then
+    raise exception 'invalid_report_range' using errcode='22023';
+  end if;
+  with all_rows as materialized (
+    select c.*,jsonb_build_array(network,account_key,locale,record->>'edition_key')::text as edition_key,
+       case when cardinality(conflict_codes)>0 then 'conflict' else record->>'status' end as state
+    from public.vi_distribution_current c
+  ), period_rows as materialized (
+    select * from all_rows where edition_at>=p_from and edition_at<p_to
+  ), filtered as materialized (
+    select * from period_rows q
+    where (coalesce(p_filters->>'network','')='' or q.network=p_filters->>'network')
+      and (coalesce(p_filters->>'account','')='' or q.account_key=p_filters->>'account')
+      and (coalesce(p_filters->>'locale','')='' or q.locale=p_filters->>'locale')
+      and (coalesce(p_filters->>'format','')='' or q.record->>'format'=p_filters->>'format')
+      and (coalesce(p_filters->>'status','')='' or q.state=p_filters->>'status')
+      and (coalesce(p_filters->>'environment','')='' or q.record->>'environment'=p_filters->>'environment')
+      and (coalesce(p_filters->>'level','')='' or q.record->>'level'=p_filters->>'level')
+      and (coalesce(p_filters->>'reason','')='' or q.record->>'reason'=p_filters->>'reason')
+  ), selected as (
+    select edition_key,max(edition_at) as slot_at from filtered group by edition_key
+  ), editions as materialized (
+    select q.edition_key,s.slot_at,
+       count(*)=(max((q.record->>'part_count')::integer))
+       and count(q.record->>'part_count')=count(*)
+       and count(distinct q.record->>'part_count')=1
+       and count(distinct q.edition_at)=1
+       and count(distinct q.record->>'part_index')=count(*)
+       and min((q.record->>'part_index')::integer)=1
+       and max((q.record->>'part_index')::integer)=count(*)
+       and bool_and(q.state='confirmed') as complete
+    from all_rows q join selected s using(edition_key) group by q.edition_key,s.slot_at
+  ), edition_totals as (
+    select count(*) as total,count(*) filter(where complete) as complete,
+       greatest(1,ceil(count(*)::numeric/p_limit)::int) as page_count from editions
+  ), numbered as (
+    select e.edition_key,row_number() over(order by e.slot_at desc,e.edition_key) as rn from editions e
+  ), page_keys as (
+    select n.edition_key,n.rn from numbered n cross join edition_totals et
+      where n.rn>(least(p_page,et.page_count)-1)::bigint*p_limit
+        and n.rn<=least(p_page,et.page_count)::bigint*p_limit
+  ), details as (
+    select coalesce(jsonb_agg(jsonb_build_object('record',r.record,'observation_count',r.observation_count,'conflict_codes',r.conflict_codes)
+      order by page_keys.rn,(r.record->>'part_index')::integer),'[]'::jsonb) as rows
+    from all_rows r join page_keys using(edition_key)
+  ), states as (
+    select coalesce(jsonb_object_agg(state,n),'{}'::jsonb) as counts from(select state,count(*) n from filtered group by state) a
+  ), reasons as (
+    select coalesce(jsonb_object_agg(reason,n),'{}'::jsonb) as counts from(
+      select record->>'reason' as reason,count(*) n from filtered where state in('held','failed','expired','uncertain','conflict') group by 1
+    ) a
+  ), matrix as (
+    select coalesce(jsonb_object_agg(network||':'||format,n),'{}'::jsonb) as counts from(
+      select network,record->>'format' as format,count(*) n from filtered group by 1,2
+    ) a
+  ), by_network as (
+    select coalesce(jsonb_object_agg(network,jsonb_build_object('total',total,'confirmed',confirmed,'held',held,'uncertain',uncertain)),'{}'::jsonb) counts from(
+      select network,count(*) total,count(*) filter(where state='confirmed') confirmed,
+        count(*) filter(where state in('held','failed','expired')) held,count(*) filter(where state in('uncertain','conflict')) uncertain
+      from filtered group by network
+    ) a
+  ), by_day as (
+    select coalesce(jsonb_object_agg(day,jsonb_build_object('total',total,'confirmed',confirmed)),'{}'::jsonb) counts from(
+      select (edition_at at time zone 'America/Sao_Paulo')::date as day,count(*) total,count(*) filter(where state='confirmed') confirmed
+      from filtered group by 1
+    ) a
+  ), by_stage as (
+    select coalesce(jsonb_object_agg(stage,jsonb_build_object('n',n,'median',median,'p90',case when n>=5 then p90 end)),'{}'::jsonb) counts from(
+      select stage,count(seconds) as n,percentile_cont(.5) within group(order by seconds) filter(where seconds is not null) as median,
+        percentile_disc(.9) within group(order by seconds) filter(where seconds is not null) as p90
+      from (values('prepare_seconds'),('reserve_seconds'),('send_seconds'),('receipt_seconds')) st(stage)
+      left join lateral(select (f.record->>st.stage)::integer as seconds from filtered f) m on true group by stage
+    ) a
+  ), accounts as (
+    select coalesce(jsonb_agg(account_key order by account_key),'[]'::jsonb) keys from(select distinct account_key from period_rows) a
+  )
+  select jsonb_build_object('total_parts',(select count(*) from filtered),'edition_total',et.total,'complete',et.complete,
+    'page',least(p_page,et.page_count),'page_count',et.page_count,
+    'states',states.counts,'reasons',reasons.counts,'format_matrix',matrix.counts,
+    'by_network',by_network.counts,'by_day',by_day.counts,'stages',by_stage.counts,
+    'accounts',accounts.keys,'parts',details.rows)
+  into result from edition_totals et cross join states cross join reasons cross join matrix cross join by_network cross join by_day cross join by_stage cross join accounts cross join details;
+  return result;
+end $$;
+revoke all on function public.vi_distribution_report(timestamptz,timestamptz,jsonb,integer,integer) from public,anon,authenticated,service_role;
+grant execute on function public.vi_distribution_report(timestamptz,timestamptz,jsonb,integer,integer) to authenticated;
 commit;

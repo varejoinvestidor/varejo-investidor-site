@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { validateRecord,parseManifest,parseAudit,groupEditions,summary,filterParts,instant,safePermalink,dateRange,type RecordV1,type CurrentPart,type Filters } from "../src/analytics/admin/distribution/model";
+import { validateRecord,parseManifest,parseAudit,parseReport,groupEditions,summary,filterParts,instant,safePermalink,dateRange,type RecordV1,type CurrentPart,type Filters } from "../src/analytics/admin/distribution/model";
 import { areaForPath,canOpenArea,accessDecision } from "../src/publisher/admin/access";
 import { adminWorkspaces,missingAdminWorkspaceDestinations } from "../src/publisher/admin/workspace";
 const row=(overrides:Partial<RecordV1>={}):RecordV1=>({
@@ -94,4 +94,16 @@ test("navigation only direction/equipe; not linked in commercial preview or edit
   const visible=(role:"admin"|"editor"|"author",view:"equipe"|"socio"|null)=>adminWorkspaces(role,view).flatMap(x=>x.items).some(i=>i.href===route);
   assert.equal(visible("admin","equipe"),true);assert.equal(visible("admin","socio"),false);assert.equal(visible("editor","equipe"),false);assert.equal(visible("author",null),false);
   assert.ok(!missingAdminWorkspaceDestinations().includes(route));
+});
+
+test("full-period report accounting is independent of 12-edition detail pagination",()=>{
+  const one=row({network:"instagram",account_key:"instagram-fixture",format:"story",part_type:"standalone",part_count:1});
+  const data={total_parts:6001,edition_total:6001,complete:6001,page:501,page_count:501,accounts:["instagram-fixture"],
+    states:{confirmed:6001},reasons:{},format_matrix:{"instagram:story":6001},
+    by_network:{instagram:{total:6001,confirmed:6001,held:0,uncertain:0}},by_day:{"2026-12-28":{total:6001,confirmed:6001}},
+    stages:Object.fromEntries(["prepare_seconds","reserve_seconds","send_seconds","receipt_seconds"].map(k=>[k,{n:6001,median:3,p90:6}])),
+    parts:[{record:one,observation_count:1,conflict_codes:[]}]};
+  const report=parseReport(data);assert.equal(report?.total,6001);assert.equal(report?.parts.length,1);
+  assert.equal(parseReport({...data,states:{confirmed:6000}}),null);
+  assert.equal(parseReport({...data,page_count:500}),null);
 });

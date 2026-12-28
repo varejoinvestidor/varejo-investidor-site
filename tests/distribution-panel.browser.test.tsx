@@ -23,7 +23,7 @@ test("actual panel component: 390px/1280px, complete filters/format matrix, empt
            articleCounts={null} inventory={[]} range={dateRange("30",new Date("2026-12-28T11:00Z"))} query={{}}/>);
         await page.setContent('<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+css+'</style></head><body><main style="padding:12px;max-width:100%">'+html+'</main></body></html>');
         assert.equal(await page.getByRole("heading",{name:"Distribuição e acompanhamento"}).count(),1);
-        assert.equal(await page.getByLabel("Formato",{exact:true}).count(),1);
+        assert.equal(await page.getByRole("combobox",{name:"Formato",exact:true}).count(),1);
         assert.equal(await page.getByRole("heading",{name:"Formatos por rede"}).count(),1);
         assert.equal(await page.getByRole("heading",{name:"Story",exact:true}).count(),0);
         assert.ok((await page.locator("body").innerText()).includes("Story N/D"));

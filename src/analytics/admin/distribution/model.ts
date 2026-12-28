@@ -262,3 +262,72 @@ export function summary(filtered:CurrentPart[],all:CurrentPart[]) {
   return {states,reasons,formats,byNetwork,byDay,stages,editions,complete:editions.filter(e=>e.complete).length,
     confirmed:states.confirmed??0,uncertain:(states.uncertain??0)+(states.conflict??0),held:(states.held??0)+(states.failed??0)+(states.expired??0)};
 }
+
+export function distributionFilters(query:Record<string,string|string[]|undefined>):Filters {
+  const q=(key:string)=>{const v=query[key];return typeof v==="string"&&v.length<=120?v:"";};
+  const key=(map:object,name:string)=>enumValue(map,q(name))?q(name):"";
+  return {network:key(NETWORKS,"rede"),account:slug.test(q("conta"))?q("conta"):"",
+    locale:oneOf(LOCALES,q("idioma"))?q("idioma"):"",format:key(FORMATS,"formato"),
+    status:q("estado")==="conflict"?"conflict":key(STATES,"estado"),environment:key(ENVIRONMENTS,"ambiente"),level:key(LEVELS,"nivel"),reason:key(REASONS,"motivo")};
+}
+export function distributionPage(query:Record<string,string|string[]|undefined>){
+  const q=query.pagina;return typeof q==="string"&&/^\d{1,6}$/.test(q)?Math.max(1,Math.min(100000,Number(q))):1;
+}
+export type DistributionReport={
+  total:number;editionTotal:number;complete:number;page:number;pageCount:number;accounts:string[];
+  states:Record<string,number>;reasons:Record<string,number>;formatMatrix:Record<string,number>;
+  byNetwork:Record<string,{total:number;confirmed:number;held:number;uncertain:number}>;
+  byDay:Record<string,{total:number;confirmed:number}>;
+  stages:Record<Stage,{n:number;median:number|null;p90:number|null}>;
+  parts:CurrentPart[];
+};
+export function parseReport(value:unknown):DistributionReport|null {
+  const isObject=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==="object"&&!Array.isArray(v);
+  const n=(v:unknown):v is number=>typeof v==="number"&&Number.isSafeInteger(v)&&v>=0;
+  const numericMap=(v:unknown,checkKey:(key:string)=>boolean):Record<string,number>|null=>{
+    if(!isObject(v))return null;
+    const out:Record<string,number>={};
+    for(const [key,count] of Object.entries(v)){if(!checkKey(key)||!n(count))return null;out[key]=count;}
+    return out;
+  };
+  if(!isObject(value))return null;
+  const x=value;
+  if(!n(x.total_parts)||!n(x.edition_total)||!n(x.complete)||!n(x.page)||!n(x.page_count)||
+    x.complete>x.edition_total||x.edition_total>x.total_parts||x.page_count!==Math.max(1,Math.ceil(x.edition_total/12))||x.page<1||x.page>x.page_count||
+    !Array.isArray(x.accounts)||x.accounts.some(a=>typeof a!=="string"||!slug.test(a))||new Set(x.accounts).size!==x.accounts.length||
+    !Array.isArray(x.parts)||x.parts.length>240)return null;
+  const states=numericMap(x.states,k=>k==="conflict"||enumValue(STATES,k));
+  const reasons=numericMap(x.reasons,k=>enumValue(REASONS,k));
+  const formatMatrix=numericMap(x.format_matrix,k=>{const [network,format,extra]=k.split(":");return !extra&&enumValue(NETWORKS,network)&&NETWORK_FORMATS[network as Network].includes(format as Format);});
+  if(!states||!reasons||!formatMatrix||Object.values(states).reduce((s,v)=>s+v,0)!==x.total_parts||
+     Object.values(formatMatrix).reduce((s,v)=>s+v,0)!==x.total_parts)return null;
+  if(!isObject(x.by_network)||!isObject(x.by_day)||!isObject(x.stages))return null;
+  const byNetwork:DistributionReport["byNetwork"]={},byDay:DistributionReport["byDay"]={};
+  for(const [key,raw] of Object.entries(x.by_network)){
+    if(!enumValue(NETWORKS,key)||!isObject(raw)||!n(raw.total)||!n(raw.confirmed)||!n(raw.held)||!n(raw.uncertain)||raw.confirmed+raw.held+raw.uncertain>raw.total)return null;
+    byNetwork[key]={total:raw.total,confirmed:raw.confirmed,held:raw.held,uncertain:raw.uncertain};
+  }
+  for(const [key,raw] of Object.entries(x.by_day)){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(key)||!isObject(raw)||!n(raw.total)||!n(raw.confirmed)||raw.confirmed>raw.total)return null;
+    byDay[key]={total:raw.total,confirmed:raw.confirmed};
+  }
+  if(Object.values(byNetwork).reduce((s,r)=>s+r.total,0)!==x.total_parts||Object.values(byDay).reduce((s,r)=>s+r.total,0)!==x.total_parts||
+    Object.values(byNetwork).reduce((s,r)=>s+r.confirmed,0)!==(states.confirmed??0)||Object.values(byDay).reduce((s,r)=>s+r.confirmed,0)!==(states.confirmed??0))return null;
+  const stages={} as DistributionReport["stages"];
+  const time=(v:unknown):v is number=>typeof v==="number"&&Number.isFinite(v)&&v>=0&&v<=2678400;
+  for(const key of ["prepare_seconds","reserve_seconds","send_seconds","receipt_seconds"] as const){
+    const raw=x.stages[key];
+    if(!isObject(raw)||!n(raw.n)||raw.n>x.total_parts||(raw.n>0?!time(raw.median):raw.median!==null)||(raw.n>=5?!time(raw.p90):raw.p90!==null))return null;
+    stages[key]={n:raw.n,median:raw.median as number|null,p90:raw.p90 as number|null};
+  }
+  const parts:CurrentPart[]=[], seen=new Set<string>();
+  for(const raw of x.parts){
+    if(!isObject(raw)||!n(raw.observation_count)||raw.observation_count<1||!Array.isArray(raw.conflict_codes)||raw.conflict_codes.some(k=>!enumValue(CONFLICTS,k)))return null;
+    const {record}=validateRecord(raw.record);if(!record||seen.has(partIdentity(record)))return null;seen.add(partIdentity(record));
+    parts.push({record,conflicts:raw.conflict_codes,observations:raw.observation_count});
+  }
+  const expectedOnPage=Math.min(12,Math.max(0,x.edition_total-(x.page-1)*12));
+  if(groupEditions(parts).length!==expectedOnPage)return null;
+  return {total:x.total_parts,editionTotal:x.edition_total,complete:x.complete,page:x.page,pageCount:x.page_count,accounts:x.accounts,
+    states,reasons,formatMatrix,byNetwork,byDay,stages,parts};
+}

@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { getDashboardCounts,getPublisherPageSession } from "../../../../src/publisher/supabase/server";
 import { ADMIN_PREVIEW_COOKIE,effectiveAdminFunction } from "../../../../src/publisher/admin/access";
 import { getSocialEvidence,socialProfiles } from "../../../../src/analytics/admin/social/registry";
-import { dateRange } from "../../../../src/analytics/admin/distribution/model";
+import { dateRange,distributionFilters,distributionPage } from "../../../../src/analytics/admin/distribution/model";
 import { loadDistributionData } from "../../../../src/analytics/admin/distribution/data";
 import { DistributionPanel } from "../../../../src/analytics/admin/distribution/DistributionPanel";
 import { DistributionImport } from "../../../../src/analytics/admin/distribution/DistributionImport";
@@ -17,7 +17,7 @@ export default async function AdminDistributionPage({searchParams}:{searchParams
   if(profile?.role!=="admin"||effectiveAdminFunction(profile.role,cookies().get(ADMIN_PREVIEW_COOKIE)?.value)!=="equipe")redirect("/admin/acesso-bloqueado");
   const period=typeof searchParams?.period==="string"?searchParams.period:"30";
   const range=dateRange(period);
-  const [distribution,articleCounts]=await Promise.all([loadDistributionData(range.from,range.to),getDashboardCounts()]);
+  const [distribution,articleCounts]=await Promise.all([loadDistributionData(range.from,range.to,distributionFilters(searchParams??{}),distributionPage(searchParams??{})),getDashboardCounts()]);
   const inventory=socialProfiles.map(p=>({
     id:p.id,label:p.label,network:p.platform,locale:p.languages.join("/"),publication:getSocialEvidence(p.id).publication?.day??null
   }));

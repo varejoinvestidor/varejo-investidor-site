@@ -1,6 +1,6 @@
 import React from "react";
 import { NETWORKS,FORMATS,NETWORK_FORMATS,STATES,ENVIRONMENTS,LEVELS,REASONS,SOURCES,CONFLICTS,LOCALES,PART_TYPES,
-  filterParts,summary,formatInstant,stateOf,partIdentity,editionIdentity,type Filters,type CurrentPart,type RecordV1,type State } from "./model";
+  filterParts,summary,formatInstant,stateOf,partIdentity,distributionFilters,distributionPage,type CurrentPart,type RecordV1 } from "./model";
 import type { DistributionData } from "./data";
 import type { PublisherDashboardCounts } from "../../../publisher/admin/dashboardCounts";
 type Inventory={id:string;label:string;network:string;locale:string;publication:string|null}[];
@@ -22,7 +22,7 @@ function Badge({part}:{part:CurrentPart}){
   return <span className={"inline-block rounded border border-line/30 px-2 py-1 text-xs font-semibold "+(s==="confirmed"?"text-rise":s==="uncertain"||s==="conflict"||s==="failed"?"text-fall":"text-paper")}>{statuses[s]}</span>;
 }
 function Filter({name,title,options,selected}:{name:string;title:string;options:{key:string;label:string}[];selected:string}){
-  return <label className="grid min-w-0 gap-1 text-xs font-semibold text-paper/80">{title}<select name={name} className={field} defaultValue={selected}>
+  return <label className="grid min-w-0 gap-1 text-xs font-semibold text-paper/80">{title}<select name={name} aria-label={title} className={field} defaultValue={selected}>
     <option value="">Todos</option>{options.map(x=><option key={x.key} value={x.key}>{x.label}</option>)}
   </select></label>;
 }
@@ -65,22 +65,24 @@ export function DistributionPanel({data,articleCounts,inventory,range,query}:{
   accountOptions.set("whatsapp-harpia-pt",{key:"whatsapp-harpia-pt",label:"Harpia Elite PT · metadata privada"});
   accountOptions.set("site-publisher",{key:"site-publisher",label:"Publisher · site"});
   for(const p of data.parts)if(!accountOptions.has(p.record.account_key))accountOptions.set(p.record.account_key,{key:p.record.account_key,label:p.record.account_key+" · conferir cadastro"});
-  const q=(key:string)=>queryText(query[key]);
-  const filters:Filters={
-    network:isKey(NETWORKS,q("rede")),account:accountOptions.has(q("conta"))?q("conta"):"",
-    locale:(LOCALES as readonly string[]).includes(q("idioma"))?q("idioma"):"",
-    format:isKey(FORMATS,q("formato")),status:isKey(statuses,q("estado")),environment:isKey(ENVIRONMENTS,q("ambiente")),
-    level:isKey(LEVELS,q("nivel")),reason:isKey(REASONS,q("motivo"))
-  };
-  const filtered=filterParts(data.parts,filters);
-  const stats=summary(filtered,data.parts);
+  for(const key of data.report?.accounts??[])if(!accountOptions.has(key))accountOptions.set(key,{key,label:key+" · conferir cadastro"});
+  const filters=distributionFilters(query);
+  const filtered=filterParts(data.parts.filter(p=>p.record.edition_at>=range.from&&p.record.edition_at<range.to),filters);
+  const local=summary(filtered,data.parts);
+  // The production candidate obtains complete aggregate counters from one database statement,
+  // keeping the page's details separate. Local component tests may use a bounded fixture.
+  const remote=data.report;
+  const total=remote?.total??filtered.length;
+  const states=remote?.states??local.states;
+  const stats={...local,...(remote?{states,reasons:remote.reasons,byNetwork:remote.byNetwork,byDay:remote.byDay,stages:remote.stages,
+    complete:remote.complete,confirmed:states.confirmed??0,held:(states.held??0)+(states.failed??0)+(states.expired??0),uncertain:(states.uncertain??0)+(states.conflict??0)}:{})};
   const selectedParts=new Set(filtered.map(p=>partIdentity(p.record)));
-  const available=data.state!=="unavailable"&&filtered.length>0;
+  const available=data.state!=="unavailable"&&total>0;
   const count=(n:number)=>available?value(n)+(data.state==="partial"?"*":""):"N/D";
   const pageSize=12;
-  const maxPage=Math.max(1,Math.ceil(stats.editions.length/pageSize));
-  const requested=/^\d{1,5}$/.test(q("pagina"))?Number(q("pagina")):1;
-  const page=Math.max(1,Math.min(maxPage,requested));const editions=stats.editions.slice((page-1)*pageSize,page*pageSize);
+  const maxPage=remote?.pageCount??Math.max(1,Math.ceil(stats.editions.length/pageSize));
+  const page=remote?.page??Math.max(1,Math.min(maxPage,distributionPage(query)));
+  const editions=remote?stats.editions:stats.editions.slice((page-1)*pageSize,page*pageSize);
   const href=(p:number)=>{
     const params=new URLSearchParams({period:String(range.days),pagina:String(p)});
     for(const [k,v] of Object.entries({rede:filters.network,conta:filters.account,idioma:filters.locale,formato:filters.format,estado:filters.status,ambiente:filters.environment,nivel:filters.level,motivo:filters.reason}))if(v)params.set(k,v);
@@ -95,7 +97,7 @@ export function DistributionPanel({data,articleCounts,inventory,range,query}:{
       <p className="text-xs text-paper/65">n8n pausado nesta operação. Este painel é uma projeção de observações existentes, não outra fila ou publicador. Consulta {formatInstant(data.checkedAt,"America/Sao_Paulo")} BRT; Muse é independente.</p>
     </header>
     {data.state==="unavailable"&&<div role="status" className={box}><strong>Histórico de distribuição indisponível (N/D).</strong><p className="mt-1 text-sm text-paper/75">Schema de revisão pode não ter sido aplicado ou a fonte está indisponível. Não significa zero publicações, zero falhas ou conta inativa. As fontes existentes e a prévia independente permanecem acessíveis.</p></div>}
-    {data.state==="partial"&&<div role="status" className={box}><strong>Cobertura parcial *</strong><p className="text-sm text-paper/75">Limite de consulta (5.000 partes) ou inconsistência de leitura. Valores com * refletem somente os registros carregados, não o total. Conclusão de edição e taxas totais não são certificadas.</p></div>}
+    {data.state==="partial"&&<div role="status" className={box}><strong>Cobertura parcial *</strong><p className="text-sm text-paper/75">Resposta de leitura inconsistente. Valores com * refletem somente os registros carregados, não o total. Conclusão de edição e taxas totais não são certificadas.</p></div>}
     <form action="/admin/distribuicao" className="grid gap-3 rounded-xl border border-line/20 p-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Filtrar distribuição">
       <label className="grid gap-1 text-xs font-semibold text-paper/80">Período por data da edição (BRT)
         <select name="period" className={field} defaultValue={String(range.days)}>{[7,30,90].map(n=><option key={n} value={n}>{n} dias</option>)}</select></label>
@@ -109,9 +111,9 @@ export function DistributionPanel({data,articleCounts,inventory,range,query}:{
       <Filter name="motivo" title="Motivo" options={list(REASONS)} selected={filters.reason}/>
       <button className={field+" self-end font-semibold"} type="submit">Aplicar filtros</button><a className="self-end p-3 text-center text-sm underline" href="/admin/distribuicao">Limpar filtros</a>
     </form>
-    {!filtered.length&&data.state!=="unavailable"&&<p role="status" className={box+" text-sm"}>Nenhuma observação registrada no recorte. Sem cobertura, os resultados efetivos permanecem N/D.</p>}
+    {!total&&data.state!=="unavailable"&&<p role="status" className={box+" text-sm"}>Nenhuma observação registrada no recorte. Sem cobertura, os resultados efetivos permanecem N/D.</p>}
     <div className="grid min-w-0 gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-label="Indicadores de distribuição">
-      <Metric title="Partes observadas" amount={count(filtered.length)} note="Chave pauta × conta × idioma × parte, sem duplicar histórico."/>
+      <Metric title="Partes observadas" amount={count(total)} note="Chave pauta × conta × idioma × parte, sem duplicar histórico."/>
       <Metric title="Confirmadas no destino" amount={count(stats.confirmed)} note="Recibos nativos/consulta e sem conflito."/>
       <Metric title="Edições completas" amount={data.state==="ready"?count(stats.complete):"N/D"} note="Todas as partes previstas confirmadas; 1+4 Threads = uma edição."/>
       <Metric title="Retidas, falhas e vencidas" amount={count(stats.held)} note="Problemas registrados, não uma autorização de reenvio."/>
@@ -137,8 +139,8 @@ export function DistributionPanel({data,articleCounts,inventory,range,query}:{
         <p className="mb-3 text-xs text-paper/65">Combinações previstas no catálogo de formatos. N/D sem observações; não significa que a rota está ativa.</p>
         <div className="space-y-3">{Object.entries(NETWORKS).map(([network,name])=><div key={network} className="break-words border-b border-line/15 pb-2"><h3 className="text-sm font-semibold">{name}</h3>
           <ul className="mt-1 flex flex-wrap gap-1">{NETWORK_FORMATS[network as keyof typeof NETWORKS].map(format=>{
-            const rows=filtered.filter(p=>p.record.network===network&&p.record.format===format);
-            return <li className="rounded border border-line/20 px-2 py-1 text-xs" key={format}>{FORMATS[format]} {rows.length?value(rows.length):"N/D"}</li>;
+            const n=remote?.formatMatrix[network+":"+format]??(remote?0:filtered.filter(p=>p.record.network===network&&p.record.format===format).length);
+            return <li className="rounded border border-line/20 px-2 py-1 text-xs" key={format}>{FORMATS[format]} {n?value(n):"N/D"}</li>;
           })}</ul></div>)}</div>
       </div>
       <div className="space-y-4 min-w-0">
@@ -170,7 +172,7 @@ export function DistributionPanel({data,articleCounts,inventory,range,query}:{
           <div className="grid min-w-0 gap-3">{shown.map(part=><PartCard key={partIdentity(part.record)} part={part} account={account}/>)}</div>
         </article>;
       })}
-      {stats.editions.length>pageSize&&<nav className="flex flex-wrap justify-center gap-3" aria-label="Páginas de edições">
+      {maxPage>1&&<nav className="flex flex-wrap justify-center gap-3" aria-label="Páginas de edições">
         {page>1&&<a className="min-h-[44px] rounded border border-line/20 p-3 text-sm" href={href(page-1)}>Anterior</a>}
         <span className="p-3 text-sm">Página {page} de {maxPage}</span>
         {page<maxPage&&<a className="min-h-[44px] rounded border border-line/20 p-3 text-sm" href={href(page+1)}>Próxima</a>}

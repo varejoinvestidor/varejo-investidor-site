@@ -49,13 +49,38 @@ do $$declare x jsonb; n integer;begin
  -- Same receipt on a distinct identity must block both keys.
  perform public.vi_distribution_import(jsonb_build_array(public.fixture('other-source','edition-b')));
  if (select count(*) from public.vi_distribution_current where 'duplicate_receipt'=any(conflict_codes))<>2 then raise exception 'duplicated receipt missing';end if;
-end $$;
+  x:=public.vi_distribution_report('2026-01-01','2026-01-04','{}'::jsonb,1,12);
+  if x->>'total_parts'<>'2' or x->>'complete'<>'0' or x#>>'{states,conflict}'<>'2' then raise exception 'report conflict count mismatch';end if;
+end $;
 select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000002',false);
 do $$begin
  if (select count(*) from public.vi_distribution_current)<>0 or (select count(*) from public.vi_distribution_observations)<>0 then raise exception 'editor can read';
  end if;
  begin perform public.vi_distribution_import(jsonb_build_array(public.fixture('editor')));raise exception 'editor can import';exception when insufficient_privilege then null;end;
+ begin perform public.vi_distribution_report('2026-01-01','2026-01-04','{}',1,12);raise exception 'editor can report';exception when insufficient_privilege then null;end;
 end $$;
 reset role;
 update public.vi_distribution_gate set import_enabled=false;
 select 'PASS: admin only, gate defaults OFF, replay/atomicity, no PII, conflicts and editor isolation' as result;
+
+-- Synthetic high-volume fixture seeded by owner only in this disposable database:
+-- verify accurate counts beyond the former 5000-part client cap and bounded pages.
+\timing on
+insert into public.vi_distribution_observations(source,source_ref,observed_at,edition_at,identity_key,network,account_key,locale,status,receipt_id,permalink,part_count,record)
+select 'native','fixture-volume-'||g,'2026-01-03T12:00Z','2026-01-03T11:00Z',
+  jsonb_build_array('instagram','instagram-fixture','pt','fixture-'||g,1)::text,
+  'instagram','instagram-fixture','pt','confirmed','proof-'||g,null,1,
+  public.fixture('fixture-volume-'||g,'fixture-'||g,'2026-01-03T12:00:00.000Z')||
+  jsonb_build_object('network','instagram','account_key','instagram-fixture','format','story','edition_at','2026-01-03T11:00:00.000Z',
+   'verified_at','2026-01-03T11:59:00.000Z','part_type','standalone','part_count',1,'receipt_id','proof-'||g)
+from generate_series(1,6001) g;
+set role authenticated;
+select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000001',false);
+do $$declare x jsonb;begin
+ x:=public.vi_distribution_report('2026-01-01','2026-01-04','{"network":"instagram","format":"story"}'::jsonb,501,12);
+ if x->>'total_parts'<>'6001' or x->>'edition_total'<>'6001' or x->>'complete'<>'6001'
+   or x->>'page_count'<>'501' or jsonb_array_length(x->'parts')<>1 or x#>>'{format_matrix,instagram:story}'<>'6001'
+   or x#>>'{states,confirmed}'<>'6001' then raise exception 'report pagination/count mismatch: %',x-'parts';end if;
+end $$;
+reset role;
+select 'PASS: 6001 synthetic story observations, exact full-period count and complete editions on page 501' as result;

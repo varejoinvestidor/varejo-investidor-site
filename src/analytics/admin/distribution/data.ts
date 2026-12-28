@@ -1,41 +1,24 @@
 import "server-only";
 import { getPublisherPageSession } from "../../../publisher/supabase/server";
-import { CONFLICTS, validateRecord, type CurrentPart, type RecordV1 } from "./model";
+import { parseReport,type CurrentPart,type DistributionReport,type Filters } from "./model";
 
 export type DistributionData = {
-  state:"ready"|"unavailable"|"partial"; parts:CurrentPart[]; importEnabled:boolean; checkedAt:string;
+  state:"ready"|"unavailable"|"partial"; parts:CurrentPart[]; importEnabled:boolean; checkedAt:string; report?:DistributionReport;
 };
-const CAP=5000, CHUNK=500;
-/** Read the passive projection with the user's ordinary RLS session. Never use a service client. */
-export async function loadDistributionData(from:string,to:string):Promise<DistributionData>{
+/** One RLS-aware read, full-period aggregates; bounded detail page. Never use a service client. */
+export async function loadDistributionData(from:string,to:string,filters:Filters,page:number):Promise<DistributionData>{
   const result:DistributionData={state:"unavailable",parts:[],importEnabled:false,checkedAt:new Date().toISOString()};
   const {supabase,user,profile}=await getPublisherPageSession();
   if(!supabase||!user||profile?.role!=="admin")return result;
   try{
-    const gate=await supabase.from("vi_distribution_gate").select("import_enabled").eq("singleton",true).maybeSingle();
+    const [gate,query]=await Promise.all([
+      supabase.from("vi_distribution_gate").select("import_enabled").eq("singleton",true).maybeSingle(),
+      supabase.rpc("vi_distribution_report",{p_from:from,p_to:to,p_filters:filters,p_page:page,p_limit:12})
+    ]);
     result.importEnabled=!gate.error&&gate.data?.import_enabled===true&&process.env.VI_DISTRIBUTION_IMPORT_ENABLED==="1";
-    let total:number|null=null;
-    const identities=new Set<string>();
-    for(let offset=0;offset<CAP;offset+=CHUNK) {
-      const page=await supabase.from("vi_distribution_current")
-      .select("identity_key,record,observation_count,conflict_codes",offset===0?{count:"exact"}:undefined)
-      .gte("edition_at",from).lt("edition_at",to).order("edition_at",{ascending:false})
-      .order("identity_key",{ascending:true}).range(offset,offset+CHUNK-1);
-      if(page.error||!Array.isArray(page.data))return {...result,state:offset?"partial":"unavailable"};
-      if(offset===0)total=page.count;
-      for(const row of page.data){
-        const {record}=validateRecord(row.record);
-        const count=Number(row.observation_count);
-        if(!record||typeof row.identity_key!=="string"||identities.has(row.identity_key)||!Number.isSafeInteger(count)||count<1||
-          !Array.isArray(row.conflict_codes)||row.conflict_codes.some((x:unknown)=>typeof x!=="string"||!Object.prototype.hasOwnProperty.call(CONFLICTS,x))) {
-          return {...result,state:"partial"};
-        }
-        identities.add(row.identity_key);
-        result.parts.push({record:record as RecordV1,conflicts:row.conflict_codes,observations:count});
-      }
-      // A short page can result from PostgREST configuration. Exact-count mismatch is partial, not zero.
-      if(page.data.length<CHUNK)return {...result,state:total!==null&&total===result.parts.length?"ready":"partial"};
-    }
-    return {...result,state:total===result.parts.length?"ready":"partial"};
-  }catch{return {...result,state:result.parts.length?"partial":"unavailable",importEnabled:false};}
+    if(query.error)return result;
+    const report=parseReport(query.data);
+    if(!report)return {...result,state:"partial"};
+    return {...result,state:"ready",parts:report.parts,report};
+  }catch{return {...result,importEnabled:false};}
 }
