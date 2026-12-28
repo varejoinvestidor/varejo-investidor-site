@@ -1,0 +1,52 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {build} from "esbuild";
+import {chromium} from "playwright";
+import type {VideoChecklistItem} from "../src/publisher/editorial/videoChecklistModel";
+test("Muse preview loads a local JSON, filters, paginates, fails closed on partial data and never sends a network request",async()=>{
+ const sha="a".repeat(64);
+ const src={edition_key:"fixture-a",topic:"fixture-topic",locale:"pt",network:"facebook",production_state:"ready",evidence_state:"reported",account_key:"fixture-account",version_match:"nd",receipt_id:null,permalink:null,observed_at:null,media_sha256:sha,send_authorized:false,receipt_live_verified:false};
+ const central:VideoChecklistItem={edition_key:src.edition_key,topic_key:src.topic,locale:src.locale,network:src.network,production_state:"ready",evidence_state:"pending",account_key:src.account_key,version_match:"nd",receipt_id:null,permalink:null,observed_at:null,media_sha256:sha,version:"fixture",recorded_on:"2026-01-01",slot_at:null,updated_at:"2026-01-01T00:00:00Z",hold:null};
+ const rows=[src,...Array.from({length:25},(_,i)=>({...src,edition_key:"fixture-missing-"+i,network:"youtube"}))];
+ const ledger=JSON.stringify({schema:"vi-muse-reconciliation-v2.5",summary:{read_only:true},rows});
+ const harness=await build({stdin:{contents:`import React,{useState} from "react";
+ import {createRoot} from "react-dom/client";
+ import {MuseReconciliationPreview} from "./src/publisher/editorial/MuseReconciliationPreview";
+ const items=${JSON.stringify([central])};
+ function App(){const [partial,setPartial]=useState(false);return <><button onClick={()=>setPartial(!partial)}>Simular cobertura parcial</button><MuseReconciliationPreview items={items} partial={partial}/></>}
+ createRoot(document.getElementById("root")!).render(<App/>);`,resolveDir:process.cwd(),loader:"tsx"},bundle:true,write:false,platform:"browser",jsx:"automatic",define:{"process.env.NODE_ENV":'"production"'}});
+ const css=readFileSync("/tmp/vi-dist.css","utf8"),browser=await chromium.launch({headless:true});
+ try{for(const width of [390,1280]){
+  const page=await browser.newPage({viewport:{width,height:850}});
+  const requests:string[]=[];page.on("request",r=>requests.push(r.url()));
+  await page.setContent('<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+css+'</style></head><body><div id="root" style="padding:12px;max-width:100%"></div></body></html>');
+  await page.addScriptTag({content:harness.outputFiles[0].text});
+  await page.getByText("Conciliação Muse: Facebook e YouTube",{exact:true}).click();
+  const input=page.getByLabel("Arquivo de conciliação (.json)");
+  await input.setInputFiles({name:"fixture.json",mimeType:"application/json",buffer:Buffer.from(ledger)});
+  await page.getByText("fixture.json: 26 combinações, 26 prontas segundo o arquivo.").waitFor();
+  assert.equal(await page.getByRole("button",{name:/25.*Bloqueadas/}).count(),1);
+  assert.equal(await page.getByRole("button",{name:/1.*A conferir/}).count(),1);
+  assert.equal(await page.getByRole("list",{name:"Resultados Muse"}).getByRole("listitem").count(),24);
+  await page.getByRole("button",{name:"Próxima",exact:true}).click();
+  await page.getByText("Página 2 de 2").waitFor();
+  assert.equal(await page.getByRole("list",{name:"Resultados Muse"}).getByRole("listitem").count(),2);
+  await page.getByLabel("Rede Muse").selectOption("facebook");
+  await page.getByText("Relato sem confirmação individual",{exact:true}).last().waitFor();
+  assert.equal(await page.getByRole("list",{name:"Resultados Muse"}).getByRole("listitem").count(),1);
+  await page.getByText("Dados da comparação",{exact:true}).click();
+  await page.getByText("Conta indicada no arquivo",{exact:true}).waitFor();
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),true);
+  assert.deepEqual(requests,[]);
+  await page.getByRole("button",{name:"Simular cobertura parcial"}).click();
+  await page.getByText(/Comparação indisponível: inventário incompleto/).waitFor();
+  assert.equal(await page.getByRole("list",{name:"Resultados Muse"}).count(),0);
+  await page.getByRole("button",{name:"Simular cobertura parcial"}).click();
+  await input.setInputFiles({name:"invalid.json",mimeType:"application/json",buffer:Buffer.from('{"schema":"unsafe","rows":[]}')});
+  await page.getByRole("alert").waitFor();
+  assert.equal(await page.getByRole("list",{name:"Resultados Muse"}).count(),0);
+  assert.deepEqual(requests,[]);
+  await page.close();
+ }}finally{await browser.close()}
+});
