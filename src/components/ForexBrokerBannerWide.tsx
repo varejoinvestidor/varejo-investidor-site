@@ -13,8 +13,8 @@ export function ForexBrokerBannerWide({ language }: { language: Locale }) {
     en: { before: "OPEN YOUR ACCOUNT AND ", highlight: "START TRADING", after: " NOW.", second: "CLICK THE BANNER." },
     es: { before: "ABRE TU CUENTA Y ", highlight: "EMPIEZA A NEGOCIAR", after: " AHORA.", second: "HAZ CLIC EN EL BANNER." },
     fr: { before: "OUVREZ VOTRE COMPTE ET ", highlight: "COMMENCEZ A TRADER", after: " MAINTENANT.", second: "CLIQUEZ SUR LA BANNIERE." },
-    hi: { before: "OPEN YOUR ACCOUNT AND ", highlight: "START TRADING", after: " NOW.", second: "CLICK THE BANNER." },
-    ar: { before: "OPEN YOUR ACCOUNT AND ", highlight: "START TRADING", after: " NOW.", second: "CLICK THE BANNER." },
+    hi: { before: "अपना खाता खोलें और ", highlight: "ट्रेडिंग शुरू करें", after: "।", second: "बैनर पर क्लिक करें।" },
+    ar: { before: "افتح حسابك و", highlight: "ابدأ التداول", after: " الآن.", second: "اضغط على اللافتة." },
     tr: { before: "HESABINI AC VE ", highlight: "ISLEM YAPMAYA BASLA", after: ".", second: "BANNERA TIKLA." },
     id: { before: "BUKA AKUN ANDA DAN ", highlight: "MULAI TRADING", after: " SEKARANG.", second: "KLIK BANNER." },
     vi: { before: "MO TAI KHOAN VA ", highlight: "BAT DAU GIAO DICH", after: " NGAY.", second: "NHAP VAO BANNER." },
@@ -25,7 +25,25 @@ export function ForexBrokerBannerWide({ language }: { language: Locale }) {
     ja: { before: "口座を開設して", highlight: "取引を開始", after: "しましょう。", second: "バナーをクリックしてください。" },
     ko: { before: "계좌를 개설하고 ", highlight: "거래를 시작하세요", after: ".", second: "배너를 클릭하세요." },
   };
+  const ariaMap = {
+    pt: "Abrir conta Forex na FxPro",
+    en: "Open a Forex account with FxPro",
+    es: "Abrir una cuenta de Forex en FxPro",
+    fr: "Ouvrir un compte Forex chez FxPro",
+    hi: "FxPro में Forex खाता खोलें",
+    ar: "افتح حساب فوركس لدى FxPro",
+    tr: "FxPro'da Forex hesabı aç",
+    id: "Buka akun Forex di FxPro",
+    vi: "Mở tài khoản Forex tại FxPro",
+    th: "เปิดบัญชี Forex กับ FxPro",
+    ru: "Открыть счёт Forex в FxPro",
+    ur: "FxPro میں فاریکس اکاؤنٹ کھولیں",
+    bn: "FxPro-তে ফরেক্স অ্যাকাউন্ট খুলুন",
+    ja: "FxProでFX口座を開設する",
+    ko: "FxPro에서 Forex 계좌 개설",
+  };
   const cta = ctaMap[language as keyof typeof ctaMap] ?? ctaMap.en;
+  const ariaLabel = ariaMap[language as keyof typeof ariaMap] ?? ariaMap.en;
 
   return (
     <section className="px-5 py-10 md:px-8 md:py-12">
@@ -43,7 +61,7 @@ export function ForexBrokerBannerWide({ language }: { language: Locale }) {
           target="_blank"
           href={fxproLinks[language]}
           className="group block w-full max-w-[1324px] overflow-hidden rounded-xl transition duration-300 hover:-translate-y-0.5 hover:shadow-premium"
-          aria-label="Abrir conta Forex na FxPro"
+          aria-label={ariaLabel}
         >
           <img
             src={banner.src}
