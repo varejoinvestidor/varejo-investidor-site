@@ -24,7 +24,7 @@ const signalSelectPt: SignalSelectBlockCopy = {
 export const signalSelectCopyByLocale: Record<SupportedLocale, SignalSelectBlockCopy> = withEstablishedLocaleCopy({
   pt: signalSelectPt,
   en: {
-    title: "Already hold wealth above R$ 250,000?",
+    title: "Do you already have assets of at least US$ 50,000?",
     text: "Discover Varejo Investidor Select for automated trade execution without copying signals manually every day.",
     cta: "Explore Select",
     compare: [
@@ -36,7 +36,7 @@ export const signalSelectCopyByLocale: Record<SupportedLocale, SignalSelectBlock
     ],
   },
   es: {
-    title: "¿Ya posee patrimonio superior a R$ 250.000?",
+    title: "¿Ya cuenta con un patrimonio de al menos US$ 50.000?",
     text: "Conozca Varejo Investidor Select para ejecutar operaciones automáticamente sin copiar señales a mano cada día.",
     cta: "Conocer Select",
     compare: [
@@ -48,7 +48,7 @@ export const signalSelectCopyByLocale: Record<SupportedLocale, SignalSelectBlock
     ],
   },
   fr: {
-    title: "Vous détenez déjà un patrimoine supérieur à R$ 250 000 ?",
+    title: "Vous disposez déjà d'un patrimoine d'au moins 50 000 USD ?",
     text: "Découvrez Varejo Investidor Select pour une exécution automatique sans copier chaque signal manuellement.",
     cta: "Découvrir Select",
     compare: [
@@ -60,7 +60,7 @@ export const signalSelectCopyByLocale: Record<SupportedLocale, SignalSelectBlock
     ],
   },
   de: {
-    title: "Bereits Vermögen über R$ 250.000?",
+    title: "Verfügen Sie bereits über ein Vermögen von mindestens 50.000 USD?",
     text: "Lernen Sie Varejo Investidor Select kennen – automatische Ausführung ohne tägliches manuelles Kopieren von Signalen.",
     cta: "Select entdecken",
     compare: [
@@ -72,7 +72,7 @@ export const signalSelectCopyByLocale: Record<SupportedLocale, SignalSelectBlock
     ],
   },
   it: {
-    title: "Patrimonio già superiore a R$ 250.000?",
+    title: "Hai già un patrimonio di almeno 50.000 USD?",
     text: "Scopri Varejo Investidor Select per l'esecuzione automatica senza copiare i segnali manualmente ogni giorno.",
     cta: "Scopri Select",
     compare: [
@@ -84,7 +84,7 @@ export const signalSelectCopyByLocale: Record<SupportedLocale, SignalSelectBlock
     ],
   },
   ar: {
-    title: "هل تمتلك ثروة تتجاوز R$ 250.000؟",
+    title: "هل تمتلك ثروة لا تقل عن 50,000 دولار أمريكي؟",
     text: "تعرّف على Varejo Investidor Select لتنفيذ تلقائي دون نسخ الإشارات يدوياً كل يوم.",
     cta: "تعرّف على Select",
     compare: [
@@ -96,7 +96,7 @@ export const signalSelectCopyByLocale: Record<SupportedLocale, SignalSelectBlock
     ],
   },
   fa: {
-    title: "دارایی بالای R$ 250.000 دارید؟",
+    title: "آیا دست‌کم ۵۰٬۰۰۰ دلار آمریکا دارایی دارید؟",
     text: "با Select اجرای خودکار معاملات را بدون کپی روزانه سیگنال‌ها تجربه کنید.",
     cta: "آشنایی با Select",
     compare: [
@@ -108,7 +108,7 @@ export const signalSelectCopyByLocale: Record<SupportedLocale, SignalSelectBlock
     ],
   },
   hi: {
-    title: "R$ 250,000 से अधिक संपत्ति है?",
+    title: "क्या आपके पास कम से कम 50,000 अमेरिकी डॉलर की संपत्ति है?",
     text: "Varejo Investidor Select से बिना रोज़ाना सिग्नल कॉपी किए स्वचालित निष्पादन पाएं।",
     cta: "SELECT देखें",
     compare: [
@@ -120,7 +120,7 @@ export const signalSelectCopyByLocale: Record<SupportedLocale, SignalSelectBlock
     ],
   },
   ur: {
-    title: "R$ 250,000 سے زائد سرمایہ؟",
+    title: "کیا آپ کے پاس کم از کم 50,000 امریکی ڈالر کے اثاثے ہیں؟",
     text: "روزانہ سگنل کاپی کیے بغیر خودکار عمل درآمد کے لیے Select دیکھیں۔",
     cta: "SELECT دیکھیں",
     compare: [
@@ -132,7 +132,7 @@ export const signalSelectCopyByLocale: Record<SupportedLocale, SignalSelectBlock
     ],
   },
   bn: {
-    title: "R$ 250,000-এর বেশি সম্পদ আছে?",
+    title: "আপনার কি অন্তত ৫০,০০০ মার্কিন ডলারের সম্পদ আছে?",
     text: "প্রতিদিন সিগন্যাল কপি না করে স্বয়ংক্রিয় এক্সিকিউশনের জন্য Select দেখুন।",
     cta: "SELECT দেখুন",
     compare: [
@@ -144,7 +144,7 @@ export const signalSelectCopyByLocale: Record<SupportedLocale, SignalSelectBlock
     ],
   },
   tr: {
-    title: "R$ 250.000 üzeri varlığınız var mı?",
+    title: "En az 50.000 ABD doları tutarında varlığınız var mı?",
     text: "Sinyalleri her gün kopyalamadan otomatik uygulama için Select'i tanıyın.",
     cta: "SELECT'İ TANIMA",
     compare: [
@@ -156,7 +156,7 @@ export const signalSelectCopyByLocale: Record<SupportedLocale, SignalSelectBlock
     ],
   },
   ru: {
-    title: "Капитал уже выше R$ 250 000?",
+    title: "У вас уже есть капитал от 50 000 долларов США?",
     text: "Узнайте о Select, автоматическое исполнение без ежедневного копирования сигналов.",
     cta: "Узнать Select",
     compare: [
@@ -168,7 +168,7 @@ export const signalSelectCopyByLocale: Record<SupportedLocale, SignalSelectBlock
     ],
   },
   id: {
-    title: "Sudah memiliki kekayaan di atas R$ 250.000?",
+    title: "Apakah Anda sudah memiliki aset minimal US$ 50.000?",
     text: "Kenali Varejo Investidor Select untuk eksekusi otomatis tanpa menyalin sinyal manual setiap hari.",
     cta: "Lihat Select",
     compare: [
@@ -180,7 +180,7 @@ export const signalSelectCopyByLocale: Record<SupportedLocale, SignalSelectBlock
     ],
   },
   vi: {
-    title: "Đã sở hữu tài sản trên R$ 250.000?",
+    title: "Bạn đã sở hữu tài sản trị giá ít nhất 50.000 USD chưa?",
     text: "Tìm hiểu Varejo Investidor Select để tự động hóa giao dịch mà không cần sao chép tín hiệu mỗi ngày.",
     cta: "Tìm hiểu Select",
     compare: [
@@ -192,7 +192,7 @@ export const signalSelectCopyByLocale: Record<SupportedLocale, SignalSelectBlock
     ],
   },
   th: {
-    title: "มีสินทรัพย์เกิน R$ 250,000 แล้วหรือยัง?",
+    title: "คุณมีสินทรัพย์มูลค่าอย่างน้อย 50,000 ดอลลาร์สหรัฐหรือไม่?",
     text: "รู้จัก Varejo Investidor Select เพื่อดำเนินการอัตโนมัติโดยไม่ต้องคัดลอกสัญญาณด้วยตนเองทุกวัน",
     cta: "ดู Select",
     compare: [
@@ -204,7 +204,7 @@ export const signalSelectCopyByLocale: Record<SupportedLocale, SignalSelectBlock
     ],
   },
   tl: {
-    title: "May yaman ka na bang higit sa R$ 250,000?",
+    title: "May mga ari-arian ka na bang nagkakahalaga ng hindi bababa sa US$ 50,000?",
     text: "Kilalanin ang Varejo Investidor Select para sa awtomatikong execution nang hindi kailangang kopyahin ang signals araw-araw.",
     cta: "Tingnan ang Select",
     compare: [
@@ -216,7 +216,7 @@ export const signalSelectCopyByLocale: Record<SupportedLocale, SignalSelectBlock
     ],
   },
   zh: {
-    title: "资产是否已超过 R$ 250,000？",
+    title: "您的资产是否已达到 50,000 美元？",
     text: "了解 Varejo Investidor Select，实现自动执行，无需每天手动复制信号。",
     cta: "了解 Select",
     compare: [
@@ -228,7 +228,7 @@ export const signalSelectCopyByLocale: Record<SupportedLocale, SignalSelectBlock
     ],
   },
   ja: {
-    title: "R$ 250,000 を超える資産をお持ちですか？",
+    title: "5万米ドル以上の資産をお持ちですか？",
     text: "毎日シグナルを手動でコピーせず、自動実行する Select をご覧ください。",
     cta: "Selectを見る",
     compare: [
@@ -240,7 +240,7 @@ export const signalSelectCopyByLocale: Record<SupportedLocale, SignalSelectBlock
     ],
   },
   ko: {
-    title: "자산이 R$ 250,000을 넘나요?",
+    title: "미화 5만 달러 이상의 자산을 보유하고 계신가요?",
     text: "매일 수동으로 신호를 복사하지 않고 자동 실행하는 Select를 알아보세요.",
     cta: "Select 보기",
     compare: [
@@ -252,7 +252,7 @@ export const signalSelectCopyByLocale: Record<SupportedLocale, SignalSelectBlock
     ],
   },
   pl: {
-    title: "Majątek powyżej R$ 250 000?",
+    title: "Czy mają Państwo majątek o wartości co najmniej 50 000 USD?",
     text: "Poznaj Varejo Investidor Select, automatyczna realizacja bez codziennego kopiowania sygnałów.",
     cta: "Poznaj Select",
     compare: [
@@ -264,7 +264,7 @@ export const signalSelectCopyByLocale: Record<SupportedLocale, SignalSelectBlock
     ],
   },
   he: {
-    title: "כבר יש לכם הון מעל R$ 250,000?",
+    title: "האם ברשותכם הון של לפחות 50,000 דולר ארה״ב?",
     text: "הכירו את Varejo Investidor Select לביצוע אוטומטי בלי להעתיק אותות ידנית בכל יום.",
     cta: "הכירו את Select",
     compare: [
