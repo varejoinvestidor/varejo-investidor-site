@@ -47,3 +47,8 @@ export async function loadCompleteVideoChecklist(fetchPage:(page:number)=>Promis
  if(groupVideoEditions(unique).length!==summary.total)partial=true;
  return {items:unique,summary,partial};
 }
+
+/** Only unpublished, unambiguous QA items may transition. The RPC repeats this check under locks. */
+export function canCompleteVideoQA(edition:VideoChecklistItem,destinations:VideoChecklistItem[],partial=false){
+ return !partial&&["review","held"].includes(edition.production_state)&&destinations.length>0&&destinations.every(d=>["nd","pending","not_planned"].includes(d.evidence_state)&&!d.receipt_id&&!d.permalink&&d.version_match==="nd"&&!d.slot_at);
+}
