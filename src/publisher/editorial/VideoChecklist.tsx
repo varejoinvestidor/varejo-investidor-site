@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import {MuseReconciliationPreview} from "./MuseReconciliationPreview";
 import {VideoChecklistImport,VideoChecklistReceipt,VideoChecklistConfirm,VideoChecklistAssign,VideoProductionForm,VideoHoldForm} from "./Forms";
 import {VideoChecklistMatrix,type VideoChecklistProps} from "./VideoChecklistMatrix";
 import {NETWORK_LABELS,statusView,type VideoChecklistItem} from "./videoChecklistModel";
@@ -20,5 +21,5 @@ function DestinationDetail({p,admin,importEnabled}:{p:VideoChecklistItem;admin:b
 
 export function VideoChecklist(props:VideoChecklistProps){
  const {admin,importEnabled=false}=props;
- return <VideoChecklistMatrix {...props} renderDestination={p=><DestinationDetail key={p.edition_key+":"+p.network} p={p} admin={admin} importEnabled={importEnabled}/>} renderProduction={p=><VideoProductionForm key={p.edition_key+p.version} edition={p.edition_key} version={p.version} state={p.production_state} sha={p.media_sha256}/>} renderHold={p=><VideoHoldForm key={p.edition_key+":"+p.version+":"+p.production_state+":"+(p.hold?.hold_id??"")} edition={p} importEnabled={importEnabled}/>} renderImport={()=><VideoChecklistImport/>}/>;
+ return <div className="min-w-0 space-y-4"><VideoChecklistMatrix {...props} renderDestination={p=><DestinationDetail key={p.edition_key+":"+p.network} p={p} admin={admin} importEnabled={importEnabled}/>} renderProduction={p=><VideoProductionForm key={p.edition_key+p.version} edition={p.edition_key} version={p.version} state={p.production_state} sha={p.media_sha256}/>} renderHold={p=><VideoHoldForm key={p.edition_key+":"+p.version+":"+p.production_state+":"+(p.hold?.hold_id??"")} edition={p} importEnabled={importEnabled}/>} renderImport={()=><VideoChecklistImport/>}/>{admin?<MuseReconciliationPreview items={props.items} partial={props.partial}/>:null}</div>;
 }
