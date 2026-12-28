@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import styles from "./ResearchPrintGallery.module.css";
+import { getSignalInterfaceCopy } from "../../data/signalsInterfaceCopy";
 
 const prints = [
   { code: "01", width: 1179, height: 2149 },
@@ -10,19 +11,8 @@ const prints = [
   { code: "03", width: 1179, height: 2143 },
 ] as const;
 
-const labels: Record<string, [string, string, string]> = {
-  pt: ["Registro", "Ampliar print", "Fechar"],
-  en: ["Screenshot", "Enlarge screenshot", "Close"],
-  es: ["Captura", "Ampliar captura", "Cerrar"],
-  fr: ["Capture", "Agrandir la capture", "Fermer"],
-  de: ["Screenshot", "Screenshot vergrößern", "Schließen"],
-  it: ["Schermata", "Ingrandisci schermata", "Chiudi"],
-  hi: ["स्क्रीनशॉट", "स्क्रीनशॉट बड़ा करें", "बंद करें"],
-  ar: ["لقطة شاشة", "تكبير اللقطة", "إغلاق"],
-};
-
 export function ResearchPrintGallery({ locale }: { locale: string }) {
-  const [record, enlarge, close] = labels[locale] ?? labels.en;
+  const [record, enlarge, close] = getSignalInterfaceCopy(locale)[2];
   const [current, setCurrent] = useState(0);
   const [enlarged, setEnlarged] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
