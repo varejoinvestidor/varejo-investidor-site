@@ -30,8 +30,8 @@ import { eliteLessonOfferCopy } from "../../src/data/eliteLessonOfferCopy";
 import { limitedSignalsCopy } from "../../src/data/signalsPublicRolloutCopy";
 import { NativeResearchFaq, NativeSignalExample, verifiedNativeLoboHref } from "./NativeSignalsWidgets";
 import { ElitePaymentCards } from "../../src/components/ElitePaymentCards";
-import { ELITE_LASTLINK_PLANS_PT, ELITE_PRICE_REFERENCE } from "../../src/data/eliteLastlinkPricingPt";
-import { getLoboChannelUrlWithFallback, whatsappChannels } from "../../src/data/whatsappChannels";
+import { getInternationalSignalPrices } from "../../src/data/signalsInternationalPricing";
+import { getFormigaChannelUrl, getLoboChannelUrlWithFallback, whatsappChannels } from "../../src/data/whatsappChannels";
 import { getSignalSelectCopy } from "../../src/data/signalsResearchCopy";
 import { localizedPath } from "../../src/i18n/routing";
 import "../signals-whatsapp-3d.css";
@@ -78,10 +78,6 @@ const eliteBullets = [
   "Aulas gravadas sobre as operações e os sinais do Varejo Investidor Elite",
   "acesso ao Elite",
 ];
-
-const prices = ELITE_LASTLINK_PLANS_PT.map((plan, index) => [
-  plan.period.toLocaleUpperCase("pt-BR"), plan.total, `US$ ${ELITE_PRICE_REFERENCE[index].usd}`,
-]);
 
 const eliteBenefits = [
   "100% dos sinais",
@@ -1388,7 +1384,6 @@ export default function SignalsPage() {
       });
     }
   };
-  const isHi = locale === "hi";
   const signalPageCopy: any =
     native ? native.copy : signalCopyByLocale[locale as keyof typeof signalCopyByLocale] ?? signalCopyByLocale.en;
   const howItems: string[] = signalPageCopy?.howItems ?? howItWorks;
@@ -1403,147 +1398,7 @@ export default function SignalsPage() {
   const isPt = locale === "pt";
   const ptHeroSubtitle =
     "Nossa equipe acompanha os mercados globais diariamente para identificar oportunidades em Forex, ouro, petróleo, índices, criptomoedas e moedas globais. Você recebe as análises e sinais diretamente no WhatsApp com todas as informações necessárias para execução na sua própria conta.";
-  const displayPrices: string[][] = native ? native.prices : locale === "en"
-    ? [
-        ["MONTHLY", "US$ 30", ""],
-        ["3 MONTHS", "US$ 80", ""],
-        ["6 MONTHS", "US$ 145", ""],
-        ["ANNUAL", "US$ 240", ""],
-      ]
-    : locale === "es"
-      ? [
-          ["MENSUAL", "US$ 30", ""],
-          ["TRIMESTRAL", "US$ 80", ""],
-          ["SEMESTRAL", "US$ 145", ""],
-          ["ANUAL", "US$ 240", ""],
-        ]
-      : locale === "fr"
-        ? [
-            ["MENSUEL", "US$ 30", ""],
-            ["3 MOIS", "US$ 80", ""],
-            ["6 MOIS", "US$ 145", ""],
-            ["ANNUEL", "US$ 240", ""],
-          ]
-        : locale === "de"
-          ? [
-              ["MONATLICH", "US$ 30", ""],
-              ["3 MONATE", "US$ 80", ""],
-              ["6 MONATE", "US$ 145", ""],
-              ["JÄHRLICH", "US$ 240", ""],
-            ]
-          : locale === "it"
-            ? [
-                ["MENSILE", "US$ 30", ""],
-                ["3 MESI", "US$ 80", ""],
-                ["6 MESI", "US$ 145", ""],
-                ["ANNUALE", "US$ 240", ""],
-              ]
-            : locale === "id"
-              ? [
-                  ["BULANAN", "US$ 30", ""],
-                  ["3 BULAN", "US$ 80", ""],
-                  ["6 BULAN", "US$ 145", ""],
-                  ["TAHUNAN", "US$ 240", ""],
-                ]
-      : isHi
-    ? [
-        ["मासिक", "US$ 30", ""],
-        ["3 महीने", "US$ 80", ""],
-        ["6 महीने", "US$ 145", ""],
-        ["वार्षिक", "US$ 240", ""],
-      ]
-    : locale === "ar"
-      ? [
-          ["شهري", "US$ 30", ""],
-          ["3 أشهر", "US$ 80", ""],
-          ["6 أشهر", "US$ 145", ""],
-          ["سنوي", "US$ 240", ""],
-        ]
-      : locale === "he"
-        ? [
-            ["חודשי", "US$ 30", ""],
-            ["3 חודשים", "US$ 80", ""],
-            ["6 חודשים", "US$ 145", ""],
-            ["שנתי", "US$ 240", ""],
-          ]
-    : locale === "tr"
-      ? [
-          ["AYLIK", "US$ 30", ""],
-          ["3 AY", "US$ 80", ""],
-          ["6 AY", "US$ 145", ""],
-          ["YILLIK", "US$ 240", ""],
-        ]
-      : locale === "vi"
-        ? [
-            ["THÁNG", "US$ 30", ""],
-            ["3 THÁNG", "US$ 80", ""],
-            ["6 THÁNG", "US$ 145", ""],
-            ["NĂM", "US$ 240", ""],
-          ]
-        : locale === "pl"
-          ? [
-              ["MIESIĘCZNIE", "US$ 30", ""],
-              ["3 MIES.", "US$ 80", ""],
-              ["6 MIES.", "US$ 145", ""],
-              ["ROCZNIE", "US$ 240", ""],
-            ]
-          : locale === "fa"
-            ? [
-                ["ماهانه", "US$ 30", ""],
-                ["۳ ماهه", "US$ 80", ""],
-                ["۶ ماهه", "US$ 145", ""],
-                ["سالانه", "US$ 240", ""],
-              ]
-            : locale === "ur"
-              ? [
-                  ["ماہانہ", "US$ 30", ""],
-                  ["۳ ماہ", "US$ 80", ""],
-                  ["۶ ماہ", "US$ 145", ""],
-                  ["سالانہ", "US$ 240", ""],
-                ]
-              : locale === "zh"
-                ? [
-                    ["月付", "US$ 30", ""],
-                    ["3 个月", "US$ 80", ""],
-                    ["6 个月", "US$ 145", ""],
-                    ["年付", "US$ 240", ""],
-                  ]
-                : locale === "tl"
-                  ? [
-                      ["BUWANAN", "US$ 30", ""],
-                      ["3 BUWAN", "US$ 80", ""],
-                      ["6 NA BUWAN", "US$ 145", ""],
-                      ["TAUNAN", "US$ 240", ""],
-                    ]
-                  : locale === "ru"
-                    ? [
-                        ["ЕЖЕМЕС.", "US$ 30", ""],
-                        ["3 МЕС.", "US$ 80", ""],
-                        ["6 МЕС.", "US$ 145", ""],
-                        ["ГОД", "US$ 240", ""],
-                      ]
-                    : locale === "bn"
-                      ? [
-                          ["মাসিক", "US$ 30", ""],
-                          ["৩ মাস", "US$ 80", ""],
-                          ["৬ মাস", "US$ 145", ""],
-                          ["বার্ষিক", "US$ 240", ""],
-                        ]
-                      : locale === "th"
-                        ? [
-                            ["รายเดือน", "US$ 30", ""],
-                            ["3 เดือน", "US$ 80", ""],
-                            ["6 เดือน", "US$ 145", ""],
-                            ["รายปี", "US$ 240", ""],
-                          ]
-                        : locale === "ko"
-                          ? [
-                              ["월간", "US$ 30", ""],
-                              ["3개월", "US$ 80", ""],
-                              ["6개월", "US$ 145", ""],
-                              ["연간", "US$ 240", ""],
-                            ]
-    : prices;
+  const displayPrices: string[][] = native ? native.prices : getInternationalSignalPrices(locale);
   return (
     <main lang={localeToHtmlLang(locale)} dir={isRtlLocale(locale) ? "rtl" : "ltr"} className="signals-page min-h-screen overflow-hidden bg-paper text-ink">
       <SiteChrome locale={locale} t={t} onLocaleChange={changeLocale} />
@@ -1586,7 +1441,7 @@ export default function SignalsPage() {
               rel="noopener noreferrer"
               className="premium-button-gold vi-site-btn vi-site-btn-primary mt-8 inline-block border px-6 py-4 text-sm font-bold uppercase tracking-[0.18em] transition hover:-translate-y-0.5"
             >
-              {native ? native.directCta : isPt ? "Conhecer o Lobo gratuito" : t.signalBlock.cta}
+              {native ? native.directCta : isPt ? "Conhecer o Lobo gratuito" : signalPageCopy?.freeButton ?? t.signalBlock.cta}
             </a>}
           </div>
 
@@ -1710,7 +1565,7 @@ export default function SignalsPage() {
         </div>
       </section>
 
-      {nativeLocale ? <NativeSignalExample locale={nativeLocale} t={t} /> : <WhatsAppSignalExample t={t} locale={locale} whatsappHref={freeSignalsTestUrl} />}
+      {nativeLocale ? <NativeSignalExample locale={nativeLocale} t={t} /> : <WhatsAppSignalExample t={t} locale={locale} whatsappHref={freeSignalsTestUrl} whatsappLabel={signalPageCopy?.freeButton ?? "Entrar no Canal Lobo"} />}
 
       <section className="px-5 py-16 md:px-8 md:py-20">
         <div className="mx-auto max-w-7xl">
@@ -1773,7 +1628,7 @@ export default function SignalsPage() {
                 ))}
               </div>
               {(!native || nativeLoboHref) && <a
-                href={native ? nativeLoboHref : isPt ? freeSignalsTestUrl : t.freeChannel.link}
+                href={freeSignalsTestUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="vi-site-btn vi-site-btn-channel mt-8 block border px-5 py-4 text-center text-sm font-bold uppercase tracking-[0.16em]"
@@ -2008,7 +1863,7 @@ export default function SignalsPage() {
 
       {!native && <section className="border-y border-ink/[0.08] bg-white px-5 py-14 md:px-8">
         <div className="mx-auto max-w-7xl">
-          <FreeChannelCTA t={t} />
+          <FreeChannelCTA t={t} locale={locale} href={getFormigaChannelUrl(locale, t.freeChannel.link)} />
         </div>
       </section>}
 
