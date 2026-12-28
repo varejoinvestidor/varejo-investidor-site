@@ -57,7 +57,7 @@ begin
   raise exception 'insufficient_privilege' using errcode='42501';end if;
  select * into a from public.vi_editorial_audit where target_key=p_edition and action in ('video_hold','video_release_hold') order by id desc limit 1;
  if a.action is distinct from 'video_hold' then return null;end if;
- return jsonb_build_object('hold_id',a.id,'reason',a.evidence->>'reason','reference',a.evidence->>'reference','version',a.evidence->>'version','sha',a.evidence->>'sha','recorded_at',a.recorded_at);
+ return jsonb_build_object('hold_id',a.id::text,'reason',a.evidence->>'reason','reference',a.evidence->>'reference','version',a.evidence->>'version','sha',a.evidence->>'sha','recorded_at',a.recorded_at);
 end $$;
 revoke all on function public.vi_video_current_hold(text) from public,anon,authenticated,service_role;
 grant execute on function public.vi_video_current_hold(text) to authenticated;
@@ -133,5 +133,27 @@ begin
 end $$;
 revoke all on function public.vi_video_record_receipt(text,text,timestamptz,text,text,uuid) from public,anon,authenticated,service_role;
 grant execute on function public.vi_video_record_receipt(text,text,timestamptz,text,text,uuid) to authenticated;
+
+-- Indexed lookup; hold metadata appears only in the direction's existing checklist.
+create index vi_editorial_audit_video_hold_lookup on public.vi_editorial_audit(target_key,id desc) where action in ('video_hold','video_release_hold');
+create or replace function public.vi_video_checklist(p_page integer default 1)
+returns jsonb language plpgsql stable security definer set search_path='' as $$
+declare admin boolean:=coalesce(public.is_publisher_admin(),false);
+begin
+ if p_page is null or p_page not between 1 and 10000 then raise exception 'invalid_page' using errcode='22023';end if;
+ if not admin and not exists(select 1 from public.vi_editorial_scopes s where s.user_id=auth.uid() and s.operation='receipt' and public.vi_editorial_allowed(s.operation,s.network,s.account_key,s.locale))
+ then raise exception 'insufficient_privilege' using errcode='42501';end if;
+ return jsonb_build_object('summary',(select jsonb_build_object('total',count(*),'ready',count(*) filter(where production_state='ready'),'review',count(*) filter(where production_state='review'),'held',count(*) filter(where production_state='held')) from public.vi_video_inventory i where admin or (i.production_state='ready' and exists(select 1 from public.vi_video_destinations d where d.edition_key=i.edition_key and d.account_key is not null and public.vi_editorial_allowed('receipt',d.network,d.account_key,i.locale)))),
+ 'items',coalesce((select jsonb_agg(to_jsonb(q)) from (
+  select i.edition_key,i.topic_key,i.recorded_on,i.locale,i.version,i.production_state,i.media_sha256,
+  d.network,d.account_key,d.slot_at,d.evidence_state,d.version_match,d.receipt_id,d.permalink,d.observed_at,d.updated_at,i.created_at as inventory_created_at,
+  case when admin and i.production_state='held' then public.vi_video_current_hold(i.edition_key) else null end as hold
+  from public.vi_video_inventory i join public.vi_video_destinations d using(edition_key)
+  where admin or (i.production_state='ready' and d.account_key is not null and public.vi_editorial_allowed('receipt',d.network,d.account_key,i.locale))
+  order by i.recorded_on desc,i.topic_key,i.locale,i.version,d.network limit 100 offset (p_page-1)*100) q),'[]'::jsonb));
+end $$;
+revoke all on function public.vi_video_checklist(integer) from public,anon,authenticated,service_role;
+grant execute on function public.vi_video_checklist(integer) to authenticated;
+
 
 commit;
