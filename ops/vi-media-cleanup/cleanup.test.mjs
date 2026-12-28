@@ -4,8 +4,9 @@ import { mkdtemp, writeFile, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
-import { PROJECT, BUCKET, validateItem, cleanup } from './cleanup.mjs';
+import { BUCKET, validateItem, cleanup } from './cleanup.mjs';
 
+const PROJECT = 'abcdefghijklmnopqrst';
 const bytes = Buffer.from('synthetic example only');
 const sha256 = createHash('sha256').update(bytes).digest('hex');
 const now = Date.parse('2026-12-28T12:00:00Z');
@@ -43,7 +44,7 @@ async function run(opts={}, config={}) {
     await writeFile(join(root,'original.png'), config.badArchive ? Buffer.alloc(bytes.length) : bytes);
     if(config.symlink) await symlink(join(root,'original.png'),join(root,'link.png'));
     const f=fake(opts);
-    const result=await cleanup({storage:f.storage,manifest:config.manifest||manifest(),archiveRoot:root,apply:config.apply||false,now});
+    const result=await cleanup({storage:f.storage,projectRef:PROJECT,manifest:config.manifest||manifest(),archiveRoot:root,apply:config.apply||false,now});
     return {result,counts:f.counts()};
   } finally {await rm(root,{recursive:true,force:true})}
 }
