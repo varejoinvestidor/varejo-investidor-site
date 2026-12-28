@@ -1,0 +1,59 @@
+name: Restricted editorial access isolated QA
+on:
+  pull_request:
+    paths:
+      - 'app/admin/editorial/**'
+      - 'app/admin/(protected)/editorial-acessos/**'
+      - 'src/publisher/editorial/**'
+      - 'src/publisher/admin/access.ts'
+      - 'src/publisher/admin/workspace.ts'
+      - 'src/analytics/admin/distribution/model.ts'
+      - 'supabase/review/20261228_editorial_access.sql'
+      - 'tests/editorial-*'
+      - '.github/workflows/editorial-access-qa.yml'
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      pg:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: fixture-only
+          POSTGRES_DB: editorial_qa
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: psql -h 127.0.0.1 -U postgres -d editorial_qa -f tests/editorial-access.pg.sql
+        env:
+          PGPASSWORD: fixture-only
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: |
+          node --import tsx --test tests/editorial-policy.test.ts tests/distribution-panel.test.ts
+          npx --no-install tsc --noEmit --incremental false
+      - name: Unauthenticated direct-route denial
+        run: |
+          npm run dev -- --hostname 127.0.0.1 --port 3108 >/tmp/vi-editorial-next.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for i in $(seq 1 60); do
+            if curl -s --max-time 15 -D /tmp/vi-editorial.headers -o /tmp/vi-editorial.html http://127.0.0.1:3108/admin/editorial && grep -Ei '^HTTP/.* (307|308|302)' /tmp/vi-editorial.headers && grep -Ei '^location: .*/admin/login|^location: /admin/login' /tmp/vi-editorial.headers; then break; fi
+            sleep 2
+          done
+          grep -Ei '^location: .*/admin/login|^location: /admin/login' /tmp/vi-editorial.headers
+          curl -s --max-time 60 -D /tmp/vi-editorial-admin.headers -o /tmp/vi-editorial-admin.html http://127.0.0.1:3108/admin/editorial-acessos
+          grep -Ei '^HTTP/.* (307|308|302)' /tmp/vi-editorial-admin.headers
+          grep -Ei '^location: .*/admin/login|^location: /admin/login' /tmp/vi-editorial-admin.headers

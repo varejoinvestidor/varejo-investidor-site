@@ -140,7 +140,7 @@ export function validateRecord(input:unknown): {record:RecordV1|null; errors:str
   if(["held","failed","uncertain","expired"].includes(String(x.status)))require(x.reason!=="none"&&x.reason!=="nd","motivo necessário");
   if(x.status==="confirmed"||x.status==="receipt_recorded"){
     require(x.verified_at!==null&&(x.receipt_id!==null||x.permalink!==null),"recibo e data obrigatórios");
-    require(x.status==="confirmed"?(x.evidence==="native_ui"||x.evidence==="provider_read"):x.evidence==="export_receipt","evidência incompatível com confirmação");
+    require(x.status==="confirmed"?(x.evidence==="native_ui"||x.evidence==="provider_read"):(x.evidence==="export_receipt"||(x.evidence==="operator_report"&&x.source==="central")),"evidência incompatível com confirmação");
   }
   // A native CSV/audit cannot promote a recorded receipt to live destination confirmation.
   if(x.source==="n8n_export")require(x.status!=="confirmed","exportação não é verificação no destino");
@@ -161,7 +161,8 @@ export function parseManifest(value:unknown): {records:RecordV1[]; errors:string
   if(m.schema!=="VI-distribution-observations-v1"||Object.keys(m).some(k=>k!=="schema"&&k!=="records")||!Array.isArray(m.records)||m.records.length<1||m.records.length>250)return {records:[],errors:["Use o manifesto v1, com 1 a 250 observações."],repeated:0};
   const records:RecordV1[]=[], errors:string[]=[], seen=new Map<string,string>();let repeated=0;
   m.records.forEach((v,i)=>{const checked=validateRecord(v);if(!checked.record){errors.push("Linha "+(i+1)+": "+checked.errors.join(", "));return;}
-    const r=checked.record,k=observationIdentity(r),value=JSON.stringify(r),prev=seen.get(k);
+    const r=checked.record;if(r.status==="receipt_recorded"&&r.evidence==="operator_report"){errors.push("Linha "+(i+1)+": recibo editorial exige registro autenticado.");return;}
+    const k=observationIdentity(r),value=JSON.stringify(r),prev=seen.get(k);
     if(prev!==undefined){if(prev===value)repeated++;else errors.push("Linha "+(i+1)+": observação conflitante para a mesma origem/data.");return;}
     seen.set(k,value);records.push(r);
   });

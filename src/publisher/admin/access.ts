@@ -92,6 +92,7 @@ export const ADMIN_AREAS: AdminArea[] = [
   { href: "/admin/recrutamento/departamentos", label: "Departamentos", group: "Recrutamento", min: "equipe" },
   { href: "/admin/recrutamento/paises", label: "Países", group: "Recrutamento", min: "equipe" },
   { href: "/admin/recrutamento/configuracoes", label: "Configurações", group: "Recrutamento", min: "equipe", directionOnly: true },
+  { href: "/admin/editorial-acessos", label: "Acessos editoriais de IA", group: "Conta", min: "equipe", directionOnly: true },
   { href: "/admin/usuarios", label: "Usuários", group: "Conta", min: "equipe", directionOnly: true },
   { href: "/admin/configuracoes", label: "Configurações", group: "Conta", min: "equipe" },
 ];

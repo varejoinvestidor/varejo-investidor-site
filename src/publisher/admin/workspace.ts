@@ -67,7 +67,7 @@ const WORKSPACES: readonly Workspace[] = [
     link(`${analytics}/conexoes`, "Saúde das conexões"),
   ] },
   { id: "settings", label: "Equipe e configurações", description: "Encontre categorias, tags, autores e gestão de usuários.", items: [
-    link("/admin/configuracoes", "Configurações"), link("/admin/usuarios", "Usuários"),
+    link("/admin/configuracoes", "Configurações"), link("/admin/usuarios", "Usuários"), link("/admin/editorial-acessos", "Acessos editoriais de IA"),
   ] },
 ];
 
