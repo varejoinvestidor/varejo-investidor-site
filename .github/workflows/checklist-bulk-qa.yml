@@ -48,18 +48,24 @@ jobs:
                     'receipt_id',null,'permalink',null,'observed_at',null,'version_match','nd') ORDER BY net)
                   FROM unnest(ARRAY['facebook','instagram','threads','youtube','x','tiktok','binance','linkedin','okx']) net
                 )) ORDER BY n))
-            INTO m FROM generate_series(1,72) n;
+            INTO m FROM generate_series(1,100) n;
             r:=public.vi_video_import(m,'90000000-0000-0000-0000-000000000001');
-            IF r->>'inserted'<>'72' OR r->>'repeated'<>'0' THEN RAISE EXCEPTION 'bulk count mismatch'; END IF;
+            IF r->>'inserted'<>'100' OR r->>'repeated'<>'0' THEN RAISE EXCEPTION 'bulk count mismatch'; END IF;
             r:=public.vi_video_import(m,'90000000-0000-0000-0000-000000000001');
-            IF r->>'inserted'<>'72' THEN RAISE EXCEPTION 'operation replay mismatch'; END IF;
+            IF r->>'inserted'<>'100' THEN RAISE EXCEPTION 'operation replay mismatch'; END IF;
             r:=public.vi_video_import(m,'90000000-0000-0000-0000-000000000002');
-            IF r->>'inserted'<>'0' OR r->>'repeated'<>'72' THEN RAISE EXCEPTION 'manifest replay mismatch'; END IF;
-            IF public.vi_video_checklist(1)#>>'{summary,total}'<>'74' THEN RAISE EXCEPTION 'summary mismatch'; END IF;
+            IF r->>'inserted'<>'0' OR r->>'repeated'<>'100' THEN RAISE EXCEPTION 'manifest replay mismatch'; END IF;
+            IF public.vi_video_checklist(1)#>>'{summary,total}'<>'102' THEN RAISE EXCEPTION 'summary mismatch'; END IF;
             items:='[]'::jsonb;
-            FOR p IN 1..8 LOOP items:=items||(public.vi_video_checklist(p)->'items'); END LOOP;
+            FOR p IN 1..11 LOOP items:=items||(public.vi_video_checklist(p)->'items'); END LOOP;
             SELECT count(DISTINCT (x->>'edition_key',x->>'network')) INTO ids FROM jsonb_array_elements(items) x;
-            IF jsonb_array_length(items)<>651 OR ids<>651 OR jsonb_array_length(public.vi_video_checklist(8)->'items')<>0 THEN RAISE EXCEPTION 'pagination count or uniqueness mismatch';END IF;
+            IF jsonb_array_length(items)<>903 OR ids<>903 OR jsonb_array_length(public.vi_video_checklist(11)->'items')<>0 THEN RAISE EXCEPTION 'pagination count or uniqueness mismatch';END IF;
+            BEGIN
+              PERFORM public.vi_video_import(jsonb_set(m,'{records}',(m->'records')||jsonb_build_array(m#>'{records,0}')),
+                '90000000-0000-0000-0000-000000000005');
+              RAISE EXCEPTION 'oversize import accepted';
+            EXCEPTION WHEN invalid_parameter_value THEN NULL;
+            END;
             bad:=jsonb_build_object('schema','VI-video-inventory-v1','records',jsonb_build_array(
               jsonb_set(jsonb_set(m#>'{records,0}','{edition_key}','"atomic-a"'),'{topic_key}','"atomic-a"'),
               jsonb_set(jsonb_set(jsonb_set(m#>'{records,1}','{edition_key}','"atomic-b"'),'{topic_key}','"atomic-b"'),'{destinations,0,evidence_state}','"confirmed"')));
@@ -68,12 +74,12 @@ jobs:
               RAISE EXCEPTION 'unverified confirmation accepted';
             EXCEPTION WHEN invalid_parameter_value THEN NULL;
             END;
-            IF public.vi_video_checklist(1)#>>'{summary,total}'<>'74' THEN RAISE EXCEPTION 'partial insert after rejected batch'; END IF;
+            IF public.vi_video_checklist(1)#>>'{summary,total}'<>'102' THEN RAISE EXCEPTION 'partial insert after rejected batch'; END IF;
           END $$;
           SELECT set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000003',false);
           DO $$ DECLARE q jsonb; BEGIN
             q:=public.vi_video_checklist(1);
-            IF jsonb_array_length(q->'items')<>37 OR EXISTS(
+            IF jsonb_array_length(q->'items')<>51 OR EXISTS(
               SELECT 1 FROM jsonb_array_elements(q->'items') x WHERE x->>'network'<>'facebook' OR x->>'locale'<>'pt' OR x->>'account_key'<>'fb-pt')
             THEN RAISE EXCEPTION 'scope count mismatch'; END IF;
           END $$;
