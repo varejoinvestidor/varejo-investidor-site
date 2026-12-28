@@ -25,7 +25,8 @@ export function VideoChecklist({items,admin,importEnabled=false,summary,partial=
  const [selection,setSelection]=useState<{edition:string;network:string}|null>(null);
  const groups=useMemo(()=>groupVideoEditions(items??[]),[items]);
  const locales=useMemo(()=>[...new Set(groups.map(x=>x.edition.locale))].sort((a,b)=>localeLabel(a).localeCompare(localeLabel(b),"pt-BR")),[groups]);
- const visible=groups.filter(({edition,destinations})=>(!locale||edition.locale===locale)&&(!search||[topicTitle(edition.topic_key),edition.locale,localeLabel(edition.locale)].join(" ").toLocaleLowerCase("pt-BR").includes(search.trim().toLocaleLowerCase("pt-BR")))&&(!onlyPending||Object.values(destinations).some(requiresAttention)||edition.production_state!=="ready"));
+ const normalizedSearch=search.trim().toLocaleLowerCase("pt-BR");
+ const visible=groups.filter(({edition,destinations})=>(!locale||edition.locale===locale)&&(!normalizedSearch||[topicTitle(edition.topic_key),edition.locale,localeLabel(edition.locale)].join(" ").toLocaleLowerCase("pt-BR").includes(normalizedSearch))&&(!onlyPending||Object.values(destinations).some(requiresAttention)||edition.production_state!=="ready"));
  const confirmed=(items??[]).filter(i=>i.evidence_state==="confirmed").length;
  const pending=(items??[]).filter(requiresAttention).length;
  return <section className="min-w-0 space-y-4" aria-labelledby="video-checklist-title">
@@ -38,7 +39,7 @@ export function VideoChecklist({items,admin,importEnabled=false,summary,partial=
  <div className="flex flex-wrap items-center gap-3"><label className="sr-only" htmlFor="video-query">Buscar vídeo</label><input id="video-query" className={field+" min-w-0 flex-1"} placeholder="Buscar vídeo ou idioma" value={search} onChange={e=>setSearch(e.target.value)}/><label className="sr-only" htmlFor="video-locale">Idioma</label><select id="video-locale" className={field} value={locale} onChange={e=>setLocale(e.target.value)}><option value="">Todos os idiomas</option>{locales.map(l=><option key={l} value={l}>{localeLabel(l)}</option>)}</select><label className="flex min-h-10 items-center gap-2 text-sm"><input type="checkbox" checked={onlyPending} onChange={e=>setOnlyPending(e.target.checked)}/> Só pendências</label><span className="text-xs text-paper/65">{visible.length} de {groups.length} vídeos</span></div>
  <p className="text-xs leading-relaxed text-paper/65">✓ Publicado = comprovado no destino. ◉ Informado/recibo = ainda não confirmado. ○ Pendente/rascunho. ◷ Agendado. ? N/D ou conciliação. · Não previsto.</p>
  {visible.length===0?<p className="rounded-lg border border-line/20 p-4 text-sm">{groups.length?"Nenhum vídeo corresponde aos filtros.":"Nenhum vídeo cadastrado ainda. A lista será preenchida pelo inventário validado."}</p>:<div className="min-w-0 overflow-x-auto rounded-lg border border-line/20" role="region" aria-label="Matriz de publicações por vídeo e rede" tabIndex={0}>
- <table className="w-full table-auto border-collapse text-xs md:min-w-[1050px]">
+ <table className="block w-full table-auto border-collapse text-xs md:table md:min-w-[1050px]">
  <thead className="hidden bg-paper/[0.04] md:table-header-group"><tr><th scope="col" className="min-w-[180px] px-3 py-3 text-left">Vídeo / idioma</th><th scope="col" className="px-2 py-3 text-left">Edição</th>{NETWORK_LABELS.map(([network,label])=><th key={network} scope="col" className="px-2 py-3 text-center">{label}</th>)}</tr></thead>
  <tbody className="block md:table-row-group">{visible.map(({edition,destinations})=>{
  const isSelected=selection?.edition===edition.edition_key;
