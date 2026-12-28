@@ -35,3 +35,25 @@ test("actual panel component: 390px/1280px, complete filters/format matrix, empt
     }
   }finally{await browser.close();}
 });
+
+import {VideoChecklist} from "../src/publisher/editorial/VideoChecklist";
+import {NETWORK_LABELS,type VideoChecklistItem} from "../src/publisher/editorial/videoChecklistModel";
+test("video checklist compact: one row per edition, nine networks, mobile no overflow or inline forms",async()=>{
+ const items:VideoChecklistItem[]=["pt","en"].flatMap(locale=>NETWORK_LABELS.map(([network])=>({edition_key:"btc-"+locale,topic_key:"bitcoin-resultado",recorded_on:"2026-12-28",locale,version:"fixture",production_state:"ready",media_sha256:"a".repeat(64),network,account_key:network+"-"+locale,slot_at:null,evidence_state:network==="facebook"?"reported":network==="youtube"?"confirmed":network==="linkedin"?"not_planned":"pending",version_match:"exact",receipt_id:null,permalink:null,observed_at:null,updated_at:"2026-12-28T00:00:00Z"})));
+ const browser=await chromium.launch({headless:true});
+ const css=readFileSync(process.env.VI_DIST_CSS??"/tmp/vi-dist.css","utf8");
+ try{for(const width of [390,1280]){
+  const page=await browser.newPage({viewport:{width,height:850}});
+  const html=renderToStaticMarkup(<VideoChecklist items={items} admin={true} importEnabled={false} summary={{total:2,ready:2,review:0,held:0}}/>);
+  await page.setContent('<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+css+'</style></head><body><main style="padding:12px;max-width:100%">'+html+'</main></body></html>');
+  assert.equal(await page.locator("tbody tr").count(),2);
+  assert.equal(await page.locator("tbody td").count(),20);
+  assert.equal(await page.getByRole("button",{name:/Facebook · Informado/}).count(),2);
+  assert.equal(await page.getByRole("button",{name:/YouTube · Publicado/}).count(),2);
+  assert.equal(await page.getByRole("button",{name:/LinkedIn · Não previsto/}).count(),2);
+  assert.equal(await page.locator("form").count(),0);
+  assert.equal(await page.getByRole("textbox",{name:"Buscar vídeo"}).count(),1);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),true);
+  await page.close();
+ }}finally{await browser.close()}
+});
