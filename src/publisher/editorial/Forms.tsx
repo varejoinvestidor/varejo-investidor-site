@@ -1,7 +1,9 @@
 "use client";
 import {useFormState,useFormStatus} from "react-dom";
 import {useState} from "react";
-import {recordEditorialReceipt,saveEditorialArticle,configureEditorialAgent,inviteEditorialIdentity,importVideoChecklist,recordVideoChecklistReceipt,confirmVideoChecklistReceipt,assignVideoChecklistAccount,recordVideoProduction} from "./actions";
+import {recordEditorialReceipt,saveEditorialArticle,configureEditorialAgent,inviteEditorialIdentity,importVideoChecklist,recordVideoChecklistReceipt,confirmVideoChecklistReceipt,assignVideoChecklistAccount,recordVideoProduction,recordVideoHold} from "./actions";
+import {hasActiveVideoHold,type VideoChecklistItem} from "./videoChecklistModel";
+import {VideoHoldFields,VideoHoldNotice} from "./VideoHoldFields";
 
 const css="w-full rounded border border-line/20 bg-ink px-3 py-2 text-sm text-paper";
 function Submit({label}:{label:string}){const {pending}=useFormStatus();return <button type="submit" disabled={pending} className="rounded bg-gold px-4 py-2 text-sm font-bold text-ink disabled:opacity-50">{pending?"Salvando…":label}</button>}
@@ -64,4 +66,13 @@ export function VideoChecklistAssign({edition,network,expected}:{edition:string;
 export function VideoProductionForm({edition,version,state,sha}:{edition:string;version:string;state:string;sha:string|null}){
  const [result,action]=useFormState(recordVideoProduction,null);
  return <details><summary>Registrar versão pronta (somente após QA)</summary><form action={action} className="grid gap-2"><Op/><input type="hidden" name="edition" value={edition}/><input type="hidden" name="expectedVersion" value={version}/><input type="hidden" name="expectedState" value={state}/><input type="hidden" name="expectedSha" value={sha??""}/><p className="text-xs text-paper/60">A versão será identificada pelo SHA-256. Esta etapa não envia nem modifica os destinos.</p><label>SHA-256 real do MP4<input name="sha" required minLength={64} maxLength={64} pattern="[0-9a-f]{64}" className={css}/></label><label><input type="checkbox" name="qaVerified" value="yes" required/> QA e arquivo final conferidos; não há publicação anterior ou tentativa a conciliar.</label><Submit label="Registrar versão pronta"/><Result state={result}/></form></details>
+}
+
+export function VideoHoldForm({edition,importEnabled}:{edition:VideoChecklistItem;importEnabled:boolean}){
+ const [result,action]=useFormState(recordVideoHold,null);
+ const release=hasActiveVideoHold(edition);
+ return <div className="space-y-3">
+ {release?<VideoHoldNotice edition={edition} releaseEnabled={importEnabled}/>:<p className="text-sm font-semibold">Suspender esta versão da distribuição central</p>}
+ {(!release||importEnabled)?<form action={action} className="grid gap-3"><Op/><VideoHoldFields edition={edition} release={release}/><Submit label={release?"Liberar versão verificada":"Suspender versão"}/><Result state={result}/></form>:null}
+ </div>;
 }
