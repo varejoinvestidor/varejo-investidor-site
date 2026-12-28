@@ -1,0 +1,27 @@
+name: Exact-version video hold disposable QA
+on:
+  push:
+    branches: ['qa/vi-video-hold-20261228']
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      pg:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: fixture-only
+          POSTGRES_DB: editorial_qa
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run prior regression plus exact-version hold tests
+        run: psql -h 127.0.0.1 -U postgres -d editorial_qa -f tests/video-hold.pg.sql
+        env:
+          PGPASSWORD: fixture-only
