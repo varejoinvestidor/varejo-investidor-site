@@ -94,3 +94,11 @@ export async function assignVideoChecklistAccount(_previous:Result|null,form:For
  revalidatePath("/admin/distribuicao");return {ok:true,message:"Conta atribuída sem alterar janela ou estado de evidência."};
  }catch{return fail("Resposta incerta. Concilie antes de repetir.");}
 }
+export async function recordVideoProduction(_previous:Result|null,form:FormData):Promise<Result>{
+ const s=await directionSession();if(!s?.supabase||process.env.VI_DISTRIBUTION_IMPORT_ENABLED!=="1"||form.get("qaVerified")!=="yes")return fail();
+ try{
+ const {error}=await s.supabase.rpc("vi_video_record_production",{p_edition:val(form,"edition"),p_expected_version:val(form,"expectedVersion"),p_expected_state:val(form,"expectedState"),p_expected_sha:val(form,"expectedSha")||null,p_version:val(form,"version"),p_sha:val(form,"sha"),p_operation:val(form,"operation")});
+ if(error)return fail("Atualização recusada ou incerta. Concilie antes de repetir.");
+ revalidatePath("/admin/distribuicao");return {ok:true,message:"Versão atualizada sem atribuir confirmação anterior ao novo arquivo."};
+ }catch{return fail("Resposta incerta. Concilie antes de repetir.");}
+}

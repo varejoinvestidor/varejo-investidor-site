@@ -1,6 +1,15 @@
 -- REVIEW ONLY. Passive inventory/checklist. Apply after distribution + editorial access review migrations.
 -- No media binaries, publishing commands, queue, cron, or fabricated slots/accounts.
 begin;
+-- Instagram exposes both canonical /reel/id and username-prefixed reel permalinks.
+-- Keep #161 validator unchanged; only broaden this checklist's explicitly whitelisted path.
+create function public.vi_video_permalink_ok(p_network text,p_url text) returns boolean
+language sql immutable set search_path='' as $$
+select public.vi_distribution_permalink_ok(p_network,p_url) or (
+ p_network='instagram' and length(p_url)<=300 and
+ p_url ~ '^https://(www\.)?instagram\.com/@?[A-Za-z0-9_][A-Za-z0-9_.]{0,29}/(p|reel|reels)/[A-Za-z0-9_-]+/?$')
+$$;
+revoke all on function public.vi_video_permalink_ok(text,text) from public,anon,authenticated,service_role;
 create table public.vi_video_inventory(
  edition_key text primary key check(edition_key ~ '^[a-z0-9][a-z0-9_.:-]{0,119}$'),
  topic_key text not null check(topic_key ~ '^[a-z0-9][a-z0-9_.:-]{0,119}$'),
@@ -10,7 +19,8 @@ create table public.vi_video_inventory(
  production_state text not null check(production_state in ('ready','review','held')),
  media_sha256 text check(media_sha256 ~ '^[a-f0-9]{64}$'),
  created_at timestamptz not null default now(),
- unique(topic_key,recorded_on,locale,version)
+ unique(topic_key,recorded_on,locale),
+ check(production_state<>'ready' or media_sha256 is not null)
 );
 create table public.vi_video_destinations(
  edition_key text not null references public.vi_video_inventory(edition_key),
@@ -26,7 +36,7 @@ create table public.vi_video_destinations(
  primary key(edition_key,network),
  check(evidence_state not in ('confirmed','receipt_recorded') or (version_match='exact' and account_key is not null and observed_at is not null and (receipt_id is not null or permalink is not null))),
  check(evidence_state<>'scheduled' or (slot_at is not null and account_key is not null)),
- check(public.vi_distribution_permalink_ok(network,permalink))
+ check(public.vi_video_permalink_ok(network,permalink))
 );
 create index vi_video_dest_scope on public.vi_video_destinations(network,account_key,edition_key);
 alter table public.vi_video_inventory enable row level security;
@@ -103,9 +113,10 @@ begin
  if p_page is null or p_page not between 1 and 10000 then raise exception 'invalid_page' using errcode='22023';end if;
  if not admin and not exists(select 1 from public.vi_editorial_scopes s where s.user_id=auth.uid() and s.operation='receipt' and public.vi_editorial_allowed(s.operation,s.network,s.account_key,s.locale))
  then raise exception 'insufficient_privilege' using errcode='42501';end if;
- return jsonb_build_object('items',coalesce((select jsonb_agg(to_jsonb(q)) from (
+ return jsonb_build_object('summary',(select jsonb_build_object('total',count(*),'ready',count(*) filter(where production_state='ready'),'review',count(*) filter(where production_state='review'),'held',count(*) filter(where production_state='held')) from public.vi_video_inventory i where admin or (i.production_state='ready' and exists(select 1 from public.vi_video_destinations d where d.edition_key=i.edition_key and d.account_key is not null and public.vi_editorial_allowed('receipt',d.network,d.account_key,i.locale)))),
+ 'items',coalesce((select jsonb_agg(to_jsonb(q)) from (
   select i.edition_key,i.topic_key,i.recorded_on,i.locale,i.version,i.production_state,i.media_sha256,
-  d.network,d.account_key,d.slot_at,d.evidence_state,d.version_match,d.receipt_id,d.permalink,d.observed_at,d.updated_at
+  d.network,d.account_key,d.slot_at,d.evidence_state,d.version_match,d.receipt_id,d.permalink,d.observed_at,d.updated_at,i.created_at as inventory_created_at
   from public.vi_video_inventory i join public.vi_video_destinations d using(edition_key)
   where admin or (i.production_state='ready' and d.account_key is not null and public.vi_editorial_allowed('receipt',d.network,d.account_key,i.locale))
   order by i.recorded_on desc,i.topic_key,i.locale,i.version,d.network limit 100 offset (p_page-1)*100) q),'[]'::jsonb));
@@ -119,7 +130,7 @@ returns jsonb language plpgsql security definer set search_path='' as $$
 declare v public.vi_video_destinations%rowtype; i public.vi_video_inventory%rowtype; old public.vi_editorial_audit%rowtype; request jsonb;
 begin
  if p_operation is null or p_expected is null or (p_receipt is null and p_permalink is null) or
- (p_receipt is not null and p_receipt!~'^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$') or not public.vi_distribution_permalink_ok(p_network,p_permalink)
+ (p_receipt is not null and p_receipt!~'^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$') or not public.vi_video_permalink_ok(p_network,p_permalink)
  then raise exception 'invalid_receipt' using errcode='22023';end if;
  perform pg_advisory_xact_lock(hashtextextended(auth.uid()::text,15));
  select * into i from public.vi_video_inventory where edition_key=p_edition;
@@ -194,4 +205,44 @@ begin
 end $$;
 revoke all on function public.vi_video_assign_account(text,text,timestamptz,text,uuid) from public,anon,authenticated,service_role;
 grant execute on function public.vi_video_assign_account(text,text,timestamptz,text,uuid) to authenticated;
+-- Direction-only lifecycle. Ready versions require exact SHA and immutable edition identity.
+-- New files never inherit confirmation of prior files. History retained in immutable actor audit.
+create function public.vi_video_record_production(p_edition text,p_expected_version text,p_expected_state text,p_expected_sha text,p_version text,p_sha text,p_operation uuid)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare i public.vi_video_inventory%rowtype; old public.vi_editorial_audit%rowtype; req jsonb; previous jsonb; changed boolean;
+begin
+ if not coalesce(public.is_publisher_admin(),false) or not coalesce((select import_enabled from public.vi_distribution_gate where singleton),false) then raise exception 'insufficient_privilege' using errcode='42501';end if;
+ if p_operation is null or p_expected_version is null or p_expected_state not in ('ready','review','held') or p_version is null or p_version!~'^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$' or p_sha is null or p_sha!~'^[a-f0-9]{64}$' then raise exception 'invalid_production' using errcode='22023';end if;
+ perform pg_advisory_xact_lock(hashtextextended(p_edition,44));
+ select * into i from public.vi_video_inventory where edition_key=p_edition for update;
+ if not found then raise exception 'unknown_edition' using errcode='22023';end if;
+ req:=jsonb_build_object('edition',p_edition,'expected_version',p_expected_version,'expected_state',p_expected_state,'expected_sha',p_expected_sha,'version',p_version,'sha',p_sha);
+ select * into old from public.vi_editorial_audit where actor_id=auth.uid() and operation_key=p_operation;
+ if found then
+ if old.action<>'video_production' or old.evidence->'request'<>req then raise exception 'replay_conflict' using errcode='23505';end if;
+ return jsonb_build_object('ok',true,'repeated',true);end if;
+ if i.version<>p_expected_version or i.production_state<>p_expected_state or i.media_sha256 is distinct from p_expected_sha
+ or (i.production_state='ready' and (i.version=p_version or i.media_sha256=p_sha))
+ then raise exception 'requires_reconciliation' using errcode='22023';end if;
+ changed:=i.version<>p_version or i.media_sha256 is distinct from p_sha;
+ perform 1 from public.vi_video_destinations where edition_key=p_edition order by network for update;
+ select jsonb_build_object('version',i.version,'state',i.production_state,'sha',i.media_sha256,
+ 'destinations',coalesce(jsonb_agg(jsonb_build_object('network',d.network,'account_key',d.account_key,'status',d.evidence_state,'receipt_id',d.receipt_id,'permalink',d.permalink,'observed_at',d.observed_at,'version_match',d.version_match)),'[]'::jsonb))
+ into previous from public.vi_video_destinations d where d.edition_key=p_edition;
+ if changed then
+ -- Lock rows before the update; the receipt writer locks identical rows. CAS catches old screens.
+ update public.vi_video_destinations set version_match='historical_unverified',
+ evidence_state=case when evidence_state in ('uncertain','failed') then evidence_state else 'reported' end,
+ updated_at=clock_timestamp()
+ where edition_key=p_edition and (evidence_state in ('draft','scheduled','reported','receipt_recorded','confirmed','uncertain','failed') or receipt_id is not null or permalink is not null);
+ update public.vi_video_destinations set version_match='nd',updated_at=clock_timestamp()
+ where edition_key=p_edition and evidence_state in ('nd','pending','not_planned') and version_match<>'historical_unverified';
+ end if;
+ update public.vi_video_inventory set version=p_version,production_state='ready',media_sha256=p_sha where edition_key=p_edition;
+ insert into public.vi_editorial_audit(actor_id,action,target_key,operation_key,evidence)
+ values(auth.uid(),'video_production',p_edition,p_operation,jsonb_build_object('request',req,'previous',previous));
+ return jsonb_build_object('ok',true,'repeated',false);
+end $$;
+revoke all on function public.vi_video_record_production(text,text,text,text,text,text,uuid) from public,anon,authenticated,service_role;
+grant execute on function public.vi_video_record_production(text,text,text,text,text,text,uuid) to authenticated;
 commit;

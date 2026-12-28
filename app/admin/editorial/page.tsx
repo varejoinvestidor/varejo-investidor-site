@@ -30,7 +30,7 @@ export default async function EditorialPage({searchParams}:{searchParams?:{page?
  <p>Estado: {p.conflict_codes.length?"Conflito, conciliar":p.status}</p>{p.receipt_id?<p>Recibo: {p.receipt_id}</p>:null}{p.permalink?<p>Link: {p.permalink}</p>:null}
  {!p.conflict_codes.length&&["ready","reserved","scheduled","accepted"].includes(p.status)?<ReceiptForm key={p.observed_at} identity={p.identity_key} expected={p.observed_at}/>:null}
  </article>)}</section>
- <VideoChecklist items={checklist.error?null:checklist.data?.items??null} admin={false}/>
+ <VideoChecklist items={checklist.error?null:checklist.data?.items??null} admin={false} summary={checklist.data?.summary}/>
  <nav className="flex gap-4">{page>1?<Link href={`?page=${page-1}`}>Anterior</Link>:null}<span>Página {page}</span><Link href={`?page=${page+1}`}>Próxima</Link></nav>
  </main>;
 }

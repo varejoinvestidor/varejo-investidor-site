@@ -1,7 +1,7 @@
 "use client";
 import {useFormState,useFormStatus} from "react-dom";
 import {useState} from "react";
-import {recordEditorialReceipt,saveEditorialArticle,configureEditorialAgent,inviteEditorialIdentity,importVideoChecklist,recordVideoChecklistReceipt,confirmVideoChecklistReceipt,assignVideoChecklistAccount} from "./actions";
+import {recordEditorialReceipt,saveEditorialArticle,configureEditorialAgent,inviteEditorialIdentity,importVideoChecklist,recordVideoChecklistReceipt,confirmVideoChecklistReceipt,assignVideoChecklistAccount,recordVideoProduction} from "./actions";
 
 const css="w-full rounded border border-line/20 bg-ink px-3 py-2 text-sm text-paper";
 function Submit({label}:{label:string}){const {pending}=useFormStatus();return <button type="submit" disabled={pending} className="rounded bg-gold px-4 py-2 text-sm font-bold text-ink disabled:opacity-50">{pending?"Salvando…":label}</button>}
@@ -60,4 +60,8 @@ export function VideoChecklistConfirm({edition,network,expected}:{edition:string
 export function VideoChecklistAssign({edition,network,expected}:{edition:string;network:string;expected:string}){
  const [state,action]=useFormState(assignVideoChecklistAccount,null);
  return <form action={action} className="grid gap-2"><Op/><input type="hidden" name="edition" value={edition}/><input type="hidden" name="network" value={network}/><input type="hidden" name="expected" value={expected}/><label>Conta oficial verificada<input name="account" required className={css}/></label><label><input type="checkbox" name="nativeVerified" value="yes" required/> Conferi a identidade oficial desta conta. Sem envio ou concessão de acesso.</label><Submit label="Atribuir conta desconhecida"/><Result state={state}/></form>
+}
+export function VideoProductionForm({edition,version,state,sha}:{edition:string;version:string;state:string;sha:string|null}){
+ const [result,action]=useFormState(recordVideoProduction,null);
+ return <details><summary>Registrar versão pronta (somente após QA)</summary><form action={action} className="grid gap-2"><Op/><input type="hidden" name="edition" value={edition}/><input type="hidden" name="expectedVersion" value={version}/><input type="hidden" name="expectedState" value={state}/><input type="hidden" name="expectedSha" value={sha??""}/><label>Versão<input name="version" required defaultValue={version} className={css}/></label><label>SHA-256 real do MP4<input name="sha" required minLength={64} maxLength={64} pattern="[0-9a-f]{64}" className={css}/></label><label><input type="checkbox" name="qaVerified" value="yes" required/> QA e arquivo final conferidos; não reenviar publicação histórica.</label><Submit label="Registrar versão pronta"/><Result state={result}/></form></details>
 }

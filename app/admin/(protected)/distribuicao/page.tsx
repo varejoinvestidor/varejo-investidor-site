@@ -27,7 +27,7 @@ export default async function AdminDistributionPage({searchParams}:{searchParams
   return <div className="mx-auto w-full min-w-0 max-w-[100rem] space-y-6">
     <DistributionPanel data={distribution} articleCounts={articleCounts} inventory={inventory} range={range} query={searchParams??{}}/>
     <DistributionImport enabled={distribution.importEnabled}/>
-    <VideoChecklist items={checklist?.error?null:checklist?.data?.items??null} admin importEnabled={distribution.importEnabled}/>
+    <VideoChecklist items={checklist?.error?null:checklist?.data?.items??null} admin summary={checklist?.data?.summary} importEnabled={distribution.importEnabled}/>
     <nav className="flex gap-4">{checklistPage>1?<a href={`?videoPage=${checklistPage-1}`}>Anterior checklist</a>:null}<a href={`?videoPage=${checklistPage+1}`}>Próxima checklist</a></nav>
   </div>;
 }
