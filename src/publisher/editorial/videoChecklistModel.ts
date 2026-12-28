@@ -34,11 +34,14 @@ export async function loadCompleteVideoChecklist(fetchPage:(page:number)=>Promis
  // One edition has at most nine destinations. At most 5000 scoped destination rows per render.
  const expectedPages=Math.max(1,Math.ceil(summary.total*NETWORK_LABELS.length/100));
  const max=Math.min(pageLimit,expectedPages);let partial=expectedPages>pageLimit;
- for(let page=2;page<=max&&items.length===(page-1)*100;page++){
-  const next=await fetchPage(page);
-  if(!next||!Array.isArray(next.items)||!next.summary||next.summary.total!==summary.total||next.summary.ready!==summary.ready||next.summary.review!==summary.review||next.summary.held!==summary.held){partial=true;break;}
-  items.push(...next.items);
-  if(next.items.length<100)break;
+ for(let page=2;page<=max&&items.length===(page-1)*100;page+=5){
+  const batch=await Promise.all(Array.from({length:Math.min(5,max-page+1)},(_,i)=>fetchPage(page+i).catch(()=>null)));
+  for(const next of batch){
+   if(!next||!Array.isArray(next.items)||!next.summary||next.summary.total!==summary.total||next.summary.ready!==summary.ready||next.summary.review!==summary.review||next.summary.held!==summary.held){partial=true;break;}
+   items.push(...next.items);
+   if(next.items.length<100)break;
+  }
+  if(partial)break;
  }
  const seen=new Set<string>();const unique=items.filter(i=>{const k=i.edition_key+":"+i.network;if(seen.has(k)){partial=true;return false;}seen.add(k);return true;});
  if(groupVideoEditions(unique).length!==summary.total)partial=true;
