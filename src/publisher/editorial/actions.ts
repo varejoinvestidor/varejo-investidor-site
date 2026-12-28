@@ -6,6 +6,7 @@ import {createPublisherServiceClient} from "../supabase/service";
 import {requireAdminPassword} from "../admin/adminAuth";
 import {ADMIN_PREVIEW_COOKIE,effectiveAdminFunction} from "../admin/access";
 import {canManageEditorial,parseEditorialScopes,EDITORIAL_PATH,EDITORIAL_ACCESS_PATH} from "./policy";
+import {parseVideoHoldRequest} from "./videoChecklistModel";
 
 type Result={ok:boolean;message:string;id?:string};
 const fail=(message="Acesso ou operação não autorizada."):Result=>({ok:false,message});
@@ -102,4 +103,17 @@ export async function recordVideoProduction(_previous:Result|null,form:FormData)
  if(error)return fail("Atualização recusada ou incerta. Concilie antes de repetir.");
  revalidatePath("/admin/distribuicao");return {ok:true,message:"Versão pronta registrada. Contas, recibos e estados de publicação permanecem intactos."};
  }catch{return fail("Resposta incerta. Concilie antes de repetir.");}
+}
+
+export async function recordVideoHold(_previous:Result|null,form:FormData):Promise<Result>{
+ const s=await directionSession();if(!s?.supabase)return fail();
+ const request=parseVideoHoldRequest(form);if(!request)return fail("Solicitação incompleta ou inválida.");
+ const release=request.p_action==="video_release_hold";
+ if(release&&process.env.VI_DISTRIBUTION_IMPORT_ENABLED!=="1")return fail("Liberação indisponível enquanto a autorização de distribuição estiver desativada.");
+ try{
+  const {data,error}=await s.supabase.rpc("vi_video_set_hold",request);
+  if(error||!data?.ok)return fail("Operação recusada ou resposta incerta. Atualize a Central e confira a versão, o bloqueio e a evidência antes de repetir.");
+  revalidatePath(EDITORIAL_PATH);revalidatePath("/admin/distribuicao");
+  return {ok:true,message:data.repeated?"Operação já registrada. Confira o estado atualizado da edição.":release?"Liberação registrada após revisão. Nenhuma publicação foi enviada.":"Suspensão registrada. Comprovantes e publicações anteriores continuam preservados."};
+ }catch{return fail("Resposta incerta. Confira o estado atualizado antes de repetir.");}
 }
