@@ -16,6 +16,7 @@ export default async function AdminEliteReportPage({searchParams}:{searchParams?
         monthly={data.monthly}
         operationPage={data.page}
         loadError={data.error}
+        coverage={data.coverage}
       />
     </div>
   );
