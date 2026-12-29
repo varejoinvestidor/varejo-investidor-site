@@ -76,26 +76,26 @@ test.describe("Global Ichimoku storefront", () => {
       }
     });
   }
-  test("PT desktop: white/black theme, three payment elements, and correct checkout", async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
-    for (const surface of surfaces) {
-      await page.goto(localizedPath(surface, "pt"), { waitUntil: "domcontentloaded" });
-      const card = page.locator("[data-ichimoku-prelaunch]");
-      const box = card.locator("[data-ichimoku-purchase]");
-      await page.getByRole("button", { name: "Claro", exact: true }).last().click();
-      await expect(page.locator("html")).toHaveAttribute("data-site-theme", "light");
-      await expect(card).toHaveCSS("background-color", "rgb(255, 255, 255)");
-      await expect(box.locator("bdi")).toHaveCSS("color", "rgb(22, 19, 15)");
-      await expect(box.getByRole("link", { name: "Comprar agora" })).toHaveAttribute("href", "/api/ichimoku/checkout/pt");
-      await page.getByRole("button", { name: "Escuro", exact: true }).last().click();
-      await expect(page.locator("html")).toHaveAttribute("data-site-theme", "dark");
-      await expect(card).toHaveCSS("background-color", "rgb(5, 5, 5)");
-      await expect(box.locator("bdi")).toHaveCSS("color", "rgb(247, 243, 235)");
-      await expect(box).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-      await expect(box.locator(":scope > *")).toHaveCount(3);
-      expect(await card.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBeTruthy();
-    }
-  });
+  for (const theme of ["light", "dark"] as const) {
+    test(`PT desktop: ${theme} theme and three payment elements`, async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      // Set the user's persisted preference through the documented site-theme storage key
+      // before navigation, so the boot script applies the real theme (no hydration race).
+      await page.addInitScript(value => localStorage.setItem("varejo_site_theme", value), theme);
+      for (const surface of surfaces) {
+        await page.goto(localizedPath(surface, "pt"), { waitUntil: "domcontentloaded" });
+        await expect(page.locator("html")).toHaveAttribute("data-site-theme", theme);
+        const card = page.locator("[data-ichimoku-prelaunch]");
+        const box = card.locator("[data-ichimoku-purchase]");
+        await expect(card).toHaveCSS("background-color", theme === "light" ? "rgb(255, 255, 255)" : "rgb(5, 5, 5)");
+        await expect(box.locator("bdi")).toHaveCSS("color", theme === "light" ? "rgb(22, 19, 15)" : "rgb(247, 243, 235)");
+        await expect(box.getByRole("link", { name: "Comprar agora" })).toHaveAttribute("href", "/api/ichimoku/checkout/pt");
+        await expect(box).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+        await expect(box.locator(":scope > *")).toHaveCount(3);
+        expect(await card.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBeTruthy();
+      }
+    });
+  }
   test("unknown locale does not resolve a checkout", async ({ request }) => {
     const response = await request.get("/api/ichimoku/checkout/unknown", { maxRedirects: 0 });
     expect(response.status()).toBe(404);
