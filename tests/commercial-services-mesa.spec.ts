@@ -37,7 +37,7 @@ for (const locale of ["en","ar","hi"]) {
     await page.setViewportSize({width:390,height:844});
     const r=await page.goto(`/${locale}/mesa-proprietaria`,{waitUntil:"domcontentloaded"});
     expect(r?.ok()).toBeTruthy();
-    await expect(page.locator("main")).toHaveAttribute("lang",locale);
+    await expect(page.locator("main[lang]")).toHaveAttribute("lang",locale);
     await expect(page.locator("#vivendo-de-mesa-proprietaria")).toHaveCount(0);
   });
 }
