@@ -23,6 +23,32 @@ import { fadeUp } from "./SiteSections";
 
 const trackOrder: FormationTrackId[] = ["formiga", "lobo", "harpia"];
 
+// Checkouts brasileiros da Formação, conferidos na Lastlink em 29/12/2026.
+// Não habilitar antes da gravação, liberação das turmas e autorização de lançamento.
+// As ofertas Lastlink também permanecem inativas.
+const FORMATION_PT_CHECKOUT_ENABLED: boolean = false;
+const FORMATION_PT_CHECKOUT_URLS: Record<string, string> = {
+  f1: "https://lastlink.com/p/C71AACDDF/checkout-payment/",
+  f2: "https://lastlink.com/p/CA5397CC5/checkout-payment/",
+  f3: "https://lastlink.com/p/C055CC8CD/checkout-payment/",
+  f4: "https://lastlink.com/p/C33AF6F4C/checkout-payment/",
+  f5: "https://lastlink.com/p/C5F564859/checkout-payment/",
+  l1: "https://lastlink.com/p/C410B3842/checkout-payment/",
+  l2: "https://lastlink.com/p/CB84C724D/checkout-payment/",
+  l3: "https://lastlink.com/p/CBA279F80/checkout-payment/",
+  l4: "https://lastlink.com/p/CCC2707E7/checkout-payment/",
+  l5: "https://lastlink.com/p/CE9F2B4FC/checkout-payment/",
+  h1: "https://lastlink.com/p/CBE7C599E/checkout-payment/",
+  h2: "https://lastlink.com/p/C549A776C/checkout-payment/",
+  h3: "https://lastlink.com/p/CA9D64704/checkout-payment/",
+  h4: "https://lastlink.com/p/C38617099/checkout-payment/",
+  h5: "https://lastlink.com/p/C85041522/checkout-payment/",
+  formiga: "https://lastlink.com/p/C23B76884/checkout-payment/",
+  lobo: "https://lastlink.com/p/C62156AE7/checkout-payment/",
+  harpia: "https://lastlink.com/p/CF27BA3E5/checkout-payment/",
+  complete: "https://lastlink.com/p/C5F9B86E9/checkout-payment/",
+};
+
 type FormationPricingSectionProps = {
   locale?: Locale;
   trackFilter?: FormationTrackId;
@@ -100,26 +126,37 @@ export function FormationPricingSection({
   const reduceMotion = useReducedMotion();
   const copy = getFormationPricingUi(locale);
   const international = locale !== "pt";
+  const isPortugueseFormationPage = locale === "pt" && !trackFilter;
+  const checkoutFor = (offerId: string, existingUrl: string | null): string | null => {
+    if (!isPortugueseFormationPage) return existingUrl;
+    return FORMATION_PT_CHECKOUT_ENABLED ? (FORMATION_PT_CHECKOUT_URLS[offerId] ?? null) : null;
+  };
   const formatPrice = (cents: number) => formatFormationPrice(cents, locale);
-  const complete = international ? {
-    ...FORMATION_COMPLETE_OFFER,
-    name: copy.eyebrow,
-    detail: copy.completeDetail,
-    referencePriceCents: FORMATION_LEVEL_PRODUCTS.reduce((sum, product) => sum + product.priceUsdCents, 0),
-    promoPriceCents: FORMATION_COMPLETE_OFFER.promoPriceUsdCents,
-  } : FORMATION_COMPLETE_OFFER;
-  const packages = FORMATION_CHARACTER_PACKAGES.map(pack => international ? {
-    ...pack,
-    name: getEducationTrack(locale, pack.id).name.split(" - ")[0],
-    priceCents: pack.priceUsdCents,
-    individualTotalCents: productsByTrack(pack.id).reduce((sum, product) => sum + product.priceUsdCents, 0),
-  } : pack);
+  const complete = {
+    ...(international ? {
+      ...FORMATION_COMPLETE_OFFER,
+      name: copy.eyebrow,
+      detail: copy.completeDetail,
+      referencePriceCents: FORMATION_LEVEL_PRODUCTS.reduce((sum, product) => sum + product.priceUsdCents, 0),
+      promoPriceCents: FORMATION_COMPLETE_OFFER.promoPriceUsdCents,
+    } : FORMATION_COMPLETE_OFFER),
+    checkoutUrl: checkoutFor("complete", FORMATION_COMPLETE_OFFER.checkoutUrl),
+  };
+  const packages = FORMATION_CHARACTER_PACKAGES.map(pack => ({
+    ...(international ? {
+      ...pack,
+      name: getEducationTrack(locale, pack.id).name.split(" - ")[0],
+      priceCents: pack.priceUsdCents,
+      individualTotalCents: productsByTrack(pack.id).reduce((sum, product) => sum + product.priceUsdCents, 0),
+    } : pack),
+    checkoutUrl: checkoutFor(pack.id, pack.checkoutUrl),
+  }));
   const visibleTracks = trackFilter ? [trackFilter] : showAllTracks ? trackOrder : trackOrder;
   const visiblePackages = trackFilter
     ? packages.filter((pack) => pack.id === trackFilter)
     : packages;
   const support = (translations[locale] ?? translations.en).support;
-  const hasUnavailableCheckout = FORMATION_LEVEL_PRODUCTS.some((product) => visibleTracks.includes(product.track) && !product.checkoutUrl) || visiblePackages.some((pack) => !pack.checkoutUrl) || (showCompleteOffer && !complete.checkoutUrl);
+  const hasUnavailableCheckout = FORMATION_LEVEL_PRODUCTS.some((product) => visibleTracks.includes(product.track) && !checkoutFor(product.id, product.checkoutUrl)) || visiblePackages.some((pack) => !pack.checkoutUrl) || (showCompleteOffer && !complete.checkoutUrl);
   const completeSavings = formationSavingsCents(complete.referencePriceCents, complete.promoPriceCents);
   const completeDiscount = formationDiscountPercent(complete.referencePriceCents, complete.promoPriceCents);
 
@@ -131,6 +168,11 @@ export function FormationPricingSection({
           <p className="text-xs font-black uppercase tracking-[0.3em] text-gold">{copy.eyebrow}</p>
           <h2 className="mt-4 font-serif text-4xl tracking-[-0.05em] text-gold md:text-6xl">{copy.title}</h2>
           <p className="mx-auto mt-4 max-w-3xl text-base leading-8 text-paper/[0.72] md:text-lg">{copy.intro}</p>
+          {isPortugueseFormationPage ? (
+            <p className="mx-auto mt-3 max-w-3xl text-sm leading-7 text-paper/[0.72]">
+              Pagamento único. Acesso por 730 dias após a confirmação do pagamento, sem renovação automática. Para continuar após esse prazo, será necessária uma nova compra.
+            </p>
+          ) : null}
           {hasUnavailableCheckout ? (
             <a href={support.link} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-11 items-center justify-center border border-gold/40 px-5 py-3 text-sm font-semibold text-gold transition hover:border-gold">
               {support.button}
@@ -144,7 +186,10 @@ export function FormationPricingSection({
           <div className={`mt-8 grid gap-6 ${visibleTracks.length > 1 ? "xl:grid-cols-3" : "max-w-xl mx-auto"}`}>
             {visibleTracks.map((trackId) => {
               const ui = { ...FORMATION_TRACK_UI[trackId], ...(international ? { title: getEducationTrack(locale, trackId).name.split(" - ")[0] } : {}) };
-              const products = productsByTrack(trackId).map(product => international ? { ...product, label: ui.title + " " + product.level, priceCents: product.priceUsdCents } : product);
+              const products = productsByTrack(trackId).map(product => ({
+                ...(international ? { ...product, label: ui.title + " " + product.level, priceCents: product.priceUsdCents } : product),
+                checkoutUrl: checkoutFor(product.id, product.checkoutUrl),
+              }));
 
               return (
                 <motion.article
