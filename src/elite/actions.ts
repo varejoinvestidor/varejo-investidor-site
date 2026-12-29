@@ -75,8 +75,8 @@ function buildOperationRow(input: EliteOperationInput) {
   };
 }
 
-async function afterOperationMutation(supabase: SupabaseClient, reportMonth: string) {
-  await syncEliteMonthlyForReportMonth(supabase, reportMonth);
+async function afterOperationMutation(supabase: SupabaseClient, reportMonth: string, syncMonthly = true) {
+  if (syncMonthly) await syncEliteMonthlyForReportMonth(supabase, reportMonth);
   revalidateTag(ELITE_PUBLIC_CACHE_TAG);
   revalidatePath("/api/elite/history");
   revalidatePath("/relatorio-elite");
@@ -100,12 +100,23 @@ export async function upsertEliteOperation(input: EliteOperationInput) {
 
   const row = buildOperationRow(input);
   let previousReportMonth: string | undefined;
+  let previousWasPublic = false;
+  // Reject duplicate original signal numbers before manual historical registration.
+  if (row.signal_number != null) {
+    if (!Number.isSafeInteger(row.signal_number) || row.signal_number < 1) return { ok: false as const, error: "Número do sinal inválido." };
+    let query = ctx.supabase.from("elite_operations").select("id").eq("signal_number", row.signal_number);
+    if (input.id) query = query.neq("id", input.id);
+    const { data: duplicates, error: duplicateError } = await query.limit(1);
+    if (duplicateError) return { ok: false as const, error: eliteSaveErrorMessage(duplicateError.message) };
+    if (duplicates?.length) return { ok: false as const, error: "Este número de sinal já está cadastrado. Busque-o na lista para revisar o registro existente." };
+  }
 
   if (input.id) {
     const { data: previous, error: readError } = await ctx.supabase
-      .from("elite_operations").select("report_month").eq("id", input.id).maybeSingle();
+      .from("elite_operations").select("report_month,show_public").eq("id", input.id).maybeSingle();
     if (readError) return { ok: false as const, error: eliteSaveErrorMessage(readError.message) };
     previousReportMonth = previous?.report_month;
+    previousWasPublic = previous?.show_public === true;
     const { error } = await ctx.supabase.from("elite_operations").update(row).eq("id", input.id);
     if (error) {
       return {
@@ -123,7 +134,8 @@ export async function upsertEliteOperation(input: EliteOperationInput) {
     }
   }
 
-  const months = new Set([row.report_month, previousReportMonth].filter((value): value is string => Boolean(value)));
+  // Private-only archival edits must not rewrite a published monthly summary.
+  const months = new Set([row.show_public ? row.report_month : undefined, previousWasPublic ? previousReportMonth : undefined].filter((value): value is string => Boolean(value)));
   let syncError: string | undefined;
   for (const month of months) {
     const sync = await syncEliteMonthlyForReportMonth(ctx.supabase, month);
@@ -158,7 +170,7 @@ export async function quickSetEliteOperationPips(id: string, pips: number) {
 
   const { data: existing, error: fetchError } = await ctx.supabase
     .from("elite_operations")
-    .select("report_month, status")
+    .select("report_month, status, show_public")
     .eq("id", id)
     .maybeSingle();
 
@@ -178,7 +190,7 @@ export async function quickSetEliteOperationPips(id: string, pips: number) {
 
   if (error) return { ok: false as const, error: error.message };
 
-  await afterOperationMutation(ctx.supabase, existing.report_month);
+  await afterOperationMutation(ctx.supabase, existing.report_month, existing.show_public);
   return { ok: true as const };
 }
 
@@ -186,7 +198,7 @@ export async function deleteEliteOperation(id: string) {
   const ctx = await requireEditor();
   if ("error" in ctx) return { ok: false as const, error: ctx.error };
 
-  const { data: existing } = await ctx.supabase.from("elite_operations").select("report_month").eq("id", id).maybeSingle();
+  const { data: existing } = await ctx.supabase.from("elite_operations").select("report_month,show_public").eq("id", id).maybeSingle();
   const { error } = await ctx.supabase.from("elite_operations").delete().eq("id", id);
   if (error) return { ok: false as const, error: error.message };
 

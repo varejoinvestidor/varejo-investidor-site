@@ -3,10 +3,11 @@ import {getPublisherSession} from '../../publisher/supabase/server';
 import type { EliteMonthlyReportRow, EliteOperationRow } from '../types';
 import {selectOperationPage,type OperationIndex,type OperationPage} from './operationPaging';
 import {parseReportMonth} from '../reportMonth';
+import {getHistoryCoverage,type CoverageOperation} from './historyCoverage';
 
 const INDEX_PAGE_SIZE=1000;
 const PARALLEL_READS=4;
-const indexColumns='id,asset,status,signal_number,traded_on,report_month';
+const indexColumns='id,asset,status,signal_number,traded_on,report_month,show_public';
 const rowColumns='id,asset,direction,status,signal_tier,result_pips,result_label,report_month,traded_on,updated_label,sort_order,show_public,signal_number,entry_price,take_price,stop_price,close_outcome,created_at,updated_at';
 function emptyPage(search:string):OperationPage{return {search,page:1,pages:1,filteredTotal:0,totalOperations:0,from:0};}
 const monthlyColumns='id,year,month_index,month_label,signals,pips,result_label,status_label,assets';
@@ -36,15 +37,16 @@ async function readCompleteStaffRows<T extends {id:string}>(client:SupabaseClien
 }
 export async function fetchStaffEliteEditPage(search:string,page:number,month?:{year:number;monthIndex:number}){
  const {supabase}=await getPublisherSession();
- if(!supabase)return {operations:[] as EliteOperationRow[],monthly:[] as EliteMonthlyReportRow[],page:emptyPage(search),error:'Supabase não configurado.'};
+ if(!supabase)return {operations:[] as EliteOperationRow[],monthly:[] as EliteMonthlyReportRow[],page:emptyPage(search),coverage:null,error:'Supabase não configurado.'};
  const monthlyPromise=readCompleteStaffRows<EliteMonthlyReportRow>(supabase,'elite_monthly_reports',monthlyColumns);
  let monthly:EliteMonthlyReportRow[]=[];
  try{
-  const [index,monthlyResult]=await Promise.all([readCompleteStaffRows<OperationIndex>(supabase,'elite_operations',indexColumns),monthlyPromise]);
+  const [index,monthlyResult]=await Promise.all([readCompleteStaffRows<OperationIndex & CoverageOperation>(supabase,'elite_operations',indexColumns),monthlyPromise]);
+  const coverage=getHistoryCoverage(index,monthlyResult);
   monthly=monthlyResult.filter(r=>!month||(r.year===month.year&&r.month_index===month.monthIndex));
   const scopedIndex=month?index.filter(r=>{const date=parseReportMonth(r.report_month);return date?.year===month.year&&date.month_index===month.monthIndex;}):index;
   const selection=selectOperationPage(scopedIndex,search,page);
-  if(!selection.selected.length)return {operations:[] as EliteOperationRow[],monthly,page:selection.page,error:null};
+  if(!selection.selected.length)return {operations:[] as EliteOperationRow[],monthly,page:selection.page,coverage,error:null};
   // Exact search/sorting remains server-side, fetching price and result
   // fields only for IDs on the selected page, under staff-session RLS.
   const result=await supabase.from('elite_operations').select(rowColumns).in('id',selection.selected.map(r=>r.id));
@@ -52,10 +54,10 @@ export async function fetchStaffEliteEditPage(search:string,page:number,month?:{
   const map=new Map((result.data as EliteOperationRow[]).map(r=>[r.id,r]));
   const operations=selection.selected.map(r=>map.get(r.id));
   if(operations.some((r,i)=>!r||r.asset!==selection.selected[i].asset||r.status!==selection.selected[i].status||r.signal_number!==selection.selected[i].signal_number||r.traded_on!==selection.selected[i].traded_on||r.report_month!==selection.selected[i].report_month))throw new Error('Os sinais mudaram durante a consulta. Recarregue.');
-  return {operations:operations as EliteOperationRow[],monthly,page:selection.page,error:null};
+  return {operations:operations as EliteOperationRow[],monthly,page:selection.page,coverage,error:null};
  }catch(error){
   const raw=error instanceof Error?error.message:'Não foi possível consultar os sinais.';
-  return {operations:[] as EliteOperationRow[],monthly,page:emptyPage(search),error:raw};
+  return {operations:[] as EliteOperationRow[],monthly,page:emptyPage(search),coverage:null,error:raw};
  }
 }
 

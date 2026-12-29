@@ -13,6 +13,8 @@ import { parseWhatsAppSignal } from "../whatsappParse";
 import { EliteOperationsMobileList } from "./EliteOperationsMobileList";
 import { EliteSchemaAlert } from "./EliteSchemaAlert";
 import { EliteAdminSubnav } from "./EliteAdminSubnav";
+import { EliteHistoryCoverage } from "./EliteHistoryCoverage";
+import type { HistoryCoverage } from "./historyCoverage";
 import {
   defaultReportMonth,
   defaultTradedOnIso,
@@ -34,6 +36,7 @@ type Props = {
   operationPage: OperationPage;
   operationPageBase?: string;
   loadError?: string | null;
+  coverage?: HistoryCoverage | null;
 };
 
 function toNum(value: string | FormDataEntryValue | null): number | null {
@@ -101,13 +104,24 @@ function eliteSchemaMissing(error: string | null | undefined): boolean {
   return /elite_operations|elite_monthly|schema cache|PGRST205|could not find the table/i.test(error);
 }
 
-export function EliteReportAdmin({ operations, monthly, operationPage, operationPageBase="/admin/relatorio-elite", loadError }: Props) {
+export function EliteReportAdmin({ operations, monthly, operationPage, operationPageBase="/admin/relatorio-elite", loadError, coverage }: Props) {
   const [message, setMessage] = useState<string | null>(loadError ?? null);
   const schemaBlocked = eliteSchemaMissing(loadError) || eliteSchemaMissing(message);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [pasteText, setPasteText] = useState("");
   const formSectionRef = useRef<HTMLElement>(null);
   const [draft, setDraft] = useState<OperationDraft>(emptyOperationDraft());
+  const [historicalEntry, setHistoricalEntry] = useState(false);
+
+  function registerHistoricalMonth(month: string) {
+    if (editingId && !confirm('Sair da edição atual para cadastrar neste mês?')) return;
+    setEditingId(null);
+    setHistoricalEntry(true);
+    setDraft({...emptyOperationDraft(), reportMonth: month, tradedOn: "", showPublic: false});
+    setPasteText("");
+    setMessage(null);
+    formSectionRef.current?.scrollIntoView({behavior: "smooth", block: "start"});
+  }
 
   const visibleOps = operations;
 
@@ -127,12 +141,13 @@ export function EliteReportAdmin({ operations, monthly, operationPage, operation
       take: String(parsed.take),
       stop: String(parsed.stop),
       reportMonth: prev.reportMonth.trim() || defaultReportMonth(),
-      tradedOn: prev.tradedOn.trim() || defaultTradedOnIso(),
+      tradedOn: prev.tradedOn.trim() || (historicalEntry ? "" : defaultTradedOnIso()),
     }));
     formSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function startEdit(row: EliteOperationRow) {
+    setHistoricalEntry(false);
     setEditingId(row.id);
     setDraft(draftFromRow(row));
     setMessage(null);
@@ -147,6 +162,7 @@ export function EliteReportAdmin({ operations, monthly, operationPage, operation
   }
 
   function cancelEdit() {
+    setHistoricalEntry(false);
     setEditingId(null);
     setDraft(emptyOperationDraft());
     setPasteText("");
@@ -230,8 +246,9 @@ export function EliteReportAdmin({ operations, monthly, operationPage, operation
   return (
     <div className="admin-elite-report mx-auto max-w-6xl space-y-8 md:space-y-10">
       <EliteAdminSubnav />
+      {coverage ? <EliteHistoryCoverage coverage={coverage} onRegister={registerHistoricalMonth} /> : loadError ? <p className="rounded-lg border border-fall/30 p-4 text-sm text-fall">Controle histórico indisponível. Recarregue para consultar os meses; não é possível confirmar lacunas agora.</p> : null}
       <p className="text-sm text-paper/60">
-        Cadastre no mesmo formato do WhatsApp. Ao salvar, o consolidado do mês e{" "}
+        Cadastre no mesmo formato do WhatsApp. Ao publicar, o consolidado do mês e{" "}
         <a href="/relatorio-elite" className="text-gold hover:underline" target="_blank" rel="noreferrer">
           /relatorio-elite
         </a>{" "}
@@ -260,15 +277,16 @@ export function EliteReportAdmin({ operations, monthly, operationPage, operation
       <section ref={formSectionRef} className="space-y-4 rounded-xl border border-line/12 p-3 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-sm font-bold uppercase tracking-wider text-gold">
-            {editingId ? "Editar operação" : "Nova operação"}
+            {editingId ? "Editar operação" : historicalEntry ? "Cadastro histórico: " + draft.reportMonth : "Nova operação"}
           </h3>
-          {editingId ? (
+          {editingId || historicalEntry ? (
             <button type="button" onClick={cancelEdit} className="text-xs text-paper/50 hover:text-paper">
-              Cancelar edição
+              Cancelar
             </button>
           ) : null}
         </div>
 
+        {historicalEntry && <p className="rounded-lg border border-gold/25 bg-gold/5 p-3 text-sm text-paper/75">Informe o número original e a data, se conhecida. A publicação está desmarcada por padrão para preservar o relatório existente durante a conferência.</p>}
         <form id="elite-operation-form" onSubmit={(e) => void onSubmitOperation(e)} className="grid gap-4 sm:grid-cols-2">
           <fieldset className="sm:col-span-2 grid grid-cols-1 gap-3 rounded-lg border border-gold/15 p-4 sm:grid-cols-2 lg:grid-cols-4">
             <legend className="px-1 text-xs font-bold uppercase tracking-wider text-gold">Identificação</legend>
@@ -487,9 +505,9 @@ export function EliteReportAdmin({ operations, monthly, operationPage, operation
         </div>
         <form method="get" action={operationPageBase+"#sinais-salvos"} className="flex flex-col gap-2 sm:flex-row">
           <label className="w-full min-w-0">
-            <span className="sr-only">Buscar sinal por número ou ativo</span>
+            <span className="sr-only">Buscar sinal por número, ativo ou mês</span>
             <input type="search" name="q" maxLength={100} defaultValue={operationPage.search}
-              placeholder="Buscar por nº do sinal (ex: 4419) ou ativo (ex: AUD/JPY)" className={fieldClass}/>
+              placeholder="Buscar por nº, ativo ou mês (ex: Maio/2025)" className={fieldClass}/>
           </label>
           <button className="min-h-11 rounded border border-gold/35 px-4 text-sm font-semibold text-gold">Buscar</button>
           {operationPage.search&&<Link href={operationPageHref(1,"",operationPageBase)} className="flex min-h-11 items-center justify-center rounded border border-line/15 px-4 text-sm">Limpar</Link>}
