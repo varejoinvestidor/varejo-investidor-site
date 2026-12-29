@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { getChoice,setChoice,optedInVisit,synchronizeChoice } from "../src/analytics/analyticsPreference.ts";
 import { preferenceCopy,PREFERENCE_COPY } from "../src/analytics/analyticsPreferenceCopy.ts";
 import { ANALYTICS_NOTICE } from "../src/analytics/analyticsPrivacyNotice.ts";
@@ -160,3 +161,16 @@ test("real Next measurement handler rejects old/denied/foreign requests; calls o
   for(const [lang,slug] of [["ja","投資の基本"],["ar","الاستثمار"],["hi","निवेश"],["uk","інвестиції"],["zh","资产"]]){const path=`/${lang}/artigos/${encodeURIComponent(slug)}`;assert.equal(measurementPath(path),"/artigos");assert.equal(measurementLocale(path),lang);}
   for(const path of ["/ja/artigos/%2Fprivate","/ja/artigos/%252Fprivate","/ja/artigos/%2E%2E","/ja/artigos/%3Fsecret","/ja/artigos/%6cogin","/ja/%61rtigos/123","/ja/artigos/%E0%A4%A"])assert.equal(measurementPath(path),null,path);
  });
+
+
+test("measurement preferences remain voluntarily accessible without an overlay", () => {
+  const source = readFileSync(new URL("../src/analytics/AnalyticsPreferencePanel.tsx", import.meta.url), "utf8");
+  assert.match(source, /id="analytics-preferences"/);
+  assert.equal((source.match(/<aside\b/g) ?? []).length, 1);
+  assert.doesNotMatch(source, /className="[^"]*\b(fixed|sticky)\b/);
+  assert.doesNotMatch(source, /<details\s+open(?:=|\s|>)/);
+  assert.match(source, /save\("allow"\)/);
+  assert.match(source, /save\("deny"\)/);
+  assert.match(source, /<VideoPrivacyPreferences language=\{lang\}/);
+  assert.match(source, /if \(!publicPage\) return null/);
+});
