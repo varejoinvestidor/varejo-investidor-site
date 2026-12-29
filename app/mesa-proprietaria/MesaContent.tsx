@@ -66,6 +66,29 @@ export function MesaContent({ locale }: { locale: SupportedLocale }) {
               <Image src={art} alt="" fill sizes="(max-width: 760px) 100vw, 500px" priority />
             </div>
           </header>
+          {locale === "pt" && (
+            <section id="vivendo-de-mesa-proprietaria" className={styles.ebookBanner} aria-labelledby="mesa-ebook-title">
+              <div>
+                <span className={styles.eyebrow}>Varejo Investidor · Formação complementar</span>
+                <h2 id="mesa-ebook-title">Vivendo de Mesa Proprietária</h2>
+                <p>Antes de pagar por uma avaliação, entenda como funciona uma mesa proprietária, quais regras podem limitar suas operações e como estruturar sua gestão de risco. Um material educacional pensado para traders que desejam estudar esse mercado com mais critério e disciplina.</p>
+                <ul>
+                  <li>Ebook sobre mesas proprietárias e programas de avaliação.</li>
+                  <li>Planilha de gerenciamento de risco para organizar suas operações.</li>
+                  <li>Estudo de custos, limites de perda e regras de consistência.</li>
+                </ul>
+                <p className={styles.ebookNote}>Material educacional: não garante aprovação, acesso a capital financiado, saques ou resultados financeiros. Consulte as regras oficiais de cada programa.</p>
+              </div>
+              <div className={styles.ebookPurchase}>
+                <FinanceCardMark kind="research" />
+                <span className={styles.eyebrow}>Ebook + planilha</span>
+                <strong className={styles.ebookPrice}>R$ 79,90</strong>
+                <p>Pagamento único · Edição em português</p>
+                <button type="button" className={styles.ebookDisabled} disabled>Disponível em breve</button>
+                <p className={styles.ebookNote}>A nova oferta está em preparação. O pagamento será liberado após a validação.</p>
+              </div>
+            </section>
+          )}
           <nav className={styles.jump} aria-label={c.title}>
             {[
               [c.labels[1], "modelos"], [business.business, "negocio"], [c.labels[2], "etapas"], [c.labels[3], "risco"],
