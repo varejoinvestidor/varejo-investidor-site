@@ -68,9 +68,9 @@ const pt: readonly FaqGroup[] = [
     ],
   },
   {
-    title: "Domine o Ichimoku", href: "#domine-ichimoku", link: "Conhecer a nova edição",
+    title: "Domine o Ichimoku", href: "#domine-ichimoku", link: "Conhecer o ebook",
     items: [
-      ["O produto é só um e-book?", "A nova edição reúne ebook, aulas, estudos de caso e exercícios práticos. As vendas estão bloqueadas até a conclusão da nova edição e das gravações."],
+      ["O produto é só um e-book?", "O produto reúne ebook, aulas disponíveis, estudos de caso e exercícios práticos. Está liberado em português por R$ 79,90, em pagamento único, pela Lastlink."],
       ["O que o material ensina?", "O conteúdo explica os componentes do Ichimoku e como usá-los para ler tendência, suporte, resistência, momento e contexto de mercado. É material educacional, não um serviço de sinais."],
     ],
   },

@@ -7,10 +7,10 @@ export const ICHIMOKU_PRELAUNCH_COPY = {
     "Domine o Ichimoku",
     "Formação Lobo · Nível 4",
     "Aprenda a interpretar as cinco linhas, a nuvem Kumo, a tendência e os níveis de invalidação em Forex, ações, criptomoedas, índices e commodities.",
-    "Ebook, aulas, estudos de caso e exercícios de gestão de risco. A nova edição está em preparação.",
-    "Preço previsto",
-    "Compra em breve",
-    "Pagamento indisponível até a conclusão da nova edição e das gravações. O indicador gratuito não está à venda."
+    "Ebook, aulas disponíveis na área de membros, estudos de caso e exercícios de gestão de risco.",
+    "Pagamento único",
+    "Comprar agora",
+    "Disponível em português. A compra dá acesso ao material educacional na área de membros. O indicador gratuito continua gratuito."
   ],
   "en": [
     "Master Ichimoku",
@@ -221,12 +221,12 @@ export const ICHIMOKU_PRELAUNCH_COPY = {
   ]
 } as const satisfies Record<SupportedLocale, PrelaunchCopy>;
 
-// Payment is deliberately fail-closed. Enable an individual locale only after the
-// final recordings, localized delivery, class isolation and checkout are approved.
-const CHECKOUT_ENABLED: Readonly<Partial<Record<SupportedLocale, true>>> = {};
+// PT is released by the owner and the active Lastlink offer is verified. All other
+// locales remain fail-closed until their localized delivery and checkout are approved.
+const CHECKOUT_ENABLED: Readonly<Partial<Record<SupportedLocale, true>>> = { pt: true };
 export function isIchimokuCheckoutEnabled(locale: SupportedLocale): boolean {
   return CHECKOUT_ENABLED[locale] === true;
 }
 export function ichimokuPlannedPrice(locale: SupportedLocale): string {
-  return locale === "pt" ? "R$ 87,90" : "US$ 15";
+  return locale === "pt" ? "R$ 79,90" : "US$ 15";
 }
