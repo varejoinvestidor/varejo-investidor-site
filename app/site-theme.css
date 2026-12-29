@@ -1639,3 +1639,28 @@ html:where(:not(:has(.admin-shell)))[data-site-theme="light"] .signals-hero .ope
     background-image: none !important;
   }
 }
+
+/* Ichimoku storefront: match the existing light/dark palette, without a grey payment panel. */
+html[data-site-theme="light"] #domine-ichimoku[data-ichimoku-prelaunch] {
+  background: #fff !important;
+  color: #16130f !important;
+}
+html[data-site-theme="dark"] #domine-ichimoku[data-ichimoku-prelaunch] {
+  background: #050505 !important;
+  color: #f7f3eb !important;
+}
+html[data-site-theme] #domine-ichimoku[data-ichimoku-prelaunch] {
+  padding-block: clamp(1.5rem, 3vw, 2.5rem) !important;
+}
+html[data-site-theme] #domine-ichimoku [data-ichimoku-purchase] {
+  background: transparent !important;
+  color: inherit !important;
+}
+html[data-site-theme="light"] #domine-ichimoku [data-ichimoku-purchase] p,
+html[data-site-theme="light"] #domine-ichimoku [data-ichimoku-purchase] bdi {
+  color: #16130f !important;
+}
+html[data-site-theme="dark"] #domine-ichimoku [data-ichimoku-purchase] p,
+html[data-site-theme="dark"] #domine-ichimoku [data-ichimoku-purchase] bdi {
+  color: #f7f3eb !important;
+}
