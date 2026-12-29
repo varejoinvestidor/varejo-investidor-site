@@ -12,7 +12,7 @@ export function IchimokuPrelaunchCard({ locale }: { locale: string }) {
   return (
     <section id="domine-ichimoku" data-ichimoku-prelaunch data-checkout-enabled={checkoutEnabled ? "true" : "false"}
       lang={localeToHtmlLang(lang)} dir={isRtlLocale(lang) ? "rtl" : "ltr"} aria-labelledby="domine-ichimoku-title"
-      className="mx-auto my-10 w-[calc(100%-2rem)] max-w-[1180px] scroll-mt-28 overflow-hidden rounded-sm border border-neutral-500/40 bg-white px-5 py-7 text-white shadow-fine sm:px-7 md:py-9">
+      className="mx-auto my-10 w-[calc(100%-2rem)] max-w-[1180px] scroll-mt-28 overflow-hidden rounded-sm border border-neutral-500/40 px-5 py-7 text-white shadow-fine sm:px-7 md:py-9">
       <div className="grid min-w-0 gap-6 md:grid-cols-[minmax(150px,240px)_minmax(0,1fr)] md:items-center lg:grid-cols-[minmax(160px,220px)_minmax(0,1fr)_minmax(180px,240px)]">
         <div className="mx-auto w-full max-w-[220px]">
           {lang === "pt" ? (

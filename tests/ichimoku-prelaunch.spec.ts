@@ -39,6 +39,7 @@ test.describe("Global Ichimoku storefront", () => {
         const path = localizedPath(surface, locale);
         const response = await page.goto(path, { waitUntil: "domcontentloaded" });
         expect(response?.ok(), path).toBeTruthy();
+        await expect(page.locator("html")).toHaveAttribute("data-site-theme", "light");
         const card = page.locator("[data-ichimoku-prelaunch]");
         const box = card.locator("[data-ichimoku-purchase]");
         await expect(card).toHaveCount(1);
@@ -82,10 +83,12 @@ test.describe("Global Ichimoku storefront", () => {
       const card = page.locator("[data-ichimoku-prelaunch]");
       const box = card.locator("[data-ichimoku-purchase]");
       await page.getByRole("button", { name: "Claro", exact: true }).last().click();
+      await expect(page.locator("html")).toHaveAttribute("data-site-theme", "light");
       await expect(card).toHaveCSS("background-color", "rgb(255, 255, 255)");
       await expect(box.locator("bdi")).toHaveCSS("color", "rgb(22, 19, 15)");
       await expect(box.getByRole("link", { name: "Comprar agora" })).toHaveAttribute("href", "/api/ichimoku/checkout/pt");
       await page.getByRole("button", { name: "Escuro", exact: true }).last().click();
+      await expect(page.locator("html")).toHaveAttribute("data-site-theme", "dark");
       await expect(card).toHaveCSS("background-color", "rgb(5, 5, 5)");
       await expect(box.locator("bdi")).toHaveCSS("color", "rgb(247, 243, 235)");
       await expect(box).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
