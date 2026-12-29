@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { SUPPORTED_LOCALES, isRtlLocale, localeToHtmlLang } from "../src/i18n/locales";
+import { localizedPath } from "../src/i18n/routing";
 import { ICHIMOKU_PRELAUNCH_COPY, ichimokuPlannedPrice } from "../src/data/ichimokuPrelaunch";
 
 const surfaces = ["/educacao", "/servicos", "/ferramentas/ichimoku"] as const;
@@ -8,7 +9,7 @@ test.describe("Global Ichimoku preview", () => {
     test(`${locale}: localized cards, disabled payment and no direct checkout`, async ({ page, request }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       for (const surface of surfaces) {
-        const path = locale === "pt" ? surface : `/${locale}${surface}`;
+        const path = localizedPath(surface, locale);
         const response = await page.goto(path, { waitUntil: "domcontentloaded" });
         expect(response?.ok(), path).toBeTruthy();
         const card = page.locator("[data-ichimoku-prelaunch]");
