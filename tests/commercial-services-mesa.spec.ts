@@ -23,7 +23,8 @@ for (const width of [390, 1280]) {
     await expect(card.getByText("R$ 79,90",{exact:true})).toBeVisible();
     await page.goto("/servicos",{waitUntil:"domcontentloaded"});
     for (const [id,code,price] of newServices) {
-      const box=page.locator(`#${id}`);
+      const box=page.locator("article").filter({has:page.locator(`#${id}`)});
+      await expect(box).toHaveCount(1);
       await expect(box.getByText(price,{exact:true})).toBeVisible();
       await expect(box.locator(`a[href="https://lastlink.com/p/${code}"]`)).toHaveCount(1);
     }
