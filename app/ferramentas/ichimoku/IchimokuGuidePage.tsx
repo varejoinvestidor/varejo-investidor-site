@@ -1,6 +1,7 @@
 "use client";
 
 import { IchimokuExploded } from "../../../src/components/markets/IchimokuExploded";
+import { IchimokuPrelaunchCard } from "../../../src/components/IchimokuPrelaunchCard";
 import { EditorialCardIllustration, type CardIllustration } from "../../../src/components/EditorialCardIllustration";
 import { FinanceCardMark, type FinanceMark } from "../../../src/components/FinanceCardVisual";
 import { FaqEditorialHeading } from "../../../src/components/FaqEditorialArt";
@@ -225,6 +226,8 @@ export function IchimokuGuidePage() {
             ))}
           </div>
         </section>
+
+        <IchimokuPrelaunchCard locale={locale} />
 
         <section className="vi-tools-wrap vi-tools-section vi-tools-bottom" id="duvidas">
           <div>
