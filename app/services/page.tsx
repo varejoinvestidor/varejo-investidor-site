@@ -8,6 +8,7 @@ import { ELITE_LASTLINK_EN_URL } from "../../src/data/whatsappJourney";
 import { INSTITUTIONAL_CHARACTER_ART } from "../../src/data/institutionalCharacterArt";
 import { ElitePaymentCards } from "../../src/components/ElitePaymentCards";
 import { ServicesFaq } from "../../src/components/services/ServicesFaq";
+import { IchimokuPrelaunchCard } from "../../src/components/IchimokuPrelaunchCard";
 import { servicesLocaleCopy } from "../../src/components/services/servicesLocaleCopy";
 import { WebsiteLanguageChannelLinks } from "../../src/components/WebsiteLanguageChannelLinks";
 import { EditorialCardIllustration } from "../../src/components/EditorialCardIllustration";
@@ -28,7 +29,6 @@ import { ForexBrokerBannerWide } from "../../src/components/ForexBrokerBannerWid
 import { isLimitedWebsiteLocale, isRtlLocale, localeToHtmlLang, type Locale } from "../../src/i18n/locales";
 import { verifiedLocalizedPath } from "../../src/i18n/routing";
 
-const ICHIMOKU_PRODUCT_URL = "https://lastlink.com/p/C1EE3F8C4/checkout-payment";
 const FORMIGA_CHANNEL_FALLBACK = "https://whatsapp.com/channel/0029Va9J7SAAO7R8cN76Ib13";
 const SELECT_CONTACT_URL =
   "https://wa.me/5519983393147?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20Varejo%20Investidor%20Select.";
@@ -855,67 +855,7 @@ export default function ServicesPage() {
       </section>
 
 
-      {isPt ? (
-        <section id="domine-ichimoku" className="relative overflow-hidden border-y border-gold/[0.12] bg-ink px-5 py-14 text-paper md:px-8 md:py-20">
-          <div className="absolute inset-0 terminal-grid opacity-18" />
-          <div className="absolute right-12 top-10 h-64 w-64 bg-gold/[0.055] blur-3xl" />
-          <div className="relative mx-auto max-w-7xl">
-            <div className="max-w-4xl">
-              <p className="text-xs font-black uppercase tracking-[0.24em] text-gold">Produto educacional</p>
-              <h2 className="mt-4 font-serif text-4xl uppercase leading-[1.02] tracking-[-0.04em] text-paper md:text-6xl">
-                Domine o Ichimoku
-              </h2>
-              <p className="mt-5 max-w-3xl text-base leading-8 text-paper/[0.7] md:text-lg">
-                Ebook completo + aula gravada para aprender a interpretar o Ichimoku em diferentes mercados financeiros.
-              </p>
-            </div>
-
-            <motion.article
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              variants={fadeUp}
-              className="terminal-module relative mt-9 grid gap-6 overflow-hidden border border-gold/[0.32] bg-ink p-5 text-paper shadow-premium md:grid-cols-[180px_1fr_auto] md:items-center md:p-7"
-            >
-              <div className="absolute inset-0 terminal-grid opacity-20" aria-hidden="true" />
-              <div className="relative mx-auto w-full max-w-[180px] border border-gold/[0.24] bg-paper/[0.06] p-2">
-                <Image
-                  src="/products/ebook-ichimoku.png"
-                  alt="Capa do ebook Domine o Ichimoku"
-                  width={512}
-                  height={768}
-                  className="h-auto max-h-[260px] w-full object-contain"
-                  sizes="180px"
-                />
-              </div>
-
-              <div className="relative">
-                <p className="text-xs font-black uppercase tracking-[0.22em] text-gold">Ebook + aula gravada</p>
-                <h2 className="mt-3 font-serif text-4xl leading-[1.02] tracking-[-0.04em] text-paper md:text-5xl">
-                  Domine o Ichimoku
-                </h2>
-                <p className="mt-4 max-w-3xl text-base leading-8 text-paper/[0.7]">
-                  Aprenda os fundamentos do Ichimoku, seus principais componentes e como interpretar tendência, suporte, resistência, momentum e contexto de mercado com mais clareza.
-                </p>
-              </div>
-
-              <div className="relative min-w-[230px] border border-gold/[0.24] bg-paper/[0.04] p-5 text-center">
-                <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">Preço</p>
-                <p className="mt-3 font-mono text-3xl font-bold tracking-[-0.04em] text-paper">R$ 79,90</p>
-                <a
-                  href={ICHIMOKU_PRODUCT_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="premium-button-gold vi-site-btn vi-site-btn-primary mt-5 inline-flex w-full items-center justify-center border px-5 py-4 text-xs font-black uppercase tracking-[0.16em] transition hover:-translate-y-1"
-                >
-                  Comprar agora
-                </a>
-              </div>
-            </motion.article>
-          </div>
-        </section>
-      ) : null}
+      <IchimokuPrelaunchCard locale={locale} />
 
       {isPt ? (
         <section id="mentorias" className="border-y border-ink/[0.08] bg-white px-5 py-16 md:px-8 md:py-24">
@@ -1025,68 +965,6 @@ export default function ServicesPage() {
                 </article>
               ))}
             </div>
-          </div>
-        </section>
-      ) : null}
-
-      {false && isPt ? (
-        <section className="hidden">
-          <div className="absolute inset-0 terminal-grid opacity-18" />
-          <div className="absolute right-12 top-10 h-64 w-64 bg-gold/[0.055] blur-3xl" />
-          <div className="relative mx-auto max-w-7xl">
-            <div className="max-w-4xl">
-              <p className="text-xs font-black uppercase tracking-[0.24em] text-gold">Produto educacional</p>
-              <h2 className="mt-4 font-serif text-4xl uppercase leading-[1.02] tracking-[-0.04em] text-paper md:text-6xl">
-                Domine o Ichimoku
-              </h2>
-              <p className="mt-5 max-w-3xl text-base leading-8 text-paper/[0.7] md:text-lg">
-                Ebook completo + aula gravada para aprender a interpretar o Ichimoku em diferentes mercados financeiros.
-              </p>
-            </div>
-
-            <motion.article
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              variants={fadeUp}
-              className="mt-9 grid gap-6 border border-gold/[0.32] bg-paper/[0.045] p-5 shadow-premium md:grid-cols-[180px_1fr_auto] md:items-center md:p-7"
-            >
-              <div className="mx-auto w-full max-w-[180px] border border-gold/[0.24] bg-paper/[0.06] p-2">
-                <Image
-                  src="/products/ebook-ichimoku.png"
-                  alt="Capa do ebook Domine o Ichimoku"
-                  width={512}
-                  height={768}
-                  className="h-auto max-h-[260px] w-full object-contain"
-                  sizes="180px"
-                />
-              </div>
-
-              <div>
-                <p className="text-xs font-black uppercase tracking-[0.22em] text-gold">Ebook + aula gravada</p>
-                <h2 className="mt-3 font-serif text-4xl leading-[1.02] tracking-[-0.04em] text-paper md:text-5xl">
-                  Domine o Ichimoku
-                </h2>
-                <p className="mt-4 max-w-3xl text-base leading-8 text-paper/[0.7]">
-                  Aprenda os fundamentos do Ichimoku, seus principais componentes e como interpretar tendência, suporte,
-                  resistência, momentum e contexto de mercado com mais clareza.
-                </p>
-              </div>
-
-              <div className="min-w-[230px] border border-gold/[0.24] bg-ink/[0.5] p-5 text-center">
-                <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">Preço</p>
-                <p className="mt-3 font-serif text-5xl tracking-[-0.05em] text-paper">R$ 79,90</p>
-                <a
-                  href={ICHIMOKU_PRODUCT_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="vi-site-btn vi-site-btn-primary mt-5 inline-flex w-full items-center justify-center border px-5 py-4 text-xs font-black uppercase tracking-[0.16em] transition hover:-translate-y-1"
-                >
-                  Comprar agora
-                </a>
-              </div>
-            </motion.article>
           </div>
         </section>
       ) : null}
