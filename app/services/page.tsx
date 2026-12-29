@@ -599,7 +599,7 @@ const highTicketServices = [
     tag: "Atendimento individual",
     deliveries: ["Diagnóstico de perfil", "Leitura de mercado", "Risco operacional", "Direcionamento estratégico"],
     cta: "Solicitar Mentoria 4h",
-    href: process.env.NEXT_PUBLIC_VI_UNIFIED_SERVICES_ACTIVE === "true" ? "https://lastlink.com/p/C9DD01F15" : "https://lastlink.com/p/CD2963C67/checkout-payment",
+    href: "https://lastlink.com/p/C9DD01F15",
     kind: "mentoria",
   },
   {
@@ -612,7 +612,7 @@ const highTicketServices = [
     tag: "Vagas limitadas",
     deliveries: ["Construção de método", "Organização operacional", "Leitura de cenário", "Posicionamento global"],
     cta: "Solicitar Mentoria 10h",
-    href: process.env.NEXT_PUBLIC_VI_UNIFIED_SERVICES_ACTIVE === "true" ? "https://lastlink.com/p/CEFD9737B" : "https://lastlink.com/p/C06E583A1/checkout-payment",
+    href: "https://lastlink.com/p/CEFD9737B",
     kind: "mentoria",
   },
   {
@@ -626,7 +626,7 @@ const highTicketServices = [
     tag: "Vagas limitadas • Máximo 40 clientes por ano",
     deliveries: ["Estruturação financeira", "Gestão de risco", "Leitura institucional", "Clareza estratégica"],
     cta: "Solicitar Consultoria Gold",
-    href: process.env.NEXT_PUBLIC_VI_UNIFIED_SERVICES_ACTIVE === "true" ? "https://lastlink.com/p/C3BECB4ED" : "https://lastlink.com/p/C5FB7AC16/checkout-payment",
+    href: "https://lastlink.com/p/C3BECB4ED",
     kind: "gold",
   },
   {
@@ -640,7 +640,7 @@ const highTicketServices = [
     tag: "Exclusivo • Máximo 40 clientes por ano",
     deliveries: ["Visão patrimonial", "Estrutura global", "Sucessão e proteção", "Expansão estratégica"],
     cta: "Solicitar Consultoria Platinum",
-    href: process.env.NEXT_PUBLIC_VI_UNIFIED_SERVICES_ACTIVE === "true" ? "https://lastlink.com/p/CC2ACF68C" : "https://lastlink.com/p/C8CE5F9DB/checkout-payment",
+    href: "https://lastlink.com/p/CC2ACF68C",
     kind: "platinum",
   },
 ];
