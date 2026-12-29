@@ -3,7 +3,7 @@ import { EditorialCardIllustration } from "./EditorialCardIllustration";
 import { isSupportedLocale, isRtlLocale, localeToHtmlLang, type SupportedLocale } from "../i18n/locales";
 import { ICHIMOKU_PRELAUNCH_COPY, ichimokuPlannedPrice, isIchimokuCheckoutEnabled } from "../data/ichimokuPrelaunch";
 
-/** Public product preview. Never render a direct checkout URL in this component. */
+/** Public product card; approved checkouts use the locale-specific server route. */
 export function IchimokuPrelaunchCard({ locale }: { locale: string }) {
   if (!isSupportedLocale(locale)) return null;
   const lang = locale as SupportedLocale;
@@ -29,11 +29,11 @@ export function IchimokuPrelaunchCard({ locale }: { locale: string }) {
           <p className="mt-3 text-sm leading-7 text-neutral-300">{contents}</p>
         </div>
         <aside className="min-w-0 rounded-sm border border-neutral-500/60 bg-[#202328] p-5 text-center md:col-span-2 lg:col-span-1">
-          <p className="text-sm font-semibold text-neutral-300">{priceLabel}</p>
-          <p className="mt-2 font-serif text-4xl leading-tight text-white"><bdi>{ichimokuPlannedPrice(lang)}</bdi></p>
+          <p className="text-sm font-semibold !text-neutral-200">{priceLabel}</p>
+          <p className="mt-2 font-serif text-4xl leading-tight text-white"><bdi className="!text-white">{ichimokuPlannedPrice(lang)}</bdi></p>
           {checkoutEnabled ? (
             <a href={`/api/ichimoku/checkout/${lang}`} className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-sm bg-[#d6ae61] px-4 py-3 font-semibold text-[#15171a]">
-              {title}
+              {status}
             </a>
           ) : (
             <button type="button" disabled aria-describedby="domine-ichimoku-availability"
@@ -41,7 +41,7 @@ export function IchimokuPrelaunchCard({ locale }: { locale: string }) {
               {status}
             </button>
           )}
-          <p id="domine-ichimoku-availability" className="mt-3 text-xs leading-5 text-neutral-300">{note}</p>
+          <p id="domine-ichimoku-availability" className="mt-3 text-xs leading-5 !text-neutral-200">{note}</p>
         </aside>
       </div>
     </section>

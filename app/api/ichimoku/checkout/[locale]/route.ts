@@ -3,11 +3,11 @@ import { isSupportedLocale, type SupportedLocale } from "../../../../../src/i18n
 import { isIchimokuCheckoutEnabled } from "../../../../../src/data/ichimokuPrelaunch";
 
 // Verified via the official Lastlink catalog on 29 Dec 2026. Server-only registry.
-// Legacy PT offer remains unchanged; the new public card does not expose its link.
-// EN and ES new offers are closed. Add only verified offer links; never use a
-// different language as fallback. Site-only UK/MS have no checkout yet.
+// PT: confirmed active, one-time BRL 79.90 (C1EE3F8C4), owner released.
+// EN/ES stay locked in the public route. Never use a different locale as fallback.
+// Site-only UK/MS have no checkout yet.
 const CHECKOUTS: Readonly<Partial<Record<SupportedLocale, string>>> = {
-  pt: "https://lastlink.com/p/C7E4EC3E8",
+  pt: "https://lastlink.com/p/C1EE3F8C4",
   en: "https://lastlink.com/p/C946F1F9A",
   es: "https://lastlink.com/p/C181986A6",
 };
