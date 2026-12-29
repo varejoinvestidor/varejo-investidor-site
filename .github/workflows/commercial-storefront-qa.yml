@@ -29,6 +29,8 @@ jobs:
       - name: TypeScript
         run: npx --no-install tsc --noEmit --incremental false
       - name: Install Chromium
-        run: npx --no-install playwright install --with-deps chromium
+        run: npx --no-install playwright install chromium
+      - name: Check Chromium runtime dependencies
+        run: npx --no-install playwright install-deps --dry-run chromium
       - name: Verify locked Ichimoku, services and Mesa on real Chromium
         run: npx --no-install playwright test tests/ichimoku-prelaunch.spec.ts tests/commercial-services-mesa.spec.ts --workers=2 --retries=0
