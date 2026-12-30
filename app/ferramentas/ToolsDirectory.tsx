@@ -57,6 +57,14 @@ export function ToolsDirectory() {
                 {path("/ferramentas/" + routes[index]) && <a className="vi-tools-button" href={path("/ferramentas/" + routes[index])!} aria-label={c.open + " " + title}>{c.open} <span aria-hidden="true">→</span></a>}
               </article>
             ))}
+            {locale === "pt" && <article className="vi-tools-panel vi-tools-card">
+              <FinanceCardMark kind="volume" className="vi-tools-icon" />
+              <p className="vi-tools-kicker">Nível Lobo · treino prático</p>
+              <h3>Laboratório de Trade</h3>
+              <p>Observe o gráfico avançar, decida comprar, vender ou observar e reveja o desfecho simulado em quatro técnicas.</p>
+              <p className="vi-tools-caution">Preços fictícios, sem dinheiro real ou recomendação.</p>
+              <a className="vi-tools-button" href="/ferramentas/laboratorio-de-trade">Abrir laboratório <span aria-hidden="true">→</span></a>
+            </article>}
           </div>
         </section>
         <section className="vi-tools-wrap vi-tools-section vi-tools-bottom" aria-labelledby="vi-tool-questions">
