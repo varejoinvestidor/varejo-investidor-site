@@ -1,5 +1,6 @@
 "use client";
 
+import { getEliteReportScope } from "../data/eliteReportScopeCopy";
 import {attributedCheckoutUrl} from "../partnership/finance/attribution";
 import { commercialAuditLabels } from "../data/commercialAuditLabels";
 
@@ -658,6 +659,8 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
           `${historyCopy.winRate}: ${displayedData.stats.winRate}`,
         ]
       : copy.heroStats;
+  const [scopeNote, sampleLabel] = getEliteReportScope(locale);
+  const sampleCount = displayedData?.stats?.closedCount;
   const heroStats = latestNumber === undefined ? reportHeroStats : [
     `${latestOfficialNumberLabel}: #${formatNumber(latestNumber, locale)}`,
     ...reportHeroStats,
@@ -956,6 +959,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
                 </article>
               ))}
             </div>
+            {scopeNote && <p className="mt-3 text-sm leading-relaxed text-paper/75" data-elite-metric-scope>{scopeNote} {sampleCount !== undefined && <span>{sampleLabel}: {formatNumber(sampleCount, locale)}.</span>} {source.confirmedAt && <time dateTime={source.confirmedAt}>{new Intl.DateTimeFormat(locale,{dateStyle:"medium",timeStyle:"short",timeZone:"UTC"}).format(new Date(source.confirmedAt))} UTC.</time>}</p>}
             </div>
           </div>
         </div>
@@ -970,6 +974,7 @@ export default function EliteReportHub({ initialLocale, hubData, historyOnly = f
       <section className="elite-report-mobile-more" aria-label={copy.label}>
         <details><summary>{copy.heroTitle}</summary><p>{signalAuthorCredit[locale] ?? signalAuthorCredit.en}</p><p>{copy.heroSubtitle}</p><p>{copy.centralMessage}</p>
         {heroStats.map(stat => <p key={stat}>{stat}</p>)}
+        {scopeNote && <p data-elite-metric-scope>{scopeNote} {sampleCount !== undefined && <span>{sampleLabel}: {formatNumber(sampleCount, locale)}.</span>}</p>}
         <a href={ctaHref} target="_blank" rel="noopener noreferrer">{copy.secondaryButton}</a></details>
       </section>
 
