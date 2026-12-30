@@ -3,10 +3,12 @@
 import { motion, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { playWhatsAppNotification } from "../../lib/whatsappNotificationSound";
+import { getEliteSignalLabels } from "../../data/eliteSignalLabels";
 import { WhatsAppPhoneSignal3D } from "./WhatsAppPhoneSignal3D";
 
 type Props = {
   contactName?: string;
+  locale?: string;
   signalId: string;
   asset: string;
   direction: string;
@@ -21,6 +23,7 @@ type Props = {
 
 export function WhatsAppSignalDemo({
   contactName,
+  locale,
   signalId,
   asset,
   direction,
@@ -67,6 +70,7 @@ export function WhatsAppSignalDemo({
     <div ref={rootRef} className={`flex flex-col items-center ${className}`}>
       <WhatsAppPhoneSignal3D
         contactName={contactName}
+        locale={locale}
         signalId={signalId}
         asset={asset}
         direction={direction}
@@ -92,7 +96,7 @@ export function WhatsAppSignalDemo({
         <p className="text-xs font-bold uppercase tracking-[0.22em] text-rise">{analysisTitle}</p>
         <p className="mt-2 leading-7 text-ink/[0.7]">{analysis}</p>
         {phase >= 3 ? (
-          <p className="mt-3 font-mono text-[10px] uppercase tracking-wider text-ink/45">US500 · gráfico diário</p>
+          <p className="mt-3 font-mono text-[10px] uppercase tracking-wider text-ink/45">{asset} · {getEliteSignalLabels(locale ?? "en").daily}</p>
         ) : null}
       </motion.div>
     </div>
