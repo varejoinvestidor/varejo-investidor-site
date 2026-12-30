@@ -19,3 +19,22 @@ test("rejects script protocol and foreign link",()=>{for(const url of ["javascri
 test("rejects missing table and a short article",()=>{let x=build();x.content.content.splice(12,1);assert.throws(()=>parse(x),/3 tabelas/);x=build();x.content.content.splice(3,9,p("Short"));assert.throws(()=>parse(x),/menos de 9/);});
 test("rejects dash, relabel PT, blank source cover and size",()=>{assert.throws(()=>parse({...build(),locale:"pt"}),/Idioma/);assert.throws(()=>parse({...build(),title:"One — two"}),/travessão/);assert.throws(()=>validateBulkDrafts("{}",{...source,cover_image:null}),/capa/);assert.throws(()=>validateBulkDrafts("x".repeat(450001),source),/450 KB/);});
 test("rejects CTA duplicated or moved before ending",()=>{const x=build();x.content.content.unshift(link("Join",href));assert.throws(()=>parse(x),/CTA/);});
+test("education CTA is scoped to original PT education and localized canonical path",()=>{
+ const pt={...source,content:{type:"doc",content:[link("Formação","https://www.varejoinvestidor.com/educacao")]}};
+ const x=build();x.banner.href="https://www.varejoinvestidor.com/en/educacao";
+ x.content.content.splice(-2,2,link("Education",x.banner.href));
+ const raw=JSON.stringify({version:1,items:[x]});
+ assert.throws(()=>validateBulkDrafts(raw,source),/oficial/);
+ assert.equal(validateBulkDrafts(raw,pt)[0].banner.href,x.banner.href);
+ const alt={...x,locale:"tl",banner:{...x.banner,href:"https://www.varejoinvestidor.com/fil/educacao"},content:{...x.content,content:[...x.content.content.slice(0,-1),link("Education","https://www.varejoinvestidor.com/fil/educacao")]}};
+ assert.equal(validateBulkDrafts(JSON.stringify({version:1,items:[alt]}),pt)[0].locale,"tl");
+});
+test("verified source related links only, never arbitrary or cross locale",()=>{
+ const pt={...source,content:{type:"doc",content:[link("Article","https://www.varejoinvestidor.com/artigos/original")]}};
+ const x=build();x.content.content.splice(-2,1,link("Article","https://www.varejoinvestidor.com/en/artigos/translation"));
+ const raw=JSON.stringify({version:1,items:[x]});
+ assert.throws(()=>validateBulkDrafts(raw,pt),/Fonte/);
+ assert.throws(()=>validateBulkDrafts(raw,pt,[{sourceSlug:"different",locale:"en",slug:"translation"}]),/Fonte/);
+ assert.throws(()=>validateBulkDrafts(raw,pt,[{sourceSlug:"original",locale:"fr",slug:"translation"}]),/Fonte/);
+ assert.equal(validateBulkDrafts(raw,pt,[{sourceSlug:"original",locale:"en",slug:"translation"}])[0].locale,"en");
+});

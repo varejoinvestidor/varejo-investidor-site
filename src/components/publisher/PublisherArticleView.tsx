@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 import { SiteChrome, SupportFooter, useSiteLocale } from "../SiteSections";
 import { ArticleChannelFooterBanner } from "./ArticleChannelFooterBanner";
 import { LoboChannelArticleBanner } from "./LoboChannelArticleBanner";
-import { inlineBannerPresetsInContent, isInlineBannerPreset } from "../../publisher/blocks/editorialBlocks";
+import { inlineBannerPresetsInContent, isInlineBannerPreset, hasExplicitArticleBanner } from "../../publisher/blocks/editorialBlocks";
 import { inferChannelBannerPreset } from "../../publisher/types/banner";
 import type { EditorialExamplesView } from "../../publisher/public/editorialExampleCatalog";
 import { ArticleExercise } from "./ArticleExercise";
@@ -27,6 +27,10 @@ import { PublisherArticleContents } from "./PublisherArticleContents";
 import { ArticleHeroVideo } from "./ArticleHeroVideo";
 import { hasArticleVideo } from "../../publisher/types/video";
 import { dateLocaleForArticles } from "../../publisher/public/hubCopy";
+import { articleReaderCopy } from "../../publisher/public/articleReaderCopy";
+import { localizePublisherCategory } from "../../data/insights/categories";
+import { isRtlLocale, isLimitedWebsiteLocale, localeToHtmlLang } from "../../i18n/locales";
+import { localizedPath } from "../../i18n/routing";
 import { articleNextStep, relatedArticlesHeading } from "../../publisher/public/articleNextStep";
 
 export function PublisherArticleView({
@@ -52,18 +56,13 @@ export function PublisherArticleView({
   const nextStep = articleNextStep(lang, article.slug);
   const exercisePet = lang === "pt" && article.slug === "forex-o-mercado-das-moedas-e-a-disputa-invisivel-entre-economias" ? "lobo"
     : lang === "pt" && article.slug === "o-tamanho-da-sua-base-define-o-tamanho-da-sua-aposentadoria" ? "formiga" : undefined;
-  const pageLang = lang === "en" ? "en" : lang === "es" ? "es" : "pt";
+  const copy = articleReaderCopy(lang);
   const url = absoluteSiteUrl(getPublisherArticlePath(lang, article.slug));
   const hubPath = getPublisherHubPath(lang);
-  const articlePath = (slug: string) => getPublisherArticlePath(lang, slug);
-  const hubLabel = pageLang === "en" ? "Articles" : pageLang === "es" ? "Artículos" : "Artigos";
-  const videoLabels =
-    pageLang === "en"
-      ? { horizontal: "Widescreen", vertical: "Vertical", watch: "Watch on this page", unmute: "Turn on sound" }
-      : pageLang === "es"
-        ? { horizontal: "Horizontal", vertical: "Vertical", watch: "Ver en esta página", unmute: "Activar sonido" }
-        : { horizontal: "Horizontal", vertical: "Vertical", watch: "Assistir nesta página", unmute: "Ativar som" };
-  const shareLabel = pageLang === "en" ? "Share" : pageLang === "es" ? "Compartir" : "Compartilhar";
+  const videoLabels = copy.video;
+  const shareLabel = copy.share;
+  const excerpt = article.excerpt?.trim();
+  const showExcerpt = !!excerpt && excerpt !== article.subtitle?.trim();
   const siteSocials = getSiteSocialLinksForLanguage(lang);
   const verticalAside = hasArticleVideo(article.videos) && Boolean(article.videos.vertical);
 
@@ -83,10 +82,10 @@ export function PublisherArticleView({
     <>
       <PublisherArticleContents sections={sections} language={lang} mobile />
       <PublisherArticleBanners banners={legacyBanners} placement="top" language={lang} />
-      {article.excerpt ? (
-        <p className="border-b border-gold/[0.12] pb-8 text-xl leading-[1.85] text-paper/[0.82]">{article.excerpt}</p>
+      {showExcerpt ? (
+        <p className="border-b border-gold/[0.12] pb-8 text-xl leading-[1.85] text-paper/[0.82]">{excerpt}</p>
       ) : null}
-      <div className={article.excerpt ? "mt-8" : "mt-10"}>
+      <div className={showExcerpt ? "mt-8" : "mt-10"}>
         <TipTapArticleBody
           document={displayDocument}
           sections={hasContents ? sections : undefined}
@@ -112,7 +111,7 @@ export function PublisherArticleView({
       {article.sources.length ? (
         <div className="mt-14 border-t border-gold/[0.14] pt-10">
           <h2 className="font-serif text-3xl tracking-[-0.04em]">
-            {pageLang === "en" ? "Sources" : pageLang === "es" ? "Fuentes" : "Fontes"}
+            {copy.sources}
           </h2>
           <ul className="mt-5 space-y-3">
             {article.sources.map((source) => (
@@ -133,7 +132,7 @@ export function PublisherArticleView({
       {authorCardSlot ?? <PublisherArticleAuthorCard presentation={article} language={lang} />}
 
       <PublisherArticleBanners banners={legacyBanners} placement="bottom" language={lang} />
-      {!nativeBannerPresets.has("lobo") && <LoboChannelArticleBanner slug={article.slug} language={lang} banners={legacyBanners} />}
+      {!isLimitedWebsiteLocale(lang) && !hasExplicitArticleBanner(article.content, legacyBanners) && !nativeBannerPresets.has("lobo") && <LoboChannelArticleBanner slug={article.slug} language={lang} banners={legacyBanners} />}
       <div className="insight-share mt-12">
         <div className="grid gap-8 md:grid-cols-2">
           <div>
@@ -183,14 +182,14 @@ export function PublisherArticleView({
   return (
     <>
       <SiteChrome t={t} locale={locale} onLocaleChange={changeLocale} />
-      <main className="vi-public-articles vi-public-articles--post insight-article min-h-screen bg-ink text-paper">
+      <main lang={localeToHtmlLang(lang)} dir={isRtlLocale(lang) ? "rtl" : "ltr"} className="vi-public-articles vi-public-articles--post insight-article min-h-screen bg-ink text-paper">
         <article>
           <section className="vi-articles-post-intro relative overflow-hidden border-b border-gold/[0.14] px-5 pb-12 pt-28 md:px-8 md:pb-16 md:pt-36">
             <div className="relative mx-auto max-w-5xl">
-              <nav aria-label="Breadcrumb" className="text-[10px] font-bold uppercase tracking-[0.16em] text-paper/[0.45]">
-                <Link href="/">Varejo Investidor</Link>
+              <nav aria-label={copy.breadcrumb} className="text-[10px] font-bold uppercase tracking-[0.16em] text-paper/[0.45]">
+                <Link href={localizedPath("/", lang)}>Varejo Investidor</Link>
                 <span className="mx-2 text-gold/60">/</span>
-                <Link href={hubPath}>{hubLabel}</Link>
+                <Link href={hubPath}>{copy.articles}</Link>
               </nav>
               {article.cover_image ? (
                 <figure data-editorial-top-cover className="vi-editorial-cover mt-5 w-full">
@@ -201,11 +200,11 @@ export function PublisherArticleView({
               ) : null}
               <div className="vi-editorial-headline mx-auto max-w-3xl">
               <p className="mt-6 text-xs font-bold uppercase tracking-[0.28em] text-gold">
-                {article.category_name ?? "Editorial"} ·{" "}
+                {article.category_name ? localizePublisherCategory(lang, article.category_name) : copy.editorial} ·{" "}
                 <time dateTime={article.published_at}>{new Date(article.published_at).toLocaleDateString(
                   dateLocaleForArticles(lang), { timeZone: "UTC" },
                 )}</time>{" "}
-                {reading > 0 ? <> · {reading} min</> : null}
+                {reading > 0 ? <> · {reading} {copy.readingMinute}</> : null}
               </p>
               <h1 className="mt-5 font-serif text-5xl leading-[0.96] tracking-[-0.05em] text-paper md:text-7xl">{article.title}</h1>
               {article.subtitle ? (
@@ -264,7 +263,7 @@ export function PublisherArticleView({
 
         </article>
 
-        {!nativeBannerPresets.has("formiga") && <ArticleChannelFooterBanner slug={article.slug} language={lang} banners={legacyBanners} />}
+        {!isLimitedWebsiteLocale(lang) && !hasExplicitArticleBanner(article.content, legacyBanners) && <ArticleChannelFooterBanner slug={article.slug} language={lang} banners={legacyBanners} />}
         <SupportFooter t={t} locale={locale} onLocaleChange={changeLocale} />
       </main>
     </>
@@ -290,7 +289,7 @@ export function PublisherArticleAuthorCard({presentation,language}:{presentation
 }
 export function PublisherArticleRelatedSection({items,language}:{items:PublicArticleSummary[];language:string}) {
   if (!items.length) return null;
-  const watchLabel = language === "en" ? "Watch on this page" : language === "es" ? "Ver en esta página" : "Assistir nesta página";
+  const watchLabel = articleReaderCopy(language).video.watch;
   return <section className="border-t border-gold/[0.14] px-5 py-14 md:px-8"><div className="mx-auto max-w-5xl">
     <h2 className="font-serif text-3xl tracking-tight">{relatedArticlesHeading(language)}</h2>
     <RelatedArticleList items={items} hrefFor={slug=>getPublisherArticlePath(language,slug)} watchLabel={watchLabel} />
@@ -303,7 +302,7 @@ const AUTHOR_CARD_TITLES: Record<string, string> = {
   hi: "लेखक के बारे में", ur: "مصنف کے بارے میں", bn: "লেখক পরিচিতি", tr: "Yazar hakkında",
   ru: "Об авторе", id: "Tentang penulis", vi: "Về tác giả", th: "เกี่ยวกับผู้เขียน",
   tl: "Tungkol sa may-akda", zh: "关于作者", ja: "著者について", ko: "저자 소개",
-  pl: "O autorze", he: "על המחבר",
+  pl: "O autorze", he: "על המחבר", uk: "Про автора", ms: "Tentang penulis",
 };
 
 function relatedMedia(item: PublicArticleSummary) {

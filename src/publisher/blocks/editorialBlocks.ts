@@ -103,3 +103,27 @@ export const EXAMPLE_LIQUIDITY_CHART: ChartData = {
   unit: "R$ mil",
   points: [{ label: "Hoje", value: 300 }, { label: "Dia 30", value: 120 }, { label: "Dia 60", value: -20 }, { label: "Dia 90", value: -320 }],
 };
+
+/** An explicit VI educational/channel journey takes priority over automatic channels.
+ * Unrelated broker banners and decorative art must not change existing channel logic.
+ */
+export function hasExplicitArticleBanner(content: unknown, banners: readonly unknown[]): boolean {
+  const ownJourney=(input:unknown):boolean=>{
+    const data=row(input);
+    if(isInlineBannerPreset(data.preset))return true;
+    const href=safeHttpUrl(data.href);
+    if(!href)return false;
+    try{
+      const url=new URL(href,"https://www.varejoinvestidor.com");
+      return url.origin==="https://www.varejoinvestidor.com"&&/^\/(?:[a-z]{2,3}\/)?(?:educacao|nivel-harpia)\/?$/.test(url.pathname);
+    }catch{return false;}
+  };
+  if (banners.some(ownJourney)) return true;
+  function visit(input: unknown, depth: number): boolean {
+    if (depth > 14) return false;
+    const node = row(input);
+    if (node.type === INLINE_BANNER_NODE && ownJourney(validateInlineBanner(row(node.attrs).data))) return true;
+    return Array.isArray(node.content) && node.content.some(child => visit(child, depth + 1));
+  }
+  return visit(content, 0);
+}

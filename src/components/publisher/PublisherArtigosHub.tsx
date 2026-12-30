@@ -1,6 +1,6 @@
 "use client";
 
-import { localizePublisherCategory } from "../../data/insights/categories";
+import { localizePublisherCategory, publisherCategoryIdentity } from "../../data/insights/categories";
 import "./publisherPublicTheme.css";
 
 import Link from "next/link";
@@ -109,24 +109,24 @@ export function PublisherArtigosHub({
   const [category, setCategory] = useState<string | null>(null);
 
   const categories = useMemo(() => {
-    const set = new Set<string>();
+    const set = new Map<string, string>();
     for (const a of articles) {
-      if (a.category_name?.trim()) set.add(a.category_name.trim());
+      if (a.category_name?.trim()) set.set(publisherCategoryIdentity(a.category_name), a.category_name.trim());
     }
-    return Array.from(set).sort((a, b) => a.localeCompare(b, dateLocaleForArticles(language)));
-  }, [articles, language]);
+    return Array.from(set.entries()).sort((a, b) => localizePublisherCategory(pageLocale, a[1]).localeCompare(localizePublisherCategory(pageLocale, b[1]), dateLocaleForArticles(language)));
+  }, [articles, language, pageLocale]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return articles.filter((a) => {
-      if (category && a.category_name !== category) return false;
+      if (category && (!a.category_name || publisherCategoryIdentity(a.category_name) !== category)) return false;
       if (!q) return true;
       return a.title.toLowerCase().includes(q) || a.excerpt.toLowerCase().includes(q) || a.slug.includes(q);
     });
   }, [articles, category, query]);
 
   const completeMatches = archiveMatches?.filter((match) => !category
-    || (match.category && localizePublisherCategory(pageLocale, match.category).toLowerCase() === localizePublisherCategory(pageLocale, category).toLowerCase()));
+    || (match.category && publisherCategoryIdentity(match.category) === category));
   const dateLocale = dateLocaleForArticles(language);
   const configured = portal?.blocks?.length ? portal.blocks : [...DEFAULT_PORTAL_BLOCKS];
   // The normal catalog is always present; historical "featured" config is ignored.
@@ -149,7 +149,7 @@ export function PublisherArtigosHub({
     <>
       <SiteChrome t={t} locale={locale} onLocaleChange={changeLocale} />
       <main lang={pageLocale} dir={pageLocale === "ar" || pageLocale === "fa" || pageLocale === "ur" || pageLocale === "he" ? "rtl" : "ltr"} className="vi-public-articles vi-public-articles--hub insights-portal insights-portal--editorial flex min-h-screen flex-col bg-ink text-paper">
-        {notice ? (
+        {notice && notice.kind !== "snapshot" ? (
           <div style={{ order: Math.max(0, blocks.indexOf("header") + 1) }}>
             <PublisherCatalogNotice notice={notice} language={language} />
           </div>
@@ -183,7 +183,7 @@ export function PublisherArtigosHub({
                 >
                   {copy.all}
                 </button>
-                {categories.map((cat) => (
+                {categories.map(([cat, name]) => (
                   <button
                     key={cat}
                     type="button"
@@ -196,7 +196,7 @@ export function PublisherArtigosHub({
                       category === cat ? "border-gold bg-gold/15 text-gold" : "border-gold/20 text-paper/55 hover:border-gold/40"
                     }`}
                   >
-                    {localizePublisherCategory(pageLocale, cat)}
+                    {localizePublisherCategory(pageLocale, name)}
                   </button>
                 ))}
               </nav>
@@ -306,6 +306,7 @@ export function PublisherArtigosHub({
             ? <WebsiteLanguageChannelLinks locale={language} />
             : <FormigaChannelBanner language={locale.split("-")[0] || "pt"} className="w-full" />}
         </section>
+        {notice?.kind === "snapshot" && <div style={{ order: 49 }}><PublisherCatalogNotice notice={notice} language={language} /></div>}
         <div style={{ order: 50 }}><SupportFooter t={t} locale={locale} onLocaleChange={changeLocale} /></div>
       </main>
     </>
