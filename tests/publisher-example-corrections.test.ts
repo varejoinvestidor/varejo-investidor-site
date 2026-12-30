@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { estimateReadingTimeMinutes } from "../src/publisher/public/tiptapPlainText";
 import { slugifyTitle } from "../src/publisher/articles/slug";
 import {
   exampleCurrencyWarning, parseExampleCorrectionManifest, planExamplePatch,
@@ -129,4 +130,109 @@ test("v2 maps exact reader blocks to native leaves, preserves marks and metadata
   (duplicate.content.content as unknown[]).splice(3,0,example);
   assert.throws(()=>planExamplePatch({...duplicate,excerpt:row.excerpt},GROUP,item),/único bloco/);
   assert.throws(()=>planExamplePatch({...row,content:r.doc},GROUP,item),/parciais|parcialmente/);
+});
+
+const legacyManifest = (row:ExampleRow, tableCount:number, finalBlock:"table"|"paragraph"|"editorial-paragraph", before="12,000 BRL", after="12,000 บาท") => ({
+  version:2,scope:"hypothetical-currency-only",items:[{
+    id:row.id,locale:row.language,slug:row.slug,currency:"THB",
+    legacyStructure:{tableCount,finalBlock},
+    revision:{title:row.title,publishedAt:row.published_at,updatedAt:row.updated_at},
+    readerEdits:[{index:1,before:{type:"table",headers:[],rows:[[before]]},after:{type:"table",headers:[],rows:[[after]]}}]
+  }]
+});
+
+test("legacy v2 can correct a native final table without touching structure and is idempotent",()=>{
+  const row=make(), blocks=row.content.content as unknown[];
+  blocks.splice(4,1); blocks.pop(); blocks.push(table("12,000 BRL"));
+  const raw=legacyManifest(row,3,"table");
+  const item=parseExampleCorrectionManifest(JSON.stringify(raw))[0];
+  const expected=structuredClone(row.content);
+  (expected.content as unknown[])[blocks.length-1]=table("12,000 บาท");
+  const result=planExamplePatch(row,GROUP,item);
+  assert.equal(result.state,"ready");
+  assert.deepEqual(result.doc,expected);
+  assert.equal(planExamplePatch({...row,content:result.doc,updated_at:"2026-12-23T07:00:00Z"},GROUP,item).state,"already_applied");
+  assert.throws(()=>planExamplePatch(row,GROUP,{...item,legacyStructure:undefined}),/CTA final/);
+});
+
+test("legacy v2 preserves extra native tables plus last CTA; normal imports remain strict",()=>{
+  for(const count of [4,5,7]){
+    const row=make(), blocks=row.content.content as unknown[];
+    blocks.splice(7,0,...Array.from({length:count-3},(_,i)=>table("Extra "+i)));
+    const item=parseExampleCorrectionManifest(JSON.stringify(legacyManifest(row,count,"paragraph")))[0];
+    const result=planExamplePatch(row,GROUP,item);
+    const expected=structuredClone(row.content);
+    (expected.content as unknown[])[4]=table("12,000 บาท");
+    assert.deepEqual(result.doc,expected);
+    assert.throws(()=>planExamplePatch(row,GROUP,{...item,legacyStructure:undefined}),/três tabelas/);
+    assert.throws(()=>planExamplePatch(row,GROUP,{...item,legacyStructure:{tableCount:3,finalBlock:"paragraph"}}),/estrutura histórica/);
+  }
+});
+
+test("legacy opt-in requires v2, exact revision, actual count and actual final block",()=>{
+  const row=make(), manifest=legacyManifest(row,3,"paragraph");
+  for(const bad of [{tableCount:2,finalBlock:"paragraph"},{tableCount:8,finalBlock:"table"},{tableCount:3,finalBlock:"heading"},{tableCount:3.5,finalBlock:"table"},{tableCount:3,finalBlock:"table",other:true}]){
+    assert.throws(()=>parseExampleCorrectionManifest(JSON.stringify({...manifest,items:[{...manifest.items[0],legacyStructure:bad}]})),/Estrutura histórica/);
+  }
+  assert.throws(()=>parseExampleCorrectionManifest(pack([{...patch,legacyStructure:{tableCount:3,finalBlock:"paragraph"}}])),/versão 2/);
+  const item=parseExampleCorrectionManifest(JSON.stringify(manifest))[0];
+  assert.throws(()=>planExamplePatch({...row,updated_at:"2026-12-23T07:00:00Z"},GROUP,item),/Revisão publicada mudou/);
+  assert.throws(()=>planExamplePatch(row,GROUP,{...item,legacyStructure:{tableCount:3,finalBlock:"table"}}),/estrutura histórica/);
+  assert.throws(()=>planExamplePatch(row,GROUP,{...item,revision:undefined}),/estrutura histórica/);
+});
+
+test("legacy final linked cell and last CTA remain protected",()=>{
+  const row=make(), blocks=row.content.content as unknown[];
+  blocks.splice(4,1); blocks.pop();
+  blocks.push({type:"table",content:[{type:"tableRow",content:[{type:"tableCell",content:[linked("12,000 BRL")]}]}]});
+  const item=parseExampleCorrectionManifest(JSON.stringify(legacyManifest(row,3,"table")))[0];
+  assert.throws(()=>planExamplePatch(row,GROUP,item),/inclui link/);
+  const linkedRow=make();
+  const m=legacyManifest(linkedRow,3,"paragraph");
+  m.items[0].readerEdits=[{index:8,before:{type:"paragraph",runs:[{text:"CTA",href:link}]},after:{type:"paragraph",runs:[{text:"Wrong CTA",href:link}]}}] as any;
+  assert.throws(()=>planExamplePatch(linkedRow,GROUP,parseExampleCorrectionManifest(JSON.stringify(m))[0]),/inclui link|CTA final/);
+});
+
+test("legacy final table counts as editorial reading but the nine-minute minimum remains",()=>{
+  const row=make(), blocks=row.content.content as unknown[];
+  blocks.splice(4,1); blocks.pop(); blocks.push(table("12,000 BRL")); blocks.shift();
+  const item=parseExampleCorrectionManifest(JSON.stringify(legacyManifest(row,3,"table")))[0];
+  assert.throws(()=>planExamplePatch(row,GROUP,item),/9 min/);
+  const boundary=make(), boundaryBlocks=boundary.content.content as unknown[];
+  const before="word ".repeat(45)+"12,000 BRL";
+  const after="word ".repeat(45)+"12,000 บาท";
+  boundaryBlocks.splice(0,boundaryBlocks.length,para("word ".repeat(1580)),table("A"),table("B"),table(before));
+  assert.equal(estimateReadingTimeMinutes({type:"doc",content:boundaryBlocks.slice(0,-1)},"th"),8);
+  const boundaryItem=parseExampleCorrectionManifest(JSON.stringify(legacyManifest(boundary,3,"table",before,after)))[0];
+  assert.equal(planExamplePatch(boundary,GROUP,boundaryItem).minutes,9);
+});
+
+test("legacy plain editorial ending can localize only the exact currency prefixes, not a call to action",()=>{
+  const row={...make(),language:"en",slug:"real-case"};
+  const blocks=row.content.content as unknown[];
+  const before="In a hypothetical case, a household holds R$50,000 and R$ 30,000.";
+  const after="In a hypothetical case, a household holds USD 50,000 and USD 30,000.";
+  blocks[blocks.length-1]=para(before);
+  const m={version:2,scope:"hypothetical-currency-only",items:[{
+    id:row.id,locale:"en",slug:row.slug,currency:"USD",
+    legacyStructure:{tableCount:3,finalBlock:"editorial-paragraph"},
+    revision:{title:row.title,publishedAt:row.published_at,updatedAt:row.updated_at},
+    readerEdits:[{index:8,before:{type:"paragraph",runs:[{text:before}]},after:{type:"paragraph",runs:[{text:after}]}}]
+  }]};
+  const item=parseExampleCorrectionManifest(JSON.stringify(m))[0];
+  const result=planExamplePatch(row,GROUP,item);
+  assert.deepEqual((result.doc.content as unknown[]).at(-1),para(after));
+  assert.equal(planExamplePatch({...row,content:result.doc},GROUP,item).state,"already_applied");
+  const malicious=structuredClone(m);
+  malicious.items[0].readerEdits[0].after.runs[0].text=after.replace("30,000","80,000");
+  assert.throws(()=>planExamplePatch(row,GROUP,parseExampleCorrectionManifest(JSON.stringify(malicious))[0]),/parágrafo final editorial/);
+  const commercial=structuredClone(m);
+  commercial.items[0].readerEdits[0].before.runs[0].text="Subscribe for R$ 50.";
+  commercial.items[0].readerEdits[0].after.runs[0].text="Subscribe for USD 50.";
+  blocks[blocks.length-1]=para("Subscribe for R$ 50.");
+  assert.throws(()=>planExamplePatch(row,GROUP,parseExampleCorrectionManifest(JSON.stringify(commercial))[0]),/parágrafo final editorial/);
+  blocks[blocks.length-1]=linked(before);
+  assert.throws(()=>planExamplePatch(row,GROUP,item));
+  blocks[blocks.length-1]=para(before);
+  assert.throws(()=>planExamplePatch(row,GROUP,{...item,legacyStructure:{tableCount:3,finalBlock:"paragraph"}}),/CTA final/);
 });
