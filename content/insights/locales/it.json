@@ -40,8 +40,8 @@
         "ciclos-economicos-varejo",
         "dolar-juros-e-mercado-global"
       ],
-      "seoTitle": "Bitcoin, liquidità e rischio: cosa osservare | Varejo Investidor",
-      "seoDescription": "Impara a leggere il book di Bitcoin, confrontare ordini e modalità di custodia e valutare l’effetto di un ribasso sul portafoglio.",
+      "seoTitle": "Bitcoin: liquidità, esecuzione e rischio | Varejo Investidor",
+      "seoDescription": "Leggi il book, confronta spread, ordini e custodia e valuta l’impatto di una perdita o di un blocco dei prelievi sul portafoglio.",
       "introduction": "Immagina che il prezzo di Bitcoin sia di 60.000 dollari, ma che a quel prezzo ci sia solo un piccolo ordine di acquisto. Vendendo una posizione più grande, parte dell’ordine potrebbe essere eseguita a un prezzo inferiore. Lobo esamina i costi di esecuzione, il peso nel portafoglio e chi può autorizzare il trasferimento delle attività.",
       "blocks": [
         {
@@ -403,8 +403,8 @@
         "etfs-acoes-globais-patrimonio",
         "bitcoin-liquidez-e-risco"
       ],
-      "seoTitle": "Perché gli investitori al dettaglio devono capire i cicli economici | Varejo Investidor",
-      "seoDescription": "Distingui le fasi del ciclo, interpreta attività, inflazione e credito e verifica se il bilancio regge un calo del reddito.",
+      "seoTitle": "Cicli economici e bilancio familiare | Varejo Investidor",
+      "seoDescription": "Distingui le fasi del ciclo, valuta inflazione e credito e verifica come una riduzione del reddito incide sulla riserva di liquidità.",
       "introduction": "Un’economia può continuare a crescere anche quando il credito si restringe e i bilanci familiari sono già sotto pressione. Distinguere i due fenomeni aiuta a valutare il margine di sicurezza prima che lo scenario cambi. Il punto è capire cosa può colpire contemporaneamente reddito, debiti e portafoglio, senza cercare di prevedere il prossimo trimestre.",
       "blocks": [
         {
@@ -645,7 +645,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Il test di cassa sopra suppone spese costanti dopo lo shock e la riserva senza reddito o nuovi contributi. In pratica, ri-aggiustamenti, eventuali spese e redditi irregolari cambiano la traiettoria. Per misurare la differenza, applicare una spesa unica fictitici di 2.400 BRL alla riserva di 9.000 BRL: rimanere 6.600 BRL, che sostenono 11 mesi di deficit di 600 BRL, contro 15 prima della spesa. Simulare il calendario mese a mese rivelano perché due budget con la stessa media annuale possono avere rischi diversi."
+          "text": "Il test di liquidità precedente presuppone spese costanti dopo lo shock e una riserva senza rendimenti né nuovi versamenti. Nella pratica, adeguamenti, spese impreviste e redditi irregolari cambiano il percorso. Nell’esempio comparativo brasiliano, una spesa una tantum ipotetica di 2.400 BRL riduce la riserva da 9.000 a 6.600 BRL. Con un disavanzo mensile di 600 BRL, la riserva dura 11 mesi invece di 15. Simulare il calendario mese per mese spiega perché due bilanci con la stessa media annua possono avere rischi differenti."
         },
         {
           "type": "heading",
@@ -803,8 +803,8 @@
         "ciclos-economicos-varejo",
         "etfs-acoes-globais-patrimonio"
       ],
-      "seoTitle": "Che cosa rivela il dollaro sui mercati globali | Varejo Investidor",
-      "seoDescription": "Scopri come le aspettative sui tassi e il finanziamento in dollari influenzano il cambio, il credito e il rendimento del portafoglio.",
+      "seoTitle": "Dollaro, tassi e mercati globali | Varejo Investidor",
+      "seoDescription": "Scopri come le aspettative sui tassi, i finanziamenti in dollari e il cambio influenzano debiti, prezzi e rendimenti del portafoglio.",
       "introduction": "Il dollaro può rafforzarsi proprio il giorno in cui la Federal Reserve taglia i tassi, se il mercato si aspettava un taglio maggiore o se gli investitori cercano liquidità in dollari. Per interpretare il movimento, verifica le aspettative, le condizioni del credito e quali posizioni generano ricavi o debiti in valuta statunitense.",
       "blocks": [
         {
@@ -871,7 +871,7 @@
         },
         {
           "type": "paragraph",
-          "text": "L'indice ampia della Federal Reserve compara il dollaro con una scatola di monete, utilizzando i pesi legati al commercio degli Stati Uniti. Può salire anche quando la valuta del vostro paese è valutata rispetto al dollaro. Per chi pagherà una spesa specifica, vale la tariffa del coppia di monete di tale obbligo. Per comprendere un cambiamento globale, vale la pena confrontare la scatola, i tassi di interesse e gli indicatori di credito."
+          "text": "L’indice ampio della Federal Reserve confronta il dollaro con un paniere di valute ponderato in base al commercio degli Stati Uniti. Può salire anche quando la valuta del proprio Paese si apprezza rispetto al dollaro. Per una spesa specifica conta il cambio della coppia di valute dell’obbligazione. Per interpretare un movimento globale è utile confrontare il paniere, le aspettative sui tassi e gli indicatori del credito."
         },
         {
           "type": "figure",
@@ -953,7 +953,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Il rischio non finisce quando l'azienda confronta i suoi beni e le sue obbligazioni nella stessa valuta. Un esportatore può progettare $ 200 mila di reddito per sei mesi e debito $ 100 mila in 30 giorni. Nel semestre totale ci sono più reddito che debito, ma la cassa prima deve attraversare il ritorno. Vedi quanto di reddito è contratto, quale rischio di ritardo, se c'è un saldo immediatamente disponibile e quanto costa rinnovare il debito nel periodo. Fluvi netti simili possono produrre rischi molto diversi a seconda dell'ordine dei pagamenti."
+          "text": "Il rischio non scompare se l’impresa valuta attività e passività nella stessa valuta. Un esportatore può prevedere incassi di 200.000 USD fra sei mesi ma dover rimborsare 100.000 USD fra 30 giorni. Nel semestre gli incassi superano il debito, ma la liquidità deve coprire prima la scadenza. Verifica gli incassi contrattualizzati, il rischio di ritardo, i fondi subito disponibili e il costo di rifinanziamento. Flussi netti simili possono comportare rischi molto diversi in base alla sequenza dei pagamenti."
         },
         {
           "type": "paragraph",
@@ -1183,8 +1183,8 @@
         "ciclos-economicos-varejo",
         "forex-ouro-e-petroleo"
       ],
-      "seoTitle": "ETF e azioni globali per costruire il patrimonio | Varejo Investidor",
-      "seoDescription": "Individua le sovrapposizioni, calcola l’effetto del cambio e definisci come ribilanciare un portafoglio internazionale.",
+      "seoTitle": "ETF e azioni globali: diversificazione | Varejo Investidor",
+      "seoDescription": "Individua le concentrazioni, calcola il rischio valutario, confronta i costi e definisci le regole di ribilanciamento del portafoglio.",
       "introduction": "Anche un portafoglio con molti titoli può dipendere da poche aziende, da un settore o da una valuta. Prima di scegliere un ETF o un’azione estera, chiarisci la funzione di ogni posizione e verifica che cosa cambia nel portafoglio complessivo. I numeri che seguono sono ipotetici: servono a illustrare il metodo.",
       "blocks": [
         {
@@ -1470,7 +1470,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Fai un secondo test con un obbligo, non solo con una quotazione. Se la prenotazione vale 20 BRL mila e le spese previste sono 18 BRL mila, ecco 2 BRL mila. Se un ulteriore spese di 5 BRL mila si verifica prima della prossima donazione, riduce 3 BRL mila, anche se la spesa a lungo termine è ancora all'interno delle bande. Il test rivelano una fragilità di liquidità. Definisci l'ordine di utilizzo delle risorse e segnala le date di revisione prima che l'urgenza forza decisioni."
+          "text": "Esegui una seconda prova su un impegno di spesa, non soltanto sul prezzo. In un esempio ipotetico brasiliano, se la riserva è di 20.000 BRL e le spese previste sono di 18.000 BRL, restano 2.000 BRL. Se prima del prossimo versamento arriva una spesa aggiuntiva di 5.000 BRL, mancano 3.000 BRL, anche se l’allocazione a lungo termine resta nei limiti stabiliti. La prova rivela un problema di liquidità. Definisci quali risorse useresti per prime e quando rivedere il piano, prima che l’urgenza imponga una vendita."
         },
         {
           "type": "paragraph",
@@ -1525,7 +1525,7 @@
       "status": "published",
       "title": "Forex, oro e petrolio: come si collegano i mercati",
       "subtitle": "Come distinguere uno shock dell’offerta, un movimento del dollaro e una variazione della domanda",
-      "description": "Un simulatore separa l’effetto della quotazione in dollari dal costo in real brasiliani.",
+      "description": "Confronta il prezzo del petrolio in dollari con esempi ipotetici di costo in real brasiliani e in euro.",
       "category": "forex",
       "author": "Varejo Investidor Research",
       "personaLead": "lobo",
@@ -1546,8 +1546,8 @@
         "bitcoin-liquidez-e-risco",
         "ciclos-economicos-varejo"
       ],
-      "seoTitle": "Forex, oro e petrolio: come si collegano i mercati | Varejo Investidor",
-      "seoDescription": "Un simulatore separa l’effetto della quotazione in dollari dal costo in real brasiliani.",
+      "seoTitle": "Forex, oro e petrolio: legami tra mercati | Varejo Investidor",
+      "seoDescription": "Analizza tassi reali, shock di offerta e future sul petrolio. Calcola l’effetto del cambio sul costo ipotetico di un barile in euro.",
       "introduction": "Il Brent sale, l’oro scende e il dollaro si rafforza. Non c’è contraddizione: ogni mercato reagisce a forze diverse. Lobo identifica che cosa è cambiato per primo, attraverso quale canale può propagarsi lo shock e quali dati potrebbero smentire l’ipotesi.",
       "blocks": [
         {
@@ -1620,7 +1620,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Brent e WTI sono riferimenti di mercati diversi, con contratti e punti di consegna diversi. Una carica fisica può essere negoziata con un premio o un sconto rispetto all'indice di riferimento. Pesiamo l'origine, il luogo di consegna e le caratteristiche dell'olio. La densità e il contenuto di succo aiutano a determinare quali derivati possono essere prodotti e quanto il trattamento sarà necessario. Una raffineria non è sempre in grado di scambiare un tipo di petrolio per un altro senza cambiare costi o reddito."
+          "text": "Brent e WTI sono riferimenti di mercati diversi, con contratti e punti di consegna distinti. Un carico fisico può essere negoziato con un premio o uno sconto rispetto al prezzo di riferimento. Contano l’origine, il punto di consegna e le caratteristiche del greggio. La densità e il contenuto di zolfo incidono sui prodotti ottenibili e sulla lavorazione necessaria. Una raffineria non sempre può sostituire un tipo di greggio con un altro senza modificare i costi o le rese."
         },
         {
           "type": "paragraph",

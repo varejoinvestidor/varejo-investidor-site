@@ -40,8 +40,8 @@
         "ciclos-economicos-varejo",
         "dolar-juros-e-mercado-global"
       ],
-      "seoTitle": "Bitcoin, likidite ve risk: nelere bakmalı? | Varejo Investidor",
-      "seoDescription": "Bitcoin'te spread, derinlik, slippage ve tutucu anlamak, interaktif bir senaryo ve cüzdan risk örnekleri ile.",
+      "seoTitle": "Bitcoin: likidite, işlem ve risk | Varejo Investidor",
+      "seoDescription": "Emir defterini, alış-satış farkını, fiyat kaymasını ve saklama yöntemlerini inceleyin; fiyat düşüşünün portföye etkisini hesaplayın.",
       "introduction": "Bitcoin fiyatı ekranda 60.000 ABD doları görünüyor, ancak o fiyatta yalnızca küçük bir alış emri olduğunu düşünün. Büyük bir satış emrinin bir bölümü bu fiyattan, kalanı daha düşük bir fiyattan gerçekleşebilir. Ekrandaki fiyat ile işlemin sonucu bu nedenle farklıdır. Lobo üç şeye bakar: işlem maliyetine, pozisyonun portföye etkisine ve varlıkların transferini kimin kontrol ettiğine.",
       "blocks": [
         {
@@ -388,8 +388,8 @@
       "datePublished": "2026-02-26",
       "dateModified": "2026-12-08",
       "image": "/banners/artes/formiga-harpia-v2.webp",
-      "imageAlt": "Formiga para birimlerinin önünde hesaplarını kaydeder",
-      "imageCaption": "Günlük döngü, maliyetler, gelir ve kredi maliyetleri ile günlük olarak gelir.",
+      "imageAlt": "Formiga madeni para yığınlarının yanında harcamalarını kaydediyor.",
+      "imageCaption": "Ekonomik döngü günlük yaşama gelir, harcamalar ve kredi maliyetleri üzerinden yansır.",
       "tags": [
         "döngüleri",
         "likidite",
@@ -402,8 +402,8 @@
         "etfs-acoes-globais-patrimonio",
         "bitcoin-liquidez-e-risco"
       ],
-      "seoTitle": "Bireysel yatırımcı ekonomik döngüleri neden anlamalı? | Varejo Investidor",
-      "seoDescription": "Genişletme, yavaşlama, kırılma ve iyileşme anlamak için Brezilya göstergeleri, bir kas test ve etkileşimli senaryolar ile.",
+      "seoTitle": "Ekonomik döngüler ve bütçe riski | Varejo Investidor",
+      "seoDescription": "Ekonomik döngünün aşamalarını, enflasyonu ve krediyi değerlendirin; gelir şokuna karşı bütçenizin ve nakit rezervinizin dayanıklılığını ölçün.",
       "introduction": "Kredi koşulları sıkılaşır ve aile bütçeleri daralırken ekonomi büyümeye devam edebilir. Aradaki farkı görmek, koşullar değişmeden önce güvenlik payını sınamaya yarar. Amaç bir sonraki çeyreği tahmin etmek değil, geliri, borçları ve portföyü aynı anda neyin etkileyebileceğini anlamaktır.",
       "blocks": [
         {
@@ -438,7 +438,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Bir şirketin parça ev satıyor düşünün. Merkez bankası temel oranını düşürür, ancak banka, eksiklik artarsa tüketici maliyetini yüksek tutabilir. Şirket, hisse senetleri yükselirken şu anda az satabilir çünkü piyasa daha da kötü bir çeyrek bekliyordu. Daha fazla ev satmak, kredi genişletmek ve bir hisse senetinin fiyatını incelemek farklı ajanların kararları, farklı zamanlamalar ve bilgilerle."
+          "text": "Taksitle beyaz eşya satan bir şirket düşünün. Merkez bankası politika faizini düşürse bile temerrütler artıyorsa bankalar tüketici kredilerini pahalı tutabilir. Piyasa daha kötü bir çeyrek beklediği için şirket bugün az satış yaparken hisseleri yükselebilir. Daha fazla beyaz eşya almak, kredi hacmini artırmak ve hisse fiyatını yeniden değerlendirmek farklı aktörlerin, farklı zaman ufukları ve bilgilerle aldığı kararlardır."
         },
         {
           "type": "paragraph",
@@ -707,7 +707,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Aynı şok, şirket gelirlerini azaltabilir, maaşları basabilir ve yeniden finanse edilebilir. bağımlılıklar aramak için, gelir kaynaklarını, kazanılan borçları ve portföy risklerini ilişkilendirin. Örneğin, aynı sektörde yoğunlaşan ücretler ve yatırımlar, çeşitli varlıklar olduğunda bile birlikte acı çekebilir."
+          "text": "Aynı şok şirket gelirlerini azaltabilir, ücretler üzerinde baskı yaratabilir ve yeniden finansmanı pahalılaştırabilir. Bağımlılıkları görmek için gelir kaynaklarını, vadesi gelen borçları ve portföy risklerini birlikte değerlendirin. Örneğin ücretiniz ve yatırımlarınız aynı sektörde yoğunlaşıyorsa birden fazla varlık tutmanıza rağmen ikisi de aynı anda zarar görebilir."
         },
         {
           "type": "persona",
@@ -781,15 +781,15 @@
       "featured": true,
       "title": "Dolar küresel piyasa hakkında ne anlatır?",
       "subtitle": "Faiz beklentileri, kredi ve kur varlık fiyatlarını nasıl etkiler?",
-      "description": "Dolar faiz beklentileri ve finansmanının bir portföyün döviz, kredi ve geri dönüşünü nasıl etkilediğini anlayın.",
+      "description": "Faiz beklentileri ve dolar cinsinden finansmanın döviz kurlarını, kredi koşullarını ve portföy getirisini nasıl etkilediğini inceleyin.",
       "category": "monetary-policy",
       "author": "Varejo Investidor Research",
       "personaLead": "harpia",
       "datePublished": "2026-02-10",
       "dateModified": "2026-12-08",
       "image": "/mercados/editorial/forex-v1.webp",
-      "imageAlt": "Yatırımcılar arasındaki değişim piyasası hakkında yayınlanan açıklama",
-      "imageCaption": "Değişim, para kararlarını kredi, ticaret ve cüzdanla bağlar.",
+      "imageAlt": "Küresel döviz piyasasını anlatan editoryal çizim.",
+      "imageCaption": "Döviz kuru, para politikası kararlarını kredi, ticaret ve yatırım portföyüne bağlar.",
       "tags": [
         "Doları",
         "Para politikası",
@@ -802,8 +802,8 @@
         "ciclos-economicos-varejo",
         "etfs-acoes-globais-patrimonio"
       ],
-      "seoTitle": "Dolar küresel piyasa hakkında ne anlatır? | Varejo Investidor",
-      "seoDescription": "Tahmin edilen faizler, dolar finansmanı ve döviz kurları: Bu kanalların borç, fiyat ve geri dönüşü nasıl etkilediğini, bir portföy simülasyonu ile anlayın.",
+      "seoTitle": "Dolar, faiz ve küresel piyasalar | Varejo Investidor",
+      "seoDescription": "Faiz beklentileri, dolar finansmanı ve kur hareketlerinin borçlara, varlık fiyatlarına ve portföy getirisine etkisini örneklerle inceleyin.",
       "introduction": "Fed faiz indirdiği gün dolar yükselebilir. Piyasa daha büyük bir indirim bekliyorsa ya da yatırımcılar dolar likiditesine yöneliyorsa bu mümkündür. Hareketi anlamak için hangi beklentinin değiştiğine, kredi koşullarına ve hangi pozisyonların dolar geliri veya borcu taşıdığına bakın.",
       "blocks": [
         {
@@ -960,7 +960,7 @@
         },
         {
           "type": "paragraph",
-          "text": "BIS, küresel likidite göstergeleri aracılığıyla yayıncı yetkisi dışındaki alıcılar için yabancı para biriminde kredi eşlik eder. Bu ölçüm, fiyatı çok fazla harekete geçmeden satın alma veya satma olasılığı ile ilgili bir ticaretin likiditesinden farklıdır. Dolarda daha fazla kredi, her pazarın intradiary derinliğe sahip olduğu anlamına gelmez; belirli bir saatte az miktar da küresel finansman eksikliğine işaret etmez. Farklı ölçekler ve sorular vardır."
+          "text": "Uluslararası Ödemeler Bankası (BIS), küresel likidite göstergeleri ile ihraççı para alanı dışındaki borçlulara sağlanan yabancı para kredilerini izler. Bu, fiyatı fazla değiştirmeden alım satım yapabilme olanağını ifade eden işlem likiditesinden farklıdır. Dolar kredilerinin artması tüm piyasaların gün içinde derin olduğu anlamına gelmez; belirli bir saatte düşük hacim de küresel finansman sıkıntısını kanıtlamaz."
         },
         {
           "type": "heading",
@@ -974,7 +974,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Analiz dört gözlemle başlayabilir. Doların geniş bir şekilde veya sadece belirli çiftlerde güçlenip güçlenmediğini gör. Bir süre içinde kamu borçlarının gelirleri ile hareketini karşılaştırın. Özel kredi için gerekli ek ücretin genişlediğini gör. Son olarak, sinyaller aynı anda ortaya çıktığını veya karşılaştırma saatinin değişmediğini gör. Bir günün ilişkisi bir ipucu; şok olmadan ne olacağını tahmin etmez."
+          "text": "Analize dört gözlemle başlayın. Doların genel olarak mı yoksa yalnızca belirli paritelerde mi güçlendiğine bakın. Hareketi farklı vadelerdeki devlet tahvili getirileriyle karşılaştırın. Özel sektör kredilerinde talep edilen risk priminin artıp artmadığını kontrol edin. Son olarak sinyallerin aynı anda ortaya çıkıp çıkmadığını veya karşılaştırma saati değiştiğinde yorumun değişip değişmediğini inceleyin. Tek günlük korelasyon bir ipucudur; şok olmasaydı ne olacağını gösteren bir tahmin değildir."
         },
         {
           "type": "paragraph",
@@ -1182,8 +1182,8 @@
         "ciclos-economicos-varejo",
         "forex-ouro-e-petroleo"
       ],
-      "seoTitle": "Servet birikiminde ETF’ler ve küresel hisseler | Varejo Investidor",
-      "seoDescription": "ETF'leri ve küresel hisse senetlerini nasıl birleştirdiğinizi, aşırı mevduat ve döviz maruz kalmasını nasıl ölçeceğinizi ve portföyünüzü net kriterlerle nasıl dengeleyeceğinizi öğrenin.",
+      "seoTitle": "ETF ve küresel hisselerle çeşitlendirme | Varejo Investidor",
+      "seoDescription": "Portföydeki örtüşen varlıkları, kur riskini, maliyetleri ve yeniden dengeleme kurallarını varsayımsal örneklerle değerlendirin.",
       "introduction": "Bir portföy çok sayıda menkul kıymet içerse bile birkaç şirkete, tek bir sektöre veya para birimine bağımlı kalabilir. ETF ya da yabancı hisse seçmeden önce her pozisyonun rolünü ve portföyün tamamını nasıl etkilediğini belirleyin. Aşağıdaki sayılar yöntemi anlatan varsayımlardır.",
       "blocks": [
         {
@@ -1455,7 +1455,7 @@
           "type": "persona",
           "persona": "harpia",
           "title": "Harpiye Okuma",
-          "text": "Ağırlıklara bakmanın yanı sıra, fonun yetkisi, muhafız ve servetin finanse edilmesi gereken harcamaların para birimi kaydedilir."
+          "text": "Portföy ağırlıklarının yanı sıra fonun tabi olduğu hukuk alanını, saklama kuruluşunu ve birikimle karşılanacak harcamaların para birimini kaydedin."
         },
         {
           "type": "heading",
@@ -1535,7 +1535,7 @@
       "datePublished": "2026-02-18",
       "dateModified": "2026-12-08",
       "image": "/mercados/editorial/forex-v1.webp",
-      "imageAlt": "Lobo para birimleri yanında küresel ticaret rotalarını inceliyor.",
+      "imageAlt": "Lobo, madeni para yığınlarının yanındaki kürede ticaret rotalarını inceliyor.",
       "imageCaption": "Lobo, fiyatları yorumlamadan önce para ve mal akışlarını inceler.",
       "tags": [
         "Forex",
@@ -1549,8 +1549,8 @@
         "bitcoin-liquidez-e-risco",
         "ciclos-economicos-varejo"
       ],
-      "seoTitle": "Forex, altın ve petrol: piyasalar nasıl bağlantılı? | Varejo Investidor",
-      "seoDescription": "Forex, altın ve petrol nasıl bir araya gelir, neden ilişkiler değişir ve uluslararası döviz ve fiyat kombinasyon etkisi nasıl hesaplanır.",
+      "seoTitle": "Forex, altın ve petrol arasındaki ilişki | Varejo Investidor",
+      "seoDescription": "Reel faiz, arz şoku ve petrol vadeli kontratlarını inceleyin; uluslararası fiyat ve kur değişiminin alım maliyetine etkisini hesaplayın.",
       "introduction": "Brent yükseldi, altın düştü ve dolar değer kazandı. Her piyasanın dinamikleri farklı olduğu için bu üç haber birbiriyle çelişmez. Lobo önce neyin değiştiğine, şokun hangi kanaldan yayılabileceğine ve hangi verinin hipotezi zayıflatacağına bakar.",
       "blocks": [
         {
@@ -1623,7 +1623,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Brent ve WTI farklı pazarların referansları, farklı sözleşmeler ve teslim noktaları ile. bir fiziksel yük referans endeksi ile karşılaştırıldığında bir ödül veya indirim ile ticaret edilebilir. kaynak, teslim yeri ve petrol özellikleri ağırlıyor. yoğunluk ve tuz içeriği hangi türevlerin üretilebilir ve ne kadar işleme gerekecek belirlemeye yardımcı olur. bir rafine fabrikası her zaman maliyet veya gelir değişikliği olmadan bir tür petrolü diğerine değiştiremez."
+          "text": "Brent ve WTI, sözleşmeleri ve teslimat noktaları farklı olan petrol piyasalarının referanslarıdır. Fiziksel bir petrol kargosu referans fiyatına göre prim veya iskonto ile işlem görebilir. Menşe, teslimat noktası ve ham petrolün özellikleri önemlidir. Yoğunluk ve kükürt içeriği hangi ürünlerin elde edilebileceğini ve gereken işleme düzeyini belirler. Bir rafineri, maliyet veya ürün verimi değişmeden her zaman bir ham petrol türünü diğeriyle değiştiremez."
         },
         {
           "type": "paragraph",

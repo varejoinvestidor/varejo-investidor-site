@@ -40,8 +40,8 @@
         "ciclos-economicos-varejo",
         "dolar-juros-e-mercado-global"
       ],
-      "seoTitle": "Bitcoin, thanh khoản và rủi ro: cần theo dõi điều gì?",
-      "seoDescription": "Đọc sổ lệnh Bitcoin, so sánh các loại lệnh và phương thức lưu ký, đồng thời ước tính tác động của một đợt giảm giá lên danh mục.",
+      "seoTitle": "Bitcoin: thanh khoản, giao dịch và rủi ro | Varejo Investidor",
+      "seoDescription": "Tìm hiểu sổ lệnh, chênh lệch giá, trượt giá và lưu ký Bitcoin. Dùng ví dụ giả định để đánh giá ảnh hưởng của giá giảm lên danh mục.",
       "introduction": "Giả sử Bitcoin đang được niêm yết ở mức 60.000 USD nhưng chỉ có một lệnh mua nhỏ tại mức giá đó. Nếu bán vị thế lớn hơn, bạn có thể chỉ bán được một phần ở mức 60.000 USD, phần còn lại phải bán thấp hơn. Đó là khoảng cách giữa giá trên màn hình và kết quả giao dịch. Lobo đặt ba câu hỏi: giao dịch tốn bao nhiêu, khoản đầu tư chiếm bao nhiêu trong danh mục và ai có quyền chuyển tài sản?",
       "blocks": [
         {
@@ -398,8 +398,8 @@
         "etfs-acoes-globais-patrimonio",
         "bitcoin-liquidez-e-risco"
       ],
-      "seoTitle": "Vì sao nhà đầu tư cá nhân cần hiểu chu kỳ kinh tế?",
-      "seoDescription": "Nhận biết các giai đoạn của chu kỳ, đọc dữ liệu hoạt động, lạm phát và tín dụng, rồi kiểm tra ngân sách trước cú sốc thu nhập.",
+      "seoTitle": "Chu kỳ kinh tế và rủi ro ngân sách | Varejo Investidor",
+      "seoDescription": "Nhận diện các giai đoạn của chu kỳ, phân tích lạm phát và tín dụng, kiểm tra khả năng chịu đựng của ngân sách khi thu nhập giảm.",
       "introduction": "Kinh tế vẫn có thể tăng trưởng trong lúc tín dụng bị siết và các gia đình đã phải thắt chặt chi tiêu. Nhận ra các chuyển động khác nhau giúp nhà đầu tư kiểm tra biên an toàn trước khi tình hình thay đổi. Mục tiêu không phải đoán quý sau mà là hiểu điều gì có thể đồng thời tác động đến thu nhập, nợ và danh mục.",
       "blocks": [
         {
@@ -798,8 +798,8 @@
         "ciclos-economicos-varejo",
         "etfs-acoes-globais-patrimonio"
       ],
-      "seoTitle": "Đồng đô la cho biết gì về thị trường toàn cầu?",
-      "seoDescription": "Tìm hiểu cách kỳ vọng lãi suất và vốn vay bằng USD ảnh hưởng tới tỷ giá, tín dụng và lợi nhuận danh mục.",
+      "seoTitle": "USD, lãi suất và thị trường toàn cầu | Varejo Investidor",
+      "seoDescription": "Hiểu tác động của kỳ vọng lãi suất, vốn vay bằng USD và tỷ giá đến nợ, giá tài sản và lợi suất danh mục đầu tư.",
       "introduction": "Đồng đô la có thể tăng ngay ngày Cục Cục Dự trữ Liên bang Mỹ hạ lãi suất, chẳng hạn khi thị trường kỳ vọng mức giảm lớn hơn hoặc nhà đầu tư tìm tiền mặt bằng USD. Hãy xem kỳ vọng đổi thế nào, tín dụng phản ứng ra sao và những vị thế nào có khoản thu hoặc nợ bằng USD.",
       "blocks": [
         {
@@ -1178,8 +1178,8 @@
         "ciclos-economicos-varejo",
         "forex-ouro-e-petroleo"
       ],
-      "seoTitle": "ETF và cổ phiếu toàn cầu trong xây dựng tài sản",
-      "seoDescription": "Nhận diện tài sản trùng lặp, tính ảnh hưởng của tỷ giá và đặt quy tắc tái cân bằng danh mục quốc tế.",
+      "seoTitle": "ETF và cổ phiếu toàn cầu: đa dạng hóa | Varejo Investidor",
+      "seoDescription": "Nhận diện tài sản trùng lặp, đánh giá rủi ro tỷ giá và chi phí, xây dựng quy tắc tái cân bằng danh mục quốc tế.",
       "introduction": "Một danh mục có nhiều mã vẫn có thể phụ thuộc vào vài doanh nghiệp, một ngành hoặc một đồng tiền. Trước khi chọn ETF hay cổ phiếu nước ngoài, hãy xác định vai trò từng vị thế và kiểm tra tác động lên toàn bộ danh mục. Số liệu dưới đây là giả định để minh họa phương pháp.",
       "blocks": [
         {
@@ -1520,7 +1520,7 @@
       "status": "published",
       "title": "Forex, vàng và dầu mỏ liên hệ với nhau thế nào?",
       "subtitle": "Cách phân biệt cú sốc cung, biến động USD và thay đổi nhu cầu",
-      "description": "Dùng các kịch bản giả định để hiểu ngoại hối, vàng và dầu mỏ, đồng thời tách giá bằng USD khỏi chi phí bằng BRL.",
+      "description": "Dùng các kịch bản giả định để hiểu mối liên hệ giữa ngoại hối, vàng và dầu mỏ, tách giá dầu bằng USD khỏi chi phí mua bằng VND.",
       "category": "forex",
       "author": "Varejo Investidor Research",
       "personaLead": "lobo",
@@ -1541,8 +1541,8 @@
         "bitcoin-liquidez-e-risco",
         "ciclos-economicos-varejo"
       ],
-      "seoTitle": "Forex, vàng và dầu mỏ liên hệ với nhau thế nào?",
-      "seoDescription": "Dùng các kịch bản giả định để hiểu ngoại hối, vàng và dầu mỏ, đồng thời tách giá bằng USD khỏi chi phí bằng BRL.",
+      "seoTitle": "Ngoại hối, vàng và dầu: liên hệ thị trường | Varejo Investidor",
+      "seoDescription": "Phân tích lãi suất thực, cú sốc nguồn cung và hợp đồng dầu tương lai. Tính ảnh hưởng của tỷ giá đến chi phí nhập dầu giả định.",
       "introduction": "Brent tăng, vàng giảm, USD mạnh lên. Ba tin này có thể cùng đúng vì mỗi thị trường chịu các lực khác nhau. Lobo xác định điều gì thay đổi trước, cú sốc có thể truyền qua kênh nào và dữ liệu nào sẽ bác bỏ giả thuyết.",
       "blocks": [
         {
@@ -1615,7 +1615,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Brent và WTI là các tham chiếu của các thị trường khác nhau, với các hợp đồng và điểm giao hàng khác nhau. Một hàng hóa vật lý có thể được giao dịch với tiền thưởng hoặc giảm giá so với chỉ số tham chiếu. Họ cân nặng nguồn gốc, vị trí giao hàng và đặc điểm của dầu. Mộ dày và hàm lượng muối giúp xác định các sản phẩm dẫn nguồn có thể được sản xuất và bao nhiêu xử lý sẽ được yêu cầu. Một nhà máy xăng không phải lúc nào cũng có thể trao đổi một loại dầu với một loại khác mà không thay đổi chi phí hoặc thu nhập."
+          "text": "Brent và WTI là các chuẩn giá của những thị trường khác nhau, với điều kiện hợp đồng và điểm giao hàng riêng. Một lô dầu thực tế có thể giao dịch ở mức cao hơn hoặc thấp hơn giá tham chiếu. Nguồn gốc, địa điểm giao hàng và đặc tính dầu thô đều quan trọng. Tỷ trọng và hàm lượng lưu huỳnh ảnh hưởng đến loại sản phẩm thu được và mức độ xử lý cần thiết. Nhà máy lọc dầu không phải lúc nào cũng thay thế được loại dầu thô này bằng loại khác mà không làm thay đổi chi phí hoặc sản lượng."
         },
         {
           "type": "paragraph",

@@ -40,8 +40,8 @@
         "ciclos-economicos-varejo",
         "dolar-juros-e-mercado-global"
       ],
-      "seoTitle": "Bitcoin, likuiditas, dan risiko: apa yang perlu diperhatikan? | Varejo Investidor",
-      "seoDescription": "Memahami spread, kedalaman, slippage dan penjagaan di Bitcoin dengan skenario interaktif dan contoh risiko untuk dompet.",
+      "seoTitle": "Bitcoin: likuiditas, eksekusi dan risiko | Varejo Investidor",
+      "seoDescription": "Pelajari buku order, spread, slippage dan kustodi Bitcoin. Gunakan contoh hipotetis untuk menilai dampak penurunan harga terhadap portofolio.",
       "introduction": "Bayangkan harga Bitcoin tercatat US$ 60.000, tetapi hanya ada sedikit permintaan beli pada harga itu. Saat posisi yang lebih besar dijual, sebagian mungkin laku pada US$ 60.000 dan sisanya pada harga yang lebih rendah. Inilah bedanya kuotasi di layar dengan hasil transaksi. Lobo melihat tiga hal: biaya transaksi, dampak posisi pada portofolio, dan siapa yang mengendalikan akses ke aset.",
       "blocks": [
         {
@@ -398,8 +398,8 @@
         "etfs-acoes-globais-patrimonio",
         "bitcoin-liquidez-e-risco"
       ],
-      "seoTitle": "Mengapa investor ritel perlu memahami siklus ekonomi? | Varejo Investidor",
-      "seoDescription": "Memahami ekspansi, perlambatan, kontraksi dan pemulihan dengan indikator Brasil, tes kas dan skenario interaktif.",
+      "seoTitle": "Siklus ekonomi dan risiko anggaran | Varejo Investidor",
+      "seoDescription": "Pahami tahapan siklus, inflasi dan kredit, lalu uji ketahanan anggaran serta cadangan kas ketika pendapatan turun.",
       "introduction": "Ekonomi masih bisa tumbuh saat kredit mengetat dan rumah tangga sudah merasakan anggarannya menyusut. Dengan memahami perbedaan ini, investor bisa menguji bantalan keuangannya sebelum kondisi memburuk. Tujuannya bukan menebak kuartal berikutnya, melainkan memahami apa yang dapat menekan pendapatan, utang, dan portofolio sekaligus.",
       "blocks": [
         {
@@ -434,7 +434,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Pertimbangkan sebuah perusahaan yang menjual rumah tangga yang terparselled. Bank pusat dapat mengurangi tingkat dasar, tetapi bank dapat menjaga biaya konsumen tinggi jika ketidakpastian meningkat. Perusahaan dapat menjual sedikit di saat ini saat sahamnya naik karena pasar mengharapkan suku tahun yang lebih buruk. Membeli lebih banyak rumah tangga, memperluas kredit dan meninjau harga saham adalah keputusan agen yang berbeda, dengan waktu dan informasi yang berbeda."
+          "text": "Bayangkan perusahaan yang menjual peralatan rumah tangga secara cicilan. Bank sentral dapat menurunkan suku bunga acuan, tetapi bank tetap bisa mengenakan biaya kredit konsumen yang tinggi jika kredit macet meningkat. Penjualan perusahaan mungkin rendah sementara harga sahamnya naik karena pasar mengantisipasi kuartal yang lebih buruk. Pembelian peralatan, perluasan kredit, dan penilaian kembali harga saham adalah keputusan pelaku yang berbeda, dengan waktu dan informasi yang berbeda."
         },
         {
           "type": "paragraph",
@@ -703,7 +703,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Shock yang sama dapat mengurangi pendapatan perusahaan, menekan gaji dan menahan refinansi. Untuk mencari ketergantungan, hubungkan sumber pendapatan, hutang yang menang dan risiko portfolio. Gaji dan investasi yang terkonsentrasi di sektor yang sama, misalnya, dapat menderita bersama-sama bahkan ketika ada aset yang berbeda."
+          "text": "Guncangan yang sama dapat menekan pendapatan perusahaan, upah, dan meningkatkan biaya pembiayaan kembali. Untuk menemukan ketergantungan, hubungkan sumber pendapatan, utang yang jatuh tempo, dan risiko portofolio. Gaji serta investasi yang terkonsentrasi pada sektor yang sama dapat terdampak bersamaan meskipun portofolio memiliki sejumlah aset."
         },
         {
           "type": "persona",
@@ -798,8 +798,8 @@
         "ciclos-economicos-varejo",
         "etfs-acoes-globais-patrimonio"
       ],
-      "seoTitle": "Apa yang diungkap dolar tentang pasar global? | Varejo Investidor",
-      "seoDescription": "Jatuh yang diharapkan, pembiayaan dalam dolar dan pertukaran mata uang: memahami bagaimana saluran ini mempengaruhi hutang, harga dan pulangan, dengan simulasi dompet.",
+      "seoTitle": "Dolar, suku bunga dan pasar global | Varejo Investidor",
+      "seoDescription": "Pelajari pengaruh ekspektasi suku bunga, pembiayaan dolar dan kurs terhadap utang, harga aset serta imbal hasil portofolio.",
       "introduction": "Dolar bisa menguat pada hari Federal Reserve menurunkan suku bunga. Hal ini mungkin terjadi jika pasar mengharapkan pemangkasan yang lebih besar atau investor beralih ke kas dalam dolar. Untuk memahami pergerakannya, lihat perubahan ekspektasi, kondisi kredit, dan posisi mana yang memiliki pendapatan atau utang dalam dolar AS.",
       "blocks": [
         {
@@ -956,7 +956,7 @@
         },
         {
           "type": "paragraph",
-          "text": "BIS menyertai kredit mata uang asing untuk penerima di luar yurisdiksi yang mengeluarkan melalui indikator likiditas global mereka. langkah ini berbeda dengan likiditas perdagangan, yang berkaitan dengan kemungkinan membeli atau menjual tanpa banyak menggerakkan harga. kredit lebih banyak dalam dolar tidak berarti bahwa setiap pasar memiliki kedalaman intradiary; volume kecil pada waktu tertentu juga tidak menunjukkan kekurangan pembiayaan global. Ini adalah skala dan pertanyaan yang berbeda."
+          "text": "Bank for International Settlements (BIS) memantau kredit dalam mata uang asing bagi peminjam di luar yurisdiksi penerbit mata uang melalui indikator likuiditas globalnya. Ukuran ini berbeda dari likuiditas transaksi, yaitu kemampuan membeli atau menjual tanpa banyak mengubah harga. Kredit dolar yang lebih besar tidak berarti setiap pasar memiliki kedalaman intrahari yang memadai; volume yang kecil pada jam tertentu juga tidak membuktikan kelangkaan pendanaan global."
         },
         {
           "type": "heading",
@@ -970,7 +970,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Analisis dapat dimulai dengan empat observasi. lihat apakah dolar memperkuat secara luas atau hanya dalam pasangan tertentu. bandingkan pergerakan dengan pendapatan sekuritas publik dalam waktu lebih dari satu waktu. lihat apakah gaji tambahan yang diperlukan dalam kredit pribadi telah diperluas. Akhirnya, lihat apakah sinyal muncul pada saat yang sama atau jika waktu perbandingan berubah mengubah sejarah. korelasi satu hari adalah petunjuk; itu bukan anggaran apa yang akan terjadi tanpa kejutan."
+          "text": "Mulailah analisis dengan empat pengamatan. Periksa apakah dolar menguat secara luas atau hanya terhadap pasangan mata uang tertentu. Bandingkan pergerakan dengan imbal hasil surat utang pemerintah untuk beberapa jatuh tempo. Lihat apakah premi kredit swasta melebar. Terakhir, periksa apakah sinyal muncul pada waktu yang sama atau perubahan waktu perbandingan mengubah interpretasi. Korelasi satu hari adalah petunjuk, bukan perkiraan tentang apa yang akan terjadi tanpa guncangan."
         },
         {
           "type": "paragraph",
@@ -1157,15 +1157,15 @@
       "status": "published",
       "title": "Membangun kekayaan dengan ETF dan saham global",
       "subtitle": "Memadukan inti portofolio global, posisi individual, dan eksposur mata uang",
-      "description": "Pelajari cara mengidentifikasi aset berulang, menghitung efek pertukaran dan menetapkan aturan untuk menyeimbangkan kembali portofolio internasional.",
+      "description": "Pelajari cara mengidentifikasi aset yang tumpang tindih, menghitung dampak nilai tukar, dan menetapkan aturan penyeimbangan ulang portofolio internasional.",
       "category": "wealth",
       "author": "Varejo Investidor Research",
       "personaLead": "formiga",
       "datePublished": "2026-03-08",
       "dateModified": "2026-12-08",
       "image": "/mercados/editorial/etfs-v1.webp",
-      "imageAlt": "Harpia di Xylogravura melihat dua keranjang aset global",
-      "imageCaption": "Komposisi kursi menunjukkan apakah ada sumber risiko yang berbeda atau hanya dua kendaraan untuk aset yang sama.",
+      "imageAlt": "Harpia mengamati dua keranjang aset global dalam ilustrasi cukil kayu.",
+      "imageCaption": "Komposisi aset menunjukkan apakah sumber risikonya berbeda atau dua instrumen hanya memegang aset yang sama.",
       "tags": [
         "ETF",
         "Tindakan Internasional",
@@ -1178,8 +1178,8 @@
         "ciclos-economicos-varejo",
         "forex-ouro-e-petroleo"
       ],
-      "seoTitle": "Membangun kekayaan dengan ETF dan saham global | Varejo Investidor",
-      "seoDescription": "Lihat bagaimana menggabungkan ETF dan saham global, mengukur kelebihan dan eksposur mata uang, dan menyeimbangkan kembali portofolio dengan kriteria yang jelas.",
+      "seoTitle": "ETF dan saham global: diversifikasi | Varejo Investidor",
+      "seoDescription": "Kenali tumpang tindih aset, risiko kurs dan biaya. Pelajari cara menetapkan aturan penyeimbangan ulang portofolio global.",
       "introduction": "Portofolio bisa memuat banyak kode saham dan tetap bergantung pada segelintir perusahaan, satu sektor, atau satu mata uang. Sebelum memilih ETF atau saham asing, tentukan peran tiap posisi dan periksa dampaknya pada keseluruhan portofolio. Angka berikut bersifat hipotetis untuk menjelaskan metodenya.",
       "blocks": [
         {
@@ -1431,7 +1431,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Tindakan individu memungkinkan untuk mengkaji demonstrasi dan membangun tesis sendiri, tetapi menambah risiko yang didistribusikan oleh indeks yang luas: ketergantungan pada garis pendapatan, refinancing hutang, manajemen dan penilaian perusahaan. Jika hipotesis adalah pertumbuhan pendapatan, perhatikan apakah margin dan aliran tunai mengkonfirmasi tesis. Untuk mengukur berat, bayangkan penurunan 40% di posisi yang mewakili 10% dari portfolio: secara terpisah, itu akan mengurangi nilai total sebanyak 4%, sebelum mempertimbangkan perubahan di posisi lain."
+          "text": "Saham individual memungkinkan investor menelaah laporan keuangan dan membangun tesis sendiri, tetapi menambahkan risiko yang disebarkan oleh indeks luas: ketergantungan pada sumber pendapatan, pembiayaan kembali utang, tata kelola, dan valuasi perusahaan. Jika hipotesisnya adalah pertumbuhan pendapatan, periksa apakah margin dan arus kas mendukung tesis tersebut. Penurunan 40% pada posisi yang mencakup 10% dari portofolio akan mengurangi nilai total sebesar 4%, sebelum memperhitungkan perubahan posisi lain."
         },
         {
           "type": "heading",
@@ -1451,7 +1451,7 @@
           "type": "persona",
           "persona": "harpia",
           "title": "Bacaan Harp",
-          "text": "Selain melihat berat badan, ia mencatat yurisdiksi dana, penjaga dan mata uang biaya yang akan dibutuhkan untuk membiayai harta benda."
+          "text": "Selain bobot aset, catat yurisdiksi dana, kustodian, serta mata uang pengeluaran yang akan dibiayai dari kekayaan tersebut."
         },
         {
           "type": "heading",
@@ -1527,8 +1527,8 @@
       "datePublished": "2026-02-18",
       "dateModified": "2026-12-08",
       "image": "/mercados/editorial/forex-v1.webp",
-      "imageAlt": "Singa di Xylogravura mengamati jalur perdagangan di sebuah dunia di samping pil mata uang",
-      "imageCaption": "Singa melihat ke mana uang dan barang-barang pergi sebelum menafsirkan harga.",
+      "imageAlt": "Lobo mengamati rute perdagangan pada globe di samping tumpukan koin.",
+      "imageCaption": "Lobo mengamati arus uang dan barang sebelum menafsirkan harga.",
       "tags": [
         "Forex",
         "emas",
@@ -1541,8 +1541,8 @@
         "bitcoin-liquidez-e-risco",
         "ciclos-economicos-varejo"
       ],
-      "seoTitle": "Forex, emas, dan minyak: bagaimana ketiga pasar terhubung? | Varejo Investidor",
-      "seoDescription": "Lihat bagaimana Forex, emas dan minyak terhubung, mengapa korelasi berubah, dan bagaimana menghitung efek gabungan mata uang dan harga internasional.",
+      "seoTitle": "Forex, emas dan minyak: kaitan pasar | Varejo Investidor",
+      "seoDescription": "Bedakan suku bunga riil, guncangan pasokan dan kontrak berjangka minyak. Hitung dampak kurs terhadap biaya pembelian hipotetis.",
       "introduction": "Brent naik, emas turun, dan dolar menguat. Ketiganya bisa terjadi sekaligus tanpa bertentangan karena setiap pasar memiliki penggerak sendiri. Lobo melihat mana yang berubah lebih dulu, melalui jalur mana guncangan dapat merambat, dan data apa yang bisa membantah hipotesisnya.",
       "blocks": [
         {
@@ -1615,7 +1615,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Brent dan WTI adalah referensi pasar yang berbeda, dengan kontrak dan titik pengiriman yang berbeda. Kargo fisik dapat diperdagangkan dengan hadiah atau diskon berbanding indeks referensi. Berat asal, lokasi pengiriman dan karakteristik minyak. kepadatan dan kandungan garam membantu menentukan derivatif apa yang dapat diproduksi dan berapa banyak pemprosesan yang diperlukan. sebuah refinery tidak selalu dapat menukar satu jenis minyak dengan yang lain tanpa mengubah biaya atau penghasilan."
+          "text": "Brent dan WTI merupakan acuan untuk pasar yang berbeda, dengan kontrak dan titik penyerahan yang berbeda. Kargo fisik dapat diperdagangkan dengan premi atau diskon terhadap harga acuan. Asal, tempat penyerahan, dan karakteristik minyak mentah perlu diperhatikan. Kepadatan dan kandungan sulfur memengaruhi jenis produk yang dapat dihasilkan serta proses pengolahan yang diperlukan. Kilang tidak selalu dapat mengganti satu jenis minyak mentah dengan jenis lain tanpa perubahan biaya atau hasil produksi."
         },
         {
           "type": "paragraph",
