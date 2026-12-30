@@ -68,23 +68,22 @@ export function MesaContent({ locale }: { locale: SupportedLocale }) {
           </header>
           {locale === "pt" && (
             <section id="vivendo-de-mesa-proprietaria" className={styles.ebookBanner} aria-labelledby="mesa-ebook-title">
-              <div>
-                <span className={styles.eyebrow}>Varejo Investidor · Formação complementar</span>
-                <h2 id="mesa-ebook-title">Vivendo de Mesa Proprietária</h2>
-                <p>Antes de pagar por uma avaliação, entenda como funciona uma mesa proprietária, quais regras podem limitar suas operações e como estruturar sua gestão de risco. Um material educacional pensado para traders que desejam estudar esse mercado com mais critério e disciplina.</p>
-                <ul>
-                  <li>Ebook revisado de 110 páginas sobre mesas proprietárias, Forex e programas de avaliação.</li>
-                  <li>Planilha de gerenciamento de risco para organizar suas operações.</li>
-                  <li>Estudo de custos, limites de perda e regras de consistência.</li>
-                </ul>
-                <p className={styles.ebookNote}>Material educacional: não garante aprovação, acesso a capital financiado, saques ou resultados financeiros. Consulte as regras oficiais de cada programa.</p>
-              </div>
-              <div className={styles.ebookPurchase}>
-                <FinanceCardMark kind="research" />
-                <span className={styles.eyebrow}>Ebook + planilha</span>
-                <strong className={styles.ebookPrice}>R$ 79,90</strong>
-                <p>Pagamento único · Edição em português</p>
-                <a className={styles.button} href="https://lastlink.com/p/C31E62179/checkout-payment/">Compre agora</a>
+              <div className="grid min-w-0 gap-6 md:grid-cols-[minmax(150px,240px)_minmax(0,1fr)] md:items-center lg:grid-cols-[minmax(160px,220px)_minmax(0,1fr)_minmax(180px,240px)]">
+                <div className="mx-auto w-full max-w-[220px]">
+                  <Image src="/products/ebook-mesa-proprietaria.png" alt="Capa do ebook Vivendo de Mesa Proprietária" width={768} height={1200}
+                    className="h-auto max-h-[330px] w-full rounded-sm object-contain" sizes="(max-width: 768px) 70vw, 220px" />
+                </div>
+                <div className="min-w-0 [overflow-wrap:anywhere]">
+                  <p className={styles.ebookKicker}>Varejo Investidor · Formação complementar</p>
+                  <h2 id="mesa-ebook-title" className="mt-3 font-serif text-3xl leading-tight sm:text-4xl">Vivendo de Mesa Proprietária</h2>
+                  <p className="mt-4 text-base leading-7">Antes de pagar por uma avaliação, entenda como funcionam as mesas proprietárias, as regras operacionais do Forex, os limites de perda e a gestão de risco. Um material educacional para traders que desejam estudar esse mercado com mais critério e disciplina.</p>
+                  <p className="mt-3 text-sm leading-7">Ebook revisado de 110 páginas + planilha de gerenciamento de risco. Estudo de custos, regras de consistência, programas de avaliação e execução. Material educacional, sem garantia de aprovação, acesso a capital financiado, saques ou resultados financeiros.</p>
+                </div>
+                <aside data-mesa-purchase className={`min-w-0 rounded-sm border border-neutral-500/40 p-5 text-center md:col-span-2 lg:col-span-1 ${styles.ebookPurchase}`}>
+                  <p className="text-sm font-semibold">Pagamento único</p>
+                  <p className="mt-2 font-serif text-4xl leading-tight"><bdi>R$ 79,90</bdi></p>
+                  <a href="https://lastlink.com/p/C31E62179/checkout-payment/" className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-sm vi-site-btn vi-site-btn-primary px-4 py-3 font-semibold">Compre agora</a>
+                </aside>
               </div>
             </section>
           )}
