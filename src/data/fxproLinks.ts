@@ -23,6 +23,8 @@ export const fxproLinks: Record<Locale, string> = {
   pl: "https://direct.fxpro.group/en/partner/77014650?platform=web",
   tl: "https://direct.fxpro.group/en/partner/77014650?platform=web",
   he: "https://direct.fxpro.group/en/partner/77014650?platform=web",
+  uk: "https://direct.fxpro.group/en/partner/77014650?platform=web",
+  ms: "https://direct.fxpro.group/en/partner/77014650?platform=web",
 };
 
 export const fxproButtonLabels: Record<Locale, string> = {
@@ -35,9 +37,9 @@ export const fxproButtonLabels: Record<Locale, string> = {
   fa: "\u0627\u0641\u062a\u062a\u0627\u062d \u062d\u0633\u0627\u0628 FXPro",
   hi: "FXPro Account \u0916\u094b\u0932\u0947\u0902",
   ar: "\u0641\u062a\u062d \u062d\u0633\u0627\u0628 FXPro",
-  tr: "FXPro Hesabi Ac",
+  tr: "FXPro Hesabı Aç",
   id: "Buka Akun FXPro",
-  vi: "Mo Tai Khoan FXPro",
+  vi: "Mở tài khoản FXPro",
   th: "\u0e40\u0e1b\u0e34\u0e14\u0e1a\u0e31\u0e0d\u0e0a\u0e35 FXPro",
   ru: "\u041e\u0442\u043a\u0440\u044b\u0442\u044c \u0441\u0447\u0435\u0442 FXPro",
   ur: "FXPro \u0627\u06a9\u0627\u0624\u0646\u0679 \u06a9\u06be\u0648\u0644\u06cc\u06ba",
@@ -45,7 +47,9 @@ export const fxproButtonLabels: Record<Locale, string> = {
   ja: "FXPro\u53e3\u5ea7\u3092\u958b\u8a2d",
   ko: "FXPro \uacc4\uc88c \uac1c\uc124",
   zh: "\u5f00\u8bbe FXPro \u8d26\u6237",
-  pl: "Otworz konto FXPro",
+  pl: "Otwórz konto FXPro",
   tl: "Magbukas ng FXPro Account",
   he: "פתחו חשבון FXPro",
+  uk: "Відкрити рахунок FXPro",
+  ms: "Buka akaun FXPro",
 };
