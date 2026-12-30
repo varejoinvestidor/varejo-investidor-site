@@ -73,7 +73,7 @@ export function MesaContent({ locale }: { locale: SupportedLocale }) {
                 <h2 id="mesa-ebook-title">Vivendo de Mesa Proprietária</h2>
                 <p>Antes de pagar por uma avaliação, entenda como funciona uma mesa proprietária, quais regras podem limitar suas operações e como estruturar sua gestão de risco. Um material educacional pensado para traders que desejam estudar esse mercado com mais critério e disciplina.</p>
                 <ul>
-                  <li>Ebook sobre mesas proprietárias e programas de avaliação.</li>
+                  <li>Ebook revisado de 110 páginas sobre mesas proprietárias, Forex e programas de avaliação.</li>
                   <li>Planilha de gerenciamento de risco para organizar suas operações.</li>
                   <li>Estudo de custos, limites de perda e regras de consistência.</li>
                 </ul>
@@ -84,8 +84,7 @@ export function MesaContent({ locale }: { locale: SupportedLocale }) {
                 <span className={styles.eyebrow}>Ebook + planilha</span>
                 <strong className={styles.ebookPrice}>R$ 79,90</strong>
                 <p>Pagamento único · Edição em português</p>
-                <button type="button" className={styles.ebookDisabled} disabled>Disponível em breve</button>
-                <p className={styles.ebookNote}>A nova oferta está em preparação. O pagamento será liberado após a validação.</p>
+                <a className={styles.button} href="https://lastlink.com/p/C31E62179/checkout-payment/">Compre agora</a>
               </div>
             </section>
           )}
