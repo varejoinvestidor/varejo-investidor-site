@@ -82,20 +82,16 @@
   }
 }
 
-/* Ebook product banner: shared theme tokens and responsive reading order. */
+/* Match the Domine o Ichimoku storefront: original cover, text and a simple payment panel. */
 .ebookBanner {
-  display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, .8fr);
-  align-items: center; gap: clamp(18px, 4vw, 42px);
-  background: var(--desk-card); border: 1px solid var(--desk-line);
-  border-radius: .85rem; padding: clamp(20px, 4vw, 40px);
-  margin-top: clamp(24px, 4vw, 44px); scroll-margin-top: 7rem;
+  margin-block: 2.5rem; padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 1.75rem);
+  width: 100%; scroll-margin-top: 7rem; border: 1px solid rgb(115 115 115 / 40%);
+  border-radius: 2px; overflow: hidden; background: #fff; color: #16130f;
 }
-.ebookBanner > * { min-width: 0; }
-.ebookBanner h2 { color: var(--desk-text); font-size: clamp(1.65rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.12; margin: .55rem 0 .75rem; }
-.ebookBanner ul { list-style: disc; padding-inline-start: 1.3rem; margin-block: .85rem; }
-.ebookBanner li { color: var(--desk-text); margin-block: .35rem; line-height: 1.5; }
-.ebookPurchase { border: 1px solid var(--desk-line); border-radius: .65rem; padding: clamp(16px, 2.8vw, 26px); background: var(--desk-highlight); }
-.ebookPrice { display: block; color: var(--desk-text); font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 800; margin-block: .35rem; font-variant-numeric: tabular-nums; }
-.ebookDisabled { display: block; width: 100%; min-height: 48px; padding: .7rem 1rem; margin-top: 1rem; border: 1px solid var(--desk-line); border-radius: .45rem; background: var(--desk-card); color: var(--desk-sub); font-weight: 750; cursor: not-allowed; opacity: 1; }
-.ebookNote { font-size: .88rem; margin-top: .8rem; }
-@media (max-width: 760px) { .ebookBanner { grid-template-columns: minmax(0, 1fr); } }
+.ebookBanner h2 { color: inherit !important; }
+.ebookBanner p { color: inherit !important; }
+.ebookBanner .ebookKicker { font-size: .75rem; font-weight: 600; letter-spacing: .12em; color: #76551e !important; }
+.ebookPurchase { background: transparent !important; color: inherit !important; }
+.ebookPurchase bdi { color: inherit !important; }
+:global(html[data-site-theme="dark"]) .ebookBanner { background: #050505 !important; color: #f7f3eb !important; }
+:global(html[data-site-theme="dark"]) .ebookBanner .ebookKicker { color: #d6ae61 !important; }
