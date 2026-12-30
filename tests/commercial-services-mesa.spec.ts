@@ -15,8 +15,10 @@ for (const width of [390, 1280]) {
     await expect(card).toBeVisible();
     await expect(card.getByRole("heading",{name:"Vivendo de Mesa Proprietária"})).toBeVisible();
     await expect(card.getByText("R$ 79,90",{exact:true})).toBeVisible();
-    await expect(card.getByRole("button",{name:"Disponível em breve"})).toBeDisabled();
-    await expect(card.locator("a[href]")).toHaveCount(0);
+    await expect(card.getByRole("link",{name:"Compre agora"})).toHaveAttribute("href","https://lastlink.com/p/C31E62179/checkout-payment/");
+    await expect(card.locator("a[href]")).toHaveCount(1);
+    await expect(card.getByText(/110 páginas/)).toBeVisible();
+    await expect(card.getByText("Disponível em breve",{exact:true})).toHaveCount(0);
     expect(await card.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBeTruthy();
     await page.getByRole("button",{name:"Escuro",exact:true}).last().click();
     expect(await card.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBeTruthy();
