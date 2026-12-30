@@ -93,5 +93,6 @@
 .ebookBanner .ebookKicker { font-size: .75rem; font-weight: 600; letter-spacing: .12em; color: #76551e !important; }
 .ebookPurchase { background: transparent !important; color: inherit !important; }
 .ebookPurchase bdi { color: inherit !important; }
-:global(html[data-site-theme="dark"]) .ebookBanner { background: #050505 !important; color: #f7f3eb !important; }
+:global(html[data-site-theme="light"] #vivendo-de-mesa-proprietaria) { background: #fff !important; color: #16130f !important; }
+:global(html[data-site-theme="dark"] #vivendo-de-mesa-proprietaria) { background: #050505 !important; color: #f7f3eb !important; }
 :global(html[data-site-theme="dark"]) .ebookBanner .ebookKicker { color: #d6ae61 !important; }
