@@ -1,6 +1,6 @@
 import { operationActivityTimestamp } from "./admin/sortOperations";
 import { parseReportMonth } from "./reportMonth";
-import { resolveOperationPips } from "./resolveOperationPips";
+import { operationOutcomeValue, resolveOperationPips } from "./resolveOperationPips";
 import type { EliteOperationRow } from "./types";
 
 export type PeriodKey = "day" | "week" | "month" | "all";
@@ -66,7 +66,7 @@ function summarize(rows: EliteOperationRow[], key: PeriodKey, label: string): Pe
   const publicRows = rows.filter((r) => r.show_public);
   const scoped = publicRows.filter((row) => operationInPeriod(row, key));
   const closed = scoped.filter((r) => r.status === "closed");
-  const wins = closed.filter((r) => resolveOperationPips(r).pips > 0).length;
+  const wins = closed.filter((r) => operationOutcomeValue(r) > 0).length;
   const pips = closed.reduce((s, r) => s + resolveOperationPips(r).pips, 0);
 
   return {
@@ -124,7 +124,7 @@ export function buildPeriodDailyTrend(rows: EliteOperationRow[], key: "week" | "
     });
 
     const closed = inDay.filter((r) => r.status === "closed");
-    const wins = closed.filter((r) => resolveOperationPips(r).pips > 0).length;
+    const wins = closed.filter((r) => operationOutcomeValue(r) > 0).length;
     const pipsDelta = closed.reduce((s, r) => s + resolveOperationPips(r).pips, 0);
     cumulativePips += pipsDelta;
 

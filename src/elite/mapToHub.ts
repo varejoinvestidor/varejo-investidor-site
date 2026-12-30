@@ -1,5 +1,5 @@
 import { computeSignalPips } from "./pips";
-import { resolveOperationPips } from "./resolveOperationPips";
+import { outcomeValue, resolveOperationPips } from "./resolveOperationPips";
 import { parseEliteSignalTier } from "./signalTier";
 import type { EliteMonthlyReportRow, EliteOperationRow } from "./types";
 
@@ -89,7 +89,7 @@ export function mapMonthly(rows: EliteMonthlyReportRow[]): HubMonthlyReport[] {
 export function aggregateStats(closed: HubOperation[], monthly: HubMonthlyReport[]) {
   const totalSignals = monthly.reduce((s, m) => s + m.signals, 0) || closed.length;
   const totalPips = closed.reduce((s, o) => s + o.pips, 0);
-  const wins = closed.filter((o) => o.pips > 0).length;
+  const wins = closed.filter((o) => outcomeValue(o.pips, o.result) > 0).length;
   const winRate = closed.length ? `${((wins / closed.length) * 100).toFixed(1)}%` : "—";
 
   return {

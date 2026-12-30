@@ -50,6 +50,13 @@ export function getHistoryCoverage(operations: CoverageOperation[], monthly: Eli
     currentRows.push(row);
     summaries.set(key, currentRows);
   }
+  const missingRanges: { from: number; to: number }[] = [];
+  for (let n = 1; n <= HISTORICAL_SIGNAL_REFERENCE; n++) {
+    if (assigned.has(n)) continue;
+    const last = missingRanges.at(-1);
+    if (last && last.to === n - 1) last.to = n;
+    else missingRanges.push({ from: n, to: n });
+  }
   const months: CoverageMonth[] = [];
   for (let key = FIRST_MONTH; key <= current; key++) {
     const year = Math.floor(key / 12), monthIndex = key % 12;
@@ -70,7 +77,7 @@ export function getHistoryCoverage(operations: CoverageOperation[], monthly: Eli
   }
   return {
     months, documented: operations.length, assigned: assigned.size, unnumbered, invalidMonths,
-    missingNumbers: HISTORICAL_SIGNAL_REFERENCE - assigned.size, nextSignal: maxNumber + 1,
+    missingNumbers: HISTORICAL_SIGNAL_REFERENCE - assigned.size, missingRanges, nextSignal: maxNumber + 1,
   };
 }
 export type HistoryCoverage = ReturnType<typeof getHistoryCoverage>;

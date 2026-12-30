@@ -36,7 +36,7 @@ export async function syncEliteMonthlyForReportMonth(
     month_label: parsed.month_label,
     signals,
     pips,
-    result_label: formatPipsLabel(pips),
+    result_label: computed?.result_label ?? formatPipsLabel(pips),
     status_label,
     assets,
     updated_at: new Date().toISOString(),

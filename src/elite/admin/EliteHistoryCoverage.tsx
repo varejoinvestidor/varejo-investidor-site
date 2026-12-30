@@ -55,6 +55,19 @@ export function EliteHistoryCoverage({ coverage, onRegister }: { coverage: Histo
         A referência de {fmt(HISTORICAL_SIGNAL_REFERENCE)} sinais foi informada pelo responsável em 29/12/2026. Os números em falta são lacunas na numeração, não operações comprovadas. Não atribua números novos a sinais antigos sem conferir o original.
         {coverage.invalidMonths > 0 && " Há " + fmt(coverage.invalidMonths) + " registros fora do calendário ou com mês inválido; revise suas datas."}
       </p>
+      {coverage.missingRanges.length > 0 && (
+        <details className="rounded-lg border border-line/20 p-3">
+          <summary className="cursor-pointer text-sm font-semibold text-paper">Números faltantes ({fmt(coverage.missingNumbers)})</summary>
+          <div className="mt-3 flex flex-wrap gap-2 text-xs text-paper/75">
+            {coverage.missingRanges.map(({ from, to }) => (
+              <span key={from} className="rounded border border-line/20 px-2 py-1 tabular-nums">
+                #{fmt(from)}{from === to ? "" : " a #" + fmt(to)}
+              </span>
+            ))}
+          </div>
+          <p className="mt-3 text-xs text-paper/55">Confira as mensagens originais do WhatsApp antes de vincular cada número. Não crie um segundo registro de uma posição que já está cadastrada.</p>
+        </details>
+      )}
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
         {(Object.entries(COVERAGE_LABELS) as [CoverageStatus, string][]).map(([key, label]) =>
           <button type="button" key={key} onClick={() => { setFilter(key); setYear("all"); }}

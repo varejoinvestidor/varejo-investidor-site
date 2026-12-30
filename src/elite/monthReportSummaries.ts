@@ -1,4 +1,4 @@
-import { resolveOperationPips } from "./resolveOperationPips";
+import { outcomeValue, parseSeparateResult, resolveOperationPips } from "./resolveOperationPips";
 import type { EliteMonthlyReportRow, EliteOperationRow } from "./types";
 
 export type AssetMonthStat = {
@@ -7,6 +7,9 @@ export type AssetMonthStat = {
   wins: number;
   losses: number;
   pips: number;
+  points: number;
+  pointOperations: number;
+  priceVariationOperations: number;
 };
 
 export type MonthReportSummary = {
@@ -31,7 +34,7 @@ function winRateLabel(wins: number, total: number): string {
 }
 
 function formatPipsLabel(pips: number): string {
-  const sign = pips >= 0 ? "+" : "";
+  const sign = pips >= 0 ? "+" : "-";
   const abs = Math.abs(pips);
   const body = Number.isInteger(abs)
     ? abs.toLocaleString("pt-BR")
@@ -56,16 +59,24 @@ export function summarizeMonthOperations(
   for (const row of closed) {
     const resolved = resolveOperationPips(row);
     totalPips += resolved.pips;
-    if (resolved.pips > 0) wins += 1;
-    else if (resolved.pips < 0) losses += 1;
+    const outcome = outcomeValue(resolved.pips, resolved.label);
+    const separate = parseSeparateResult(resolved.label);
+    if (outcome > 0) wins += 1;
+    else if (outcome < 0) losses += 1;
 
     const bucket =
       assetMap.get(row.asset) ??
-      ({ asset: row.asset, operations: 0, wins: 0, losses: 0, pips: 0 } satisfies AssetMonthStat);
+      ({ asset: row.asset, operations: 0, wins: 0, losses: 0, pips: 0, points: 0, pointOperations: 0, priceVariationOperations: 0 } satisfies AssetMonthStat);
     bucket.operations += 1;
     bucket.pips += resolved.pips;
-    if (resolved.pips > 0) bucket.wins += 1;
-    else if (resolved.pips < 0) bucket.losses += 1;
+    if (separate?.unit === "points") {
+      bucket.points += separate.value;
+      bucket.pointOperations++;
+    } else if (separate?.unit === "price_delta") {
+      bucket.priceVariationOperations++;
+    }
+    if (outcome > 0) bucket.wins += 1;
+    else if (outcome < 0) bucket.losses += 1;
     assetMap.set(row.asset, bucket);
   }
 
