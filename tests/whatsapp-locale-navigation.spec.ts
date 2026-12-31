@@ -62,8 +62,9 @@ for (const {locale, width} of cases) {
       await expect(button).toHaveAttribute("aria-expanded", "true");
     }
     // UK/MS expose this link in a compact desktop menu; open it before clicking.
-    if (width >= 1280 && (locale === "uk" || locale === "ms")) await page.locator(".compact-locale-nav-more > summary").click();
-    await page.locator(menu + ` a[href="${about}"]`).click();
+    const compactDesktop = width >= 1280 && (locale === "uk" || locale === "ms");
+    if (compactDesktop) await page.locator(".compact-locale-nav-more > summary").click();
+    await page.locator((compactDesktop ? ".compact-locale-nav-panel" : menu) + ` a[href="${about}"]`).click();
     await expect.poll(() => new URL(page.url()).pathname).toBe(about);
     await expect(page.locator("html")).toHaveAttribute("lang",localeToHtmlLang(locale));
     await page.goBack({waitUntil:"networkidle"});
@@ -82,6 +83,7 @@ test("only an explicit WhatsApp language selection changes the canonical website
   await expect.poll(() => new URL(page.url()).pathname).toBe("/en/canais-whatsapp");
   await expect(page.locator("html")).toHaveAttribute("lang","en");
   expect(await page.evaluate(() => localStorage.getItem("varejo_language"))).toBe("en");
+  await page.waitForLoadState("networkidle");
   await page.locator(".language-gate-compact-trigger").click();
   await page.locator("#whatsapp-lang-compact-menu").getByRole("button",{name:/Português/}).click();
   await expect.poll(() => new URL(page.url()).pathname).toBe("/canais-whatsapp");
