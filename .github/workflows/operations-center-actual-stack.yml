@@ -4,6 +4,8 @@ on:
     paths:
       - 'tests/operations-center.actual-stack.test.mjs'
       - 'scripts/prepare-operations-staging.mjs'
+      - 'scripts/prepare-operations-upgrade.mjs'
+      - 'supabase/review/20261228_video_production_guard.sql'
       - 'supabase/review/20261230_operational_center*'
       - '.github/workflows/operations-center-actual-stack.yml'
 permissions:
@@ -11,6 +13,10 @@ permissions:
 jobs:
   actual-stack:
     if: github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'review/')
+    strategy:
+      fail-fast: false
+      matrix:
+        upgrade: ['0', '1']
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -31,6 +37,7 @@ jobs:
           npx --yes supabase@3.8.0 status -o json > "$RUNNER_TEMP/vi-ops-local-status.json"
       - name: Test actual local Auth, Data API and Storage with synthetic identities
         env:
+          VI_OPS_UPGRADE_FIXTURE: ${{ matrix.upgrade }}
           VI_OPS_LOCAL_STATUS: ${{ runner.temp }}/vi-ops-local-status.json
         run: node tests/operations-center.actual-stack.test.mjs
       - name: Stop disposable stack

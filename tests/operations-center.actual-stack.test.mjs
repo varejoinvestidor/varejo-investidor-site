@@ -6,6 +6,7 @@ import {randomUUID} from 'node:crypto';
 import {Client} from 'pg';
 import {createClient} from '@supabase/supabase-js';
 import {buildStagingBootstrap} from '../scripts/prepare-operations-staging.mjs';
+import {buildOperationsUpgrade} from '../scripts/prepare-operations-upgrade.mjs';
 
 assert.equal(process.env.GITHUB_ACTIONS,'true','disposable CI runner required');
 const status=JSON.parse(readFileSync(process.env.VI_OPS_LOCAL_STATUS,'utf8'));
@@ -28,7 +29,29 @@ let connected=false;
 try {
  await pg.connect();connected=true;
  const {sql}=buildStagingBootstrap({projectRef:'localdisposableqa000'});
- try { await q(sql); } catch (error) {
+ try {
+  if(process.env.VI_OPS_UPGRADE_FIXTURE==='1'){
+   const boundary='-- Source: supabase/review/20261228_video_production_guard.sql';
+   assert.equal(sql.split(boundary).length,2);
+   const finalPolicy='create policy "Staff read publisher media"\non storage.objects for select\nto authenticated\nusing (bucket_id = \'publisher-media\' and (select public.is_publisher_staff()));';
+   const legacyPolicy='create policy "Public read publisher media"\non storage.objects for select\nto anon, authenticated\nusing (bucket_id = \'publisher-media\');';
+   let baseline=sql.split(boundary)[0];
+   assert.equal(baseline.split(finalPolicy).length,2);
+   baseline=baseline.replace(finalPolicy,legacyPolicy);
+   const grants=sql.split('-- Modern hosted projects')[1].split('-- All app data remains synthetic.')[0];
+   await q(baseline+'\n-- Modern hosted projects'+grants+'\ncommit;');
+   await q("insert into public.articles(title,slug,language,status,published_at) values('Existing fixture','qa-existing','pt','published',now())");
+   const before=await q("select id,slug,published_at from public.articles where slug='qa-existing'");
+   assert.equal(before.rowCount,1);
+   const upgrade=buildOperationsUpgrade();
+   await q(upgrade.sql);
+   assert.deepEqual((await q("select id,slug,published_at from public.articles where slug='qa-existing'")).rows,before.rows);
+   assert.equal((await q("select to_regnamespace('vi_ops_stage') is null as ok")).rows[0].ok,true);
+   await assert.rejects(q(upgrade.sql),/upgrade_refuses_existing_center/); await q('rollback');
+   pass('incremental upgrade preserves existing article and refuses replay');
+   await q("delete from public.articles where slug='qa-existing'");
+  }else await q(sql);
+ } catch (error) {
   await q("rollback");
   const catalog=await q("select n.nspname as schema,c.relname as object,c.relkind from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind in ('r','p','v','m','S','f') and not exists(select 1 from pg_depend d where d.classid='pg_class'::regclass and d.objid=c.oid and d.deptype='e') union all select n.nspname,p.proname,'f' from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and not exists(select 1 from pg_depend d where d.classid='pg_proc'::regclass and d.objid=p.oid and d.deptype='e')");
   const counts=await q("select (select count(*) from auth.users) as auth_users,(select count(*) from storage.buckets) as buckets,(select count(*) from storage.objects) as objects");
@@ -90,11 +113,14 @@ try {
  assert.ok(publicResponse.ok,'public cover accessible');
  assert.deepEqual(Buffer.from(await publicResponse.arrayBuffer()),png);
  for(const c of [anon,muse.c,harpia.c,outsider.c]){
+  const publicList=await c.storage.from('publisher-media').list();
+  assert.ok(publicList.error||!publicList.data.some(o=>o.name===publicName),'public object metadata listing denied');
   const l=await c.storage.from('partners-private').list();
   assert.ok(l.error||!l.data.some(o=>o.name===privateName),'private listing denied');
   denied(await c.storage.from('partners-private').download(privateName),'private object download');
   denied(await c.storage.from('publisher-media').upload('denied-'+randomUUID()+'.png',png,{contentType:'image/png'}),'unauthorized publisher upload');
  }
+ assert.ok(ok(await admin.c.storage.from('publisher-media').list(),'staff publisher list').some(o=>o.name===publicName));
  assert.equal((await fetch(api.origin+'/storage/v1/object/public/partners-private/'+privateName)).ok,false,'private object not public');
  pass('actual Storage upload/download, public cover accessibility and private isolation');
  const refresh=ok(await outsider.c.auth.refreshSession(),'actual refresh').session;
