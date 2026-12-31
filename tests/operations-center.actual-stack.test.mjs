@@ -28,7 +28,14 @@ let connected=false;
 try {
  await pg.connect();connected=true;
  const {sql}=buildStagingBootstrap({projectRef:'localdisposableqa000'});
- await q(sql);
+ try { await q(sql); } catch (error) {
+  await q("rollback");
+  const catalog=await q("select n.nspname as schema,c.relname as object,c.relkind from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind in ('r','p','v','m','S','f') and not exists(select 1 from pg_depend d where d.classid='pg_class'::regclass and d.objid=c.oid and d.deptype='e') union all select n.nspname,p.proname,'f' from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and not exists(select 1 from pg_depend d where d.classid='pg_proc'::regclass and d.objid=p.oid and d.deptype='e')");
+  const counts=await q("select (select count(*) from auth.users) as auth_users,(select count(*) from storage.buckets) as buckets,(select count(*) from storage.objects) as objects");
+  console.error("Fixture-only bootstrap failure:",error.code,error.message,error.where||"");
+  console.error("Fixture-only catalog:",JSON.stringify(catalog.rows),JSON.stringify(counts.rows));
+  throw error;
+ }
  pass('atomic guarded bootstrap on actual Supabase platform schemas');
  // Wait for PostgREST schema cache (no dependence on a production endpoint).
  let ready=false;
@@ -99,5 +106,5 @@ try {
  denied(await command(admin.c,'grant',muse.id,{module:'distribution',enabled:true}),'closed gate command');
  pass('all gates returned to OFF, no external publication');
 } finally {
- if(connected){try{await q("do $$begin if to_regclass('vi_ops.gate') is not null then update vi_ops.gate set writes_enabled=false;end if;if to_regclass('public.vi_editorial_gate') is not null then update public.vi_editorial_gate set enabled=false;end if;if to_regclass('public.vi_distribution_gate') is not null then update public.vi_distribution_gate set import_enabled=false;end if;end$$;");}finally{await pg.end();}}
+ if(connected){try{await q("rollback");await q("do $begin if to_regclass('vi_ops.gate') is not null then update vi_ops.gate set writes_enabled=false;end if;if to_regclass('public.vi_editorial_gate') is not null then update public.vi_editorial_gate set enabled=false;end if;if to_regclass('public.vi_distribution_gate') is not null then update public.vi_distribution_gate set import_enabled=false;end if;end$$;");}finally{await pg.end();}}
 }
