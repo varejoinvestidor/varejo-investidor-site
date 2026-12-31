@@ -1,5 +1,5 @@
 "use client";
-import React,{useState,useRef,createContext,useContext,type ReactNode,type FormEvent} from "react";
+import React,{useState,useRef,useEffect,createContext,useContext,type ReactNode,type FormEvent} from "react";
 import {useRouter} from "next/navigation";
 import type {opsCommand,opsImport,opsReconcile} from "./actions";
 import {ReconciliationImport} from "./ReconciliationImport";
@@ -15,8 +15,11 @@ const formStr=(f:FormData,k:string)=>String(f.get(k)??"").trim();
 type Submit=(f:FormData)=>{action:string;target:string;expected:number|null;payload:Record<string,unknown>};
 function Mutation({children,submit,label="Salvar",enabled}:{children?:ReactNode;submit:Submit;label?:string;enabled:boolean}){
  const handlers=useContext(OpsActions);const router=useRouter(),[busy,setBusy]=useState(false),[message,setMessage]=useState("");const operation=useRef<{signature:string;id:string}|null>(null);
- async function handle(e:FormEvent<HTMLFormElement>){e.preventDefault();if(busy||!enabled||!handlers)return;const data=submit(new FormData(e.currentTarget));const sig=JSON.stringify(data);if(!operation.current||operation.current.signature!==sig)operation.current={signature:sig,id:crypto.randomUUID()};setBusy(true);try{const r=await handlers.command(data.action,data.target,data.expected,data.payload,operation.current.id);setMessage(r.message);if(r.ok){operation.current=null;router.refresh();}}catch{setMessage("Resposta incerta. Atualize antes de repetir.");}finally{setBusy(false);}}
- return <form onSubmit={handle} className="grid gap-3 rounded-lg border border-line/20 p-3"><div className="grid gap-3 sm:grid-cols-2">{children}</div><div><button disabled={!enabled||busy} className={actionClass}>{busy?"Registrando…":label}</button></div>{message?<p role="status" className="text-sm">{message}</p>:null}</form>;
+ // Fail closed during SSR and hydration: a pre-hydration click must not
+ // become a native GET or lose the action. All inputs are disabled until ready.
+ const [hydrated,setHydrated]=useState(false);useEffect(()=>setHydrated(true),[]);
+ async function handle(e:FormEvent<HTMLFormElement>){e.preventDefault();if(!hydrated||busy||!enabled||!handlers)return;const data=submit(new FormData(e.currentTarget));const sig=JSON.stringify(data);if(!operation.current||operation.current.signature!==sig)operation.current={signature:sig,id:crypto.randomUUID()};setBusy(true);try{const r=await handlers.command(data.action,data.target,data.expected,data.payload,operation.current.id);setMessage(r.message);if(r.ok){operation.current=null;router.refresh();}}catch{setMessage("Resposta incerta. Atualize antes de repetir.");}finally{setBusy(false);}}
+ return <form method="post" onSubmit={handle} className="grid gap-3 rounded-lg border border-line/20 p-3"><fieldset disabled={!hydrated||!enabled||busy||!handlers} className="grid min-w-0 gap-3"><div className="grid gap-3 sm:grid-cols-2">{children}</div><div><button type="submit" disabled={!hydrated||!enabled||busy||!handlers} className={actionClass}>{busy?"Registrando…":label}</button></div></fieldset>{message?<p role="status" className="text-sm">{message}</p>:null}</form>;
 }
 function WorkImport(){
  const [raw,setRaw]=useState(""),[preview,setPreview]=useState<{digest:string;inserted?:number;repeated?:number}|null>(null),[message,setMessage]=useState(""),[busy,setBusy]=useState(false);

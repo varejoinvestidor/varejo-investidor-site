@@ -65,3 +65,21 @@ test("global IANA calendar separates dated windows and deadlines by agent",async
  await page.close();
  }}finally{await browser.close();}
 });
+
+test("SSR mutation controls fail closed until hydrated, with no native GET submission",async()=>{
+ const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH,args:["--no-sandbox"]}:{})});
+ const destination={...makeDestination("facebook","ready"),owner_id:"other",transfer_to:"fixture",route_version:3};
+ const snapshot={...s,write_enabled:true,destinations:[destination],distribution:{total:1,planned:1,confirmed:0,unverified:0,recovery:0}};
+ try{
+  const page=await browser.newPage({javaScriptEnabled:false});
+  await page.setContent(renderToStaticMarkup(<OpsPanel snapshot={snapshot} initialTab="distribution"/>));
+  await page.locator("summary").filter({hasText:"Pauta fixture"}).first().click();
+  await page.locator("summary").filter({hasText:"Pauta fixture"}).last().click();
+  const acceptance=page.getByRole("button",{name:"Aceitar transferência",exact:true});
+  assert.ok(await acceptance.isVisible());
+  assert.ok(await acceptance.isDisabled());
+  assert.equal(await acceptance.locator("xpath=ancestor::form").getAttribute("method"),"post");
+  assert.ok(await acceptance.locator("xpath=ancestor::fieldset").isDisabled());
+  await page.close();
+ }finally{await browser.close();}
+});
