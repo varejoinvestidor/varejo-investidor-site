@@ -1,0 +1,40 @@
+import {Client} from 'pg';
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {readFileSync} from 'node:fs';
+import {dirname,resolve} from 'node:path';
+import {randomUUID} from 'node:crypto';
+const url=new URL(process.env.VI_OPS_TEST_DATABASE_URL??'postgresql://agent@127.0.0.1:55491/ops_fixture');
+assert.ok(['127.0.0.1','localhost'].includes(url.hostname)&&url.pathname==='/ops_fixture','Disposable DB only');
+const sql=path=>readFileSync(path,'utf8').split('\n').map(line=>line.startsWith('\\ir ')?sql(resolve(dirname(path),line.slice(4))):line.startsWith('\\')?'':line).join('\n');
+const ids=['00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000003'];
+const make=async()=>{const c=new Client({connectionString:url.href});await c.connect();return c;};
+const assume=async(c,id,role='authenticated')=>{await c.query('reset role');await c.query('set role '+role);await c.query("select set_config('request.jwt.claim.sub',$1,false)",[id??'']);};
+const reject=(p,code)=>assert.rejects(p,e=>e.code===code);
+const batch=(c,rows,preview,digest,op)=>c.query('select public.vi_ops_reconcile_work($1,$2,$3,$4) result',[JSON.stringify(rows),preview,digest,op]).then(r=>r.rows[0].result);
+const work=(key)=>({module:'distribution',title:'Fixture '+key,objective:'Fixture objective',owner_id:ids[0],locale:'pt',priority:2,phase:'QA',criterion:'Evidence',next_action:'Check',origin_ref:'fixture:'+key});
+const manifest=(key,version=1)=>({work_key:key,expected_version:version,source_ref:'https://app.slack.com/archives/C12345678/p1234567890123456',observed_at:'2026-01-01T00:00:00Z',patch:{phase:'Conciliação',status:'active',next_action:'Check next',evidence:'Native receipt reference',progress_done:1,progress_total:2}});
+test('safe bulk reconciliation: preview rollback, permissions, replay, version CAS, atomicity and no grants',async()=>{
+ const root=await make(),admin=await make(),agent=await make();try{
+  await root.query(sql(resolve('tests/video-inventory.pg.sql')));await root.query(sql(resolve('supabase/review/20261230_operational_center.sql')));await root.query(sql(resolve('supabase/review/20261231_ops_reconcile.sql')));
+  await assume(admin,ids[0]);await assume(agent,ids[1]);const op=randomUUID();
+  await reject(batch(admin,[manifest('a')],true,null,op),'42501');
+  await root.query('update vi_ops.gate set writes_enabled=true');
+  for(const k of ['a','b'])await admin.query('select public.vi_ops_command($1,$2,null,$3,$4)',['create_work',k,work(k),randomUUID()]);
+  const initial=(await root.query('select work_key,status,version,owner_id from vi_ops.work order by work_key')).rows;
+  await reject(batch(agent,[manifest('a')],true,null,op),'42501');
+  const rows=[manifest('a'),manifest('b')];const preview=await batch(admin,rows,true,null,op);assert.equal(preview.updated,2);
+  assert.deepEqual((await root.query('select work_key,status,version,owner_id from vi_ops.work order by work_key')).rows,initial);
+  await reject(batch(admin,rows,false,'bad',op),'22023');
+  const apply=await batch(admin,rows,false,preview.digest,op);assert.equal(apply.updated,2);
+  const replay=await batch(admin,rows,false,preview.digest,op);assert.equal(replay.repeated,2);
+  await reject(batch(admin,[manifest('a'),manifest('c')],true,null,randomUUID()),'40001');
+  await reject(batch(admin,[manifest('a',2),manifest('missing',1)],true,null,randomUUID()),'22023');
+  assert.equal((await root.query("select version from vi_ops.work where work_key='a'")).rows[0].version,'2');
+  await reject(batch(admin,[{...manifest('a',2),patch:{...manifest('a',2).patch,owner_id:ids[1]}}],true,null,randomUUID()),'22023');
+  await reject(batch(admin,[{...manifest('a',2),source_ref:'https://chat.whatsapp.com/secret-token'}],true,null,randomUUID()),'22023');
+  await reject(batch(admin,[manifest('a',2),manifest('a',2)],true,null,randomUUID()),'23505');
+  assert.equal((await root.query('select count(*)::int n from vi_ops.grants')).rows[0].n,0);
+  assert.equal((await root.query("select count(*)::int n from vi_ops.event where action='update_work'")).rows[0].n,2);
+ }finally{await root.end();await admin.end();await agent.end();}
+});

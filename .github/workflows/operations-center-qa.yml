@@ -6,7 +6,10 @@ on:
       - 'app/admin/editorial/**'
       - 'src/publisher/operations/**'
       - 'supabase/review/20261230_operational_center*'
+      - 'supabase/review/20261231_operational_center_v2.sql'
+      - 'supabase/review/20261231_ops_reconcile.sql'
       - 'tests/operations-center*'
+      - 'tests/ops-v2-ui.test.tsx'
       - 'scripts/prepare-operations-staging.mjs'
       - '.github/workflows/operations-center-qa.yml'
 permissions:
@@ -36,8 +39,10 @@ jobs:
         run: node --test tests/operations-center.pg.test.mjs
       - name: Model, permissions and TypeScript
         run: |
-          node --import tsx --test tests/operations-center.test.ts tests/distribution-panel.test.ts tests/distribution-video-checklist.test.ts tests/editorial-policy.test.ts src/publisher/admin/workspace.test.ts
+          node --import tsx --test tests/operations-center.test.ts tests/ops-v2-ui.test.tsx tests/distribution-panel.test.ts tests/distribution-video-checklist.test.ts tests/editorial-policy.test.ts src/publisher/admin/workspace.test.ts
           npx --no-install tsc --noEmit --incremental false
+      - name: Static incremental migration contracts
+        run: node --test tests/operations-center-v2.migration.test.mjs
       - name: Chromium rendering
         run: |
           printf '@tailwind base;\n@tailwind components;\n@tailwind utilities;\n' > /tmp/vi-ops-input.css
@@ -112,3 +117,32 @@ jobs:
         env:
           VI_OPS_TEST_DATABASE_URL: postgresql://postgres:fixture-only@127.0.0.1:5432/ops_fixture
         run: node --test tests/operations-center.staging-bootstrap.test.mjs
+
+  incremental-operations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        fixture:
+          - tests/operations-center-v2.pg.test.mjs
+          - tests/operations-center.reconcile.pg.test.mjs
+    services:
+      pg:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: fixture-only
+          POSTGRES_DB: ops_fixture
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Incremental operational migration (isolated fixture)
+        env:
+          VI_OPS_TEST_DATABASE_URL: postgresql://postgres:fixture-only@127.0.0.1:5432/ops_fixture
+        run: node --test ${{ matrix.fixture }}
