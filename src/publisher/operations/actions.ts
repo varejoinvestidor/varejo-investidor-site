@@ -27,3 +27,15 @@ export async function opsImport(records:unknown,preview:boolean,digest:string|nu
  return {ok:true,message:preview?"Prévia isolada. Nenhuma alteração gravada.":"Lote importado sem sobrescrever trabalhos existentes.",digest:r.data.digest,inserted:r.data.inserted,repeated:r.data.repeated};
  }catch{return {ok:false,message:"Resposta incerta. Confira o inventário antes de repetir."};}
 }
+
+export async function opsReconcile(records:unknown,preview:boolean,digest:string|null,operation:string):Promise<OpsResult&{digest?:string;updated?:number;repeated?:number;total?:number}>{
+ const s=await getPublisherSession();
+ if(!s.user||!s.supabase||s.profile?.role!=="admin"||effectiveAdminFunction(s.profile.role,cookies().get(ADMIN_PREVIEW_COOKIE)?.value)!=="equipe"||process.env.VI_OPS_WRITE_ENABLED!=="1")return {ok:false,message:"Conciliação desativada."};
+ if(!Array.isArray(records)||records.length<1||records.length>100||JSON.stringify(records).length>500000||!(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(operation)))return {ok:false,message:"Manifesto inválido."};
+ try{
+ const r=await s.supabase.rpc("vi_ops_reconcile_work",{p_records:records,p_preview:preview,p_digest:digest,p_operation:operation});
+ if(r.error||!r.data?.digest)return {ok:false,message:"Lote recusado. Confira as versões, evidências, chaves existentes e dependências; nenhuma aplicação parcial."};
+ if(!preview){revalidatePath("/admin/operacoes");revalidatePath("/admin/editorial");}
+ return {ok:true,message:preview?"Prévia validada em transação revertida; nada gravado.":"Conciliação registrada. Nenhuma publicação ou concessão foi executada.",digest:r.data.digest,updated:r.data.updated,repeated:r.data.repeated,total:r.data.total};
+ }catch{return {ok:false,message:"Resposta incerta. Confira os registros e o histórico antes de repetir."};}
+}
