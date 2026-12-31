@@ -155,13 +155,14 @@ create table vi_ops.media (
  work_key text not null references vi_ops.work(work_key),
  sha256 text not null check(sha256 ~ '^[a-f0-9]{64}$'),
  version text not null check(length(version) between 1 and 80),
- reference text not null check(length(reference) between 1 and 400),
+ -- Opaque storage-catalog ID only; no direct paths, signed URLs, or credentials.
+ reference text not null check(reference ~ '^asset:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'),
  kind text not null check(kind in ('original','derivative','temporary','print')),
  locale text,
  format text not null, bytes bigint check(bytes>=0), duration_ms bigint check(duration_ms>=0),
  license text, qa text not null check(qa in ('pending','approved','blocked')),
  expires_at timestamptz,
- check(kind='temporary' or expires_at is null),
+ check((kind='temporary')=(expires_at is not null)),
  unique(work_key,sha256,version)
 );
 create table vi_ops.notification (
@@ -295,7 +296,7 @@ begin
  (select coalesce(jsonb_agg(jsonb_build_object('key',d.requires_key,'state',r.status)),'[]') from vi_ops.dependencies d join vi_ops.work r on r.work_key=d.requires_key where d.work_key=w.work_key and vi_ops.visible(r)) dependencies,
  (select coalesce(jsonb_agg(jsonb_build_object('action',e.action,'actor',e.actor,'at',e.happened_at) order by e.happened_at desc),'[]') from (select * from vi_ops.event where target=w.work_key order by happened_at desc limit 15)e) history,
  (select to_jsonb(x) from vi_ops.decision x where x.work_key=w.work_key) decision,
- (select coalesce(jsonb_agg(to_jsonb(m)),'[]') from vi_ops.media m where m.work_key=w.work_key) media
+ (select coalesce(jsonb_agg(to_jsonb(m)),'[]') from vi_ops.media m where m.work_key=w.work_key and (is_admin or m.kind in ('derivative','temporary'))) media
  from work w order by priority,due_at nulls last,work_key limit 50 offset (p_page-1)*50)q),'[]'),
  'destinations',coalesce((select jsonb_agg(to_jsonb(q)) from (select * from dest order by coalesce(slot_start,slot_at) desc nulls last,destination_key limit 100 offset (p_page-1)*100)q),'[]'),
  'metrics',coalesce((select jsonb_agg(to_jsonb(q)) from (select m.* from vi_ops.metric m join work w using(work_key) order by period_end desc limit 100)q),'[]'),
@@ -384,7 +385,8 @@ begin
  if p_payload->>'requires_key'=p_target or exists(with recursive chain(k) as (select p_payload->>'requires_key' union select e.requires_key from vi_ops.dependencies e join chain c on e.work_key=c.k) select 1 from chain where k=p_target) then raise exception 'dependency_cycle' using errcode='22023';end if;
  insert into vi_ops.dependencies values(p_target,p_payload->>'requires_key') on conflict do nothing;
  elsif p_action='media' then
- if not is_admin and w.module not in ('articles','production','distribution') then raise exception 'denied' using errcode='42501';end if;
+ if not is_admin and (w.module not in ('articles','production','distribution') or p_payload->>'kind' not in ('derivative','temporary')) then raise exception 'denied' using errcode='42501';end if;
+ if p_payload->>'kind'='temporary' and (p_payload->>'expires_at' is null or (p_payload->>'expires_at')::timestamptz<=clock_timestamp()) then raise exception 'temporary_media_expiry_required' using errcode='22023';end if;
  insert into vi_ops.media(media_key,work_key,sha256,version,reference,kind,locale,format,bytes,duration_ms,license,qa,expires_at)
  values(p_payload->>'media_key',p_target,p_payload->>'sha256',p_payload->>'version',p_payload->>'reference',p_payload->>'kind',w.locale,p_payload->>'format',(p_payload->>'bytes')::bigint,(p_payload->>'duration_ms')::bigint,p_payload->>'license',case when is_admin then p_payload->>'qa' else 'pending' end,(p_payload->>'expires_at')::timestamptz);
  elsif p_action='metric' then

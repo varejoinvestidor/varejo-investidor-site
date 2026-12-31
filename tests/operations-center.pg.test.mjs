@@ -115,6 +115,27 @@ test("Postgres native: migration, gate, scopes, exact replay, concurrency, quota
  await reject(cmd(a,"route",waPrivate,null,{owner_id:ids[4],tz:"America/Sao_Paulo",slot_start:new Date(now-60000).toISOString(),slot_end:new Date(now+3600000).toISOString(),next_action:"Fixture only"}),"22023");
  let waData=await snap(other);assert.ok(waData.destinations.some(d=>d.destination_key===wa));assert.ok(!waData.destinations.some(d=>[waOther,waPrivate].includes(d.destination_key)));
  assert.equal((await other.query("select count(*)::int n from jsonb_array_elements(public.vi_editorial_workspace()->'parts') p where p->>'network'='whatsapp'")).rows[0].n,1);
+ // Original/print metadata is direction-only even on an agent-assigned work.
+ const mediaWork="asset-fixture";
+ await cmd(a,"create_work",mediaWork,null,work(mediaWork));
+ const ref="asset:10000000-0000-0000-0000-000000000099";
+ const media=(key,kind,extra={})=>({media_key:key,kind,reference:ref,sha256:"a".repeat(64),version:key,format:"mp4",qa:"approved",...extra});
+ await reject(cmd(a,"media",mediaWork,1,media("url-rejected","original",{reference:"https://example.test/file?token=fixture"})),"23514");
+ await cmd(a,"media",mediaWork,1,media("protected-original","original"));
+ await cmd(a,"media",mediaWork,2,media("protected-print","print"));
+ await assume(b,ids[2]);
+ assert.deepEqual((await snap(b)).work.find(w=>w.work_key===mediaWork).media,[]);
+ await reject(cmd(b,"media",mediaWork,3,media("agent-original","original")),"42501");
+ await reject(cmd(b,"media",mediaWork,3,media("agent-print","print")),"42501");
+ await reject(cmd(b,"media",mediaWork,3,media("no-expiry","temporary")),"22023");
+ await reject(cmd(b,"media",mediaWork,3,media("expired","temporary",{expires_at:new Date(now-60000).toISOString()})),"22023");
+ await reject(cmd(b,"media",mediaWork,3,media("agent-url","derivative",{reference:"/private/fixture"})),"23514");
+ await cmd(b,"media",mediaWork,3,media("agent-derivative","derivative"));
+ await cmd(b,"media",mediaWork,4,media("agent-temporary","temporary",{expires_at:new Date(now+3600000).toISOString()}));
+ const masked=(await snap(b)).work.find(w=>w.work_key===mediaWork).media;
+ assert.deepEqual(masked.map(m=>m.kind).sort(),["derivative","temporary"]);assert.ok(masked.every(m=>m.qa==="pending"));
+ assert.equal((await snap(a)).work.find(w=>w.work_key===mediaWork).media.length,4);
+ await reject(b.query("select * from vi_ops.media"),"42501");
  // Rollback switches off writes; data preserved. Reversal of additive objects only in fixture.
  const workCount=(await snap(a)).counts.total;
  await root.query(sql(resolve("supabase/review/20261230_operational_center_rollback.sql")));
