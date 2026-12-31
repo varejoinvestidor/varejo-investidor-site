@@ -38,6 +38,18 @@ export function buildStagingBootstrap({projectRef,marker=randomUUID()}){
  if(!refPattern.test(projectRef??""))throw new Error("An explicitly approved staging project ref is required");
  if(!markerPattern.test(marker))throw new Error("Invalid staging receipt marker");
  const files=sourceFiles.map(path=>{const source=readFileSync(resolve(root,path),"utf8");return {path,sha256:hash(source),sql:unwrap(source,path)}});
+ // The empty QA bundle is not replaying a live migration history. Supabase
+ // postgres can CREATE a policy on storage.objects, but ALTER POLICY requires
+ // the managed table owner. Fold the exact reviewed legacy and hardening SQL
+ // into its final least-privilege policy; never grant ownership or elevate.
+ const legacyPolicy="create policy \"Public read publisher media\"\non storage.objects for select\nto anon, authenticated\nusing (bucket_id = 'publisher-media');";
+ const hardeningPolicy="do $$\nbegin\n  if exists (\n    select 1 from pg_catalog.pg_policy\n    where polrelid = 'storage.objects'::pg_catalog.regclass\n      and polname = 'Public read publisher media'\n  ) then\n    alter policy \"Public read publisher media\" on storage.objects\n      rename to \"Staff read publisher media\";\n  end if;\nend;\n$$;\nalter policy \"Staff read publisher media\" on storage.objects\n  to authenticated\n  using (bucket_id = 'publisher-media' and (select public.is_publisher_staff()));";
+ const finalPolicy="create policy \"Staff read publisher media\"\non storage.objects for select\nto authenticated\nusing (bucket_id = 'publisher-media' and (select public.is_publisher_staff()));";
+ const legacyFile=files.find(f=>f.path===sourceFiles[1]);
+ const hardeningFile=files.find(f=>f.path===sourceFiles[3]);
+ if(legacyFile.sql.split(legacyPolicy).length!==2||hardeningFile.sql.split(hardeningPolicy).length!==2)throw new Error("Reviewed QA storage policy changed; re-review the fold");
+ legacyFile.sql=legacyFile.sql.replace(legacyPolicy,()=>finalPolicy);
+ hardeningFile.sql=hardeningFile.sql.replace(hardeningPolicy,()=>"-- QA-only: final staff SELECT policy installed directly by folded predecessor.");
  const digest=hash(JSON.stringify(files.map(({path,sha256})=>({path,sha256}))));
  const guard=`-- QA ONLY. Confirm project ref ${projectRef} out of band before any SQL execution.
 -- Source digest: ${digest}

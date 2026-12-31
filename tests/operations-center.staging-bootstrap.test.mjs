@@ -10,6 +10,8 @@ const projectRef="qa000000000000000000"; // fake reference, no hosted project.
 const {sql,manifest}=buildStagingBootstrap({marker,projectRef});
 test("Bundle is deterministic, scoped to a confirmed QA ref, and references reviewed migrations",()=>{
  assert.equal(manifest.files.length,11);
+ assert.match(sql,/create policy "Staff read publisher media"/);
+ assert.doesNotMatch(sql,/create policy "Public read publisher media"|alter policy "Public read publisher media"/);
  assert.deepEqual(manifest.files.map(f=>f.path),sourceFiles);
  assert.equal(buildStagingBootstrap({marker,projectRef}).sql,sql);
  assert.match(manifest.sourceDigest,/^[0-9a-f]{64}$/);
@@ -64,6 +66,8 @@ test("Atomic staging bootstrap rejects existing application, Auth and Storage da
   assert.equal(await n("select count(*) n from public.vi_editorial_gate where enabled"),0);
   assert.equal(await n("select count(*) n from public.vi_distribution_gate where import_enabled"),0);
   assert.equal(await n("select count(*) n from storage.buckets where id='partners-private' and not public"),1);
+  assert.equal(await n("select count(*) n from pg_policies where schemaname='storage' and tablename='objects' and policyname='Staff read publisher media' and roles=ARRAY['authenticated']::name[] and cmd='SELECT'"),1);
+  assert.equal(await n("select count(*) n from pg_policies where schemaname='storage' and tablename='objects' and policyname='Public read publisher media'"),0);
   assert.equal(await n("select count(*) n from pg_trigger where tgname='on_auth_user_created' and not tgisinternal"),0);
   assert.equal(await n("select count(*) n from pg_class c join pg_namespace s on s.oid=c.relnamespace where s.nspname in ('public','vi_ops','vi_ops_stage') and c.relkind in ('r','p') and not c.relrowsecurity"),0);
   await q("insert into auth.users values($1,'fixture@example.test',now(),'{\"role\":\"admin\"}')",[id]);

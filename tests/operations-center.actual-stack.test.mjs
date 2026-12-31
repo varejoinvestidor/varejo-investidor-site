@@ -105,6 +105,13 @@ try {
  await q('update vi_ops.gate set writes_enabled=false;update public.vi_editorial_gate set enabled=false;update public.vi_distribution_gate set import_enabled=false');
  denied(await command(admin.c,'grant',muse.id,{module:'distribution',enabled:true}),'closed gate command');
  pass('all gates returned to OFF, no external publication');
-} finally {
- if(connected){try{await q("rollback");await q("do $begin if to_regclass('vi_ops.gate') is not null then update vi_ops.gate set writes_enabled=false;end if;if to_regclass('public.vi_editorial_gate') is not null then update public.vi_editorial_gate set enabled=false;end if;if to_regclass('public.vi_distribution_gate') is not null then update public.vi_distribution_gate set import_enabled=false;end if;end$$;");}finally{await pg.end();}}
+ } finally {
+ if(connected){
+  try{
+   await q("rollback");
+   for(const [table,sql] of [['vi_ops.gate','update vi_ops.gate set writes_enabled=false'],['public.vi_editorial_gate','update public.vi_editorial_gate set enabled=false'],['public.vi_distribution_gate','update public.vi_distribution_gate set import_enabled=false']]){
+    if((await q("select to_regclass($1) is not null as present",[table])).rows[0].present)await q(sql);
+   }
+  }finally{await pg.end();}
+ }
 }
