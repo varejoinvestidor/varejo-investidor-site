@@ -18,11 +18,27 @@ test("Postgres native: migration, gate, scopes, exact replay, concurrency, quota
  const root=await make(),a=await make(),b=await make(),other=await make();
  try{
  await root.query(sql(resolve("tests/video-inventory.pg.sql")));
+ // Synthetic WhatsApp accounts; only exact public scope can cross the boundary.
+ await root.query(`insert into public.vi_distribution_observations(source,source_ref,observed_at,edition_at,identity_key,network,account_key,locale,status,receipt_id,permalink,part_count,record)
+ select 'native','wa-fixture-'||a,'2026-01-03T12:00Z','2026-01-03T11:00Z',jsonb_build_array('whatsapp',a,'pt','wa-fixture',1)::text,'whatsapp',a,'pt','ready',null,null,1,
+ public.fixture_receipt('whatsapp',a,'pt','wa-fixture','wa-fixture-'||a)||jsonb_build_object('format','message','edition_at','2026-01-03T11:00:00.000Z','observed_at','2026-01-03T12:00:00.000Z')
+ from unnest(array['wa-public-a','wa-public-b']) v(a)`);
+ const scopeBefore=JSON.stringify((await root.query("select * from public.vi_editorial_scopes order by user_id,network,account_key,locale,operation")).rows);
  // Existing inventory and receipt rows are retained byte-for-byte during migration.
  const legacy=async()=>JSON.stringify((await root.query("select (select jsonb_agg(to_jsonb(t) order by id) from public.vi_distribution_observations t) observations,(select jsonb_agg(to_jsonb(t) order by edition_key,network) from public.vi_video_destinations t) video")).rows);
  const before=await legacy();
+ const accessFn=(await root.query("select pg_get_functiondef('public.vi_editorial_allowed(text,text,text,text)'::regprocedure) def")).rows[0].def;
+ // An unreviewed dependency revision must abort the whole migration.
+ const divergent=accessFn.replace(/\$function\$[\s\S]*?\$function\$/, () => "$function$select false$function$");
+ assert.notEqual(divergent,accessFn);
+ await root.query(divergent);
+ await reject(root.query(sql(resolve("supabase/review/20261230_operational_center.sql"))),"55000");
+ await root.query("rollback");
+ assert.equal((await root.query("select to_regnamespace('vi_ops') is null absent")).rows[0].absent,true);
+ await root.query(accessFn);
  await root.query(sql(resolve("supabase/review/20261230_operational_center.sql")));
  assert.equal(await legacy(),before);
+ assert.equal(JSON.stringify((await root.query("select * from public.vi_editorial_scopes order by user_id,network,account_key,locale,operation")).rows),scopeBefore);
  await assume(a,ids[0]);await reject(cmd(a,"grant",ids[2],null,{module:"distribution",enabled:true}),"42501");
  await root.query("update vi_ops.gate set writes_enabled=true; update public.vi_distribution_gate set import_enabled=true");
  await a.query("select public.vi_editorial_configure($1,'Harpia fixture',true,$2,$3)",[ids[4],JSON.stringify([{network:"facebook",account_key:"fb-pt",locale:"pt",operation:"receipt"}]),randomUUID()]);
@@ -87,10 +103,24 @@ test("Postgres native: migration, gate, scopes, exact replay, concurrency, quota
  await reject(cmd(other,"reserve",k,5),"22023");
  await reject(cmd(a,"reconcile",k,5,{evidence:"no native proof",next_action:"retry"}),"22023");
  const after=await legacy();assert.equal(after,before,"Coordination did not modify legacy records");
+ // Only an explicit account scope enables a public WhatsApp destination.
+ const wa='["whatsapp", "wa-public-a", "pt", "wa-fixture", 1]';
+ const waOther='["whatsapp", "wa-public-b", "pt", "wa-fixture", 1]';
+ const waPrivate='["whatsapp", "whatsapp-harpia-pt", "pt", "'+'a'.repeat(64)+'", 1]';
+ const publicWa={network:"whatsapp",account_key:"wa-public-a",locale:"pt",operation:"receipt"};
+ await reject(a.query("select public.vi_editorial_configure($1,'Private forbidden',true,$2,$3)",[ids[4],JSON.stringify([{...publicWa,account_key:"whatsapp-harpia-pt"}]),randomUUID()]),"23514");
+ await a.query("select public.vi_editorial_configure($1,'Scoped fixture',true,$2,$3)",[ids[4],JSON.stringify([{network:"facebook",account_key:"fb-pt",locale:"pt",operation:"receipt"},publicWa]),randomUUID()]);
+ await cmd(a,"route",wa,null,{owner_id:ids[4],tz:"America/Sao_Paulo",slot_start:new Date(now-60000).toISOString(),slot_end:new Date(now+3600000).toISOString(),next_action:"Fixture only"});
+ await reject(cmd(a,"route",waOther,null,{owner_id:ids[4],tz:"America/Sao_Paulo",slot_start:new Date(now-60000).toISOString(),slot_end:new Date(now+3600000).toISOString(),next_action:"Fixture only"}),"42501");
+ await reject(cmd(a,"route",waPrivate,null,{owner_id:ids[4],tz:"America/Sao_Paulo",slot_start:new Date(now-60000).toISOString(),slot_end:new Date(now+3600000).toISOString(),next_action:"Fixture only"}),"22023");
+ let waData=await snap(other);assert.ok(waData.destinations.some(d=>d.destination_key===wa));assert.ok(!waData.destinations.some(d=>[waOther,waPrivate].includes(d.destination_key)));
+ assert.equal((await other.query("select count(*)::int n from jsonb_array_elements(public.vi_editorial_workspace()->'parts') p where p->>'network'='whatsapp'")).rows[0].n,1);
  // Rollback switches off writes; data preserved. Reversal of additive objects only in fixture.
  const workCount=(await snap(a)).counts.total;
  await root.query(sql(resolve("supabase/review/20261230_operational_center_rollback.sql")));
  assert.equal((await snap(a)).counts.total,workCount);
+ assert.ok(!(await snap(other)).destinations.some(d=>d.destination_key===wa));
+ assert.equal((await other.query("select count(*)::int n from jsonb_array_elements(public.vi_editorial_workspace()->'parts') p where p->>'network'='whatsapp'")).rows[0].n,0);
  await reject(cmd(a,"create_work","late",null,work("late")),"42501");
  await root.query("drop function public.vi_ops_import_work(jsonb,boolean,text,uuid);drop function public.vi_ops_command(text,text,bigint,jsonb,uuid);drop function public.vi_ops_snapshot(text,text,text,text,int,timestamptz,timestamptz,uuid,text,text,text);drop schema vi_ops cascade");
  assert.equal(await legacy(),before);

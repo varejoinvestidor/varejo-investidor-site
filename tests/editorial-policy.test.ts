@@ -20,8 +20,9 @@ test('direction only grants, and restricted page hidden outside Equipe',()=>{
 test('no wildcard, hidden Harpia, privilege expansion, duplicate or extra payload',()=>{
  const ok={network:'facebook',account_key:'facebook-pt',locale:'pt',operation:'receipt'};
  assert.equal(parseEditorialScopes(JSON.stringify([ok])).length,1);
- for(const x of [{...ok,network:'whatsapp'},{...ok,locale:'*'},{...ok,account_key:'*'},{...ok,operation:'publish'},{...ok,secret:'fixture'}])assert.throws(()=>parseEditorialScopes(JSON.stringify([x])));
+ for(const x of [{...ok,network:'whatsapp',account_key:'whatsapp-harpia-pt'},{...ok,network:'whatsapp',account_key:'WHATSAPP-HARPIA-PT'},{...ok,locale:'*'},{...ok,account_key:'*'},{...ok,operation:'publish'},{...ok,secret:'fixture'}])assert.throws(()=>parseEditorialScopes(JSON.stringify([x])));
  assert.throws(()=>parseEditorialScopes(JSON.stringify([ok,ok])));
+ assert.equal(parseEditorialScopes(JSON.stringify([{...ok,network:"whatsapp",account_key:"whatsapp-lobo-fixture"}])).length,1);
  assert.equal(parseEditorialScopes(JSON.stringify([{network:'site',account_key:'publisher',locale:'pt',operation:'article_draft'}])).length,1);
 });
 test('server routes require authenticated scoped RPC; legacy Admin requires profile',()=>{

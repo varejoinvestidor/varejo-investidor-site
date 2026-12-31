@@ -1,10 +1,36 @@
 -- REVIEW ONLY. After the four 20261228 review scripts in their documented order.
 -- No changes to existing destinations, article rows, receipts, credentials or publishers.
 begin;
+-- Fail closed if the reviewed dependency bodies have changed. Do not overwrite
+-- a newer production access/QA function with this reviewed compatibility patch.
+do $$begin
+ if coalesce((select md5(prosrc) from pg_proc where oid=to_regprocedure('public.vi_editorial_allowed(text,text,text,text)')),'') <> '7e37c90211ba8c4604518b50b3102f4a'
+ or coalesce((select md5(prosrc) from pg_proc where oid=to_regprocedure('public.vi_video_record_production(text,text,text,text,text,text,uuid)')),'') <> '4c7cefbcd2f237a2a452c7e650d10137'
+ then raise exception 'operational_center_dependency_revision_mismatch' using errcode='55000';end if;
+end$$;
 create schema vi_ops;
 revoke all on schema vi_ops from public, anon, authenticated, service_role;
 create table vi_ops.gate (singleton boolean primary key default true check(singleton), writes_enabled boolean not null default false);
 insert into vi_ops.gate values(true,false);
+-- Permit explicit PUBLIC WhatsApp account scopes only, without creating grants.
+-- The existing editorial gate plus the new disabled-by-default gate prevent
+-- WhatsApp access during rollback, while the other networks remain unchanged.
+alter table public.vi_editorial_scopes
+ drop constraint vi_editorial_scopes_network_check,
+ add constraint vi_editorial_scopes_network_check check(network in ('site','facebook','instagram','threads','youtube','x','binance','tiktok','linkedin','okx','whatsapp') and
+ (network<>'whatsapp' or lower(account_key)<>'whatsapp-harpia-pt'));
+create or replace function public.vi_editorial_allowed(p_operation text,p_network text,p_account text,p_locale text)
+returns boolean language sql stable security definer set search_path='' as $$
+ select coalesce((select enabled from public.vi_editorial_gate where singleton),false)
+ and (p_network<>'whatsapp' or (lower(p_account)<>'whatsapp-harpia-pt' and coalesce((select writes_enabled from vi_ops.gate where singleton),false)))
+ and exists(select 1 from public.vi_editorial_agents a join auth.users u on u.id=a.user_id
+  join public.vi_editorial_scopes s on s.user_id=a.user_id
+  where a.user_id=auth.uid() and a.enabled and u.email_confirmed_at is not null and lower(trim(u.email))=a.approved_email
+  and not exists(select 1 from public.profiles p where p.id=a.user_id)
+  and not exists(select 1 from public.affiliate_portal_accounts f where f.auth_user_id=a.user_id or f.email=a.approved_email)
+  and s.operation=p_operation and s.network=p_network and s.account_key=p_account and s.locale=p_locale)
+$$;
+revoke all on function public.vi_editorial_allowed(text,text,text,text) from public,anon,authenticated,service_role;
 create table vi_ops.grants (
  user_id uuid not null references public.vi_editorial_agents(user_id),
  module text not null check(module in ('articles','distribution','production','formation','products','reports','governance')),
@@ -223,6 +249,7 @@ from checked;
 create function vi_ops.dest_allowed(d vi_ops.destinations,p_user uuid) returns boolean language sql stable security definer set search_path='' as $$
  select exists(select 1 from public.profiles where id=p_user and role='admin') or
  (d.visibility='public' and d.level<>'harpia' and d.account_key is not null and d.approval='yes'
+ and (d.network<>'whatsapp' or (lower(d.account_key)<>'whatsapp-harpia-pt' and coalesce((select writes_enabled from vi_ops.gate where singleton),false)))
  and vi_ops.module_allowed(p_user,'distribution',d.locale)
  and exists(select 1 from public.vi_editorial_scopes s where s.user_id=p_user and s.operation='receipt' and s.network=d.network and s.account_key=d.account_key and s.locale=d.locale))
 $$;
