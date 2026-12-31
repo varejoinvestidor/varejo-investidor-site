@@ -131,7 +131,7 @@ test('Local browser + Next server actions + PostgreSQL: independent identities, 
   for(const [i,own,forbidden] of [[2,'muse-job',['harpia-job','articles-job','private-job']],[3,'articles-job',['muse-job','harpia-job','private-job']],[4,'harpia-job',['muse-job','articles-job','private-job']]]){
    ({ctx,page}=await make(i,false,{width:390,height:844}));await go(page,'/admin/editorial');await section(page).getByText('QA '+own,{exact:true}).waitFor();const html=await page.content();for(const k of forbidden)assert.ok(!html.includes('QA '+k),'Forbidden work leaked: '+k);
    assert.equal(await section(page).getByRole('button',{name:'Acessos',exact:true}).count(),0);await section(page).getByRole('button',{name:'Distribuição',exact:true}).click();
-   if(i===3)await section(page).getByText('Nenhum destino neste recorte.').waitFor();
+   if(i===3)await section(page).getByText('Nenhum destino nesta página do recorte.').waitFor();
    const widths=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth}));assert.ok(widths.document<=widths.viewport+1,JSON.stringify(widths));
    if(i===2)await page.screenshot({path:evidence+'/ops-e2e-mobile.png',fullPage:true});
    await go(page,'/admin/operacoes');assert.ok(await section(page).count()===0||!(await page.content()).includes('QA private-job'));await ctx.close();console.log('PASS '+names[i]+' scope, mobile width and direct Admin restriction');

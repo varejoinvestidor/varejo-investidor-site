@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import React from "react";
 import {renderToStaticMarkup} from "react-dom/server";
+import {AppRouterContext} from "next/dist/shared/lib/app-router-context.shared-runtime";
 import {chromium} from "playwright";
 import {readFileSync} from "node:fs";
 import {OpsPanel} from "../src/publisher/operations/OpsPanel";
@@ -72,7 +73,9 @@ test("SSR mutation controls fail closed until hydrated, with no native GET submi
  const snapshot={...s,write_enabled:true,destinations:[destination],distribution:{total:1,planned:1,confirmed:0,unverified:0,recovery:0}};
  try{
   const page=await browser.newPage({javaScriptEnabled:false});
-  await page.setContent(renderToStaticMarkup(<OpsPanel snapshot={snapshot} initialTab="distribution"/>));
+  const router={back(){},forward(){},refresh(){},push(){},replace(){},prefetch(){}};
+  const unavailable=async()=>({ok:false,message:"Unexpected test mutation"});
+  await page.setContent(renderToStaticMarkup(<AppRouterContext.Provider value={router}><OpsPanel snapshot={snapshot} initialTab="distribution" handlers={{command:unavailable,importWork:unavailable}}/></AppRouterContext.Provider>));
   await page.locator("summary").filter({hasText:"Pauta fixture"}).first().click();
   await page.locator("summary").filter({hasText:"Pauta fixture"}).last().click();
   const acceptance=page.getByRole("button",{name:"Aceitar transferência",exact:true});
