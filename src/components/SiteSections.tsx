@@ -434,8 +434,8 @@ export function SiteChrome({
       { label: localizedHomeLabel[navLocale] ?? safeT.nav.home, href: localizedHref("home"), activePaths: ["/", ...SUPPORTED_LOCALES.map((item) => `/${item}`)] },
       {
         label: navCopy.channels,
-        href: "/canais-whatsapp",
-        activePaths: ["/canais-whatsapp"],
+        href: localizedPage("/canais-whatsapp"),
+        activePaths: ["/canais-whatsapp", localizedPage("/canais-whatsapp")],
       },
       {
         label: insightNavLabel,

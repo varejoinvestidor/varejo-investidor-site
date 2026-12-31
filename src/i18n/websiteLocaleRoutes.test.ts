@@ -1,7 +1,7 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { WEBSITE_LOCALE_ROUTE_GROUPS, isVerifiedWebsiteLocaleRoute } from "./websiteLocaleRoutes";
-import { verifiedLocalizedPath } from "./routing";
+import { localeFromPublicPath, verifiedLocalizedPath } from "./routing";
 
 test("UK/MS rollout checks the exact path, not the translated first segment only", () => {
   for (const locale of ["uk", "ms"] as const) {
@@ -38,4 +38,11 @@ test("UK/MS rollout checks the exact path, not the translated first segment only
     }
   }
   assert.equal(verifiedLocalizedPath("/servicos", "en"), "/en/servicos");
+});
+
+test("WhatsApp directory has an explicit canonical public locale", () => {
+  assert.equal(localeFromPublicPath("/canais-whatsapp"), "pt");
+  assert.equal(localeFromPublicPath("/en/canais-whatsapp"), "en");
+  assert.equal(localeFromPublicPath("/fil/canais-whatsapp"), "tl");
+  assert.equal(localeFromPublicPath("/ar/canais-whatsapp"), "ar");
 });

@@ -47,7 +47,7 @@ function corePages(locale: Locale): SiteSearchDocument[] {
     { title: "Select", href: pt ? "/select" : `/${locale}/select`, group: "Produtos", keywords: "assinatura" },
     { title: "Private", href: pt ? "/private" : `/${locale}/private`, group: "Produtos" },
     { title: pt ? "Relatório Elite" : "Elite Report", href: elite, group: "Elite", keywords: "performance histórico pips" },
-    { title: pt ? "Canais WhatsApp" : "WhatsApp channels", href: "/canais-whatsapp", group: "Canais" },
+    { title: pt ? "Canais WhatsApp" : "WhatsApp channels", href: localizedPath("/canais-whatsapp", locale), group: "Canais" },
     { title: pt ? "Eventos" : "Events", href: "/eventos", group: "Páginas" },
     { title: pt ? "Plataformas de negociação" : "Trading platforms", href: localizedPath("/plataformas", locale), group: "Plataformas", keywords: "metatrader ctrader tradingview" },
     { title: pt ? "Ferramentas do investidor" : "Investor tools", href: localizedPath("/ferramentas", locale), group: "Ferramentas", keywords: "calculadora calendário carteira" },
