@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { HomeFounder } from "./HomeFounder";
 import { HomeMethodology } from "./HomeMethodology";
 import { WebsiteLanguageChannelLinks } from "./WebsiteLanguageChannelLinks";
 import { homeHeadline } from "../i18n/homeHeadline";
@@ -43,6 +44,7 @@ export default function LocalizedLaunchHome({ launchLocale }: { launchLocale: Li
           </div>
           <WebsiteLanguageChannelLinks locale={launchLocale} />
         </section>
+        <HomeFounder locale={launchLocale} />
         <HomeMethodology locale={launchLocale} />
       </main>
       <SupportFooter locale={launchLocale} t={t} onLocaleChange={changeLocale} />

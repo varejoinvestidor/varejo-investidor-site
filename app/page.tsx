@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { motion } from "framer-motion";
+import { HomeFounder } from "../src/components/HomeFounder";
 import { HomeMethodology } from "../src/components/HomeMethodology";
 import { AdaptiveEditorialImage } from "../src/components/AdaptiveEditorialImage";
 import Image from "next/image";
@@ -1849,6 +1850,8 @@ export default function Home() {
           </div>
         </motion.div>
       </section>
+
+      <HomeFounder locale={locale} />
 
       <section className="border-b border-gold/[0.12] bg-paper px-5 py-16 md:px-8 md:py-20 lg:px-12 xl:px-16">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }} variants={fadeUp} className="mx-auto max-w-[1280px]">
