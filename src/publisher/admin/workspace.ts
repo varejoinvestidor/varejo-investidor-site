@@ -28,7 +28,7 @@ const product = (name: "select" | "private", brand: string) => [
 
 const WORKSPACES: readonly Workspace[] = [
   { id: "editorial", label: "Publicação e conteúdo", description: "Escreva artigos, organize mídia e planeje a agenda editorial.", items: [
-    link(publisher, "Artigos"), link(`${publisher}/novo`, "Novo artigo"), link("/admin/agendamentos", "Agendamentos"),
+    link("/admin/operacoes", "Central operacional"), link(publisher, "Artigos"), link(`${publisher}/novo`, "Novo artigo"), link("/admin/agendamentos", "Agendamentos"),
     link("/admin/distribuicao", "Distribuição e acompanhamento"),
     link("/admin/midia", "Biblioteca de mídia"), link("/admin/videos", "Vídeos"), link("/admin/eventos", "Eventos"),
   ] },
@@ -72,6 +72,7 @@ const WORKSPACES: readonly Workspace[] = [
 ];
 
 export const ADMIN_QUICK_TASKS = [
+  link("/admin/operacoes", "Central operacional"),
   link(`${publisher}/novo`, "Novo artigo"),
   link("/admin/agendamentos", "Ver agendamentos"),
   link(elite, "Abrir Relatório Elite"),

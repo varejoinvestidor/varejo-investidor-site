@@ -29,7 +29,7 @@ test("only allowed areas appear for each team and preview role", () => {
   for (const href of ["/admin/usuarios", "/admin/partnership/societaria", "/admin/partnership/lastlink", "/admin/partnership/governanca", "/admin/vi-administrador"]) {
     assert.ok(!urls("editor", "equipe").includes(href), href);
   }
-  assert.deepEqual(urls("admin", "afiliado").sort(), ["/admin/partnership", "/admin/partnership/whatsapp"]);
+  assert.deepEqual(urls("admin", "afiliado").sort(), ["/admin/partnership", "/admin/partnership/minha-operacao"]);
   assert.ok(urls("editor", "socio").includes("/admin/relatorio-elite"));
 });
 
@@ -50,7 +50,7 @@ test("nested detail links keep only the most specific workspace destination acti
 
 test("WhatsApp registry has one navigation entry and is not a duplicated quick task", () => {
   const href = "/admin/partnership/whatsapp";
-  const groups = adminWorkspaces("admin", "socio");
+  const groups = adminWorkspaces("admin", "equipe");
   assert.deepEqual(groups.flatMap(({ items }) => items.filter((item) => item.href === href)), [
     { href, label: "Cadastro de canais e materiais" },
   ]);

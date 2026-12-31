@@ -61,7 +61,7 @@ export function ToolsDirectory() {
               <FinanceCardMark kind="volume" className="vi-tools-icon" />
               <p className="vi-tools-kicker">Nível Lobo · treino prático</p>
               <h3>Laboratório de Trade</h3>
-              <p>Observe o gráfico avançar, decida comprar, vender ou observar e reveja o desfecho simulado em quatro técnicas.</p>
+              <p>Observe o gráfico avançar, decida comprar, vender ou observar e reveja o desfecho simulado em 84 desafios, distribuídos por sete técnicas (12 por técnica).</p>
               <p className="vi-tools-caution">Preços fictícios, sem dinheiro real ou recomendação.</p>
               <a className="vi-tools-button" href="/ferramentas/laboratorio-de-trade">Abrir laboratório <span aria-hidden="true">→</span></a>
             </article>}

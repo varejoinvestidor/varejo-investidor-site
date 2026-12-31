@@ -1,9 +1,24 @@
+"use client";
+import React from "react";
 import {VideoChecklistImport,VideoChecklistReceipt,VideoChecklistConfirm,VideoChecklistAssign,VideoProductionForm} from "./Forms";
-type Item={edition_key:string;topic_key:string;recorded_on:string;locale:string;version:string;production_state:string;media_sha256:string|null;network:string;account_key:string|null;slot_at:string|null;evidence_state:string;version_match:string;receipt_id:string|null;permalink:string|null;observed_at:string|null;updated_at:string};
-export function VideoChecklist({items,admin,importEnabled=false,summary}:{items:Item[]|null;admin:boolean;importEnabled?:boolean;summary?:{total:number;ready:number;review:number;held:number}}){
- return <section className="space-y-4"><h2 className="text-xl font-bold">Checklist de vídeos e redes</h2><p className="text-sm text-paper/65">Inventário passivo, sem envio. N/D não é falha. Relato e recibo não equivalem a confirmação independente.</p>
- {summary?<p>Edições únicas (todas as páginas): {summary.total} · prontas {summary.ready} · revisão {summary.review} · retidas {summary.held}</p>:null}
- {items===null?<p>N/D: inventário não disponível.</p>:items.map((p,index)=><article className="admin-panel break-words p-3" key={p.edition_key+":"+p.network}><h3 className="font-bold">{p.topic_key} · {p.locale} · {p.recorded_on} · {p.version}</h3><p>{p.production_state} · {p.network} · {p.account_key??"Conta não atribuída"} · {p.evidence_state} · versão {p.version_match}</p><p>Janela: {p.slot_at??"N/D"} · observação: {p.observed_at??"N/D"}</p>{p.receipt_id?<p>ID: {p.receipt_id}</p>:null}{p.permalink?<p>Link: {p.permalink}</p>:null}
- {(!admin||importEnabled)&&p.account_key&&p.production_state==="ready"&&p.version_match!=="historical_unverified"&&["pending","reported","draft","scheduled","nd"].includes(p.evidence_state)?<VideoChecklistReceipt key={p.updated_at} edition={p.edition_key} network={p.network} expected={p.updated_at}/>:null}{admin&&importEnabled&&p.evidence_state==="receipt_recorded"?<VideoChecklistConfirm key={p.updated_at} edition={p.edition_key} network={p.network} expected={p.updated_at}/>:null}{admin&&importEnabled&&!p.account_key&&["nd","reported","pending","draft","uncertain","failed"].includes(p.evidence_state)?<VideoChecklistAssign key={p.updated_at} edition={p.edition_key} network={p.network} expected={p.updated_at}/>:null}{admin&&importEnabled&&(index===0||items[index-1].edition_key!==p.edition_key)?<VideoProductionForm key={p.version} edition={p.edition_key} version={p.version} state={p.production_state} sha={p.media_sha256}/>:null}</article>)}
- {admin&&importEnabled?<VideoChecklistImport/>:null}</section>
+import {VideoChecklistMatrix,type VideoChecklistProps} from "./VideoChecklistMatrix";
+import {NETWORK_LABELS,statusView,type VideoChecklistItem} from "./videoChecklistModel";
+const dt=(v:string|null)=>v?new Intl.DateTimeFormat("pt-BR",{dateStyle:"short",timeStyle:"short",timeZone:"America/Sao_Paulo"}).format(new Date(v)):"N/D";
+function DestinationDetail({p,admin,importEnabled}:{p:VideoChecklistItem;admin:boolean;importEnabled:boolean}){
+ const state=statusView(p.evidence_state);
+ return <div className="space-y-3 text-sm">
+ <div className="flex flex-wrap items-center gap-3"><strong>{NETWORK_LABELS.find(([k])=>k===p.network)?.[1]??p.network}</strong><span className={state.tone}>{state.symbol} {state.label}</span></div>
+ <dl className="grid gap-2 text-xs sm:grid-cols-3"><div><dt className="text-paper/60">Conta</dt><dd>{p.account_key??"Não atribuída"}</dd></div><div><dt className="text-paper/60">Observado (BRT)</dt><dd>{dt(p.observed_at)}</dd></div><div><dt className="text-paper/60">Versão do comprovante</dt><dd>{p.version_match==="exact"?"Exata":p.version_match==="historical_unverified"?"Histórica, não conciliada":"N/D"}</dd></div></dl>
+ {p.receipt_id?<p className="break-all text-xs">ID: {p.receipt_id}</p>:null}
+ {p.permalink?<p className="break-all"><a href={p.permalink} target="_blank" rel="noopener noreferrer" className="underline">Abrir publicação registrada ↗</a></p>:null}
+ {(!admin||importEnabled)&&p.account_key&&p.production_state==="ready"&&p.version_match!=="historical_unverified"&&["pending","reported","draft","scheduled","nd"].includes(p.evidence_state)?<VideoChecklistReceipt key={p.updated_at} edition={p.edition_key} network={p.network} expected={p.updated_at}/>:null}
+ {admin&&importEnabled&&p.evidence_state==="receipt_recorded"?<VideoChecklistConfirm key={p.updated_at} edition={p.edition_key} network={p.network} expected={p.updated_at}/>:null}
+ {admin&&importEnabled&&!p.account_key&&["nd","reported","pending","draft","uncertain","failed"].includes(p.evidence_state)?<VideoChecklistAssign key={p.updated_at} edition={p.edition_key} network={p.network} expected={p.updated_at}/>:null}
+ {p.evidence_state==="uncertain"?<p className="text-fall">Concilie no destino. Não reenviar.</p>:null}
+ </div>
+}
+
+export function VideoChecklist(props:VideoChecklistProps){
+ const {admin,importEnabled=false}=props;
+ return <VideoChecklistMatrix {...props} renderDestination={p=><DestinationDetail key={p.edition_key+":"+p.network} p={p} admin={admin} importEnabled={importEnabled}/>} renderProduction={p=><VideoProductionForm key={p.edition_key+p.version} edition={p.edition_key} version={p.version} state={p.production_state} sha={p.media_sha256}/>} renderImport={()=><VideoChecklistImport/>}/>;
 }
