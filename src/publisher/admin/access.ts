@@ -33,6 +33,7 @@ export type AdminArea = {
 
 export const ADMIN_AREAS: AdminArea[] = [
   { href: "/admin", label: "Visão geral", group: "Publisher", min: "afiliado" },
+  { href: "/admin/operacoes", label: "Central operacional", group: "Publisher", min: "equipe", directionOnly: true },
   { href: "/admin/artigos", label: "Artigos", group: "Publisher", min: "equipe" },
   { href: "/admin/artigos/novo", label: "Novo artigo", group: "Publisher", min: "equipe" },
   { href: "/admin/artigos/destaques", label: "Artigos em destaque", group: "Publisher", min: "equipe" },

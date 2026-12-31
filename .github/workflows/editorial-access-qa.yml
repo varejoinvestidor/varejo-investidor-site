@@ -10,6 +10,7 @@ on:
       - 'src/analytics/admin/distribution/model.ts'
       - 'supabase/review/20261228_editorial_access.sql'
       - 'supabase/review/20261228_video_inventory.sql'
+      - 'supabase/review/20261228_video_production_guard.sql'
       - 'tests/video-inventory.pg.sql'
       - 'tests/editorial-*'
       - '.github/workflows/editorial-access-qa.yml'

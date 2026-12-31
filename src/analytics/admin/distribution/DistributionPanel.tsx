@@ -84,7 +84,7 @@ export function DistributionPanel({data,articleCounts,inventory,range,query}:{
   const page=remote?.page??Math.max(1,Math.min(maxPage,distributionPage(query)));
   const editions=remote?stats.editions:stats.editions.slice((page-1)*pageSize,page*pageSize);
   const href=(p:number)=>{
-    const params=new URLSearchParams({period:String(range.days),pagina:String(p)});
+    const params=new URLSearchParams({view:"historico",period:String(range.days),pagina:String(p)});
     for(const [k,v] of Object.entries({rede:filters.network,conta:filters.account,idioma:filters.locale,formato:filters.format,estado:filters.status,ambiente:filters.environment,nivel:filters.level,motivo:filters.reason}))if(v)params.set(k,v);
     return "/admin/distribuicao?"+params.toString();
   };
@@ -98,7 +98,7 @@ export function DistributionPanel({data,articleCounts,inventory,range,query}:{
     </header>
     {data.state==="unavailable"&&<div role="status" className={box}><strong>Histórico de distribuição indisponível (N/D).</strong><p className="mt-1 text-sm text-paper/75">Schema de revisão pode não ter sido aplicado ou a fonte está indisponível. Não significa zero publicações, zero falhas ou conta inativa. As fontes existentes e a prévia independente permanecem acessíveis.</p></div>}
     {data.state==="partial"&&<div role="status" className={box}><strong>Cobertura parcial *</strong><p className="text-sm text-paper/75">Resposta de leitura inconsistente. Valores com * refletem somente os registros carregados, não o total. Conclusão de edição e taxas totais não são certificadas.</p></div>}
-    <form action="/admin/distribuicao" className="grid gap-3 rounded-xl border border-line/20 p-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Filtrar distribuição">
+    <form action="/admin/distribuicao" className="grid gap-3 rounded-xl border border-line/20 p-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Filtrar distribuição"><input type="hidden" name="view" value="historico"/>
       <label className="grid gap-1 text-xs font-semibold text-paper/80">Período por data da edição (BRT)
         <select name="period" className={field} defaultValue={String(range.days)}>{[7,30,90].map(n=><option key={n} value={n}>{n} dias</option>)}</select></label>
       <Filter name="rede" title="Rede" options={list(NETWORKS)} selected={filters.network}/>
@@ -109,7 +109,7 @@ export function DistributionPanel({data,articleCounts,inventory,range,query}:{
       <Filter name="ambiente" title="Ambiente" options={list(ENVIRONMENTS)} selected={filters.environment}/>
       <Filter name="nivel" title="Nível" options={list(LEVELS)} selected={filters.level}/>
       <Filter name="motivo" title="Motivo" options={list(REASONS)} selected={filters.reason}/>
-      <button className={field+" self-end font-semibold"} type="submit">Aplicar filtros</button><a className="self-end p-3 text-center text-sm underline" href="/admin/distribuicao">Limpar filtros</a>
+      <button className={field+" self-end font-semibold"} type="submit">Aplicar filtros</button><a className="self-end p-3 text-center text-sm underline" href="/admin/distribuicao?view=historico">Limpar filtros</a>
     </form>
     {!total&&data.state!=="unavailable"&&<p role="status" className={box+" text-sm"}>Nenhuma observação registrada no recorte. Sem cobertura, os resultados efetivos permanecem N/D.</p>}
     <div className="grid min-w-0 gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-label="Indicadores de distribuição">
