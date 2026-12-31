@@ -107,10 +107,64 @@ export function migrateLegacyCategory(
   return legacy as InsightCategoryKey;
 }
 
-/** Localize a known taxonomy label without changing the publisher's stored filter identity. */
+// The Publisher taxonomy is distinct from the legacy Insights taxonomy. Preserve
+// database IDs/slugs and use a single display alias for the records and filters.
+const publisherKeys = ["central-banks", "commodities", "crypto", "global-economy", "financial-education", "investment-strategies", "geopolitics", "financial-markets"] as const;
+const publisherLabels: Record<string, readonly string[]> = {
+  pt: ["Bancos Centrais", "Commodities", "Criptomoedas", "Economia Global", "Educação Financeira", "Estratégias de Investimento", "Geopolítica", "Mercados Financeiros"],
+  en: ["Central Banks", "Commodities", "Cryptocurrencies", "Global Economy", "Financial Education", "Investment Strategies", "Geopolitics", "Financial Markets"],
+  es: ["Bancos centrales", "Materias primas", "Criptomonedas", "Economía global", "Educación financiera", "Estrategias de inversión", "Geopolítica", "Mercados financieros"],
+  fr: ["Banques centrales", "Matières premières", "Cryptomonnaies", "Économie mondiale", "Éducation financière", "Stratégies d’investissement", "Géopolitique", "Marchés financiers"],
+  de: ["Zentralbanken", "Rohstoffe", "Kryptowährungen", "Weltwirtschaft", "Finanzbildung", "Anlagestrategien", "Geopolitik", "Finanzmärkte"],
+  it: ["Banche centrali", "Materie prime", "Criptovalute", "Economia globale", "Educazione finanziaria", "Strategie di investimento", "Geopolitica", "Mercati finanziari"],
+  ar: ["البنوك المركزية", "السلع", "العملات المشفرة", "الاقتصاد العالمي", "التثقيف المالي", "استراتيجيات الاستثمار", "الجغرافيا السياسية", "الأسواق المالية"],
+  fa: ["بانک‌های مرکزی", "کالاها", "رمزارزها", "اقتصاد جهانی", "آموزش مالی", "راهبردهای سرمایه‌گذاری", "ژئوپلیتیک", "بازارهای مالی"],
+  hi: ["केंद्रीय बैंक", "कमोडिटी", "क्रिप्टोकरेंसी", "वैश्विक अर्थव्यवस्था", "वित्तीय शिक्षा", "निवेश रणनीतियाँ", "भू-राजनीति", "वित्तीय बाज़ार"],
+  ur: ["مرکزی بینک", "اجناس", "کرپٹو کرنسیاں", "عالمی معیشت", "مالی تعلیم", "سرمایہ کاری کی حکمت عملیاں", "جغرافیائی سیاست", "مالیاتی منڈیاں"],
+  bn: ["কেন্দ্রীয় ব্যাংক", "পণ্যবাজার", "ক্রিপ্টোকারেন্সি", "বিশ্ব অর্থনীতি", "আর্থিক শিক্ষা", "বিনিয়োগ কৌশল", "ভূরাজনীতি", "আর্থিক বাজার"],
+  tr: ["Merkez bankaları", "Emtialar", "Kripto paralar", "Küresel ekonomi", "Finansal eğitim", "Yatırım stratejileri", "Jeopolitik", "Finansal piyasalar"],
+  ru: ["Центральные банки", "Сырьевые товары", "Криптовалюты", "Мировая экономика", "Финансовая грамотность", "Инвестиционные стратегии", "Геополитика", "Финансовые рынки"],
+  id: ["Bank sentral", "Komoditas", "Mata uang kripto", "Ekonomi global", "Edukasi keuangan", "Strategi investasi", "Geopolitik", "Pasar keuangan"],
+  vi: ["Ngân hàng trung ương", "Hàng hóa", "Tiền mã hóa", "Kinh tế toàn cầu", "Giáo dục tài chính", "Chiến lược đầu tư", "Địa chính trị", "Thị trường tài chính"],
+  th: ["ธนาคารกลาง", "สินค้าโภคภัณฑ์", "คริปโทเคอร์เรนซี", "เศรษฐกิจโลก", "ความรู้ทางการเงิน", "กลยุทธ์การลงทุน", "ภูมิรัฐศาสตร์", "ตลาดการเงิน"],
+  tl: ["Mga sentral na bangko", "Mga kalakal", "Cryptocurrency", "Pandaigdigang ekonomiya", "Edukasyong pinansyal", "Mga estratehiya sa pamumuhunan", "Heopolitika", "Mga pamilihang pinansyal"],
+  zh: ["中央银行", "大宗商品", "加密货币", "全球经济", "金融教育", "投资策略", "地缘政治", "金融市场"],
+  ja: ["中央銀行", "商品市場", "暗号資産", "世界経済", "金融教育", "投資戦略", "地政学", "金融市場"],
+  ko: ["중앙은행", "원자재", "암호화폐", "세계 경제", "금융 교육", "투자 전략", "지정학", "금융 시장"],
+  pl: ["Banki centralne", "Surowce", "Kryptowaluty", "Gospodarka światowa", "Edukacja finansowa", "Strategie inwestycyjne", "Geopolityka", "Rynki finansowe"],
+  he: ["בנקים מרכזיים", "סחורות", "מטבעות קריפטוגרפיים", "כלכלה עולמית", "חינוך פיננסי", "אסטרטגיות השקעה", "גאופוליטיקה", "שווקים פיננסיים"],
+  uk: ["Центральні банки", "Сировинні товари", "Криптоактиви", "Світова економіка", "Фінансова освіта", "Інвестиційні стратегії", "Геополітика", "Фінансові ринки"],
+  ms: ["Bank pusat", "Komoditi", "Aset kripto", "Ekonomi global", "Pendidikan kewangan", "Strategi pelaburan", "Geopolitik", "Pasaran kewangan"],
+};
+const publisherAliases: readonly (readonly string[])[] = [
+  ["bancos-centrais", "central banks"], ["commodities", "matérias-primas", "materias primas"],
+  ["criptomoedas", "cryptocurrency", "crypto"], ["economia-global", "global economy"],
+  ["educacao-financeira", "financial education"], ["estrategias-de-investimento", "investment strategies"],
+  ["geopolitica", "geopolitics"], ["mercados-financeiros", "financial markets"],
+];
+const normalize = (value: string) => value.trim().normalize("NFC").toLowerCase();
+function publisherCategoryIndex(name: string): number {
+  const value = normalize(name);
+  return publisherKeys.findIndex((key, index) => value === key ||
+    publisherAliases[index].some(alias => normalize(alias) === value) ||
+    Object.values(publisherLabels).some(labels => normalize(labels[index]) === value));
+}
+
+/** Localize only recognized taxonomy; never replace a custom category with another category. */
 export function localizePublisherCategory(locale: Locale, name: string): string {
-  const normalized = name.trim().toLowerCase();
-  const key = insightCategoryKeys.find((key) =>
-    [key, enLabels[key], ptLabels[key], esLabels[key]].some((label) => label.toLowerCase() === normalized));
-  return key && labelsByLocale[locale] ? getCategoryLabel(locale, key) : name;
+  const index = publisherCategoryIndex(name);
+  if (index >= 0) return (publisherLabels[locale] ?? publisherLabels.en)[index];
+  const normalized = normalize(name);
+  const key = insightCategoryKeys.find(key =>
+    [key, ...Object.values(labelsByLocale).map(labels => labels?.[key] ?? "")].some(label => normalize(label) === normalized));
+  return key ? getCategoryLabel(locale, key) : name;
+}
+
+/** Normalize known labels to a stable identity, including localized aliases. */
+export function publisherCategoryIdentity(name: string): string {
+  const index = publisherCategoryIndex(name);
+  if (index >= 0) return publisherKeys[index];
+  const normalized = normalize(name);
+  return insightCategoryKeys.find(key =>
+    [key, ...Object.values(labelsByLocale).map(labels => labels?.[key] ?? "")].some(label => normalize(label) === normalized)) ?? normalized;
 }

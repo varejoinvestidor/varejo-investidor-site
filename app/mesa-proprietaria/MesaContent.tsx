@@ -66,6 +66,27 @@ export function MesaContent({ locale }: { locale: SupportedLocale }) {
               <Image src={art} alt="" fill sizes="(max-width: 760px) 100vw, 500px" priority />
             </div>
           </header>
+          {locale === "pt" && (
+            <section id="vivendo-de-mesa-proprietaria" className={styles.ebookBanner} aria-labelledby="mesa-ebook-title">
+              <div className="grid min-w-0 gap-6 md:grid-cols-[minmax(150px,240px)_minmax(0,1fr)] md:items-center lg:grid-cols-[minmax(160px,220px)_minmax(0,1fr)_minmax(180px,240px)]">
+                <div className="mx-auto w-full max-w-[220px]">
+                  <Image src="/products/ebook-mesa-proprietaria.png" alt="Capa do ebook Vivendo de Mesa Proprietária" width={768} height={1200}
+                    className="h-auto max-h-[330px] w-full rounded-sm object-contain" sizes="(max-width: 768px) 70vw, 220px" />
+                </div>
+                <div className="min-w-0 [overflow-wrap:anywhere]">
+                  <p className={styles.ebookKicker}>Varejo Investidor · Formação complementar</p>
+                  <h2 id="mesa-ebook-title" className="mt-3 font-serif text-3xl leading-tight sm:text-4xl">Vivendo de Mesa Proprietária</h2>
+                  <p className="mt-4 text-base leading-7">Antes de pagar por uma avaliação, entenda como funcionam as mesas proprietárias, as regras operacionais do Forex, os limites de perda e a gestão de risco. Um material educacional para traders que desejam estudar esse mercado com mais critério e disciplina.</p>
+                  <p className="mt-3 text-sm leading-7">Ebook revisado de 110 páginas + planilha de gerenciamento de risco. Estudo de custos, regras de consistência, programas de avaliação e execução. Material educacional, sem garantia de aprovação, acesso a capital financiado, saques ou resultados financeiros.</p>
+                </div>
+                <aside data-mesa-purchase className={`min-w-0 rounded-sm border border-neutral-500/40 p-5 text-center md:col-span-2 lg:col-span-1 ${styles.ebookPurchase}`}>
+                  <p className="text-sm font-semibold">Pagamento único</p>
+                  <p className="mt-2 font-serif text-4xl leading-tight"><bdi>R$ 79,90</bdi></p>
+                  <a href="https://lastlink.com/p/C31E62179/checkout-payment/" className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-sm vi-site-btn vi-site-btn-primary px-4 py-3 font-semibold">Compre agora</a>
+                </aside>
+              </div>
+            </section>
+          )}
           <nav className={styles.jump} aria-label={c.title}>
             {[
               [c.labels[1], "modelos"], [business.business, "negocio"], [c.labels[2], "etapas"], [c.labels[3], "risco"],

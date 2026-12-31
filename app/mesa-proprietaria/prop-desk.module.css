@@ -81,3 +81,18 @@
     --desk-sub: var(--vi-night-muted, #d0d0d0);
   }
 }
+
+/* Match the Domine o Ichimoku storefront: original cover, text and a simple payment panel. */
+.ebookBanner {
+  margin-block: 2.5rem; padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 1.75rem);
+  width: 100%; scroll-margin-top: 7rem; border: 1px solid rgb(115 115 115 / 40%);
+  border-radius: 2px; overflow: hidden; background: #fff; color: #16130f;
+}
+.ebookBanner h2 { color: inherit !important; }
+.ebookBanner p { color: inherit !important; }
+.ebookBanner .ebookKicker { font-size: .75rem; font-weight: 600; letter-spacing: .12em; color: #76551e !important; }
+.ebookPurchase { background: transparent !important; color: inherit !important; }
+.ebookPurchase bdi { color: inherit !important; }
+:global(html[data-site-theme="light"]) .ebookBanner:global(#vivendo-de-mesa-proprietaria) { background: #fff !important; color: #16130f !important; }
+:global(html[data-site-theme="dark"]) .ebookBanner:global(#vivendo-de-mesa-proprietaria) { background: #050505 !important; color: #f7f3eb !important; }
+:global(html[data-site-theme="dark"]) .ebookBanner .ebookKicker { color: #d6ae61 !important; }

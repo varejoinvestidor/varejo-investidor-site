@@ -2,7 +2,23 @@
 import { canEditArticle, canPublish } from "../permissions";
 import { getPublisherSession } from "../supabase/server";
 import { getArticle } from "../articles/actions";
-import { validateBulkDrafts } from "./bulkDraftValidation";
+import { validateBulkDrafts, sourceRelatedArticleSlugs, type BulkSource, type VerifiedRelatedArticle } from "./bulkDraftValidation";
+
+// Only the authenticated server can resolve approved source links to published translations.
+async function verifiedRelatedArticles(supabase:NonNullable<Awaited<ReturnType<typeof getPublisherSession>>["supabase"]>,source:BulkSource):Promise<VerifiedRelatedArticle[]>{
+  const slugs=sourceRelatedArticleSlugs(source);
+  if(!slugs.length)return [];
+  const {data:originals,error}=await supabase.from("articles").select("slug,translation_group_id").eq("language","pt").eq("status","published").in("slug",slugs);
+  if(error||!originals)throw new Error("Não foi possível verificar os artigos relacionados.");
+  const ids=[...new Set(originals.map(row=>row.translation_group_id).filter(Boolean))];
+  if(!ids.length)return originals.map(row=>({sourceSlug:row.slug,locale:"pt",slug:row.slug}));
+  const {data:translations,error:translationError}=await supabase.from("articles").select("language,slug,translation_group_id").eq("status","published").in("translation_group_id",ids).limit(250);
+  if(translationError||!translations||translations.length===250)throw new Error("Não foi possível verificar todas as traduções relacionadas.");
+  return originals.flatMap(original=>[
+    {sourceSlug:original.slug,locale:"pt",slug:original.slug},
+    ...translations.filter(row=>row.translation_group_id===original.translation_group_id).map(row=>({sourceSlug:original.slug,locale:row.language,slug:row.slug})),
+  ]);
+}
 
 export async function previewBulkTranslation(sourceId:string, payload:string) {
   if(!["preview","write"].includes(process.env.PUBLISHER_BULK_TRANSLATION_MODE??""))return {ok:false as const,error:"Prévia de homologação desativada."};
@@ -12,7 +28,7 @@ export async function previewBulkTranslation(sourceId:string, payload:string) {
   const original=await getArticle(sourceId);
   if(!original.ok||!original.data||!canEditArticle(s.profile.role,original.data.author_id,s.user.id))return {ok:false as const,error:"Origem indisponível."};
   try{
-    const candidates=validateBulkDrafts(payload,original.data);
+    const candidates=validateBulkDrafts(payload,original.data,await verifiedRelatedArticles(s.supabase,original.data));
     const {data,error}=await s.supabase.from("articles").select("id,title,slug,language,status,translation_group_id").in("language",candidates.map(x=>x.locale)).or(`translation_group_id.eq.${original.data.translation_group_id},slug.in.(${candidates.map(x=>x.slug).join(",")})`).limit(110);
     if(error||!data||data.length===110)return {ok:false as const,error:"Não foi possível conferir todos os conflitos."};
     return {ok:true as const,sourceStamp:original.data.updated_at,items:candidates.map(({content,...summary})=>{
@@ -33,7 +49,7 @@ export async function insertBulkTranslationDrafts(sourceId:string,payload:string
   const original=await getArticle(sourceId);
   if(!original.ok||!original.data||!canEditArticle(s.profile.role,original.data.author_id,s.user.id)||original.data.updated_at!==confirmedStamp)return {ok:false as const,error:"Origem mudou; prepare nova prévia."};
   let items: ReturnType<typeof validateBulkDrafts>;
-  try { items=validateBulkDrafts(payload,original.data).filter(item=>selected.includes(item.locale)); }
+  try { items=validateBulkDrafts(payload,original.data,await verifiedRelatedArticles(s.supabase,original.data)).filter(item=>selected.includes(item.locale)); }
   catch {return {ok:false as const,error:"O arquivo não passou na nova validação."};}
   if(items.length!==selected.length)return {ok:false as const,error:"Seleção não corresponde ao arquivo validado."};
   const receipts:{locale:string;state:string;id:string|null;slug:string|null}[]=[];

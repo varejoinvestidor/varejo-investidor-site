@@ -1,6 +1,7 @@
 import type {EliteOperationRow} from '../types';
 import {ELITE_ADMIN_OPS_INITIAL} from '../constants';
 import {sortAdminOperations} from './sortOperations';
+import {parseReportMonth} from '../reportMonth';
 
 export type OperationIndex = Pick<EliteOperationRow,'id'|'asset'|'status'|'signal_number'|'traded_on'|'report_month'>;
 export type OperationPage = {search:string;page:number;pages:number;filteredTotal:number;totalOperations:number;from:number};
@@ -20,6 +21,11 @@ export function operationPageHref(page:number,search:string,basePath="/admin/rel
 export function matchOperation(row:OperationIndex,raw:string){
  const q=raw.trim().toLowerCase();
  if(!q)return true;
+ const month=parseReportMonth(q);
+ if(month && Number.isInteger(month.month_index)){
+  const actual=parseReportMonth(row.report_month);
+  return actual?.year===month.year&&actual.month_index===month.month_index;
+ }
  const num=row.signal_number!=null?String(row.signal_number):'';
  const asset=row.asset.toLowerCase();
  return (num!==''&&(num.includes(q)||num===q.replace(/\./g,'')))||asset.includes(q)||q.split('/').every(p=>asset.includes(p));

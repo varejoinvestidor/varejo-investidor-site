@@ -191,7 +191,7 @@ function renderNode(node: TipTapNode, index: number, language: string, sectionId
     }
     case "table":
       return (
-        <div key={key} className="overflow-x-auto">
+        <div key={key} className="w-full min-w-0 max-w-full overflow-x-auto" data-editorial-table-scroll>
           <table className="w-full border-collapse text-sm text-paper/80">
             <tbody>{children}</tbody>
           </table>
@@ -201,13 +201,13 @@ function renderNode(node: TipTapNode, index: number, language: string, sectionId
       return <tr key={key}>{children}</tr>;
     case "tableHeader":
       return (
-        <th key={key} className="border border-gold/[0.18] bg-paper/[0.04] px-3 py-2 text-left font-semibold">
+        <th key={key} dir="auto" className="border border-gold/[0.18] bg-paper/[0.04] px-3 py-2 text-start font-semibold">
           {children}
         </th>
       );
     case "tableCell":
       return (
-        <td key={key} className="border border-gold/[0.14] px-3 py-2 align-top">
+        <td key={key} dir="auto" className="border border-gold/[0.14] px-3 py-2 align-top">
           {children}
         </td>
       );

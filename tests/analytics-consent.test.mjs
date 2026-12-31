@@ -169,6 +169,7 @@ test("measurement preferences remain voluntarily accessible without an overlay",
   assert.equal((source.match(/<aside\b/g) ?? []).length, 1);
   assert.doesNotMatch(source, /className="[^"]*\b(fixed|sticky)\b/);
   assert.doesNotMatch(source, /<details\s+open(?:=|\s|>)/);
+  assert.match(source, /<summary[^>]*>\s*\{noticeTitle\}/);
   assert.match(source, /save\("allow"\)/);
   assert.match(source, /save\("deny"\)/);
   assert.match(source, /<VideoPrivacyPreferences language=\{lang\}/);

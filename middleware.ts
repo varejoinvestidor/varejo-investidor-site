@@ -153,7 +153,6 @@ export async function middleware(request: NextRequest) {
       "partners",
       "careers",
       "ferramentas",
-      "mesa-proprietaria",
       "calculadora-de-risco",
       "eventos",
       "nivel-formiga",
