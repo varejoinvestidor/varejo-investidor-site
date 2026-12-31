@@ -1,20 +1,18 @@
 import { expect, test } from "@playwright/test";
 import { whatsappChannels, whatsappLandingLocales } from "../src/data/whatsappChannels";
+import { localizedPath } from "../src/i18n/routing";
 
 const visibleLanguage = { pt: "pt-BR", tl: "fil", zh: "zh-CN" } as const;
 
-for (const { locale, label, rtl } of whatsappLandingLocales) {
+for (const { locale, rtl } of whatsappLandingLocales) {
   test(`shows three local Formiga benefits: ${locale}`, async ({ page, context, baseURL }) => {
     if (!baseURL) throw new Error("Missing Playwright baseURL");
     await context.addCookies([{ name: "varejo_language_gate_completed", value: "1", url: baseURL }]);
     await page.route("**/api/**", (route) => route.abort());
-    if (locale !== "pt") {
-      await page.addInitScript((value) => localStorage.setItem("varejo_whatsapp_landing_language", value), locale);
-    }
+    await page.addInitScript((value) => localStorage.setItem("varejo_whatsapp_landing_language", value), locale === "en" ? "pt" : "en");
     await page.setViewportSize({ width: locale === "pt" ? 375 : 1280, height: 900 });
-    const response = await page.goto("/canais-whatsapp");
+    const response = await page.goto(localizedPath("/canais-whatsapp", locale));
     expect(response?.status()).toBe(200);
-    if (locale === "pt") await page.getByRole("button", { name: new RegExp(label.replace(/[()]/g, "\\$&"), "i") }).click();
     const benefits = page.locator("#formiga .whatsapp-journey-receives");
     await expect(benefits).toBeVisible();
     await expect(benefits).toHaveAttribute("lang", visibleLanguage[locale as keyof typeof visibleLanguage] ?? locale);

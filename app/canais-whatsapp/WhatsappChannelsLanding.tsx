@@ -16,7 +16,7 @@ import {
   type WhatsAppLandingLocale,
 } from "../../src/data/whatsappChannels";
 import { isSupportedLocale, localeToHtmlLang, translations, type Locale } from "../../src/i18n";
-import { persistLanguageChoice } from "../../src/i18n/languageCatalog";
+import { useRequestLocale } from "../../src/i18n/RequestLocale";
 import styles from "./whatsappChrome.module.css";
 import { nativeDirectory, type NativeChannelCard } from "./nativeChannels";
 import { websiteLanguageChannelLinks } from "../../src/components/WebsiteLanguageChannelLinks";
@@ -29,7 +29,6 @@ const WHATSAPP_CHARACTER_IMAGES: Record<WhatsAppChannelLevel, string> = {
   lobo: "/banners/artes/lobo-harpia-v2-dark.webp",
 };
 
-const STORAGE_KEY = "varejo_whatsapp_landing_language";
 const RTL_LOCALES = new Set<WhatsAppLandingLocale>(["ar", "fa", "ur", "he"]);
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
@@ -410,60 +409,37 @@ function EliteJourneyCard({ locale }: { locale: WhatsAppLandingLocale }) {
 
 export default function WhatsAppChannelsLanding() {
   const reduceMotion = useReducedMotion();
-  const [selectedLocale, setSelectedLocale] = useState<WhatsAppLandingLocale | null>(null);
-  const [suggestedLocale, setSuggestedLocale] = useState<WhatsAppLandingLocale | null>(null);
+  const requestedLocale = useRequestLocale("pt");
+  const { changeLocale } = useSiteLocale();
   const [search, setSearch] = useState("");
   const [compactPickerOpen, setCompactPickerOpen] = useState(false);
 
-  const activeLocale = selectedLocale;
-  const activeCopy = activeLocale ? whatsappLandingCopy[activeLocale] : null;
-  const pageDir = activeLocale && RTL_LOCALES.has(activeLocale) ? "rtl" : "ltr";
-  const channelsRevealed = Boolean(activeLocale);
-  const chromeLocale = activeLocale ? flagLocale(activeLocale) : "pt";
+  // The public URL/request determines the site language. The obsolete directory
+  // preference and geolocation must never override it or silently change navigation.
+  const activeLocale = isLandingLocale(requestedLocale) ? requestedLocale : "pt";
+  const activeCopy = whatsappLandingCopy[activeLocale];
+  const pageDir = RTL_LOCALES.has(activeLocale) ? "rtl" : "ltr";
+  const chromeLocale = flagLocale(activeLocale);
   const chromeCopy = translations[chromeLocale];
 
   useEffect(() => {
-    const saved = window.localStorage.getItem(STORAGE_KEY) ?? window.localStorage.getItem("varejo_language");
-    const normalized = saved === "pt-pt" ? "pt" : saved;
-    if (isLandingLocale(normalized)) {
-      setSelectedLocale(normalized);
-      if (normalized !== saved) window.localStorage.setItem(STORAGE_KEY, normalized);
-      dispatchLandingEvent("language_detected", { language: normalized, source: "storage" });
-      return;
-    }
-
-    const controller = new AbortController();
-    void fetch("/api/geo/suggest", { signal: controller.signal })
-      .then((response) => response.ok ? response.json() : null)
-      .then((data) => {
-        if (data?.source !== "default" && isLandingLocale(data?.locale)) setSuggestedLocale(data.locale);
-      })
-      .catch(() => {});
-    return () => controller.abort();
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.lang = localeToHtmlLang(chromeLocale);
-    document.documentElement.dir = pageDir;
-  }, [chromeLocale, pageDir]);
+    dispatchLandingEvent("language_detected", { language: activeLocale, source: "route" });
+  }, [activeLocale]);
 
   function handleLanguageSelect(nextLocale: Locale | WhatsAppLandingLocale) {
-    if (!isLandingLocale(nextLocale)) return;
-    setSelectedLocale(nextLocale);
+    const siteLocale = nextLocale === "pt-pt" ? "pt" : nextLocale;
+    if (!isSupportedLocale(siteLocale)) return;
     setSearch("");
     setCompactPickerOpen(false);
-    window.localStorage.setItem(STORAGE_KEY, nextLocale);
-    const siteLocale = flagLocale(nextLocale);
-    if (isSupportedLocale(siteLocale)) persistLanguageChoice(siteLocale);
-    dispatchLandingEvent(activeLocale ? "language_changed" : "language_detected", { language: nextLocale });
+    // The site's explicit language picker owns URL, cookie and storage together,
+    // including the native UK/MS directories and the Filipino URL alias.
+    if (siteLocale !== chromeLocale) {
+      dispatchLandingEvent("language_changed", { language: siteLocale });
+    }
+    changeLocale(siteLocale);
   }
 
-  const suggestedMeta = whatsappLandingLocales.find(({ locale }) => locale === suggestedLocale);
-  const gateUi = activeLocale ? whatsappGateUiCopy[activeLocale] : null;
-  const gateTitle = gateUi?.gateTitle ?? WHATSAPP_LANGUAGE_GATE.title;
-  const gateSubtitle = gateUi?.gateSubtitle ?? WHATSAPP_LANGUAGE_GATE.subtitle;
-  const searchPlaceholder = gateUi?.searchPlaceholder ?? WHATSAPP_LANGUAGE_GATE.searchPlaceholder;
-  const channelsEyebrow = activeLocale ? whatsappGateUiCopy[activeLocale].channelsEyebrow : "Formiga / Lobo";
+  const { gateTitle, searchPlaceholder, channelsEyebrow } = whatsappGateUiCopy[activeLocale];
 
   return (
     <>
@@ -478,53 +454,8 @@ export default function WhatsAppChannelsLanding() {
       <div className="language-gate-glow pointer-events-none absolute -right-24 bottom-0 h-[26rem] w-[26rem] rounded-full bg-[#128c4a]/[0.07] blur-3xl" aria-hidden="true" />
 
       <div className="relative mx-auto flex w-full max-w-6xl flex-col px-5 sm:px-8 lg:px-10">
-        <section className={`flex flex-1 flex-col ${channelsRevealed ? "py-6 sm:py-8" : "py-10 sm:py-14"}`}>
+        <section className="flex flex-1 flex-col py-6 sm:py-8">
           <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col">
-            <AnimatePresence mode="wait">
-              {!channelsRevealed ? (
-                <motion.div
-                  key="language-gate"
-                  initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduceMotion ? undefined : { opacity: 0, y: -16, scale: 0.98 }}
-                  transition={{ duration: reduceMotion ? 0 : 0.35, ease: EASE_OUT }}
-                  className="w-full"
-                >
-                  <div className="text-center">
-                    <p className="whatsapp-landing-accent text-xs font-black uppercase tracking-[0.34em] text-[#c6994a]">WhatsApp</p>
-                    <h1 className="mt-5 text-balance font-serif text-4xl leading-[1.02] tracking-[-0.055em] text-white sm:text-5xl lg:text-6xl">
-                      {gateTitle}
-                    </h1>
-                    <p className="whatsapp-landing-muted mx-auto mt-5 max-w-2xl text-base leading-8 text-white/64 sm:text-lg sm:leading-9">{gateSubtitle}</p>
-                  </div>
-
-                  <motion.div
-                    initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: reduceMotion ? 0 : 0.4, ease: EASE_OUT, delay: reduceMotion ? 0 : 0.05 }}
-                    className="language-gate-panel mx-auto mt-8 max-w-3xl border border-gold/[0.22] bg-[#050505]/90 p-4 shadow-premium backdrop-blur-md md:p-5"
-                  >
-                    {suggestedMeta ? (
-                      <div className={styles.suggestion}>
-                        <p className="whatsapp-landing-muted mb-2 text-sm">Idioma sugerido</p>
-                        <LanguageOptionButton
-                          {...suggestedMeta}
-                          selected={false}
-                          onSelect={handleLanguageSelect}
-                        />
-                      </div>
-                    ) : null}
-                    <LanguageSearchGrid
-                      activeLocale={activeLocale}
-                      search={search}
-                      onSearchChange={setSearch}
-                      searchPlaceholder={searchPlaceholder}
-                      gateTitle={gateTitle}
-                      onSelect={handleLanguageSelect}
-                    />
-                  </motion.div>
-                </motion.div>
-              ) : (
                 <motion.div
                   key="channels-layout"
                   initial={reduceMotion ? false : { opacity: 0 }}
@@ -534,7 +465,7 @@ export default function WhatsAppChannelsLanding() {
                   className="flex w-full flex-1 flex-col"
                 >
                   <CompactLanguageSelector
-                    activeLocale={activeLocale!}
+                    activeLocale={activeLocale}
                     search={search}
                     onSearchChange={setSearch}
                     searchPlaceholder={searchPlaceholder}
@@ -555,19 +486,17 @@ export default function WhatsAppChannelsLanding() {
                   >
                     <div className="mb-5 text-center sm:mb-6">
                       <p className="whatsapp-landing-accent text-xs font-black uppercase tracking-[0.28em] text-[#c6994a]">{channelsEyebrow}</p>
-                      <h1 className="mt-2 font-serif text-2xl tracking-[-0.04em] text-white sm:mt-3 sm:text-3xl lg:text-4xl">{activeCopy?.title}</h1>
-                      <p className="whatsapp-landing-muted mx-auto mt-2 max-w-2xl text-sm leading-7 text-white/58 sm:mt-3 sm:text-base">{activeCopy?.subtitle}</p>
+                      <h1 className="mt-2 font-serif text-2xl tracking-[-0.04em] text-white sm:mt-3 sm:text-3xl lg:text-4xl">{activeCopy.title}</h1>
+                      <p className="whatsapp-landing-muted mx-auto mt-2 max-w-2xl text-sm leading-7 text-white/58 sm:mt-3 sm:text-base">{activeCopy.subtitle}</p>
                     </div>
-                    <JourneyNavigation locale={activeLocale!} />
+                    <JourneyNavigation locale={activeLocale} />
                     <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-2 lg:items-stretch lg:gap-6">
-                      <ChannelCard level="formiga" locale={activeLocale!} reduceMotion={reduceMotion} />
-                      <ChannelCard level="lobo" locale={activeLocale!} reduceMotion={reduceMotion} />
+                      <ChannelCard level="formiga" locale={activeLocale} reduceMotion={reduceMotion} />
+                      <ChannelCard level="lobo" locale={activeLocale} reduceMotion={reduceMotion} />
                     </div>
-                    <EliteJourneyCard locale={activeLocale!} />
+                    <EliteJourneyCard locale={activeLocale} />
                   </motion.div>
                 </motion.div>
-              )}
-            </AnimatePresence>
           </div>
         </section>
 

@@ -34,6 +34,7 @@ export {
 } from "./locales";
 import { isLimitedWebsiteLocale, SUPPORTED_LOCALES, type SupportedLocale } from "./locales";
 import { getFormigaChannelUrl } from "../data/whatsappChannels";
+import { localizedPath } from "./routing";
 
 export type TranslationSchema = typeof en;
 
@@ -73,7 +74,7 @@ export const translations: Record<string, TranslationSchema> = Object.fromEntrie
       ...copy,
       freeChannel: {
         ...copy.freeChannel,
-        link: isLimitedWebsiteLocale(locale) ? "/canais-whatsapp" : getFormigaChannelUrl(locale, copy.freeChannel.link),
+        link: isLimitedWebsiteLocale(locale) ? localizedPath("/canais-whatsapp", locale) : getFormigaChannelUrl(locale, copy.freeChannel.link),
       },
     }];
   }),
