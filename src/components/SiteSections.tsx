@@ -10,7 +10,7 @@ import { useEffect, useMemo, useState } from "react";
 import { SUPPORTED_LOCALES, isRtlLocale, isSupportedLocale, localeToHtmlLang, translations, type Locale, type SupportedLocale } from "../i18n";
 import { footerEditorialCopy, getSharedNavigationCopy, localizedHomeLabel, researchNavLabel } from "../i18n/sharedNavigationCopy";
 import { useRequestLocale } from "../i18n/RequestLocale";
-import { localeFromPublicPath, localeToUrlSegment, localizedPath, verifiedLocalizedPath } from "../i18n/routing";
+import { localeFromPublicPath, localeToUrlSegment, localizedPath, verifiedLocalizedPath, TRADE_LAB_PATH } from "../i18n/routing";
 import { fxproButtonLabels, fxproLinks } from "../data/fxproLinks";
 import { getMarketLabel, publicMarketSlugs, type MarketSlug } from "../data/marketContent";
 import { getInsightsPath, insightLabels, localeFromInsightsPath } from "../data/insightsContent";
@@ -150,8 +150,9 @@ export function useSiteLocale() {
     const { pathname: publicPath, search, hash } = window.location;
     const destination = verifiedLocalizedPath(publicPath, nextLocale);
     const isArticleDetail = /^\/(?:[a-z]{2,3}\/)?artigos\/[^/]+\/?$/.test(publicPath);
+    const fromTradeLab = publicPath.replace(/\/$/, "").endsWith(TRADE_LAB_PATH);
     const nextPath = !destination || (isLimitedWebsiteLocale(nextLocale) && isArticleDetail)
-      ? localizedPath(isArticleDetail ? "/artigos" : "/", nextLocale)
+      ? localizedPath(fromTradeLab ? "/ferramentas" : isArticleDetail ? "/artigos" : "/", nextLocale)
       : destination + search + hash;
     const currentPath = publicPath + search + hash;
     if (nextPath !== currentPath) window.location.assign(nextPath);
@@ -434,8 +435,8 @@ export function SiteChrome({
       { label: localizedHomeLabel[navLocale] ?? safeT.nav.home, href: localizedHref("home"), activePaths: ["/", ...SUPPORTED_LOCALES.map((item) => `/${item}`)] },
       {
         label: navCopy.channels,
-        href: "/canais-whatsapp",
-        activePaths: ["/canais-whatsapp"],
+        href: localizedPage("/canais-whatsapp"),
+        activePaths: ["/canais-whatsapp", localizedPage("/canais-whatsapp")],
       },
       {
         label: insightNavLabel,
@@ -448,7 +449,6 @@ export function SiteChrome({
       { label: "Private", href: localizedPage("/private"), activePaths: ["/private", ...(localePrefix ? [`/${localePrefix}/private`] : [])] },
       { label: safeT.nav.services, href: localizedHref("services"), activePaths: ["/servicos", "/services", `/${locale}/services`] },
       ...(isLimitedWebsiteLocale(locale) ? [
-        { label: navCopy.platforms, href: localizedPage("/plataformas"), activePaths: ["/plataformas", `/${locale}/platforms`] },
         { label: navCopy.tools, href: localizedPage("/ferramentas"), activePaths: ["/ferramentas", `/${locale}/ferramentas`] },
         { label: navCopy.markets, href: localizedPage("/forex"), activePaths: ["/forex", ...publicMarketSlugs.map((slug) => `/${locale}/${slug}`), `/${locale}/fundos-imobiliarios`] },
       ] : []),
@@ -472,11 +472,11 @@ export function SiteChrome({
   const isActivePath = (paths: string[], exact: boolean) => paths.some((path) => pathname === path || (!exact && pathname?.startsWith(`${path}/`)));
   const mobilePrimaryItems = firstNavItems;
   const desktopShortCopy = locale === "uk" ? {
-    more: "Ще", labels: { "/canais-whatsapp": "WhatsApp", "/sinais": "Аналіз", "/educacao": "Освіта", "/servicos": "Послуги", "/plataformas": "Платформи", "/ferramentas": "Інструменти", "/forex": "Ринки", "/partners": "Партнери", "/sobre": "Про нас" } as Record<string, string>,
+    more: "Ще", labels: { "/canais-whatsapp": "WhatsApp", "/sinais": "Аналіз", "/educacao": "Освіта", "/servicos": "Послуги", "/ferramentas": "Інструменти", "/forex": "Ринки", "/partners": "Партнери", "/sobre": "Про нас" } as Record<string, string>,
   } : locale === "ms" ? {
-    more: "Lagi", labels: { "/canais-whatsapp": "WhatsApp", "/sinais": "Analisis", "/educacao": "Pendidikan", "/servicos": "Servis", "/plataformas": "Platform", "/ferramentas": "Alat", "/forex": "Pasaran", "/partners": "Rakan", "/sobre": "Tentang kami" } as Record<string, string>,
+    more: "Lagi", labels: { "/canais-whatsapp": "WhatsApp", "/sinais": "Analisis", "/educacao": "Pendidikan", "/servicos": "Servis", "/ferramentas": "Alat", "/forex": "Pasaran", "/partners": "Rakan", "/sobre": "Tentang kami" } as Record<string, string>,
   } : null;
-  const secondaryDesktopPaths = ["/plataformas", "/ferramentas", "/partners", "/sobre"];
+  const secondaryDesktopPaths = ["/ferramentas", "/partners", "/sobre"];
   const secondaryDesktopItems = desktopShortCopy
     ? firstNavItems.filter((item) => secondaryDesktopPaths.includes(item.activePaths[0]))
     : [];
@@ -1082,7 +1082,7 @@ export function SupportFooter({
     { href: t.support.link, label: footerLabels.contact },
   ];
   const platformsAndToolsFooterLinks = [
-    { href: localizedFooterPage("/plataformas"), label: footerLabels.platforms },
+    ...(locale === "pt" ? [{ href: TRADE_LAB_PATH, label: "Laboratório de Trade" }] : []),
     { href: localizedFooterPage("/ferramentas"), label: footerLabels.tools },
     ...platformFooterLinks,
     { href: localizedFooterPage("/ferramentas/calculadora-forex"), label: footerLabels.forexCalculator },

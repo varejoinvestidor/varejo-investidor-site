@@ -87,6 +87,7 @@ export function IchimokuGuidePage() {
               <nav className="vi-tools-actions" aria-label={label("navigation", "Nesta página", "On this page")}>
                 <a className="vi-tools-button vi-tools-primary" href="#arquitetura-ichimoku">{label("architecture", "Ver arquitetura 3D", "See the 3D architecture")}</a>
                 <a className="vi-tools-button" href="#cenarios">{label("scenarios", "Testar cenários 3D", "Explore the 3D scenarios")}</a>
+                {locale === "pt" && <a className="vi-tools-button" href="#laboratorio-de-trade">Praticar no laboratório</a>}
                 <a className="vi-tools-button" href="#cruzamentos">{label("crossovers", "Entender os cruzamentos", "Understand the crossovers")}</a>
                 <a className="vi-tools-button" href="#mercados">{label("compare", "Comparar mercados", "Compare markets")}</a>
                 <a className="vi-tools-button" href="#metodologia">{label("application", "Ver aplicação no Varejo", "See how Varejo applies it")}</a>
@@ -150,6 +151,18 @@ export function IchimokuGuidePage() {
           <p className="ichimoku-section-intro">{label("fictional", "Os gráficos abaixo são fictícios. Eles mostram como a leitura muda quando o preço atravessa a nuvem ou quando o Chikou encontra os candles anteriores.", "The charts below are fictional. They show how readings change when price crosses the cloud or when Chikou meets earlier candles.")}</p>
           <IchimokuScenes lang={lang} />
         </section>
+
+        {locale === "pt" && (
+          <section className="vi-tools-wrap vi-tools-section ichimoku-rule" id="laboratorio-de-trade" aria-labelledby="ichimoku-lab-title">
+            <article className="vi-tools-panel vi-tools-card">
+              <p className="vi-tools-kicker">Nível Lobo · aprendizagem prática</p>
+              <div className="ichimoku-card-heading"><GuideMark kind="pips" /><h2 id="ichimoku-lab-title">Pratique o Ichimoku no Laboratório de Trade</h2></div>
+              <p>Avance vela por vela em 12 desafios de Ichimoku. Decida comprar, vender ou observar antes de conhecer as próximas velas, e depois compare sua hipótese com o desfecho simulado.</p>
+              <p className="ichimoku-muted">Exercícios educacionais com preços fictícios, sem dinheiro real, conexão com corretoras ou recomendação de investimento.</p>
+              <a className="vi-tools-button vi-tools-primary" href="/ferramentas/laboratorio-de-trade">Abrir Laboratório de Trade <span aria-hidden="true">→</span></a>
+            </article>
+          </section>
+        )}
 
         <section className="vi-tools-wrap vi-tools-section ichimoku-rule" id="cruzamentos" aria-labelledby="ichimoku-cross-title">
           <p className="vi-tools-kicker">{label("caseKicker", "Estudo de caso · valores fictícios", "Case study · fictional values")}</p>
