@@ -82,7 +82,7 @@ test("SSR mutation controls fail closed until hydrated, with no native GET submi
   assert.ok(await acceptance.isVisible());
   assert.ok(await acceptance.isDisabled());
   assert.equal(await acceptance.locator("xpath=ancestor::form").getAttribute("method"),"post");
-  assert.ok(await acceptance.locator("xpath=ancestor::fieldset").isDisabled());
+  assert.equal(await acceptance.locator("xpath=ancestor::fieldset").evaluate((fieldset:HTMLFieldSetElement)=>fieldset.disabled && fieldset.matches(":disabled")),true);
   await page.close();
  }finally{await browser.close();}
 });
