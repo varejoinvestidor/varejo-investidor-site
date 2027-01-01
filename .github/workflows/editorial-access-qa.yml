@@ -45,7 +45,7 @@ jobs:
           persist-credentials: false
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: |
-          node --import tsx --test tests/editorial-policy.test.ts tests/distribution-panel.test.ts
+          node --import tsx --test tests/editorial-policy.test.ts tests/editorial-access-overview.test.tsx tests/distribution-panel.test.ts
           npx --no-install tsc --noEmit --incremental false
       - name: Unauthenticated direct-route denial
         run: |

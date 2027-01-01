@@ -86,6 +86,24 @@ test("Publisher foundation + affiliate and storage policies + ops in disposable 
  await q("reset role");await q("drop policy fixture_legacy_read on storage.objects");
  await assume(2);assert.equal(await n("select count(*) n from storage.objects"),0,"editorial agent may not list public cover bucket");
  await assume(null,"anon");assert.equal(await n("select count(*) n from storage.objects"),0,"anonymous storage listing denied");
+ // Read-only direction inventory must be available with gates OFF. It must
+ // neither expose sensitive auth fields nor activate any grant or operator.
+ await q("reset role");await q("update public.vi_editorial_gate set enabled=false;update vi_ops.gate set writes_enabled=false;update public.vi_distribution_gate set import_enabled=false");
+ const before=await n("select count(*) n from public.vi_editorial_audit");
+ await assume(0);
+ const directory=(await q("select public.vi_editorial_directory() payload")).rows[0].payload;
+ assert.equal(directory.enabled,false);assert.equal(directory.agents.length,3);
+ assert.doesNotMatch(JSON.stringify(directory),/fixture[0-9]+@example\.test|approved_email|password|raw_user_meta_data/);
+ const closed=(await q("select public.vi_ops_snapshot() payload")).rows[0].payload;
+ assert.equal(closed.write_enabled,false);assert.equal(closed.grants.length,3);
+ for(const i of [1,2,3,4,5]){await assume(i);await deny(q("select public.vi_editorial_directory()"));}
+ await assume(null,"anon");await deny(q("select public.vi_editorial_directory()"));
+ await q("reset role");
+ assert.equal(await n("select count(*) n from public.vi_editorial_audit"),before);
+ assert.equal(await n("select count(*) n from public.vi_editorial_gate where enabled"),0);
+ assert.equal(await n("select count(*) n from vi_ops.gate where writes_enabled"),0);
+ assert.equal(await n("select count(*) n from public.vi_distribution_gate where import_enabled"),0);
+ console.log("PASS read-only direction directory with gates OFF; operator and anonymous denial; no audit mutations");
  console.log("PASS real Publisher profile provisioning, metadata escalation, staff guard, exact operational scope, article RLS and Storage policy isolation (platform fixture)");
  }finally{await c.end();}
 });
