@@ -1,10 +1,11 @@
 export const MODULES={articles:"Artigos",distribution:"Distribuição",production:"Audiovisual",formation:"Formação",products:"Produtos / Lastlink",reports:"Relatórios",governance:"Governança"} as const;
 export const WORK_STATES={proposal:"Proposta",planned:"Planejado",active:"Em andamento",review:"Revisão",decision:"Decisão",blocked:"Bloqueado",done:"Concluído comprovado",paused:"Pausado",canceled:"Cancelado"} as const;
 export const DEST_STATES:Record<string,[string,string]>={draft:["○","Rascunho"],planned:["○","Previsto"],ready:["◇","Pronto"],reserved:["◷","Reservado"],scheduled:["◷","Agendado"],accepted:["◉","Aceito / relatado"],receipt_recorded:["◉","Recibo registrado"],confirmed:["✓","Confirmado"],held:["!","Bloqueado"],failed:["!","Falha"],uncertain:["?","Conciliar"],expired:["!","Vencido"],canceled:["·","Cancelado"],not_planned:["·","Não previsto"],nd:["?","N/D"]};
-export type Work={work_key:string;parent_key:string|null;module:keyof typeof MODULES;title:string;objective:string;owner_id:string;locale:string|null;priority:number;status:keyof typeof WORK_STATES;phase:string;due_at:string|null;progress_done:number|null;progress_total:number|null;criterion:string;evidence:string|null;reason:string|null;next_action:string;origin_ref:string;private:boolean;version:number;updated_at:string;dependencies:{key:string;state:string}[];history:{action:string;actor:string;at:string}[];media:Media[];decision?:{impact:string;risk:string;options:string;recommendation:string;resolution:string|null}};
+export type Work={subtasks_total?:number;work_key:string;parent_key:string|null;module:keyof typeof MODULES;title:string;objective:string;owner_id:string;locale:string|null;priority:number;status:keyof typeof WORK_STATES;phase:string;due_at:string|null;progress_done:number|null;progress_total:number|null;criterion:string;evidence:string|null;reason:string|null;next_action:string;origin_ref:string;private:boolean;version:number;updated_at:string;dependencies:{key:string;state:string}[];history:{action:string;actor:string;at:string}[];media:Media[];decision?:{impact:string;risk:string;options:string;recommendation:string;resolution:string|null}};
 export type Media={media_key:string;sha256:string;reference:string;version:string;kind:string;format:string;bytes:number|null;duration_ms:number|null;license:string|null;qa:string;expires_at:string|null};
 export type Destination={destination_key:string;network:string;account_key:string|null;locale:string;edition_key:string;title:string;format:string;part:number;status:string;reason:string|null;visibility:string;level:string;approval:string;tz:string|null;slot_at:string|null;stamp:string;receipt_id:string|null;permalink:string|null;conflict:boolean;origin:string;sha:string|null;owner_id:string|null;slot_start:string|null;slot_end:string|null;route_tz:string|null;environment?:string;next_action:string|null;route_reason:string|null;due_at:string|null;reserved_by:string|null;reserved_until:string|null;transfer_to:string|null;route_version:number|null;revision_sha:string|null;approved_revision?:boolean;resource_key?:string|null;route_updated_at?:string|null};
-export type Snapshot={admin:boolean;actor:string;write_enabled:boolean;checked_at:string;last_recorded_at?:string|null;view_scope?:OpsTab;pagination?:{work_total:number;destination_total:number};work_updated_at?:string|null;destination_updated_at?:string|null;counts:Record<string,number>;performance?:Record<string,number|null>;distribution:Record<string,number>;work:Work[];destinations:Destination[];owners:{id:string;label:string}[];metrics:{work_key:string;metric_key:string;source:string;period_start:string;period_end:string;value:number;unit:string;evidence:string}[];grants?:{user_id:string;module:keyof typeof MODULES}[];routines?:{routine_key:string;owner_id:string;title:string;tz:string;local_time:string;weekdays:number[];duration_minutes:number;prep_hours:number;environment:string;source_ref:string;enabled:boolean}[];quota:{network:string;account_key:string;tz:string;local_day:string;capacity:number;reserved:number;min_interval_seconds?:number;window_mode?:"calendar_day"|"rolling_24h";window_seconds?:number|null;rolling_policy?:boolean;usage_basis?:"calendar_day"|"rolling_24h"}[];notifications:{notification_key:string;kind:string;audience:string;work_key:string|null;recorded_at:string;permalink:string|null}[]};
+export type ExecutiveSummary=Record<"open"|"today"|"overdue"|"stale"|"no_evidence"|"no_deadline"|"done"|"paused",number>;
+export type Snapshot={executive?:ExecutiveSummary;coordination?:{planned:number;routed:number;agent_grants:number;agents_with_grants:number}|null;readiness?:{hours:number;slots:number;ready:number}[];admin:boolean;actor:string;write_enabled:boolean;checked_at:string;last_recorded_at?:string|null;view_scope?:OpsTab;pagination?:{work_total:number;destination_total:number};work_updated_at?:string|null;destination_updated_at?:string|null;counts:Record<string,number>;performance?:Record<string,number|null>;distribution:Record<string,number>;work:Work[];destinations:Destination[];owners:{id:string;label:string}[];metrics:{work_key:string;metric_key:string;source:string;period_start:string;period_end:string;value:number;unit:string;evidence:string}[];grants?:{user_id:string;module:keyof typeof MODULES}[];routines?:{routine_key:string;owner_id:string;title:string;tz:string;local_time:string;weekdays:number[];duration_minutes:number;prep_hours:number;environment:string;source_ref:string;enabled:boolean}[];quota:{network:string;account_key:string;tz:string;local_day:string;capacity:number;reserved:number;min_interval_seconds?:number;window_mode?:"calendar_day"|"rolling_24h";window_seconds?:number|null;rolling_policy?:boolean;usage_basis?:"calendar_day"|"rolling_24h"}[];notifications:{notification_key:string;kind:string;audience:string;work_key:string|null;recorded_at:string;permalink:string|null}[]};
 export function dateText(value:string|null,tz="America/Sao_Paulo"){if(!value)return "N/D";try{return new Intl.DateTimeFormat("pt-BR",{dateStyle:"short",timeStyle:"short",timeZone:tz}).format(new Date(value));}catch{return "N/D";}}
 export const progress=(w:Pick<Work,"progress_done"|"progress_total">)=>w.progress_done===null||!w.progress_total?"N/D":`${w.progress_done}/${w.progress_total} (${Math.round(100*w.progress_done/w.progress_total)}%)`;
 export const currentState=(d:Destination,now=Date.now())=>d.conflict||d.reserved_until&&Date.parse(d.reserved_until)<now&&["ready","reserved","accepted"].includes(d.status)?"uncertain":d.status==="ready"&&d.reserved_by?"reserved":d.status;
@@ -22,6 +23,14 @@ export function calendarDay(value:string|null,tz:string):string|null{
 
 // Stable route parameters preserve the selected tab, its page, and the context
 // on reload, server filtering, and links. No client-only filtering of a page.
+export const WORK_FOCUS={all:"Todos",open:"Abertos",today:"Vencem hoje (BRT)",overdue:"Em atraso",stale:"Sem atualização há 48h",no_evidence:"Sem evidência registrada",done:"Concluídos",paused:"Pausados / cancelados"} as const;
+export type WorkFocus=keyof typeof WORK_FOCUS;
+export function workFocus(v:unknown):WorkFocus{return typeof v==="string"&&Object.prototype.hasOwnProperty.call(WORK_FOCUS,v)?v as WorkFocus:"all";}
+export function exactWorkKey(v:unknown){return typeof v==="string"&&/^[a-z0-9][a-z0-9_.:-]{0,119}$/.test(v)?v:null;}
+export function workFocusHref(base:string,query:OpsQuery,focus:WorkFocus,key:string|null=null){
+ const next={...query,focus,workKey:key??undefined};
+ return tabHref(base,next,"work",1);
+}
 export const OPS_TABS={work:"Trabalhos",distribution:"Distribuição",recovery:"Recuperação",calendar:"Calendário",production:"Produção",decisions:"Decisões",metrics:"Indicadores",settings:"Acessos"} as const;
 export type OpsTab=keyof typeof OPS_TABS;
 export type OpsQuery=Record<string,string|string[]|undefined>;
@@ -88,7 +97,7 @@ export function priorityWorks(works:Work[],now:number){
 export function destinationBlockers(d:Destination,now:number){
  const state=currentState(d,now);const result:string[]=[];
  if(!["planned","ready","reserved","draft","held","failed","uncertain","expired","accepted","receipt_recorded"].includes(state))return result;
- if(d.route_reason||d.reason)result.push(d.route_reason??d.reason!);
+ if(d.route_reason||d.reason&&d.reason!=="none")result.push(d.route_reason??d.reason!);
  if(d.conflict)result.push("Conflito de origem");
  if(state==="uncertain")result.push("Conciliação necessária antes de nova tentativa");
  if(!d.account_key)result.push("Conta N/D");
@@ -97,6 +106,7 @@ export function destinationBlockers(d:Destination,now:number){
  else if(Date.parse(d.slot_end)<now&&!["accepted","receipt_recorded"].includes(state))result.push("Janela vencida");
  if(d.approval!=="yes")result.push("Aprovação não registrada");
  if(!d.revision_sha)result.push("Revisão SHA N/D");
+ else if(d.sha&&d.sha!==d.revision_sha)result.push("SHA de mídia divergente da revisão");
  if(d.transfer_to)result.push("Transferência aguardando aceite");
  return [...new Set(result)];
 }

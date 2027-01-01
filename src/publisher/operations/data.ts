@@ -1,6 +1,6 @@
 import "server-only";
 import { getPublisherPageSession } from "../supabase/server";
-import {allowedTab,pageFor,type Snapshot} from "./model";
+import {allowedTab,pageFor,workFocus,exactWorkKey,type Snapshot} from "./model";
 type Query=Record<string,string|string[]|undefined>;
 const item=(q:Query,k:string)=>typeof q[k]==="string"?(q[k] as string).slice(0,100)||null:null;
 export async function loadOperations(q:Query):Promise<Snapshot|null>{
@@ -13,7 +13,8 @@ export async function loadOperations(q:Query):Promise<Snapshot|null>{
  const params={p_module:item(q,"module"),p_locale:item(q,"locale"),p_status:item(q,"status"),p_search:item(q,"q"),p_page:page,p_from:date("from"),p_to:date("to"),p_owner:owner&&/^[0-9a-f-]{36}$/i.test(owner)?owner:null,p_network:item(q,"network"),p_format:item(q,"format"),p_dest_status:item(q,"destStatus")};
  // The pre-v2 read-only schema remains supported. Fall back only for an
  // absent function, never for access, validation, network or other errors.
- let r=await supabase.rpc("vi_ops_snapshot_v2",{...params,p_view:tab});
+ let r=await supabase.rpc("vi_ops_snapshot_v3",{...params,p_view:tab,p_focus:tab==="work"?workFocus(q.focus):"all",p_work_key:tab==="work"?exactWorkKey(q.workKey):null});
+ if(r.error&&["PGRST202","42883"].includes(r.error.code))r=await supabase.rpc("vi_ops_snapshot_v2",{...params,p_view:tab});
  let scoped=true;
  if(r.error&&["PGRST202","42883"].includes(r.error.code)){scoped=false;r=await supabase.rpc("vi_ops_snapshot",params);}
  if(r.error||!r.data||!Array.isArray(r.data.work)||!Array.isArray(r.data.destinations))return null;

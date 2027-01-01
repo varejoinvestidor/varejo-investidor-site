@@ -86,3 +86,20 @@ test("SSR mutation controls fail closed until hydrated, with no native GET submi
   await page.close();
  }finally{await browser.close();}
 });
+
+test("executive focus controls and pre-paging readiness fit mobile and desktop",async()=>{
+ const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH,args:["--no-sandbox"]}:{})});
+ const css=readFileSync(process.env.VI_OPS_CSS??"/tmp/vi-ops.css","utf8")+readFileSync("app/admin/admin.css","utf8");
+ const snapshot:Snapshot={...s,executive:{open:65,today:8,overdue:4,stale:2,no_evidence:5,no_deadline:3,done:10,paused:1},counts:{...s.counts,total:76,active:65,done:10},coordination:{planned:18,routed:0,agent_grants:0,agents_with_grants:0},view_scope:"work",pagination:{work_total:1,destination_total:0},work:[{...w,subtasks_total:8}]};
+ try{for(const width of [390,1280])for(const theme of ["dark","light"]){
+  const page=await browser.newPage({viewport:{width,height:900}});
+  await page.setContent('<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+css+'</style></head><body><main class="admin-shell p-3" data-admin-theme="'+theme+'">'+renderToStaticMarkup(<OpsPanel snapshot={snapshot} query={{focus:"overdue",opsPage_work:"2"}}/>)+'</main></body></html>');
+  const today=page.getByRole("link",{name:/Vencem hoje \(BRT\)/});
+  assert.ok(await today.isVisible());assert.match((await today.getAttribute("href"))??"",/focus=today/);assert.match((await today.getAttribute("href"))??"",/opsPage_work=1/);
+  assert.equal(await page.getByRole("link",{name:/Em atraso/}).getAttribute("aria-current"),"page");
+  assert.ok(await page.getByText("Exibindo: Em atraso").isVisible());
+  assert.ok(await page.getByText(/Nenhum vínculo de módulo registrado/).isVisible());
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+  await page.close();
+ }}finally{await browser.close();}
+});
