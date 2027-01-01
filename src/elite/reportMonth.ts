@@ -60,12 +60,14 @@ export function parseReportMonth(raw: string): { year: number; month_index: numb
   const parts = raw.trim().split("/");
   if (parts.length !== 2) return null;
 
-  const year = Number(parts[1]?.trim());
-  if (!Number.isFinite(year) || year < 2000) return null;
+  const rawYear = parts[1]?.trim();
+  if (!/^\d{4}$/.test(rawYear)) return null;
+  const year = Number(rawYear);
+  if (year < 1900 || year > 2200) return null;
 
   const left = parts[0].trim();
   const asNumber = Number(left);
-  if (Number.isFinite(asNumber) && asNumber >= 1 && asNumber <= 12) {
+  if (/^\d{1,2}$/.test(left) && Number.isInteger(asNumber) && asNumber >= 1 && asNumber <= 12) {
     const month_index = asNumber - 1;
     return { year, month_index, month_label: monthLabelFromIndex(month_index) };
   }
@@ -80,3 +82,4 @@ export function parseReportMonth(raw: string): { year: number; month_index: numb
   const month_label = MONTH_LABELS[month_index] ?? left;
   return { year, month_index, month_label };
 }
+

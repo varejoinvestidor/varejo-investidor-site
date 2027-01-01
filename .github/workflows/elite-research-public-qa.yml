@@ -2,29 +2,52 @@ name: Elite research public dashboard QA
 on:
   pull_request:
     paths:
-      - 'app/elite-research/**'
+      - 'app/elite-research*/**'
       - 'app/api/elite/report/**'
-      - 'src/elite/reportPreview.mjs'
+      - 'src/elite/**'
       - 'public/elite-research-assets/**'
-      - 'tests/elite-research-preview.test.mjs'
-      - 'tests/elite-research-mobile.browser.test.mjs'
+      - 'tests/elite-research-*.mjs'
+      - 'tests/elite-signal-counts.test.ts'
       - '.github/workflows/elite-research-public-qa.yml'
 permissions:
   contents: read
 jobs:
   public-dashboard:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: node --test tests/elite-research-preview.test.mjs
-      - name: Install pinned browser test tools
+      - name: Localized payload, catalog and period tests
+        run: node --test tests/elite-research-preview.test.mjs tests/elite-research-periods.test.mjs tests/elite-research-publications.test.mjs tests/elite-research-catalog.test.mjs
+      - name: Install pinned browser test tools and fonts
         run: |
-          npm install --prefix "$RUNNER_TEMP/vi-research-playwright" --no-save --ignore-scripts playwright@1.65.0 typescript@5.9.3
+          npm install --prefix "$RUNNER_TEMP/vi-research-playwright" --no-save --ignore-scripts playwright@1.65.0 typescript@5.9.3 tsx@4.23.15
           node "$RUNNER_TEMP/vi-research-playwright/node_modules/playwright/cli.js" install --with-deps chromium
-      - name: Real Chromium mobile and RTL QA (fixture only)
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-core fonts-noto-cjk poppler-utils
+      - name: Historical reconciliation protections
+        run: node "$RUNNER_TEMP/vi-research-playwright/node_modules/tsx/dist/cli.mjs" --test tests/elite-signal-counts.test.ts
+      - name: Real Chromium mobile dashboard and RTL QA (fixture only)
         env:
           VI_PW_DIR: ${{ runner.temp }}/vi-research-playwright
         run: node --test tests/elite-research-mobile.browser.test.mjs
+      - name: Generate and validate 24 sample PDFs (fictional data)
+        env:
+          VI_PW_DIR: ${{ runner.temp }}/vi-research-playwright
+          VI_PDF_DIR: ${{ runner.temp }}/elite-sample-pdfs
+        run: |
+          node --test tests/elite-research-edition.browser.test.mjs
+          test "$(find "$VI_PDF_DIR" -name '*.pdf' | wc -l)" -eq 24
+          for f in "$VI_PDF_DIR"/*.pdf; do
+            pdfinfo "$f" | grep -q 'A4'
+            pdftotext "$f" - | grep -q 'Varejo Investidor'
+          done
+      - name: Upload explicitly fictional PDFs
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Elite-Research-24-PDF-AMOSTRA-FICTICIA
+          path: ${{ runner.temp }}/elite-sample-pdfs/*.pdf
+          retention-days: 7
+          if-no-files-found: error

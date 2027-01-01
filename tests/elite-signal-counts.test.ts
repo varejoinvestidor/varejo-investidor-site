@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { reconcileMonthlyFromOperations } from "../src/elite/reconcileMonthly";
+import { reconcileMonthlyFromOperations, PROVISIONAL_MONTH } from "../src/elite/reconcileMonthly";
 import type { EliteMonthlyReportRow, EliteOperationRow } from "../src/elite/types";
 
 const month: EliteMonthlyReportRow = {
@@ -15,12 +15,14 @@ const row = (id: string, overrides: Partial<EliteOperationRow> = {}): EliteOpera
   ...overrides,
 });
 
-test("the current report counts each public Admin row once, not the label or stale rollup", () => {
+test("partial source rows cannot overwrite an independently stored monthly summary", () => {
   const operations = [row("a"), row("a"), row("b", { status: "active", report_month: "12/2026", signal_number: null }), row("private", { show_public: false })];
   const [resolved] = reconcileMonthlyFromOperations([month], operations);
-  assert.equal(resolved!.signals, 2);
-  assert.equal(resolved!.status_label, "Em andamento");
-  assert.equal(resolved!.id, "monthly");
+  assert.deepEqual(resolved,month);
+  const [provisional] = reconcileMonthlyFromOperations([{...month,status_label:PROVISIONAL_MONTH}], operations);
+  assert.equal(provisional!.signals,2);
+  assert.equal(provisional!.status_label,PROVISIONAL_MONTH);
+  assert.equal(provisional!.id,"monthly");
 });
 
 test("operations establish a missing month; the same signal number can recur historically", () => {
@@ -32,4 +34,14 @@ test("operations establish a missing month; the same signal number can recur his
 
 test("a private-only month does not produce a report or reveal its operations", () => {
   assert.deepEqual(reconcileMonthlyFromOperations([], [row("private", { show_public: false })]), []);
+});
+
+
+test("independent mixed-unit result labels survive even with matching row count",()=>{
+  const mixed={...month,signals:1,result_label:"-10 pips; +9,52 pontos de índice"};
+  assert.deepEqual(reconcileMonthlyFromOperations([mixed],[row("a")]),[mixed]);
+});
+
+test("provisional summary without current public source rows is omitted, not represented as zero",()=>{
+  assert.deepEqual(reconcileMonthlyFromOperations([{...month,status_label:PROVISIONAL_MONTH}],[]),[]);
 });
