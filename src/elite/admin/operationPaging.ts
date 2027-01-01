@@ -21,6 +21,16 @@ export function operationPageHref(page:number,search:string,basePath="/admin/rel
 export function matchOperation(row:OperationIndex,raw:string){
  const q=raw.trim().toLowerCase();
  if(!q)return true;
+ // Reserved selectors are exact and never fall through to substring/asset search.
+ if(q.startsWith("#"))return /^#\d+$/.test(q)&&row.signal_number!=null&&String(row.signal_number)===q.slice(1);
+ if(q.startsWith("id:"))return /^id:[0-9a-f-]{36}$/.test(q)&&row.id.toLowerCase()===q.slice(3);
+ if(q==="sem-numero"||q.startsWith("sem-numero:")){
+  if(typeof row.signal_number==="number"&&Number.isSafeInteger(row.signal_number)&&row.signal_number>0)return false;
+  if(q==="sem-numero")return true;
+  const month=parseReportMonth(q.slice("sem-numero:".length));
+  const actual=parseReportMonth(row.report_month);
+  return !!month&&actual?.year===month.year&&actual.month_index===month.month_index;
+ }
  const month=parseReportMonth(q);
  if(month && Number.isInteger(month.month_index)){
   const actual=parseReportMonth(row.report_month);

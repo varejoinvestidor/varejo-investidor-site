@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { COVERAGE_LABELS, HISTORICAL_SIGNAL_REFERENCE, type HistoryCoverage, type CoverageStatus } from "./historyCoverage";
 import { operationPageHref } from "./operationPaging";
+import { EliteArchiveReview } from "./EliteArchiveReview";
 
 const tone: Record<CoverageStatus, string> = {
   empty: "border-fall/30 bg-fall/10 text-fall",
@@ -58,6 +59,11 @@ export function EliteHistoryCoverage({ coverage, onRegister }: { coverage: Histo
         A referência original de {fmt(HISTORICAL_SIGNAL_REFERENCE)} sinais foi informada pelo responsável em 29/12/2026. A sequência de acompanhamento avança conforme os números oficiais registrados no banco. Os números em falta são lacunas na numeração, não operações comprovadas. Não atribua números novos a sinais antigos sem conferir o original.
         {coverage.invalidMonths > 0 && " Há " + fmt(coverage.invalidMonths) + " registros fora do calendário ou com mês inválido; revise suas datas."}
       </p>
+      <div className="flex flex-wrap gap-2">
+        <Link href={operationPageHref(1, "sem-numero")} className="rounded-lg border border-gold/30 px-4 py-2.5 text-sm font-semibold text-gold hover:bg-gold/10">Ver todos sem número ({fmt(coverage.unnumbered)})</Link>
+        {coverage.months.some(m => m.year === 2026 && m.monthIndex === 6 && m.unnumbered > 0) && <Link href={operationPageHref(1, "sem-numero:Julho/2026")} className="rounded-lg border border-line/20 px-4 py-2.5 text-sm text-paper">Prioridade: Julho/2026</Link>}
+      </div>
+      {coverage.archiveReview && <EliteArchiveReview review={coverage.archiveReview} />}
       {coverage.missingRanges.length > 0 && (
         <details className="rounded-lg border border-line/20 p-3">
           <summary className="cursor-pointer text-sm font-semibold text-paper">Números faltantes ({fmt(coverage.missingNumbers)})</summary>
@@ -113,6 +119,7 @@ export function EliteHistoryCoverage({ coverage, onRegister }: { coverage: Histo
               </td>
               <td className="p-3"><div className="flex flex-wrap gap-2">
                 <button type="button" onClick={() => onRegister(m.label)} className="rounded border border-gold/40 px-3 py-2 text-xs font-bold text-gold hover:bg-gold/10">Cadastrar</button>
+                {m.unnumbered > 0 && <Link href={operationPageHref(1, "sem-numero:" + m.label)} className="rounded border border-gold/30 px-3 py-2 text-xs font-semibold text-gold">Sem nº ({fmt(m.unnumbered)})</Link>}
                 {m.total > 0 && <Link href={operationPageHref(1, m.label)} className="rounded border border-line/20 px-3 py-2 text-xs text-paper/75">Ver sinais</Link>}
               </div></td>
             </tr>)}
