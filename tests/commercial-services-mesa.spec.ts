@@ -15,6 +15,27 @@ for (const width of [390, 1280]) {
     await expect(card).toBeVisible();
     await expect(card.getByRole("heading",{name:"Vivendo de Mesa Proprietária"})).toBeVisible();
     await expect(card.getByText("R$ 79,90",{exact:true})).toBeVisible();
+    const cover = card.getByRole("img", {name:"Capa do ebook Vivendo de Mesa Proprietária"});
+    const payment = card.locator("[data-mesa-purchase]");
+    await expect(cover).toBeVisible();
+    await expect(cover).toHaveAttribute("width","768");
+    await expect(cover).toHaveAttribute("height","1200");
+    await expect.poll(() => cover.evaluate(el => { const img = el as HTMLImageElement; return img.complete && img.naturalWidth > 0; })).toBeTruthy();
+    await expect(payment.locator(":scope > *")).toHaveCount(3);
+    await expect(payment.getByText("Pagamento único",{exact:true})).toBeVisible();
+    await expect(payment).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
+    await expect(card).toHaveCSS("background-color","rgb(255, 255, 255)");
+    const heading=card.getByRole("heading",{name:"Vivendo de Mesa Proprietária"});
+    const cb=await cover.boundingBox(), hb=await heading.boundingBox(), pb=await payment.boundingBox();
+    expect(cb && hb && pb).toBeTruthy();
+    if (width===390) {
+      expect(cb!.y+cb!.height).toBeLessThan(hb!.y);
+      expect(hb!.y+hb!.height).toBeLessThan(pb!.y);
+    } else {
+      expect(cb!.x+cb!.width).toBeLessThan(hb!.x);
+      expect(hb!.x+hb!.width).toBeLessThan(pb!.x+1);
+    }
+
     await expect(card.getByRole("link",{name:"Compre agora"})).toHaveAttribute("href","https://lastlink.com/p/C31E62179/checkout-payment/");
     await expect(card.locator("a[href]")).toHaveCount(1);
     await expect(card.getByText(/110 páginas/)).toBeVisible();
@@ -23,6 +44,8 @@ for (const width of [390, 1280]) {
     await page.getByRole("button",{name:"Escuro",exact:true}).last().click();
     expect(await card.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBeTruthy();
     await expect(card.getByText("R$ 79,90",{exact:true})).toBeVisible();
+    await expect(card).toHaveCSS("background-color","rgb(5, 5, 5)");
+    await expect(payment).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
     await page.goto("/servicos",{waitUntil:"domcontentloaded"});
     for (const [id,code,price] of newServices) {
       const box=page.locator("article").filter({has:page.locator(`#${id}`)});

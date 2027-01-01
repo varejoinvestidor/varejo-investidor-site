@@ -1,5 +1,7 @@
 import { isLimitedWebsiteLocale, isLimitedWebsitePath, DEFAULT_LOCALE, SUPPORTED_LOCALES, isSupportedLocale, type Locale, type SupportedLocale } from "./locales";
 
+export const TRADE_LAB_PATH = "/ferramentas/laboratorio-de-trade";
+
 const URL_LOCALE_ALIASES: Record<string, SupportedLocale> = {
   fil: "tl",
 };
@@ -138,7 +140,7 @@ export function localeFromPublicPath(pathname: string | null | undefined): Suppo
   const urlLocale = normalizeUrlLocaleSegment(parts[0]);
   if (urlLocale) return urlLocale;
   const first = parts[0].toLowerCase();
-  if (MAIN_PAGE_ALIASES[first] || MARKET_ALIASES[first] || first === "ferramentas" || first === "calculadora-de-risco" || first === "careers" || first === "plataformas" || first === "mesa-proprietaria") return "pt";
+  if (MAIN_PAGE_ALIASES[first] || MARKET_ALIASES[first] || first === "ferramentas" || first === "calculadora-de-risco" || first === "careers" || first === "plataformas" || first === "mesa-proprietaria" || first === "canais-whatsapp") return "pt";
   return null;
 }
 
@@ -164,6 +166,8 @@ function canonicalizeFirstSegment(pathname: string) {
 /** Link to a verified localized public page, never silently point a menu at English. */
 export function verifiedLocalizedPath(pathname: string, locale: Locale): string | null {
   const canonicalPath = canonicalizeFirstSegment(pathname);
+  // The pilot has reviewed content only in Portuguese. Never advertise it as localized.
+  if (canonicalPath === TRADE_LAB_PATH && locale !== "pt") return null;
   if (isLimitedWebsiteLocale(locale) && !isLimitedWebsitePath(canonicalPath, locale)) return null;
   return localizedPath(canonicalPath, locale);
 }

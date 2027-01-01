@@ -158,7 +158,7 @@ export function ServicesFaq({ locale }: { locale: Locale }) {
           {groups.map((group, index) => {
             const titleId = `services-faq-group-${index + 1}`;
             const [path, hash] = group.href.split("#");
-            const href = path && path !== "/canais-whatsapp"
+            const href = path
               ? isLimitedWebsiteLocale(locale) ? verifiedLocalizedPath(path, locale) : localizedPath(path, locale)
               : group.href;
             const linkWithAnchor = href && path && hash ? `${href}#${hash}` : href;

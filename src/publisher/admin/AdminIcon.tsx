@@ -37,7 +37,7 @@ const areaIcons: Record<string, IconName> = {
 };
 
 const routeIcons: Record<string, IconName> = {
-  artigos: "article", novo: "new", agendamentos: "calendar", eventos: "calendar", midia: "media",
+  operacoes: "overview", artigos: "article", novo: "new", agendamentos: "calendar", eventos: "calendar", midia: "media",
   banners: "media", videos: "video", destaques: "star", perguntas: "chat", faq: "chat",
   whatsapp: "chat", relatorios: "analytics", "relatorio-elite": "analytics", desempenho: "analytics",
   "vi-administrador": "analytics", paginas: "portal", cliques: "research", research: "research",

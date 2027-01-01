@@ -20,6 +20,7 @@ export type ExamplePatch = {
   readerEdits?: { index: number; before: JsonObject; after: JsonObject }[];
   excerptEdit?: { before: string; after: string };
   revision?: { title: string; publishedAt: string; updatedAt: string };
+  legacyStructure?: { tableCount: number; finalBlock: "table" | "paragraph" | "editorial-paragraph" };
 };
 export type ExampleRow = {
   id: string; language: string; slug: string; status: string; translation_group_id: string | null;
@@ -49,13 +50,14 @@ export function parseExampleCorrectionManifest(raw: string): ExamplePatch[] {
   const ids = new Set<string>();
   const locales = new Set<string>();
   return manifest.items.map((rawItem): ExamplePatch => {
-    const { id, locale, slug, currency, pathSpace, edits, readerEdits, excerptEdit, revision } = root(rawItem);
+    const { id, locale, slug, currency, pathSpace, edits, readerEdits, excerptEdit, revision, legacyStructure } = root(rawItem);
     if (!isExampleCorrectionId(id) || ids.has(id) || typeof locale !== "string" || !isSupportedLocale(locale) ||
         !Object.hasOwn(EXAMPLE_CURRENCY, locale) || locales.has(locale) ||
         typeof slug !== "string" || !slug || slug.length > 220 || slugifyTitle(slug) !== slug ||
         currency !== EXAMPLE_CURRENCY[locale as keyof typeof EXAMPLE_CURRENCY] ||
         (!v2 && ((pathSpace !== "published" && pathSpace !== "non-banner") || !Array.isArray(edits) || !edits.length || edits.length > 80)))
       throw Error("ID, idioma, slug, moeda, caminhos ou quantidade de correções inválidos.");
+    if (!v2 && legacyStructure !== undefined) throw Error("Estrutura histórica requer manifesto versão 2 com revisão exata.");
     ids.add(id); locales.add(locale);
     if (v2) {
       const r = root(revision);
@@ -72,12 +74,18 @@ export function parseExampleCorrectionManifest(raw: string): ExamplePatch[] {
         indices.add(index);
         return { index, before: b, after: a };
       });
+      const legacy = root(legacyStructure);
+      if (legacyStructure !== undefined && (typeof legacy.tableCount !== "number" ||
+          !Number.isInteger(legacy.tableCount) || legacy.tableCount < 3 || legacy.tableCount > 7 ||
+          (legacy.finalBlock !== "table" && legacy.finalBlock !== "paragraph" && legacy.finalBlock !== "editorial-paragraph") ||
+          Object.keys(legacy).length !== 2)) throw Error("Estrutura histórica inválida.");
       const ex = root(excerptEdit);
       if (excerptEdit !== undefined && (!text(ex.before) || !text(ex.after) || ex.before === ex.after || !safeReplacement(ex.before, ex.after)))
         throw Error("Resumo hipotético inválido.");
       return { id, locale: locale as ExamplePatch["locale"], slug, currency: currency as string,
         pathSpace: "published", edits: [], readerEdits: blocks,
         revision: {title:r.title,publishedAt:r.publishedAt,updatedAt:r.updatedAt},
+        ...(legacyStructure !== undefined ? {legacyStructure:{tableCount:legacy.tableCount as number,finalBlock:legacy.finalBlock as "table"|"paragraph"|"editorial-paragraph"}} : {}),
         ...(excerptEdit !== undefined ? {excerptEdit:{before:ex.before as string,after:ex.after as string}} : {}) };
     }
     const coordinates = new Set<string>();
@@ -169,7 +177,28 @@ export function planExamplePatch(row: ExampleRow, sourceGroup: string, item: Exa
   const doc = structuredClone(row.content);
   if (doc.type !== "doc" || !Array.isArray(doc.content)) throw Error("Conteúdo publicado sem documento TipTap.");
   const top = doc.content;
-  if (top.filter(n => root(n).type === "table").length !== 3) throw Error("O artigo não tem as três tabelas previstas.");
+  const tableCount = top.filter(n => root(n).type === "table").length;
+  const legacy = sourceItem.legacyStructure;
+  // Historical localized articles can have an editorial table at the end or
+  // more tables than the current template. Only the revision-bound reader
+  // patches may opt in, with the exact observed structure; this never adds,
+  // removes or reorders native blocks and does not permit editing any link.
+  if (legacy) {
+    const ending = root(top.at(-1));
+    const editorialEnding = legacy.finalBlock === "editorial-paragraph";
+    const nativeEndingType = editorialEnding ? "paragraph" : legacy.finalBlock;
+    const singlePlainText = Array.isArray(ending.content) && ending.content.length === 1 &&
+      root(ending.content[0]).type === "text" && typeof root(ending.content[0]).text === "string" &&
+      (!Array.isArray(root(ending.content[0]).marks) || (root(ending.content[0]).marks as unknown[]).length === 0);
+    if (!sourceItem.readerEdits || !sourceItem.revision ||
+        !Number.isInteger(legacy.tableCount) || legacy.tableCount < 3 || legacy.tableCount > 7 ||
+        tableCount !== legacy.tableCount ||
+        !["table", "paragraph", "editorial-paragraph"].includes(legacy.finalBlock) ||
+        ending.type !== nativeEndingType || (editorialEnding && !singlePlainText))
+      throw Error("A estrutura histórica não corresponde à revisão conferida.");
+  } else if (tableCount !== 3) throw Error("O artigo não tem as três tabelas previstas.");
+  const historicalFinalParagraph = legacy?.finalBlock === "editorial-paragraph";
+  const historicalFinalEditorial = legacy?.finalBlock === "table" || historicalFinalParagraph;
   if (!sourceItem.readerEdits && !top.some(isInlineBanner)) throw Error("Banner incorporado não encontrado; conferir esta edição, sem alterar o conteúdo.");
   const final = root(top.at(-1));
   const linksOf = (node: JsonObject) => Array.isArray(node.content) ? node.content.flatMap(n => {
@@ -181,7 +210,8 @@ export function planExamplePatch(row: ExampleRow, sourceGroup: string, item: Exa
   // The draft importer inserts an inline banner and an immediately adjacent
   // promotional paragraph with the same destination. Neither is editorial.
   // Older editions may use a separately rendered CTA or lack inline banners.
-  // Reader-anchor mode cannot alter any link, banner or the last block.
+  // Reader-anchor mode cannot alter any link or banner, or the last block
+  // unless the revision-bound legacy manifest identifies an editorial ending.
   const protectedTop = new Set<number>();
   for (const [i, n] of top.entries()) {
     if (!isInlineBanner(n)) continue;
@@ -195,7 +225,7 @@ export function planExamplePatch(row: ExampleRow, sourceGroup: string, item: Exa
   const edits = item.edits.map(edit => {
     const [first, ...rest] = edit.path;
     const topIndex = item.pathSpace === "published" ? first : nonBannerTop[first];
-    if (topIndex === undefined || topIndex >= top.length - 1 || protectedTop.has(topIndex)) throw Error("O CTA final ou caminho inexistente não pode ser alterado.");
+    if (topIndex === undefined || topIndex >= top.length || (topIndex === top.length - 1 && !historicalFinalEditorial) || protectedTop.has(topIndex)) throw Error("O CTA final ou caminho inexistente não pode ser alterado.");
     let node = root(top[topIndex]);
     for (const index of rest) {
       if (!allowedAncestors.has(String(node.type)) || !Array.isArray(node.content)) throw Error("A rota atravessa mídia, banner ou trecho protegido.");
@@ -204,6 +234,17 @@ export function planExamplePatch(row: ExampleRow, sourceGroup: string, item: Exa
     if (node.type !== "text" || typeof node.text !== "string" ||
         (Array.isArray(node.marks) && node.marks.some(mark => root(mark).type === "link")))
       throw Error("A alteração não aponta para texto simples sem link.");
+    if (historicalFinalParagraph && topIndex === top.length - 1) {
+      // A plain editorial ending needs an exact anchor and may only replace
+      // a BRL prefix with the declared local currency, preserving all amounts,
+      // punctuation and surrounding words. This is not a CTA editing route.
+      const explicitHypothetical = (item.locale === "en" && edit.before.startsWith("In a hypothetical case,")) ||
+        (item.locale === "de" && edit.before.startsWith("Ein fiktiver Haushalt "));
+      const before = edit.before.replace(/(?:R\$|BRL)\s*(?=\d)/gu, "@");
+      const after = edit.after.replace(new RegExp(item.currency + "\\s*(?=\\d)", "gu"), "@");
+      if (!explicitHypothetical || before === edit.before || after === edit.after || before !== after)
+        throw Error("O parágrafo final editorial só permite trocar o prefixo de moeda em valores idênticos.");
+    }
     if (node.text !== edit.before && node.text !== edit.after) throw Error("O trecho publicado diverge do pacote; obtenha uma nova prévia.");
     return { node, edit, applied: node.text === edit.after };
   });
@@ -214,7 +255,7 @@ export function planExamplePatch(row: ExampleRow, sourceGroup: string, item: Exa
   if (!alreadyApplied && excerpt && row.excerpt===excerpt.after) throw Error("Versão parcialmente corrigida.");
   if (!alreadyApplied && edits.some(entry => entry.applied)) throw Error("O artigo tem alterações parciais; concilie antes de continuar.");
   if (!alreadyApplied) for (const { node, edit } of edits) node.text = edit.after;
-  const minutes = estimateReadingTimeMinutes({ ...doc, content: top.slice(0, -1).filter((_, i) => !protectedTop.has(i)) }, item.locale);
+  const minutes = estimateReadingTimeMinutes({ ...doc, content: (historicalFinalEditorial ? top : top.slice(0, -1)).filter((_, i) => !protectedTop.has(i)) }, item.locale);
   if (minutes < 9) throw Error("A edição precisa manter ao menos 9 min de leitura no idioma.");
   if (sourceItem.readerEdits) {
     const blocks=blocksFromPublisher(doc,origin);
