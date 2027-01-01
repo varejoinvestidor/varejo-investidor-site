@@ -31,6 +31,8 @@ const signatures={
  vi_ops_command:[['p_action','text'],['p_target','text'],['p_expected','bigint'],['p_payload','jsonb'],['p_operation','uuid']],
  vi_ops_import_work:[['p_records','jsonb'],['p_preview','boolean'],['p_digest','text'],['p_operation','uuid']]
 };
+signatures.vi_ops_snapshot_v2=[...signatures.vi_ops_snapshot,['p_view','text']];
+signatures.vi_ops_snapshot_v3=[...signatures.vi_ops_snapshot_v2,['p_focus','text'],['p_work_key','text']];
 const root=new Client({connectionString:db.href});
 const pool=new Pool({connectionString:db.href,max:8});
 const events=[];
@@ -139,7 +141,33 @@ test('Local browser + Next server actions + PostgreSQL: independent identities, 
   ({ctx,page}=await make(5));await go(page,'/admin/editorial');await page.getByText('Acesso editorial não aprovado ou indisponível.').waitFor();await ctx.close();console.log('PASS affiliate denied');
   ({ctx,page}=await make(1));await go(page,'/admin/operacoes');assert.equal(await section(page).count(),0);await ctx.close();console.log('PASS unrelated staff denied');
   await root.query(sql(resolve('supabase/review/20261230_operational_center_rollback.sql')));
-  ({ctx,page}=await make(0));await go(page,'/admin/operacoes');await section(page).getByText(/Homologação \/ somente leitura/).waitFor();assert.equal(await section(page).getByText('Novo trabalho / subtarefa').count(),0);await section(page).getByText('QA browser-import',{exact:true}).waitFor();await ctx.close();console.log('PASS rollback removes write controls and preserves imported work');
+  ({ctx,page}=await make(0));await go(page,'/admin/operacoes');await section(page).getByText(/Somente leitura/).waitFor();assert.equal(await section(page).getByText('Novo trabalho / subtarefa').count(),0);await section(page).getByText('QA browser-import',{exact:true}).waitFor();await ctx.close();console.log('PASS rollback removes write controls and preserves imported work');
+  // Install the exact incremental revisions only after the legacy gate is closed.
+  await root.query(sql(resolve('supabase/review/20261231_operational_center_v2.sql')));
+  await root.query(sql(resolve('supabase/review/20270101_ops_snapshot_v3.sql')));
+  ({ctx,page}=await make(0));await go(page,'/admin/operacoes');
+  await section(page).getByText('Foco operacional',{exact:true}).waitFor();
+  await section(page).getByText(/3 identidades, 3 vínculos de módulo/).waitFor();
+  await section(page).getByText(/Somente leitura/).waitFor();
+  await go(page,'/admin/operacoes?opsTab=work&workKey=browser-import');
+  await section(page).getByText('QA browser-import',{exact:true}).waitFor();
+  assert.equal(await section(page).getByText('QA private-job',{exact:true}).count(),0);
+  await go(page,'/admin/operacoes?opsTab=distribution');
+  await section(page).getByText('Prontidão das próximas 48h no recorte completo').waitFor();
+  await ctx.close();
+  ({ctx,page}=await make(2));await go(page,'/admin/editorial?opsTab=work&workKey=private-job');
+  await section(page).getByText('Foco operacional',{exact:true}).waitFor();
+  assert.ok(!(await page.content()).includes('QA private-job'));
+  assert.equal(await section(page).getByText('Acessos individuais:',{exact:true}).count(),0);
+  await ctx.close();
+  assert.ok(events.some(e=>e.name==='vi_ops_snapshot_v3'&&e.id===ids[0]));
+  assert.ok(events.some(e=>e.name==='vi_ops_snapshot_v3'&&e.id===ids[2]));
+  await root.query(sql(resolve('supabase/review/20270101_ops_snapshot_v3_rollback.sql')));
+  ({ctx,page}=await make(0));await go(page,'/admin/operacoes?opsTab=work&workKey=browser-import');
+  await section(page).getByText(/O filtro de foco necessita da revisão mais recente do banco/).waitFor();
+  await section(page).getByText('QA browser-import',{exact:true}).waitFor();await ctx.close();
+  assert.ok(events.some(e=>e.name==='vi_ops_snapshot_v2'&&e.id===ids[0]));
+  console.log('PASS v3 actual browser RPC, exact focus, agent isolation, read-only and v2 fallback after rollback');
   assert.equal((await fetch(base+'/api/operations/n8n',{method:'POST'})).status,503);console.log('PASS n8n disabled HTTP 503');
   assert.ok(events.some(e=>e.name==='vi_ops_command'&&e.id===ids[0]));assert.ok(events.some(e=>e.name==='vi_ops_import_work'&&e.id===ids[0]));console.log('PASS actual RPC requests through Next to disposable native database');
  }finally{if(browser)await browser.close();if(next){next.kill('SIGTERM');await sleep(1200);}await new Promise(r=>api.close(()=>r()));await pool.end();await root.end();}
