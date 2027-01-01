@@ -6,15 +6,15 @@ import type { EliteMonthlyReportRow, EliteOperationRow } from "../types";
 export const HISTORICAL_SIGNAL_REFERENCE = 4531;
 const FIRST_MONTH = 2018 * 12 + 7;
 export type CoverageOperation = Pick<EliteOperationRow, "report_month" | "signal_number" | "show_public">;
-export type CoverageStatus = "empty" | "summary" | "partial" | "no-summary" | "divergent" | "matching";
+export type CoverageStatus = "empty" | "current-empty" | "summary" | "partial" | "no-summary" | "divergent" | "private" | "unnumbered" | "matching";
 export type CoverageMonth = {
   key: string; year: number; monthIndex: number; label: string;
   total: number; published: number; unnumbered: number;
   consolidated: number | null; status: CoverageStatus; current: boolean;
 };
 export const COVERAGE_LABELS: Record<CoverageStatus, string> = {
-  empty: "Sem dados", summary: "Só consolidado", partial: "Detalhes insuficientes",
-  "no-summary": "Sem consolidado", divergent: "Conferir divergência", matching: "Contagens iguais",
+  empty: "Sem dados históricos", "current-empty": "Mês atual sem registros", summary: "Só consolidado", partial: "Detalhes insuficientes",
+  "no-summary": "Sem consolidado", divergent: "Conferir divergência", private: "Registros privados", unnumbered: "Atribuir número oficial", matching: "Contagens iguais",
 };
 
 export function getHistoryCoverage(operations: CoverageOperation[], monthly: EliteMonthlyReportRow[], now = new Date()) {
@@ -31,7 +31,7 @@ export function getHistoryCoverage(operations: CoverageOperation[], monthly: Eli
     const n = op.signal_number;
     const validNumber = typeof n === "number" && Number.isSafeInteger(n) && n > 0;
     if (validNumber) {
-      if (n <= HISTORICAL_SIGNAL_REFERENCE) assigned.add(n);
+      assigned.add(n);
       maxNumber = Math.max(maxNumber, n);
     } else unnumbered++;
     const month = parseReportMonth(op.report_month);
@@ -50,6 +50,13 @@ export function getHistoryCoverage(operations: CoverageOperation[], monthly: Eli
     currentRows.push(row);
     summaries.set(key, currentRows);
   }
+  const missingRanges: { from: number; to: number }[] = [];
+  let cursor = 1;
+  for (const n of [...assigned].sort((a, b) => a - b)) {
+    if (n > cursor) missingRanges.push({ from: cursor, to: n - 1 });
+    cursor = n + 1;
+  }
+  if (cursor <= maxNumber) missingRanges.push({ from: cursor, to: maxNumber });
   const months: CoverageMonth[] = [];
   for (let key = FIRST_MONTH; key <= current; key++) {
     const year = Math.floor(key / 12), monthIndex = key % 12;
@@ -59,18 +66,20 @@ export function getHistoryCoverage(operations: CoverageOperation[], monthly: Eli
     const consolidated = records.length === 1 && typeof raw === "number" && Number.isSafeInteger(raw) && raw >= 0 ? raw : null;
     let status: CoverageStatus;
     if (records.length > 0 && consolidated === null) status = "divergent";
-    else if (total === 0 && consolidated === null) status = "empty";
+    else if (total === 0 && consolidated === null) status = key === current ? "current-empty" : "empty";
     else if (total === 0) status = "summary";
     else if (consolidated === null) status = "no-summary";
     else if (total < consolidated) status = "partial";
-    else if (total !== consolidated || published !== consolidated || pendingNumbers > 0) status = "divergent";
+    else if (published !== consolidated) status = "divergent";
+    else if (total > published) status = "private";
+    else if (pendingNumbers > 0) status = "unnumbered";
     else status = "matching";
     months.push({ key: String(key), year, monthIndex, label: monthLabelFromIndex(monthIndex) + "/" + year,
       total, published, unnumbered: pendingNumbers, consolidated, status, current: key === current });
   }
   return {
     months, documented: operations.length, assigned: assigned.size, unnumbered, invalidMonths,
-    missingNumbers: HISTORICAL_SIGNAL_REFERENCE - assigned.size, nextSignal: maxNumber + 1,
+    sequenceUpperBound: maxNumber, missingNumbers: maxNumber - assigned.size, missingRanges, nextSignal: maxNumber + 1,
   };
 }
 export type HistoryCoverage = ReturnType<typeof getHistoryCoverage>;

@@ -1,3 +1,4 @@
+import { parseSeparateResult, type ManualResultUnit } from "../resolveOperationPips";
 import { monthLabelFromIndex } from "../reportMonth";
 import { parseEliteSignalTier, type EliteSignalTier } from "../signalTier";
 import type { EliteOperationRow } from "../types";
@@ -22,6 +23,7 @@ export type OperationDraft = {
   direction: "Compra" | "Venda";
   tradeResult: TradeResultKey;
   manualPips: string;
+  manualUnit: ManualResultUnit;
   entry: string;
   take: string;
   stop: string;
@@ -39,6 +41,7 @@ export const emptyOperationDraft = (): OperationDraft => ({
   direction: "Compra",
   tradeResult: "in_progress",
   manualPips: "",
+  manualUnit: "pips",
   entry: "",
   take: "",
   stop: "",
@@ -51,12 +54,14 @@ export const emptyOperationDraft = (): OperationDraft => ({
 });
 
 export function draftFromRow(row: EliteOperationRow): OperationDraft {
+  const separate = row.status === "closed" ? parseSeparateResult(row.result_label) : null;
   return {
     signalNumber: row.signal_number != null ? String(row.signal_number) : "",
     asset: row.asset,
     direction: row.direction,
     tradeResult: tradeResultFromRow(row),
-    manualPips: row.close_outcome === "manual" ? String(row.result_pips) : "",
+    manualPips: separate ? String(separate.value) : row.close_outcome === "manual" ? String(row.result_pips) : "",
+    manualUnit: separate?.unit ?? "pips",
     entry: row.entry_price != null ? String(row.entry_price) : "",
     take: row.take_price != null ? String(row.take_price) : "",
     stop: row.stop_price != null ? String(row.stop_price) : "",

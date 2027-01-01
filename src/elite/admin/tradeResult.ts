@@ -6,7 +6,7 @@ export const TRADE_RESULT_OPTIONS: { value: TradeResultKey; label: string }[] = 
   { value: "in_progress", label: "Em andamento" },
   { value: "take", label: "Fechou no take" },
   { value: "stop", label: "Fechou no stop" },
-  { value: "manual", label: "Resultado manual (pips)" },
+  { value: "manual", label: "Resultado manual" },
 ];
 
 export function tradeResultFromRow(row: Pick<EliteOperationRow, "status" | "close_outcome">): TradeResultKey {

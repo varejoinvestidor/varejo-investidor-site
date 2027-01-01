@@ -19,13 +19,13 @@ export function isIndexCfdAsset(asset: string): boolean {
     a.includes("DJ30") ||
     a.includes("GER") ||
     a.includes("UK100") ||
-    a.includes("EU50")
+    a.includes("EU50") || a === "NIKKEI" || a === "UT100"
   );
 }
 
 export function isCryptoAsset(asset: string): boolean {
   const a = canonicalEliteAsset(asset);
-  return a.includes("BTC") || a.includes("XBT") || a.includes("ETH") || a.includes("SOL") || a.includes("BNB");
+  return a.includes("BTC") || a.includes("XBT") || a.includes("ETH") || a.includes("SOL") || a.includes("BNB") || a.startsWith("UNI/");
 }
 
 export function isOilAsset(asset: string): boolean {

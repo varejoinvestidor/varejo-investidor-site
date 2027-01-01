@@ -39,7 +39,7 @@ export function projectEliteResearch(data) {
     const label = typeof row.result === "string" ? row.result : "";
     // Only explicit reported units. Do not coerce annual or points values into pips.
     const pip = label.match(/^\s*([+\u2212-]?\s*\d[\d.,]*)\s*pips\b/i);
-    const index = label.match(/([+\u2212-]?\s*\d[\d.,]*)\s+pontos\s+(?:em\s+\d+\s+operações\s+de\s+índice|de\s+índice)/i);
+    const index = label.match(/([+\u2212-]?\s*\d[\d.,]*)\s+pontos\s+(?:em\s+\d+\s+operaç(?:ão|ões)\s+de\s+índice|de\s+índice)/i);
     periods.push({
       key, signals: row.signals, documentedOperations: operationMonths.get(key)?.count ?? 0,
       documentedPips: operationMonths.get(key)?.known ? Math.round(operationMonths.get(key).pips*10)/10 : null,
