@@ -3,7 +3,8 @@ import {getPublisherSession} from '../../publisher/supabase/server';
 import type { EliteMonthlyReportRow, EliteOperationRow } from '../types';
 import {selectOperationPage,type OperationIndex,type OperationPage} from './operationPaging';
 import {parseReportMonth} from '../reportMonth';
-import {getHistoryCoverage,type CoverageOperation} from './historyCoverage';
+import {getHistoryCoverage,type CoverageOperation,type HistoryCoverage} from './historyCoverage';
+import {historicalCandidateIds,matchHistoricalReview,type HistoricalReview,type ReviewOperation} from './historicalReview';
 
 const INDEX_PAGE_SIZE=1000;
 const PARALLEL_READS=4;
@@ -35,6 +36,21 @@ async function readCompleteStaffRows<T extends {id:string}>(client:SupabaseClien
  if(rows.length!==expected||new Set(rows.map(r=>r.id)).size!==expected)throw new Error('Consulta incompleta; recarregue.');
  return rows;
 }
+async function readHistoricalReview(client:SupabaseClient,index:(OperationIndex & CoverageOperation)[]):Promise<HistoricalReview>{
+ try{
+  const ids=historicalCandidateIds(index);
+  const rows: ReviewOperation[]=[];
+  for(let i=0;i<ids.length;i+=150){
+   const subset=ids.slice(i,i+150);
+   const result=await client.from('elite_operations').select('id,asset,traded_on,report_month,direction,result_pips,signal_number,status,show_public,close_outcome').in('id',subset);
+   if(result.error||!Array.isArray(result.data)||result.data.length!==subset.length||new Set(result.data.map(r=>r.id)).size!==subset.length||result.data.some(r=>!subset.includes(r.id)))throw new Error('Consulta de revisão incompleta.');
+   const indexMap=new Map(index.map(r=>[r.id,r]));
+   if(result.data.some(r=>{const previous=indexMap.get(r.id);return !previous||previous.asset!==r.asset||previous.traded_on!==r.traded_on||previous.report_month!==r.report_month||previous.status!==r.status||previous.signal_number!==r.signal_number||previous.show_public!==r.show_public;}))throw new Error('Registros modificados durante a consulta.');
+   rows.push(...result.data as ReviewOperation[]);
+  }
+  return {cases:matchHistoricalReview(rows),error:false};
+ }catch{return {cases:[],error:true};}
+}
 export async function fetchStaffEliteEditPage(search:string,page:number,month?:{year:number;monthIndex:number}){
  const {supabase}=await getPublisherSession();
  if(!supabase)return {operations:[] as EliteOperationRow[],monthly:[] as EliteMonthlyReportRow[],page:emptyPage(search),coverage:null,error:'Supabase não configurado.'};
@@ -42,7 +58,7 @@ export async function fetchStaffEliteEditPage(search:string,page:number,month?:{
  let monthly:EliteMonthlyReportRow[]=[];
  try{
   const [index,monthlyResult]=await Promise.all([readCompleteStaffRows<OperationIndex & CoverageOperation>(supabase,'elite_operations',indexColumns),monthlyPromise]);
-  const coverage=getHistoryCoverage(index,monthlyResult);
+  const coverage:HistoryCoverage={...getHistoryCoverage(index,monthlyResult),archiveReview:await readHistoricalReview(supabase,index)};
   monthly=monthlyResult.filter(r=>!month||(r.year===month.year&&r.month_index===month.monthIndex));
   const scopedIndex=month?index.filter(r=>{const date=parseReportMonth(r.report_month);return date?.year===month.year&&date.month_index===month.monthIndex;}):index;
   const selection=selectOperationPage(scopedIndex,search,page);

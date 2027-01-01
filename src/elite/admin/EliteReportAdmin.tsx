@@ -526,9 +526,9 @@ export function EliteReportAdmin({ operations, monthly, operationPage, operation
         </div>
         <form method="get" action={operationPageBase+"#sinais-salvos"} className="flex flex-col gap-2 sm:flex-row">
           <label className="w-full min-w-0">
-            <span className="sr-only">Buscar sinal por número, ativo ou mês</span>
+            <span className="sr-only">Buscar sinal por número, ativo ou mês. Use # seguido do número para correspondência exata.</span>
             <input type="search" name="q" maxLength={100} defaultValue={operationPage.search}
-              placeholder="Buscar por nº, ativo ou mês (ex: Maio/2025)" className={fieldClass}/>
+              placeholder="Buscar por nº, ativo ou mês (ex: #4533 ou Julho/2026)" className={fieldClass}/>
           </label>
           <button className="min-h-11 rounded border border-gold/35 px-4 text-sm font-semibold text-gold">Buscar</button>
           {operationPage.search&&<Link href={operationPageHref(1,"",operationPageBase)} className="flex min-h-11 items-center justify-center rounded border border-line/15 px-4 text-sm">Limpar</Link>}

@@ -1,5 +1,6 @@
 import { monthLabelFromIndex, parseReportMonth } from "../reportMonth";
 import type { EliteMonthlyReportRow, EliteOperationRow } from "../types";
+import type { HistoricalReview } from "./historicalReview";
 
 // Total declarado pelo responsável pelo canal em 29/12/2026.
 // Não representa uma contagem certificada do banco.
@@ -82,4 +83,4 @@ export function getHistoryCoverage(operations: CoverageOperation[], monthly: Eli
     sequenceUpperBound: maxNumber, missingNumbers: maxNumber - assigned.size, missingRanges, nextSignal: maxNumber + 1,
   };
 }
-export type HistoryCoverage = ReturnType<typeof getHistoryCoverage>;
+export type HistoryCoverage = ReturnType<typeof getHistoryCoverage> & { archiveReview?: HistoricalReview };
