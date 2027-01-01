@@ -8,6 +8,7 @@ on:
       - 'supabase/review/20261230_operational_center*'
       - 'supabase/review/20261231_operational_center_v2.sql'
       - 'supabase/review/20261231_ops_reconcile.sql'
+      - 'supabase/review/20270101_ops_snapshot_v3*.sql'
       - 'tests/operations-center*'
       - 'tests/ops-v2-ui.test.tsx'
       - 'scripts/prepare-operations-staging.mjs'
@@ -127,6 +128,7 @@ jobs:
         fixture:
           - tests/operations-center-v2.pg.test.mjs
           - tests/operations-center.reconcile.pg.test.mjs
+          - tests/operations-center-v3.pg.test.mjs
     services:
       pg:
         image: postgres:17

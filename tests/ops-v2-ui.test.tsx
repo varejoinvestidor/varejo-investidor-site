@@ -70,3 +70,22 @@ test("rendered panel displays query time, data freshness, zero distinction and n
  assert.match(metrics,/Sem amostras registradas/);
  assert.match(metrics,/Taxa de confirmação: <strong>N\/D<\/strong>/);
 });
+
+test("v3 executive focus is based on server totals, exact links and a clear legacy fallback",()=>{
+ const exec={open:65,today:8,overdue:4,stale:2,no_evidence:5,no_deadline:3,done:10,paused:1};
+ const s:Snapshot={...empty,view_scope:"work",pagination:{work_total:1,destination_total:0},counts:{...empty.counts,total:76,active:65,done:10},executive:exec,work:[{...work,subtasks_total:7}]};
+ const html=renderToStaticMarkup(<OpsPanel snapshot={s} query={{opsTab:"work",focus:"overdue",opsPage_work:"2"}}/>);
+ assert.match(html,/Foco operacional/);assert.match(html,/Contagens do recorte completo, antes da paginação/);
+ assert.match(html,/Vencem hoje \(BRT\)/);assert.match(html,/Exibindo: Em atraso/);
+ assert.match(html,/focus=today.*opsPage_work=1|opsPage_work=1.*focus=today/);
+ assert.match(html,/Subtarefas visíveis: 7/);
+ const selected=renderToStaticMarkup(<OpsPanel snapshot={s} query={{workKey:"old"}}/>);
+ assert.match(selected,/<details open="" id="work-old"/);
+ const legacy=renderToStaticMarkup(<OpsPanel snapshot={empty} query={{focus:"today"}}/>);
+ assert.match(legacy,/O filtro de foco necessita da revisão mais recente/);
+ assert.doesNotMatch(legacy,/Foco operacional/);
+ const global=renderToStaticMarkup(<OpsPanel snapshot={{...empty,readiness:[{hours:0,slots:121,ready:103},{hours:24,slots:75,ready:11}],distribution:{...empty.distribution,total:196}}} initialTab="distribution"/>);
+ assert.match(global,/Prontidão das próximas 48h no recorte completo/);assert.match(global,/121/);assert.match(global,/103/);
+ assert.equal(readyWindowSummary([{...destination,reason:"none"}],now).ready,1);
+ assert.equal(readyWindowSummary([{...destination,sha:"a".repeat(64)}],now).ready,0);
+});
