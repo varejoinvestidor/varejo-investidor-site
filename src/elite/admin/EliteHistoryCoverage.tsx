@@ -7,10 +7,13 @@ import { operationPageHref } from "./operationPaging";
 
 const tone: Record<CoverageStatus, string> = {
   empty: "border-fall/30 bg-fall/10 text-fall",
+  "current-empty": "border-line/30 text-paper/75",
   summary: "border-gold/30 bg-gold/10 text-gold",
   partial: "border-gold/30 bg-gold/10 text-gold",
   "no-summary": "border-line/30 text-paper/75",
   divergent: "border-gold/30 bg-gold/10 text-gold",
+  private: "border-line/30 text-paper/75",
+  unnumbered: "border-gold/30 bg-gold/10 text-gold",
   matching: "border-rise/25 bg-rise/5 text-rise",
 };
 const fmt = (n: number) => n.toLocaleString("pt-BR");
@@ -26,13 +29,13 @@ export function EliteHistoryCoverage({ coverage, onRegister }: { coverage: Histo
   const years = useMemo(() => Array.from(new Set(coverage.months.map(m => m.year))), [coverage]);
   const visible = coverage.months.filter(m =>
     (year === "all" || m.year === Number(year)) &&
-    (filter === "all" || (filter === "pending" ? m.status !== "matching" : m.status === filter))
+    (filter === "all" || (filter === "pending" ? m.status !== "matching" && m.status !== "current-empty" : m.status === filter))
   );
   const count = (status: CoverageStatus) => coverage.months.filter(m => m.status === status).length;
   const stats = [
-    { label: "Referência histórica declarada", value: HISTORICAL_SIGNAL_REFERENCE },
+    { label: "Último número da sequência", value: coverage.sequenceUpperBound },
     { label: "Registros no banco", value: coverage.documented },
-    { label: "Números históricos identificados", value: coverage.assigned },
+    { label: "Números oficiais identificados", value: coverage.assigned },
     { label: "Números ainda não identificados", value: coverage.missingNumbers },
     { label: "Registros sem número", value: coverage.unnumbered },
     { label: "Próximo número de novo sinal", value: coverage.nextSignal },
@@ -52,7 +55,7 @@ export function EliteHistoryCoverage({ coverage, onRegister }: { coverage: Histo
         </div>)}
       </div>
       <p className="text-xs leading-relaxed text-paper/55">
-        A referência de {fmt(HISTORICAL_SIGNAL_REFERENCE)} sinais foi informada pelo responsável em 29/12/2026. Os números em falta são lacunas na numeração, não operações comprovadas. Não atribua números novos a sinais antigos sem conferir o original.
+        A referência original de {fmt(HISTORICAL_SIGNAL_REFERENCE)} sinais foi informada pelo responsável em 29/12/2026. A sequência de acompanhamento avança conforme os números oficiais registrados no banco. Os números em falta são lacunas na numeração, não operações comprovadas. Não atribua números novos a sinais antigos sem conferir o original.
         {coverage.invalidMonths > 0 && " Há " + fmt(coverage.invalidMonths) + " registros fora do calendário ou com mês inválido; revise suas datas."}
       </p>
       {coverage.missingRanges.length > 0 && (
@@ -68,7 +71,7 @@ export function EliteHistoryCoverage({ coverage, onRegister }: { coverage: Histo
           <p className="mt-3 text-xs text-paper/55">Confira as mensagens originais do WhatsApp antes de vincular cada número. Não crie um segundo registro de uma posição que já está cadastrada.</p>
         </details>
       )}
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
         {(Object.entries(COVERAGE_LABELS) as [CoverageStatus, string][]).map(([key, label]) =>
           <button type="button" key={key} onClick={() => { setFilter(key); setYear("all"); }}
             aria-pressed={filter === key}
@@ -105,6 +108,8 @@ export function EliteHistoryCoverage({ coverage, onRegister }: { coverage: Histo
               <td className="p-3 tabular-nums">{fmt(m.unnumbered)}</td>
               <td className="p-3"><span className={"inline-block rounded border px-2 py-1 text-xs " + tone[m.status]}>{COVERAGE_LABELS[m.status]}</span>
                 {m.status === "partial" && m.consolidated != null && <small className="mt-1 block text-paper/55">{fmt(m.consolidated - m.total)} detalhes abaixo do total</small>}
+                {m.total > m.published && <small className="mt-1 block text-paper/55">{fmt(m.total - m.published)} privados</small>}
+                {m.unnumbered > 0 && m.status !== "unnumbered" && <small className="mt-1 block text-paper/55">{fmt(m.unnumbered)} aguardam número</small>}
               </td>
               <td className="p-3"><div className="flex flex-wrap gap-2">
                 <button type="button" onClick={() => onRegister(m.label)} className="rounded border border-gold/40 px-3 py-2 text-xs font-bold text-gold hover:bg-gold/10">Cadastrar</button>
@@ -116,7 +121,7 @@ export function EliteHistoryCoverage({ coverage, onRegister }: { coverage: Histo
         </table>
       </div>
       <p className="text-xs leading-relaxed text-paper/55">
-        Contagens iguais não comprovam a integridade de um mês. Um registro privado conta como cadastrado, mas não como público. N/D = sem consolidado confiável. Cadastre com o número original e revise antes de tornar público.
+        Contagens iguais não comprovam a integridade de um mês. A diferença entre registros públicos e consolidados sinaliza divergência; registros privados e sem número têm classificação própria. O mês atual vazio não é uma lacuna histórica. N/D = sem consolidado confiável. Cadastre com o número original e revise antes de tornar público.
       </p>
     </section>
   );
