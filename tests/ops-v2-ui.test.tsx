@@ -73,12 +73,12 @@ test("rendered panel displays query time, data freshness, zero distinction and n
 
 test("v3 executive focus is based on server totals, exact links and a clear legacy fallback",()=>{
  const exec={open:65,today:8,overdue:4,stale:2,no_evidence:5,no_deadline:3,done:10,paused:1};
- const s:Snapshot={...empty,view_scope:"work",pagination:{work_total:1,destination_total:0},counts:{...empty.counts,total:76,active:65,done:10},executive:exec,work:[{...work,subtasks_total:7}]};
+ const s:Snapshot={...empty,view_scope:"work",pagination:{work_total:1,destination_total:0},counts:{...empty.counts,total:76,active:65,done:10},executive:exec,coordination:{planned:18,routed:0,agent_grants:0,agents_with_grants:0},work:[{...work,subtasks_total:7}]};
  const html=renderToStaticMarkup(<OpsPanel snapshot={s} query={{opsTab:"work",focus:"overdue",opsPage_work:"2"}}/>);
  assert.match(html,/Foco operacional/);assert.match(html,/Contagens do recorte completo, antes da paginação/);
  assert.match(html,/Vencem hoje \(BRT\)/);assert.match(html,/Exibindo: Em atraso/);
  assert.match(html,/focus=today.*opsPage_work=1|opsPage_work=1.*focus=today/);
- assert.match(html,/Subtarefas visíveis: 7/);
+ assert.match(html,/Subtarefas visíveis: 7/);assert.match(html,/Nenhum vínculo de módulo registrado/);assert.match(html,/0\/18 destinos previstos no recorte/);
  const selected=renderToStaticMarkup(<OpsPanel snapshot={s} query={{workKey:"old"}}/>);
  assert.match(selected,/<details open="" id="work-old"/);
  const legacy=renderToStaticMarkup(<OpsPanel snapshot={empty} query={{focus:"today"}}/>);

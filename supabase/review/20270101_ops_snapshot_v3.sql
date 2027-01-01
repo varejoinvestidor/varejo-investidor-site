@@ -2,7 +2,8 @@
 -- No table creation, data mutation, access expansion, publication or scheduler.
 begin;
 do $$begin
- if coalesce((select md5(prosrc) from pg_proc where oid=to_regprocedure('public.vi_ops_snapshot_v2(text,text,text,text,int,timestamptz,timestamptz,uuid,text,text,text,text)')),'') <> '1dcf5465f1be43d20f2325879723295c'
+ -- Accept the two byte-exact reviewed source variants (LF and CRLF); do not strip arbitrary whitespace.
+ if coalesce((select md5(prosrc) from pg_proc where oid=to_regprocedure('public.vi_ops_snapshot_v2(text,text,text,text,int,timestamptz,timestamptz,uuid,text,text,text,text)')),'') not in ('1dcf5465f1be43d20f2325879723295c','2f31df10f6e255cb2290bd17c4f659b0')
  then raise exception 'ops_v3_revision_mismatch' using errcode='55000';end if;
  if not exists(select 1 from vi_ops.gate where singleton and not writes_enabled) then
  raise exception 'ops_v3_requires_closed_gate' using errcode='55000';end if;
@@ -65,6 +66,11 @@ begin
  'stale',count(*) filter(where is_open and stale),'no_evidence',count(*) filter(where is_open and nullif(btrim(evidence),'') is null),
  'no_deadline',count(*) filter(where is_open and due_at is null),'done',count(*) filter(where status='done'),
  'paused',count(*) filter(where status in ('paused','canceled'))) from work_flags),
+ 'coordination',case when is_admin then (select jsonb_build_object(
+ 'planned',count(*) filter(where status not in ('not_planned','nd','canceled')),
+ 'routed',count(*) filter(where status not in ('not_planned','nd','canceled') and route_version is not null),
+ 'agent_grants',(select count(*) from vi_ops.grants),'agents_with_grants',(select count(distinct user_id) from vi_ops.grants))
+ from dest_filtered) else null end,
  'readiness',coalesce((select jsonb_agg(to_jsonb(q) order by hours) from (
  select h.hours,count(d.destination_key) slots,
  count(d.destination_key) filter(where d.effective_status='ready' and d.approved_revision and not d.conflict

@@ -26,8 +26,10 @@ test("v3 snapshots are read-only, scoped before paging, focus and effective stat
   const prior=(await root.query("select pg_get_functiondef('public.vi_ops_snapshot_v2(text,text,text,text,int,timestamptz,timestamptz,uuid,text,text,text,text)'::regprocedure) def")).rows[0].def;
   await root.query(prior.replace(/\$function\$[\s\S]*?\$function\$/,()=>"$function$begin return '{}'::jsonb; end$function$"));
   await reject(root.query(migration),"55000","ops_v3_revision_mismatch");await root.query("rollback");
-  await root.query(prior);
-  await root.query(migration);
+  await root.query(prior.replace(/\n/g,"\r\n"));
+  assert.equal((await root.query("select md5(prosrc) hash from pg_proc where oid=to_regprocedure('public.vi_ops_snapshot_v2(text,text,text,text,int,timestamptz,timestamptz,uuid,text,text,text,text)')")).rows[0].hash,"2f31df10f6e255cb2290bd17c4f659b0");
+  await root.query(migration);await root.query(rollback);
+  await root.query(prior);await root.query(migration);
   await assume(admin,id(1));await assume(agent,id(3));
   await reject(snap(agent),"42501");
   // Dedicated agent with only production work; another owner's and private children are hidden.
@@ -55,7 +57,7 @@ test("v3 snapshots are read-only, scoped before paging, focus and effective stat
   assert.deepEqual((await snap(admin,"work","all",1,"parent")).work.map(w=>w.work_key),["parent"]);
   assert.equal((await snap(agent)).executive.open,3);assert.equal((await snap(agent,"work","all",1,"parent")).work[0].subtasks_total,1);
   assert.equal((await snap(agent,"work","all",1,"private-child")).work.length,0);
-  assert.equal((await snap(agent)).counts.done,0);
+  assert.equal((await snap(agent)).counts.done,0);assert.equal((await snap(agent)).coordination,null);
   await reject(snap(admin,"work","bogus"),"22023","invalid_filter");
   // A large older/later matrix must not hide near-term windows or a reserved/uncertain destination filter.
   for(const [name,offset,status] of [["near",1,"ready"],["reserved",2,"ready"],["v3-uncertain-only",3,"ready"],["future",26,"ready"]]){
@@ -73,6 +75,7 @@ test("v3 snapshots are read-only, scoped before paging, focus and effective stat
      public.fixture_receipt('facebook','fb-fixture','pt','far-'||n,'far-'||n)||jsonb_build_object('status','ready','reason','none') from generate_series(1,110)n`);
   const dist=await snap(admin,"distribution");
   assert.equal(dist.destinations.length,100);assert.ok(!dist.destinations.some(d=>d.edition_key==="near"));
+  assert.equal(dist.coordination.agent_grants,1);assert.equal(dist.coordination.agents_with_grants,1);assert.equal(dist.coordination.routed,4);assert.ok(dist.coordination.planned>=114);
   assert.equal(dist.readiness.find(r=>r.hours===0).slots,3);
   assert.equal(dist.readiness.find(r=>r.hours===0).ready,1);
   assert.equal(dist.readiness.find(r=>r.hours===24).ready,1);
