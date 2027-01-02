@@ -31,6 +31,7 @@ import { SiteThemeToggle } from "./SiteThemeToggle";
 import { websiteLanguageChannelLinks } from "./WebsiteLanguageChannelLinks";
 import { HarpiaSupportPet } from "./HarpiaSupportPet";
 import { ELITE_LASTLINK_URL } from "../data/whatsappJourney";
+import { getEliteSignalLabels } from "../data/eliteSignalLabels";
 import { getLoboChannelButtonLabel, getLoboChannelUrlWithFallback } from "../data/whatsappChannels";
 
 /** @deprecated use API /api/market-tape, mantido para compat. */
@@ -641,53 +642,12 @@ export function SiteChrome({
 }
 
 export function SignalTicket({ t }: { t: (typeof translations)[Locale] }) {
-  const isPortuguese = t.locale === "PT";
-  const isSpanish = t.locale === "ES";
-  const isArabic = t.locale === "AR";
-  const isTurkish = t.locale === "TR";
-  const isHindi = t.locale === "HI";
-  const isIndonesian = t.locale === "ID";
-  const isVietnamese = t.locale === "VI";
-  const exampleBadge = isPortuguese ? "EXEMPLO DE SINAL"
-    : isSpanish ? "EJEMPLO DE SEÑAL"
-    : isArabic ? "مثال لإشارة"
-    : isHindi ? "सिग्नल का उदाहरण"
-    : isTurkish ? "SİNYAL ÖRNEĞİ"
-    : isIndonesian ? "CONTOH SINYAL"
-    : isVietnamese ? "VÍ DỤ TÍN HIỆU"
-    : "SIGNAL EXAMPLE";
+  const labels = getEliteSignalLabels(t.locale.toLowerCase());
   const ex = t.signalBlock.example;
   const vals = ex.values;
-  const exampleEyebrow = isPortuguese
-    ? "EXEMPLO NO WHATSAPP"
-    : isSpanish
-      ? "EJEMPLO EN WHATSAPP"
-      : isHindi
-        ? "WHATSAPP \u092A\u0930 \u0938\u093F\u0917\u094D\u0928\u0932 \u0909\u0926\u093E\u0939\u0930\u0923"
-        : isArabic
-          ? "مثال عبر واتساب"
-          : isTurkish
-            ? "WHATSAPP SİNYAL ÖRNEĞİ"
-            : isIndonesian
-              ? "CONTOH DI WHATSAPP"
-              : isVietnamese
-                ? "VÍ DỤ TRÊN WHATSAPP"
-                : "SIGNAL EXAMPLE ON WHATSAPP";
-  const deliveryCopy = isPortuguese
-    ? "ENVIADO DIRETAMENTE NO WHATSAPP"
-    : isSpanish
-      ? "ENVIADA DIRECTAMENTE EN WHATSAPP"
-      : isHindi
-        ? "\u0938\u0940\u0927\u0947 WHATSAPP \u092A\u0930 \u092D\u0947\u091C\u093E \u0917\u092F\u093E"
-        : isArabic
-          ? "مرسلة مباشرة عبر واتساب"
-          : isTurkish
-            ? "DOĞRUDAN WHATSAPP ÜZERİNDEN GÖNDERİLDİ"
-            : isIndonesian
-              ? "DIKIRIM LANGSUNG DI WHATSAPP"
-              : isVietnamese
-                ? "GỬI TRỰC TIẾP TRÊN WHATSAPP"
-                : "SENT DIRECTLY ON WHATSAPP";
+  const exampleBadge = labels.notice;
+  const exampleEyebrow = "WhatsApp";
+  const deliveryCopy = labels.notice;
 
   return (
     <div className="signal-phone-hero relative">
@@ -702,6 +662,7 @@ export function SignalTicket({ t }: { t: (typeof translations)[Locale] }) {
       </div>
       <WhatsAppPhoneSignal3D
         className="mt-2"
+        locale={t.locale.toLowerCase()}
         signalId="#4169"
         asset={vals.asset}
         direction={vals.direction}
@@ -773,14 +734,16 @@ export function WhatsAppSignalExample({
   locale = "en",
   onEliteClick,
   whatsappHref,
+  whatsappLabel,
 }: {
   t: (typeof translations)[Locale];
   locale?: Locale;
   onEliteClick?: () => void;
   /** Quando definido, o CTA de exemplo leva ao canal WhatsApp (ex.: Lobo gratuito). */
   whatsappHref?: string;
+  whatsappLabel?: string;
 }) {
-  const isPortuguese = locale === "pt";
+  const exampleDirection = t.signalExample.asset.replace(/^\S+\s+/,"").replace(/\s+[\d.]+$/,"").trim();
 
   return (
     <section className="signal-example-box border-y border-ink/[0.08] bg-white px-5 py-20 md:px-8 md:py-24">
@@ -794,7 +757,7 @@ export function WhatsAppSignalExample({
               rel="noopener noreferrer"
               className="premium-button-gold vi-site-btn vi-site-btn-primary mt-8 inline-block border px-6 py-4 text-sm font-bold uppercase tracking-[0.16em] transition hover:-translate-y-0.5"
             >
-              {t.signalExample.cta}
+              {whatsappLabel ?? t.signalExample.cta}
             </a>
           ) : onEliteClick ? (
             <button
@@ -822,17 +785,10 @@ export function WhatsAppSignalExample({
           className="flex flex-col items-center justify-center"
         >
           <WhatsAppSignalDemo
+            locale={locale}
             signalId={t.signalExample.signal.replace(/^[^:]+:\s*/, "").trim() || "4.417"}
             asset={t.signalExample.asset.split(" ")[0] ?? "USPX500"}
-            direction={
-              t.signalExample.asset.toUpperCase().includes("COMPRA") || t.signalExample.asset.toUpperCase().includes("BUY")
-                ? isPortuguese
-                  ? "Compra"
-                  : "Buy"
-                : isPortuguese
-                  ? "Venda"
-                  : "Sell"
-            }
+            direction={exampleDirection}
             entry={t.signalExample.asset.match(/[\d.]+$/)?.[0] ?? "7558.23"}
             takeProfit={t.signalExample.takeProfit.replace(/^[^:]+:\s*/, "").trim()}
             stopLoss={t.signalExample.stopLoss.replace(/^[^:]+:\s*/, "").trim()}

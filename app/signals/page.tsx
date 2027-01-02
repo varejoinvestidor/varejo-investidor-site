@@ -31,7 +31,8 @@ import { limitedSignalsCopy } from "../../src/data/signalsPublicRolloutCopy";
 import { NativeResearchFaq, NativeSignalExample, verifiedNativeLoboHref } from "./NativeSignalsWidgets";
 import { ElitePaymentCards } from "../../src/components/ElitePaymentCards";
 import { ELITE_LASTLINK_PLANS_PT, ELITE_PRICE_REFERENCE } from "../../src/data/eliteLastlinkPricingPt";
-import { getLoboChannelUrlWithFallback, whatsappChannels } from "../../src/data/whatsappChannels";
+import { getLoboChannelUrl, whatsappChannels } from "../../src/data/whatsappChannels";
+import { getEliteFreeExperience, getElitePositioningCopy } from "../../src/data/elitePositioningCopy";
 import { getSignalSelectCopy } from "../../src/data/signalsResearchCopy";
 import { localizedPath } from "../../src/i18n/routing";
 import "../signals-whatsapp-3d.css";
@@ -1375,7 +1376,7 @@ export default function SignalsPage() {
   const native = nativeLocale && limitedSignalsCopy[nativeLocale];
   const nativeLoboHref = nativeLocale ? verifiedNativeLoboHref(nativeLocale) : undefined;
   const eliteCta = native ? {} : eliteLinkProps(locale, "/sinais");
-  const freeSignalsTestUrl = native ? nativeLoboHref ?? "" : getLoboChannelUrlWithFallback(locale);
+  const freeSignalsTestUrl = native ? nativeLoboHref ?? "" : getLoboChannelUrl(locale) ?? "";
   const signalSelectCopy = native ? native.select : getSignalSelectCopy(locale);
   const selectPageHref = localizedPath("/select", locale);
   const shouldScrollToPackages = locale !== "pt";
@@ -1393,14 +1394,15 @@ export default function SignalsPage() {
     native ? native.copy : signalCopyByLocale[locale as keyof typeof signalCopyByLocale] ?? signalCopyByLocale.en;
   const howItems: string[] = signalPageCopy?.howItems ?? howItWorks;
   const ichimokuItems: string[] = signalPageCopy?.ichimokuItems ?? ichimokuPoints;
-  const freeItems: string[] = signalPageCopy?.formigaItems ?? formigaBullets;
-  const eliteItems: string[] = signalPageCopy?.eliteItems ?? eliteBullets;
+  const freeItems = getEliteFreeExperience(locale);
+  const eliteItems: readonly string[] = getElitePositioningCopy(locale)?.pillars.map(([,detail])=>detail) ?? signalPageCopy?.eliteItems ?? eliteBullets;
   const benefitsList: string[] = signalPageCopy?.benefits ?? eliteBenefits;
   const scheduleCards: string[][] = signalPageCopy?.scheduleCards ?? [
     ["MANHÃ E TARDE", "8h às 15h"],
     ["NOITE", "21h às 00h"],
   ];
   const isPt = locale === "pt";
+  const positioning = getElitePositioningCopy(locale);
   const ptHeroSubtitle =
     "Nossa equipe acompanha os mercados globais diariamente para identificar oportunidades em Forex, ouro, petróleo, índices, criptomoedas e moedas globais. Você recebe as análises e sinais diretamente no WhatsApp com todas as informações necessárias para execução na sua própria conta.";
   const displayPrices: string[][] = native ? native.prices : locale === "en"
@@ -1554,8 +1556,10 @@ export default function SignalsPage() {
         <div className="absolute left-0 top-36 h-80 w-80 rounded-full bg-gold/[0.08] blur-3xl" />
         <div className="relative mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
-            <SectionHeader eyebrow={t.signalBlock.eyebrow} title={t.signalBlock.title} headingLevel={1} text={t.signalBlock.text} />
-            {isPt ? (
+            <SectionHeader eyebrow={positioning?.eyebrow ?? t.signalBlock.eyebrow} title={positioning?.title ?? t.signalBlock.title} headingLevel={1} text={positioning?.text ?? t.signalBlock.text} />
+            {positioning && <div className="mt-6 flex flex-wrap gap-3">{!native && <a href="#elite-packages" className="vi-site-btn vi-site-btn-primary inline-flex border px-5 py-3 font-bold">{positioning.plans}</a>}<a href={eliteReportPaths[locale] ?? eliteReportPaths.en} className="vi-site-btn vi-site-btn-secondary inline-flex border px-5 py-3 font-semibold">{positioning.history}</a></div>}
+            {positioning && <p className="mt-3 text-sm leading-6 text-paper/75">{positioning.note}</p>}
+            {isPt && !positioning ? (
               <p className="mt-5 max-w-2xl border-l border-gold/[0.45] bg-paper/[0.06] px-5 py-4 text-base font-semibold leading-8 text-paper/[0.88] shadow-fine md:text-lg">
                 {ptHeroSubtitle}
               </p>
@@ -1574,19 +1578,19 @@ export default function SignalsPage() {
               </dl>
             ) : null}
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
-              {(t.signalBlock.stats as string[]).filter((item) => !/[4৪][\s.,\u00a0\u202f]?[5৫][0০]{2}/.test(item)).map((item) => (
+              {(t.signalBlock.stats as string[]).filter((_,index) => index === 1 || index === 3).map((item) => (
                 <div key={item} className="operational-chip border-l-2 border-rise bg-white p-4 shadow-fine">
                   <p className="font-bold">{item}</p>
                 </div>
               ))}
             </div>
-            {(!native || nativeLoboHref) && <a
+            {Boolean(freeSignalsTestUrl) && <a
               href={freeSignalsTestUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="premium-button-gold vi-site-btn vi-site-btn-primary mt-8 inline-block border px-6 py-4 text-sm font-bold uppercase tracking-[0.18em] transition hover:-translate-y-0.5"
+              className="vi-site-btn vi-site-btn-secondary mt-5 inline-block border px-5 py-3 text-sm font-semibold transition hover:-translate-y-0.5"
             >
-              {native ? native.directCta : isPt ? "Conhecer o Lobo gratuito" : t.signalBlock.cta}
+              {positioning?.lobo ?? (native ? native.directCta : isPt ? "Conhecer o Lobo gratuito" : t.signalBlock.cta)}
             </a>}
           </div>
 
@@ -1600,7 +1604,7 @@ export default function SignalsPage() {
           </motion.div>
         </div>
       </section>
-      {locale === "pt" ? (
+      {positioning ? (
         <section id="quem-analisa" aria-labelledby="titulo-quem-analisa" className="border-y border-ink/[0.08] px-5 py-14 md:px-8 md:py-20">
           <div className="mx-auto grid max-w-7xl items-start gap-8 md:grid-cols-[minmax(0,0.55fr)_minmax(0,1fr)] md:gap-12">
             <figure className="mx-auto w-full max-w-[15rem] overflow-hidden rounded-lg border border-ink/[0.12] md:mx-0 md:max-w-xs">
@@ -1615,16 +1619,18 @@ export default function SignalsPage() {
             </figure>
             <div className="min-w-0 space-y-5">
               <h2 id="titulo-quem-analisa" className="text-balance font-serif text-3xl leading-tight tracking-[-0.035em] sm:text-4xl lg:text-5xl">
-                Quem está por trás das análises
+                {positioning.founderTitle}
               </h2>
               <div className="space-y-5 text-base leading-relaxed opacity-85 md:text-lg">
-                <p>Vinicius Pereira, fundador do Varejo Investidor, está há oito anos à frente do projeto, enviando sinais e acompanhando o mercado ao lado de investidores de varejo. Sua experiência na gestão de capital para escritórios de investimento e fundos europeus e brasileiros também moldou a forma como o Research trabalha: entender o cenário, medir o risco e explicar o que pode mudar a leitura.</p>
-                <p>O Ichimoku é uma das ferramentas dessa análise. Ele ajuda a visualizar a tendência e as regiões em que o preço pode encontrar suporte ou resistência. A nuvem, sozinha, não decide uma entrada. Cada leitura traz o contexto do ativo, os níveis que merecem atenção e o ponto em que a hipótese deixa de fazer sentido.</p>
+                <p>{positioning.founder}</p>
+                <p>{positioning.method}</p>
               </div>
             </div>
           </div>
         </section>
       ) : null}
+
+      {positioning && <section aria-label={positioning.eyebrow} className="border-y border-ink/10 px-5 py-12 md:px-8"><div className="mx-auto grid max-w-7xl gap-4 sm:grid-cols-2 lg:grid-cols-4">{positioning.pillars.map(([title,detail])=><article key={title} className="terminal-module border border-ink/10 bg-white p-5"><h2 className="font-serif text-2xl">{title}</h2><p className="mt-2 text-sm leading-6 text-ink/75">{detail}</p></article>)}</div></section>}
 
       <section className="px-5 py-16 md:px-8 md:py-20">
         <div className="mx-auto max-w-7xl">
@@ -1710,7 +1716,7 @@ export default function SignalsPage() {
         </div>
       </section>
 
-      {nativeLocale ? <NativeSignalExample locale={nativeLocale} t={t} /> : <WhatsAppSignalExample t={t} locale={locale} whatsappHref={freeSignalsTestUrl} />}
+      {nativeLocale ? <NativeSignalExample locale={nativeLocale} t={t} /> : <WhatsAppSignalExample t={t} locale={locale} whatsappHref={freeSignalsTestUrl} whatsappLabel={positioning?.lobo} />}
 
       <section className="px-5 py-16 md:px-8 md:py-20">
         <div className="mx-auto max-w-7xl">
@@ -1772,8 +1778,8 @@ export default function SignalsPage() {
                   </p>
                 ))}
               </div>
-              {(!native || nativeLoboHref) && <a
-                href={native ? nativeLoboHref : isPt ? freeSignalsTestUrl : t.freeChannel.link}
+              {Boolean(freeSignalsTestUrl) && <a
+                href={freeSignalsTestUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="vi-site-btn vi-site-btn-channel mt-8 block border px-5 py-4 text-center text-sm font-bold uppercase tracking-[0.16em]"
@@ -1813,81 +1819,6 @@ export default function SignalsPage() {
                 )}
               </div>
             </article>
-            </ResearchCardSwitch>
-          </div>
-        </div>
-      </section>
-
-      <section id="comparar-elite-e-select" className="relative scroll-mt-24 overflow-hidden border-y border-gold/[0.14] bg-ink px-5 py-16 text-paper md:px-8 md:py-20">
-        <div className="absolute inset-0 terminal-grid opacity-20" />
-        <div className="absolute right-[8%] top-10 h-72 w-72 rounded-full bg-gold/[0.08] blur-3xl" />
-        <div className="relative mx-auto max-w-7xl">
-          <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-center">
-            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={fadeUp}>
-              <p className="text-xs font-black uppercase tracking-[0.3em] text-gold">Varejo Investidor Select</p>
-              <h2 className="mt-4 font-serif text-4xl leading-[1.02] tracking-[-0.045em] md:text-6xl">
-                {signalSelectCopy.title}
-              </h2>
-              <p className="mt-6 max-w-3xl text-base leading-8 text-paper/[0.72] md:text-lg">
-                {signalSelectCopy.text}
-              </p>
-              <div className="mt-4">
-                <SelectEditorialArt kind="select" size="feature" />
-              </div>
-              {(!nativeLocale || isLimitedWebsitePath("/select", nativeLocale)) && <a
-                href={selectPageHref}
-                className="premium-button-gold vi-site-btn vi-site-btn-primary mt-8 inline-flex border px-7 py-4 text-center text-xs font-black uppercase tracking-[0.18em] transition hover:-translate-y-0.5"
-              >
-                {signalSelectCopy.cta}
-              </a>}
-            </motion.div>
-            <ResearchCardSwitch
-              name="comparison"
-              title={signalSelectCopy.title}
-              labels={signalSelectCopy.compare.map((block) => block.title)}
-            >
-              {signalSelectCopy.compare.map((block, cardIndex) => (
-                <motion.article
-                  key={block.title}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: cardIndex * 0.06 }}
-                  variants={fadeUp}
-                  className={`signals-compare-card relative overflow-hidden rounded-lg border p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)] ${
-                    cardIndex === 1
-                      ? "border-gold/25 bg-gradient-to-b from-gold/[0.08] to-black/80"
-                      : "border-white/[0.08] bg-gradient-to-b from-paper/[0.05] to-black/85"
-                  }`}
-                >
-                  <div className="relative">
-                    <h3 className="font-serif text-3xl tracking-[-0.05em] text-paper md:text-4xl">{block.title}</h3>
-                    <div className="my-4">
-                      <SelectEditorialArt kind={cardIndex === 0 ? "elite" : "select"} />
-                    </div>
-                    <ol className="signals-compare-flow mt-7 flex flex-col gap-0">
-                      {block.steps.map((step, index) => (
-                        <li key={step} className="signals-compare-step">
-                          <p className="text-xs font-black uppercase tracking-[0.14em] text-paper/[0.82]">{step}</p>
-                          {index < block.steps.length - 1 ? (
-                            <span className="signals-compare-arrow text-gold/70" aria-hidden="true">
-                              ↓
-                            </span>
-                          ) : null}
-                        </li>
-                      ))}
-                    </ol>
-                    {cardIndex === 0 && !native ? (
-                      <a
-                        {...eliteCta}
-                        className="premium-button-gold vi-site-btn vi-site-btn-primary mt-8 flex w-full items-center justify-center border px-5 py-4 text-center text-xs font-black uppercase tracking-[0.16em] transition hover:-translate-y-0.5"
-                      >
-                        {signalPageCopy?.eliteButton ?? "Entrar no Elite"}
-                      </a>
-                    ) : null}
-                  </div>
-                </motion.article>
-              ))}
             </ResearchCardSwitch>
           </div>
         </div>
@@ -1962,6 +1893,81 @@ export default function SignalsPage() {
         </div>
       </section>
 
+      <section id="comparar-elite-e-select" className="relative scroll-mt-24 overflow-hidden border-y border-gold/[0.14] bg-ink px-5 py-16 text-paper md:px-8 md:py-20">
+        <div className="absolute inset-0 terminal-grid opacity-20" />
+        <div className="absolute right-[8%] top-10 h-72 w-72 rounded-full bg-gold/[0.08] blur-3xl" />
+        <div className="relative mx-auto max-w-7xl">
+          <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-center">
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={fadeUp}>
+              <p className="text-xs font-black uppercase tracking-[0.3em] text-gold">Varejo Investidor Select</p>
+              <h2 className="mt-4 font-serif text-4xl leading-[1.02] tracking-[-0.045em] md:text-6xl">
+                {positioning?.selectIntro ?? signalSelectCopy.title}
+              </h2>
+              <p className="mt-6 max-w-3xl text-base leading-8 text-paper/[0.72] md:text-lg">
+                {signalSelectCopy.text}
+              </p>
+              <div className="mt-4">
+                <SelectEditorialArt kind="select" size="feature" />
+              </div>
+              {(!nativeLocale || isLimitedWebsitePath("/select", nativeLocale)) && <a
+                href={selectPageHref}
+                className="premium-button-gold vi-site-btn vi-site-btn-primary mt-8 inline-flex border px-7 py-4 text-center text-xs font-black uppercase tracking-[0.18em] transition hover:-translate-y-0.5"
+              >
+                {signalSelectCopy.cta}
+              </a>}
+            </motion.div>
+            <ResearchCardSwitch
+              name="comparison"
+              title={signalSelectCopy.title}
+              labels={signalSelectCopy.compare.map((block) => block.title)}
+            >
+              {signalSelectCopy.compare.map((block, cardIndex) => (
+                <motion.article
+                  key={block.title}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: cardIndex * 0.06 }}
+                  variants={fadeUp}
+                  className={`signals-compare-card relative overflow-hidden rounded-lg border p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)] ${
+                    cardIndex === 1
+                      ? "border-gold/25 bg-gradient-to-b from-gold/[0.08] to-black/80"
+                      : "border-white/[0.08] bg-gradient-to-b from-paper/[0.05] to-black/85"
+                  }`}
+                >
+                  <div className="relative">
+                    <h3 className="font-serif text-3xl tracking-[-0.05em] text-paper md:text-4xl">{block.title}</h3>
+                    <div className="my-4">
+                      <SelectEditorialArt kind={cardIndex === 0 ? "elite" : "select"} />
+                    </div>
+                    <ol className="signals-compare-flow mt-7 flex flex-col gap-0">
+                      {block.steps.map((step, index) => (
+                        <li key={step} className="signals-compare-step">
+                          <p className="text-xs font-black uppercase tracking-[0.14em] text-paper/[0.82]">{step}</p>
+                          {index < block.steps.length - 1 ? (
+                            <span className="signals-compare-arrow text-gold/70" aria-hidden="true">
+                              ↓
+                            </span>
+                          ) : null}
+                        </li>
+                      ))}
+                    </ol>
+                    {cardIndex === 0 && !native ? (
+                      <a
+                        {...eliteCta}
+                        className="premium-button-gold vi-site-btn vi-site-btn-primary mt-8 flex w-full items-center justify-center border px-5 py-4 text-center text-xs font-black uppercase tracking-[0.16em] transition hover:-translate-y-0.5"
+                      >
+                        {signalPageCopy?.eliteButton ?? "Entrar no Elite"}
+                      </a>
+                    ) : null}
+                  </div>
+                </motion.article>
+              ))}
+            </ResearchCardSwitch>
+          </div>
+        </div>
+      </section>
+
       {isPt ? (
         <section className="px-5 py-16 md:px-8 md:py-20">
           <motion.div
@@ -1978,10 +1984,10 @@ export default function SignalsPage() {
               <p className="text-xs font-bold uppercase tracking-[0.32em] text-gold">WhatsApp</p>
               <EditorialCardIllustration name="whatsapp" />
               <h2 className="mt-5 font-serif text-4xl leading-[1.04] tracking-[-0.04em] md:text-6xl">
-                Deixe a análise conosco e receba os sinais diretamente no WhatsApp.
+                Acompanhe as decisões, não apenas os sinais.
               </h2>
               <p className="mx-auto mt-6 max-w-3xl text-base leading-8 text-paper/[0.72] md:text-lg">
-                Receba análises e sinais de Forex, ouro, petróleo, índices, criptomoedas e moedas globais. Você recebe todas as informações diretamente no WhatsApp e executa na sua própria conta.
+                Conheça a metodologia aplicada aos mercados globais, os critérios de risco e a evolução das operações. Escolha como acompanhar o mercado sem abrir mão de sua autonomia.
               </p>
               <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
                 <a

@@ -1,5 +1,7 @@
 ﻿"use client";
 
+import { getElitePositioningCopy } from "../src/data/elitePositioningCopy";
+
 import { motion } from "framer-motion";
 import { HomeFounder } from "../src/components/HomeFounder";
 import { HomeMethodology } from "../src/components/HomeMethodology";
@@ -734,23 +736,23 @@ type HomeEliteCopy = {
 const homeEliteCopy: Record<string, HomeEliteCopy> = {
   pt: {
     title: "Canal Elite",
-    subtitle: "Receba análises e sinais enviados diretamente para o WhatsApp.",
-    text: "O Canal Elite foi desenvolvido para investidores que desejam acompanhar os mercados globais através de sinais estruturados, análises e leitura de mercado.",
-    cards: ["Sinais ao Vivo", "Recebimento no WhatsApp", "Entrada, Alvo e Stop", "Análises de Mercado", "Educação por Níveis", "Leitura Global"],
+    subtitle: "Acompanhe o mercado por dentro.",
+    text: "O Varejo Elite conecta o método Ichimoku a análises, sinais, acompanhamento das operações e aulas sobre o operacional do Elite. Desde 2018, experiência aplicada aos mercados globais.",
+    cards: ["Método Ichimoku", "Sinais ao vivo", "Entrada, alvo e stop", "Acompanhamento das operações", "Comunidade e aulas do Elite", "Relatórios históricos"],
     cta: "Conhecer Canal Elite",
   },
   en: {
     title: "Elite Channel",
-    subtitle: "Receive analysis and signals directly on WhatsApp.",
-    text: "The Elite Channel was designed for investors who want to follow global markets through structured signals, analysis, and market reading. Since 2018, more than 4,500 live signals have been sent across Forex, gold, oil, indices, crypto, and global currencies.",
-    cards: ["Live Signals", "WhatsApp Delivery", "Entry, Target and Stop", "Market Analysis", "Level-Based Education", "Global Reading"],
+    subtitle: "See the market from the inside.",
+    text: "Varejo Elite connects the Ichimoku method with analysis, signals, trade follow-up and lessons on Elite trades. Experience in global markets since 2018.",
+    cards: ["Ichimoku method", "Live signals", "Entry, target and stop", "Trade follow-up", "Elite community and lessons", "Historical reports"],
     cta: "Explore Elite Channel",
   },
   es: {
     title: "Canal Elite",
-    subtitle: "Recibe análisis y señales directamente en WhatsApp.",
-    text: "El Canal Elite fue creado para inversores que desean seguir los mercados globales mediante señales estructuradas, análisis y lectura de mercado. Desde 2018, se han enviado más de 4.500 señales en vivo sobre Forex, oro, petróleo, índices, criptoactivos y monedas globales.",
-    cards: ["Señales en vivo", "Recepción por WhatsApp", "Entrada, objetivo y stop", "Análisis de mercado", "Educación por niveles", "Lectura global"],
+    subtitle: "Acompaña el mercado desde dentro.",
+    text: "Varejo Elite conecta el método Ichimoku con análisis, señales, seguimiento de operaciones y clases sobre las operaciones de Elite. Experiencia en los mercados globales desde 2018.",
+    cards: ["Método Ichimoku", "Señales en vivo", "Entrada, objetivo y stop", "Seguimiento de operaciones", "Comunidad y clases de Elite", "Informes históricos"],
     cta: "Conocer Canal Elite",
   },
   fr: {
@@ -1671,7 +1673,9 @@ export default function Home() {
   const institutions = homeNative?.homeInstitutionsCopy ?? homeInstitutionsCopy[locale] ?? homeInstitutionsCopy.en;
   const finalCtas = homeNative?.homeFinalCtas ?? homeFinalCtas[locale] ?? homeFinalCtas.en;
   const account = homeNative?.homeAccountCopy ?? homeAccountCopy[locale] ?? homeAccountCopy.en;
-  const eliteHome = homeNative?.homeEliteCopy ?? homeEliteCopy[locale] ?? homeEliteCopy.en;
+  const originalEliteHome = homeNative?.homeEliteCopy ?? homeEliteCopy[locale] ?? homeEliteCopy.en;
+  const elitePositioning = getElitePositioningCopy(locale);
+  const eliteHome = elitePositioning ? {...originalEliteHome, subtitle:elitePositioning.title, text:elitePositioning.text, cards:elitePositioning.pillars.map(([title])=>title)} : originalEliteHome;
   const selectHome = homeNative?.homeSelectCopyByLocale ?? (isSupportedLocale(locale) ? homeSelectCopyByLocale[locale] : homeSelectCopyByLocale.en);
   const privateHome = homeNative?.baseHomePrivateCopyByLocale ?? (isSupportedLocale(locale) ? homePrivateCopyByLocale[locale] : homePrivateCopyByLocale.en);
   const finalText = "text" in copy.final ? copy.final.text : undefined;
