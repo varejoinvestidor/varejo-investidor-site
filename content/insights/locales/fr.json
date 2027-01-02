@@ -26,8 +26,8 @@
       "datePublished": "2026-03-04",
       "dateModified": "2026-12-08",
       "image": "/markets/card-art/cripto/08.webp",
-      "imageAlt": "Loup entre un coffre et un graphique de prix, représentant la conservation et la volatilité",
-      "imageCaption": "La note montre combien l'actif vaut sur l'écran; la liquidité et la conservation déterminent si vous pouvez le négocier et le déplacer.",
+      "imageAlt": "Lobo entre un coffre-fort et un graphique de prix, symbolisant la garde et la volatilité.",
+      "imageCaption": "La cotation indique la valeur affichée ; la liquidité et les conditions de garde déterminent si l’actif peut réellement être négocié ou transféré.",
       "tags": [
         "Bitcoin",
         "Crédit de crypto",
@@ -40,8 +40,8 @@
         "ciclos-economicos-varejo",
         "dolar-juros-e-mercado-global"
       ],
-      "seoTitle": "Bitcoin, liquidité et risque : les points à surveiller | Varejo Investidor",
-      "seoDescription": "Écart acheteur-vendeur, profondeur, glissement de prix et conservation du bitcoin, avec un scénario interactif et des exemples de risque.",
+      "seoTitle": "Bitcoin : liquidité, exécution et risque | Varejo Investidor",
+      "seoDescription": "Comparez le carnet d’ordres, le spread, les frais et la garde du bitcoin. Des exercices illustrent le risque de perte et les contraintes de retrait.",
       "introduction": "Imaginez que le bitcoin s’échange à 60 000 USD, mais qu’il n’y ait qu’un petit ordre d’achat à ce prix. Pour vendre une position plus importante, vous pourriez céder une partie à 60 000 USD et le reste à un prix inférieur. C’est pourquoi le prix affiché ne correspond pas toujours au résultat de la transaction. Pour évaluer le risque, Lobo examine le coût de la transaction, le poids de la position dans le portefeuille et la personne habilitée à disposer des actifs.",
       "blocks": [
         {
@@ -384,8 +384,8 @@
       "datePublished": "2026-02-26",
       "dateModified": "2026-12-08",
       "image": "/banners/artes/formiga-harpia-v2.webp",
-      "imageAlt": "Formiga note vos comptes devant les piles de pièces",
-      "imageCaption": "Le cycle arrive au quotidien par les dépenses, les revenus et les coûts du crédit.",
+      "imageAlt": "Formiga note ses dépenses près de piles de pièces.",
+      "imageCaption": "Le cycle économique se manifeste au quotidien par les dépenses, les revenus et le coût du crédit.",
       "tags": [
         "cycles",
         "Liquidité",
@@ -398,8 +398,8 @@
         "etfs-acoes-globais-patrimonio",
         "bitcoin-liquidez-e-risco"
       ],
-      "seoTitle": "Pourquoi l’investisseur particulier doit comprendre les cycles économiques | Varejo Investidor",
-      "seoDescription": "Comprenez l’expansion, le ralentissement, la contraction et la reprise à l’aide d’indicateurs brésiliens, d’un test de trésorerie et de scénarios interactifs.",
+      "seoTitle": "Cycles économiques : comprendre les risques | Varejo Investidor",
+      "seoDescription": "Analysez les phases du cycle, l’inflation et le crédit, puis testez la résistance de votre budget à une baisse de revenus.",
       "introduction": "L’économie peut continuer à croître alors que les conditions de crédit se durcissent et que les ménages voient déjà leur budget se resserrer. Repérer ces écarts aide l’investisseur à tester sa marge de sécurité avant que la situation n’évolue. L’objectif n’est pas de deviner ce qui se passera au prochain trimestre, mais de comprendre ce qui peut toucher en même temps les revenus, les dettes et le portefeuille.",
       "blocks": [
         {
@@ -606,7 +606,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Mape les dettes par la date de délai et par le taux contracté. Dans un contrat pré-configuré, la part déjà définie ne augmente pas automatiquement lorsque les taux de marché augmentent, bien qu'une rénovation puisse coûter plus. Dans un contrat indexé ou avec une taux variable, l'effet dépend de l'indice, de la forme de réajustement et de la date prévue dans le contrat. Avant d'estimer l'impact, identifiez la règle au lieu d'appliquer la variation du taux de base à l'ensemble."
+          "text": "Classez les dettes par échéance et par taux contractuel. Dans un contrat à taux fixe, la mensualité convenue n’augmente pas automatiquement lorsque les taux de marché montent, mais le refinancement peut coûter plus cher. Dans un contrat indexé ou à taux variable, l’effet dépend de l’indice, des modalités de révision et de la date prévue au contrat. Avant d’estimer l’impact, identifiez cette règle au lieu d’appliquer la hausse du taux directeur à l’intégralité de la mensualité."
         },
         {
           "type": "paragraph",
@@ -803,8 +803,8 @@
         "ciclos-economicos-varejo",
         "etfs-acoes-globais-patrimonio"
       ],
-      "seoTitle": "Ce que le dollar révèle sur les marchés mondiaux | Varejo Investidor",
-      "seoDescription": "Anticipations de taux, financement en dollars et change : découvrez leur effet sur la dette, les prix et le rendement à l’aide d’une simulation de portefeuille.",
+      "seoTitle": "Dollar, taux d’intérêt et marchés mondiaux | Varejo Investidor",
+      "seoDescription": "Comprenez comment les anticipations de taux, le crédit en dollars et le change influencent les dettes, les prix et les rendements du portefeuille.",
       "introduction": "Le dollar peut s’apprécier le jour où la Réserve fédérale abaisse ses taux d’intérêt. Cela peut arriver si le marché attendait une baisse plus importante ou si les investisseurs recherchent des liquidités en dollars. Pour comprendre le mouvement, comparez l’évolution des anticipations, les conditions de crédit et les positions qui génèrent des recettes ou comportent des dettes en dollars américains.",
       "blocks": [
         {
@@ -1169,8 +1169,8 @@
       "datePublished": "2026-03-08",
       "dateModified": "2026-12-08",
       "image": "/mercados/editorial/etfs-v1.webp",
-      "imageAlt": "Harpia en xylogravure observe deux cages d'actifs mondiaux",
-      "imageCaption": "La composition des coussins révèle s'il existe des sources de risque différentes ou seulement deux véhicules pour les mêmes actifs.",
+      "imageAlt": "Harpia examine deux paniers d’actifs mondiaux dans une gravure sur bois.",
+      "imageCaption": "La composition des paniers révèle si les sources de risque sont différentes ou si deux véhicules détiennent les mêmes actifs.",
       "tags": [
         "ETFs",
         "Actions internationales",
@@ -1183,8 +1183,8 @@
         "ciclos-economicos-varejo",
         "forex-ouro-e-petroleo"
       ],
-      "seoTitle": "ETF et actions internationales dans la construction d’un patrimoine | Varejo Investidor",
-      "seoDescription": "Découvrez comment combiner ETF et actions internationales, mesurer les recoupements et le risque de change, et rééquilibrer votre portefeuille.",
+      "seoTitle": "ETF et actions mondiales : diversification | Varejo Investidor",
+      "seoDescription": "Apprenez à détecter les concentrations, calculer l’effet du change, comparer les coûts et rééquilibrer un portefeuille international.",
       "introduction": "Un portefeuille peut compter de nombreuses lignes et rester dépendant de quelques entreprises, d’un secteur ou d’une monnaie. Avant de choisir un ETF ou une action étrangère, définissez le rôle de chaque position et vérifiez ce qui change pour le portefeuille dans son ensemble. Les chiffres qui suivent sont hypothétiques et servent à illustrer la méthode.",
       "blocks": [
         {
@@ -1476,7 +1476,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Supposons que 60 % du portefeuille est dans un ETF d'actions mondiales, 20 % dans les actions individuelles et 20 % dans la caisse, tous les poids mesurés au début du scénario. Si l'ETF tombe 15 % et les actions individuelles tombe 30 %, les deux en euros, tandis que la caisse est stable, le portefeuille perd 15 %: 9 points pourcentage de l'ETF et 6 de l'actions. Si ces revenus ont déjà été convertis en euros, appliquer à nouveau une baisse du dollar doublerait l'effet de change."
+          "text": "Supposons que 60 % du portefeuille soit investi dans un ETF d’actions mondiales, 20 % dans des actions individuelles et 20 % en liquidités, avec les pondérations mesurées au début du scénario. Si l’ETF baisse de 15 % et les actions de 30 %, le tout mesuré en euros, tandis que les liquidités restent stables, la perte totale atteint 15 % : 9 points de pourcentage provenant de l’ETF et 6 des actions. Si les rendements sont déjà convertis en euros, appliquer à nouveau une variation du dollar compterait deux fois l’effet du change."
         },
         {
           "type": "paragraph",
@@ -1535,15 +1535,15 @@
       "status": "published",
       "title": "Forex, or et pétrole : comment ces marchés sont liés",
       "subtitle": "Comment distinguer un choc d’offre, un mouvement du dollar et un changement de la demande",
-      "description": "Comprenez les liens entre devises, or et pétrole à l’aide d’un simulateur qui distingue le prix en dollars du coût en réaux brésiliens.",
+      "description": "Comprenez les liens entre devises, or et pétrole à l’aide de scénarios en réaux brésiliens et d’un exemple de calcul en euros.",
       "category": "forex",
       "author": "Varejo Investidor Research",
       "personaLead": "lobo",
       "datePublished": "2026-02-18",
       "dateModified": "2026-12-08",
       "image": "/mercados/editorial/forex-v1.webp",
-      "imageAlt": "Le loup en xylogravura observe des routes de commerce sur un globe à côté des piles de monnaie",
-      "imageCaption": "Le loup observe où passent l'argent et les marchandises avant d'interpréter le prix.",
+      "imageAlt": "Lobo observe les routes commerciales sur un globe près de piles de pièces.",
+      "imageCaption": "Lobo observe la circulation de l’argent et des marchandises avant d’interpréter les prix.",
       "tags": [
         "Forex",
         "L’or",
@@ -1556,8 +1556,8 @@
         "bitcoin-liquidez-e-risco",
         "ciclos-economicos-varejo"
       ],
-      "seoTitle": "Forex, or et pétrole : comment ces marchés sont liés | Varejo Investidor",
-      "seoDescription": "Découvrez les liens entre le Forex, l’or et le pétrole, les raisons pour lesquelles leurs corrélations changent et l’effet combiné du change et du prix international.",
+      "seoTitle": "Forex, or et pétrole : liens entre marchés | Varejo Investidor",
+      "seoDescription": "Explorez les taux réels, les chocs d’offre et les contrats à terme sur le pétrole. Calculez l’effet du change sur les coûts en euros.",
       "introduction": "Le Brent a progressé, l’or a reculé et le dollar s’est apprécié. Ces trois annonces ne se contredisent pas : chaque marché réagit à ses propres facteurs. Pour les relier, Lobo cherche ce qui a changé en premier, le canal par lequel le choc pourrait se transmettre et la donnée qui pourrait invalider son hypothèse.",
       "blocks": [
         {
@@ -1630,7 +1630,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Brent et WTI sont des références de différents marchés, avec des contrats et des points de livraison différents. Une charge physique peut être négociée avec un prix ou un rabais par rapport à l'indice de référence. Ils pesent l'origine, le lieu de livraison et les caractéristiques de l'huile. La densité et le contenu de sucre aident à définir quels dérivés peuvent être produits et combien de traitement sera nécessaire. Une raffinerie ne peut pas toujours échanger un type de pétrole par un autre sans changer les coûts ou les revenus."
+          "text": "Le Brent et le WTI sont des références de marchés distincts, avec des contrats et des points de livraison différents. Une cargaison physique peut se négocier avec une prime ou une décote par rapport au prix de référence. L’origine, le lieu de livraison et les caractéristiques du brut comptent. Sa densité et sa teneur en soufre influencent les produits que l’on peut obtenir et les traitements nécessaires. Une raffinerie ne peut pas toujours substituer un brut à un autre sans modifier ses coûts ou ses rendements."
         },
         {
           "type": "paragraph",

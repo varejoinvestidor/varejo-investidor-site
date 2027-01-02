@@ -40,8 +40,8 @@
         "ciclos-economicos-varejo",
         "dolar-juros-e-mercado-global"
       ],
-      "seoTitle": "Bitcoin, Liquidität und Risiko: Worauf es ankommt | Varejo Investidor",
-      "seoDescription": "So lesen Sie das Bitcoin-Orderbuch, vergleichen Auftragsarten und Verwahrungsmodelle und berechnen die Auswirkungen eines Kurssturzes.",
+      "seoTitle": "Bitcoin: Liquidität, Handel und Risiko | Varejo Investidor",
+      "seoDescription": "Lesen Sie das Orderbuch, vergleichen Sie Spread, Gebühren und Verwahrung und prüfen Sie anhand von Beispielen das Verlustrisiko im Portfolio.",
       "introduction": "Stellen Sie sich vor, Bitcoin steht bei 60.000 US-Dollar. Zu diesem Kurs liegt aber nur ein kleiner Kaufauftrag vor. Wer eine größere Position verkauft, kann daher für einen Teil weniger erhalten. Lobo prüft die Ausführungskosten, das Gewicht der Position im Portfolio und die Frage, wer eine Übertragung freigeben kann.",
       "blocks": [
         {
@@ -403,8 +403,8 @@
         "etfs-acoes-globais-patrimonio",
         "bitcoin-liquidez-e-risco"
       ],
-      "seoTitle": "Warum Privatanleger Konjunkturzyklen verstehen sollten | Varejo Investidor",
-      "seoDescription": "So unterscheiden Sie Konjunkturphasen, deuten Wirtschaftsdaten und testen Ihr Budget bei einem Einkommensschock.",
+      "seoTitle": "Konjunkturzyklen und privates Vermögen | Varejo Investidor",
+      "seoDescription": "Erkennen Sie Konjunkturphasen, analysieren Sie Inflation und Kredit und testen Sie Ihr Budget bei einem Einkommensrückgang.",
       "introduction": "Eine Volkswirtschaft kann weiter wachsen, obwohl Kredite schwerer zu bekommen sind und Haushalte finanziell unter Druck geraten. Wer diese Entwicklungen auseinanderhält, kann die eigenen Puffer rechtzeitig prüfen. Es geht darum zu verstehen, was Einkommen, Schulden und Portfolio gleichzeitig belasten kann.",
       "blocks": [
         {
@@ -645,7 +645,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Die oben genannte Cash Test vertritt nach dem Schock und ohne Einkommen oder neue Einzahlungen konstante Kosten. In der Praxis ändern Reinstellungen, mögliche Ausgaben und unregelmäßige Einnahmen die Trajektorie. Um den Unterschied zu messen, verwenden Sie eine fiktive Einheitskosten von 2.400 BRL auf 9.000 BRL: 6.600 BRL, die 11 Monate des Defizits von 600 BRL, gegen 15 vor der Ausgaben halten. Kalender im Monat zu Monat simulieren zeigt, warum zwei Budget mit dem gleichen jährlichen Durchschnitt unterschiedliche Risiken haben können."
+          "text": "Der zuvor beschriebene Liquiditätstest unterstellt konstante Ausgaben nach dem Schock sowie eine Rücklage ohne Erträge oder neue Einzahlungen. Tatsächlich verändern Preisanpassungen, unerwartete Ausgaben und unregelmäßige Einkünfte den Verlauf. Im brasilianischen Vergleichsbeispiel mindert eine einmalige fiktive Ausgabe von 2.400 BRL die Rücklage von 9.000 BRL auf 6.600 BRL. Bei einem monatlichen Defizit von 600 BRL reicht sie für 11 statt 15 Monate. Eine monatliche Simulation zeigt, warum Budgets mit demselben Jahresdurchschnitt unterschiedliche Risiken aufweisen."
         },
         {
           "type": "heading",
@@ -803,8 +803,8 @@
         "ciclos-economicos-varejo",
         "etfs-acoes-globais-patrimonio"
       ],
-      "seoTitle": "Was der Dollar über die Weltmärkte verrät | Varejo Investidor",
-      "seoDescription": "So wirken sich Zinserwartungen und Finanzierung in US-Dollar auf Wechselkurse, Kredit und Portfoliorendite aus.",
+      "seoTitle": "US-Dollar, Zinsen und Weltmärkte | Varejo Investidor",
+      "seoDescription": "Verstehen Sie, wie Zinserwartungen, Dollarkredite und Wechselkurse Schulden, Vermögenspreise und Portfoliorenditen beeinflussen.",
       "introduction": "Der Dollar kann auch dann steigen, wenn die US-Notenbank ihren Leitzins senkt: etwa wenn der Markt mit einem größeren Schritt gerechnet hat oder Anleger Liquidität in Dollar suchen. Prüfen Sie Erwartungen, Kreditbedingungen und die Einnahmen und Verbindlichkeiten in US-Dollar.",
       "blocks": [
         {
@@ -871,7 +871,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Der breite Index der Federal Reserve vergleicht den Dollar mit einem Münzschrank, indem er mit den Handelsverhältnissen in den USA verbundene Gewicht verwendet. Es kann sogar steigen, wenn die Währung Ihres Landes gegenüber dem Dollar wert ist. Für diejenigen, die eine bestimmte Ausgaben zahlen, ist die Währungspaar der Verpflichtung wert. Um eine globale Veränderung zu verstehen, lohnt es sich, den Schrank, die Zinsen und die Kreditindikatoren zu vergleichen."
+          "text": "Der breite Dollarindex der Federal Reserve vergleicht den US-Dollar mit einem Währungskorb, dessen Gewichte sich am Handel der USA orientieren. Der Index kann steigen, obwohl die eigene Landeswährung gegenüber dem Dollar aufwertet. Für eine konkrete Zahlung ist der Wechselkurs des entsprechenden Währungspaars maßgeblich. Zur Einordnung einer globalen Bewegung sollten Sie den Währungskorb, die Zinserwartungen und Kreditindikatoren vergleichen."
         },
         {
           "type": "figure",
@@ -953,7 +953,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Das Risiko endet nicht, wenn das Unternehmen seine Vermögenswerte und Verpflichtungen in der gleichen Währung vergleicht. Ein Exporteur kann 200.000 US-Dollar Einnahmen für sechs Monate und 100.000 US-Dollar Schulden in 30 Tagen planen. Im gesamten Semester gibt es mehr Einnahmen als Schulden, aber die Registrierkasse muss zunächst durch die Ausgaben gehen. Sehen Sie, wie viel Einnahmen verkauft wird, was ist das Risiko von Verzögerung, ob es einen sofort verfügbaren Saldo gibt und wie viel es kostet, die Schulden in der Periode zu erneuern. ähnliche Netto-Flüge können sehr unterschiedliche Risiken verursachen, je nach Zahlungsordnung."
+          "text": "Das Risiko verschwindet nicht, wenn das Unternehmen Vermögenswerte und Verbindlichkeiten in derselben Währung betrachtet. Ein Exporteur kann in sechs Monaten Einnahmen von 200.000 USD erwarten, während bereits in 30 Tagen 100.000 USD fällig sind. Obwohl im Halbjahr mehr Geld zufließt als abfließt, muss die Liquidität zunächst für die fällige Zahlung ausreichen. Prüfen Sie vertraglich gesicherte Einnahmen, das Verzögerungsrisiko, sofort verfügbares Geld und die Refinanzierungskosten. Vergleichbare Netto-Cashflows können je nach Reihenfolge der Zahlungen sehr unterschiedliche Risiken bergen."
         },
         {
           "type": "paragraph",
@@ -1183,8 +1183,8 @@
         "ciclos-economicos-varejo",
         "forex-ouro-e-petroleo"
       ],
-      "seoTitle": "ETFs und globale Aktien beim Vermögensaufbau | Varejo Investidor",
-      "seoDescription": "So erkennen Sie Überschneidungen, berechnen Wechselkurseffekte und legen Regeln für die Neugewichtung fest.",
+      "seoTitle": "ETFs und globale Aktien diversifizieren | Varejo Investidor",
+      "seoDescription": "Erkennen Sie Überschneidungen im Portfolio, berechnen Sie Währungsrisiken und vergleichen Sie Kosten und Regeln zur Neugewichtung.",
       "introduction": "Viele Wertpapierkürzel sind noch keine Garantie für Streuung. Ein Portfolio kann weiterhin von wenigen Unternehmen, einem Sektor oder einer Währung abhängen. Legen Sie deshalb vor jedem Kauf fest, welche Aufgabe die Position übernehmen soll und wie sie das Gesamtportfolio verändert. Die folgenden Zahlen sind fiktive Rechenbeispiele.",
       "blocks": [
         {
@@ -1470,7 +1470,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Machen Sie einen zweiten Test mit einer Verpflichtung, nicht nur mit einer Quotation. Wenn die Reservierung Wert 20.000 BRL und die voraussichtlichen Kosten sind 18.000 BRL, übrig 2.000 BRL. Wenn eine zusätzliche Kosten von 5.000 BRL vor dem nächsten Beitrag entsteht, fehlen 3.000 BRL, auch wenn die langfristige Zustellung noch innerhalb der Bands. Die Testung zeigt eine Schwäche der Liquidität. Bestimmen Sie die Verwendung der Ressourcen und markieren Sie die Revisiondates, bevor die Notwendigkeit Entscheidungen."
+          "text": "Prüfen Sie zusätzlich eine Zahlungsverpflichtung und nicht nur einen Kursrückgang. In einem hypothetischen brasilianischen Beispiel stehen einer Rücklage von 20.000 BRL geplante Ausgaben von 18.000 BRL gegenüber; 2.000 BRL bleiben übrig. Fallen vor der nächsten Einzahlung weitere 5.000 BRL an, fehlen 3.000 BRL, obwohl die langfristige Vermögensaufteilung innerhalb der Zielbandbreiten liegen kann. Das offenbart ein Liquiditätsrisiko. Legen Sie frühzeitig fest, welche Mittel Sie zuerst einsetzen und wann Sie Ihre Planung prüfen."
         },
         {
           "type": "paragraph",
@@ -1525,7 +1525,7 @@
       "status": "published",
       "title": "Devisen, Gold und Öl: Wie die Märkte zusammenhängen",
       "subtitle": "Angebotsschock, Dollarbewegung und Nachfrageverschiebung unterscheiden",
-      "description": "Ein interaktives Szenario trennt den Ölpreis in US-Dollar von den tatsächlichen Kosten in brasilianischen Real.",
+      "description": "Ein interaktiver Vergleich zeigt den Ölpreis in US-Dollar, die Umrechnung in brasilianischen Real und ein hypothetisches Kostenbeispiel in Euro.",
       "category": "forex",
       "author": "Varejo Investidor Research",
       "personaLead": "lobo",
@@ -1546,8 +1546,8 @@
         "bitcoin-liquidez-e-risco",
         "ciclos-economicos-varejo"
       ],
-      "seoTitle": "Devisen, Gold und Öl: Wie die Märkte zusammenhängen | Varejo Investidor",
-      "seoDescription": "Ein interaktives Szenario trennt den Ölpreis in US-Dollar von den tatsächlichen Kosten in brasilianischen Real.",
+      "seoTitle": "Forex, Gold und Öl: Zusammenhänge | Varejo Investidor",
+      "seoDescription": "Unterscheiden Sie Angebotsschocks, Realzinsen und Wechselkurse. Rechnen Sie den hypothetischen Ölpreis für Käufer im Euroraum um.",
       "introduction": "Der Brent-Preis steigt, Gold fällt und der Dollar legt zu. Das ist kein Widerspruch. Jeder Markt folgt eigenen Kräften. Lobo prüft, was sich zuerst verändert hat, wie sich der Schock übertragen kann und mit welchen Daten sich die Hypothese widerlegen ließe.",
       "blocks": [
         {
@@ -1620,7 +1620,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Brent und WTI sind Referenzen verschiedener Märkte mit unterschiedlichen Verträgen und Lieferpunkten. Eine physische Last kann mit Preis oder Rabatt im Vergleich zum Referenzindex verhandelt werden. Sie belasten die Herkunft, die Lieferstelle und die Eigenschaften des Öls. Die Dichte und der Saftgehalt helfen, zu bestimmen, welche Derivate produziert werden können und wie viel Verarbeitung erforderlich wird. Eine Raffinerie kann nicht immer eine Art Öl durch eine andere ohne Veränderung von Kosten oder Ertrag austauschen."
+          "text": "Brent und WTI sind Referenzsorten unterschiedlicher Märkte mit verschiedenen Vertragsbedingungen und Lieferorten. Physische Rohöllieferungen können mit einem Auf- oder Abschlag auf den Referenzpreis gehandelt werden. Herkunft, Lieferort und Qualität des Rohöls sind entscheidend. Dichte und Schwefelgehalt beeinflussen, welche Produkte sich gewinnen lassen und wie aufwendig die Verarbeitung ist. Eine Raffinerie kann eine Rohölsorte nicht immer durch eine andere ersetzen, ohne Kosten oder Ausbeute zu verändern."
         },
         {
           "type": "paragraph",

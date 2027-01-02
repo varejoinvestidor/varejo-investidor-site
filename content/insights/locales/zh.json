@@ -40,8 +40,8 @@
         "ciclos-economicos-varejo",
         "dolar-juros-e-mercado-global"
       ],
-      "seoTitle": "比特币、流动性与风险：投资者要看什么 | Varejo Investidor",
-      "seoDescription": "用买卖价差、订单簿深度、托管和仓位测试，理解报价与实际成交之间的差距。",
+      "seoTitle": "比特币：流动性、成交与风险 | Varejo Investidor",
+      "seoDescription": "了解比特币订单簿、买卖价差、滑点和资产托管，通过假设案例评估价格下跌及提取限制对投资组合的影响。",
       "introduction": "假设比特币报价为 US$ 60,000，但在该价位只有少量买单。大额市价卖单可能只有一部分按此价格成交，其余成交在更低价位。屏幕报价与实际所得因此不同。Lobo 从三方面评估风险：交易成本、仓位对组合的影响，以及谁有权转移资产。",
       "blocks": [
         {
@@ -411,8 +411,8 @@
         "etfs-acoes-globais-patrimonio",
         "bitcoin-liquidez-e-risco"
       ],
-      "seoTitle": "个人投资者为什么要理解经济周期 | Varejo Investidor",
-      "seoDescription": "用收入、信贷与现金流来检验组合，不必预测下个季度。",
+      "seoTitle": "经济周期与家庭预算风险 | Varejo Investidor",
+      "seoDescription": "认识经济周期的不同阶段，分析通胀、信贷和经济活动，并检验收入下降时预算与现金储备的承受能力。",
       "introduction": "经济仍在增长时，信贷也可能收紧，家庭可能已感到预算吃紧。分清不同市场的节奏，可以在情况恶化前检验缓冲空间。目的不是猜下个季度，而是了解收入、债务与投资组合可能同时受到什么影响。",
       "blocks": [
         {
@@ -819,8 +819,8 @@
         "ciclos-economicos-varejo",
         "etfs-acoes-globais-patrimonio"
       ],
-      "seoTitle": "美元能告诉我们全球市场的什么？ | Varejo Investidor",
-      "seoDescription": "区分利率预期、美元流动性和汇率变化怎样传导到债务与投资组合。",
+      "seoTitle": "美元、利率与全球市场 | Varejo Investidor",
+      "seoDescription": "通过假设案例了解利率预期、美元融资及汇率变化如何影响债务、资产价格和投资组合收益。",
       "introduction": "美联储降息当天，美元也可能走强：市场或许原本期待更大降幅，也可能突然更需要美元现金。分析时，要比较预期如何变化、信贷发生了什么，以及哪些头寸的收入或债务以美元计价。",
       "blocks": [
         {
@@ -1207,8 +1207,8 @@
         "ciclos-economicos-varejo",
         "forex-ouro-e-petroleo"
       ],
-      "seoTitle": "用全球股票与 ETF 构建长期资产 | Varejo Investidor",
-      "seoDescription": "透视基金持仓，识别重复敞口，然后比较汇率风险、交易成本和再平衡规则。",
+      "seoTitle": "ETF与全球股票：投资组合分散化 | Varejo Investidor",
+      "seoDescription": "识别基金持仓重叠、汇率风险和交易成本，学习制定国际投资组合的再平衡规则。",
       "introduction": "一个组合即使持有多只基金和多种代码，也可能集中在少数企业、单一行业或一种货币。挑选 ETF 或外国股票前，先明确每一项持仓的任务，再检验它怎样改变整个组合。下文的数字是为了说明方法而设的示例。",
       "blocks": [
         {
@@ -1488,7 +1488,7 @@
           "type": "persona",
           "persona": "harpia",
           "title": "阅读 哈尔比亚",
-          "text": "除了看重量之外,还记录了基金的管辖权、保管者和货币的支出,财产将需要资助。"
+          "text": "除了检查持仓权重，还要记录基金注册或适用的司法管辖区、托管机构，以及未来支出所使用的货币。"
         },
         {
           "type": "heading",
@@ -1578,8 +1578,8 @@
         "bitcoin-liquidez-e-risco",
         "ciclos-economicos-varejo"
       ],
-      "seoTitle": "外汇、黄金与原油：三个市场如何相互影响 | Varejo Investidor",
-      "seoDescription": "从实际利率、原油期货曲线与汇率，区分三种市场的共同因素和各自风险。",
+      "seoTitle": "外汇、黄金与原油：市场联动 | Varejo Investidor",
+      "seoDescription": "分析实际利率、供给冲击和原油期货曲线，区分国际价格和汇率变化对采购成本的影响。",
       "introduction": "Brent 上涨、黄金下跌、美元走强。这三条新闻并不矛盾，因为三个市场依靠不同因素定价。Lobo 会追问，哪项变化先发生、冲击经什么渠道传导，以及什么数据可以推翻原来的判断。",
       "blocks": [
         {
@@ -1598,7 +1598,7 @@
         },
         {
           "type": "paragraph",
-          "text": "还可以分开实际上订购的成本的分数. 炼油厂可能在以前的合同中封锁了一部分汇率,尽管油价的参考价格仍在流动。 USD/BRL 变量有助于计算新购买的成本,但不会自动描述已经固定货币的现金。 提前得出冲击的效果,请了解哪个价格是开放的,什么时候将支付,以及交易是如何订购的。"
+          "text": "还应区别市场报价与实际合同成本。炼厂可能已通过此前的合同锁定部分汇率，而原油基准价格仍在波动。在巴西的比较案例中，USD/BRL 的变化可以帮助估算未对冲的新采购成本，却不能直接说明已锁定汇率企业的实际现金支出。分析冲击影响之前，应确认哪些价格尚未锁定、何时付款及交易的合同条件。"
         },
         {
           "type": "heading",

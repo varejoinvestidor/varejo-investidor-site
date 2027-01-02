@@ -40,8 +40,8 @@
         "ciclos-economicos-varejo",
         "dolar-juros-e-mercado-global"
       ],
-      "seoTitle": "Bitcoin, płynność i ryzyko: na co zwracać uwagę | Varejo Investidor",
-      "seoDescription": "Dowiedz się, jak czytać arkusz zleceń Bitcoina, porównywać zlecenia i sposoby przechowywania oraz mierzyć wpływ spadku na portfel.",
+      "seoTitle": "Bitcoin: płynność, transakcje i ryzyko | Varejo Investidor",
+      "seoDescription": "Poznaj arkusz zleceń, spread, poślizg cenowy i przechowywanie bitcoina. Oceń skutki spadku ceny i ograniczeń wypłat dla portfela.",
       "introduction": "Załóżmy, że kurs Bitcoina wynosi 60 000 USD, ale po tej cenie jest tylko niewielkie zlecenie kupna. Po sprzedaży większej pozycji część może zostać zrealizowana po niższej cenie. Lobo bada koszt wykonania, wagę pozycji w portfelu i to, kto może zatwierdzić transfer.",
       "blocks": [
         {
@@ -398,8 +398,8 @@
         "etfs-acoes-globais-patrimonio",
         "bitcoin-liquidez-e-risco"
       ],
-      "seoTitle": "Dlaczego inwestor indywidualny powinien rozumieć cykle gospodarcze | Varejo Investidor",
-      "seoDescription": "Rozróżnij fazy cyklu, interpretuj dane o gospodarce i sprawdź odporność budżetu na utratę dochodów.",
+      "seoTitle": "Cykle gospodarcze i ryzyko budżetu | Varejo Investidor",
+      "seoDescription": "Rozpoznaj fazy cyklu, analizuj inflację i kredyt oraz sprawdź odporność budżetu i rezerwy gotówkowej na spadek dochodu.",
       "introduction": "Gospodarka może nadal rosnąć, choć o kredyt jest trudniej, a domowe budżety są już pod presją. Rozróżnienie tych zjawisk pomaga wcześniej ocenić margines bezpieczeństwa. Celem jest ustalenie, co może jednocześnie obciążyć dochody, zobowiązania i portfel, a nie przewidywanie kolejnego kwartału.",
       "blocks": [
         {
@@ -798,8 +798,8 @@
         "ciclos-economicos-varejo",
         "etfs-acoes-globais-patrimonio"
       ],
-      "seoTitle": "Co dolar mówi o rynkach globalnych | Varejo Investidor",
-      "seoDescription": "Sprawdź, jak oczekiwania dotyczące stóp i finansowanie w dolarze oddziałują na kursy, kredyt i stopy zwrotu.",
+      "seoTitle": "Dolar, stopy procentowe i rynki światowe | Varejo Investidor",
+      "seoDescription": "Na hipotetycznych przykładach poznaj wpływ oczekiwań stóp, finansowania w dolarze i kursu na zadłużenie, ceny aktywów oraz zwroty.",
       "introduction": "Dolar może się umocnić w dniu, w którym Rezerwa Federalna obniża stopy. Dzieje się tak, gdy rynek zakładał większą obniżkę lub kiedy inwestorzy szukają płynności w dolarze. Sprawdź, co zmieniło się w oczekiwaniach i warunkach kredytowych oraz które pozycje wiążą się z przychodami lub zadłużeniem w dolarach.",
       "blocks": [
         {
@@ -1178,8 +1178,8 @@
         "ciclos-economicos-varejo",
         "forex-ouro-e-petroleo"
       ],
-      "seoTitle": "ETF-y i globalne akcje w budowie majątku | Varejo Investidor",
-      "seoDescription": "Dowiedz się, jak rozpoznawać pokrywające się udziały, obliczać efekt kursu walut i ustalać zasady równoważenia portfela.",
+      "seoTitle": "ETF-y i globalne akcje: dywersyfikacja | Varejo Investidor",
+      "seoDescription": "Rozpoznaj nakładające się ekspozycje, oceń ryzyko walutowe i koszty oraz określ zasady równoważenia międzynarodowego portfela.",
       "introduction": "Nawet portfel z wieloma pozycjami może zależeć od kilku firm, jednego sektora lub jednej waluty. Przed wyborem ETF-u lub zagranicznej akcji ustal funkcję każdej pozycji i sprawdź, jak zmieni się cały portfel. Liczby w przykładach są hipotetyczne i służą do wyjaśnienia metody.",
       "blocks": [
         {
@@ -1541,8 +1541,8 @@
         "bitcoin-liquidez-e-risco",
         "ciclos-economicos-varejo"
       ],
-      "seoTitle": "Forex, złoto i ropa: jak łączą się rynki | Varejo Investidor",
-      "seoDescription": "Symulacja oddziela zmianę ceny baryłki w dolarach od zmiany jej kosztu w złotych.",
+      "seoTitle": "Forex, złoto i ropa: powiązania rynków | Varejo Investidor",
+      "seoDescription": "Analizuj realne stopy procentowe, szoki podażowe i kontrakty terminowe na ropę. Oblicz wpływ kursu walutowego na przykładowe koszty zakupu.",
       "introduction": "Brent drożeje, złoto tanieje, a dolar się umacnia. Te ruchy nie są sprzeczne, bo każdy rynek reaguje na inne siły. Lobo sprawdza, co zmieniło się najpierw, jak szok może się przenieść oraz które dane podważyłyby hipotezę.",
       "blocks": [
         {
@@ -1615,7 +1615,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Brent i WTI to odniesienia z różnych rynków, z odrębnymi umowami i punktami dostawy. Fizyczna ładunek może być handlowany z nagrodą lub zniżką w odniesieniu do wskaźnika odniesienia. Waga pochodzenia, miejsca dostawy i cech oleju. Gęstość i zawartość sodu pomagają określić, jakie pochodne mogą być wytwarzane i ile przetwarzania będzie potrzebne. Refinaria nie zawsze może wymienić jeden rodzaj ropy naftowej na inny bez zmiany kosztów lub przychodów."
+          "text": "Brent i WTI to ceny referencyjne różnych rynków ropy, o odmiennych kontraktach i punktach dostawy. Fizyczny ładunek może być kupowany z premią lub dyskontem wobec ceny referencyjnej. Znaczenie mają pochodzenie, miejsce dostawy i jakość ropy. Gęstość oraz zawartość siarki wpływają na możliwe do uzyskania produkty i wymagany proces przerobu. Rafineria nie zawsze może zastąpić jeden gatunek ropy innym bez zmiany kosztów lub uzysku produktów."
         },
         {
           "type": "paragraph",
