@@ -1,4 +1,4 @@
-import {COPY, EXTRA, COVERAGE} from "./copy.mjs";
+import {COPY, EXTRA, COVERAGE, AUDIT} from "./copy.mjs";
 
 export const LOCALES = Object.keys(COPY.r);
 export const RTL = new Set(["ar","fa","ur","he"]);
@@ -23,14 +23,29 @@ export function validateReport(d) {
     || (d.source.state==="archive" ? d.source.confirmedAt!==null : !okDate)) throw Error("Invalid response");
   const seen=new Set();
   for(const p of d.periods){
-    if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(p.key)||seen.has(p.key)||!Number.isSafeInteger(p.signals)||p.signals<0||!(p.reportedPips===null||Number.isFinite(p.reportedPips))||!(p.indexPoints===null||Number.isFinite(p.indexPoints))||!Number.isSafeInteger(p.documentedOperations)||p.documentedOperations<0||!(p.documentedPips===null||Number.isFinite(p.documentedPips))||!Array.isArray(p.assets)||p.assets.some(a=>typeof a!=="string"||a.length>47))throw Error("Invalid period");
+    if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(p.key)||Number(p.key.slice(0,4))<1900||Number(p.key.slice(0,4))>2200||seen.has(p.key)||!Number.isSafeInteger(p.signals)||p.signals<0||!(p.reportedPips===null||Number.isFinite(p.reportedPips))||!(p.indexPoints===null||Number.isFinite(p.indexPoints))||!Number.isSafeInteger(p.documentedOperations)||p.documentedOperations<0||!(p.documentedPips===null||Number.isFinite(p.documentedPips))||!Array.isArray(p.assets)||p.assets.some(a=>typeof a!=="string"||a.length>47))throw Error("Invalid period");
     seen.add(p.key);
   }
   return d;
 }
 export function summarize(periods){
   const total=key=>{const known=periods.filter(p=>Number.isFinite(p[key]));return {value:known.length?known.reduce((sum,p)=>sum+p[key],0):null,coverage:known.length}};
-  return {signals:total("signals"),pips:total("reportedPips"),points:total("indexPoints"),docs:total("documentedOperations"),docsPips:total("documentedPips"),months:periods.length};
+  return {signals:total("signals"),pips:total("reportedPips"),points:total("indexPoints"),docs:{value:periods.some(p=>p.documentedOperations>0)?total("documentedOperations").value:null,coverage:periods.filter(p=>p.documentedOperations>0).length},docsPips:total("documentedPips"),months:periods.length};
+}
+// Calendar coverage is separate from the number of available reports.
+export function calendarKeys(periods, year="all") {
+  if(year!=="all")return Array.from({length:12},(_,i)=>year+"-"+String(i+1).padStart(2,"0"));
+  const sorted=periods.map(p=>p.key).sort();
+  if(!sorted.length)return [];
+  const index=k=>Number(k.slice(0,4))*12+Number(k.slice(5))-1;
+  const start=index(sorted[0]),end=index(sorted.at(-1));
+  return Array.from({length:end-start+1},(_,i)=>{
+    const n=start+i;return String(Math.floor(n/12)).padStart(4,"0")+"-"+String(n%12+1).padStart(2,"0");
+  });
+}
+export function saoPauloMonth(date=new Date()) {
+  const parts=new Intl.DateTimeFormat("en-CA",{year:"numeric",month:"2-digit",timeZone:"America/Sao_Paulo"}).formatToParts(date);
+  return parts.find(p=>p.type==="year").value+"-"+parts.find(p=>p.type==="month").value;
 }
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 export const localPath=(locale,path)=>(locale==="pt"?"":locale==="tl"?"/fil":"/"+locale)+path;
@@ -59,19 +74,21 @@ export function mount(root=document, win=window, options={}) {
     for(const id of ["daily","days"])if(el(id))goal[id]=el(id).value;
   }
   function render(){
-    capture();const r=COPY.r[locale],x=COPY.x[locale],l=COPY.l[locale],e=EXTRA[locale],c=COVERAGE[locale],rows=snapshot?.periods||[];
+    capture();const r=COPY.r[locale],x=COPY.x[locale],l=COPY.l[locale],e=EXTRA[locale],c=COVERAGE[locale],a=AUDIT[locale],rows=snapshot?.periods||[];
     root.documentElement.lang=locale==="pt"?"pt-BR":locale==="zh"?"zh-CN":locale;
     root.documentElement.dir=RTL.has(locale)?"rtl":"ltr";root.documentElement.dataset.theme=theme;
-    const years=[...new Set(rows.map(p=>p.key.slice(0,4)))].sort().reverse();
+    const years=[...new Set(calendarKeys(rows).map(k=>k.slice(0,4)))].sort().reverse();
     if(first&&years.length){year=years[0];first=false;}
     if(year!=="all"&&!years.includes(year)){year="all";month="all";}
     const inYear=rows.filter(p=>year==="all"||p.key.startsWith(year+"-"));
     const selected=inYear.filter(p=>month==="all"||p.key===month);
-    const keys=year!=="all"?Array.from({length:12},(_,i)=>year+"-"+String(i+1).padStart(2,"0")):inYear.map(p=>p.key);
+    const keys=calendarKeys(inYear,year);
     const shownKeys=month==="all"?keys:[month];
     const byKey=new Map(selected.map(p=>[p.key,p]));
     const stats=summarize(selected);
-    const cover=v=>format(v.coverage)+" / "+format(stats.months)+" "+r[4];
+    const cover=v=>format(v.coverage)+" / "+format(shownKeys.length)+" "+a[0];
+    const openMonth=saoPauloMonth(options.now?.()??new Date());
+    const openNotice=shownKeys.includes(openMonth)?'<p role="note">'+esc(monthName(openMonth)+": "+a[1])+'</p>':"";
     const state=failed?"error":snapshot?.source.state||"unavailable";
     const age=snapshot?.source.confirmedAt?Date.now()-Date.parse(snapshot.source.confirmedAt):Infinity;
     const sourceText=state==="error"?(snapshot?.source.confirmedAt?r[1]:snapshot?r[2]+" "+r[3]:r[3]):state==="current"&&age<60000&&age>=0?r[0]:state==="current"||state==="snapshot"?r[1]:state==="archive"?r[2]:r[3];
@@ -97,11 +114,11 @@ export function mount(root=document, win=window, options={}) {
       '<section class="hero"><div><'+(embedded?'h2':'h1')+'>'+esc(r[10])+'</'+(embedded?'h2':'h1')+'><p>'+esc(r[12])+'</p><div class="toolbar"><button id="refresh" class="action primary" '+(busy?"disabled":"")+'>'+esc(x[10])+'</button><button class="action outline" id="print">'+esc(x[22])+'</button><button class="action outline" id="share">'+esc(x[11])+'</button></div></div><img src="/formacao/lobo.webp" alt="" width="180" height="180"></section>'+
       '<section class="source" role="status"><span class="dot '+(!failed&&state==="current"&&age<60000?"ok":"")+'"></span><div><strong>'+esc(sourceText)+'</strong>'+(date?'<small>'+esc(date)+'</small>':"")+'</div></section>'+
       '<section class="filters"><label>'+esc(r[18])+'<select id="year">'+option("all",x[1],year)+years.map(k=>option(k,k,year)).join("")+'</select></label><label>'+esc(r[19])+'<select id="month">'+option("all",x[1],month)+keys.map(k=>option(k,monthName(k),month)).join("")+'</select></label></section>'+
-      '<section class="metrics">'+card(c[0],format(stats.signals.value),"",cover(stats.signals))+card(c[1],signed(stats.pips.value),l[5],cover(stats.pips),sign(stats.pips.value))+card(r[5],format(stats.docs.value),"",format(selected.filter(p=>p.documentedOperations>0).length)+" / "+format(stats.months)+" "+r[4])+card(c[2],signed(stats.docsPips.value),l[5],cover(stats.docsPips),sign(stats.docsPips.value))+card(x[16],signed(stats.points.value,2),"",cover(stats.points),sign(stats.points.value))+card(r[22],format(stats.months),"","")+'</section>'+
+      '<section class="metrics">'+card(c[0],format(stats.signals.value),"",cover(stats.signals))+card(c[1],signed(stats.pips.value),l[5],cover(stats.pips),sign(stats.pips.value))+card(r[5],format(stats.docs.value),"",cover(stats.docs))+card(c[2],signed(stats.docsPips.value),l[5],cover(stats.docsPips),sign(stats.docsPips.value))+card(x[16],signed(stats.points.value,2),"",cover(stats.points),sign(stats.points.value))+card(r[22],format(stats.months),"",cover(stats.signals))+'</section>'+openNotice+
       '<nav class="research-mobile-nav" aria-label="'+esc(r[10])+'">'+[["charts",r[21]],["history",r[16]],["markets",x[2]],["tools",x[12]]].map(([id,label])=>'<button class="action" data-view="'+id+'" aria-pressed="'+(mobilePanel===id)+'">'+esc(label)+'</button>').join("")+'</nav>'+
       '<section class="charts" data-mobile-panel="charts"><article class="panel"><h2>'+esc(r[21])+' · '+esc(l[5])+'</h2><div class="barlist">'+(bars("reportedPips",maxP)||esc(r[27]))+'</div></article><article class="panel"><h2>'+esc(r[20])+'</h2><div class="barlist">'+(bars("signals",maxN)||esc(r[27]))+'</div></article></section>'+
       '<section class="panel" data-mobile-panel="history"><h2>'+esc(r[16])+'</h2><div class="table-wrap"><table><thead><tr><th>'+esc(r[19])+'</th><th>'+esc(c[0])+'</th><th>'+esc(c[1])+'</th><th>'+esc(x[16])+'</th><th>'+esc(r[5])+'</th><th>'+esc(c[2])+'</th><th>'+esc(r[23])+'</th></tr></thead><tbody>'+(table||'<tr><td colspan="7">'+esc(r[27])+'</td></tr>')+'</tbody></table></div><div class="mobile-months">'+(mobileMonths||esc(r[27]))+'</div></section>'+
-      '<section class="panel" data-mobile-panel="markets"><h2>'+esc(x[2])+'</h2><div class="tabs">'+[["all",x[1]],...groups.map(g=>[g.c,x[3+g.i]])].map(([id,label])=>'<button class="action outline" data-market="'+id+'" aria-pressed="'+(market===id)+'">'+esc(label)+'</button>').join("")+'</div><div class="markets">'+groups.filter(g=>market==="all"||g.c===market).map(g=>'<article><h3>'+esc(x[3+g.i])+'</h3><strong>'+format(g.assets.length)+'</strong><small>'+esc(x[17])+'</small><p dir="ltr">'+esc(g.assets.join(" · ")||x[18])+'</p>'+(marketRoutes[g.i]?link(marketRoutes[g.i],x[3+g.i]):"")+'</article>').join("")+'</div></section>'+
+      '<section class="panel" data-mobile-panel="markets"><h2>'+esc(x[2])+'</h2><p>'+esc(a[2])+'</p><div class="tabs">'+[["all",x[1]],...groups.map(g=>[g.c,x[3+g.i]])].map(([id,label])=>'<button class="action outline" data-market="'+id+'" aria-pressed="'+(market===id)+'">'+esc(label)+'</button>').join("")+'</div><div class="markets">'+groups.filter(g=>market==="all"||g.c===market).map(g=>'<article><h3>'+esc(x[3+g.i])+'</h3><strong>'+format(g.assets.length)+'</strong><small>'+esc(x[17])+'</small><p dir="ltr">'+esc(g.assets.join(" · ")||x[18])+'</p>'+(marketRoutes[g.i]?link(marketRoutes[g.i],x[3+g.i]):"")+'</article>').join("")+'</div></section>'+
       '<section class="panel tools" data-mobile-panel="tools"><div class="toolhead"><div><h2>'+esc(x[12])+'</h2><div class="toolbar">'+link("/ferramentas/calculadora-forex",x[13])+link("/ferramentas/calculadora-juros-compostos",x[14])+link("/educacao",x[24])+'</div></div><div class="characters"><img src="/formacao/formiga.webp" alt=""><img src="/formacao/harpia.webp" alt=""></div></div>'+
       '<div class="toolgrid"><article><h3>'+esc(x[15])+'</h3><div class="fields"><label>'+esc(e[3])+'<input type="number" min="0" step="any" id="amount" value="'+esc(fx.amount)+'"></label><label>'+esc(e[2])+'<input type="number" min="0" step="any" id="rate" value="'+esc(fx.rate)+'"></label><label>'+esc(e[4])+'<select id="from">'+curr.map(c=>option(c,c,fx.from)).join("")+'</select></label><label>'+esc(e[5])+'<select id="to">'+curr.map(c=>option(c,c,fx.to)).join("")+'</select></label></div><output id="fxResult" aria-live="polite">N/D</output></article>'+
       '<article><h3>'+esc(e[6])+'</h3><div class="fields"><label>'+esc(e[7])+' (USD)<input id="daily" type="number" min="0" step="any" value="'+esc(goal.daily)+'"></label><label>'+esc(e[8])+'<input id="days" type="number" min="1" max="31" step="1" value="'+esc(goal.days)+'"></label></div><small>'+esc(e[9])+'</small><output id="monthlyGoal">N/D</output><small>'+esc(e[10])+'</small><output id="yearlyGoal">N/D</output><p>'+esc(e[11])+'</p></article></div></section>'+
@@ -131,3 +148,4 @@ export function mount(root=document, win=window, options={}) {
   return Object.assign(dispose,{update(next,nextTheme){snapshot=next||null;theme=nextTheme==="dark"?"dark":"light";failed=false;render();}});
 }
 if(typeof document!=="undefined"&&typeof window!=="undefined"&&document.getElementById("app")&&document.getElementById("actions"))mount();
+

@@ -17,12 +17,13 @@ export function projectEliteResearch(data) {
   const periods = [], keys = new Set();
   // Closed public operations from the official hub; expose no individual records.
   const operationMonths = new Map();
-  const names = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  const names = ["janeiro","fevereiro","marco","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
   for (const op of (Array.isArray(data.completedOperations) ? data.completedOperations : [])) {
     if (op.status !== "closed" || typeof op.reportMonth !== "string") continue;
-    const match = op.reportMonth.trim().toLowerCase().match(/^([^/]+)\/(\d{4})$/);
+    const match = op.reportMonth.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").match(/^([^/]+?)\s*\/\s*(\d{4})$/);
     if (!match) continue;
-    const index = /^\d{1,2}$/.test(match[1]) ? Number(match[1])-1 : names.indexOf(match[1]);
+    const token = match[1].trim();
+    const index = /^\d{1,2}$/.test(token) ? Number(token)-1 : names.indexOf(token);
     if (index < 0 || index > 11) continue;
     const key = match[2]+"-"+String(index+1).padStart(2,"0");
     const agg = operationMonths.get(key) ?? {count:0,pips:0,known:0};
@@ -51,3 +52,4 @@ export function projectEliteResearch(data) {
   periods.sort((a,b) => a.key.localeCompare(b.key));
   return { schemaVersion: 1, source: {state,confirmedAt}, periods: state === "unavailable" ? [] : periods };
 }
+
