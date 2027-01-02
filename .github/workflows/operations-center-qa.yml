@@ -11,6 +11,9 @@ on:
       - 'supabase/review/20270101_ops_snapshot_v3*.sql'
       - 'tests/operations-center*'
       - 'tests/ops-v2-ui.test.tsx'
+      - 'src/publisher/editorial/AccessOverview.tsx'
+      - 'src/publisher/editorial/accessOverview.ts'
+      - 'tests/editorial-access-overview.browser.test.tsx'
       - 'scripts/prepare-operations-staging.mjs'
       - '.github/workflows/operations-center-qa.yml'
 permissions:
@@ -47,9 +50,9 @@ jobs:
       - name: Chromium rendering
         run: |
           printf '@tailwind base;\n@tailwind components;\n@tailwind utilities;\n' > /tmp/vi-ops-input.css
-          npx --no-install tailwindcss -i /tmp/vi-ops-input.css -o /tmp/vi-ops.css --content './src/publisher/operations/**/*.{tsx,ts}'
+          npx --no-install tailwindcss -i /tmp/vi-ops-input.css -o /tmp/vi-ops.css --content './src/publisher/{operations,editorial}/**/*.{tsx,ts}'
           npx --no-install playwright install --with-deps chromium
-          node --import tsx --test tests/operations-center.browser.test.tsx
+          node --import tsx --test tests/operations-center.browser.test.tsx tests/editorial-access-overview.browser.test.tsx
   browser-actions:
     runs-on: ubuntu-latest
     timeout-minutes: 15
