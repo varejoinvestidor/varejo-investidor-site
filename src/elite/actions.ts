@@ -6,6 +6,7 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { getPublisherSession } from "../publisher/supabase/server";
 import { normalizeEliteAsset } from "./assets";
 import { computeSignalPips, formatPipsLabel } from "./pips";
+import { parseSeparateResult } from "./resolveOperationPips";
 import {
   installEliteSchemaFromAdmin as installEliteSchemaCore,
   installFullSupabaseSchemaFromAdmin as installFullSupabaseSchemaCore,
@@ -51,6 +52,7 @@ function buildOperationRow(input: EliteOperationInput) {
     !Number.isNaN(input.result_pips);
 
   const activeLabel = input.status === "active";
+  const separate = useManual ? parseSeparateResult(input.result_label) : null;
 
   return {
     asset: normalizeEliteAsset(input.asset),
@@ -61,7 +63,7 @@ function buildOperationRow(input: EliteOperationInput) {
     take_price: take,
     stop_price: stop,
     close_outcome: input.status === "closed" ? input.close_outcome ?? "take" : null,
-    result_pips: activeLabel ? 0 : useManual ? input.result_pips : resultPips,
+    result_pips: activeLabel || separate ? 0 : useManual ? input.result_pips : resultPips,
     result_label:
       input.result_label.trim() ||
       (activeLabel ? "Em andamento" : useManual ? `${input.result_pips >= 0 ? "+" : ""}${input.result_pips} pips` : resultLabel),

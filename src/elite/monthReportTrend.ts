@@ -1,6 +1,6 @@
 import { operationActivityTimestamp } from "./admin/sortOperations";
 import { parseReportMonth } from "./reportMonth";
-import { resolveOperationPips } from "./resolveOperationPips";
+import { operationOutcomeValue, resolveOperationPips } from "./resolveOperationPips";
 import type { PeriodTrendPoint } from "./traderPerformance";
 import type { EliteOperationRow } from "./types";
 
@@ -52,7 +52,7 @@ export function buildMonthScopedTrend(
     return closed.map((row, index) => {
       const pips = resolveOperationPips(row).pips;
       cumulativePips += pips;
-      const wins = pips > 0 ? 1 : 0;
+      const wins = operationOutcomeValue(row) > 0 ? 1 : 0;
       const label =
         row.traded_on?.slice(8, 10) && row.traded_on?.slice(5, 7)
           ? `${row.traded_on.slice(8, 10)}/${row.traded_on.slice(5, 7)}`
@@ -102,7 +102,7 @@ export function buildMonthScopedTrend(
         bucket.closed += 1;
         const pips = resolveOperationPips(row).pips;
         bucket.pipsDelta += pips;
-        if (pips > 0) bucket.wins += 1;
+        if (operationOutcomeValue(row) > 0) bucket.wins += 1;
       }
     }
 
@@ -125,7 +125,7 @@ export function buildMonthScopedTrend(
     const inDay = rows.filter((row) => confirmedMonthDay(row, year, monthIndex, daysInMonth) === d + 1);
 
     const closedInDay = inDay.filter((r) => r.status === "closed");
-    const wins = closedInDay.filter((r) => resolveOperationPips(r).pips > 0).length;
+    const wins = closedInDay.filter((r) => operationOutcomeValue(r) > 0).length;
     const pipsDelta = closedInDay.reduce((s, r) => s + resolveOperationPips(r).pips, 0);
     cumulativePips += pipsDelta;
 

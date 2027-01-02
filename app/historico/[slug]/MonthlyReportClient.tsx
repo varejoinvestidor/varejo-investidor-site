@@ -9,7 +9,7 @@ import { isRtlLocale, localeToHtmlLang } from "../../../src/i18n/locales";
 import { eliteReportPaths } from "../../../src/data/eliteReportPaths";
 import { ELITE_LIVE_MAX_AGE_MS, ELITE_SNAPSHOT_MAX_AGE_MS, eliteSourceAt } from "../../../src/elite/publicEliteSnapshot";
 import type { MonthReportPageData } from "../../../src/elite/loadMonthReportPage";
-import { resolveOperationPips } from "../../../src/elite/resolveOperationPips";
+import { operationOutcomeValue, resolveOperationPips } from "../../../src/elite/resolveOperationPips";
 import type { EliteOperationRow } from "../../../src/elite/types";
 import { EliteLotPipsPublicPanel } from "../../../src/components/elite/EliteLotPipsPublicPanel";
 import { MonthReportTrendPanel } from "../../../src/components/elite/MonthReportTrendPanel";
@@ -232,7 +232,7 @@ export default function MonthlyReportClient({ payload }: { payload: MonthReportP
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return sortedOps.filter((row) => {
-      const resolved = resolveOperationPips(row);
+      const outcome = operationOutcomeValue(row);
       const matchesSearch =
         !q ||
         row.asset.toLowerCase().includes(q) ||
@@ -240,8 +240,8 @@ export default function MonthlyReportClient({ payload }: { payload: MonthReportP
       const matchesAsset = assetFilter === "all" || row.asset === assetFilter;
       const matchesResult =
         resultFilter === "all" ||
-        (resultFilter === "win" && resolved.pips > 0) ||
-        (resultFilter === "loss" && resolved.pips < 0);
+        (resultFilter === "win" && outcome > 0) ||
+        (resultFilter === "loss" && outcome < 0);
       const matchesDirection = directionFilter === "all" || row.direction === directionFilter;
       return matchesSearch && matchesAsset && matchesResult && matchesDirection;
     });
@@ -463,6 +463,16 @@ export default function MonthlyReportClient({ payload }: { payload: MonthReportP
                       <td className={`px-4 py-3 font-mono font-bold ${row.pips >= 0 ? "text-rise" : "text-fall"}`}>
                         {row.pips >= 0 ? "+" : ""}
                         {row.pips.toLocaleString(locale === "pt" ? "pt-BR" : locale)}
+                        {row.pointOperations > 0 && (
+                          <span className="block text-xs font-normal text-paper/75">
+                            {row.points >= 0 ? "+" : ""}{row.points.toLocaleString(locale === "pt" ? "pt-BR" : locale, { maximumFractionDigits: 4 })} {locale === "pt" ? "pontos" : locale === "es" ? "puntos" : "points"}
+                          </span>
+                        )}
+                        {row.priceVariationOperations > 0 && (
+                          <span className="block text-xs font-normal text-paper/55">
+                            {row.priceVariationOperations} {locale === "pt" ? "variações de preço" : locale === "es" ? "variaciones de precio" : "price changes"}
+                          </span>
+                        )}
                       </td>
                     </tr>
                   ))}
@@ -512,7 +522,7 @@ function OperationRow({
   c: MonthlyCopy;
 }) {
   const resolved = resolveOperationPips(row);
-  const positive = resolved.pips >= 0;
+  const positive = operationOutcomeValue(row) >= 0;
   const direction = row.direction === "Compra" ? c.buy : c.sell;
 
   return (

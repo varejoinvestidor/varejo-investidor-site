@@ -12,7 +12,7 @@ export function classify(asset) {
   const a=asset.toUpperCase().replace(/\s/g,"");
   if(ETFs.has(a))return "etf"; if(stocks.has(a))return "equity";
   if(/^(XAU|XAG|GOLD|SILVER|WTI|BRENT|USOIL|UKOIL|NATGAS|NGAS|COPPER)(\/USD|USD)?$/.test(a))return "commodity";
-  if(/^(BTC|XBT|ETH|BNB|SOL|XRP|ADA|DOGE|DOT|AVAX|LTC|LINK)(\/?USD|\/?USDT)?$/.test(a))return "crypto";
+  if(/^(BTC|XBT|ETH|BNB|SOL|XRP|ADA|DOGE|DOT|AVAX|LTC|LINK|UNI)(\/?USD|\/?USDT)?$/.test(a))return "crypto";
   if(/^(USPX|USPX500|UT100|US500|US100|US30|US2000|SPX|SP500|NAS100|USTEC|DJI|DAX|DE40|GER40|UK100|JP225|NIKKEI|HK50|FRA40|EU50|IBOV|WIN)$/.test(a))return "index";
   const pair=a.replace("/",""); if(pair.length===6&&FX.has(pair.slice(0,3))&&FX.has(pair.slice(3)))return "forex";
   return "unknown";

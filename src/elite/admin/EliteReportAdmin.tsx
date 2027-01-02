@@ -6,6 +6,7 @@ import {operationPageHref,type OperationPage} from "./operationPaging";
 import { EliteMonthlyConsolidatedPanel } from "./EliteMonthlyConsolidatedPanel";
 import { deleteEliteOperation, upsertEliteMonthly, upsertEliteOperation } from "../actions";
 import { computeSignalPips, formatPipsLabel } from "../pips";
+import { formatManualResult, type ManualResultUnit } from "../resolveOperationPips";
 import { ElitePipsQuickEdit } from "./ElitePipsQuickEdit";
 import type { EliteMonthlyReportRow, EliteOperationRow } from "../types";
 import { ELITE_ASSET_SUGGESTIONS } from "../assets";
@@ -40,7 +41,9 @@ type Props = {
 };
 
 function toNum(value: string | FormDataEntryValue | null): number | null {
-  const n = Number(String(value ?? "").replace(",", "."));
+  const raw = String(value ?? "").trim();
+  if (!raw) return null;
+  const n = Number(raw.replace(",", "."));
   return Number.isFinite(n) ? n : null;
 }
 
@@ -90,7 +93,7 @@ function WhatsappPreview({
           <div>
             <dt className="text-paper/50">Resultado</dt>
             <dd className="font-mono tabular-nums font-bold">
-              {draft.tradeResult === "in_progress" ? "Em andamento" : calc.resultLabel}
+              {draft.tradeResult === "in_progress" ? "Em andamento" : draft.tradeResult === "manual" && toNum(draft.manualPips) !== null ? formatManualResult(toNum(draft.manualPips)!, draft.manualUnit) : calc.resultLabel}
             </dd>
           </div>
         </dl>
@@ -177,7 +180,13 @@ export function EliteReportAdmin({ operations, monthly, operationPage, operation
     const stop = toNum(form.get("stop_price"));
     const tradeResult = String(form.get("trade_result") ?? "in_progress") as TradeResultKey;
     const { status, closeOutcome } = rowFromTradeResult(tradeResult);
-    const manualPips = tradeResult === "manual" ? toNum(form.get("manual_pips")) : null;
+    const manualValue = tradeResult === "manual" ? toNum(form.get("manual_pips")) : null;
+    const manualUnit: ManualResultUnit = draft.manualUnit;
+    const manualPips = manualUnit === "pips" ? manualValue : null;
+    if (tradeResult === "manual" && manualValue === null) {
+      setMessage("Informe o resultado manual.");
+      return;
+    }
 
     const calc = computeSignalPips({
       asset: String(form.get("asset") ?? ""),
@@ -200,12 +209,12 @@ export function EliteReportAdmin({ operations, monthly, operationPage, operation
       take_price: take,
       stop_price: stop,
       close_outcome: closeOutcome,
-      result_pips: tradeResult === "manual" && manualPips != null ? manualPips : calc.resultPips,
+      result_pips: tradeResult === "manual" ? manualPips ?? 0 : calc.resultPips,
       result_label:
         status === "active"
           ? "Em andamento"
-          : tradeResult === "manual" && manualPips != null
-            ? calc.resultLabel
+          : tradeResult === "manual" && manualValue != null
+            ? formatManualResult(manualValue, manualUnit)
             : calc.resultLabel,
       report_month: String(form.get("report_month") ?? ""),
       traded_on: String(form.get("traded_on") ?? "") || null,
@@ -296,7 +305,7 @@ export function EliteReportAdmin({ operations, monthly, operationPage, operation
                 name="signal_number"
                 type="number"
                 min={1}
-                required
+                required={!editingId}
                 value={draft.signalNumber}
                 onChange={(e) => setDraft((p) => ({ ...p, signalNumber: e.target.value }))}
                 placeholder="4419"
@@ -372,7 +381,7 @@ export function EliteReportAdmin({ operations, monthly, operationPage, operation
                 name="take_price"
                 type="number"
                 step="any"
-                required
+                required={!editingId || draft.tradeResult !== "manual"}
                 value={draft.take}
                 onChange={(e) => setDraft((p) => ({ ...p, take: e.target.value }))}
                 placeholder="109.761"
@@ -385,7 +394,7 @@ export function EliteReportAdmin({ operations, monthly, operationPage, operation
                 name="stop_price"
                 type="number"
                 step="any"
-                required
+                required={!editingId || draft.tradeResult !== "manual"}
                 value={draft.stop}
                 onChange={(e) => setDraft((p) => ({ ...p, stop: e.target.value }))}
                 placeholder="108.901"
@@ -411,8 +420,19 @@ export function EliteReportAdmin({ operations, monthly, operationPage, operation
           </label>
 
           {draft.tradeResult === "manual" ? (
-            <label className="block text-xs text-paper/50 sm:col-span-2">
-              Pips manuais
+            <>
+            <label className="block text-xs text-paper/50">
+              Unidade do resultado
+              <select name="manual_unit" value={draft.manualUnit}
+                onChange={e => setDraft(p => ({ ...p, manualUnit: e.target.value as ManualResultUnit }))}
+                className={`${fieldClass} mt-1`}>
+                <option value="pips">Pips</option>
+                <option value="points">Pontos</option>
+                <option value="price_delta">Variação de preço</option>
+              </select>
+            </label>
+            <label className="block text-xs text-paper/50">
+              Resultado manual
               <input
                 name="manual_pips"
                 type="number"
@@ -424,6 +444,7 @@ export function EliteReportAdmin({ operations, monthly, operationPage, operation
                 className={`${fieldClass} mt-1 font-mono`}
               />
             </label>
+            </>
           ) : null}
 
           <WhatsappPreview draft={draft} />
